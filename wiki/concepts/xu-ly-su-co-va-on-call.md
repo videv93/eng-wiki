@@ -1,0 +1,58 @@
+---
+type: concept
+name: Xử lý sự cố và on-call
+sources: [booking-2017-incidents-day-after, linkedin-2018-project-star-on-call, shopify-2018-chatops-incident, paypal-2021-incident-process, monzo-2022-scaling-on-call, dropbox-2021-incident-management, airbnb-2022-incident-management-slack, upstash-2026-uptime-monitoring]
+---
+# Xử lý sự cố và on-call
+
+## Bài toán
+Khi hệ còn nhỏ, vài người biết hết mọi thứ; có lỗi thì người thấy đầu tiên sửa luôn. Khi có hàng trăm service và hàng trăm engineer, câu hỏi đổi khác:
+- **Ai được gọi**, và làm sao tìm ra người đó trong vài phút khi có hàng nghìn service?
+- **Ai chỉ huy**, ai sửa, ai nói với khách hàng, để người sửa không bị kéo đi trả lời tin nhắn?
+- **Lịch trực** được xếp, cập nhật và đánh giá thế nào khi người vào, ra, chuyển team liên tục?
+- Làm sao để quy trình không chỉ nằm trên giấy, và để người trực không kiệt sức?
+
+Trang này nói về **quy trình, vai trò, công cụ và tổ chức trực**. Nội dung và bài học của từng sự cố nằm ở [[su-co-va-postmortem]]; tự động hoá thao tác vận hành nói chung nằm ở [[tu-dong-hoa-van-hanh]].
+
+## Diễn tiến theo thời gian
+- **2017 · Booking.com:** bộ phận gần 2.000 người tự deploy 24/7. Nguyên tắc **"escalations are cheap"**: không chắc thì cứ gọi nhóm phản ứng nhanh, chống quá tải bằng **quyền tự rời đi**. Vai trò: Incident Leader chỉ điều phối và giao việc, Comms lo liên lạc. Khôi phục cho khách trước, tìm nguyên nhân sau. [[booking-2017-incidents-day-after]]
+- **2017 · LinkedIn:** Project STAR* sửa lịch trực của app flagship (hơn 600 engineer, khoảng 10.400 commit/quý). Danh sách trực **sinh tự động từ commit** (từ 5 commit/tháng), xếp trước 60 ngày, nhắc ở 4/2/1 tuần, có lịch shadow cho người mới; nhận xét về người trực gửi tới manager trực tiếp để **on-call được tính vào đánh giá**; tuần trực là 100% thời gian. "Việc thường ngày cản trở việc trực": 84% → 9% (theo khảo sát của LinkedIn). [[linkedin-2018-project-star-on-call]]
+- **2018 · Shopify:** vai **IMOC** theo Incident Command System, **trực để điều phối, không trực để sửa**; SRM lo liên lạc với merchant. Bot Spy gắn sự cố vào một kênh #war-room, trả lời "đang có sự cố gì", chạy thao tác giảm thiểu ngay từ chat (failover DC, khoá deploy), sinh tài liệu từ ghi chú gắn emoji, và **gọi người thay khi IMOC trực quá lâu**. [[shopify-2018-chatops-incident]]
+- **2019 · PayPal:** các team tự chủ cao, không có cơ quan trung tâm quy định quy trình. Một nhóm tình nguyện liên phòng ban định nghĩa **thế nào là sự cố**, mức nghiêm trọng, phân loại; tài liệu cố ý giữ ở mức cao kèm sơ đồ một trang; **cổng báo cáo chung** tự đăng lên kênh Slack công khai để thấy mẫu lặp giữa các sự cố. [[paypal-2021-incident-process]]
+- **2021 · Monzo:** mô hình primary/shadow trực tuyến đầu cho mọi thứ (hợp với khoảng 50 engineer) kẹt khi lên 150+: ngưỡng vào lịch primary tăng hằng tuần, phụ thuộc vài người. "On-call 3.0": **alert định tuyến thẳng tới team sở hữu**, nền tảng cung cấp monitoring và định tuyến, engineering manager chịu trách nhiệm lịch trực và nghỉ bù; thêm nhóm **technical incident manager** gọi được 24/7. [[monzo-2022-scaling-on-call]]
+- **2021 · Dropbox:** ngân sách 21 phút down/tháng chia cho phát hiện, chẩn đoán, phục hồi. **Tự động khai báo SEV**; dịch vụ kiểm tra **cấu hình on-call của mọi team** qua API PagerDuty theo chuẩn bắt buộc; vai IMOC/TLOC/BMOC; IMOC bị hiểu sai dần (biết quy trình nhưng không chắn nhiễu) nên lập Backup Response Team. [[dropbox-2021-incident-management]]
+- **2022 · Airbnb:** hơn 1.000 microservice, hàng trăm team. Bot Slack là **phễu duy nhất**: mở ticket Jira, tạo kênh, page qua danh mục service của PagerDuty, gom timeline từ tin nhắn gắn emoji, nhắc hạn ticket khắc phục. Log4j (12/2021): bot **page hơn 300 team trong vài phút**. [[airbnb-2022-incident-management-slack]]
+- **2026 · Upstash:** mất một replica cũng page on-call dù khách không thấy; tách kênh cảnh báo "chậm" (không đánh thức ai) khỏi "chết"; **sự cố chỉ đóng khi check bên ngoài xanh từ mọi điểm** và latency về nền. [[upstash-2026-uptime-monitoring]]
+
+## Các lựa chọn và đánh đổi
+| Câu hỏi | Lựa chọn | Ví dụ | Đánh đổi |
+|---|---|---|---|
+| Ai nhận alert đầu tiên | Nhóm trực tuyến đầu chung (primary/shadow, SRE) | Monzo trước 2021 | Đơn giản khi nhỏ; ngưỡng kiến thức tăng theo số service, phụ thuộc vài người |
+| | Team sở hữu service | Monzo 2021, Airbnb | Đúng người có bối cảnh, có động lực sửa; cần nền tảng định tuyến alert và danh mục service tốt |
+| Ai chỉ huy | Người sửa tự chỉ huy | Tổ chức nhỏ | Nhanh; người sửa bị kéo đi liên lạc |
+| | Vai chỉ huy riêng (IMOC, Incident Leader) | Shopify, Booking, Dropbox, Monzo | Người sửa được chắn nhiễu; vai này dễ bị hiểu sai dần, phải huấn luyện, diễn tập |
+| Ngưỡng báo động | Cao, tránh báo thừa | (không nguồn nào chọn) | Bỏ sót, chậm khai báo |
+| | Thấp ("escalations are cheap", tự khai báo SEV) | Booking 2017, Dropbox 2021 | Có nguy cơ quá tải; cân lại bằng quyền rời đi |
+| Lịch trực | Danh sách làm tay | LinkedIn trước 2017 | Luôn cũ khi tổ chức thay đổi |
+| | Sinh tự động từ dữ liệu (commit, sơ đồ tổ chức) | LinkedIn 2017 | Cần định nghĩa ai đủ điều kiện; phải có lịch shadow cho người mới |
+| Công cụ | Nhiều công cụ rời (Slack, PagerDuty, Jira) | Airbnb trước bot | Chuyển ngữ cảnh, quên bước |
+| | ChatOps: bot gom mọi bước vào kênh chat | Shopify 2018, Airbnb 2022 | Thao tác công khai, timeline có sẵn; bot thành phụ thuộc quan trọng trong sự cố |
+| Quy trình chung | Ban hành từ trung tâm | Dropbox (kiểm cấu hình bắt buộc) | Đồng nhất; cần quyền áp đặt |
+| | Đồng thuận, tài liệu mức cao | PayPal 2021 | Giữ tự chủ của team; phụ thuộc người tự nguyện |
+
+## Quy tắc rút ra
+1. **Tách vai chỉ huy khỏi vai sửa.** Người chỉ huy giữ bức tranh chung, liên lạc, giao việc; người sửa không phải viết email (Booking 2017, Shopify 2018, Dropbox 2021).
+2. **Hạ chi phí của việc báo động** khi tổ chức lớn lên; chống quá tải bằng quyền rời đi chứ không bằng ngưỡng cao (Booking 2017; tự khai báo SEV ở Dropbox 2021).
+3. **Định tuyến alert tới team sở hữu** khi số service vượt khả năng hiểu của một nhóm trực chung; giữ một nhóm chỉ huy chung cho sự cố lớn (Monzo 2021).
+4. **Tra người trực là bài toán dữ liệu:** danh mục service → team → lịch trực phải có sẵn và đúng, nếu không thì sự cố "một lỗi, hàng trăm chủ" không xử lý nổi (Airbnb, Log4j 2021).
+5. **Lịch trực phải tự động sinh từ nguồn sự thật** (commit, sơ đồ tổ chức), báo sớm và xác nhận; danh sách làm tay luôn cũ (LinkedIn 2017).
+6. **On-call phải được tính vào đánh giá và được dành thời gian**, nếu không nó luôn thua việc sản phẩm (LinkedIn 2017; nghỉ bù, giảm việc trong tuần trực ở Monzo 2021).
+7. **Đừng để các bước nằm trong trí nhớ người đang chịu áp lực:** bot nhắc status page, gom timeline, nhắc hạn action item (Shopify 2018, Airbnb 2022).
+8. **Định nghĩa "sự cố" và "xong sự cố" trước khi mua công cụ:** thế nào là sự cố và mức nghiêm trọng (PayPal 2021); xong là khi khách thấy xong, không phải khi dashboard nội bộ đẹp (Upstash 2026).
+9. **Quy trình lệch khỏi thực tế dần;** phải đo (khảo sát, kiểm cấu hình tự động) và diễn tập để thấy (Dropbox 2021, LinkedIn 2017).
+
+## Câu hỏi mở
+- Các nguồn đều tự đánh giá quy trình của mình (khảo sát nội bộ, giờ tiết kiệm ước tính); chưa có số liệu kiểu MTTA/MTTR trước và sau thay đổi.
+- Khi nào nên chuyển từ nhóm trực chung sang trực theo team? Monzo đổi ở khoảng 100–150 engineer; chưa có nguồn thứ hai nêu ngưỡng.
+- Bot ChatOps là phụ thuộc trong lúc sự cố: nếu Slack hoặc chính bot hỏng thì sao? Các nguồn không nói về đường dự phòng.
+- Liên hệ: [[su-co-va-postmortem]] (nội dung từng sự cố, postmortem), [[tu-dong-hoa-van-hanh]] (tự động khai báo, ChatOps), [[nen-tang-noi-bo-cho-service]] (nền tảng monitoring và định tuyến alert cho team), [[deploy-va-release-an-toan]] (khoá deploy, rollback trong sự cố).

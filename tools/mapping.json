@@ -996,7 +996,8 @@
   ],
   "dropbox-2021-incident-management": [
    "su-co-va-postmortem",
-   "tu-dong-hoa-van-hanh"
+   "tu-dong-hoa-van-hanh",
+   "xu-ly-su-co-va-on-call"
   ],
   "gitlab-2019-tyranny-of-the-clock": [
    "hot-partition-va-thundering-herd",
@@ -1034,7 +1035,8 @@
   ],
   "upstash-2026-uptime-monitoring": [
    "su-co-va-postmortem",
-   "failover-va-replica"
+   "failover-va-replica",
+   "xu-ly-su-co-va-on-call"
   ],
   "clickhouse-2026-wal-rus": [
    "doi-ngon-ngu-va-runtime",
@@ -1046,11 +1048,66 @@
    "giao-dich-phan-tan"
   ],
   "booking-2017-incidents-day-after": [
-   "su-co-va-postmortem"
+   "su-co-va-postmortem",
+   "xu-ly-su-co-va-on-call"
   ],
   "alibaba-2025-polardb-smooth-switchover": [
    "failover-va-replica",
    "do-tin-cay-va-multi-region"
+  ],
+  "warpstream-2026-orbit-kafka-migration": [
+   "migration-khong-downtime",
+   "event-driven-va-message-queue"
+  ],
+  "canva-2026-session-revocations": [
+   "cache-va-invalidation",
+   "hot-partition-va-thundering-herd",
+   "scale-doc-truoc"
+  ],
+  "monzo-2022-scaling-on-call": [
+   "xu-ly-su-co-va-on-call",
+   "nen-tang-noi-bo-cho-service"
+  ],
+  "trivago-2018-tach-monitoring-monolith": [
+   "monolith-va-microservices"
+  ],
+  "linkedin-2018-project-star-on-call": [
+   "xu-ly-su-co-va-on-call",
+   "tu-dong-hoa-van-hanh"
+  ],
+  "walmart-2019-member-transaction-history": [
+   "chon-database-theo-workload"
+  ],
+  "monzo-2022-deploy-100-lan-ngay": [
+   "deploy-va-release-an-toan",
+   "monolith-va-microservices",
+   "nen-tang-noi-bo-cho-service"
+  ],
+  "tinder-2022-api-gateway": [
+   "nen-tang-noi-bo-cho-service",
+   "monolith-va-microservices"
+  ],
+  "google-2021-microservice-dependency": [
+   "do-tin-cay-va-multi-region",
+   "monolith-va-microservices",
+   "cache-va-invalidation"
+  ],
+  "shopify-2018-chatops-incident": [
+   "xu-ly-su-co-va-on-call",
+   "tu-dong-hoa-van-hanh"
+  ],
+  "dream11-2022-oneclick-blue-green": [
+   "deploy-va-release-an-toan",
+   "tu-dong-hoa-van-hanh",
+   "chi-phi-ha-tang"
+  ],
+  "airbnb-2022-incident-management-slack": [
+   "xu-ly-su-co-va-on-call",
+   "tu-dong-hoa-van-hanh"
+  ],
+  "paypal-2021-incident-process": [
+   "xu-ly-su-co-va-on-call",
+   "su-co-va-postmortem"
   ]
  },
  "url_slug": {
@@ -1247,7 +1304,23 @@
   "https://www.alibabacloud.com/blog/technical-secrets-of-polardb-high-availability---smooth-switchover_602268": "alibaba-2025-polardb-smooth-switchover",
   "https://www.coinbase.com/blog/migrating-namespaces-from-self-hosted-temporal-to-temporal-cloud": "coinbase-2026-temporal-cloud",
   "https://blog.x.com/engineering/en_us/topics/infrastructure/2023/constraint-management-for-cluster-operation-safety-and-reliability-at-twitter": "twitter-2023-constraint-management",
-  "https://upstash.com/blog/how-upstash-monitors-uptime": "upstash-2026-uptime-monitoring"
+  "https://upstash.com/blog/how-upstash-monitors-uptime": "upstash-2026-uptime-monitoring",
+  "https://medium.com/airbnb-engineering/incident-management-ae863dc5d47f": "airbnb-2022-incident-management-slack",
+  "https://www.canva.dev/blog/engineering/session-revocations-at-scale/": "canva-2026-session-revocations",
+  "https://blog.dream11engineering.com/deployment-at-scale-story-behind-dream11s-in-house-blue-green-deployment-platform-oneclick-b2c761b12896": "dream11-2022-oneclick-blue-green",
+  "https://www.infoq.com/articles/pitfalls-patterns-microservice-dependency-management/": "google-2021-microservice-dependency",
+  "https://engineering.linkedin.com/blog/2018/01/project-star-streamlining-our-on-call-process": "linkedin-2018-project-star-on-call",
+  "https://monzo.com/blog/2022-02-24/scaling-our-on-call-process": "monzo-2022-scaling-on-call",
+  "https://monzo.com/blog/2022/05/16/how-we-deploy-to-production-over-100-times-a-day": "monzo-2022-deploy-100-lan-ngay",
+  "https://medium.com/paypal-tech/triggered-incident-1234-incident-process-needs-fixing-2a09dbac9edd": "paypal-2021-incident-process",
+  "https://shopify.engineering/implementing-chatops-into-our-incident-management-procedure": "shopify-2018-chatops-incident",
+  "https://medium.com/tinder/how-we-built-the-tinder-api-gateway-831c6ca5ceca": "tinder-2022-api-gateway",
+  "https://medium.com/tinder-engineering/geosharded-recommendations-part-3-consistency-2d2cb2f0594b": "tinder-2019-geosharding-consistency",
+  "https://tech.trivago.com/post/2018-01-10-microservices-for-monitoring": "trivago-2018-tach-monitoring-monolith",
+  "https://medium.com/walmartlabs/member-transaction-history-architecture-8b6e34b87c21": "walmart-2019-member-transaction-history",
+  "https://www.warpstream.com/blog/orbit-kafka-auto-migration": "warpstream-2026-orbit-kafka-migration",
+  "https://medium.com/tinder-engineering/geosharded-recommendations-part-1-sharding-approach-d5d54e0ec77a": "tinder-2019-geosharding",
+  "https://medium.com/tinder-engineering/geosharded-recommendations-part-2-architecture-3396a8a7efb": "tinder-2019-geosharding-kien-truc"
  },
  "skipped": {
   "https://engineering.zalando.com/posts/2016/07/scaling-our-tech-organization-and-architecture.html": "chỉ là link video talk, không có nội dung",
@@ -1261,6 +1334,7 @@
   "https://blog.cloudflare.com/elephants-in-tunnels-how-hyperdrive-connects-to-databases-inside-your-vpc-networks/": "tính năng sản phẩm (kết nối DB qua tunnel), không phải tiến hoá hệ thống",
   "https://building.nubank.com.br/distributing-the-data-team-to-boost-innovation-reliably/": "tổ chức và governance của data team, lệch chủ đề",
   "https://building.nubank.com.br/how-we-deal-with-incidents/": "quy trình xử lý sự cố (process), không có kiến trúc",
-  "https://technology.doximity.com/articles/modularizing-rails-monoliths-one-bite-at-a-time": "Chỉ là trang giới thiệu talk Rocky Mountain Ruby 2023 (video) + podcast, không có nội dung bài viết"
+  "https://technology.doximity.com/articles/modularizing-rails-monoliths-one-bite-at-a-time": "Chỉ là trang giới thiệu talk Rocky Mountain Ruby 2023 (video) + podcast, không có nội dung bài viết",
+  "https://www.infoq.com/presentations/quora-analytics": "video talk trên InfoQ, không phải bài blog"
  }
 }

@@ -9,8 +9,8 @@ roadmap: "1. Bức tranh tổng thể"
 url: "https://medium.com/tinder/geosharded-recommendations-part-1-sharding-approach-d5d54e0ec77a"
 tags: "Sharding, Geo, Elasticsearch, Cân bằng tải"
 concepts: ["sharding-va-tach-database", "hot-partition-va-thundering-herd"]
-fulltext: false
-read_via: browser   # Medium chặn crawler; đọc phần 1 của series (sheet trỏ phần 3) qua trình duyệt ngày 2026-10-16
+fulltext: true
+year_note: "Ngày theo bản Wayback sớm nhất (2019); toàn văn raw/ lấy từ Wayback 2026-10-17, trước đó đã đọc qua trình duyệt"
 ---
 # Geosharded Recommendations Part 1: Sharding Approach
 

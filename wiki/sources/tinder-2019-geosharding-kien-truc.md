@@ -2,7 +2,7 @@
 type: "source"
 company: "Tinder"
 year: 2019
-year_note: "Ngày đăng 2019-05-30 (hiện trên trang Medium)."
+year_note: "Ngày đăng 2019-05-30 (hiện trên trang Medium); toàn văn raw/ lấy từ Wayback 2026-10-17, trước đó đã đọc qua trình duyệt"
 stage: "3. Quy mô lớn"
 difficulty: "Trung bình"
 assessed_by: wiki   # sheet "Roadmap đọc" không có stage/difficulty
@@ -10,8 +10,7 @@ roadmap: "2. Lõi dữ liệu & mở rộng"
 url: "https://medium.com/tinder/geosharded-recommendations-part-2-architecture-3396a8a7efb"
 tags: "Sharding, Elasticsearch, Cân bằng tải, Performance test"
 concepts: ["sharding-va-tach-database", "hot-partition-va-thundering-herd"]
-fulltext: false
-read_via: browser   # Medium chặn crawler; đọc qua trình duyệt ngày 2026-10-17
+fulltext: true
 ---
 # Geosharded Recommendations Part 2: Architecture
 

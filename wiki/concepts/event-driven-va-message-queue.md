@@ -1,7 +1,7 @@
 ---
 type: concept
 name: Event-driven, message queue và Kafka
-sources: [eleme-2020-giao-dich-phan-2, eleme-2020-giao-dich-phan-4, eleme-2020-giao-dich-phan-5, zalando-2025-event-driven-sang-api, segment-2017-dynamodb-trieu-do, atlassian-2019-jira-event-driven, tinder-2019-geosharding-consistency, ebay-2020-kafka-dr, zerodha-2021-scale-bang-le-thuong, yelp-2021-kafka-on-paasta-phan-1, yelp-2022-kafka-on-paasta-phan-2, grab-2022-orders-oltp-olap, wix-2022-cache-cross-region, monzo-2024-queue-tren-kafka, grab-2024-migrate-streaming, zalando-2026-chuyen-sang-flink, coinbase-2026-postmortem-thang-5, atlassian-2026-streamhub-kinesis-sang-kafka, canva-2026-worker-backpressure, line-2026-e2ee-kafka, notion-2026-multi-region-data, zillow-2016-streaming-data, wix-2020-6-event-driven-patterns-phan-1, wix-2020-6-event-driven-patterns-phan-2, doximity-2022-ruby-kafka, inngest-2024-queue-retrospective-thang-10, trivago-2026-kafka-consumer-chi-phi, atlassian-2026-events-rail-webhook, notion-2026-dlq-explorer, pinterest-2021-ads-streaming-ha, inngest-2023-durable-workflow-khong-can-queue, upstash-2026-qstash-tin-cay, yahoo-2015-bookkeeper, trivago-2026-keda-kafka-sinks]
+sources: [eleme-2020-giao-dich-phan-2, eleme-2020-giao-dich-phan-4, eleme-2020-giao-dich-phan-5, zalando-2025-event-driven-sang-api, segment-2017-dynamodb-trieu-do, atlassian-2019-jira-event-driven, tinder-2019-geosharding-consistency, ebay-2020-kafka-dr, zerodha-2021-scale-bang-le-thuong, yelp-2021-kafka-on-paasta-phan-1, yelp-2022-kafka-on-paasta-phan-2, grab-2022-orders-oltp-olap, wix-2022-cache-cross-region, monzo-2024-queue-tren-kafka, grab-2024-migrate-streaming, zalando-2026-chuyen-sang-flink, coinbase-2026-postmortem-thang-5, atlassian-2026-streamhub-kinesis-sang-kafka, canva-2026-worker-backpressure, line-2026-e2ee-kafka, notion-2026-multi-region-data, zillow-2016-streaming-data, wix-2020-6-event-driven-patterns-phan-1, wix-2020-6-event-driven-patterns-phan-2, doximity-2022-ruby-kafka, inngest-2024-queue-retrospective-thang-10, trivago-2026-kafka-consumer-chi-phi, atlassian-2026-events-rail-webhook, notion-2026-dlq-explorer, pinterest-2021-ads-streaming-ha, inngest-2023-durable-workflow-khong-can-queue, upstash-2026-qstash-tin-cay, yahoo-2015-bookkeeper, trivago-2026-keda-kafka-sinks, warpstream-2026-orbit-kafka-migration]
 ---
 # Event-driven, message queue và Kafka
 
@@ -45,6 +45,7 @@ Trang này nói về **luồng event giữa các service** (backend). Đẩy d�
 - **2026 · Notion:** task hết retry ghi thành bản ghi `DeadTask` đủ ngữ cảnh vào S3 theo cell; DLQ Explorer query bằng Athena ngay trên bucket (không thêm pipeline), re-enqueue bắt buộc nêu lý do và có lịch sử. Điều tra từ khoảng 20 phút xuống dưới 1 phút. [[notion-2026-dlq-explorer]]
 - **2026 · Upstash:** giao tới endpoint của khách: retry mạnh tay vào endpoint treo nhiều ngày chiếm tài nguyên của mọi người, nên chặn theo host với thời gian chờ tăng dần. [[upstash-2026-qstash-tin-cay]]
 - **2026 · trivago:** Debezium CDC → topic compacted → **sink** áp business rule và upsert vào database cục bộ của service (materialized view, dựng lại được từ topic). Autoscale theo lag với `maxReplicaCount` ≤ số partition; sink ngủ lâu có thể mất consumer group do chính sách dọn dẹp 2 tuần, nên thêm Cron scaler đánh thức lệch giờ. [[trivago-2026-keda-kafka-sinks]]
+- **2026 · WarpStream:** migration Kafka sang hệ mới phải mang theo offset của consumer và **trạng thái idempotent của producer** (producer ID, sequence); lag nên đo bằng thời gian chứ không bằng số message, vì thời gian mới cho biết mất bao lâu để bắt kịp. Theo WarpStream (nhà cung cấp). [[warpstream-2026-orbit-kafka-migration]]
 
 ## Các lựa chọn và đánh đổi
 | Câu hỏi | Lựa chọn | Ví dụ | Đánh đổi |
@@ -74,6 +75,7 @@ Trang này nói về **luồng event giữa các service** (backend). Đẩy d�
 9. **Lag không chữa bằng thêm consumer** khi đã chạm số partition hoặc khi nút thắt nằm ở client (heartbeat chung thread gây rebalancing storm ở Doximity; ngừng poll/commit và độ trễ trong RAM ở trivago).
 10. **Tách stage có đặc tính scale khác nhau bằng queue** (Atlassian 2026: matching CPU, delivery network), để phía sau chậm không chặn phía trước.
 11. Đổi định dạng hay chuyển consumer trên một luồng nhiều bên: **người đọc hiểu cả hai trước khi người ghi đổi**; chuyển theo mốc chung thay vì flag lệch nhau (LINE, Grab 2024, Zalando). Xem [[migration-khong-downtime]].
+12. **Đo lag bằng thời gian, không bằng số message**: thời gian cho biết mất bao lâu để bắt kịp, số message thì tuỳ throughput của topic (WarpStream 2026).
 
 ## Câu hỏi mở
 - **Outbox pattern** (ghi DB và phát event trong một giao dịch) chưa có nguồn nào trong wiki mô tả. Gần nhất: CDC (Wix 2022, Notion 2026, Zillow 2016 tự làm bằng checkpoint) và Kafka transaction cho cặp consume-produce (Wix 2020), nhưng transaction của Kafka không phủ ghi vào DB bên ngoài. Liên quan câu hỏi mở về saga/outbox ở [[giao-dich-phan-tan]].

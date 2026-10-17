@@ -1,7 +1,7 @@
 ---
 type: concept
 name: Scale dọc trước khi scale ngang
-sources: [instagram-2011-what-powers-instagram, whatsapp-2012-2-trieu-ket-noi, stackoverflow-2016-architecture, instagram-2017-tat-python-gc, github-2021-partitioning-mysql, figma-2023-db-growing-pains, instagram-2013-postgres-5-meo, shopify-2018-pods, figma-2019-ha-tang-tong-quan, dropbox-2022-magic-pocket-bo-ssd-cache, meta-2025-tien-hoa-ha-tang, openai-2018-kubernetes-2500-node, booking-2014-crash-safe-replication, wix-2020-6-event-driven-patterns-phan-1, upstash-2026-redis-khi-mat-az, gojek-2022-geo-search-10x, triggerdev-2026-su-co-runs-list]
+sources: [instagram-2011-what-powers-instagram, whatsapp-2012-2-trieu-ket-noi, stackoverflow-2016-architecture, instagram-2017-tat-python-gc, github-2021-partitioning-mysql, figma-2023-db-growing-pains, instagram-2013-postgres-5-meo, shopify-2018-pods, figma-2019-ha-tang-tong-quan, dropbox-2022-magic-pocket-bo-ssd-cache, meta-2025-tien-hoa-ha-tang, openai-2018-kubernetes-2500-node, booking-2014-crash-safe-replication, wix-2020-6-event-driven-patterns-phan-1, upstash-2026-redis-khi-mat-az, gojek-2022-geo-search-10x, triggerdev-2026-su-co-runs-list, canva-2026-session-revocations]
 ---
 # Scale dọc trước khi scale ngang
 
@@ -26,6 +26,7 @@ Thêm máy (scale ngang) kéo theo độ phức tạp phân tán. Bắt mỗi m�
 - **2022 · Gojek:** đẩy đọc geo sang replica Redis Cluster vướng việc `EVAL` (Lua) luôn bị coi là lệnh ghi nên đi về master; Gojek đề xuất `EVAL_RO` lên Redis (được chấp nhận) và sửa go-redis. Mỗi query chia thành nhiều vùng nhỏ chạy song song trên nhiều replica, hết timeout thì trả kết quả một phần; đạt 200.000 lượt tìm/phút. [[gojek-2022-geo-search-10x]]
 - **2026 · Upstash:** đọc từ replica chỉ khi replica đã áp lần ghi mới nhất của chính client (không thì chuyển sang primary), nên có read-your-writes kể cả khi đọc ở AZ khác; proxy đặt cạnh replica để đọc cục bộ, giảm phí xuyên AZ. Theo Upstash. [[upstash-2026-redis-khi-mat-az]]
 - **2026 · Trigger.dev:** query dashboard nặng tranh RAM với merge nền của ClickHouse và góp phần gây sự cố; tách **instance ClickHouse chỉ đọc** cho runs list và log. [[triggerdev-2026-su-co-runs-list]]
+- **2026 · Canva:** read replica được thêm để chịu tải đọc do **chính hệ thống** tạo ra (gateway nạp cache khi deploy). Chuyển phần nạp hàng loạt sang object storage, chỉ còn 2 replica để dự phòng. [[canva-2026-session-revocations]]
 
 ## Quy tắc rút ra
 1. **Đo trước, tối ưu đúng điểm nghẽn**, rồi mới phân tán. Instagram dùng `perf` để tìm thủ phạm; Stack Overflow đo mọi request bằng MiniProfiler.

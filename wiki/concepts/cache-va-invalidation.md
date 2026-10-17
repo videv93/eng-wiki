@@ -1,7 +1,7 @@
 ---
 type: concept
 name: Cache và invalidation
-sources: [instagram-2011-what-powers-instagram, instagram-2015-multi-datacenter, stackoverflow-2016-architecture, slack-2018-workspace-preferences-eav, netflix-2018-evcache-ram-sang-ssd, pinterest-2018-kien-truc-feed, atlassian-2019-multi-region-latency-thap, grab-2019-bulkhead-fallback, discord-2020-go-sang-rust, pinterest-2020-scale-cache, dropbox-2022-magic-pocket-bo-ssd-cache, monzo-2023-giam-tai-khi-spike, meta-2025-tien-hoa-ha-tang, zalando-2025-event-driven-sang-api, airbnb-2026-adaptive-traffic-kv-store, canva-2024-su-co-api-gateway, eleme-2020-giao-dich-phan-4, alibaba-2019-thap-ky-database-phan-2, openai-2023-su-co-chatgpt-20-3, wix-2022-cache-cross-region, zerodha-2021-working-with-postgresql, railway-2026-su-co-cache-du-lieu-user, cloudflare-2026-dnssec-de-tld, soundcloud-2018-keeping-counts-in-sync]
+sources: [instagram-2011-what-powers-instagram, instagram-2015-multi-datacenter, stackoverflow-2016-architecture, slack-2018-workspace-preferences-eav, netflix-2018-evcache-ram-sang-ssd, pinterest-2018-kien-truc-feed, atlassian-2019-multi-region-latency-thap, grab-2019-bulkhead-fallback, discord-2020-go-sang-rust, pinterest-2020-scale-cache, dropbox-2022-magic-pocket-bo-ssd-cache, monzo-2023-giam-tai-khi-spike, meta-2025-tien-hoa-ha-tang, zalando-2025-event-driven-sang-api, airbnb-2026-adaptive-traffic-kv-store, canva-2024-su-co-api-gateway, eleme-2020-giao-dich-phan-4, alibaba-2019-thap-ky-database-phan-2, openai-2023-su-co-chatgpt-20-3, wix-2022-cache-cross-region, zerodha-2021-working-with-postgresql, railway-2026-su-co-cache-du-lieu-user, cloudflare-2026-dnssec-de-tld, soundcloud-2018-keeping-counts-in-sync, google-2021-microservice-dependency, canva-2026-session-revocations]
 ---
 # Cache và invalidation
 
@@ -43,6 +43,7 @@ Cache là cách rẻ nhất để một DB chịu được lượng đọc tăng
 
   Theo Pinterest, consistent hashing **không giải được hot key**. [[pinterest-2020-scale-cache]]
 - **2021 · Zerodha:** dùng **một Postgres khác làm hot cache** (`sql-jobber`): mỗi query tới DB 20 TB ghi kết quả thành một bảng riêng trong cache DB, lọc/sort sau đó chạy trên bảng này; cache tắt `fsync`/WAL/replication, có hàng chục triệu bảng mỗi ngày và **xoá tạo lại mỗi đêm** vì dữ liệu chỉ đổi theo ngày. Chọn cách này thay Redis vì khó lọc/sort hàng chục loại báo cáo và RAM tăng mãi. [[zerodha-2021-working-with-postgresql]]
+- **2021 · Google (InfoQ):** cache cục bộ có giới hạn ở mỗi vùng vừa giảm latency và tải DB, vừa **trả dữ liệu cũ khi backend hỏng** (xuống cấp nhẹ nhàng); nhưng service không được phụ thuộc vào cache mới phục vụ được. [[google-2021-microservice-dependency]]
 - **2022→2025 · Zalando:** Product Read API đặt cache Caffeine trước DynamoDB:
   - TTL 60 giây, 15 giây cuối là stale-while-refresh;
   - **consistent hash load balancing** theo product-id nên mỗi pod cache một phần catalogue, càng scale càng hit nhiều;
@@ -57,6 +58,7 @@ Cache là cách rẻ nhất để một DB chịu được lượng đọc tăng
 - **2026 · Airbnb:** cache chỉ để chống hot key: mỗi dispatcher đếm top-k key, key nóng thì phục vụ từ **LRU cục bộ TTL khoảng 3 giây** và **gộp request đang bay**, nên mỗi pod chỉ gửi khoảng một request cho mỗi hot key xuống storage. Không cần cache toàn cục. [[airbnb-2026-adaptive-traffic-kv-store]]
 - **2026 · Railway:** một thay đổi cấu hình CDN (bật Surrogate Keys) vô tình bật cache cho khoảng 0,05% domain đã tắt CDN; trong 52 phút, response GET không có header cache tường minh bị cache mặc định, nên **user có thể thấy trang của user khác**. Origin ghi `Cache-Control` thì an toàn. [[railway-2026-su-co-cache-du-lieu-user]]
 - **2026 · Cloudflare:** khi `.de` phát hành chữ ký DNSSEC sai, tỉ lệ trả lời đúng của 1.1.1.1 giữ được nhờ **serve stale** (RFC 8767): upstream lỗi thì tiếp tục trả bản ghi đã hết TTL. SERVFAIL tăng dần trong ba giờ theo nhịp cache hết hạn. [[cloudflare-2026-dnssec-de-tld]]
+- **2026 · Canva:** danh sách thu hồi session (12 giờ, hơn một triệu bản ghi) giữ trong bộ nhớ gateway. Bỏ nạp từ MySQL, chuyển sang **khối 30 phút trên S3**, mảng 16 byte đã sắp xếp (bộ nhớ giảm 87,5%); worker ghi bằng PUT có điều kiện, gateway cập nhật bằng GET có điều kiện. Không chọn Redis vì theo Canva chỉ dời vấn đề sang kho khác. [[canva-2026-session-revocations]]
 
 ## Các lựa chọn và đánh đổi
 | Lựa chọn | Ví dụ | Được | Mất |
@@ -79,7 +81,8 @@ Cache là cách rẻ nhất để một DB chịu được lượng đọc tăng
 6. **Cache trong process đụng GC**: cache lớn trên runtime có GC có thể là nguồn spike latency (Discord, Zalando). Xem [[doi-ngon-ngu-va-runtime]].
 7. **Đừng giải bài invalidation tức thời nếu không cần:** Monzo chỉ cần cắt tải khi quá tải, nên chấp nhận dữ liệu trễ vài giây là đủ. Dữ liệu chỉ đổi theo ngày thì xoá cả cache mỗi đêm là đủ (Zerodha 2021).
 8. **Lỗi cache tệ nhất là trả dữ liệu của người khác:** response cá nhân hoá phải tự khai `Cache-Control: private/no-store`, không dựa vào việc tầng phía trước "mặc định không cache" (Railway 2026).
-9. **Dữ liệu cũ có thể là chế độ suy giảm có chủ đích:** serve stale giữ dịch vụ khi nguồn lỗi (Cloudflare 2026). Xem [[load-shedding-va-backpressure]].
+9. **Dữ liệu cũ có thể là chế độ suy giảm có chủ đích:** serve stale giữ dịch vụ khi nguồn lỗi (Cloudflare 2026; cache cục bộ từng vùng theo Google 2021). Xem [[load-shedding-va-backpressure]].
+10. **Cache cục bộ lớn cần đường nạp và đường cập nhật riêng** khỏi database nguồn: object storage chia khối theo thời gian + GET có điều kiện là một cách rẻ; định dạng đặc (mảng đã sắp) đổi được cả bộ nhớ lẫn thời gian nạp (Canva 2026).
 
 ## Câu hỏi mở
 - Các nguồn đều dùng **lookaside** hoặc cache trong process. Chưa có nguồn nào kể kinh nghiệm write-through hay write-behind ở quy mô lớn (Dropbox write-back là cache đĩa, không phải cache dữ liệu ứng dụng).

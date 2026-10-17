@@ -1,7 +1,7 @@
 ---
 type: concept
 name: Deploy và release an toàn
-sources: [twitter-2013-tweets-per-second, grab-2016-rails-sang-go, discord-2020-go-sang-rust, github-2021-cai-thien-deploy, discord-2026-voice-outage, gocardless-2015-postgres-migration-khong-downtime, uber-2016-bai-hoc-2000-ky-su, airbnb-2020-test-pipeline-soa, monzo-2022-argo-rollouts, cloudflare-2025-outage-dashboard-api, gitlab-2019-hanh-trinh-cicd-kubernetes, mozilla-2019-su-co-add-ons-chung-chi, canva-2024-su-co-api-gateway, eleme-2020-giao-dich-phan-3, vitess-2022-cut-over-online-ddl, warpstream-2025-chiu-su-co-region, mozilla-2022-firefox-outage, neon-2025-aws-cni-outage, coinbase-2026-postmortem-thang-7, neon-2026-cai-thien-do-tin-cay, gocardless-2020-postgres-migration-rails, railway-2026-su-co-cache-du-lieu-user, triggerdev-2026-su-co-vercel-env]
+sources: [twitter-2013-tweets-per-second, grab-2016-rails-sang-go, discord-2020-go-sang-rust, github-2021-cai-thien-deploy, discord-2026-voice-outage, gocardless-2015-postgres-migration-khong-downtime, uber-2016-bai-hoc-2000-ky-su, airbnb-2020-test-pipeline-soa, monzo-2022-argo-rollouts, cloudflare-2025-outage-dashboard-api, gitlab-2019-hanh-trinh-cicd-kubernetes, mozilla-2019-su-co-add-ons-chung-chi, canva-2024-su-co-api-gateway, eleme-2020-giao-dich-phan-3, vitess-2022-cut-over-online-ddl, warpstream-2025-chiu-su-co-region, mozilla-2022-firefox-outage, neon-2025-aws-cni-outage, coinbase-2026-postmortem-thang-7, neon-2026-cai-thien-do-tin-cay, gocardless-2020-postgres-migration-rails, railway-2026-su-co-cache-du-lieu-user, triggerdev-2026-su-co-vercel-env, monzo-2022-deploy-100-lan-ngay, dream11-2022-oneclick-blue-green]
 ---
 # Deploy và release an toàn
 
@@ -23,6 +23,8 @@ Phần lớn sự cố bắt đầu bằng một thay đổi: code mới, cấu 
 - **2022 · Monzo:** hơn 2.100 service, hơn 100 deploy/ngày. **Rollback tự động** bằng Argo Rollouts dựa trên ngưỡng alert chung (lỗi RPC trên 20%, panic, lỗi DB); migration và tích hợp công cụ chiếm hơn 90% công sức. [[monzo-2022-argo-rollouts]]
 - **2022 · Vitess:** schema change trên MySQL qua bảng bóng; cut-over giới hạn thời gian chờ (đệm 10 giây, hết hạn thì query lỗi chứ không treo vô hạn) và tự quay lui khi lỗi. [[vitess-2022-cut-over-online-ddl]]
 - **2022 · Mozilla:** thay đổi gây sự cố không phải của Mozilla: GCP đổi mặc định HTTP/3 của load balancer mà không báo. Bài học: chọn cấu hình tường minh thay vì "default", và đưa tổ hợp phiên bản giao thức vào system test. [[mozilla-2022-firefox-outage]]
+- **2022 · Monzo:** ngân hàng mà quy trình thay đổi chỉ cần một review; engineer tăng 148 → 232 mà số deploy mỗi người tăng, sự cố giảm. Theo Monzo, mọi ma sát đều đẩy người ta gom thay đổi thành bản lớn; kiểm soát rủi ro nằm ở guardrail tự động và rollback tự động theo metric (đang làm), không ở người phê duyệt. [[monzo-2022-deploy-100-lan-ngay]]
+- **2022 · Dream11:** blue-green chuyển dần ở tầng DNS (Route53 weighted; mỗi service đã shard qua nhiều load balancer vì quota 1.000 EC2/LB). Làm ấm LB, green không nhỏ hơn blue, chuyển từng phần theo metric, dừng khi bất thường; **rollback muộn** bằng metadata lưu S3 để dựng lại blue. [[dream11-2022-oneclick-blue-green]]
 - **2024 · Canva:** canary chỉ đo tỷ lệ lỗi JS nên **mù với request treo**. Sau sự cố họ thêm sự kiện "tải trang xong" làm chỉ số canary, thêm một bậc rollout và timeout khi tải asset. [[canva-2024-su-co-api-gateway]]
 - **2025 · Cloudflare:** bản vá Tenant Service trong lúc sự cố làm sập API lần hai; theo Cloudflare, nếu service này đã dùng Argo Rollouts thì đợt sập đó đã tự rollback. [[cloudflare-2025-outage-dashboard-api]]
 - **2025 · WarpStream:** deploy tuần tự **từng AZ rồi từng region**, nên bản hỏng bị phát hiện trước khi lan; cụm đa region chỉ có một region được deploy tại một thời điểm. [[warpstream-2025-chiu-su-co-region]]
@@ -56,6 +58,8 @@ Phần lớn sự cố bắt đầu bằng một thay đổi: code mới, cấu 
 10. **Cấu hình edge/CDN có bán kính toàn cầu**: rollout theo shard trong nhiều giờ chứ không vài phút (Railway 2026).
 11. **Thử trên tổ chức test chỉ có giá trị khi dữ liệu test phủ các trường hợp biên của dữ liệu thật** (Trigger.dev 2026: không có biến Sensitive thì test vẫn qua).
 12. **Nâng cấp managed tự động là một deploy mình không kiểm soát**: cần cảnh báo trên chỉ số nội tại của dịch vụ đó để thấy sớm (Trigger.dev 2026, ClickHouse).
+13. **Ma sát trong quy trình đẩy engineer gom thay đổi thành bản lớn**; chuyển kiểm soát từ người phê duyệt sang guardrail tự động trong pipeline và công cụ (Monzo 2022: một review, hơn 100 deploy/ngày). Không đặt mục tiêu cho số deploy hay số rollback.
+14. **Blue-green cần chuẩn bị cả phía hạ tầng**: làm ấm load balancer, green không nhỏ hơn blue, lưu metadata để rollback muộn khi stack cũ đã bị hạ về 0 (Dream11 2022).
 
 ## Câu hỏi mở
 - Chưa có nguồn về deploy cho mobile/client, nơi không rollback được.

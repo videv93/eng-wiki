@@ -1,13 +1,13 @@
 ---
 type: "company"
 name: "Dream11"
-years: "2021–2021"
-sources: 1
+years: "2021–2022"
+sources: 2
 ---
 # Dream11
 
 ## Mạch tiến hoá
-Fantasy sports với hơn 100 triệu user, traffic dồn theo từng trận đấu nhanh hơn autoscaling phản ứng. Dream11 dự báo concurrency theo giờ, kiểm năng lực bằng game day, rồi scale chủ động theo bậc trước, trong và sau trận; theo bài chi phí hạ tầng giảm một nửa [[dream11-2021-scale-in-scale-out]].
+Fantasy sports với hơn 100 triệu user, traffic dồn theo từng trận đấu nhanh hơn autoscaling phản ứng. Dream11 dự báo concurrency theo giờ, kiểm năng lực bằng game day, rồi scale chủ động theo bậc trước, trong và sau trận; theo bài chi phí hạ tầng giảm một nửa [[dream11-2021-scale-in-scale-out]]. Trên cùng nền tảng dự đoán concurrency, OneClick (2022) tự động hoá deploy blue-green chuyển traffic dần, lấy khoá hạ tầng để không va với Scaler, và hạ stack cũ về 0 để tiết kiệm [[dream11-2022-oneclick-blue-green]].
 
 ## Timeline
 Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
@@ -15,7 +15,9 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 | Năm | Giai đoạn | Thay đổi | Nguồn |
 |---|---|---|---|
 | 2021 | 3. Quy mô lớn | Scale theo dự báo (XGBoost) và bậc sự kiện thay cho autoscaling; 5,5 triệu user đồng thời. | [[dream11-2021-scale-in-scale-out]] |
+| 2022 | 3. Quy mô lớn | OneClick: blue-green chuyển dần qua Route53 weighted, làm ấm LB, khoá giữa các automation, hạ blue về 0. | [[dream11-2022-oneclick-blue-green]] |
 
 ## Concept liên quan
 - [[chi-phi-ha-tang]]
+- [[deploy-va-release-an-toan]]
 - [[tu-dong-hoa-van-hanh]]

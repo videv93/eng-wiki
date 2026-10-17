@@ -554,6 +554,37 @@ for k, add, story in [
   " Upstash cũng mô tả lớp giám sát từ bên ngoài: mỗi replica một check, và sự cố chỉ đóng khi check bên ngoài xanh lại [[upstash-2026-uptime-monitoring]]."),
 ]:
     name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
+# Đợt 12 (2026-10-17)
+C.update({
+"paypal": ("PayPal", """Nguồn duy nhất của PayPal trong wiki là về tổ chức chứ không về kiến trúc: các team sản phẩm tự chủ cao, không có cơ quan trung tâm quy định quy trình. Từ cuối 2019 một nhóm tình nguyện liên phòng ban định nghĩa thế nào là sự cố, mức nghiêm trọng, phân loại, và lập cổng báo cáo chung tự đăng lên kênh Slack công khai để thấy mẫu lặp giữa các sự cố [[paypal-2021-incident-process]].""", [
+ (2019, "3. Quy mô lớn", "Quy trình sự cố chung cho các team tự chủ: định nghĩa sự cố và mức nghiêm trọng, cổng báo cáo, kênh Slack công khai.", "paypal-2021-incident-process")]),
+})
+for k, add, story in [
+ ("airbnb", [(2022, "3. Quy mô lớn", "Bot Slack quản lý sự cố cho hơn 1.000 microservice: ticket, kênh, page qua PagerDuty, timeline; Log4j page hơn 300 team.", "airbnb-2022-incident-management-slack")],
+  " Với hơn một nghìn microservice do hàng trăm team giữ, năm 2022 Airbnb gom quy trình sự cố vào một bot Slack; khi có Log4j, bot gọi hơn 300 team trong vài phút [[airbnb-2022-incident-management-slack]]."),
+ ("shopify", [(2018, "3. Quy mô lớn", "IMOC theo Incident Command System; bot Spy (ChatOps) gắn sự cố vào #war-room, chạy failover và khoá deploy từ chat.", "shopify-2018-chatops-incident")],
+  " Cùng năm 2018, Shopify mô tả vai IMOC (trực để điều phối, không để sửa) và bot Spy cho phép chạy thao tác giảm thiểu như failover data center ngay từ kênh sự cố [[shopify-2018-chatops-incident]]."),
+ ("monzo", [(2021, "3. Quy mô lớn", "On-call 3.0: bỏ tầng trực primary chung, alert định tuyến thẳng tới team sở hữu, thêm technical incident manager.", "monzo-2022-scaling-on-call"),
+            (2022, "3. Quy mô lớn", "Hơn 100 deploy/ngày, hơn 2.000 service: một review là deploy, guardrail tự động, service tier.", "monzo-2022-deploy-100-lan-ngay")],
+  " Cách tổ chức cũng đi theo kiến trúc nhiều service: từ đầu 2021 mỗi team tự trực cho service của mình trên nền tảng alert chung [[monzo-2022-scaling-on-call]], và năm 2022 Monzo (148 → 232 engineer) deploy hơn 100 lần mỗi ngày, kiểm soát rủi ro bằng guardrail thay vì người phê duyệt [[monzo-2022-deploy-100-lan-ngay]]."),
+ ("linkedin", [(2017, "3. Quy mô lớn", "Project STAR*: lịch trực app flagship (600+ engineer) sinh tự động từ commit, on-call tính vào đánh giá.", "linkedin-2018-project-star-on-call")],
+  " Ở phía vận hành, từ đầu 2017 LinkedIn tự động hoá lịch trực cho app flagship hơn 600 engineer và gắn on-call vào đánh giá năng lực [[linkedin-2018-project-star-on-call]]."),
+ ("dream11", [(2022, "3. Quy mô lớn", "OneClick: blue-green chuyển dần qua Route53 weighted, làm ấm LB, khoá giữa các automation, hạ blue về 0.", "dream11-2022-oneclick-blue-green")],
+  " Trên cùng nền tảng dự đoán concurrency, OneClick (2022) tự động hoá deploy blue-green chuyển traffic dần, lấy khoá hạ tầng để không va với Scaler, và hạ stack cũ về 0 để tiết kiệm [[dream11-2022-oneclick-blue-green]]."),
+ ("google", [(2021, "4. Điều chỉnh", "Bài InfoQ của một SRE Google: tăng trưởng không đồng đều, cô lập miền lỗi, lập SLO từ SLO các backend.", "google-2021-microservice-dependency")],
+  " Năm 2021, một SRE của Google viết về quản lý phụ thuộc giữa microservice (bằng ví dụ hư cấu): tăng trưởng không đồng đều giữa vùng, cô lập miền lỗi, và lập SLO từ SLO của mọi backend [[google-2021-microservice-dependency]]."),
+ ("tinder", [(2022, "3. Quy mô lớn", "TAG: gateway chung trên Spring Cloud Gateway thay nhiều gateway bên thứ ba; mỗi team dựng instance bằng cấu hình.", "tinder-2022-api-gateway")],
+  " Ở rìa hệ thống, năm 2022 hơn 500 microservice được gom sau TAG, một framework gateway chung thay cho các gateway bên thứ ba mỗi team một kiểu [[tinder-2022-api-gateway]]."),
+ ("walmart", [(2019, "2. Tăng trưởng", "Member Transaction History: lớp đọc đơn hàng chia truy vấn cho Cosmos DB, Azure Search, Databricks.", "walmart-2019-member-transaction-history")],
+  " Cũng năm 2019, lớp đọc lịch sử đơn hàng (MTH) chọn mỗi hình dạng truy vấn một kho trên Azure [[walmart-2019-member-transaction-history]]."),
+ ("trivago", [(2018, "2. Tăng trưởng", "Tách ứng dụng PHP kéo metric CDN thành các exporter Go cho Prometheus (đề tài luận văn).", "trivago-2018-tach-monitoring-monolith")],
+  " Một ví dụ nhỏ hơn từ 2018: công cụ monitoring CDN viết bằng PHP được tách thành các exporter Go cho Prometheus [[trivago-2018-tach-monitoring-monolith]]."),
+ ("canva", [(2026, "3. Quy mô lớn", "Thu hồi session: bỏ nạp từ MySQL khi deploy, khối 30 phút trên S3, mảng 16 byte, PUT/GET có điều kiện.", "canva-2026-session-revocations")],
+  " Cũng năm 2026, danh sách thu hồi session ở gateway được chuyển từ MySQL sang S3 vì mỗi lần deploy hàng trăm pod cùng nạp hơn một triệu bản ghi [[canva-2026-session-revocations]]."),
+ ("warpstream", [(2026, "4. Điều chỉnh", "Orbit Auto Migration: proxy chuyển tiếp produce về cụm Kafka cũ, cutover từng topic bằng máy trạng thái và lease.", "warpstream-2026-orbit-kafka-migration")],
+  " Năm 2026 WarpStream mô tả cách chuyển producer từ Kafka sang không downtime: Agent làm proxy về cụm cũ, rồi cutover từng topic trong vài giây (bài nhà cung cấp) [[warpstream-2026-orbit-kafka-migration]]."),
+]:
+    name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
 for slug, (name, story, rows) in C.items():
     p = W / "companies" / f"{slug}.md"
     srcs = sorted({r[3] for r in rows}); assert all(s in src for s in srcs), slug

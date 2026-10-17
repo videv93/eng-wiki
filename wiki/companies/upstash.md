@@ -26,3 +26,4 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[scale-doc-truoc]]
 - [[su-co-va-postmortem]]
 - [[tu-dong-hoa-van-hanh]]
+- [[xu-ly-su-co-va-on-call]]

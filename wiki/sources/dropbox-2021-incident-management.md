@@ -8,7 +8,7 @@ assessed_by: wiki
 roadmap: "3. Vận hành & độ tin cậy"
 url: "https://dropbox.tech/infrastructure/lessons-learned-in-incident-management"
 tags: "Incident management, SEV, SLA, On-call, PagerDuty, Monitoring, Risk assessment"
-concepts: ["su-co-va-postmortem", "tu-dong-hoa-van-hanh"]
+concepts: ["su-co-va-postmortem", "tu-dong-hoa-van-hanh", "xu-ly-su-co-va-on-call"]
 fulltext: true
 ---
 # Lessons learned in incident management
@@ -41,4 +41,5 @@ fulltext: true
 
 ## Liên quan
 - [[dropbox-2016-magic-pocket]]
-- [[su-co-va-postmortem]] · [[tu-dong-hoa-van-hanh]]
+- [[airbnb-2022-incident-management-slack]] · [[shopify-2018-chatops-incident]]
+- [[su-co-va-postmortem]] · [[tu-dong-hoa-van-hanh]] · [[xu-ly-su-co-va-on-call]]

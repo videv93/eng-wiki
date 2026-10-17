@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "3. Vận hành & độ tin cậy"
 url: "https://medium.com/booking-com-infrastructure/incidents-fixes-and-the-day-after-c5d9aeae28c3"
 tags: "Incident response, Escalation, Incident Leader, Postmortem, Blameless"
-concepts: ["su-co-va-postmortem"]
+concepts: ["su-co-va-postmortem", "xu-ly-su-co-va-on-call"]
 fulltext: true
 ---
 # Incidents, fixes, and the day after
@@ -32,5 +32,5 @@ fulltext: true
 - Tách người chỉ huy, người liên lạc và người sửa là mẫu chung (so với IMOC/TLOC/BMOC của Dropbox).
 
 ## Liên quan
-- [[booking-2014-crash-safe-replication]] · [[dropbox-2021-incident-management]]
-- [[su-co-va-postmortem]]
+- [[booking-2014-crash-safe-replication]] · [[dropbox-2021-incident-management]] · [[shopify-2018-chatops-incident]]
+- [[su-co-va-postmortem]] · [[xu-ly-su-co-va-on-call]]

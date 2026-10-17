@@ -4,7 +4,7 @@ name: Lộ trình từ đơn giản đến phức tạp
 ---
 # Lộ trình: hệ thống tiến hoá từ đơn giản đến phức tạp
 
-Tổng hợp từ 221 nguồn (đã đọc toàn văn) của 81 công ty, 1999–2026. Các giai đoạn dưới đây không phải đường bắt buộc: nhiều công ty dừng lại, đi tắt hoặc quay ngược.
+Tổng hợp từ 234 nguồn (đã đọc toàn văn) của 82 công ty, 1999–2026. Các giai đoạn dưới đây không phải đường bắt buộc: nhiều công ty dừng lại, đi tắt hoặc quay ngược.
 
 ## Giai đoạn 1: Khởi đầu đơn giản
 Một app, một database quan hệ, công nghệ quen thuộc. Mục tiêu là đội nhỏ vận hành được.
@@ -38,6 +38,7 @@ Một app, một database quan hệ, công nghệ quen thuộc. Mục tiêu là 
 - Khi cầu vượt cung: rate limit, cắt tải, giảm chất lượng có kiểm soát, worker tự lùi: [[load-shedding-va-backpressure]]
 - Để máy tự phát hiện và tự sửa (failover, health check, operator, tự sửa fleet), và giới hạn quyền của nó: [[tu-dong-hoa-van-hanh]]
 - Sự cố lớn thường là tổ hợp thay đổi nhỏ + bộ khuếch đại + giới hạn ẩn, và hay là lý do của thay đổi kiến trúc: [[su-co-va-postmortem]]
+- Hàng trăm service, hàng trăm người: ai được gọi, ai chỉ huy, lịch trực sinh tự động, ChatOps: [[xu-ly-su-co-va-on-call]]
 - Hoá đơn hạ tầng thành một trục scale riêng; tự xây hay thuê: [[chi-phi-ha-tang]]
 
 ## Giai đoạn 4: Điều chỉnh, sửa chính những gì đã làm
@@ -70,7 +71,8 @@ Một app, một database quan hệ, công nghệ quen thuộc. Mục tiêu là 
 14. **Trạng thái kẹt sau khi lỗi đã hết:** kết nối hay pool bắt lấy trạng thái xấu trong lúc bất ổn và giữ nó sau khi gốc đã lành: Railway 2026 (kết nối storage trên mạng quản trị, tunnel sai địa chỉ), Inngest 2026 (PgBouncer hồi sau DB 10 phút), Neon 2025 (IP trong cooldown). Phục hồi cần một bước khẳng định lại trạng thái. [[railway-2026-su-co-us-east]] [[inngest-2026-su-co-thang-9]] [[neon-2025-aws-cni-outage]]
 15. **Dự phòng không chạy thường xuyên thì mục:** Cloudflare rút Workers KV về một nhà cung cấp để bớt phức tạp, khi nhà cung cấp đó sập thì hạ tầng và code của backend thứ hai đã không bật lại được; GoCardless có failover tự động chạy tốt hai năm rồi không promote được. Ngược lại, Algolia giữ đường DNS dự phòng ngay trong client. [[cloudflare-2025-workers-kv-thiet-ke-lai]] [[gocardless-2017-incident-postgres]] [[algolia-2015-dns-fallback]]
 16. **Năng lực dự phòng phải nằm sẵn, không đợi scale:** Yelp từng "làm chảy" region khoẻ khi failover nên mọi service luôn chạy đủ container cho 2 lần traffic; Atlassian coi headroom theo broker nóng nhất là tính năng độ tin cậy; Redpanda chừa sẵn dung lượng đĩa thu hồi được. Scale lúc khẩn cấp vừa chậm vừa có thể hỏng. [[yelp-2021-failover-strategy]] [[atlassian-2026-streamhub-kinesis-sang-kafka]] [[redpanda-2025-su-co-gcp]]
-17. **Các bên cùng thao tác trên một hệ va vào nhau:** hai operator cùng rút máy, hoặc operator làm việc khác giữa lúc automation rolling reboot, làm Kafka thiếu replica (Twitter 2023, sửa bằng một trọng tài chung); Yelp tắt self-healing khi migrate Kafka; Karpenter evict pod lúc Flink đang tự rescale (Zalando). An toàn đến từ một nơi biết mọi thao tác đang diễn ra, không từ kỷ luật của từng bên. [[twitter-2023-constraint-management]] [[yelp-2022-kafka-on-paasta-phan-2]] [[zalando-2026-chuyen-sang-flink]]
+17. **Các bên cùng thao tác trên một hệ va vào nhau:** hai operator cùng rút máy, hoặc operator làm việc khác giữa lúc automation rolling reboot, làm Kafka thiếu replica (Twitter 2023, sửa bằng một trọng tài chung); Yelp tắt self-healing khi migrate Kafka; Karpenter evict pod lúc Flink đang tự rescale (Zalando); công cụ deploy lấy khoá hạ tầng để không va với autoscaler (Dream11 2022). An toàn đến từ một nơi biết mọi thao tác đang diễn ra, không từ kỷ luật của từng bên. [[twitter-2023-constraint-management]] [[yelp-2022-kafka-on-paasta-phan-2]] [[zalando-2026-chuyen-sang-flink]] [[dream11-2022-oneclick-blue-green]]
+18. **Trao quyền cho team, giữ guardrail ở nền tảng:** Monzo cho deploy chỉ với một review nhưng pipeline chặn thao tác sai và phát sẵn metric, alert (2022), và để mỗi team tự trực trên nền tảng định tuyến alert chung (2021); Tinder để mỗi team dựng gateway riêng bằng cấu hình trên một framework chung giữ session và auth (2022). Khi số team tăng, phần chung chuyển từ người duyệt sang công cụ. [[monzo-2022-deploy-100-lan-ngay]] [[monzo-2022-scaling-on-call]] [[tinder-2022-api-gateway]]
 
 ## Các phản ví dụ nên đọc sớm
 - LinkedIn: monolith API 400+ kỹ sư, cô lập lỗi bằng nhiều cụm chứ không bằng microservices. [[linkedin-2017-multi-cluster-monolith]]
@@ -102,6 +104,8 @@ Một app, một database quan hệ, công nghệ quen thuộc. Mục tiêu là 
 20. Failover của một cụm (tổng hợp ở [[failover-va-replica]]): [[meta-2014-mysql-gtid]] (GTID làm promote tự động được) → [[gocardless-2017-incident-postgres]] (automation không promote) → [[vitess-2022-vtorc]] (orchestrator dùng shard lock) → [[upstash-2026-redis-khi-mat-az]] (từ chối promote bản thiếu) → [[vitess-2026-emergency-reparent]] (không chờ bản không thể thắng, split-brain do người chọn)
 21. Cache khi hỏng (tổng hợp ở [[cache-va-invalidation]]): [[railway-2026-su-co-cache-du-lieu-user]] (cache nhầm, lộ dữ liệu giữa user) → [[cloudflare-2026-dnssec-de-tld]] (serve stale cứu khi nguồn lỗi) → [[zerodha-2021-working-with-postgresql]] (Postgres làm hot cache, xoá mỗi đêm)
 22. Bỏ hay giữ failover chéo region: [[capitalone-2021-dynamodb-resiliency]] (đổi sang active-active để khỏi failover) ↔ [[render-2024-ha-postgresql]] (giữ single-primary, failover nhanh và chạy thường xuyên)
-23. Quy trình xử lý sự cố khi tổ chức lớn lên: [[booking-2017-incidents-day-after]] (escalations are cheap) → [[dropbox-2021-incident-management]] (ngân sách 21 phút, tự khai báo SEV, luật 20 phút) → [[upstash-2026-uptime-monitoring]] (giám sát từ phía khách, định nghĩa "xong")
+23. Quy trình xử lý sự cố khi tổ chức lớn lên (tổng hợp ở [[xu-ly-su-co-va-on-call]]): [[booking-2017-incidents-day-after]] (escalations are cheap) → [[shopify-2018-chatops-incident]] (IMOC, ChatOps) → [[linkedin-2018-project-star-on-call]] (lịch trực tự động) → [[monzo-2022-scaling-on-call]] (team tự trực) → [[dropbox-2021-incident-management]] (ngân sách 21 phút, tự khai báo SEV, luật 20 phút) → [[upstash-2026-uptime-monitoring]] (giám sát từ phía khách, định nghĩa "xong")
 24. Fan-out khi ghi hay khi đọc: [[soundcloud-2014-roshi]] (fan-in on read, dữ liệu vừa RAM) ↔ [[pinterest-2018-kien-truc-feed]]
 25. Chuyển hệ có trạng thái gắn với nơi chạy: [[coinbase-2026-temporal-cloud]] (workflow Temporal: drain and switch hoặc dual workers) ↔ [[line-2026-flava-dbaas]] (database: dump, replication hay CDC)
+26. Tải do chính hệ thống tạo ra: [[canva-2026-session-revocations]] (mỗi lần deploy hàng trăm pod cùng nạp cache từ MySQL) ↔ [[gitlab-2019-tyranny-of-the-clock]] (job định kỳ cùng chạy đầu phút)
+27. Migration bằng proxy ở giữa: [[warpstream-2026-orbit-kafka-migration]] (producer trỏ sang hệ mới trước, cutover từng topic) ↔ [[coinbase-2026-temporal-cloud]] (drain and switch)
