@@ -10,3 +10,9 @@ LLM Wiki theo kiểu Karpathy cho dataset engineering blog. Pilot: 29 bài chọ
 - Bài mới từ "Roadmap đọc": thêm `url → slug` vào `tools/mapping.json` (`url_slug`) rồi `crawl.py --sheet "Roadmap đọc" --mapped`.
 - Trang company sinh bằng `python3 tools/build_companies.py`; index + lint bằng `python3 tools/build_index.py`.
 - Làm tiếp từ session trước: xem `HANDOFF.md`.
+
+## License
+
+Mã nguồn (`tools/`), nội dung wiki (`wiki/`) và tài liệu của repo: [MIT](LICENSE).
+
+**Ngoại lệ:** `raw/` chứa nội dung trích/crawl từ engineering blog của các công ty; bản quyền thuộc tác giả gốc, **không** nằm trong phạm vi MIT. Link bài gốc ghi trong frontmatter `url` của từng trang `wiki/sources/`.
