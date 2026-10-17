@@ -1,0 +1,86 @@
+---
+type: concept
+name: Hot partition và thundering herd
+sources: [twitter-2013-tweets-per-second, instagram-2015-multi-datacenter, discord-2017-billions-messages, discord-2017-elixir-5m-users, segment-2018-goodbye-microservices, slack-2020-vitess, grab-2022-orders-oltp-olap, discord-2023-trillions-messages, figma-2024-horizontal-sharding, segment-2017-dynamodb-trieu-do, figma-2017-rate-limiting, grab-2019-bulkhead-fallback, shopify-2026-redis-sang-mysql, uber-2026-m3db-subcluster, discord-2026-voice-outage, linkedin-2017-multi-cluster-monolith, pinterest-2018-kien-truc-feed, hotstar-2019-traffic-song-than, atlassian-2019-multi-region-latency-thap, tinder-2019-geosharding, pinterest-2020-scale-cache, wix-2021-3-cach-migrate-db, cloudflare-2025-outage-dashboard-api, etsy-2026-sharding-sang-vitess, tinder-2019-geosharding-kien-truc, tinder-2019-geosharding-consistency, zalando-2025-event-driven-sang-api, monzo-2023-giam-tai-khi-spike, alibaba-2019-thap-ky-tien-hoa-database, canva-2024-su-co-api-gateway, airbnb-2026-adaptive-traffic-kv-store, inngest-2026-migrate-foundationdb, alibaba-2019-thap-ky-database-phan-2, inngest-2026-foundationdb-phan-1, openai-2021-kubernetes-7500-node, cloudflare-2026-500-tbps-16-nam, walmart-2017-scale-cassandra, canva-2026-worker-backpressure, inngest-2026-su-co-thang-9, salesforce-2026-load-shedding-tier-0, medium-2015-hotspot-dynamodb, gojek-2022-geo-search-10x]
+---
+# Hot partition và thundering herd
+
+## Bài toán
+Chia dữ liệu và tải ra nhiều máy chỉ hiệu quả khi tải **chia đều**. Thực tế tải lệch: một khách hàng khổng lồ, một kênh có @everyone, một bài của người nổi tiếng. Có hai dạng hay gặp:
+- **Hot partition / hot spot:** một phần dữ liệu (shard, partition, key) nhận phần lớn tải. Một node chậm có thể kéo cả cụm chậm theo.
+- **Thundering herd / retry storm:** rất nhiều client cùng lao vào một tài nguyên cùng lúc, ví dụ khi cache miss, khi service chậm và client retry, hoặc khi hàng loạt kết nối lại sau sự cố.
+
+## Diễn tiến theo thời gian
+- **2010→2013 · Twitter:** tweet lưu trên MySQL **shard theo thời gian**, một master, nên mọi lượt ghi mới dồn vào DB mới nhất và tạo hot spot đọc/ghi. Họ chuyển sang hash tweet (Gizzard/T-Bird). Khi mới tách service, client retry dồn dập vào service chậm gây thundering herd. Họ chặn bằng thư viện RPC chung Finagle có back-pressure và failover. [[twitter-2013-tweets-per-second]]
+- **2012→2013 · Alibaba:** Double 11 năm 2012 làm DB tồn kho quá tải và bán vượt tồn kho hàng loạt. Gốc là **hot row**: nhiều người cùng trừ tồn kho một sản phẩm, tức là cùng update một dòng dưới row lock. Năm 2013 kernel AliSQL được vá để biến tranh chấp hỗn loạn thành hàng đợi có thứ tự. [[alibaba-2019-thap-ky-tien-hoa-database]]
+- **2015 · Instagram:** sau khi chuyển sang invalidate cache theo vùng, mỗi like xoá counter khỏi cache, và với bài của người nổi tiếng thì hàng loạt web server cùng miss rồi cùng query DB. Giải pháp: **memcache lease** (chỉ một server được đi DB, server khác nhận giá trị cũ hoặc chờ) + denormalize counter. [[instagram-2015-multi-datacenter]]
+- **2015 · Medium:** DynamoDB chia capacity của bảng cho số partition mà không cho biết số partition (1.400 WCU trên 28 partition chỉ còn 50 mỗi partition), nên biểu đồ tổng dư capacity mà vẫn có đỉnh 150.000 request bị throttle. Họ tự ghi access log qua ELK để thấy top key (một key lên 400 lần trên bảng `postChunk`). [[medium-2015-hotspot-dynamodb]]
+- **2016–2017 · Segment:** DynamoDB bị throttle dù đã cấp dư, vì tiền capacity quyết định *số partition* chứ không phải tổng throughput. Hạ capacity để cố tình gây throttle rồi log key: thủ phạm là khách hàng test tự động gửi hàng trăm nghìn event cho cùng `userId = "user_id"`. Chặn key xấu, hạ capacity 4 lần; hướng lâu dài là partition từ Kafka phía trên. [[segment-2017-dynamodb-trieu-do]]
+- **2016→2020 · Slack:** shard theo workspace làm các khách doanh nghiệp lớn thành **hot spot**, trong khi phần lớn fleet bị cấp dư. Vitess cho phép đổi khoá shard (ví dụ theo channel) và tách keyspace nóng. [[slack-2020-vitess]]
+- **2016→2017 · Alibaba:** hot key trên cache (một key chỉ ở một máy) giải bằng băm key nóng ra cả cụm; cold start lúc 00:00 Double 11 giải bằng làm ấm trước. [[alibaba-2019-thap-ky-database-phan-2]]
+- **2017 · Discord (DB):** partition Cassandra theo `(channel, bucket 10 ngày)` để giới hạn kích thước partition dưới 100MB. Một kênh bị xoá hàng triệu tin tạo ra partition đầy tombstone, gây GC stop-the-world 10 giây cho cả node. [[discord-2017-billions-messages]]
+- **2017 · Discord (runtime):** khi lookup nhanh hơn, gần 5 triệu session "giẫm đạp" 10 process registry; timeout + retry chồng chất làm OOM cả VM. Giải pháp: **semaphore** để từ chối sớm. Discord cố ý không dùng circuit breaker. [[discord-2017-elixir-5m-users]]
+- **2017 · Figma:** rate limiter kiểu sliding window counter (60 counter nhỏ trong một Redis hash, `INCR` nguyên tử) chặn được đợt spam đầu tiên; chuyển từ trả 429 sang shadow ban vì kẻ tấn công dựa vào 429 để biết mà tạo tài khoản mới. [[figma-2017-rate-limiting]]
+- **2017 · LinkedIn:** một endpoint hỏng hoặc service phía dưới chậm kéo chậm cả monolith API (gọi gần 300 service phía dưới); tách thành cụm theo vertical giảm fan-out trung bình còn 35%. [[linkedin-2017-multi-cluster-monolith]]
+- **2017 · Walmart:** quan hệ cha-con trên Cassandra với cha làm partition key tạo hot spot (cha một triệu con); thêm **shard key nhân tạo** (tối đa 1.000 con, partition dưới khoảng 10 MB), được luôn phân trang. [[walmart-2017-scale-cassandra]]
+- **2018 · Segment:** retry của một destination lỗi ngập hàng đợi chung, gây head-of-line blocking cho mọi destination. Đây là lý do ban đầu để tách mỗi destination một queue. [[segment-2018-goodbye-microservices]]
+- **2018 · Pinterest:** Scorpion (xếp hạng ML) chặn thundering herd khi cache miss bằng đồng bộ ở mức object; shard để cache hit trên 90%. [[pinterest-2018-kien-truc-feed]]
+- **2018→2021 · OpenAI:** ở cụm Kubernetes lớn, mọi thứ tăng theo số node thành bão vào control plane: agent giám sát trên mọi node poll API server (hơn 500 MB/s đọc từ etcd ở khoảng 1.000 node); WATCH Endpoints tăng theo **N²** (có lúc hơn 1 GB/s) tới khi có EndpointSlices; thêm hàng trăm node cùng lúc làm quá tải API server. [[openai-2021-kubernetes-7500-node]]
+- **2019 · Grab:** bulkhead bằng `MaxConcurrentRequests` của Hystrix, đặt **mỗi thao tác/API một tên circuit**; fallback khi retry vô ích (trả rỗng, giá trị mặc định, cache với thời hạn dài hơn khi lỗi, backup service độc lập). [[grab-2019-bulkhead-fallback]]
+- **2019 · Disney Hotstar:** traffic "sóng thần" khi đội Ấn Độ ra sân: scale-up mất ~4 phút, tức "lỡ 2 triệu người", nên buffer +2 triệu user hoặc +30% traffic trong sự kiện live. [[hotstar-2019-traffic-song-than]]
+- **2019 · Atlassian:** Guava cache không chặn các request đồng thời khi miss (5 caller thì 5 lời gọi xuống store); chuyển sang Caffeine (refresh nền, gộp request trùng) thì p99 cải thiện rõ. [[atlassian-2019-multi-region-latency-thap]]
+- **2019 · Tinder:** chia lưới đều theo kinh/vĩ độ tạo hot shard (ô ngoài biển rỗng, châu Âu đông). Họ cân shard theo **load score** bằng cách tối thiểu độ lệch chuẩn trên đường Hilbert (S2). [[tinder-2019-geosharding]]
+- **2019 · Tinder (múi giờ):** shard theo địa lý nên giờ cao điểm lệch nhau, RPS giữa các shard chênh hơn 10 lần. Xếp tay là bài toán NP-hard, nên họ **rải ngẫu nhiên** primary/replica lên host và chỉnh số replica tới khi đủ đều. Retry ghi index dùng exponential backoff có jitter. [[tinder-2019-geosharding-kien-truc]] [[tinder-2019-geosharding-consistency]]
+- **2020 · Pinterest:** consistent hashing chia đều key nhưng theo Pinterest **không giải được hot key**: lượng request bất thường cho vài key vẫn tạo shard nóng. [[pinterest-2020-scale-cache]]
+- **2021 · Wix:** partition key là chatroom id, mà các phòng không đều về traffic lẫn dung lượng, nên tạo hot spot và có node Cassandra crash. [[wix-2021-3-cach-migrate-db]]
+- **2022 · Grab:** dựa vào **adaptive capacity** của DynamoDB, vốn tự dồn sức chứa cho partition nóng và cô lập item hay truy cập. [[grab-2022-orders-oltp-olap]]
+- **2022–2023 · Discord:** hot partition trên Cassandra (quorum read) làm latency lan ra cả cụm. Giải pháp không nằm ở DB mà ở tầng trên: **data service gộp request** (request coalescing) và route theo `channel_id` bằng consistent hash. Discord nói rõ: đổi sang ScyllaDB thì hot partition vẫn có thể xảy ra. [[discord-2023-trillions-messages]]
+- **2022→2025 · Zalando:** PRAPI dùng **consistent hash load balancing** theo product-id để cache cục bộ hiệu quả; thêm **bounded load** (mỗi pod tối đa 2 lần trung bình, vượt thì tràn sang pod kế) để sản phẩm hot không đè sập một pod; mỗi pod 100 vị trí cố định trên vòng hash nên scale chỉ mất 1/N cache. [[zalando-2025-event-driven-sang-api]]
+- **2022 · Gojek:** hệ gọi dịch vụ tìm tài xế **retry cố định mỗi 15 giây**, lúc cao điểm kéo sập toàn hệ khoảng một giờ. Sau đó chia query geo thành vùng nhỏ để trộn vùng nóng với vùng nguội khi chia shard, và dùng best-effort timeout để node chậm không kéo cả request. [[gojek-2022-geo-search-10x]]
+- **2023–2024 · Figma:** khoá shard là auto-increment hoặc ID tiền tố thời gian, nên nếu chia theo khoảng sẽ dồn dữ liệu mới vào một shard. Họ **hash khoá shard** để chia đều, chấp nhận range scan kém đi. [[figma-2024-horizontal-sharding]]
+- **2023 · Monzo:** "stampeding herd" khi hàng triệu người mở app cùng lúc (ngày lương, push). Đo thấy khoảng 70% GET trùng response trong 24 giờ; bỏ ý tưởng changes API (bản chất là cache invalidation), chuyển sang **load shedding có điều kiện** ở edge: ETag mang thời điểm tính và header nguyên nhân request, trả 304. Cắt được gần 50% GET với độ chính xác khoảng 90%, chạy shadow mode trước. [[monzo-2023-giam-tai-khi-spike]]
+- **2024 · Canva:** mặt trái của **gộp request**: Cloudflare gộp request cho một file JS bị mạng làm chậm 20 phút, giữ hơn 270.000 request rồi thả cùng lúc, tạo **1,5 triệu req/s** (gấp 3 đỉnh thường) lên API Gateway. Task mới vừa lên đã bị đè chết; phải chặn ở CDN rồi mở dần theo vùng. [[canva-2024-su-co-api-gateway]]
+- **2024→2026 · Inngest:** queue trên Valkey: **một tenant làm hết RAM là cả cụm sập**, và đơn luồng nên không bảo đảm công bằng giữa tenant. Khoảng 2 năm vá (key queue v1/v2, Constraint API) đều vướng cùng một gốc, dẫn tới quyết định đổi DB. [[inngest-2026-foundationdb-phan-1]]
+- **2025 · Shopify:** giữ hàng tồn kho bằng `SELECT ... FOR UPDATE SKIP LOCKED` (mỗi đơn vị hàng một hàng, pool tối đa 1.000) để không tranh chấp khoá trên một hàng; khi pool cạn chỉ **một** transaction được bổ sung, còn lại chờ, tránh thundering herd. Nút thắt thật là connection bị các phần khác của checkout giữ quá lâu. [[shopify-2026-redis-sang-mysql]]
+- **2025 · Cloudflare:** bug `useEffect` ở dashboard gọi API nhiều lần mỗi lần render (kèm retry) làm quá tải Tenant Service; restart tạo thundering herd vì mọi dashboard cùng xác thực lại. Sửa bằng hotfix, **jitter cho retry**, và đánh dấu request là retry hay request mới. [[cloudflare-2025-outage-dashboard-api]]
+- **2025 · Cloudflare:** DDoS 31,4 Tbps trong 35 giây được hấp thụ phân tán: mỗi server tự nhận diện và bỏ gói ở NIC (XDP), không gom về trung tâm lọc. [[cloudflare-2026-500-tbps-16-nam]]
+- **2026 · Uber:** rải shard tự do trong M3DB làm mỗi node chia sẻ dữ liệu với gần cả cụm. Chia thành subcluster để giới hạn phạm vi; thêm subcluster mới bằng thuật toán tham lam chọn shard để tránh skew (hot spot) trong subcluster nhường shard. [[uber-2026-m3db-subcluster]]
+- **2026 · Discord:** 17% session chết cùng lúc kéo theo: bão kết nối lại; rate limit tạo session chưa chỉnh lại sau khi lên Kubernetes; supervisor đơn luồng trên đường tạo kết nối HTTPS bị tắc khiến instance rơi khỏi hash ring. Khôi phục cũng gây thundering herd (cold start). Theo Discord, đây là bài toán **tăng cung hay giảm cầu**. [[discord-2026-voice-outage]]
+- **2026 · Etsy:** scatter query qua 1.000 shard làm một query từ 2s xuống 20ms, nhưng **mặc định bị tắt** để tránh vô tình bắn query đắt tới mọi shard. [[etsy-2026-sharding-sang-vitess]]
+- **2026 · Airbnb:** quota QPS theo caller không thấy được **hot key** (nhiều caller, mỗi người trong quota, cùng đè một shard). Kho KV Mussel thêm ba lớp: tính phí theo **request unit** (byte, latency), **load shedding theo mức quan trọng** (tỷ lệ p95 dài/ngắn hạn, hàng đợi CoDel), và **phát hiện hot key** (top-k Space-Saving) với cache cục bộ 3 giây cộng gộp request. Diễn tập DDoS khoảng một triệu QPS mà backend gần như không nhận thấy. [[airbnb-2026-adaptive-traffic-kv-store]]
+- **2026 · Inngest:** queue multi-tenant trên FoundationDB: nhiều executor cùng lấy việc thì account nhiều function sẽ chiếm hết. Họ dùng **weighted scan** theo cây account → function → key, cộng sequential scan để việc cũ không bị bỏ đói. Kết quả là công bằng theo xác suất. [[inngest-2026-migrate-foundationdb]]
+- **2026 · Canva:** worker queue "tham lam" tiếp tục kéo message tốc độ tối đa khi dependency lỗi, đổ dầu vào lửa; circuit breaker mở lại đột ngột cũng dồn tải. Worker Backpressure cho mỗi worker tự lùi và tự hồi dần theo tỉ lệ lỗi. [[canva-2026-worker-backpressure]]
+- **2026 · Inngest:** retry xoá cùng một account xếp hàng sau khoá của lần đầu, mỗi retry giữ một slot PgBouncer; client connection lên khoảng 14 lần bình thường và pool dùng chung cạn cho mọi service. [[inngest-2026-su-co-thang-9]]
+- **2026 · Salesforce:** ở dịch vụ định danh dùng chung, identity chậm làm upstream retry, retry thêm tải: lỗi dây chuyền. Họ dùng queue time làm tín hiệu sớm để cắt tải trước khi retry khuếch đại, và quota toàn cục để một tenant không thành noisy neighbor. [[salesforce-2026-load-shedding-tier-0]]
+
+## Các lựa chọn và đánh đổi
+| Kỹ thuật | Chống cái gì | Ví dụ | Cái giá |
+|---|---|---|---|
+| Hash khoá thay vì khoảng/thời gian | Hot spot do dữ liệu mới dồn một chỗ | Twitter T-Bird, Figma | Mất range scan hiệu quả |
+| Đổi khoá shard (chi tiết hơn) | Khách hàng lớn chiếm một shard | Slack (workspace → channel) | Migration nhiều năm |
+| Giới hạn kích thước partition | Partition phình vô hạn | Discord bucket thời gian | Đọc nhiều partition cho kênh ít hoạt động |
+| Request coalescing | Nhiều người đọc cùng một hàng | Discord data service | Thêm một tầng service |
+| Lease / single-flight cho cache | Thundering herd khi cache miss | Instagram memcache lease | Có thể trả giá trị cũ |
+| Semaphore / back-pressure | Retry storm, giẫm đạp | Discord Semaphore, Twitter Finagle | Từ chối bớt request |
+| Hàng đợi riêng cho từng đích | Một đích lỗi chặn tất cả | Segment (trước khi gộp) | Chi phí vận hành nhân lên |
+| DB tự xử lý (adaptive capacity) | Hot key | Grab DynamoDB | Phụ thuộc nhà cung cấp |
+
+## Quy tắc rút ra
+1. **Khoá chia dữ liệu phải chia đều cả tải chứ không chỉ dung lượng.** Khoá theo thời gian và khoá theo khách hàng là hai bẫy lặp lại (Twitter, Slack, Figma).
+2. **ID tốt cho sắp xếp có thể xấu cho chia shard.** Snowflake sắp được theo thời gian ([[sinh-id-phan-tan]]) nhưng Figma phải hash nó trước khi route.
+3. **Bảo vệ DB từ tầng phía trên** (coalescing, lease, semaphore) bền hơn là chỉ thay DB (Discord 2023).
+4. **Retry phải có giới hạn.** Ở ba bối cảnh khác nhau (Twitter, Discord, Segment), retry không kiểm soát biến một sự cố nhỏ thành sự cố lớn.
+5. Làm một đường nóng nhanh hơn có thể đẩy điểm nghẽn sang chỗ khác: tốc độ chậm trước đó vô tình là back-pressure (Discord 2017).
+6. **Hot key có thể do khách hàng dùng sai** (Segment: `userId = "user_id"`). Cần cách *quan sát* key nóng, và quyền chặn chúng.
+7. **Rate limit và giới hạn đồng thời phải chỉnh lại khi topology đổi** (Discord 2026: nhiều pod hơn làm giới hạn theo host thành lỏng hơn).
+8. **Khi quá tải chỉ có hai đòn: tăng cung hoặc giảm cầu** (Discord 2026). Lúc khôi phục, giảm cầu trước (rate limit), rồi mới tăng cung, để không tự tạo thundering herd khi khởi động lạnh.
+9. **Bug ở client có thể DDoS chính backend của mình**: retry cần jitter và cần đánh dấu là retry để phân biệt với request mới khi điều tra (Cloudflare 2025).
+10. **Cache cần cơ chế single-flight** (chặn miss đồng thời): memcache lease (Instagram), Caffeine (Atlassian), đồng bộ ở mức object (Pinterest Scorpion).
+11. **Cân shard theo tải, không theo số khoá hay diện tích**: Tinder dùng load score và tối thiểu độ lệch chuẩn; consistent hashing vẫn không giải được hot key (Pinterest 2020).
+
+## Câu hỏi mở
+- Resharding khi đang chạy: Uber M3DB có thuật toán nhường shard tránh skew ([[uber-2026-m3db-subcluster]]), Shopify dời cả pod ([[shopify-2018-pods]]). Vẫn chưa có nguồn về **tách một tenant khổng lồ ra nhiều shard**.
+- Circuit breaker hay semaphore? Đã rõ hơn: `MaxConcurrentRequests` của Hystrix mà Grab dùng thực chất là một **semaphore gắn theo tên circuit** ([[grab-2019-bulkhead-fallback]]), và Discord sau các sự cố DB đã thêm **circuit breaking tự động ở API** ([[discord-2026-voice-outage]]). Hai cơ chế bổ sung cho nhau chứ không loại trừ nhau. Vẫn chưa có nguồn so sánh định lượng.
+- Liên hệ: [[sharding-va-tach-database]], [[realtime-va-fan-out]].
+- Liên hệ: [[cache-va-invalidation]] (lease/single-flight, invalidate giữa region, cache như một dịch vụ).
+- Liên hệ: [[load-shedding-va-backpressure]] (rate limit, cắt tải, bulkhead, backpressure: cách điều tiết tải đã dồn).

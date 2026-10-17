@@ -1,0 +1,86 @@
+---
+type: concept
+name: Cache và invalidation
+sources: [instagram-2011-what-powers-instagram, instagram-2015-multi-datacenter, stackoverflow-2016-architecture, slack-2018-workspace-preferences-eav, netflix-2018-evcache-ram-sang-ssd, pinterest-2018-kien-truc-feed, atlassian-2019-multi-region-latency-thap, grab-2019-bulkhead-fallback, discord-2020-go-sang-rust, pinterest-2020-scale-cache, dropbox-2022-magic-pocket-bo-ssd-cache, monzo-2023-giam-tai-khi-spike, meta-2025-tien-hoa-ha-tang, zalando-2025-event-driven-sang-api, airbnb-2026-adaptive-traffic-kv-store, canva-2024-su-co-api-gateway, eleme-2020-giao-dich-phan-4, alibaba-2019-thap-ky-database-phan-2, openai-2023-su-co-chatgpt-20-3, wix-2022-cache-cross-region, zerodha-2021-working-with-postgresql, railway-2026-su-co-cache-du-lieu-user, cloudflare-2026-dnssec-de-tld]
+---
+# Cache và invalidation
+
+## Bài toán
+Cache là cách rẻ nhất để một DB chịu được lượng đọc tăng nhiều lần. Vì vậy nó xuất hiện ngay từ giai đoạn đầu (Instagram 2011, Facebook 2004–2010). Cái giá đến sau, và lặp lại ở hầu hết các nguồn:
+1. **Invalidation:** cache cũ khi dữ liệu đổi, nhất là khi có nhiều region.
+2. **Miss đồng loạt:** nhiều request cùng miss một key nóng và dồn xuống DB (thundering herd).
+3. **Chi phí và dung lượng:** working set lớn hơn RAM; đa region nhân bản cache.
+4. **Vận hành:** đến một quy mô, cache trở thành một dịch vụ tier-0 có team, sidecar và SLA riêng.
+
+## Diễn tiến theo thời gian
+- **2004→2010 · Facebook (Meta):** đỡ tải DB bằng **Memcache**, rồi xây **TAO** (cache/kho cho social graph) và nhiều hệ cache khác, trước khi phải xuống tới tầng data center. [[meta-2025-tien-hoa-ha-tang]]
+- **2010→2020 · Meta:** phục vụ mỗi phần user từ một region thì **cache giữa các region bất nhất**: nhận thông báo được tag mà chưa thấy ảnh, tin nhắn sai thứ tự. Họ xây hệ phân phối cache invalidation, rồi một consistency API. [[meta-2025-tien-hoa-ha-tang]]
+- **2011 · Instagram:** monolith Django + Postgres + Redis + **6 máy Memcached** cho 14 triệu user. Họ tự chạy memcached vì ElastiCache không rẻ hơn. Nguyên tắc: app stateless, working set nằm trong RAM. [[instagram-2011-what-powers-instagram]]
+- **2013→2018 · Netflix:** EVCache (memcached + tích hợp AWS) thành dịch vụ tier-0: hàng PB, hàng nghìn tỷ thao tác/ngày, 3 region. Kiến trúc global cloud **nhân ba dữ liệu cache**, nên họ chuyển một phần sang SSD:
+  - Moneta (RocksDB) thu nhỏ cụm hơn 60% nhưng compaction làm hỏng SLA cụm online;
+  - **memcached extstore** (key trong RAM, value trên flash) thì chạy được.
+
+  Cụm giờ scale theo mạng, không theo dung lượng. [[netflix-2018-evcache-ram-sang-ssd]]
+- **2015 · Instagram:** sang nhiều data center thì cache theo vùng vỡ tính nhất quán (comment ghi ở vùng A, follower ở vùng B không thấy).
+  - **Invalidate theo luồng replication:** ghi sự kiện invalidate vào chính DB (PgQ), mỗi vùng đọc sự kiện rồi xoá cache vùng mình.
+  - **Memcache lease:** khi miss chỉ một server được đi DB, các server khác nhận giá trị cũ hoặc chờ, nhờ đó chặn thundering herd khi post người nổi tiếng nhận like dồn dập.
+
+  [[instagram-2015-multi-datacenter]]
+- **2016 · Stack Overflow:** cache 2 tầng: L1 là cache trong process, L2 là Redis (Protobuf); pub/sub của Redis xoá L1 trên các server khác. Redis khoảng 160 tỷ op/tháng, mỗi instance dưới 2% CPU. [[stackoverflow-2016-architecture]]
+- **2016 · Ele.me:** chuyển cụm Redis 55 GB sang cụm 100 GB thì đầy trong khoảng 10 phút: cache của API polling đơn hàng (khoảng 7.000 và 10.000 QPS) có tham số đổi liên tục nên key tăng vọt, gần như không có hit. Bỏ hẳn hai cache đó, tách cache cấp API khỏi cấp bảng; hit rate lên trên 98%. Pipeline cập nhật cache (MQ + Redis) chạy ổn tới mức bị quên; khi nó hỏng thì không ai biết. [[eleme-2020-giao-dich-phan-4]]
+- **2016→2017 · Alibaba:** hot key ở cache Tair dịp Double 11 vượt CPU và NIC của một máy. **Băm hot key ra cả cụm** giữ mọi cụm dưới ngưỡng an toàn năm 2017. Từ 2017 họ **làm ấm** cache, DB và ứng dụng trước 00:00 để tránh cold start. [[alibaba-2019-thap-ky-database-phan-2]]
+- **2017→2022 · Dropbox:** chiều ngược lại: bỏ SSD **write-back cache** của Magic Pocket vì nó thành nút cổ chai ghi; bỏ luôn cache đọc cho block mới mà p99 không đổi đáng kể. Cache cũng có lúc nên gỡ. [[dropbox-2022-magic-pocket-bo-ssd-cache]]
+- **2018 · Slack:** cache cả object workspace nên **đổi một tuỳ chọn là invalidate cả khối**. Họ tách ra cache từng tuỳ chọn. Hạt cache to quá thì invalidate cũng to theo. [[slack-2018-workspace-preferences-eav]]
+- **2018 · Pinterest:** Scorpion (xếp hạng ML) cache feature tĩnh ngay trên node, **shard để cache hit trên 90%**, và chặn thundering herd khi miss bằng đồng bộ ở mức object. [[pinterest-2018-kien-truc-feed]]
+- **2019 · Atlassian:** "cache không phải phép màu". DynamoDB thỉnh thoảng chậm, nên họ cache ngay trên node và **invalidate qua SNS**. Guava cache hết hạn theo TTL và không chặn miss đồng thời (5 caller miss là 5 lời gọi xuống store); chuyển sang **Caffeine** (refresh nền, gộp request trùng). Client dạng sidecar giữ cache tới hơn 1 giờ nhưng vẫn cập nhật trong vài giây nhờ nghe invalidate. [[atlassian-2019-multi-region-latency-thap]]
+- **2019 · Grab:** cache là **fallback** khi service phía dưới lỗi: hai thời hạn hết hạn, một cho lúc bình thường và một dài hơn cho lúc lỗi. [[grab-2019-bulkhead-fallback]]
+- **2019→2020 · Discord:** LRU cache hàng chục triệu Read State trong một service Go làm GC quét cả cache mỗi 2 phút, gây spike latency. Thu nhỏ cache thì miss tăng. Viết lại bằng Rust (không có GC) thì nâng cache lên 8 triệu entry. [[discord-2020-go-sang-rust]]
+- **2020 · Pinterest:** tầng cache là dịch vụ chung: memcached + **mcrouter sidecar**, hàng nghìn máy, hơn 150 triệu req/s.
+  - consistent hashing để thêm/bớt server mà hit rate chỉ ảnh hưởng cục bộ;
+  - extstore nâng dung lượng mỗi instance từ khoảng 55 GB lên khoảng 1,7 TB;
+  - replicate xuyên AZ cho use case quan trọng.
+
+  Theo Pinterest, consistent hashing **không giải được hot key**. [[pinterest-2020-scale-cache]]
+- **2021 · Zerodha:** dùng **một Postgres khác làm hot cache** (`sql-jobber`): mỗi query tới DB 20 TB ghi kết quả thành một bảng riêng trong cache DB, lọc/sort sau đó chạy trên bảng này; cache tắt `fsync`/WAL/replication, có hàng chục triệu bảng mỗi ngày và **xoá tạo lại mỗi đêm** vì dữ liệu chỉ đổi theo ngày. Chọn cách này thay Redis vì khó lọc/sort hàng chục loại báo cáo và RAM tăng mãi. [[zerodha-2021-working-with-postgresql]]
+- **2022→2025 · Zalando:** Product Read API đặt cache Caffeine trước DynamoDB:
+  - TTL 60 giây, 15 giây cuối là stale-while-refresh;
+  - **consistent hash load balancing** theo product-id nên mỗi pod cache một phần catalogue, càng scale càng hit nhiều;
+  - **bounded load** để sản phẩm hot không đè một pod;
+  - cache dạng `ByteArray` để tránh GC.
+
+  [[zalando-2025-event-driven-sang-api]]
+- **2022 · Wix:** lần đầu dựng cache bằng cách mỗi pod đọc Kafka compact topic từ đầu lúc khởi động: topic lớn làm khởi động chậm vài phút, phá autoscaling. Lần hai: cache LRU write-through trong pod, DynamoDB Global Table làm nguồn, **CDC phát qua Kafka để invalidate mọi pod mọi region**. [[wix-2022-cache-cross-region]]
+- **2023 · Monzo:** khoảng 70% GET trùng response trong 24 giờ, nhưng làm "changes API" (thời điểm cập nhật cuối) thì thực chất là cache invalidation tức thời, không làm đúng được vì response được làm giàu lúc request. Họ chuyển sang bài toán dễ hơn: **ETag mang thời điểm tính**, trả 304 khi quá tải. [[monzo-2023-giam-tai-khi-spike]]
+- **2023 · OpenAI:** cache user trong Redis Cluster dùng pool kết nối chung; bug khi request bị huỷ biến lỗi cache thành **rò rỉ dữ liệu giữa user**. Bài học: dữ liệu trả về từ cache dùng chung cần được kiểm tra chủ sở hữu. [[openai-2023-su-co-chatgpt-20-3]]
+- **2024 · Canva (mặt trái):** cơ chế gộp request của CDN (một luồng tải gốc cho mọi người cùng chờ) giữ 270.000 request khi luồng gốc bị kẹt, rồi thả cùng lúc thành thundering herd. Canary không thấy vì request treo không bị tính là lỗi. [[canva-2024-su-co-api-gateway]]
+- **2026 · Airbnb:** cache chỉ để chống hot key: mỗi dispatcher đếm top-k key, key nóng thì phục vụ từ **LRU cục bộ TTL khoảng 3 giây** và **gộp request đang bay**, nên mỗi pod chỉ gửi khoảng một request cho mỗi hot key xuống storage. Không cần cache toàn cục. [[airbnb-2026-adaptive-traffic-kv-store]]
+- **2026 · Railway:** một thay đổi cấu hình CDN (bật Surrogate Keys) vô tình bật cache cho khoảng 0,05% domain đã tắt CDN; trong 52 phút, response GET không có header cache tường minh bị cache mặc định, nên **user có thể thấy trang của user khác**. Origin ghi `Cache-Control` thì an toàn. [[railway-2026-su-co-cache-du-lieu-user]]
+- **2026 · Cloudflare:** khi `.de` phát hành chữ ký DNSSEC sai, tỉ lệ trả lời đúng của 1.1.1.1 giữ được nhờ **serve stale** (RFC 8767): upstream lỗi thì tiếp tục trả bản ghi đã hết TTL. SERVFAIL tăng dần trong ba giờ theo nhịp cache hết hạn. [[cloudflare-2026-dnssec-de-tld]]
+
+## Các lựa chọn và đánh đổi
+| Lựa chọn | Ví dụ | Được | Mất |
+|---|---|---|---|
+| Lookaside cache dùng chung (memcached/Redis) | Instagram 2011, Pinterest, Netflix | Đơn giản, hit rate cao | Invalidation là việc của app; thêm một hop mạng |
+| Cache trong process (L1) | Stack Overflow, Atlassian, Zalando, Discord | Nhanh nhất, không qua mạng | Mỗi node một bản: cần kênh invalidate (pub/sub, SNS); dễ đụng GC |
+| Invalidate theo luồng replication | Instagram 2015 (PgQ), Meta | Đúng thứ tự với dữ liệu ở mỗi region | Hạ tầng riêng; trễ bằng độ trễ replication |
+| TTL + stale-while-refresh | Zalando, Atlassian (Caffeine) | Không có miss đồng loạt khi hết hạn | Chấp nhận dữ liệu cũ vài giây |
+| Single-flight / lease khi miss | Instagram (lease), Atlassian (Caffeine), Pinterest Scorpion | Chặn thundering herd | Request phải chờ hoặc nhận giá trị cũ |
+| Shard cache theo key (consistent hashing) | Pinterest, Zalando, Scorpion | Cache nhỏ mỗi node vẫn hit cao; scale cục bộ | Hot key vẫn nóng; cần bounded load |
+| RAM + flash (extstore) | Netflix, Pinterest | Dung lượng gấp hàng chục lần, rẻ hơn | Latency tăng (vẫn dưới SLA), phải đo kỹ |
+| Cache làm fallback khi lỗi | Grab | Còn phục vụ được khi phụ thuộc chết | Trả dữ liệu cũ; cần hai TTL |
+
+## Quy tắc rút ra
+1. **Có nhiều region thì cache không còn "cập nhật trực tiếp" được.** Invalidation phải đi theo luồng replication hoặc qua một kênh phát tin (Instagram, Meta, Atlassian). Xem [[do-tin-cay-va-multi-region]].
+2. **Mọi cache nóng cần cơ chế chặn miss đồng loạt** (lease, single-flight, refresh nền). Thiếu nó thì cache hết hạn đúng lúc tải cao là sự cố. Xem [[hot-partition-va-thundering-herd]].
+3. **Hạt cache quyết định độ lớn invalidation:** cache cả object thì đổi một trường cũng xoá cả object (Slack).
+4. **Đến một quy mô, cache là một dịch vụ** với sidecar, cấu hình tập trung, SLA tier-0 (Netflix, Pinterest). Xem [[nen-tang-noi-bo-cho-service]].
+5. **Đa region nhân bản cả cache**, và RAM thì đắt: flash (extstore) là bước quen thuộc tiếp theo. Xem [[chi-phi-ha-tang]].
+6. **Cache trong process đụng GC**: cache lớn trên runtime có GC có thể là nguồn spike latency (Discord, Zalando). Xem [[doi-ngon-ngu-va-runtime]].
+7. **Đừng giải bài invalidation tức thời nếu không cần:** Monzo chỉ cần cắt tải khi quá tải, nên chấp nhận dữ liệu trễ vài giây là đủ. Dữ liệu chỉ đổi theo ngày thì xoá cả cache mỗi đêm là đủ (Zerodha 2021).
+8. **Lỗi cache tệ nhất là trả dữ liệu của người khác:** response cá nhân hoá phải tự khai `Cache-Control: private/no-store`, không dựa vào việc tầng phía trước "mặc định không cache" (Railway 2026).
+9. **Dữ liệu cũ có thể là chế độ suy giảm có chủ đích:** serve stale giữ dịch vụ khi nguồn lỗi (Cloudflare 2026). Xem [[load-shedding-va-backpressure]].
+
+## Câu hỏi mở
+- Các nguồn đều dùng **lookaside** hoặc cache trong process. Chưa có nguồn nào kể kinh nghiệm write-through hay write-behind ở quy mô lớn (Dropbox write-back là cache đĩa, không phải cache dữ liệu ứng dụng).
+- Hot key: Pinterest nói consistent hashing không giải được; Zalando dùng bounded load; Instagram dùng lease. Chưa nguồn nào so sánh trực tiếp các cách này.
+- Meta nhắc tới consistency API cho cache nhưng bài 2025 chỉ nói lướt; cần nguồn gốc (bài "Cache made consistent", 2022).

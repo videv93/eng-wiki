@@ -1,0 +1,38 @@
+---
+type: "company"
+name: "Grab"
+years: "2016–2025"
+sources: 7
+---
+# Grab
+
+## Mạch tiến hoá
+Dùng AWS từ ngày đầu (MyTeksi 2012: Rails trên EC2 + RDS MySQL) và theo Grab chỉ cần dưới 10 kỹ sư vận hành nhờ managed service [[grab-2017-aws]]. Năm 2016 họ chuyển API hành khách từ Rails sang Go theo từng endpoint bằng shadow traffic, một phần vì muốn một codebase Go chung [[grab-2016-rails-sang-go]]. Khi số service Go tăng, họ xây Grab-Kit để mọi service có chung contract, middleware, dashboard [[grab-2018-grab-kit]]. Đến 2022 tầng đơn hàng tách OLTP (DynamoDB) khỏi OLAP (MySQL) qua Kafka [[grab-2022-orders-oltp-olap]]. Về độ tin cậy, Grab dùng bulkhead theo từng thao tác và fallback có sẵn trong Grab-Kit [[grab-2019-bulkhead-fallback]]. Các bài gần đây: chuyển stream không mất dữ liệu bằng mốc thời gian trong code chung [[grab-2024-migrate-streaming]], và viết lại một service Go bằng Rust vì chi phí chứ không vì latency [[grab-2025-counter-service-rust]].
+
+## Timeline
+Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
+
+| Năm | Giai đoạn | Thay đổi | Nguồn |
+|---|---|---|---|
+| 2012 | 1. Khởi đầu | Rails trên EC2 + RDS MySQL; dùng AWS từ đầu. | [[grab-2017-aws]] |
+| 2016 | 2. Tăng trưởng | Chuyển 30+ endpoint từ Rails sang Go: shadow test so sánh tự động, tăng dần theo RPS, rồi đổi DNS. | [[grab-2016-rails-sang-go]] |
+| 2017 | 2. Tăng trưởng | Monolith → microservices; analytics MySQL → Redshift → data lake S3/EMR/Presto. | [[grab-2017-aws]] |
+| 2017 | 3. Quy mô lớn | Phát hành Grab-Kit (11/2017): sinh code từ .proto, middleware chuẩn, dashboard tự sinh. | [[grab-2018-grab-kit]] |
+| 2019 | 3. Quy mô lớn | Bulkhead (MaxConcurrentRequests theo circuit), load balancing phía client CSDP, fallback, backup service. | [[grab-2019-bulkhead-fallback]] |
+| 2022 | 3. Quy mô lớn | Tách OLTP (DynamoDB, giữ 3 tháng) và OLAP (MySQL RDS, giữ 6 tháng) qua Kafka. | [[grab-2022-orders-oltp-olap]] |
+| 2024 | 3. Quy mô lớn | Tách đọc/ghi một service; chuyển 16 Kafka stream bằng mốc thời gian trong code chung, không mất/trùng dữ liệu, 3 tuần. | [[grab-2024-migrate-streaming]] |
+| 2025 | 4. Điều chỉnh | Viết lại Counter Service từ Go sang Rust: 20 → 4,5 core cho cùng QPS, p99 tương đương. | [[grab-2025-counter-service-rust]] |
+
+## Concept liên quan
+- [[cache-va-invalidation]]
+- [[chi-phi-ha-tang]]
+- [[chon-database-theo-workload]]
+- [[deploy-va-release-an-toan]]
+- [[do-tin-cay-va-multi-region]]
+- [[doi-ngon-ngu-va-runtime]]
+- [[event-driven-va-message-queue]]
+- [[hot-partition-va-thundering-herd]]
+- [[load-shedding-va-backpressure]]
+- [[migration-khong-downtime]]
+- [[monolith-va-microservices]]
+- [[nen-tang-noi-bo-cho-service]]

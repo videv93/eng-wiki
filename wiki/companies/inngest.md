@@ -1,0 +1,29 @@
+---
+type: "company"
+name: "Inngest"
+years: "2023–2026"
+sources: 5
+---
+# Inngest
+
+## Mạch tiến hoá
+Năm 2026 Inngest chuyển queue từ Valkey (trong RAM, đơn luồng) sang FoundationDB: làm phẳng mô hình từ ba cấp xuống hai, shard logic khoảng 20.000 account, dời account giữa shard, công bằng giữa tenant bằng scan có trọng số [[inngest-2026-migrate-foundationdb]]. Phần 1 kể vì sao: Valkey hết RAM là cả cụm sập, có thể mất dữ liệu, đơn luồng nên không bảo đảm công bằng; họ đã vá khoảng 2 năm trước khi kết luận đó là bài toán storage engine [[inngest-2026-foundationdb-phan-1]]. Tháng 9/2026, một lệnh hard delete account cascade qua hàng chục bảng cùng các retry đã làm cạn PgBouncer dùng chung, cả nền tảng mất DB hai đợt [[inngest-2026-su-co-thang-9]]. Trước đó, tháng 10/2024, một loạt nâng cấp queue cho ra bảy sự cố; họ shard queue và dời account giữa shard theo lô [[inngest-2024-queue-retrospective-thang-10]]. Bài khái niệm năm 2023 mô tả workflow engine giấu queue khỏi developer [[inngest-2023-durable-workflow-khong-can-queue]].
+
+## Timeline
+Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
+
+| Năm | Giai đoạn | Thay đổi | Nguồn |
+|---|---|---|---|
+| 2023 | 2. Tăng trưởng | Workflow engine: step bền, sleep, waitForEvent, cancelOn; mỗi hàm hai queue, worker shared-nothing. | [[inngest-2023-durable-workflow-khong-can-queue]] |
+| 2024 | 3. Quy mô lớn | Khoảng 2 năm vá Valkey (shard theo bậc giá, Constraint API, key queue v1/v2) trước khi quyết định đổi DB. | [[inngest-2026-foundationdb-phan-1]] |
+| 2024 | 2. Tăng trưởng | Tháng 10/2024: bảy sự cố khi nâng cấp queue (Key Queues, NATS, shard queue nóng); dời account giữa shard. | [[inngest-2024-queue-retrospective-thang-10]] |
+| 2026 | 3. Quy mô lớn | Queue Valkey → FoundationDB: hai cấp, logical shard, dời account, weighted + sequential scan. | [[inngest-2026-migrate-foundationdb]] |
+| 2026 | 3. Quy mô lớn | Sự cố 18/9: hard delete cascade + retry giữ khoá làm cạn PgBouncer dùng chung; chuyển sang soft delete, cô lập pool. | [[inngest-2026-su-co-thang-9]] |
+
+## Concept liên quan
+- [[chon-database-theo-workload]]
+- [[event-driven-va-message-queue]]
+- [[hot-partition-va-thundering-herd]]
+- [[load-shedding-va-backpressure]]
+- [[sharding-va-tach-database]]
+- [[su-co-va-postmortem]]

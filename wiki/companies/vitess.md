@@ -1,0 +1,28 @@
+---
+type: "company"
+name: "Vitess (PlanetScale/CNCF)"
+years: "2022–2026"
+sources: 4
+---
+# Vitess (PlanetScale/CNCF)
+
+## Mạch tiến hoá
+Dự án mã nguồn mở, sinh ra ở YouTube khoảng 2010 khi tầng định tuyến shard được tách khỏi ứng dụng [[planetscale-2026-lich-su-shard-postgres]]. Bài 2022 giải thích bước cut-over của online schema change: đệm query bằng ACL có hạn, đổi tên bảng để ghi trở nên bất khả, bắt kịp binlog, rồi đổi tên bảng mới vào; bước nào cũng quay lui được [[vitess-2022-cut-over-online-ddl]]. Failover tự động do VTOrc đảm nhận từ 2022 [[vitess-2022-vtorc]]; năm 2026 ERS được làm cứng để không thất bại vì một replica trễ và không tự chọn bên khi split-brain [[vitess-2026-emergency-reparent]].
+
+## Timeline
+Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
+
+| Năm | Giai đoạn | Thay đổi | Nguồn |
+|---|---|---|---|
+| 2010 | 2. Tăng trưởng | YouTube tách tầng định tuyến shard khỏi ứng dụng thành Vitess (theo bài tổng quan của PlanetScale). | [[planetscale-2026-lich-su-shard-postgres]] |
+| 2022 | 3. Quy mô lớn | Cut-over online DDL nhiều lớp: buffering ACL 10 giây, stall 100 ms, RENAME đục lỗ, bắt kịp binlog, audit để khôi phục. | [[vitess-2022-cut-over-online-ddl]] |
+| 2022 | 3. Quy mô lớn | VTOrc: orchestrator gốc của Vitess, dùng topology server và shard lock. | [[vitess-2022-vtorc]] |
+| 2026 | 4. Điều chỉnh | EmergencyReparentShard v25: bỏ qua tablet không thể thắng, sắp theo quan hệ trội GTID, split-brain do người chọn. | [[vitess-2026-emergency-reparent]] |
+
+## Concept liên quan
+- [[chon-database-theo-workload]]
+- [[deploy-va-release-an-toan]]
+- [[failover-va-replica]]
+- [[migration-khong-downtime]]
+- [[sharding-va-tach-database]]
+- [[tu-dong-hoa-van-hanh]]

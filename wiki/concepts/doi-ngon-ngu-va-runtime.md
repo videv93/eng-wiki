@@ -1,0 +1,47 @@
+---
+type: concept
+name: Đổi ngôn ngữ và runtime
+sources: [whatsapp-2012-2-trieu-ket-noi, twitter-2013-tweets-per-second, grab-2016-rails-sang-go, slack-2016-php, discord-2017-elixir-5m-users, instagram-2017-tat-python-gc, discord-2020-go-sang-rust, discord-2023-trillions-messages, grab-2025-counter-service-rust, allegro-2015-tien-hoa-kien-truc, uber-2016-bai-hoc-2000-ky-su, pinterest-2018-kien-truc-feed, zerodha-2021-scale-bang-le-thuong]
+---
+# Đổi ngôn ngữ và runtime
+
+## Bài toán
+Ngôn ngữ ban đầu được chọn để làm nhanh. Khi lớn lên, nó có thể thành nút thắt về hiệu năng, latency, hoặc tổ chức code. Có ba hướng: tối ưu runtime đang dùng, cải tiến dần, hoặc viết lại có phạm vi.
+
+## Diễn tiến theo thời gian
+- **2010→2013 · Twitter:** Ruby → **JVM** (Scala/Java). Lý do:
+  - mỗi process Rails xử lý một request, chỉ 200–300 request/giây/host;
+  - đội đã có kinh nghiệm JVM (search, Flock).
+
+  Sau khi viết lại: 10–20K request/giây/host. Họ viết lại **theo từng service** chứ không một lần. [[twitter-2013-tweets-per-second]]
+- **2012 · WhatsApp:** Erlang trên FreeBSD; một máy giữ hơn 2 triệu kết nối. Bài không giải thích lý do chọn. [[whatsapp-2012-2-trieu-ket-noi]]
+- **~2014–2015 · Allegro:** khi chia thành microservices theo DDD thì chuyển từ PHP sang JVM (chủ yếu Java). Cái giá họ nêu: chi phí học, phải tuyển thêm developer Java. [[allegro-2015-tien-hoa-kien-truc]]
+- **2015→2018 · Pinterest:** backend chủ yếu Java; các hệ mới cần tail latency thấp, nặng CPU nên viết bằng C++11 + Folly + RocksDB. Đầu tư ban đầu chậm (thư viện nền, build/release) nhưng về sau đáng. [[pinterest-2018-kien-truc-feed]]
+- **2015→2021 · Zerodha:** Kite v1 viết bằng Python (2015); ticker viết lại ít nhất 5 lần khi đội giỏi Go hơn; Console (báo cáo trên hàng trăm tỷ dòng) bỏ hẳn bản Python, viết lại bằng Go. Nguyên tắc: interface ổn định để thay được phần bên dưới, và "sửa thứ sắp hỏng". [[zerodha-2021-scale-bang-le-thuong]]
+- **2016 · Grab:** Rails/Node → Go theo **từng endpoint**, với load test bằng log thật, shadow traffic có so sánh tự động, tăng dần theo RPS. Một hướng đi (proxy gRPC) bị bỏ sau 1 tháng. Lý do chính là tổ chức: một codebase Go chung. [[grab-2016-rails-sang-go]]
+- **2016 · Slack:** giữ PHP vì *môi trường* (mỗi request trạng thái sạch, concurrency shared-nothing, vòng lặp "sửa, tải lại"); chuyển sang HHVM (latency giảm rõ) và bắt đầu Hack (gradual typing). [[slack-2016-php]]
+- **2016 · Uber (qua HighScalability):** Node.js, Python, Go, Java cùng tồn tại. Theo Matt Ranney, nhiều ngôn ngữ làm văn hoá bị chia thành "phe", khó chia sẻ code, khó chuyển team, khó đo hiệu năng xuyên ngôn ngữ. [[uber-2016-bai-hoc-2000-ky-su]]
+- **2017 · Discord:** giữ Elixir/BEAM, viết Manifold (fan-out), FastGlobal (dữ liệu chia sẻ không copy), Semaphore. Theo Discord, nếu làm lại vẫn chọn Elixir. [[discord-2017-elixir-5m-users]]
+- **2017 · Instagram:** giữ Python, tắt GC: ~10% capacity. [[instagram-2017-tat-python-gc]]
+- **2019–2020 · Discord:** viết lại **đúng một** service (Read States) từ Go sang Rust. Lý do: Go ép GC mỗi 2 phút và phải quét toàn bộ LRU cache, gây spike. Bản Rust tốt hơn ở mọi chỉ số và cho phép cache lớn hơn hẳn. Discord tự ghi chú: không nên viết lại mọi thứ bằng Rust. [[discord-2020-go-sang-rust]]
+- **2022–2023 · Discord:** Rust thành ngôn ngữ của data service đứng trước DB (request coalescing); migrator viết lại bằng Rust rút thời gian migrate từ 3 tháng xuống 9 ngày. Engine DB cũng đổi từ Java (Cassandra) sang C++ (ScyllaDB) để bỏ GC. [[discord-2023-trillions-messages]]
+- **2025 · Grab:** viết lại Counter Service (Go) bằng Rust, chọn theo ba tiêu chí: đơn giản, traffic lớn, team sẵn lòng học. Viết lại theo contract (hộp đen), shadow traffic. Kết quả: cùng QPS từ 20 xuống 4,5 core, p99 tương đương. Kết luận của Grab: Rust không nhanh hơn Go nhưng hiệu quả hơn; async là chỗ dễ vấp. [[grab-2025-counter-service-rust]]
+
+## Ba hướng
+| Hướng | Ví dụ | Khi nào |
+|---|---|---|
+| Tối ưu runtime đang dùng | Instagram (GC), Discord (BEAM) | Điểm nghẽn đo được, nằm ở runtime, có cách vượt qua |
+| Cải tiến dần | Slack PHP → HHVM/Hack | Codebase lớn, viết lại quá rủi ro, có đường nâng cấp tương thích |
+| Viết lại có phạm vi | Grab từng endpoint; Twitter từng service; Discord một service | Có lý do đo được, cắt nhỏ được, kiểm chứng song song được |
+
+## Quy tắc rút ra
+1. Không ai trong các nguồn viết lại **toàn bộ** hệ thống một lần.
+2. **GC xuất hiện ở cả hai chiều:** Instagram tắt GC; Discord bỏ Go và bỏ Cassandra (JVM) vì GC. Hiểu runtime quan trọng hơn chọn ngôn ngữ "đúng".
+3. Ngôn ngữ "không thời thượng" vẫn chạy được hệ thống lớn (Slack PHP, Instagram Python, Stack Overflow .NET).
+4. **Đi tới tận nguyên nhân gốc** (đọc source runtime, `perf`) trước khi quyết định viết lại (Discord 2020, Instagram 2017).
+5. Đổi ngôn ngữ thường có lý do tổ chức đi kèm: một codebase chung (Grab), kinh nghiệm sẵn có của đội (Twitter với JVM).
+6. Kỹ thuật migrate an toàn: xem [[migration-khong-downtime]].
+7. **Lợi ích của việc viết lại có thể nằm ở chi phí, không ở latency** (Grab 2025: Rust bằng ~1/4 tài nguyên, p99 không tốt hơn), ngược với Discord 2020 (viết lại vì spike latency). Xem [[chi-phi-ha-tang]].
+
+## Câu hỏi mở
+- Chi phí con người: Grab 2025 đặt điều kiện "team sẵn lòng học, không phụ thuộc một người" và nói phải mất thư viện nội bộ viết cho Go ([[grab-2025-counter-service-rust]]). Vẫn chưa có số liệu về thời gian đào tạo hay tuyển dụng.

@@ -1,0 +1,34 @@
+---
+type: "company"
+name: "Zalando"
+years: "2021–2026"
+sources: 5
+---
+# Zalando
+
+## Mạch tiến hoá
+Năm 2016 Zalando dựng microservices CRUD phát event mà không có read API: mỗi team tự replay stream và dựng bản sao, sinh nhiều nguồn sự thật; event Offer trễ tới 30 phút dịp Cyber Week. Từ 2022 họ gom về Product Read API (cache + consistent hashing, p99 dưới 10 ms) [[zalando-2025-event-driven-sang-api]]. Ở mảng khác, "microservice hôm qua thành monolith hôm nay": team Returns tách logic trả hàng khỏi một monolith bằng **parallel run** [[zalando-2021-parallel-run]]. Năm 2026 họ thay join stream tự viết (không checkpoint, phải cấp dư pod) bằng Flink, giảm chi phí hơn một nửa [[zalando-2026-chuyen-sang-flink]]. Cũng năm 2025, một client nội bộ hợp lệ với vài chục query aggregation mỗi giây đã "DoS" cụm Elasticsearch của search [[zalando-2025-query-tu-dos-search]]. Năm 2024, việc scale Elasticsearch theo lịch bị kẹt ba sáng liên tiếp vì hai bug của operator [[zalando-2024-autoscale-elasticsearch]].
+
+## Timeline
+Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
+
+| Năm | Giai đoạn | Thay đổi | Nguồn |
+|---|---|---|---|
+| 2016 | 2. Tăng trưởng | Microservices CRUD + event stream sản phẩm, không có read API. | [[zalando-2025-event-driven-sang-api]] |
+| 2021 | 4. Điều chỉnh | Tách logic trả hàng khỏi monolith bằng parallel run, ngưỡng nhất quán theo từng endpoint. | [[zalando-2021-parallel-run]] |
+| 2022 | 4. Điều chỉnh | PODS: tách Product khỏi Offer; Product Read API, cache theo consistent hashing + bounded load; team theo CQRS. | [[zalando-2025-event-driven-sang-api]] |
+| 2024 | 3. Quy mô lớn | es-operator kẹt khi scale Elasticsearch theo lịch: retry không huỷ được, node zombie. | [[zalando-2024-autoscale-elasticsearch]] |
+| 2025 | 4. Điều chỉnh | Join event quảng cáo tự viết → Flink (checkpoint 3 phút); shadow 4 tuần + A/B; chi phí EC2 từ khoảng 80 xuống khoảng 30 €/ngày. | [[zalando-2026-chuyen-sang-flink]] |
+| 2025 | 3. Quy mô lớn | Sự cố search: client nội bộ gửi aggregation trên SKU làm sập cụm Elasticsearch; tách thị trường, rate limit theo loại client. | [[zalando-2025-query-tu-dos-search]] |
+
+## Concept liên quan
+- [[cache-va-invalidation]]
+- [[chi-phi-ha-tang]]
+- [[event-driven-va-message-queue]]
+- [[hot-partition-va-thundering-herd]]
+- [[load-shedding-va-backpressure]]
+- [[migration-khong-downtime]]
+- [[monolith-va-microservices]]
+- [[realtime-va-fan-out]]
+- [[su-co-va-postmortem]]
+- [[tu-dong-hoa-van-hanh]]

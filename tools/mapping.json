@@ -1,0 +1,1189 @@
+{
+ "slug": {
+  "1": "instagram-2011-sharding-ids",
+  "2": "instagram-2011-what-powers-instagram",
+  "3": "instagram-2015-multi-datacenter",
+  "4": "instagram-2017-tat-python-gc",
+  "5": "whatsapp-2012-2-trieu-ket-noi",
+  "6": "twitter-2010-snowflake",
+  "7": "twitter-2013-tweets-per-second",
+  "8": "stackoverflow-2016-architecture",
+  "9": "discord-2017-billions-messages",
+  "10": "discord-2017-elixir-5m-users",
+  "11": "discord-2020-go-sang-rust",
+  "12": "discord-2023-trillions-messages",
+  "13": "uber-2015-soa",
+  "14": "uber-2016-postgres-sang-mysql",
+  "15": "uber-2020-doma",
+  "16": "shopify-2019-modular-monolith",
+  "17": "shopify-2020-monolith-state",
+  "18": "github-2021-partitioning-mysql",
+  "19": "slack-2016-php",
+  "20": "slack-2020-vitess",
+  "21": "figma-2023-db-growing-pains",
+  "22": "figma-2024-horizontal-sharding",
+  "23": "dropbox-2016-magic-pocket",
+  "24": "segment-2018-goodbye-microservices",
+  "25": "netflix-2016-cloud-migration",
+  "26": "grab-2017-aws",
+  "27": "grab-2016-rails-sang-go",
+  "28": "grab-2018-grab-kit",
+  "29": "grab-2022-orders-oltp-olap"
+ },
+ "concepts": {
+  "discord-2017-billions-messages": [
+   "chon-database-theo-workload",
+   "sharding-va-tach-database",
+   "hot-partition-va-thundering-herd",
+   "migration-khong-downtime",
+   "sinh-id-phan-tan"
+  ],
+  "shopify-2020-monolith-state": [
+   "monolith-va-microservices",
+   "nen-tang-noi-bo-cho-service"
+  ],
+  "pinterest-2020-scale-cache": [
+   "chi-phi-ha-tang",
+   "hot-partition-va-thundering-herd",
+   "nen-tang-noi-bo-cho-service",
+   "do-tin-cay-va-multi-region",
+   "cache-va-invalidation"
+  ],
+  "twitter-2013-tweets-per-second": [
+   "monolith-va-microservices",
+   "do-tin-cay-va-multi-region",
+   "doi-ngon-ngu-va-runtime",
+   "sharding-va-tach-database",
+   "hot-partition-va-thundering-herd",
+   "realtime-va-fan-out",
+   "nen-tang-noi-bo-cho-service",
+   "deploy-va-release-an-toan",
+   "su-co-va-postmortem"
+  ],
+  "segment-2017-ksuid": [
+   "sinh-id-phan-tan"
+  ],
+  "dropbox-2016-magic-pocket": [
+   "chon-database-theo-workload",
+   "migration-khong-downtime",
+   "chi-phi-ha-tang"
+  ],
+  "instagram-2013-postgres-5-meo": [
+   "scale-doc-truoc",
+   "chon-database-theo-workload"
+  ],
+  "netflix-2011-bai-hoc-aws-outage": [
+   "do-tin-cay-va-multi-region",
+   "nen-tang-noi-bo-cho-service",
+   "su-co-va-postmortem",
+   "load-shedding-va-backpressure",
+   "tu-dong-hoa-van-hanh"
+  ],
+  "grab-2024-migrate-streaming": [
+   "migration-khong-downtime",
+   "event-driven-va-message-queue"
+  ],
+  "segment-2018-goodbye-microservices": [
+   "monolith-va-microservices",
+   "nen-tang-noi-bo-cho-service",
+   "hot-partition-va-thundering-herd"
+  ],
+  "grab-2017-aws": [
+   "monolith-va-microservices",
+   "chon-database-theo-workload",
+   "chi-phi-ha-tang"
+  ],
+  "stackoverflow-2016-architecture": [
+   "scale-doc-truoc",
+   "monolith-va-microservices",
+   "do-tin-cay-va-multi-region",
+   "realtime-va-fan-out",
+   "cache-va-invalidation"
+  ],
+  "cloudflare-2025-outage-dashboard-api": [
+   "hot-partition-va-thundering-herd",
+   "deploy-va-release-an-toan",
+   "do-tin-cay-va-multi-region",
+   "su-co-va-postmortem",
+   "load-shedding-va-backpressure"
+  ],
+  "slack-2018-workspace-preferences-eav": [
+   "migration-khong-downtime",
+   "chon-database-theo-workload",
+   "cache-va-invalidation"
+  ],
+  "dropbox-2022-magic-pocket-bo-ssd-cache": [
+   "chi-phi-ha-tang",
+   "scale-doc-truoc",
+   "cache-va-invalidation"
+  ],
+  "hotstar-2020-ec2-sang-container": [
+   "migration-khong-downtime",
+   "nen-tang-noi-bo-cho-service",
+   "chi-phi-ha-tang"
+  ],
+  "grab-2018-grab-kit": [
+   "monolith-va-microservices",
+   "nen-tang-noi-bo-cho-service"
+  ],
+  "uber-2020-doma": [
+   "monolith-va-microservices",
+   "nen-tang-noi-bo-cho-service"
+  ],
+  "discord-2023-trillions-messages": [
+   "chon-database-theo-workload",
+   "migration-khong-downtime",
+   "hot-partition-va-thundering-herd",
+   "doi-ngon-ngu-va-runtime"
+  ],
+  "soundcloud-2021-domain-gateway": [
+   "monolith-va-microservices",
+   "nen-tang-noi-bo-cho-service"
+  ],
+  "figma-2023-db-growing-pains": [
+   "sharding-va-tach-database",
+   "migration-khong-downtime",
+   "scale-doc-truoc"
+  ],
+  "twitter-2010-snowflake": [
+   "sinh-id-phan-tan",
+   "sharding-va-tach-database"
+  ],
+  "slack-2016-php": [
+   "doi-ngon-ngu-va-runtime"
+  ],
+  "wix-2021-3-cach-migrate-db": [
+   "migration-khong-downtime",
+   "chon-database-theo-workload",
+   "hot-partition-va-thundering-herd"
+  ],
+  "dropbox-2023-smr-storage": [
+   "chi-phi-ha-tang"
+  ],
+  "segment-2017-dynamodb-trieu-do": [
+   "hot-partition-va-thundering-herd",
+   "chi-phi-ha-tang",
+   "nen-tang-noi-bo-cho-service",
+   "event-driven-va-message-queue"
+  ],
+  "zalando-2021-parallel-run": [
+   "migration-khong-downtime",
+   "monolith-va-microservices"
+  ],
+  "shopify-2026-redis-sang-mysql": [
+   "chon-database-theo-workload",
+   "hot-partition-va-thundering-herd",
+   "migration-khong-downtime",
+   "giao-dich-phan-tan"
+  ],
+  "uber-2015-soa": [
+   "monolith-va-microservices",
+   "nen-tang-noi-bo-cho-service"
+  ],
+  "figma-2024-horizontal-sharding": [
+   "sharding-va-tach-database",
+   "migration-khong-downtime",
+   "sinh-id-phan-tan",
+   "hot-partition-va-thundering-herd",
+   "chon-database-theo-workload",
+   "giao-dich-phan-tan"
+  ],
+  "shopify-2019-modular-monolith": [
+   "monolith-va-microservices"
+  ],
+  "instagram-2017-tat-python-gc": [
+   "doi-ngon-ngu-va-runtime",
+   "scale-doc-truoc"
+  ],
+  "allegro-2015-tien-hoa-kien-truc": [
+   "monolith-va-microservices",
+   "nen-tang-noi-bo-cho-service",
+   "doi-ngon-ngu-va-runtime"
+  ],
+  "monzo-2022-argo-rollouts": [
+   "deploy-va-release-an-toan",
+   "nen-tang-noi-bo-cho-service",
+   "migration-khong-downtime"
+  ],
+  "instagram-2011-what-powers-instagram": [
+   "monolith-va-microservices",
+   "scale-doc-truoc",
+   "realtime-va-fan-out",
+   "cache-va-invalidation"
+  ],
+  "dropbox-2017-backbone-network": [
+   "chi-phi-ha-tang",
+   "do-tin-cay-va-multi-region"
+  ],
+  "uber-2016-bai-hoc-2000-ky-su": [
+   "monolith-va-microservices",
+   "nen-tang-noi-bo-cho-service",
+   "doi-ngon-ngu-va-runtime",
+   "deploy-va-release-an-toan"
+  ],
+  "pinterest-2018-kien-truc-feed": [
+   "realtime-va-fan-out",
+   "chi-phi-ha-tang",
+   "doi-ngon-ngu-va-runtime",
+   "hot-partition-va-thundering-herd",
+   "cache-va-invalidation"
+  ],
+  "meta-2014-mysql-gtid": [
+   "failover-va-replica",
+   "migration-khong-downtime",
+   "tu-dong-hoa-van-hanh"
+  ],
+  "uber-2026-m3db-subcluster": [
+   "sharding-va-tach-database",
+   "do-tin-cay-va-multi-region",
+   "hot-partition-va-thundering-herd"
+  ],
+  "atlassian-2019-multi-region-latency-thap": [
+   "do-tin-cay-va-multi-region",
+   "nen-tang-noi-bo-cho-service",
+   "hot-partition-va-thundering-herd",
+   "sharding-va-tach-database",
+   "cache-va-invalidation"
+  ],
+  "hotstar-2019-traffic-song-than": [
+   "chi-phi-ha-tang",
+   "hot-partition-va-thundering-herd"
+  ],
+  "stackoverflow-2023-teams-len-azure": [
+   "migration-khong-downtime",
+   "chi-phi-ha-tang"
+  ],
+  "twitter-2022-exabyte-len-gcp": [
+   "chi-phi-ha-tang",
+   "nen-tang-noi-bo-cho-service",
+   "migration-khong-downtime"
+  ],
+  "uber-2016-postgres-sang-mysql": [
+   "chon-database-theo-workload",
+   "do-tin-cay-va-multi-region"
+  ],
+  "cloudflare-2024-migrate-dns-db": [
+   "sharding-va-tach-database",
+   "migration-khong-downtime",
+   "nen-tang-noi-bo-cho-service"
+  ],
+  "instagram-2015-multi-datacenter": [
+   "do-tin-cay-va-multi-region",
+   "hot-partition-va-thundering-herd",
+   "cache-va-invalidation",
+   "su-co-va-postmortem"
+  ],
+  "figma-2017-rate-limiting": [
+   "hot-partition-va-thundering-herd",
+   "load-shedding-va-backpressure"
+  ],
+  "discord-2017-elixir-5m-users": [
+   "realtime-va-fan-out",
+   "doi-ngon-ngu-va-runtime",
+   "hot-partition-va-thundering-herd"
+  ],
+  "slack-2020-vitess": [
+   "sharding-va-tach-database",
+   "migration-khong-downtime",
+   "hot-partition-va-thundering-herd"
+  ],
+  "github-2021-cai-thien-deploy": [
+   "deploy-va-release-an-toan",
+   "nen-tang-noi-bo-cho-service"
+  ],
+  "etsy-2026-sharding-sang-vitess": [
+   "sharding-va-tach-database",
+   "migration-khong-downtime",
+   "hot-partition-va-thundering-herd"
+  ],
+  "airbnb-2025-du-lieu-da-san-pham": [
+   "chon-database-theo-workload",
+   "monolith-va-microservices"
+  ],
+  "linkedin-2017-multi-cluster-monolith": [
+   "monolith-va-microservices",
+   "do-tin-cay-va-multi-region",
+   "hot-partition-va-thundering-herd"
+  ],
+  "whatsapp-2012-2-trieu-ket-noi": [
+   "scale-doc-truoc",
+   "doi-ngon-ngu-va-runtime",
+   "realtime-va-fan-out"
+  ],
+  "airbnb-2020-test-pipeline-soa": [
+   "monolith-va-microservices",
+   "deploy-va-release-an-toan",
+   "nen-tang-noi-bo-cho-service"
+  ],
+  "twitter-2023-scale-doc-users-db": [
+   "sharding-va-tach-database",
+   "chon-database-theo-workload"
+  ],
+  "github-2021-partitioning-mysql": [
+   "sharding-va-tach-database",
+   "migration-khong-downtime",
+   "scale-doc-truoc"
+  ],
+  "grab-2022-orders-oltp-olap": [
+   "chon-database-theo-workload",
+   "hot-partition-va-thundering-herd",
+   "chi-phi-ha-tang",
+   "event-driven-va-message-queue"
+  ],
+  "discord-2020-go-sang-rust": [
+   "doi-ngon-ngu-va-runtime",
+   "deploy-va-release-an-toan",
+   "cache-va-invalidation"
+  ],
+  "grab-2016-rails-sang-go": [
+   "migration-khong-downtime",
+   "doi-ngon-ngu-va-runtime",
+   "deploy-va-release-an-toan"
+  ],
+  "grab-2025-counter-service-rust": [
+   "doi-ngon-ngu-va-runtime",
+   "chi-phi-ha-tang"
+  ],
+  "shopify-2018-pods": [
+   "sharding-va-tach-database",
+   "do-tin-cay-va-multi-region",
+   "scale-doc-truoc"
+  ],
+  "netflix-2016-cloud-migration": [
+   "do-tin-cay-va-multi-region",
+   "migration-khong-downtime",
+   "monolith-va-microservices",
+   "chi-phi-ha-tang",
+   "su-co-va-postmortem"
+  ],
+  "gitlab-2019-delayed-replication": [
+   "failover-va-replica",
+   "su-co-va-postmortem"
+  ],
+  "figma-2019-ha-tang-tong-quan": [
+   "scale-doc-truoc",
+   "realtime-va-fan-out",
+   "sharding-va-tach-database"
+  ],
+  "instagram-2011-sharding-ids": [
+   "sharding-va-tach-database",
+   "sinh-id-phan-tan",
+   "chon-database-theo-workload"
+  ],
+  "quora-2021-hbase-sang-myrocks": [
+   "chon-database-theo-workload",
+   "migration-khong-downtime"
+  ],
+  "gocardless-2017-incident-postgres": [
+   "failover-va-replica",
+   "migration-khong-downtime",
+   "chi-phi-ha-tang",
+   "su-co-va-postmortem",
+   "tu-dong-hoa-van-hanh"
+  ],
+  "netflix-2018-evcache-ram-sang-ssd": [
+   "chi-phi-ha-tang",
+   "do-tin-cay-va-multi-region",
+   "cache-va-invalidation"
+  ],
+  "grab-2019-bulkhead-fallback": [
+   "hot-partition-va-thundering-herd",
+   "do-tin-cay-va-multi-region",
+   "nen-tang-noi-bo-cho-service",
+   "cache-va-invalidation",
+   "load-shedding-va-backpressure"
+  ],
+  "gocardless-2015-postgres-migration-khong-downtime": [
+   "migration-khong-downtime",
+   "deploy-va-release-an-toan",
+   "su-co-va-postmortem"
+  ],
+  "tinder-2019-geosharding": [
+   "sharding-va-tach-database",
+   "hot-partition-va-thundering-herd"
+  ],
+  "discord-2026-voice-outage": [
+   "hot-partition-va-thundering-herd",
+   "do-tin-cay-va-multi-region",
+   "deploy-va-release-an-toan",
+   "realtime-va-fan-out",
+   "su-co-va-postmortem",
+   "load-shedding-va-backpressure"
+  ],
+  "soundcloud-2021-bff": [
+   "monolith-va-microservices",
+   "nen-tang-noi-bo-cho-service"
+  ],
+  "soundcloud-2021-value-added-services": [
+   "monolith-va-microservices",
+   "nen-tang-noi-bo-cho-service",
+   "migration-khong-downtime"
+  ],
+  "tinder-2019-geosharding-kien-truc": [
+   "sharding-va-tach-database",
+   "hot-partition-va-thundering-herd"
+  ],
+  "tinder-2019-geosharding-consistency": [
+   "sharding-va-tach-database",
+   "hot-partition-va-thundering-herd",
+   "event-driven-va-message-queue"
+  ],
+  "etsy-2024-du-bao-chi-phi-cloud": [
+   "chi-phi-ha-tang"
+  ],
+  "zalando-2025-event-driven-sang-api": [
+   "realtime-va-fan-out",
+   "hot-partition-va-thundering-herd",
+   "monolith-va-microservices",
+   "cache-va-invalidation",
+   "event-driven-va-message-queue"
+  ],
+  "allegro-2016-chuyen-data-center-dc5": [
+   "migration-khong-downtime",
+   "chi-phi-ha-tang"
+  ],
+  "gitlab-2019-hanh-trinh-cicd-kubernetes": [
+   "deploy-va-release-an-toan"
+  ],
+  "meta-2026-migrate-data-ingestion": [
+   "migration-khong-downtime"
+  ],
+  "monzo-2023-giam-tai-khi-spike": [
+   "hot-partition-va-thundering-herd",
+   "cache-va-invalidation",
+   "load-shedding-va-backpressure"
+  ],
+  "meta-2025-tien-hoa-ha-tang": [
+   "scale-doc-truoc",
+   "do-tin-cay-va-multi-region",
+   "sharding-va-tach-database",
+   "cache-va-invalidation"
+  ],
+  "atlassian-2019-jira-event-driven": [
+   "realtime-va-fan-out",
+   "nen-tang-noi-bo-cho-service",
+   "event-driven-va-message-queue"
+  ],
+  "wix-2015-mysql-thay-nosql": [
+   "chon-database-theo-workload",
+   "sinh-id-phan-tan",
+   "giao-dich-phan-tan"
+  ],
+  "linkedin-2018-search-federation": [
+   "monolith-va-microservices",
+   "migration-khong-downtime"
+  ],
+  "quora-2016-chiu-tham-hoa": [
+   "failover-va-replica",
+   "su-co-va-postmortem"
+  ],
+  "inngest-2026-migrate-foundationdb": [
+   "sharding-va-tach-database",
+   "chon-database-theo-workload",
+   "hot-partition-va-thundering-herd"
+  ],
+  "reddit-2020-chuyen-sang-kubernetes": [
+   "nen-tang-noi-bo-cho-service",
+   "migration-khong-downtime"
+  ],
+  "twilio-2014-thay-data-pipeline": [
+   "sharding-va-tach-database",
+   "migration-khong-downtime",
+   "sinh-id-phan-tan"
+  ],
+  "goldmansachs-2021-multi-region-rds-aurora": [
+   "do-tin-cay-va-multi-region"
+  ],
+  "canva-2024-su-co-api-gateway": [
+   "su-co-va-postmortem",
+   "hot-partition-va-thundering-herd",
+   "deploy-va-release-an-toan",
+   "cache-va-invalidation",
+   "load-shedding-va-backpressure"
+  ],
+  "notion-2026-multi-region-data": [
+   "do-tin-cay-va-multi-region",
+   "sharding-va-tach-database",
+   "event-driven-va-message-queue"
+  ],
+  "eleme-2020-tien-hoa-he-thong-giao-dich": [
+   "monolith-va-microservices",
+   "migration-khong-downtime"
+  ],
+  "expedia-2018-cassandra-sang-dynamodb": [
+   "chon-database-theo-workload",
+   "chi-phi-ha-tang"
+  ],
+  "planetscale-2026-lich-su-shard-postgres": [
+   "sharding-va-tach-database",
+   "chon-database-theo-workload"
+  ],
+  "render-2025-song-sot-su-co-aws": [
+   "su-co-va-postmortem",
+   "do-tin-cay-va-multi-region",
+   "chi-phi-ha-tang"
+  ],
+  "zomato-2016-feed-redis-sang-cassandra": [
+   "chon-database-theo-workload",
+   "migration-khong-downtime",
+   "realtime-va-fan-out"
+  ],
+  "airbnb-2026-adaptive-traffic-kv-store": [
+   "hot-partition-va-thundering-herd",
+   "cache-va-invalidation",
+   "load-shedding-va-backpressure"
+  ],
+  "alibaba-2019-thap-ky-tien-hoa-database": [
+   "chon-database-theo-workload",
+   "hot-partition-va-thundering-herd",
+   "su-co-va-postmortem"
+  ],
+  "zalando-2026-chuyen-sang-flink": [
+   "migration-khong-downtime",
+   "chi-phi-ha-tang",
+   "event-driven-va-message-queue",
+   "tu-dong-hoa-van-hanh"
+  ],
+  "gocardless-2020-su-co-vault-tls": [
+   "su-co-va-postmortem",
+   "do-tin-cay-va-multi-region",
+   "tu-dong-hoa-van-hanh"
+  ],
+  "zig-2024-aws-sang-tu-host": [
+   "chi-phi-ha-tang"
+  ],
+  "notion-2021-shard-postgres": [
+   "sharding-va-tach-database",
+   "migration-khong-downtime",
+   "giao-dich-phan-tan"
+  ],
+  "mozilla-2019-su-co-add-ons-chung-chi": [
+   "su-co-va-postmortem",
+   "deploy-va-release-an-toan"
+  ],
+  "planetscale-2025-su-co-aws-us-east-1": [
+   "su-co-va-postmortem",
+   "do-tin-cay-va-multi-region"
+  ],
+  "coinbase-2026-postmortem-thang-5": [
+   "su-co-va-postmortem",
+   "do-tin-cay-va-multi-region",
+   "event-driven-va-message-queue"
+  ],
+  "eleme-2020-giao-dich-phan-2": [
+   "sharding-va-tach-database",
+   "migration-khong-downtime",
+   "realtime-va-fan-out",
+   "event-driven-va-message-queue"
+  ],
+  "inngest-2026-foundationdb-phan-1": [
+   "chon-database-theo-workload",
+   "hot-partition-va-thundering-herd"
+  ],
+  "eleme-2020-giao-dich-phan-6": [
+   "monolith-va-microservices",
+   "giao-dich-phan-tan"
+  ],
+  "eleme-2020-giao-dich-phan-3": [
+   "su-co-va-postmortem",
+   "deploy-va-release-an-toan"
+  ],
+  "alibaba-2019-thap-ky-database-phan-2": [
+   "hot-partition-va-thundering-herd",
+   "cache-va-invalidation",
+   "chon-database-theo-workload"
+  ],
+  "warpstream-2025-chiu-su-co-region": [
+   "do-tin-cay-va-multi-region",
+   "deploy-va-release-an-toan"
+  ],
+  "vitess-2022-cut-over-online-ddl": [
+   "migration-khong-downtime",
+   "deploy-va-release-an-toan"
+  ],
+  "uber-2025-compute-len-kubernetes": [
+   "migration-khong-downtime",
+   "nen-tang-noi-bo-cho-service"
+  ],
+  "eleme-2020-giao-dich-phan-4": [
+   "cache-va-invalidation",
+   "realtime-va-fan-out",
+   "event-driven-va-message-queue"
+  ],
+  "eleme-2020-giao-dich-phan-5": [
+   "su-co-va-postmortem",
+   "do-tin-cay-va-multi-region",
+   "nen-tang-noi-bo-cho-service",
+   "event-driven-va-message-queue"
+  ],
+  "triggerdev-2024-xmin-horizon-vacuum": [
+   "su-co-va-postmortem",
+   "chon-database-theo-workload",
+   "giao-dich-phan-tan"
+  ],
+  "triggerdev-2026-nang-cap-db-56tb": [
+   "migration-khong-downtime",
+   "sharding-va-tach-database",
+   "chon-database-theo-workload"
+  ],
+  "openai-2023-su-co-chatgpt-20-3": [
+   "su-co-va-postmortem",
+   "cache-va-invalidation"
+  ],
+  "mercari-2019-giao-dich-thanh-toan": [
+   "giao-dich-phan-tan",
+   "monolith-va-microservices"
+  ],
+  "capitalone-2020-active-active-shared-nothing": [
+   "failover-va-replica",
+   "chon-database-theo-workload"
+  ],
+  "twilio-2017-ratequeue": [
+   "failover-va-replica",
+   "su-co-va-postmortem",
+   "tu-dong-hoa-van-hanh"
+  ],
+  "ebay-2020-kafka-dr": [
+   "do-tin-cay-va-multi-region",
+   "realtime-va-fan-out",
+   "event-driven-va-message-queue"
+  ],
+  "openai-2018-kubernetes-2500-node": [
+   "nen-tang-noi-bo-cho-service",
+   "scale-doc-truoc",
+   "tu-dong-hoa-van-hanh"
+  ],
+  "zerodha-2021-scale-bang-le-thuong": [
+   "chi-phi-ha-tang",
+   "doi-ngon-ngu-va-runtime",
+   "realtime-va-fan-out",
+   "event-driven-va-message-queue"
+  ],
+  "ebay-2019-grit-giao-dich-phan-tan": [
+   "giao-dich-phan-tan"
+  ],
+  "stripe-2026-tu-sua-fleet-database": [
+   "failover-va-replica",
+   "nen-tang-noi-bo-cho-service",
+   "tu-dong-hoa-van-hanh"
+  ],
+  "openai-2021-kubernetes-7500-node": [
+   "nen-tang-noi-bo-cho-service",
+   "hot-partition-va-thundering-herd",
+   "tu-dong-hoa-van-hanh"
+  ],
+  "cloudflare-2026-500-tbps-16-nam": [
+   "do-tin-cay-va-multi-region",
+   "hot-partition-va-thundering-herd"
+  ],
+  "zalando-2025-query-tu-dos-search": [
+   "su-co-va-postmortem",
+   "load-shedding-va-backpressure"
+  ],
+  "yelp-2022-kafka-on-paasta-phan-2": [
+   "migration-khong-downtime",
+   "nen-tang-noi-bo-cho-service",
+   "event-driven-va-message-queue",
+   "tu-dong-hoa-van-hanh"
+  ],
+  "neon-2025-aws-cni-outage": [
+   "su-co-va-postmortem",
+   "deploy-va-release-an-toan"
+  ],
+  "atlassian-2026-streamhub-kinesis-sang-kafka": [
+   "chi-phi-ha-tang",
+   "do-tin-cay-va-multi-region",
+   "load-shedding-va-backpressure",
+   "event-driven-va-message-queue"
+  ],
+  "wix-2022-cache-cross-region": [
+   "cache-va-invalidation",
+   "do-tin-cay-va-multi-region",
+   "event-driven-va-message-queue"
+  ],
+  "riotgames-2015-chat-phan-2-servers": [
+   "realtime-va-fan-out",
+   "do-tin-cay-va-multi-region",
+   "tu-dong-hoa-van-hanh"
+  ],
+  "riotgames-2015-chat-phan-3-persistence": [
+   "chon-database-theo-workload",
+   "giao-dich-phan-tan"
+  ],
+  "yelp-2021-kafka-on-paasta-phan-1": [
+   "nen-tang-noi-bo-cho-service",
+   "event-driven-va-message-queue",
+   "tu-dong-hoa-van-hanh"
+  ],
+  "railway-2026-su-co-us-east": [
+   "su-co-va-postmortem",
+   "do-tin-cay-va-multi-region"
+  ],
+  "canva-2026-worker-backpressure": [
+   "load-shedding-va-backpressure",
+   "hot-partition-va-thundering-herd",
+   "event-driven-va-message-queue"
+  ],
+  "allegro-2023-3tb-xuong-100gb": [
+   "chi-phi-ha-tang"
+  ],
+  "flyio-2022-fly-postgres": [
+   "failover-va-replica",
+   "nen-tang-noi-bo-cho-service",
+   "tu-dong-hoa-van-hanh"
+  ],
+  "line-2026-e2ee-kafka": [
+   "migration-khong-downtime",
+   "event-driven-va-message-queue"
+  ],
+  "google-2020-meet-30x": [
+   "load-shedding-va-backpressure",
+   "su-co-va-postmortem"
+  ],
+  "mozilla-2022-firefox-outage": [
+   "su-co-va-postmortem",
+   "deploy-va-release-an-toan"
+  ],
+  "monzo-2024-queue-tren-kafka": [
+   "nen-tang-noi-bo-cho-service",
+   "event-driven-va-message-queue"
+  ],
+  "walmart-2017-scale-cassandra": [
+   "chon-database-theo-workload",
+   "hot-partition-va-thundering-herd"
+  ],
+  "inngest-2026-su-co-thang-9": [
+   "su-co-va-postmortem",
+   "hot-partition-va-thundering-herd",
+   "load-shedding-va-backpressure"
+  ],
+  "coinbase-2026-postmortem-thang-7": [
+   "su-co-va-postmortem",
+   "deploy-va-release-an-toan"
+  ],
+  "neon-2026-cai-thien-do-tin-cay": [
+   "su-co-va-postmortem",
+   "deploy-va-release-an-toan"
+  ],
+  "algolia-2015-dns-fallback": [
+   "do-tin-cay-va-multi-region"
+  ],
+  "inngest-2024-queue-retrospective-thang-10": [
+   "su-co-va-postmortem",
+   "event-driven-va-message-queue",
+   "sharding-va-tach-database"
+  ],
+  "wix-2020-6-event-driven-patterns-phan-2": [
+   "event-driven-va-message-queue",
+   "giao-dich-phan-tan"
+  ],
+  "notion-2026-dlq-explorer": [
+   "event-driven-va-message-queue",
+   "nen-tang-noi-bo-cho-service"
+  ],
+  "zillow-2016-streaming-data": [
+   "event-driven-va-message-queue"
+  ],
+  "upstash-2026-redis-khi-mat-az": [
+   "failover-va-replica",
+   "scale-doc-truoc",
+   "tu-dong-hoa-van-hanh"
+  ],
+  "monzo-2020-autoscaling": [
+   "nen-tang-noi-bo-cho-service",
+   "chi-phi-ha-tang",
+   "tu-dong-hoa-van-hanh"
+  ],
+  "doximity-2022-ruby-kafka": [
+   "event-driven-va-message-queue",
+   "nen-tang-noi-bo-cho-service"
+  ],
+  "booking-2014-crash-safe-replication": [
+   "scale-doc-truoc",
+   "failover-va-replica"
+  ],
+  "atlassian-2026-events-rail-webhook": [
+   "event-driven-va-message-queue",
+   "load-shedding-va-backpressure"
+  ],
+  "trivago-2026-kafka-consumer-chi-phi": [
+   "event-driven-va-message-queue",
+   "chi-phi-ha-tang"
+  ],
+  "wix-2020-6-event-driven-patterns-phan-1": [
+   "event-driven-va-message-queue",
+   "scale-doc-truoc"
+  ],
+  "salesforce-2026-load-shedding-tier-0": [
+   "load-shedding-va-backpressure",
+   "hot-partition-va-thundering-herd"
+  ],
+  "cloudflare-2025-workers-kv-thiet-ke-lai": [
+   "failover-va-replica",
+   "migration-khong-downtime",
+   "chon-database-theo-workload",
+   "su-co-va-postmortem"
+  ],
+  "redpanda-2025-su-co-gcp": [
+   "su-co-va-postmortem",
+   "do-tin-cay-va-multi-region"
+  ],
+  "inngest-2023-durable-workflow-khong-can-queue": [
+   "event-driven-va-message-queue"
+  ],
+  "instacart-2020-logical-replica-tu-snapshot": [
+   "migration-khong-downtime"
+  ],
+  "upstash-2026-qstash-tin-cay": [
+   "load-shedding-va-backpressure",
+   "event-driven-va-message-queue",
+   "migration-khong-downtime"
+  ],
+  "gocardless-2020-postgres-migration-rails": [
+   "migration-khong-downtime",
+   "deploy-va-release-an-toan"
+  ],
+  "yelp-2021-failover-strategy": [
+   "do-tin-cay-va-multi-region",
+   "tu-dong-hoa-van-hanh",
+   "chi-phi-ha-tang"
+  ],
+  "grammarly-2021-aws-nhieu-region": [
+   "do-tin-cay-va-multi-region",
+   "nen-tang-noi-bo-cho-service"
+  ],
+  "quora-2013-distributed-cron": [
+   "tu-dong-hoa-van-hanh",
+   "nen-tang-noi-bo-cho-service"
+  ],
+  "atlassian-2026-opensearch-aosc": [
+   "migration-khong-downtime",
+   "sharding-va-tach-database",
+   "load-shedding-va-backpressure"
+  ],
+  "github-2026-search-ha-ghes": [
+   "failover-va-replica",
+   "migration-khong-downtime"
+  ],
+  "planetscale-2025-postgres-ha-cdc": [
+   "chon-database-theo-workload",
+   "failover-va-replica"
+  ],
+  "yelp-2020-cassandra-kubernetes-operator": [
+   "tu-dong-hoa-van-hanh",
+   "nen-tang-noi-bo-cho-service"
+  ],
+  "railway-2022-logs-v2": [
+   "nen-tang-noi-bo-cho-service",
+   "realtime-va-fan-out"
+  ],
+  "soundcloud-2016-lessons-in-resilience": [
+   "load-shedding-va-backpressure",
+   "nen-tang-noi-bo-cho-service"
+  ],
+  "pinterest-2021-ads-streaming-ha": [
+   "tu-dong-hoa-van-hanh",
+   "failover-va-replica",
+   "event-driven-va-message-queue"
+  ],
+  "allegro-2024-circuit-breaker": [
+   "load-shedding-va-backpressure",
+   "tu-dong-hoa-van-hanh"
+  ],
+  "dream11-2021-scale-in-scale-out": [
+   "chi-phi-ha-tang",
+   "tu-dong-hoa-van-hanh"
+  ],
+  "achievers-2022-service-mesh-phan-1": [
+   "nen-tang-noi-bo-cho-service",
+   "do-tin-cay-va-multi-region"
+  ],
+  "twilio-2011-ha-cloud": [
+   "tu-dong-hoa-van-hanh",
+   "chon-database-theo-workload"
+  ],
+  "neon-2024-database-per-user": [
+   "sharding-va-tach-database",
+   "migration-khong-downtime"
+  ],
+  "zalando-2024-autoscale-elasticsearch": [
+   "tu-dong-hoa-van-hanh",
+   "su-co-va-postmortem"
+  ],
+  "vitess-2026-emergency-reparent": [
+   "failover-va-replica",
+   "tu-dong-hoa-van-hanh"
+  ],
+  "alibaba-2026-polardb-x-ha": [
+   "failover-va-replica",
+   "do-tin-cay-va-multi-region"
+  ],
+  "yahoo-2015-bookkeeper": [
+   "event-driven-va-message-queue",
+   "nen-tang-noi-bo-cho-service"
+  ],
+  "medium-2015-hotspot-dynamodb": [
+   "hot-partition-va-thundering-herd"
+  ],
+  "vitess-2022-vtorc": [
+   "failover-va-replica",
+   "tu-dong-hoa-van-hanh"
+  ],
+  "trivago-2026-keda-kafka-sinks": [
+   "chi-phi-ha-tang",
+   "event-driven-va-message-queue",
+   "tu-dong-hoa-van-hanh"
+  ],
+  "alibaba-2021-multi-active-dr": [
+   "do-tin-cay-va-multi-region"
+  ],
+  "deno-2023-deno-kv-internals": [
+   "chon-database-theo-workload",
+   "giao-dich-phan-tan"
+  ],
+  "triggerdev-2026-su-co-runs-list": [
+   "su-co-va-postmortem",
+   "load-shedding-va-backpressure",
+   "scale-doc-truoc"
+  ],
+  "deno-2023-deploy-postmortem": [
+   "su-co-va-postmortem",
+   "do-tin-cay-va-multi-region"
+  ],
+  "capitalone-2021-dynamodb-resiliency": [
+   "failover-va-replica",
+   "chon-database-theo-workload",
+   "migration-khong-downtime"
+  ],
+  "zerodha-2021-working-with-postgresql": [
+   "sharding-va-tach-database",
+   "cache-va-invalidation",
+   "chon-database-theo-workload"
+  ],
+  "railway-2026-su-co-cache-du-lieu-user": [
+   "cache-va-invalidation",
+   "su-co-va-postmortem",
+   "deploy-va-release-an-toan"
+  ],
+  "planetscale-2026-traffic-control": [
+   "load-shedding-va-backpressure"
+  ],
+  "triggerdev-2026-su-co-vercel-env": [
+   "su-co-va-postmortem",
+   "deploy-va-release-an-toan"
+  ],
+  "tigerbeetle-2026-trillion-transactions": [
+   "sharding-va-tach-database",
+   "chon-database-theo-workload",
+   "failover-va-replica"
+  ],
+  "render-2024-ha-postgresql": [
+   "failover-va-replica"
+  ],
+  "cloudflare-2026-dnssec-de-tld": [
+   "su-co-va-postmortem",
+   "cache-va-invalidation",
+   "do-tin-cay-va-multi-region"
+  ],
+  "gojek-2022-geo-search-10x": [
+   "scale-doc-truoc",
+   "hot-partition-va-thundering-herd",
+   "chon-database-theo-workload"
+  ]
+ },
+ "url_slug": {
+  "https://netflixtechblog.com/lessons-netflix-learned-from-the-aws-outage-deefe5fd0c04": "netflix-2011-bai-hoc-aws-outage",
+  "https://medium.com/netflix-techblog/evolution-of-application-data-caching-from-ram-to-ssd-a33d6fa7a690": "netflix-2018-evcache-ram-sang-ssd",
+  "https://dropbox.tech/infrastructure/increasing-magic-pocket-write-throughput-by-removing-our-ssd-cache-disks": "dropbox-2022-magic-pocket-bo-ssd-cache",
+  "https://dropbox.tech/infrastructure/four-years-of-smr-storage-what-we-love-and-whats-next": "dropbox-2023-smr-storage",
+  "https://dropbox.tech/infrastructure/infrastructure-update-evolution-of-the-dropbox-backbone-network": "dropbox-2017-backbone-network",
+  "https://www.figma.com/blog/under-the-hood-of-figmas-infrastructure/": "figma-2019-ha-tang-tong-quan",
+  "https://medium.com/figma-design/an-alternative-approach-to-rate-limiting-f8a06cf7c94c": "figma-2017-rate-limiting",
+  "https://github.blog/2021-01-25-improving-how-we-deploy-github/": "github-2021-cai-thien-deploy",
+  "https://engineering.grab.com/beyond-retries-part-2": "grab-2019-bulkhead-fallback",
+  "https://engineering.grab.com/seamless-migration": "grab-2024-migrate-streaming",
+  "https://engineering.grab.com/counter-service-how-we-rewrote-it-in-rust": "grab-2025-counter-service-rust",
+  "https://engineering.instagram.com/handling-growth-with-postgres-5-tips-from-instagram-d5d7e7ffdfcb": "instagram-2013-postgres-5-meo",
+  "https://segment.com/blog/the-million-dollar-eng-problem/": "segment-2017-dynamodb-trieu-do",
+  "https://segment.com/blog/a-brief-history-of-the-uuid": "segment-2017-ksuid",
+  "https://shopify.engineering/a-pods-architecture-to-allow-shopify-to-scale": "shopify-2018-pods",
+  "https://shopify.engineering/scaling-inventory-reservations": "shopify-2026-redis-sang-mysql",
+  "https://slack.engineering/re-architecting-slacks-workspace-preferences-how-to-move-to-an-eav-model-to-support-scalability/": "slack-2018-workspace-preferences-eav",
+  "https://stackoverflow.blog/2023/08/30/journey-to-the-cloud-part-i-migrating-stack-overflow-teams-to-azure/": "stackoverflow-2023-teams-len-azure",
+  "https://blog.x.com/engineering/en_us/topics/infrastructure/2023/how-we-scaled-reads-on-the-twitter-users-database": "twitter-2023-scale-doc-users-db",
+  "https://blog.x.com/engineering/en_us/topics/infrastructure/2022/scaling-data-access-by-moving-an-exabyte-of-data-to-google-cloud": "twitter-2022-exabyte-len-gcp",
+  "https://www.uber.com/us/en/blog/from-chaos-to-control/": "uber-2026-m3db-subcluster",
+  "https://discord.com/blog/behind-the-scenes-of-the-3-25-26-voice-outage": "discord-2026-voice-outage",
+  "https://airbnb.tech/uncategorized/scaling-beyond-one-how-airbnb-evolved-its-data-architecture-for-a-multi-product-world/": "airbnb-2025-du-lieu-da-san-pham",
+  "https://medium.com/airbnb-engineering/building-an-effective-test-pipeline-in-a-service-oriented-world-6968c513c6bd": "airbnb-2020-test-pipeline-soa",
+  "https://blog.allegro.tech/2015/02/Evolution-of-our-platform-architecture.html": "allegro-2015-tien-hoa-kien-truc",
+  "https://medium.com/atlassian-engineering/our-not-so-magic-journey-scaling-low-latency-multi-region-services-on-aws-398a30687c48": "atlassian-2019-multi-region-latency-thap",
+  "https://blog.cloudflare.com/migrating-billions-of-records-moving-our-active-dns-database-while-in-use/": "cloudflare-2024-migrate-dns-db",
+  "https://blog.cloudflare.com/deep-dive-into-cloudflares-sept-12-dashboard-and-api-outage/": "cloudflare-2025-outage-dashboard-api",
+  "https://blog.hotstar.com/scaling-for-tsunami-traffic-2ec290c37504": "hotstar-2019-traffic-song-than",
+  "https://blog.hotstar.com/hotstars-journey-from-ec2-to-containers-86ea4e4880fd": "hotstar-2020-ec2-sang-container",
+  "https://www.etsy.com/codeascraft/migrating-etsyas-database-sharding-to-vitess": "etsy-2026-sharding-sang-vitess",
+  "https://about.gitlab.com/blog/2019/02/13/delayed-replication-for-disaster-recovery-with-postgresql/": "gitlab-2019-delayed-replication",
+  "https://gocardless.com/blog/zero-downtime-postgres-migrations-the-hard-parts/": "gocardless-2015-postgres-migration-khong-downtime",
+  "https://gocardless.com/blog/incident-review-api-and-dashboard-outage-on-10th-october/": "gocardless-2017-incident-postgres",
+  "http://highscalability.com/blog/2016/10/12/lessons-learned-from-scaling-uber-to-2000-engineers-1000-ser.html": "uber-2016-bai-hoc-2000-ky-su",
+  "https://engineering.linkedin.com/blog/2017/11/improving-resiliency-and-stability-of-a-large-scale-api": "linkedin-2017-multi-cluster-monolith",
+  "https://engineering.fb.com/2014/09/18/core-infra/lessons-from-deploying-mysql-gtid-at-scale/": "meta-2014-mysql-gtid",
+  "https://monzo.com/blog/2022/11/02/argo-rollouts-at-scale": "monzo-2022-argo-rollouts",
+  "https://medium.com/@Pinterest_Engineering/building-a-dynamic-and-responsive-pinterest-7d410e99f0a9": "pinterest-2018-kien-truc-feed",
+  "https://medium.com/pinterest-engineering/scaling-cache-infrastructure-at-pinterest-422d6d294ece": "pinterest-2020-scale-cache",
+  "https://quoraengineering.quora.com/Migration-from-HBase-to-MyRocks-at-Quora": "quora-2021-hbase-sang-myrocks",
+  "https://developers.soundcloud.com/blog/service-architecture-3": "soundcloud-2021-domain-gateway",
+  "https://www.wix.engineering/post/wix-inbox-journey-3-approaches-for-zero-downtime-database-migration": "wix-2021-3-cach-migrate-db",
+  "https://engineering.zalando.com/posts/2021/11/parallel-run.html": "zalando-2021-parallel-run",
+  "https://medium.com/tinder/geosharded-recommendations-part-1-sharding-approach-d5d54e0ec77a": "tinder-2019-geosharding",
+  "https://developers.soundcloud.com/blog/service-architecture-1": "soundcloud-2021-bff",
+  "https://developers.soundcloud.com/blog/service-architecture-2": "soundcloud-2021-value-added-services",
+  "https://medium.com/tinder/geosharded-recommendations-part-2-architecture-3396a8a7efb": "tinder-2019-geosharding-kien-truc",
+  "https://medium.com/tinder/geosharded-recommendations-part-3-consistency-2d2cb2f0594b": "tinder-2019-geosharding-consistency",
+  "https://blog.allegro.tech/2016/02/datacenter-migration-great-adventure.html": "allegro-2016-chuyen-data-center-dc5",
+  "https://medium.com/atlassian-engineering/using-an-event-driven-architecture-to-improve-jira-software-responsiveness-542ac332f2f": "atlassian-2019-jira-event-driven",
+  "https://www.etsy.com/codeascraft/enhancing-cloud-usage-forecasting-monitoring--optimizing": "etsy-2024-du-bao-chi-phi-cloud",
+  "https://about.gitlab.com/blog/gitlab-journey-to-cicd/": "gitlab-2019-hanh-trinh-cicd-kubernetes",
+  "https://engineering.linkedin.com/blog/2018/03/search-federation-architecture-at-linkedin": "linkedin-2018-search-federation",
+  "https://engineering.fb.com/2025/09/29/data-infrastructure/metas-infrastructure-evolution-and-the-advent-of-ai/": "meta-2025-tien-hoa-ha-tang",
+  "https://engineering.fb.com/2026/05/12/data-infrastructure/migrating-data-ingestion-systems-at-meta-scale/": "meta-2026-migrate-data-ingestion",
+  "https://monzo.com/blog/2023/10/12/protecting-our-platform-from-spikes-in-usage-by-reducing-load-from-the-monzo": "monzo-2023-giam-tai-khi-spike",
+  "https://www.quora.com/q/quoraengineering/Ensuring-Quoras-Resilience-to-Disaster": "quora-2016-chiu-tham-hoa",
+  "https://www.wix.engineering/post/scaling-to-100m-mysql-is-a-better-nosql": "wix-2015-mysql-thay-nosql",
+  "https://engineering.zalando.com/posts/2025/03/event-driven-to-api.html": "zalando-2025-event-driven-sang-api",
+  "https://airbnb.tech/infrastructure/from-static-rate-limiting-to-adaptive-traffic-management-in-airbnbs-key-value-store/": "airbnb-2026-adaptive-traffic-kv-store",
+  "https://www.alibabacloud.com/blog/a-decade-of-evolution-of-alibabas-databases---part-1_594444": "alibaba-2019-thap-ky-tien-hoa-database",
+  "https://www.canva.dev/blog/engineering/canva-incident-report-api-gateway-outage/": "canva-2024-su-co-api-gateway",
+  "https://www.coinbase.com/blog/a-postmortem-of-our-may-7-2026-outage": "coinbase-2026-postmortem-thang-5",
+  "https://www.alibabacloud.com/blog/5-year-evolution-of-ele-mes-transaction-system-part-1_596825": "eleme-2020-tien-hoa-he-thong-giao-dich",
+  "https://medium.com/expedia-group-tech/dynamodb-why-migrate-to-dynamodb-from-cassandra-f4955be87b19": "expedia-2018-cassandra-sang-dynamodb",
+  "https://gocardless.com/blog/incident-review-service-outage-on-25-october-2020/": "gocardless-2020-su-co-vault-tls",
+  "https://developer.gs.com/blog/posts/building-multi-region-resiliency-with-amazon-rds-and-amazon-aurora": "goldmansachs-2021-multi-region-rds-aurora",
+  "https://www.inngest.com/blog/migration-to-foundationdb-part-2": "inngest-2026-migrate-foundationdb",
+  "https://hacks.mozilla.org/2019/07/add-ons-outage-post-mortem-result/": "mozilla-2019-su-co-add-ons-chung-chi",
+  "https://www.notion.com/blog/sharding-postgres-at-notion": "notion-2021-shard-postgres",
+  "https://www.notion.com/blog/enabling-multi-region-data-systems-at-notion": "notion-2026-multi-region-data",
+  "https://planetscale.com/blog/the-history-of-postgres-sharding": "planetscale-2026-lich-su-shard-postgres",
+  "https://planetscale.com/blog/aws-us-east-1-incident-2025-10-20": "planetscale-2025-su-co-aws-us-east-1",
+  "https://redditblog.com/2020/10/12/the-great-k8s-migration/": "reddit-2020-chuyen-sang-kubernetes",
+  "https://render.com/blog/how-render-services-stayed-up-during-the-aws-october-outage": "render-2025-song-sot-su-co-aws",
+  "https://www.twilio.com/engineering/2014/06/26/how-we-replaced-our-data-pipeline-with-zero-downtime": "twilio-2014-thay-data-pipeline",
+  "https://engineering.zalando.com/posts/2026/07/migrating-ad-event-processing-to-flink.html": "zalando-2026-chuyen-sang-flink",
+  "https://ziglang.org/news/migrate-to-self-hosting/": "zig-2024-aws-sang-tu-host",
+  "https://www.zomato.com/blog/how-we-moved-our-food-feed-from-redis-to-cassandra": "zomato-2016-feed-redis-sang-cassandra",
+  "https://www.alibabacloud.com/blog/5-year-evolution-of-ele-mes-transaction-system-part-2_596826": "eleme-2020-giao-dich-phan-2",
+  "https://www.alibabacloud.com/blog/5-year-evolution-of-ele-mes-transaction-system-part-3_596827": "eleme-2020-giao-dich-phan-3",
+  "https://www.alibabacloud.com/blog/5-year-evolution-of-ele-mes-transaction-system-part-4_596828": "eleme-2020-giao-dich-phan-4",
+  "https://www.alibabacloud.com/blog/5-year-evolution-of-ele-mes-transaction-system-part-5_596829": "eleme-2020-giao-dich-phan-5",
+  "https://www.alibabacloud.com/blog/5-year-evolution-of-ele-mes-transaction-system-part-6_596830": "eleme-2020-giao-dich-phan-6",
+  "https://www.alibabacloud.com/blog/a-decade-of-evolution-of-alibabas-databases---part-2_594445": "alibaba-2019-thap-ky-database-phan-2",
+  "https://www.inngest.com/blog/migration-to-foundationdb-part-1": "inngest-2026-foundationdb-phan-1",
+  "https://www.coinbase.com/blog/a-postmortem-of-our-july-14-2026-incident": "coinbase-2026-postmortem-thang-7",
+  "https://www.uber.com/us/en/blog/migrating-large-scale-compute-workloads-to-kubernetes/": "uber-2025-compute-len-kubernetes",
+  "https://vitess.io/blog/2022-04-06-online-ddl-vitess-cut-over/": "vitess-2022-cut-over-online-ddl",
+  "https://www.warpstream.com/blog/no-record-left-behind-how-warpstream-can-withstand-cloud-provider-regional-outages": "warpstream-2025-chiu-su-co-region",
+  "https://medium.com/capital-one-tech/active-active-shared-nothing-database-architecture-304957ffb89": "capitalone-2020-active-active-shared-nothing",
+  "https://blog.cloudflare.com/500-tbps-of-capacity/": "cloudflare-2026-500-tbps-16-nam",
+  "https://doordash.engineering/2023/10/19/how-doordash-standardized-and-improved-microservices-caching/": "doordash-2023-chuan-hoa-cache",
+  "https://tech.ebayinc.com/engineering/grit-a-protocol-for-distributed-transactions-across-microservices/": "ebay-2019-grit-giao-dich-phan-tan",
+  "https://tech.ebayinc.com/engineering/resiliency-and-disaster-recovery-with-kafka/": "ebay-2020-kafka-dr",
+  "https://tech.instacart.com/instacarts-item-availability-architecture-solving-for-scale-and-consistency-f5661acb20a6": "instacart-0000-item-availability",
+  "https://engineering.mercari.com/en/blog/entry/20210831-2019-06-07-155849/": "mercari-2019-giao-dich-thanh-toan",
+  "https://openai.com/research/scaling-kubernetes-to-2500-nodes": "openai-2018-kubernetes-2500-node",
+  "https://openai.com/research/scaling-kubernetes-to-7500-nodes": "openai-2021-kubernetes-7500-node",
+  "https://openai.com/index/march-20-chatgpt-outage/": "openai-2023-su-co-chatgpt-20-3",
+  "https://stripe.dev/blog/how-stripe-uses-graph-search-and-state-machines-to-auto-remediate-a-global-database-fleet": "stripe-2026-tu-sua-fleet-database",
+  "https://trigger.dev/blog/stopping-xmin-horizon-blocking-postgres-vacuuming": "triggerdev-2024-xmin-horizon-vacuum",
+  "https://trigger.dev/blog/upgrading-a-56tb-database": "triggerdev-2026-nang-cap-db-56tb",
+  "https://www.twilio.com/blog/2017/11/chaos-engineering-ratequeue-ha.html": "twilio-2017-ratequeue",
+  "https://zerodha.tech/blog/being-future-ready-with-common-sense/": "zerodha-2021-scale-bang-le-thuong",
+  "https://blog.railway.com/p/incident-report-july-2-2026-us-east-services-outage": "railway-2026-su-co-us-east",
+  "https://www.canva.dev/blog/engineering/worker-backpressure-part-1-how-we-taught-our-queue-workers-to-slow-down/": "canva-2026-worker-backpressure",
+  "https://www.atlassian.com/blog/how-we-build/scaling-streamhub-transitioning-from-kinesis-to-kafka-for-145-billion-daily-events": "atlassian-2026-streamhub-kinesis-sang-kafka",
+  "https://monzo.com/blog/how-we-built-a-queue-on-top-of-kafka": "monzo-2024-queue-tren-kafka",
+  "https://engineering.zalando.com/posts/2025/12/we-hacked-ourselves-so-you-dont-have-to.html": "zalando-2025-query-tu-dos-search",
+  "https://blog.allegro.tech/2023/07/save-money-on-large-database.html": "allegro-2023-3tb-xuong-100gb",
+  "https://medium.com/walmartlabs/avoid-pitfalls-in-scaling-your-cassandra-cluster-lessons-and-remedies-a71ca01f8c04": "walmart-2017-scale-cassandra",
+  "https://engineering.riotgames.com/news/chat-service-architecture-persistence": "riotgames-2015-chat-phan-3-persistence",
+  "https://engineeringblog.yelp.com/2022/03/kafka-on-paasta-part-two.html": "yelp-2022-kafka-on-paasta-phan-2",
+  "https://techblog.lycorp.co.jp/en/applying-e2ee-to-apache-kafka-in-line-app": "line-2026-e2ee-kafka",
+  "https://www.wix.engineering/post/how-we-built-a-cross-region-caching-library": "wix-2022-cache-cross-region",
+  "https://fly.io/blog/how-we-built-fly-postgres/": "flyio-2022-fly-postgres",
+  "https://www.inngest.com/blog/2026-09-18-incident-report-for-september-18-2026": "inngest-2026-su-co-thang-9",
+  "https://hacks.mozilla.org/2022/02/retrospective-and-technical-details-on-the-recent-firefox-outage/": "mozilla-2022-firefox-outage",
+  "https://neon.com/blog/aws-cni-lessons-from-a-production-outage": "neon-2025-aws-cni-outage",
+  "https://cloud.google.com/blog/products/g-suite/keeping-google-meet-ahead-of-usage-demand-during-covid-19": "google-2020-meet-30x",
+  "http://engineering.riotgames.com/news/chat-service-architecture-servers": "riotgames-2015-chat-phan-2-servers",
+  "https://engineeringblog.yelp.com/2021/12/kafka-on-paasta-part-one.html": "yelp-2021-kafka-on-paasta-phan-1",
+  "https://www.atlassian.com/blog/how-we-build/inside-atlassians-webhook-delivery-platform": "atlassian-2026-events-rail-webhook",
+  "https://www.notion.com/blog/building-observability-into-notions-dead-letter-queue": "notion-2026-dlq-explorer",
+  "https://medium.com/wix-engineering/6-event-driven-architecture-patterns-part-1-93758b253f47": "wix-2020-6-event-driven-patterns-phan-1",
+  "https://engineering.salesforce.com/how-intelligent-load-shedding-prevents-cascading-failures-in-tier-0-systems/": "salesforce-2026-load-shedding-tier-0",
+  "https://www.algolia.com/blog/engineering/dns-fallback-for-better-resilience/": "algolia-2015-dns-fallback",
+  "https://medium.com/booking-com-infrastructure/better-crash-safe-replication-for-mysql-a336a69b317f": "booking-2014-crash-safe-replication",
+  "https://tech.trivago.com/post/2026-06-12-how-we-cut-kafka-consumer-deployment-costs-by-83": "trivago-2026-kafka-consumer-chi-phi",
+  "https://www.zillow.com/news/streaming-data-architecture/": "zillow-2016-streaming-data",
+  "https://www.inngest.com/blog/2024-10-queue-retros": "inngest-2024-queue-retrospective-thang-10",
+  "https://neon.com/blog/how-we-systematically-improved-our-reliability": "neon-2026-cai-thien-do-tin-cay",
+  "https://blog.cloudflare.com/rearchitecting-workers-kv-for-redundancy/": "cloudflare-2025-workers-kv-thiet-ke-lai",
+  "https://upstash.com/blog/how-upstash-keeps-your-redis-up-when-an-availability-zone-isn-t": "upstash-2026-redis-khi-mat-az",
+  "https://www.redpanda.com/blog/gcp-outage-june-redpanda-cloud": "redpanda-2025-su-co-gcp",
+  "https://monzo.com/blog/2020/10/19/autoscaling-monzo": "monzo-2020-autoscaling",
+  "https://technology.doximity.com/articles/taking-our-ruby-kafka-stack-to-the-next-level": "doximity-2022-ruby-kafka",
+  "https://medium.com/wix-engineering/6-event-driven-architecture-patterns-part-2-455cc73b22e1": "wix-2020-6-event-driven-patterns-phan-2",
+  "https://www.atlassian.com/blog/how-we-build/opensearch-aosc-plugin": "atlassian-2026-opensearch-aosc",
+  "https://github.blog/engineering/architecture-optimization/how-we-rebuilt-the-search-architecture-for-high-availability-in-github-enterprise-server/": "github-2026-search-ha-ghes",
+  "https://gocardless.com/blog/fear-free-postgresql-migrations-for-rails/": "gocardless-2020-postgres-migration-rails",
+  "https://www.grammarly.com/blog/engineering/scaling-aws-infrastructure/": "grammarly-2021-aws-nhieu-region",
+  "https://www.inngest.com/blog/how-durable-workflow-engines-work": "inngest-2023-durable-workflow-khong-can-queue",
+  "https://tech.instacart.com/creating-a-logical-replica-from-a-snapshot-in-rds-postgres-886d9d2c7343": "instacart-2020-logical-replica-tu-snapshot",
+  "https://medium.com/pinterest-engineering/ensuring-high-availability-of-ads-realtime-streaming-services-ea3889420490": "pinterest-2021-ads-streaming-ha",
+  "https://quoraengineering.quora.com/Quoras-Distributed-Cron-Architecture": "quora-2013-distributed-cron",
+  "https://blog.railway.com/p/building-logs-v2": "railway-2022-logs-v2",
+  "https://developers.soundcloud.com/blog/lessons-in-resilience-at-SoundCloud": "soundcloud-2016-lessons-in-resilience",
+  "https://upstash.com/blog/reliable-workflow": "upstash-2026-qstash-tin-cay",
+  "https://engineeringblog.yelp.com/2020/11/orchestrating-cassandra-on-kubernetes-with-operators.html": "yelp-2020-cassandra-kubernetes-operator",
+  "https://increment.com/reliability/yelp-traffic-failover-strategy/": "yelp-2021-failover-strategy",
+  "https://planetscale.com/blog/postgres-ha-with-cdc": "planetscale-2025-postgres-ha-cdc",
+  "https://achievers.engineering/scaling-production-globally-service-mesh-face-lift-part-1-30ad6d393d04": "achievers-2022-service-mesh-phan-1",
+  "https://www.alibabacloud.com/blog/disaster-recovery-for-databases-high-availability-architecture-of-polardb-x_602805": "alibaba-2026-polardb-x-ha",
+  "https://blog.allegro.tech/2024/12/circuitbreaker-not-only-for-http-calls.html": "allegro-2024-circuit-breaker",
+  "https://blog.dream11engineering.com/to-scale-in-or-scale-out-heres-how-we-scale-at-dream11-f88ef5e71cbc": "dream11-2021-scale-in-scale-out",
+  "https://medium.engineering/how-medium-detects-hotspots-in-dynamodb-using-elasticsearch-logstash-and-kibana-aaa3d6632cfd": "medium-2015-hotspot-dynamodb",
+  "https://neon.com/blog/database-per-user-architecture-with-isolated-application-environments": "neon-2024-database-per-user",
+  "https://www.twilio.com/engineering/2011/12/12/scaling-high-availablity-infrastructure-in-cloud": "twilio-2011-ha-cloud",
+  "https://vitess.io/blog/2022-09-21-vtorc-vitess-native-orchestrator/": "vitess-2022-vtorc",
+  "https://vitess.io/blog/2026-09-23-hardening-emergency-reparent-shard/": "vitess-2026-emergency-reparent",
+  "https://yahooeng.tumblr.com/post/109908973316/bookkeeper-yahoos-distributed-log-storage-is": "yahoo-2015-bookkeeper",
+  "https://engineering.zalando.com/posts/2024/06/failing-to-auto-scale-elasticsearch-in-kubernetes.html": "zalando-2024-autoscale-elasticsearch",
+  "https://www.alibabacloud.com/blog/the-enterprise-multi-active-disaster-recovery-system-construction-ideas-and-best-practices-in-the-cloud-native-era_598361": "alibaba-2021-multi-active-dr",
+  "https://www.capitalone.com/tech/software-engineering/comparing-dynamodb-and-aurora-global-database-and-aurora-multi-master/": "capitalone-2021-dynamodb-resiliency",
+  "https://blog.cloudflare.com/de-tld-outage-dnssec/": "cloudflare-2026-dnssec-de-tld",
+  "https://deno.com/blog/building-deno-kv": "deno-2023-deno-kv-internals",
+  "https://deno.com/blog/2023-08-22-outage-post-mortem": "deno-2023-deploy-postmortem",
+  "https://www.gojek.io/blog/scaling-our-geo-search-service-for-10x-load/": "gojek-2022-geo-search-10x",
+  "https://planetscale.com/blog/behind-the-scenes-how-traffic-control-works": "planetscale-2026-traffic-control",
+  "https://blog.railway.com/p/incident-report-march-30-2026-authenticated-user-data-cached": "railway-2026-su-co-cache-du-lieu-user",
+  "https://render.com/blog/high-availability-postgresql": "render-2024-ha-postgresql",
+  "https://tigerbeetle.com/blog/2026-03-19-a-trillion-transactions": "tigerbeetle-2026-trillion-transactions",
+  "https://trigger.dev/blog/incident-report-jun-30-2026": "triggerdev-2026-su-co-runs-list",
+  "https://trigger.dev/blog/incident-report-oct-6-2026": "triggerdev-2026-su-co-vercel-env",
+  "https://tech.trivago.com/post/2026-02-18-from-always-on-to-on-demand-scaling-kafka-sinks-with-keda": "trivago-2026-keda-kafka-sinks",
+  "https://zerodha.tech/blog/working-with-postgresql/": "zerodha-2021-working-with-postgresql"
+ },
+ "skipped": {
+  "https://engineering.zalando.com/posts/2016/07/scaling-our-tech-organization-and-architecture.html": "chỉ là link video talk, không có nội dung",
+  "https://blog.allegro.tech/2016/09/CQK-TOP-10.html": "trang mục lục, nội dung nằm ở các bài con",
+  "https://medium.com/@sarahtavel/five-lessons-from-scaling-pinterest-6a699a889b08": "bài về sản phẩm/tổ chức, không về hệ thống",
+  "http://engineering.riotgames.com/news/chat-service-architecture-protocol": "phần 1 series chat Riot: chỉ về giao thức XMPP phía client, lệch chủ đề",
+  "https://amzn.to/4hPCYr6": "link sách Database Reliability Engineering (Amazon/O'Reilly), không phải bài blog",
+  "https://www.oreilly.com/library/view/database-reliability-engineering/9781492030942/": "link sách Database Reliability Engineering (Amazon/O'Reilly), không phải bài blog",
+  "https://fly.io/blog/redundant-logs/": "bài hướng dẫn cho khách (ghi log dự phòng), không phải tiến hoá hệ thống",
+  "https://quoraengineering.quora.com/Ensuring-Quoras-Resilience-to-Disaster": "trùng quora-2016-chiu-tham-hoa (cùng bài, khác domain)",
+  "https://blog.cloudflare.com/elephants-in-tunnels-how-hyperdrive-connects-to-databases-inside-your-vpc-networks/": "tính năng sản phẩm (kết nối DB qua tunnel), không phải tiến hoá hệ thống",
+  "https://building.nubank.com.br/distributing-the-data-team-to-boost-innovation-reliably/": "tổ chức và governance của data team, lệch chủ đề",
+  "https://building.nubank.com.br/how-we-deal-with-incidents/": "quy trình xử lý sự cố (process), không có kiến trúc",
+  "https://technology.doximity.com/articles/modularizing-rails-monoliths-one-bite-at-a-time": "Chỉ là trang giới thiệu talk Rocky Mountain Ruby 2023 (video) + podcast, không có nội dung bài viết"
+ }
+}

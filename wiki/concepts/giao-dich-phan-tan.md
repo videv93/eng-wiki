@@ -1,0 +1,60 @@
+---
+type: concept
+name: Giao dịch phân tán và nhất quán xuyên service
+sources: [wix-2015-mysql-thay-nosql, eleme-2020-giao-dich-phan-6, ebay-2019-grit-giao-dich-phan-tan, mercari-2019-giao-dich-thanh-toan, notion-2021-shard-postgres, figma-2024-horizontal-sharding, triggerdev-2024-xmin-horizon-vacuum, shopify-2026-redis-sang-mysql, riotgames-2015-chat-phan-3-persistence, wix-2020-6-event-driven-patterns-phan-2, deno-2023-deno-kv-internals]
+---
+# Giao dịch phân tán và nhất quán xuyên service
+
+## Bài toán
+Với một DB quan hệ, `BEGIN … COMMIT` lo hết. Khi dữ liệu bị chia (shard, tách service, thêm Redis bên cạnh Postgres), một thao tác nghiệp vụ chạm nhiều nơi, và câu hỏi khó nhất trở thành **"timeout rồi, việc đó đã xảy ra chưa?"**. Có ba hướng:
+1. **Giữ những thứ phải nhất quán với nhau ở cùng một DB** để vẫn dùng được transaction cục bộ.
+2. **Hạ tầng lo giao dịch xuyên DB** (2PC, các protocol như GRIT).
+3. **Ứng dụng lo:** saga, TCC, bù trừ, idempotency, đối soát; chấp nhận nhất quán cuối cùng.
+
+## Diễn tiến theo thời gian
+- **2015 · Wix:** dùng MySQL như kho key/value, **không dùng transaction**. Họ thay bằng thứ tự ghi có chủ đích: ghi site trước, ghi route sau. Route chưa có thì site chưa ai tìm thấy, nên trạng thái luôn nhất quán, cùng lắm có bản ghi mồ côi. [[wix-2015-mysql-thay-nosql]]
+- **2015 · Riot Games:** bỏ khoá và 2PC khi chuyển chat sang Riak (AP); hai server cùng sửa danh sách bạn tạo sibling, và lần đọc sau gộp **mutation log dạng CRDT** một cách xác định (hai lời mời đồng thời đều còn). [[riotgames-2015-chat-phan-3-persistence]]
+- **2016 · Ele.me:** khi tách giao dịch thuận/nghịch, họ chưa tách hẳn **trạng thái** khỏi **sự kiện nghiệp vụ** phía trên. Theo tác giả, chính điều đó gây nhiều vấn đề ở ranh giới và distributed transaction về sau. [[eleme-2020-giao-dich-phan-6]]
+- **2019 · eBay (GRIT):** hướng "hạ tầng lo": kết hợp OCC, 2PC và deterministic DB.
+  - thực thi lạc quan ghi lại read-set/write-set;
+  - mỗi DB kiểm tra xung đột rồi một bộ điều phối toàn cục ra quyết định; commit "logic" khi write-set đã ghi bền vào log;
+  - áp xuống storage bất đồng bộ.
+
+  Không khoá bi quan; hợp với giao dịch ít xung đột. [[ebay-2019-grit-giao-dich-phan-tan]]
+- **2019 · Mercari (Merpay):** hướng "ứng dụng lo" cho thanh toán qua nhiều service, kể cả service bên ngoài:
+  - **chốt ID giao dịch thành một pha riêng trước mọi thao tác**;
+  - chia giao dịch thành các pha, coordinator là **state machine** (retry hoặc rollback theo chuyển trạng thái);
+  - mọi API phía dưới phải nhận **idempotency key**;
+  - bù trừ kiểu TCC (giữ chỗ → thực hiện);
+  - **đối soát** đồng bộ và bất đồng bộ;
+  - fault injection bắt buộc cho mọi luồng.
+
+  Không dùng XA/2PC vì lo ngại hiệu năng, khả dụng và không áp dụng được cho bên ngoài. [[mercari-2019-giao-dich-thanh-toan]]
+- **2020→2021 · Notion:** shard theo workspace và đưa **mọi bảng nối tới `block`** vào cùng shard, chính để xoá block và cập nhật comment vẫn nằm trong một transaction. [[notion-2021-shard-postgres]]
+- **2020 · Wix:** trong luồng Payments → Checkout → Delivery/Inventory, Checkout phát trùng là giao hai lần; họ dùng **Kafka transaction** gói event mới cùng offset vừa đọc và idempotent producer ở đầu luồng, để cặp consume-produce exactly-once. Chỉ phủ phần nằm trong Kafka. [[wix-2020-6-event-driven-patterns-phan-2]]
+- **2022→2024 · Figma:** sharding tự xây **cố ý không hỗ trợ transaction nguyên tử xuyên shard**. Bảng cùng khoá shard được gom thành "colo" để vẫn join và transaction được bên trong. Transaction xuyên shard cho nghiệp vụ sống còn vẫn là việc còn lại. [[figma-2024-horizontal-sharding]]
+- **2023 · Deno:** Deno KV chỉ có **giao dịch không tương tác**: điều kiện (`versionstamp`), lệnh ghi và mutation không xung đột gửi một lần, xong trong 1–2 round-trip. Sequencer cấp số thứ tự tăng đơn điệu, evaluator dựng đồ thị phụ thuộc theo lô và **thực thi suy đoán** trên kết quả chưa bền, writer ghi xuống FoundationDB; hiệu ứng chỉ lộ ra sau commit. [[deno-2023-deno-kv-internals]]
+- **2024 · Trigger.dev:** queue trên Redis, trạng thái trên Postgres. Khi Postgres quá tải, hai bên lệch nhau và một số queue kẹt, phải can thiệp tay. Họ cần bảo đảm giao dịch mạnh hơn giữa hai kho. [[triggerdev-2024-xmin-horizon-vacuum]]
+- **2025→2026 · Shopify:** chiều ngược lại: reservation trên Redis và sổ tồn kho trên MySQL là hai hệ, nên bước claim không nguyên tử. Họ **đưa reservation về MySQL** (mỗi đơn vị hàng một dòng + `SKIP LOCKED`) để có ACID cho cả reserve lẫn claim, bỏ hẳn một lớp bug. [[shopify-2026-redis-sang-mysql]]
+
+## Các lựa chọn và đánh đổi
+| Hướng | Ví dụ | Được | Mất |
+|---|---|---|---|
+| Gom dữ liệu liên quan vào cùng DB hoặc shard | Notion (bảng nối tới block), Figma (colo), Shopify (reservation về MySQL) | Transaction cục bộ, đơn giản | Ràng buộc cách chia; một kho có thể thành nút cổ chai |
+| Thứ tự ghi có chủ đích | Wix (site trước, route sau) | Không cần transaction | Có bản ghi mồ côi; chỉ hợp ca đơn giản |
+| Hạ tầng điều phối (2PC, GRIT) | eBay | Ứng dụng viết như có ACID | Cần tầng điều phối chung; OCC kém khi xung đột nhiều |
+| Saga / TCC + idempotency + đối soát | Mercari | Chạy được với service ngoài, ưu tiên khả dụng | Code khó đọc (state machine), phải test lỗi và đối soát liên tục |
+| Hai kho, chấp nhận lệch rồi phát hiện và bù | Trigger.dev (Redis + Postgres) | Throughput của kho chuyên dụng | Lệch khi sự cố, cần can thiệp |
+
+## Quy tắc rút ra
+1. **Cách rẻ nhất để có giao dịch phân tán là không cần nó:** chọn khoá shard hoặc ranh giới service để những thứ phải nhất quán nằm cùng một nơi (Notion, Figma, Shopify). Xem [[sharding-va-tach-database]].
+2. **Mọi lời gọi có thể bị retry phải idempotent**, và ID giao dịch phải được chốt trước khi gọi ra ngoài (Mercari).
+3. **Nhất quán cuối cùng phải được kiểm chứng**, bằng đối soát và fault injection, không chỉ bằng thiết kế (Mercari).
+4. **Tách trạng thái khỏi sự kiện** để ranh giới giữa các hệ rõ ràng (Ele.me).
+5. Hai kho cho cùng một trạng thái (cache/queue cộng DB) là một giao dịch phân tán trá hình; hoặc gom về một chỗ (Shopify), hoặc chuẩn bị cơ chế phát hiện lệch (Trigger.dev). Xem [[chon-database-theo-workload]].
+
+## Câu hỏi mở
+- Chưa có nguồn nào kể dùng **2PC/XA trong production** ở quy mô lớn và kết quả thế nào; GRIT chỉ có bài giới thiệu protocol.
+- Saga hay outbox pattern ở các công ty khác (Uber, Grab) chưa có trong wiki.
+- Liên hệ: [[monolith-va-microservices]] (tách service sinh ra bài toán này), [[migration-khong-downtime]] (ghi kép cũng là một dạng giao dịch hai kho).
+- Liên hệ: [[event-driven-va-message-queue]] (event và CDC thay giao dịch xuyên service; outbox vẫn chưa có nguồn).

@@ -1,0 +1,36 @@
+---
+type: "company"
+name: "Twitter"
+years: "2010–2023"
+sources: 4
+---
+# Twitter
+
+## Mạch tiến hoá
+Khi rời một MySQL duy nhất sang Cassandra và MySQL shard (Gizzard), thứ vỡ đầu tiên là sinh ID, dẫn tới Snowflake (64 bit, k-sorted, không phối hợp) [[twitter-2010-snowflake]]. Sau World Cup 2010, họ nhận ra monolith Rails (~200 kỹ sư) và storage shard theo thời gian đều là nút thắt. Họ chuyển sang JVM theo từng service (Tweet, timeline, user), xây Finagle, Zipkin, Decider, và hash tweet qua T-Bird. Năm 2013 số máy giảm 5–12 lần và họ chịu được đỉnh 143.199 TPS [[twitter-2013-tweets-per-second]]. Một thập kỷ sau, chính Gizzard được thay bằng MySQL + Vitess cho Users DB [[twitter-2023-scale-doc-users-db]], và dữ liệu phân tích (gần 1 exabyte) lên BigQuery trong khi serving vẫn on-prem [[twitter-2022-exabyte-len-gcp]].
+
+## Timeline
+Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
+
+| Năm | Giai đoạn | Thay đổi | Nguồn |
+|---|---|---|---|
+| 2010 | 2. Tăng trưởng | World Cup 2010: liên tục không truy cập được; bắt đầu kiến trúc lại. | [[twitter-2013-tweets-per-second]] |
+| 2010 | 2. Tăng trưởng | Snowflake: ID 64 bit = timestamp + worker + sequence, không phối hợp; mã nguồn mở (alpha). | [[twitter-2010-snowflake]] |
+| 2013 | 3. Quy mô lớn | Ruby → JVM theo service; Finagle, Viz/Zipkin, Decider; T-Bird (Gizzard + MySQL, hash). Đỉnh 143.199 TPS, số máy giảm 5–12 lần. | [[twitter-2013-tweets-per-second]] |
+| 2019 | 4. Điều chỉnh | Bắt đầu đưa dữ liệu phân tích từ HDFS lên BigQuery; 2022: gần 1 exabyte, ingest một dataset 2 tuần → 1 giờ. | [[twitter-2022-exabyte-len-gcp]] |
+| 2023 | 4. Điều chỉnh | URS từ Gizzard sang MySQL + Vitess; VTGate scale đọc lên hàng triệu QPS. | [[twitter-2023-scale-doc-users-db]] |
+
+## Concept liên quan
+- [[chi-phi-ha-tang]]
+- [[chon-database-theo-workload]]
+- [[deploy-va-release-an-toan]]
+- [[do-tin-cay-va-multi-region]]
+- [[doi-ngon-ngu-va-runtime]]
+- [[hot-partition-va-thundering-herd]]
+- [[migration-khong-downtime]]
+- [[monolith-va-microservices]]
+- [[nen-tang-noi-bo-cho-service]]
+- [[realtime-va-fan-out]]
+- [[sharding-va-tach-database]]
+- [[sinh-id-phan-tan]]
+- [[su-co-va-postmortem]]

@@ -1,0 +1,33 @@
+---
+type: "company"
+name: "Alibaba"
+years: "2019–2026"
+sources: 4
+---
+# Alibaba
+
+## Mạch tiến hoá
+Database của Alibaba đi qua ba giai đoạn, đều do đỉnh tải Double 11 dẫn dắt: thương mại (IBM/Oracle/EMC, 2005–2009) → "De-IOE" sang mã nguồn mở với middleware TDDL và AliSQL (2010–2015) → tự phát triển X-DB (từ 2016). Sự cố bán vượt tồn kho năm 2012 dẫn tới vá hot row trong kernel và stress test toàn hệ thống bằng shadow table năm 2013 [[alibaba-2019-thap-ky-tien-hoa-database]]. Phần 2 kể hot key ở cache Tair, làm ấm hệ thống trước đỉnh tải và tách compute khỏi storage năm 2017–2018 [[alibaba-2019-thap-ky-database-phan-2]]. Bài năm 2026 của Alibaba Cloud mô tả HA của PolarDB-X theo mức rủi ro và RPO/RTO [[alibaba-2026-polardb-x-ha]]. Bài 2021 của Alibaba Cloud mô tả hệ multi-active DR dựa trên kinh nghiệm nội bộ [[alibaba-2021-multi-active-dr]].
+
+## Timeline
+Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
+
+| Năm | Giai đoạn | Thay đổi | Nguồn |
+|---|---|---|---|
+| 2005 | 2. Tăng trưởng | Thời database thương mại (IBM minicomputer, Oracle, EMC); một máy, không chịu thảm hoạ. | [[alibaba-2019-thap-ky-tien-hoa-database]] |
+| 2010 | 3. Quy mô lớn | De-IOE: TDDL + AliSQL trên x86/SSD; scale out; active-active xuyên thành phố. | [[alibaba-2019-thap-ky-tien-hoa-database]] |
+| 2012 | 3. Quy mô lớn | Double 11: DB tồn kho quá tải, NIC đầy, bán vượt tồn kho hàng loạt. | [[alibaba-2019-thap-ky-tien-hoa-database]] |
+| 2013 | 3. Quy mô lớn | Vá hot row tồn kho (xếp hàng/kiểm soát đồng thời); full-link stress test bằng shadow table. | [[alibaba-2019-thap-ky-tien-hoa-database]] |
+| 2016 | 4. Điều chỉnh | Tự phát triển X-DB; dùng ECS public cloud và chạy lẫn online/offline cho đỉnh tải. | [[alibaba-2019-thap-ky-tien-hoa-database]] |
+| 2016 | 3. Quy mô lớn | Hot key ở cache Tair → băm hot key ra cả cụm; giám sát theo giây, thu toàn bộ SQL. | [[alibaba-2019-thap-ky-database-phan-2]] |
+| 2017 | 4. Điều chỉnh | Làm ấm DB/cache/ứng dụng trước 00:00; tách compute khỏi storage (Ceph, Pangu 2.0), RDMA năm 2018. | [[alibaba-2019-thap-ky-database-phan-2]] |
+| 2021 | 3. Quy mô lớn | Bài nhà cung cấp: DR từ cold backup tới multi-active, unitization, chặn ghi khi chuyển. | [[alibaba-2021-multi-active-dr]] |
+| 2026 | 3. Quy mô lớn | Bài nhà cung cấp: HA của PolarDB-X (Paxos, 2 replica + logger), topology theo mức rủi ro. | [[alibaba-2026-polardb-x-ha]] |
+
+## Concept liên quan
+- [[cache-va-invalidation]]
+- [[chon-database-theo-workload]]
+- [[do-tin-cay-va-multi-region]]
+- [[failover-va-replica]]
+- [[hot-partition-va-thundering-herd]]
+- [[su-co-va-postmortem]]

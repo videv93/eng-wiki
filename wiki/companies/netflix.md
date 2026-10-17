@@ -1,0 +1,32 @@
+---
+type: "company"
+name: "Netflix"
+years: "2011–2018"
+sources: 3
+---
+# Netflix
+
+## Mạch tiến hoá
+Sự cố hỏng DB năm 2008 dẫn tới 7 năm lên AWS theo hướng cloud-native [[netflix-2016-cloud-migration]]. Bài kiểm tra lớn đầu tiên là sự cố AWS US-East năm 2011: kiến trúc stateless, nhiều zone, fallback chịu được, nhưng rút khỏi zone phải làm tay. Từ đây xuất hiện ý tưởng Chaos Gorilla và hướng đa region [[netflix-2011-bai-hoc-aws-outage]]. Đa region lại nhân ba dữ liệu cache, nên EVCache chuyển một phần từ RAM sang SSD [[netflix-2018-evcache-ram-sang-ssd]].
+
+## Timeline
+Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
+
+| Năm | Giai đoạn | Thay đổi | Nguồn |
+|---|---|---|---|
+| 2008 | 2. Tăng trưởng | Hỏng DB, 3 ngày không gửi được DVD; quyết định lên AWS. | [[netflix-2016-cloud-migration]] |
+| 2011 | 3. Quy mô lớn | Sự cố AWS US-East: sống sót nhờ stateless, nhiều zone, fallback, N+1; rút zone bằng tay; ý tưởng Chaos Gorilla, đa region. | [[netflix-2011-bai-hoc-aws-outage]] |
+| 2015 | 3. Quy mô lớn | Mọi service phục vụ khách hàng đã trên cloud; còn billing và dữ liệu cá nhân. | [[netflix-2016-cloud-migration]] |
+| 2016 | 3. Quy mô lớn | 1/2016: tắt data center cuối cùng của streaming; mở thêm 130 quốc gia; gần bốn số 9. | [[netflix-2016-cloud-migration]] |
+| 2018 | 3. Quy mô lớn | EVCache (hàng PB, 3 region) chuyển một phần từ RAM sang SSD: Moneta (RocksDB) rồi memcached extstore. | [[netflix-2018-evcache-ram-sang-ssd]] |
+
+## Concept liên quan
+- [[cache-va-invalidation]]
+- [[chi-phi-ha-tang]]
+- [[do-tin-cay-va-multi-region]]
+- [[load-shedding-va-backpressure]]
+- [[migration-khong-downtime]]
+- [[monolith-va-microservices]]
+- [[nen-tang-noi-bo-cho-service]]
+- [[su-co-va-postmortem]]
+- [[tu-dong-hoa-van-hanh]]

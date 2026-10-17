@@ -1,0 +1,30 @@
+---
+type: "company"
+name: "Trigger.dev"
+years: "2024–2026"
+sources: 4
+---
+# Trigger.dev
+
+## Mạch tiến hoá
+Nền tảng background job chạy trên Postgres. Năm 2024 vacuum bị chặn vì xmin horizon kẹt làm bảng queue (Graphile Worker) đầy dead tuple và CPU 99%; failover mới gỡ được [[triggerdev-2024-xmin-horizon-vacuum]]. Năm 2026, để nâng cấp cụm Aurora 56 TB mà không downtime, họ để dữ liệu nguội ở lại, đưa run mới và control plane sang PlanetScale, định tuyến theo ID [[triggerdev-2026-nang-cap-db-56tb]]. Năm 2026 có hai postmortem: ClickHouse managed tự nâng cấp làm runs list và log suy giảm sáu tiếng (đường thực thi không bị ảnh hưởng) [[triggerdev-2026-su-co-runs-list]], và một tính năng mới làm lộ bug sync khiến biến môi trường bị xoá [[triggerdev-2026-su-co-vercel-env]].
+
+## Timeline
+Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
+
+| Năm | Giai đoạn | Thay đổi | Nguồn |
+|---|---|---|---|
+| 2024 | 2. Tăng trưởng | Sự cố CPU 99%: dead tuple trong queue trên Postgres, vacuum kẹt; failover dưới 60 giây. | [[triggerdev-2024-xmin-horizon-vacuum]] |
+| 2026 | 3. Quy mô lớn | 56 TB, 250 GB/ngày: tách nóng/lạnh, ID mới định tuyến, PgBouncer cutover (lần 1 thất bại, lần 2 thành công). | [[triggerdev-2026-nang-cap-db-56tb]] |
+| 2026 | 3. Quy mô lớn | Sự cố ClickHouse: nâng cấp managed + giới hạn merge hard-code; tách instance đọc, cảnh báo số part. | [[triggerdev-2026-su-co-runs-list]] |
+| 2026 | 3. Quy mô lớn | Sync Vercel ghi đè biến môi trường bằng chuỗi rỗng (121 tổ chức); khôi phục từ bản sao DB. | [[triggerdev-2026-su-co-vercel-env]] |
+
+## Concept liên quan
+- [[chon-database-theo-workload]]
+- [[deploy-va-release-an-toan]]
+- [[giao-dich-phan-tan]]
+- [[load-shedding-va-backpressure]]
+- [[migration-khong-downtime]]
+- [[scale-doc-truoc]]
+- [[sharding-va-tach-database]]
+- [[su-co-va-postmortem]]

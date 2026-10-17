@@ -1,0 +1,28 @@
+---
+type: "company"
+name: "Notion"
+years: "2021–2026"
+sources: 3
+---
+# Notion
+
+## Mạch tiến hoá
+Một Postgres monolith chạy 5 năm tới khi vacuum kẹt và TXID wraparound đe doạ; năm 2021 Notion shard ở tầng ứng dụng theo workspace ID thành 480 shard logic trên 32 DB, migrate bằng audit log, chuyển trong 5 phút bảo trì [[notion-2021-shard-postgres]]. Chính khoá workspace ID và kiến trúc nhiều mạng cô lập sau đó giúp họ làm data residency EU theo region [[notion-2026-multi-region-data]]. Với job queue nền, họ dựng DLQ Explorer để xem và replay task chết mà không cần quyền S3 trực tiếp (2026) [[notion-2026-dlq-explorer]].
+
+## Timeline
+Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
+
+| Năm | Giai đoạn | Thay đổi | Nguồn |
+|---|---|---|---|
+| 2020 | 2. Tăng trưởng | Postgres monolith: vacuum kẹt, nguy cơ TXID wraparound; quyết định shard. | [[notion-2021-shard-postgres]] |
+| 2021 | 3. Quy mô lớn | 480 shard logic / 32 DB theo workspace ID; audit log + backfill + dark read; 5 phút bảo trì. | [[notion-2021-shard-postgres]] |
+| 2025 | 3. Quy mô lớn | Data residency EU: data lake, search, AI, logging theo region; điều phối tập trung, lọc dữ liệu trước khi rời region. | [[notion-2026-multi-region-data]] |
+| 2026 | 3. Quy mô lớn | DLQ Explorer: query dead task bằng Athena trên S3 theo cell, re-enqueue có lý do và lịch sử. | [[notion-2026-dlq-explorer]] |
+
+## Concept liên quan
+- [[do-tin-cay-va-multi-region]]
+- [[event-driven-va-message-queue]]
+- [[giao-dich-phan-tan]]
+- [[migration-khong-downtime]]
+- [[nen-tang-noi-bo-cho-service]]
+- [[sharding-va-tach-database]]

@@ -1,0 +1,536 @@
+"""Sinh wiki/companies/*.md từ dữ liệu bên dưới + frontmatter của sources.
+Chạy: python3 tools/build_companies.py   (sau đó chạy build_index.py)
+Thêm nguồn mới: thêm dòng vào ADD, sửa STORY nếu nguồn đổi câu chuyện."""
+import json, re, pathlib, sys
+W = pathlib.Path(__file__).resolve().parent.parent / "wiki"
+src = {}
+for p in (W / "sources").glob("*.md"):
+    t = p.read_text()
+    src[p.stem] = dict(year=int(re.search(r"^year: (\d+)", t, re.M).group(1)),
+                       concepts=json.loads(re.search(r"^concepts: (\[.*\])", t, re.M).group(1)))
+
+# (năm hiển thị, giai đoạn, thay đổi, nguồn). Năm = năm sự kiện theo bài, có thể sớm hơn năm đăng.
+C = {
+"discord": ("Discord", """Hiếm có công ty nào kể **cùng một bài toán qua 6 năm** như Discord. Năm 2015 họ cố ý dùng một replica set MongoDB để ra sản phẩm trong 2 tháng, kèm đường thoát. Họ phân tích workload rồi chuyển sang Cassandra 12 node với partition key `(channel, bucket)` [[discord-2017-billions-messages]]. Đến 2022 cụm đó lên 177 node và nhiều toil (hot partition, compaction, GC của JVM). Họ thêm data service Rust gộp request, rồi migrate sang ScyllaDB 72 node trong 9 ngày [[discord-2023-trillions-messages]].
+
+Song song là mạch về runtime. Elixir/BEAM được giữ và tối ưu bằng thư viện riêng cho fan-out và các đường nóng [[discord-2017-elixir-5m-users]]. Rust vào từ một service duy nhất (Read States) vì GC của Go [[discord-2020-go-sang-rust]] và đến 2022 thành ngôn ngữ của tầng data service. Theo Discord, họ đạt 250+ triệu user với dưới 50 kỹ sư (2020).""", [
+ (2015, "1. Khởi đầu", "Bản đầu viết trong <2 tháng; mọi dữ liệu trên một replica set MongoDB (cố ý). 11/2015: 100 triệu tin, dữ liệu + index không còn vừa RAM.", "discord-2017-billions-messages"),
+ (2016, "2. Tăng trưởng", "Sang Cassandra: khoá `((channel_id, bucket), message_id)`, đọc/ghi kép rồi bỏ MongoDB trong một tuần; 12 node, RF 3; xử lý sự cố tombstone.", "discord-2017-billions-messages"),
+ (2017, "2. Tăng trưởng", "~5 triệu user đồng thời trên Elixir; viết Manifold (fan-out), FastGlobal, Semaphore.", "discord-2017-elixir-5m-users"),
+ (2019, "3. Quy mô lớn", "Viết lại service Read States từ Go sang Rust vì GC spike mỗi 2 phút; cache tăng lên 8 triệu mục.", "discord-2020-go-sang-rust"),
+ (2020, "3. Quy mô lớn", "Mọi DB trừ cụm tin nhắn đã chuyển sang ScyllaDB.", "discord-2023-trillions-messages"),
+ (2022, "3. Quy mô lớn", "Data service Rust (request coalescing); migrate hàng nghìn tỷ tin sang ScyllaDB trong 9 ngày; 177 → 72 node, p99 đọc 40–125ms → 15ms.", "discord-2023-trillions-messages"),
+]),
+"dropbox": ("Dropbox", """Hiện mới có 1 nguồn. Dropbox luôn là hybrid: metadata ở data center riêng, nội dung file trên S3. Khi đạt ~500 PB (tăng 12 lần trong 4 năm), họ tự xây Magic Pocket và đưa 90% dữ liệu về hạ tầng riêng trong khoảng 2,5 năm. Theo Dropbox, lý do là hiệu năng và unit economics; họ vẫn dùng AWS ở nơi hợp lý [[dropbox-2016-magic-pocket]]. Cần ingest các bài kỹ thuật trong series Magic Pocket.""", [
+ (2008, "1. Khởi đầu", "Ra mắt; nội dung file trên Amazon S3, metadata ở data center riêng.", "dropbox-2016-magic-pocket"),
+ (2013, "3. Quy mô lớn", "Bắt đầu Magic Pocket sau một prototype để hiểu workload.", "dropbox-2016-magic-pocket"),
+ (2015, "3. Quy mô lớn", "Dark launch (8/2014) → phục vụ in-house (2/2015) → 90% dữ liệu in-house (10/2015), không mất dữ liệu.", "dropbox-2016-magic-pocket"),
+]),
+"figma": ("Figma", """Ví dụ kinh điển của lộ trình Postgres. Năm 2020 họ dùng một RDS lớn nhất AWS, traffic DB tăng ~3 lần/năm. Họ mua thêm đường băng bằng replica, PgBouncer và DB mới cho tính năng mới, rồi **tách dọc** ~12 nhóm bảng: tách PgBouncer trước, dùng logical replication có đường rollback [[figma-2023-db-growing-pains]]. Khi một bảng đơn đã vài TB và tỷ hàng, họ **shard ngang** ngay trên RDS Postgres thay vì đổi sang NewSQL: colo, hash khoá shard, view làm shard logic, DBProxy tự viết [[figma-2024-horizontal-sharding]]. Hai lý do lặp lại ở cả hai bài: chuyên môn Postgres sẵn có và áp lực thời gian.""", [
+ (2020, "2. Tăng trưởng", "Một RDS Postgres (CPU >65% giờ cao điểm); lên r5.24xlarge, thêm replica, PgBouncer, DB mới cho tính năng mới.", "figma-2023-db-growing-pains"),
+ (2022, "2. Tăng trưởng", "Tách dọc nhóm bảng qua PgBouncer + logical replication; lần cuối (10/2022) dời 50 bảng, mỗi lần ~30 giây ảnh hưởng một phần.", "figma-2023-db-growing-pains"),
+ (2023, "3. Quy mô lớn", "Shard ngang bảng đầu tiên (9/2023) sau 9 tháng: colo, view, DBProxy (Go); 10 giây ảnh hưởng một phần.", "figma-2024-horizontal-sharding"),
+]),
+"github": ("GitHub", """Hiện mới có 1 nguồn. Rails + một MySQL; sau đó tách vài tính năng, thêm replica, ProxySQL; nhưng lõi vẫn là cluster `mysql1` được scale dọc liên tục. Từ 2019 họ **tách ảo** bằng schema domain + linter rồi dời vật lý bằng Vitess hoặc write-cutover tự viết. Tải mỗi host giảm một nửa dù traffic tăng [[github-2021-partitioning-mysql]]. Bước tiếp là shard ngang (chưa có nguồn).""", [
+ (2008, "1. Khởi đầu", "Ruby on Rails + một MySQL chứa phần lớn dữ liệu.", "github-2021-partitioning-mysql"),
+ (2019, "3. Quy mô lớn", "`mysql1` 950K query/giây; bắt đầu schema domain, query/transaction linter.", "github-2021-partitioning-mysql"),
+ (2021, "3. Quy mô lớn", "Dời 130 bảng bận nhất sang cluster riêng (write-cutover vài chục ms); tải mỗi host giảm 50%.", "github-2021-partitioning-mysql"),
+]),
+"grab": ("Grab", """Dùng AWS từ ngày đầu (MyTeksi 2012: Rails trên EC2 + RDS MySQL) và theo Grab chỉ cần dưới 10 kỹ sư vận hành nhờ managed service [[grab-2017-aws]]. Năm 2016 họ chuyển API hành khách từ Rails sang Go theo từng endpoint bằng shadow traffic, một phần vì muốn một codebase Go chung [[grab-2016-rails-sang-go]]. Khi số service Go tăng, họ xây Grab-Kit để mọi service có chung contract, middleware, dashboard [[grab-2018-grab-kit]]. Đến 2022 tầng đơn hàng tách OLTP (DynamoDB) khỏi OLAP (MySQL) qua Kafka [[grab-2022-orders-oltp-olap]].""", [
+ (2012, "1. Khởi đầu", "Rails trên EC2 + RDS MySQL; dùng AWS từ đầu.", "grab-2017-aws"),
+ (2016, "2. Tăng trưởng", "Chuyển 30+ endpoint từ Rails sang Go: shadow test so sánh tự động, tăng dần theo RPS, rồi đổi DNS.", "grab-2016-rails-sang-go"),
+ (2017, "2. Tăng trưởng", "Monolith → microservices; analytics MySQL → Redshift → data lake S3/EMR/Presto.", "grab-2017-aws"),
+ (2017, "3. Quy mô lớn", "Phát hành Grab-Kit (11/2017): sinh code từ .proto, middleware chuẩn, dashboard tự sinh.", "grab-2018-grab-kit"),
+ (2022, "3. Quy mô lớn", "Tách OLTP (DynamoDB, giữ 3 tháng) và OLAP (MySQL RDS, giữ 6 tháng) qua Kafka.", "grab-2022-orders-oltp-olap"),
+]),
+"instagram": ("Instagram", """Bắt đầu bằng stack "nhàm chán" (Django + Postgres + Redis + Memcached trên EC2). Nguyên tắc: đơn giản, không phát minh lại, dùng đồ đã kiểm chứng. 3 kỹ sư vận hành được 14 triệu user [[instagram-2011-what-powers-instagram]]. Cùng năm họ giữ Postgres, chia hàng nghìn shard logic và sinh ID 64 bit ngay trong DB thay vì dựng service kiểu Snowflake [[instagram-2011-sharding-ids]].
+
+Sau khi về Facebook và trải qua cơn bão 2012, họ lên 3 data center. Việc này buộc họ thiết kế lại cache (invalidate qua replication, memcache lease) [[instagram-2015-multi-datacenter]]. Ở quy mô hàng trăm triệu user họ vẫn giữ Python, tối ưu runtime (tắt GC) để lấy thêm ~10% capacity [[instagram-2017-tat-python-gc]].""", [
+ (2011, "1. Khởi đầu", "Django + Postgres (12 máy shard + 12 replica) + Redis + Memcached + Gearman trên EC2; 3 kỹ sư, 14 triệu user.", "instagram-2011-what-powers-instagram"),
+ (2011, "1. Khởi đầu", "Hàng nghìn shard logic (schema Postgres); ID 64 bit = 41 bit thời gian + 13 bit shard + 10 bit sequence, sinh bằng PL/pgSQL.", "instagram-2011-sharding-ids"),
+ (2012, "2. Tăng trưởng", "Bão Virginia làm sập gần nửa số instance; 36 giờ dựng lại.", "instagram-2015-multi-datacenter"),
+ (2013, "3. Quy mô lớn", "200 triệu MAU; bắt đầu chuyển từ AWS sang hạ tầng Facebook.", "instagram-2015-multi-datacenter"),
+ (2015, "3. Quy mô lớn", "3 data center; 400 triệu MAU, >1 triệu req/giây; cache invalidate qua PgQ, memcache lease, denormalize counter.", "instagram-2015-multi-datacenter"),
+ (2016, "3. Quy mô lớn", "Tắt GC của CPython (`gc.set_threshold(0)` + `os._exit`): -8GB RAM/máy, ~10% capacity.", "instagram-2017-tat-python-gc"),
+]),
+"netflix": ("Netflix", """Hiện mới có 1 nguồn. Sự cố hỏng DB năm 2008 (3 ngày không gửi được DVD) dẫn tới quyết định rời các điểm hỏng đơn lẻ scale dọc. Họ mất 7 năm lên AWS theo hướng cloud-native: monolith → hàng trăm microservice, NoSQL, DevOps tự phục vụ. Theo Netflix, chi phí giảm là lợi ích phụ, không phải lý do [[netflix-2016-cloud-migration]]. Cần ingest các bài về Chaos Monkey, Hystrix, active-active multi-region.""", [
+ (2008, "2. Tăng trưởng", "Hỏng DB, 3 ngày không gửi được DVD; quyết định lên AWS.", "netflix-2016-cloud-migration"),
+ (2015, "3. Quy mô lớn", "Mọi service phục vụ khách hàng đã trên cloud; còn billing và dữ liệu cá nhân.", "netflix-2016-cloud-migration"),
+ (2016, "3. Quy mô lớn", "1/2016: tắt data center cuối cùng của streaming; mở thêm 130 quốc gia; gần bốn số 9.", "netflix-2016-cloud-migration"),
+]),
+"segment": ("Segment", """Hiện mới có 1 nguồn, nhưng nguồn này kể đủ một vòng. Lúc đầu một hàng đợi chung bị head-of-line blocking, nên họ tách mỗi destination một service + queue, rồi mỗi cái một repo. Thư viện chung lệch phiên bản và chi phí vận hành tăng tuyến tính, nên họ gom 140+ service về một service, một repo, cùng Centrifuge và Traffic Recorder. Họ chấp nhận mất cô lập lỗi [[segment-2018-goodbye-microservices]].""", [
+ (2015, "2. Tăng trưởng", "Một hàng đợi chung → head-of-line blocking; tách mỗi destination một service + queue, rồi mỗi cái một repo.", "segment-2018-goodbye-microservices"),
+ (2017, "3. Quy mô lớn", "140+ service, thư viện chung lệch phiên bản; 3 kỹ sư chủ yếu giữ hệ thống sống.", "segment-2018-goodbye-microservices"),
+ (2018, "4. Điều chỉnh", "Gom về một service + monorepo (một phiên bản mỗi dependency), Centrifuge thay các queue, Traffic Recorder cho test.", "segment-2018-goodbye-microservices"),
+]),
+"shopify": ("Shopify", """Monolith Rails từ 2006, hơn 1.000 developer. Năm 2016 lợi ích của monolith bắt đầu thua tác hại. Họ **loại microservices**, chọn modular monolith: tổ chức lại ~6.000 class theo domain bằng một PR lớn, theo dõi vi phạm bằng Wedge [[shopify-2019-modular-monolith]]. 18 tháng sau, ý tưởng giữ nguyên nhưng gần như mọi chi tiết đã đổi: Wedge → Packwerk, Rails Engines, Sorbet. Họ cũng nhận ra đây chủ yếu là **bài toán con người** (Architecture Guild, mô hình hành vi Fogg) [[shopify-2020-monolith-state]]. Họ chỉ tách service khi có lý do rõ (storefront, vault thẻ).""", [
+ (2016, "3. Quy mô lớn", "Monolith lộ rõ vấn đề: code mong manh, CI chậm, người mới cần quá nhiều ngữ cảnh.", "shopify-2019-modular-monolith"),
+ (2017, "3. Quy mô lớn", "Bắt đầu Componentization: tổ chức lại code theo domain (một PR big-bang); Wedge chấm điểm vi phạm ranh giới.", "shopify-2019-modular-monolith"),
+ (2020, "3. Quy mô lớn", "37 component; Packwerk (phân tích tĩnh trong PR) thay Wedge, áp dụng ~1/3 component; Rails Engines + Sorbet; Architecture Guild ~400 người.", "shopify-2020-monolith-state"),
+]),
+"slack": ("Slack", """Slack bắt đầu bằng LAMP và giữ PHP vì *môi trường* của nó (mỗi request trạng thái sạch, vòng lặp sửa–tải lại). Họ cải tiến dần bằng HHVM và Hack thay vì viết lại [[slack-2016-php]]. Tầng dữ liệu đi từ MySQL active-active shard theo workspace sang Vitess. Lý do: khoá shard theo workspace vỡ vì khách doanh nghiệp lớn, Slack Connect và hot spot. Họ chọn giữ MySQL thay vì sang NoSQL/NewSQL [[slack-2020-vitess]]. Theo Slack, công ty bảo thủ với công nghệ mới ở phần sống còn.""", [
+ (2014, "1. Khởi đầu", "LAMP; MySQL shard theo workspace, mỗi shard 2 host active-active ở 2 data center.", "slack-2020-vitess"),
+ (2016, "2. Tăng trưởng", "Web chuyển sang HHVM (latency giảm), bắt đầu chuyển sang Hack (gradual typing).", "slack-2016-php"),
+ (2017, "3. Quy mô lớn", "Bắt đầu chuyển sang Vitess, prototype trên một tính năng nhỏ (RSS) với ghi kép + đọc kép có diff.", "slack-2020-vitess"),
+ (2020, "3. Quy mô lớn", "Vitess phục vụ 99% traffic MySQL, đỉnh 2,3M QPS, p99 11ms; COVID tăng 50% query/tuần thì tách keyspace ngay.", "slack-2020-vitess"),
+]),
+"stack-overflow": ("Stack Overflow", """Hiện mới có 1 nguồn. Phản ví dụ nên đọc sớm: monolith .NET multi-tenant + SQL Server + cache 2 tầng Redis, 209 triệu request/ngày, thực tế chỉ cần 1 web server. Scale dọc đi kèm dư thừa toàn phần và một data center DR [[stackoverflow-2016-architecture]]. Cần ingest bài phần cứng 2016 và các bài sau trong series.""", [
+ (2013, "3. Quy mô lớn", "Mốc so sánh: 148 triệu request/ngày, 757 giờ xử lý ASP.Net/ngày.", "stackoverflow-2016-architecture"),
+ (2016, "3. Quy mô lớn", "209 triệu request/ngày; 11 web server (chỉ cần 1), 4 SQL Server, 2 Redis; 500K websocket; DR ở Colorado.", "stackoverflow-2016-architecture"),
+]),
+"twitter": ("Twitter", """Khi rời một MySQL duy nhất sang Cassandra và MySQL shard (Gizzard), thứ vỡ đầu tiên là sinh ID, dẫn tới Snowflake (64 bit, k-sorted, không phối hợp) [[twitter-2010-snowflake]]. Sau World Cup 2010, họ nhận ra monolith Rails (~200 kỹ sư) và storage shard theo thời gian đều là nút thắt. Họ chuyển sang JVM theo từng service (Tweet, timeline, user), xây Finagle, Zipkin, Decider, và hash tweet qua T-Bird. Năm 2013 số máy giảm 5–12 lần và họ chịu được đỉnh 143.199 TPS [[twitter-2013-tweets-per-second]].""", [
+ (2010, "2. Tăng trưởng", "World Cup 2010: liên tục không truy cập được; bắt đầu kiến trúc lại.", "twitter-2013-tweets-per-second"),
+ (2010, "2. Tăng trưởng", "Snowflake: ID 64 bit = timestamp + worker + sequence, không phối hợp; mã nguồn mở (alpha).", "twitter-2010-snowflake"),
+ (2013, "3. Quy mô lớn", "Ruby → JVM theo service; Finagle, Viz/Zipkin, Decider; T-Bird (Gizzard + MySQL, hash). Đỉnh 143.199 TPS, số máy giảm 5–12 lần.", "twitter-2013-tweets-per-second"),
+]),
+"uber": ("Uber", """Một vòng đủ: monolith → microservices → tổ chức lại microservices. Năm 2012–2013 Uber có hai monolith; khi lên hàng trăm kỹ sư thì tách. Lý do chủ yếu là tổ chức. Năm 2015 họ có 500+ service và phải chuẩn hoá contract bằng Thrift [[uber-2015-soa]]. Tầng lưu trữ đổi từ Postgres sang MySQL làm nền cho Schemaless, *theo Uber* vì khuếch đại ghi, replication xuyên vùng và khó nâng cấp [[uber-2016-postgres-sang-mysql]]. Năm 2020, với ~2.200 service, họ gom thành 70 domain có layer, gateway, extension (DOMA) [[uber-2020-doma]].""", [
+ (2012, "1. Khởi đầu", "Monolith Python + Postgres; một sản phẩm (UberBLACK), một thành phố.", "uber-2015-soa"),
+ (2015, "2. Tăng trưởng", "500+ microservice; Thrift làm IDL, thư viện chịu lỗi theo mẫu Hystrix/Finagle.", "uber-2015-soa"),
+ (2016, "2. Tăng trưởng", "Phần lớn DB chuyển sang Schemaless trên MySQL; Postgres còn lại ở bản 9.2.", "uber-2016-postgres-sang-mysql"),
+ (2018, "4. Điều chỉnh", "Độ phức tạp bùng nổ: một sự cố phải điều tra qua ~50 service của 12 team.", "uber-2020-doma"),
+ (2020, "4. Điều chỉnh", "DOMA: 2.200 service → 70 domain, 5 layer, gateway, extension; onboarding nhanh hơn 25–50%.", "uber-2020-doma"),
+]),
+"whatsapp": ("WhatsApp", """Hiện mới có 1 nguồn, và nguồn này chủ yếu là số liệu. Một server FreeBSD + Erlang giữ 2,28 triệu kết nối TCP mà vẫn dư CPU, nhờ nâng giới hạn kernel [[whatsapp-2012-2-trieu-ket-noi]]. Cần nguồn về kiến trúc tổng thể của WhatsApp.""", [
+ (2011, "2. Tăng trưởng", "1 triệu kết nối TCP trên một máy (được nhắc lại trong bài 2012).", "whatsapp-2012-2-trieu-ket-noi"),
+ (2012, "2. Tăng trưởng", "2,28 triệu kết nối/máy (FreeBSD 8.2, Erlang R14B03, 24 luồng, ~96GB RAM).", "whatsapp-2012-2-trieu-ket-noi"),
+]),
+}
+
+ADD = {
+"discord": [(2026, "3. Quy mô lớn", "Sự cố voice 3 giờ: đổi cấu hình pod khi lên Kubernetes làm 17% session dừng đột ngột → bão kết nối lại → supervisor đơn luồng của voice syncers tắc. Thêm admission webhook, PartitionSupervisor, rate limit.", "discord-2026-voice-outage")],
+"dropbox": [(2017, "3. Quy mô lớn", "Backbone riêng: IS-IS, full mesh iBGP theo vùng, MPLS-TE, QoS 4 lớp, mạng 2 tầng, dark fiber; WAN lên 100G (6/2017, +~300% dung lượng).", "dropbox-2017-backbone-network"),
+            (2018, "3. Quy mô lớn", "Dùng ổ SMR mật độ cao (2019 ~25% fleet; 2023 ~90%).", "dropbox-2023-smr-storage"),
+            (2022, "4. Điều chỉnh", "Bỏ SSD write cache khỏi Magic Pocket (sau sự cố nhiều SSD hỏng cùng lúc đầu 2020); throughput ghi +15–20%.", "dropbox-2022-magic-pocket-bo-ssd-cache"),
+            (2023, "3. Quy mô lớn", "SMR: điện năng/TB giảm 5–6 lần; thế hệ 6 cần ít hơn 5 MW và chỉ 1/3 diện tích rack cho mỗi exabyte; chuẩn bị cho HAMR.", "dropbox-2023-smr-storage")],
+"figma": [(2017, "1. Khởi đầu", "Đợt spam đầu tiên; rate limiter tự viết kiểu sliding window counter trên Redis, shadow ban.", "figma-2017-rate-limiting"),
+          (2019, "2. Tăng trưởng", "Cả Figma trên một DB instance (KISS); mỗi file một instance Multiplayer; >80% user ngoài Mỹ; kế hoạch LiveGraph.", "figma-2019-ha-tang-tong-quan")],
+"github": [(2020, "3. Quy mô lớn", "Developer gấp đôi làm chatops vỡ; deploy dạng máy trạng thái: canary 2% → 20% → 100%, gate 5 phút.", "github-2021-cai-thien-deploy")],
+"grab": [(2019, "3. Quy mô lớn", "Bulkhead (MaxConcurrentRequests theo circuit), load balancing phía client CSDP, fallback, backup service.", "grab-2019-bulkhead-fallback"),
+         (2024, "3. Quy mô lớn", "Tách đọc/ghi một service; chuyển 16 Kafka stream bằng mốc thời gian trong code chung, không mất/trùng dữ liệu, 3 tuần.", "grab-2024-migrate-streaming"),
+         (2025, "4. Điều chỉnh", "Viết lại Counter Service từ Go sang Rust: 20 → 4,5 core cho cùng QPS, p99 tương đương.", "grab-2025-counter-service-rust")],
+"instagram": [(2013, "2. Tăng trưởng", ">10.000 like/giây vẫn trên Postgres: partial/functional index, pg_reorg, WAL-E, autocommit.", "instagram-2013-postgres-5-meo")],
+"netflix": [(2011, "3. Quy mô lớn", "Sự cố AWS US-East: sống sót nhờ stateless, nhiều zone, fallback, N+1; rút zone bằng tay; ý tưởng Chaos Gorilla, đa region.", "netflix-2011-bai-hoc-aws-outage"),
+            (2018, "3. Quy mô lớn", "EVCache (hàng PB, 3 region) chuyển một phần từ RAM sang SSD: Moneta (RocksDB) rồi memcached extstore.", "netflix-2018-evcache-ram-sang-ssd")],
+"segment": [(2016, "2. Tăng trưởng", "AWS = 2/3 giá vốn; 3 tháng giảm >1 triệu USD/năm (hot shard DynamoDB, bin packing, auto-scaling, Terraform module).", "segment-2017-dynamodb-trieu-do"),
+            (2017, "2. Tăng trưởng", "KSUID: 32 bit thời gian + 128 bit ngẫu nhiên (năm theo wiki, bài không ghi ngày).", "segment-2017-ksuid")],
+"shopify": [(2015, "3. Quy mô lớn", "Không còn mua được DB to hơn nên shard; thao tác lặp mọi shard làm mất cô lập lỗi.", "shopify-2018-pods"),
+            (2016, "3. Quy mô lớn", "Kiến trúc pod (datastore cô lập, mỗi request một pod), Sorting Hat, Pod Mover (dời pod sang DR trong ~1 phút).", "shopify-2018-pods"),
+            (2025, "4. Điều chỉnh", "Reservation tồn kho từ Redis về MySQL (`SKIP LOCKED`); nút thắt thật là connection; shadow mode, rollout từng pod.", "shopify-2026-redis-sang-mysql")],
+"slack": [(2018, "3. Quy mô lớn", "Tuỳ chọn workspace từ JSON blob (55 KB+) sang bảng EAV trên Vitess: ghi kép, backfill, dark/light mode.", "slack-2018-workspace-preferences-eav")],
+"stack-overflow": [(2021, "4. Điều chỉnh", "Kế hoạch chỉ đưa tier Business của Teams lên Azure thất bại; đổi sang chuyển cả ba tier, 5 pha.", "stackoverflow-2023-teams-len-azure"),
+                   (2022, "4. Điều chỉnh", "Pha 1 xong (12/2022): Teams sang domain stackoverflowteams.com bằng site cha mới, dời được hai chiều.", "stackoverflow-2023-teams-len-azure")],
+"twitter": [(2019, "4. Điều chỉnh", "Bắt đầu đưa dữ liệu phân tích từ HDFS lên BigQuery; 2022: gần 1 exabyte, ingest một dataset 2 tuần → 1 giờ.", "twitter-2022-exabyte-len-gcp"),
+            (2023, "4. Điều chỉnh", "URS từ Gizzard sang MySQL + Vitess; VTGate scale đọc lên hàng triệu QPS.", "twitter-2023-scale-doc-users-db")],
+"uber": [(2026, "4. Điều chỉnh", "M3DB: placement theo subcluster thu hẹp blast radius, bảo trì song song; thuật toán tham lam tránh skew.", "uber-2026-m3db-subcluster")],
+}
+STORY = {
+"dropbox": """Dropbox luôn là hybrid: metadata ở data center riêng, nội dung file trên S3. Ở ~500 PB họ tự xây Magic Pocket, theo Dropbox vì hiệu năng và unit economics [[dropbox-2016-magic-pocket]]. Cái giá kèm theo là phải tự dựng cả backbone và edge network [[dropbox-2017-backbone-network]]. Đổi lại là những tối ưu không có trên cloud: chuyển sang ổ SMR mật độ cao (90% fleet năm 2023, điện năng/TB giảm 5–6 lần) [[dropbox-2023-smr-storage]], và bỏ SSD cache khi chính nó thành nút thắt và điểm hỏng chung [[dropbox-2022-magic-pocket-bo-ssd-cache]]. Mạch chung: **mật độ tăng thì nút thắt dời chỗ**.""",
+"netflix": """Sự cố hỏng DB năm 2008 dẫn tới 7 năm lên AWS theo hướng cloud-native [[netflix-2016-cloud-migration]]. Bài kiểm tra lớn đầu tiên là sự cố AWS US-East năm 2011: kiến trúc stateless, nhiều zone, fallback chịu được, nhưng rút khỏi zone phải làm tay. Từ đây xuất hiện ý tưởng Chaos Gorilla và hướng đa region [[netflix-2011-bai-hoc-aws-outage]]. Đa region lại nhân ba dữ liệu cache, nên EVCache chuyển một phần từ RAM sang SSD [[netflix-2018-evcache-ram-sang-ssd]].""",
+"segment": """Nguồn chính kể đủ một vòng: một hàng đợi chung bị head-of-line blocking → mỗi destination một service + queue + repo → thư viện lệch phiên bản, chi phí vận hành tăng tuyến tính → gom 140+ service về một [[segment-2018-goodbye-microservices]]. Cùng thời kỳ, AWS chiếm 2/3 giá vốn; ba tháng tối ưu giảm >1 triệu USD/năm, trong đó có một hot shard DynamoDB do khách hàng dùng sai [[segment-2017-dynamodb-trieu-do]]. Thêm KSUID, cách sinh ID sắp được theo thời gian mà không cần phối hợp [[segment-2017-ksuid]].""",
+"stack-overflow": """Phản ví dụ nên đọc sớm: monolith .NET multi-tenant + SQL Server + cache 2 tầng, 209 triệu request/ngày, thực tế chỉ cần 1 web server, mọi thứ đều dư thừa [[stackoverflow-2016-architecture]]. Bảy năm sau site public vẫn on-prem, nhưng sản phẩm SaaS Teams lên Azure vì tuân thủ (SOC 2) và vận hành. Kế hoạch chỉ chuyển một tier thất bại, họ đổi sang chuyển tất cả theo nhiều bước đảo ngược được [[stackoverflow-2023-teams-len-azure]].""",
+"github": """Rails + một MySQL; sau đó tách vài tính năng, thêm replica, ProxySQL; nhưng lõi vẫn là cluster `mysql1` được scale dọc liên tục. Từ 2019 họ **tách ảo** bằng schema domain + linter rồi dời vật lý bằng Vitess hoặc write-cutover tự viết; tải mỗi host giảm một nửa [[github-2021-partitioning-mysql]]. Song song, số developer gấp đôi làm quy trình deploy qua chatops vỡ, nên họ chuyển sang deploy tự động nhiều tầng canary [[github-2021-cai-thien-deploy]]. Hai bài cho thấy hai trục scale: dữ liệu và tổ chức.""",
+}
+for k, rows in ADD.items():
+    name, story, old = C[k]; C[k] = (name, STORY.get(k, story), old + rows)
+C["discord"] = (C["discord"][0], C["discord"][1] + " Năm 2026 một thay đổi cấu hình khi lên Kubernetes gây sự cố voice dây chuyền; postmortem cho thấy mặt trái của mô hình actor (process đơn luồng trên đường nóng) [[discord-2026-voice-outage]].", C["discord"][2])
+C["figma"] = (C["figma"][0], "Năm 2017, đợt spam đầu tiên chứng minh giá trị của rate limiter tự viết [[figma-2017-rate-limiting]]. Năm 2019 cả Figma vẫn chạy trên một DB instance theo nguyên tắc KISS, và họ đã nói cần DB scale ngang [[figma-2019-ha-tang-tong-quan]]. " + C["figma"][1] + " Kế hoạch \"scale ngang\" năm 2019 thực tế đi qua bước tách dọc rẻ hơn trước.", C["figma"][2])
+C["grab"] = (C["grab"][0], C["grab"][1] + " Về độ tin cậy, Grab dùng bulkhead theo từng thao tác và fallback có sẵn trong Grab-Kit [[grab-2019-bulkhead-fallback]]. Các bài gần đây: chuyển stream không mất dữ liệu bằng mốc thời gian trong code chung [[grab-2024-migrate-streaming]], và viết lại một service Go bằng Rust vì chi phí chứ không vì latency [[grab-2025-counter-service-rust]].", C["grab"][2])
+C["instagram"] = (C["instagram"][0], C["instagram"][1] + " Năm 2013, hơn 10.000 like/giây vẫn trên cùng Postgres nhờ tận dụng tính năng sẵn có của DB [[instagram-2013-postgres-5-meo]].", C["instagram"][2])
+C["shopify"] = (C["shopify"][0], "Năm 2015 không còn mua được DB to hơn nên Shopify shard, rồi phát hiện thao tác lặp mọi shard làm mất cô lập lỗi. Kiến trúc **pod** (mỗi request chỉ chạm một tập datastore cô lập, Pod Mover dời pod sang DR) ra đời [[shopify-2018-pods]]. " + C["shopify"][1] + " Năm 2025 họ đưa reservation tồn kho từ Redis về MySQL để có ACID, và phát hiện nút thắt thật là connection [[shopify-2026-redis-sang-mysql]].", C["shopify"][2])
+C["slack"] = (C["slack"][0], C["slack"][1] + " Một ví dụ nhỏ hơn cùng mạch: JSON blob tuỳ chọn workspace phình lên 55 KB+ được tách sang bảng EAV bằng ghi kép, đọc kép so sánh, bật dần [[slack-2018-workspace-preferences-eav]].", C["slack"][2])
+C["twitter"] = (C["twitter"][0], C["twitter"][1] + " Một thập kỷ sau, chính Gizzard được thay bằng MySQL + Vitess cho Users DB [[twitter-2023-scale-doc-users-db]], và dữ liệu phân tích (gần 1 exabyte) lên BigQuery trong khi serving vẫn on-prem [[twitter-2022-exabyte-len-gcp]].", C["twitter"][2])
+C["uber"] = (C["uber"][0], C["uber"][1] + " Ở tầng storage, M3DB chuyển sang placement theo subcluster để thu hẹp blast radius [[uber-2026-m3db-subcluster]].", C["uber"][2])
+
+C["uber"] = (C["uber"][0], C["uber"][1] + " Ở đỉnh bùng nổ (2016: 2.000 kỹ sư, khoảng 1.000 service, hơn 8.000 repo), Matt Ranney tổng kết những điều ước gì biết sớm: truyền context, tracing, log có cấu trúc, \"chỉ dùng cà rốt, không dùng gậy\" [[uber-2016-bai-hoc-2000-ky-su]].", C["uber"][2] + [
+ (2016, "3. Quy mô lớn", "2.000 kỹ sư (1,5 năm trước là 200), khoảng 1.000 service, hơn 8.000 repo; nhiều ngôn ngữ (Node, Python, Go, Java); tracing lấy mẫu 1% (theo HighScalability).", "uber-2016-bai-hoc-2000-ky-su")])
+NEWCO = {
+"allegro": ("Allegro", """Hiện mới có 1 nguồn, kể 16 năm trong một bài. Allegro (Ba Lan) đi từ 3 developer với dữ liệu lưu trong file (1999) → scale bằng tự viết cache, connection pool, search engine bằng C trên Oracle (~2005) → framework tự chế trong cùng codebase (2008–2009, code mới vẫn gọi code cũ) → SOA "new platform" chung frontend/backend → microservices theo DDD trên JVM (xoá hoặc viết lại hơn 1 triệu dòng trong một năm) [[allegro-2015-tien-hoa-kien-truc]].""", [
+ (1999, "1. Khởi đầu", "3 developer, vài trăm user, dữ liệu lưu trong file, chưa có SQL.", "allegro-2015-tien-hoa-kien-truc"),
+ (2005, "2. Tăng trưởng", "Hơn 100 web server, chuyển sang Oracle, tự viết cache, connection pool, search engine bằng C/C++.", "allegro-2015-tien-hoa-kien-truc"),
+ (2008, "3. Quy mô lớn", "Framework tự chế trong cùng repo PHP hàng triệu dòng; vẫn là monolith.", "allegro-2015-tien-hoa-kien-truc"),
+ (2015, "4. Điều chỉnh", "Microservices theo DDD, chuyển PHP sang Java, event bus, frontend riêng cho mỗi context.", "allegro-2015-tien-hoa-kien-truc")]),
+"zalando": ("Zalando", """Hiện mới có 1 nguồn. Microservices là chuẩn ở Zalando, nhưng "microservice hôm qua thành monolith hôm nay". Team Returns tách logic trả hàng khỏi một monolith bằng **parallel run** (gửi bất đồng bộ bản sao request để so sánh, chuyển từng endpoint qua proxy Skipper) [[zalando-2021-parallel-run]].""", [
+ (2021, "4. Điều chỉnh", "Tách logic trả hàng khỏi monolith bằng parallel run, ngưỡng nhất quán theo từng endpoint.", "zalando-2021-parallel-run")]),
+"etsy": ("Etsy", """Hiện mới có 1 nguồn. Etsy shard MySQL từ khoảng 2010 bằng ORM tự viết: gán shard ngẫu nhiên, lưu ánh xạ trong một index DB, thành điểm hỏng chung. Từ 2018 họ chuyển sang Vitess mà không dời dữ liệu (vindex lai: SQLite cho ID cũ, hash cho ID mới); xong sau 5 năm [[etsy-2026-sharding-sang-vitess]].""", [
+ (2010, "2. Tăng trưởng", "Shard MySQL qua ORM tự viết + index DB lưu ánh xạ.", "etsy-2026-sharding-sang-vitess"),
+ (2018, "3. Quy mô lớn", "Đưa Vitess vào giữa ORM và MySQL; shard các bảng payments bằng vindex.", "etsy-2026-sharding-sang-vitess"),
+ (2026, "4. Điều chỉnh", "Xong chuyển ~1.000 shard (425 TB, 1,7M req/s) sang vindex; bỏ được index DB.", "etsy-2026-sharding-sang-vitess")]),
+"pinterest": ("Pinterest", """Năm 2015 Pinterest sinh sẵn nội dung cho mọi user và lưu trong HBase, cách đã đưa họ tới 100 triệu MAU nhưng tốn lưu trữ và khó thử nghiệm. Họ xây 9 hệ thống C++/RocksDB để sinh feed lúc đọc [[pinterest-2018-kien-truc-feed]]. Phía dưới là tầng cache memcached + mcrouter sidecar, hơn 150 triệu req/s [[pinterest-2020-scale-cache]].""", [
+ (2015, "3. Quy mô lớn", "100 triệu MAU; feed sinh sẵn (fan-out lúc ghi) lưu trong HBase.", "pinterest-2018-kien-truc-feed"),
+ (2018, "3. Quy mô lớn", "Feed sinh lúc đọc: Apiary, Polaris, Aperture, Scorpion, Pixie; chuyển sang C++/RocksDB, Rocksplicator.", "pinterest-2018-kien-truc-feed"),
+ (2020, "3. Quy mô lớn", "Cache: hàng nghìn máy, hàng trăm TB, hơn 150M req/s; mcrouter sidecar, extstore, replicate xuyên AZ.", "pinterest-2020-scale-cache")]),
+"airbnb": ("Airbnb", """Airbnb chuyển từ một ứng dụng Rails khổng lồ sang SOA, và lộ ra chi phí test: deep integration test cho mọi service không scale, nên họ chuyển sang tháp test + CD có canary analysis [[airbnb-2020-test-pipeline-soa]]. Năm 2025 với ba trụ sản phẩm, data warehouse chọn tách hoặc gộp mô hình tuỳ domain [[airbnb-2025-du-lieu-da-san-pham]].""", [
+ (2020, "3. Quy mô lớn", "Rails → SOA; pipeline test mới: shallow test ở CI, deep test + canary analysis ở CD.", "airbnb-2020-test-pipeline-soa"),
+ (2025, "4. Điều chỉnh", "Summer Release (Homes + Experiences + Services); nguyên tắc mô hình dữ liệu \"tách hay gộp, cấm lai\".", "airbnb-2025-du-lieu-da-san-pham")]),
+"cloudflare": ("Cloudflare", """Cloudflare bắt đầu bằng một cluster Postgres `cfdb` cho hầu hết control plane; từ 2017 các service dời dữ liệu ra dần. Đến 2022–2024 dữ liệu DNS (hàng tỷ record) được tách sang cluster riêng, sau khi mọi service đã đi qua một gRPC API [[cloudflare-2024-migrate-dns-db]]. Sự cố 9/2025 cho thấy một service nằm trên đường phân quyền có thể bị chính dashboard của mình làm quá tải [[cloudflare-2025-outage-dashboard-api]].""", [
+ (2017, "3. Quy mô lớn", "Các service bắt đầu dời dữ liệu khỏi cluster Postgres dùng chung `cfdb`.", "cloudflare-2024-migrate-dns-db"),
+ (2022, "3. Quy mô lớn", "Quyết định tách dữ liệu DNS (~40% dung lượng `cfdb`); hơn 20 service chuyển sang gRPC API.", "cloudflare-2024-migrate-dns-db"),
+ (2024, "3. Quy mô lớn", "CDC tự viết, cutover dưới 2 giây sang `dnsdb`; request/giây tăng gấp đôi mà CPU dưới 10%.", "cloudflare-2024-migrate-dns-db"),
+ (2025, "3. Quy mô lớn", "Sự cố dashboard/API: vòng lặp useEffect + deploy Tenant Service; thêm jitter, Argo Rollouts.", "cloudflare-2025-outage-dashboard-api")]),
+"gocardless": ("GoCardless", """Công ty thanh toán chạy Postgres trên bare-metal. Hai bài cho thấy hai mặt của độ tin cậy DB: một migration schema "vô hại" gây 15 giây downtime vì hàng đợi khoá [[gocardless-2015-postgres-migration-khong-downtime]], và một lần primary hỏng mà Pacemaker không promote được, gây 1 giờ 50 phút downtime [[gocardless-2017-incident-postgres]].""", [
+ (2015, "2. Tăng trưởng", "Sự cố 15 giây do khoá AccessExclusive khi thêm foreign key; dùng lock_timeout, chia nhỏ DDL.", "gocardless-2015-postgres-migration-khong-downtime"),
+ (2017, "2. Tăng trưởng", "Sập 1h50 vì Pacemaker không promote; dựng cluster mới, chuyển bằng PgBouncer tạm dừng query.", "gocardless-2017-incident-postgres")]),
+"disney-hotstar": ("Disney Hotstar", """Traffic "sóng thần" của cricket: đỉnh user đồng thời 4,7 triệu (2017) → 10,3 triệu (2018) → 25 triệu (2019). Sau IPL 2018, EC2 + ASG không theo kịp (khởi động chậm, giới hạn region, bị throttle API), nên họ chuyển sang Kubernetes [[hotstar-2020-ec2-sang-container]] và tự viết auto-scaler với buffer theo thời gian scale-up [[hotstar-2019-traffic-song-than]].""", [
+ (2018, "3. Quy mô lớn", "IPL 2018 trên EC2/ELB, 10,3M user đồng thời; scale trước sự kiện vì không tin ASG.", "hotstar-2020-ec2-sang-container"),
+ (2019, "3. Quy mô lớn", "40–50 ứng dụng lõi lên Kubernetes; auto-scaler theo traffic/bậc thang; 25M user đồng thời.", "hotstar-2020-ec2-sang-container"),
+ (2019, "3. Quy mô lớn", "Buffer +2M user / +30% trong sự kiện live; hơn 2 lần tải với ít hơn 10 lần compute (theo Hotstar).", "hotstar-2019-traffic-song-than")]),
+"linkedin": ("LinkedIn", """Hiện mới có 1 nguồn. Voyager-API là monolith API cho web và mobile (400+ kỹ sư, gần 300 service phía dưới). Thay vì tách microservice, LinkedIn chạy cùng một codebase thành nhiều cụm theo product vertical để cô lập lỗi [[linkedin-2017-multi-cluster-monolith]].""", [
+ (2017, "3. Quy mô lớn", "Multi-clustering Voyager-API theo vertical; fan-out tới service phía dưới giảm còn 35%.", "linkedin-2017-multi-cluster-monolith")]),
+"tinder": ("Tinder", """Nhiều năm Tinder dùng một index Elasticsearch cho gợi ý; năm 2019 chia thành 40–100 geoshard cân theo load score trên S2 [[tinder-2019-geosharding]]. Shard được hiện thực là nhiều index trong một cluster, chốt cỡ bằng performance test, và rải ngẫu nhiên replica để bù lệch tải theo múi giờ; kết quả xử lý gấp 20 lần lượng tính toán [[tinder-2019-geosharding-kien-truc]]. Vì document dời giữa shard khi user đổi vị trí, họ đưa lệnh ghi qua Kafka theo key, đọc nhất quán mạnh và refeed từ nguồn sự thật [[tinder-2019-geosharding-consistency]].""", [
+ (2019, "3. Quy mô lớn", "Geoshard trên Elasticsearch bằng S2/Hilbert, 40–100 shard toàn cầu.", "tinder-2019-geosharding"),
+ (2019, "3. Quy mô lớn", "Multi-index trong một cluster; performance test; rải ngẫu nhiên replica chống lệch múi giờ.", "tinder-2019-geosharding-kien-truc"),
+ (2019, "3. Quy mô lớn", "Thứ tự ghi qua Kafka, GET + Index thay Reindex, retry có jitter, refeed.", "tinder-2019-geosharding-consistency")]),
+"wix": ("Wix", """Hiện mới có 1 nguồn. Wix Inbox chuyển dữ liệu chat từ Cassandra tự quản (hot spot theo chatroom) sang DynamoDB bằng ba cách tuỳ thuộc tính dữ liệu [[wix-2021-3-cach-migrate-db]].""", [
+ (2021, "3. Quy mô lớn", "Cassandra → DynamoDB: migrate theo vòng đời, lặp toàn bộ (bỏ), tăng dần theo phòng chat.", "wix-2021-3-cach-migrate-db")]),
+"quora": ("Quora", """Hiện mới có 1 nguồn. Quora dùng MySQL (tự shard) và HBase; họ chuyển HBase sang MyRocks để dùng chung kiến thức và công cụ với MySQL, p99 ổn định hơn hẳn [[quora-2021-hbase-sang-myrocks]].""", [
+ (2021, "3. Quy mô lớn", "HBase → MyRocks: hơn 85% QPS key-value đã chuyển; p99 ~80ms → dưới 4ms.", "quora-2021-hbase-sang-myrocks")]),
+"atlassian": ("Atlassian", """Hiện mới có 1 nguồn. Atlassian lên AWS năm 2016. Tenant Context Service (ánh xạ tenant → vị trí, gọi nhiều lần trong mỗi request) được tối ưu qua bốn bài học "không có phép màu": DynamoDB, load balancer, cache, client [[atlassian-2019-multi-region-latency-thap]].""", [
+ (2016, "3. Quy mô lớn", "\"All in\" trên AWS; viết lại nhiều service cho stateless.", "atlassian-2019-multi-region-latency-thap"),
+ (2019, "3. Quy mô lớn", "TCS: CQRS + DynamoDB, cache trên node + SNS, Caffeine, sidecar client gọi song song nhiều region; p99 ~0,7ms.", "atlassian-2019-multi-region-latency-thap")]),
+"monzo": ("Monzo", """Hiện mới có 1 nguồn. Ngân hàng số với hơn 2.100 microservice và hơn 100 deploy/ngày; rollback tự động bằng Argo Rollouts trở thành mặc định cho mọi service [[monzo-2022-argo-rollouts]].""", [
+ (2022, "3. Quy mô lớn", "Argo Rollouts + rollback tự động theo metric Prometheus cho hơn 2.000 service, migrate bằng migrator service.", "monzo-2022-argo-rollouts")]),
+"meta": ("Meta", """Hiện mới có 1 nguồn. Facebook bật GTID cho mọi MySQL production năm 2014, phải sửa MySQL để nâng cấp không downtime; GTID + semi-sync cho phép promote replica trong 30 giây [[meta-2014-mysql-gtid]].""", [
+ (2014, "3. Quy mô lớn", "GTID trên mọi MySQL (fb-mysql), báo 12 bug lên upstream; failover trong 30 giây không mất dữ liệu.", "meta-2014-mysql-gtid")]),
+"gitlab": ("GitLab", """Hiện mới có 1 nguồn. GitLab.com (~3 triệu user, 2019) dùng một replica Postgres trễ 8 giờ để khôi phục sau một lần xoá nhầm trong 90 phút [[gitlab-2019-delayed-replication]].""", [
+ (2019, "3. Quy mô lớn", "Delayed replica 8 giờ (archive recovery) + PITR; khôi phục label bị xoá trong 90 phút.", "gitlab-2019-delayed-replication")]),
+"soundcloud": ("SoundCloud", """Năm 2013 SoundCloud rời mô hình một Public API cho mọi client, tách monolith thành microservice và khai sinh pattern BFF; đến 2021 có vài chục BFF dùng chung thư viện edge, nhưng logic tích hợp và phân quyền bị nhân bản ở từng BFF [[soundcloud-2021-bff]]. Từ 2019 họ thêm tầng Value-Added Service, một điểm vào chuẩn cho mỗi aggregate (Tracks 2019, Playlists 2020) [[soundcloud-2021-value-added-services]]. Khi VAS phình to, họ thêm partial response, command, rồi tách thành Domain Gateway cho từng domain [[soundcloud-2021-domain-gateway]].""", [
+ (2013, "2. Tăng trưởng", "Bỏ một Public API dùng chung; monolith → microservices; khai sinh BFF cho từng loại client.", "soundcloud-2021-bff"),
+ (2019, "3. Quy mô lớn", "Tracks VAS (2019), Playlists VAS (2020): gom fetch + phân quyền khỏi các BFF; chuyển hơn 50 endpoint.", "soundcloud-2021-value-added-services"),
+ (2021, "4. Điều chỉnh", "VAS thêm partial response (FieldMask), command; tách thành Domain Gateway theo domain.", "soundcloud-2021-domain-gateway")]),
+}
+C.update(NEWCO)
+# Đợt 2026-10-17: thêm nguồn cho các công ty trước đó chỉ có 1 nguồn (story mới thay story cũ)
+MORE = {
+"allegro": ("""Allegro (Ba Lan) đi từ 3 developer với dữ liệu lưu trong file (1999) → scale bằng tự viết cache, connection pool, search engine bằng C trên Oracle (~2005) → framework tự chế trong cùng codebase (2008–2009, code mới vẫn gọi code cũ) → SOA "new platform" → microservices theo DDD trên JVM [[allegro-2015-tien-hoa-kien-truc]]. Song song ở tầng vật lý, Allegro tự vận hành data center: năm 2014–2015 họ dời khoảng 2.000 thiết bị và khoảng 250 service sang DC mới trong 6 tháng mà không gián đoạn, chi phí điện giảm 71% [[allegro-2016-chuyen-data-center-dc5]].""", [
+ (2014, "3. Quy mô lớn", "Dời DC2 → DC5 trong 6 tháng (2.000 thiết bị, 250 service); L3VPN MPLS, LB Active–Active, OpenStack; điện −71%, colocation −45%.", "allegro-2016-chuyen-data-center-dc5")]),
+"atlassian": ("""Atlassian lên AWS năm 2016. Tenant Context Service (ánh xạ tenant → vị trí, gọi nhiều lần trong mỗi request) được tối ưu qua bốn bài học "không có phép màu": DynamoDB, load balancer, cache, client [[atlassian-2019-multi-region-latency-thap]]. Cùng năm 2019, nền tảng nội bộ (event bus StreamHub, pub/sub frontend FPS, ID chuẩn ARI/AVI) cho phép Jira chuyển từ polling mỗi phút sang push realtime chỉ với một service mỏng [[atlassian-2019-jira-event-driven]].""", [
+ (2019, "3. Quy mô lớn", "Jira realtime: JiRT đọc StreamHub, đẩy qua FPS; event chỉ mang ID, client tự refetch có kiểm quyền.", "atlassian-2019-jira-event-driven")]),
+"etsy": ("""Etsy shard MySQL từ khoảng 2010 bằng ORM tự viết: gán shard ngẫu nhiên, lưu ánh xạ trong một index DB, thành điểm hỏng chung. Từ 2018 họ chuyển sang Vitess mà không dời dữ liệu (vindex lai: SQLite cho ID cũ, hash cho ID mới); xong sau 5 năm [[etsy-2026-sharding-sang-vitess]]. Năm 2020 Etsy hoàn tất rời data center lên GCP; team lo migration trở thành team FinOps, dự báo chi phí theo mỗi visit [[etsy-2024-du-bao-chi-phi-cloud]].""", [
+ (2020, "4. Điều chỉnh", "Xong chuyển lên GCP; team FinOps dự báo theo chi phí mỗi visit, tối ưu GCS, CPU mới, nén mạng (2023–2024).", "etsy-2024-du-bao-chi-phi-cloud")]),
+"gitlab": ("""GitLab.com (~3 triệu user, 2019) dùng một replica Postgres trễ 8 giờ để khôi phục sau một lần xoá nhầm trong 90 phút [[gitlab-2019-delayed-replication]]. Cùng năm, team Delivery bỏ release tháng có feature freeze và làm continuous delivery ngay trên hạ tầng cũ, trước khi lên Kubernetes: số deploy tăng từ khoảng 7 lên 35 mỗi tháng [[gitlab-2019-hanh-trinh-cicd-kubernetes]].""", [
+ (2019, "3. Quy mô lớn", "Bỏ feature freeze, CD trên hạ tầng cũ (90% release tự động), rồi mới chuyển dần sang Kubernetes.", "gitlab-2019-hanh-trinh-cicd-kubernetes")]),
+"linkedin": ("""Voyager-API là monolith API cho web và mobile (400+ kỹ sư, gần 300 service phía dưới). Thay vì tách microservice, LinkedIn chạy cùng một codebase thành nhiều cụm theo product vertical để cô lập lỗi [[linkedin-2017-multi-cluster-monolith]]. Ở mảng search, họ đi chiều gộp: ba mid-tier federation (2012–2014) được gộp thành một trong 2015–2018, migrate có parity check; đổi lại service gộp thành monolith mới [[linkedin-2018-search-federation]].""", [
+ (2015, "4. Điều chỉnh", "Gộp ba mid-tier search/typeahead về một, workflow theo vertical; parity check; QPS 16K → 8K.", "linkedin-2018-search-federation")]),
+"meta": ("""Facebook khởi đầu trên LAMP với mỗi trường đại học một DB; mở rộng bằng Memcache, rồi TAO, rồi data center riêng, edge cạnh ISP và region nhiều toà nhà. Giai đoạn 2010–2020 là các ca góc của hệ phân tán: bất nhất cache giữa region, quản lý fleet hàng triệu máy, che lỗi phần cứng [[meta-2025-tien-hoa-ha-tang]]. Ở tầng MySQL, họ bật GTID cho mọi server năm 2014 và phải sửa MySQL để nâng cấp không downtime [[meta-2014-mysql-gtid]]. Năm 2026, hệ ingestion vài PB/ngày từ MySQL vào warehouse được chuyển từ pipeline do từng team sở hữu sang một dịch vụ do nền tảng quản lý, qua shadow và reverse shadow [[meta-2026-migrate-data-ingestion]]. Từ 2020, AI thay đổi mọi giả định về hạ tầng (cluster GPU đồng bộ thay vì phần cứng rẻ cộng phần mềm che lỗi) [[meta-2025-tien-hoa-ha-tang]].""", [
+ (2004, "1. Khởi đầu", "LAMP; mỗi trường đại học một DB; social graph liên trường; Memcache rồi TAO.", "meta-2025-tien-hoa-ha-tang"),
+ (2010, "3. Quy mô lớn", "Nhiều DC, edge, region: cache invalidation giữa region, Twine/Shard Manager, Kraken/Taiji/Maelstrom.", "meta-2025-tien-hoa-ha-tang"),
+ (2022, "4. Điều chỉnh", "LLM: job training 128 → 4k GPU; cluster 24k H100 (2023), 129k H100 bằng cách dọn 5 DC.", "meta-2025-tien-hoa-ha-tang"),
+ (2026, "4. Điều chỉnh", "Chuyển hệ ingestion MySQL → warehouse (CDC) sang dịch vụ tự quản: shadow → reverse shadow → dọn dẹp.", "meta-2026-migrate-data-ingestion")]),
+"monzo": ("""Ngân hàng số với hơn 2.100 microservice và hơn 100 deploy/ngày; rollback tự động bằng Argo Rollouts trở thành mặc định cho mọi service [[monzo-2022-argo-rollouts]]. Để chống "stampeding herd" khi hàng triệu người mở app cùng lúc, edge proxy cắt tải có điều kiện dựa trên ETag và nguyên nhân request: gần 50% GET bỏ được với độ chính xác khoảng 90% [[monzo-2023-giam-tai-khi-spike]].""", [
+ (2023, "3. Quy mô lớn", "Load shedding ở edge: ETag mang thời điểm tính + header nguyên nhân request; trả 304 khi quá tải.", "monzo-2023-giam-tai-khi-spike")]),
+"quora": ("""Quora dùng MySQL (tự shard), HBase và Redis trên AWS. Năm 2016 họ diễn tập thảm hoạ (Game Day): dựng lại cả site ở region khác chỉ từ backup, mất chưa tới 5 giờ [[quora-2016-chiu-tham-hoa]]. Về sau họ chuyển HBase sang MyRocks để dùng chung kiến thức và công cụ với MySQL, p99 ổn định hơn hẳn [[quora-2021-hbase-sang-myrocks]].""", [
+ (2016, "2. Tăng trưởng", "Game Day: dựng lại Quora ở us-west-2 từ backup nhân bản trong chưa tới 5 giờ.", "quora-2016-chiu-tham-hoa")]),
+"wix": ("""Năm 2015 Wix dùng MySQL như một kho key/value (blob, không join, không transaction, GUID do client sinh) cho bảng phân giải URL → site, active-active 3 DC, đọc khoảng 1 ms; theo Wix, "MySQL là NoSQL tốt hơn" [[wix-2015-mysql-thay-nosql]]. Năm 2021, Wix Inbox chuyển dữ liệu chat từ Cassandra tự quản (hot spot theo chatroom) sang DynamoDB bằng ba cách tuỳ thuộc tính dữ liệu [[wix-2021-3-cach-migrate-db]].""", [
+ (2015, "2. Tăng trưởng", "MySQL làm key/value cho routes/sites (khoảng 100 triệu bản ghi), active-active 3 DC, đọc khoảng 1 ms.", "wix-2015-mysql-thay-nosql")]),
+"zalando": ("""Năm 2016 Zalando dựng microservices CRUD phát event mà không có read API: mỗi team tự replay stream và dựng bản sao, sinh nhiều nguồn sự thật; event Offer trễ tới 30 phút dịp Cyber Week. Từ 2022 họ gom về Product Read API (cache + consistent hashing, p99 dưới 10 ms) [[zalando-2025-event-driven-sang-api]]. Ở mảng khác, "microservice hôm qua thành monolith hôm nay": team Returns tách logic trả hàng khỏi một monolith bằng **parallel run** [[zalando-2021-parallel-run]].""", [
+ (2016, "2. Tăng trưởng", "Microservices CRUD + event stream sản phẩm, không có read API.", "zalando-2025-event-driven-sang-api"),
+ (2022, "4. Điều chỉnh", "PODS: tách Product khỏi Offer; Product Read API, cache theo consistent hashing + bounded load; team theo CQRS.", "zalando-2025-event-driven-sang-api")]),
+}
+for k, (story, rows) in MORE.items():
+    name, old_story, old = C[k]; C[k] = (name, story or old_story, old + rows)
+# Đợt 3 (2026-10-17): 20 nguồn mới từ Roadmap, 15 công ty mới
+C.update({
+"alibaba": ("Alibaba", """Database của Alibaba đi qua ba giai đoạn, đều do đỉnh tải Double 11 dẫn dắt: thương mại (IBM/Oracle/EMC, 2005–2009) → "De-IOE" sang mã nguồn mở với middleware TDDL và AliSQL (2010–2015) → tự phát triển X-DB (từ 2016). Sự cố bán vượt tồn kho năm 2012 dẫn tới vá hot row trong kernel và stress test toàn hệ thống bằng shadow table năm 2013 [[alibaba-2019-thap-ky-tien-hoa-database]].""", [
+ (2005, "2. Tăng trưởng", "Thời database thương mại (IBM minicomputer, Oracle, EMC); một máy, không chịu thảm hoạ.", "alibaba-2019-thap-ky-tien-hoa-database"),
+ (2010, "3. Quy mô lớn", "De-IOE: TDDL + AliSQL trên x86/SSD; scale out; active-active xuyên thành phố.", "alibaba-2019-thap-ky-tien-hoa-database"),
+ (2012, "3. Quy mô lớn", "Double 11: DB tồn kho quá tải, NIC đầy, bán vượt tồn kho hàng loạt.", "alibaba-2019-thap-ky-tien-hoa-database"),
+ (2013, "3. Quy mô lớn", "Vá hot row tồn kho (xếp hàng/kiểm soát đồng thời); full-link stress test bằng shadow table.", "alibaba-2019-thap-ky-tien-hoa-database"),
+ (2016, "4. Điều chỉnh", "Tự phát triển X-DB; dùng ECS public cloud và chạy lẫn online/offline cho đỉnh tải.", "alibaba-2019-thap-ky-tien-hoa-database")]),
+"eleme": ("Ele.me", """Nền tảng giao đồ ăn (sau thuộc Alibaba). Năm 2012 mọi module lõi nằm trong một ứng dụng Python tên Zeus. Năm 2015 team đơn hàng 4 người tách Zeus thành các service qua sáu bước, từ module trong repo chung tới deploy vật lý riêng (3/2016), không gây sự cố nào [[eleme-2020-tien-hoa-he-thong-giao-dich]].""", [
+ (2012, "1. Khởi đầu", "Zeus: một ứng dụng Python gom đơn hàng, user, nhà hàng; commit đầu của module đơn hàng 9/2012.", "eleme-2020-tien-hoa-he-thong-giao-dich"),
+ (2015, "2. Tăng trưởng", "Tách Zeus: module → proxy + registry chuyển traffic → tách repo → tách config → deploy riêng (3/2016).", "eleme-2020-tien-hoa-he-thong-giao-dich")]),
+"canva": ("Canva", """Báo cáo sự cố công khai đầu tiên của Canva (2024): một deploy editor thường lệ, mạng CDN mất gói và cơ chế gộp request của Cloudflare dồn 270.000 request rồi thả cùng lúc, cộng một bug lock trong telemetry, làm API Gateway sập toàn bộ khoảng 50 phút [[canva-2024-su-co-api-gateway]].""", [
+ (2024, "3. Quy mô lớn", "Sự cố API Gateway: thundering herd 1,5 triệu req/s, OOM toàn bộ task; chặn ở CDN rồi mở dần.", "canva-2024-su-co-api-gateway")]),
+"coinbase": ("Coinbase", """Năm 2026, mất một AZ của AWS us-east-1 (hỏng hệ làm lạnh) biến thành khoảng 8 giờ gián đoạn: matching engine Raft dồn trong một placement group mất quorum mà không có failover tự động, còn Kafka managed (MSK) không bầu lại leader được [[coinbase-2026-postmortem-thang-5]].""", [
+ (2026, "3. Quy mô lớn", "Mất AZ use1-az4: matching engine mất quorum, MSK kẹt; khoảng 8 giờ gián đoạn, 12 giờ để hồi phục hết.", "coinbase-2026-postmortem-thang-5")]),
+"expedia": ("Expedia", """Bài đánh giá (2018) vì sao chuyển từ Cassandra sang DynamoDB: đổi khả năng tinh chỉnh (latency dưới 1 ms) lấy vận hành và capacity planning đơn giản; kèm danh sách khi nào không nên chuyển [[expedia-2018-cassandra-sang-dynamodb]].""", [
+ (2018, "3. Quy mô lớn", "So sánh Cassandra và DynamoDB: replica, consistency, partition, batch, vận hành, capacity planning.", "expedia-2018-cassandra-sang-dynamodb")]),
+"goldman-sachs": ("Goldman Sachs", """Mảng Transaction Banking phải chứng minh với cơ quan quản lý rằng hệ thống chạy tiếp khi mất region. Với RDS Oracle và Aurora PostgreSQL, họ chọn ứng dụng active/passive, replication bất đồng bộ và tự xây công cụ failover không phụ thuộc region chính hay IaC, kèm đồng bộ secret giữa region [[goldmansachs-2021-multi-region-rds-aurora]].""", [
+ (2021, "3. Quy mô lớn", "Failover đa region cho RDS/Aurora: Lambda điều phối, CNAME theo region, mô hình black/red, đồng bộ secret.", "goldmansachs-2021-multi-region-rds-aurora")]),
+"inngest": ("Inngest", """Năm 2026 Inngest chuyển queue từ Valkey (trong RAM, đơn luồng) sang FoundationDB: làm phẳng mô hình từ ba cấp xuống hai, shard logic khoảng 20.000 account, dời account giữa shard, công bằng giữa tenant bằng scan có trọng số [[inngest-2026-migrate-foundationdb]].""", [
+ (2026, "3. Quy mô lớn", "Queue Valkey → FoundationDB: hai cấp, logical shard, dời account, weighted + sequential scan.", "inngest-2026-migrate-foundationdb")]),
+"mozilla": ("Mozilla", """Postmortem sự cố add-on Firefox (2019): chứng chỉ trung gian hết hạn vì team tin sai rằng Firefox bỏ qua ngày hết hạn; bản vá phải đi qua kênh thí nghiệm gắn Telemetry vì là kênh nhanh nhất [[mozilla-2019-su-co-add-ons-chung-chi]].""", [
+ (2019, "4. Điều chỉnh", "Chứng chỉ ký add-on hết hạn; 8 bản system add-on và 6 dot release để vá; cần kênh cập nhật nhanh riêng.", "mozilla-2019-su-co-add-ons-chung-chi")]),
+"notion": ("Notion", """Một Postgres monolith chạy 5 năm tới khi vacuum kẹt và TXID wraparound đe doạ; năm 2021 Notion shard ở tầng ứng dụng theo workspace ID thành 480 shard logic trên 32 DB, migrate bằng audit log, chuyển trong 5 phút bảo trì [[notion-2021-shard-postgres]]. Chính khoá workspace ID và kiến trúc nhiều mạng cô lập sau đó giúp họ làm data residency EU theo region [[notion-2026-multi-region-data]].""", [
+ (2020, "2. Tăng trưởng", "Postgres monolith: vacuum kẹt, nguy cơ TXID wraparound; quyết định shard.", "notion-2021-shard-postgres"),
+ (2021, "3. Quy mô lớn", "480 shard logic / 32 DB theo workspace ID; audit log + backfill + dark read; 5 phút bảo trì.", "notion-2021-shard-postgres"),
+ (2025, "3. Quy mô lớn", "Data residency EU: data lake, search, AI, logging theo region; điều phối tập trung, lọc dữ liệu trước khi rời region.", "notion-2026-multi-region-data")]),
+"planetscale": ("PlanetScale", """Nhà cung cấp DB managed (Vitess, Postgres). Trong sự cố AWS us-east-1 tháng 10/2025, tách control plane khỏi data plane giúp DB của khách chạy tiếp khi control plane sập [[planetscale-2025-su-co-aws-us-east-1]]. Bài lịch sử shard Postgres (2026) là góc nhìn của nhà cung cấp, dẫn tới sản phẩm Neki [[planetscale-2026-lich-su-shard-postgres]].""", [
+ (2025, "3. Quy mô lớn", "Sự cố AWS us-east-1: control plane sập, data plane chạy tiếp; giữ máy, bin-pack vtgate, reparent tránh phân vùng mạng.", "planetscale-2025-su-co-aws-us-east-1"),
+ (2026, "4. Điều chỉnh", "Tổng quan lịch sử shard (Vitess, PL/Proxy, Citus, Spanner) và lập luận cho shard tường minh trên Postgres thật.", "planetscale-2026-lich-su-shard-postgres")]),
+"reddit": ("Reddit", """Reddit chuyển service từ EC2 Auto Scaling Group (nhiều bản app mỗi VM + sidecar, Terraform/Puppet) sang Kubernetes, giữ nguyên các trừu tượng dev đã quen; mảng Ads tụt lại và chuyển sau, từng phụ thuộc một [[reddit-2020-chuyen-sang-kubernetes]].""", [
+ (2020, "3. Quy mô lớn", "Chuyển sang Kubernetes: namespace theo service, sidecar trong pod, Starlark sinh manifest; chuyển Campaign Management.", "reddit-2020-chuyen-sang-kubernetes")]),
+"render": ("Render", """Nền tảng PaaS sống sót sự cố AWS us-east-1 (10/2025) nhờ các quyết định nhiều năm: chỉ dùng dịch vụ AWS nền tảng, tự chạy Kubernetes với control plane ngoài us-east-1, và né us-east-1 cho hạ tầng lõi [[render-2025-song-sot-su-co-aws]].""", [
+ (2025, "3. Quy mô lớn", "Sự cố AWS us-east-1: workload chạy tiếp; giữ min ASG, ưu tiên khách trả phí; thiếu kênh liên lạc dự phòng.", "render-2025-song-sot-su-co-aws")]),
+"twilio": ("Twilio", """Năm 2014 Twilio tách dữ liệu cuộc gọi đang chạy khỏi dữ liệu đã xong, đặt service trước DB, rồi shard MySQL theo AccountSid (range + lookup), tất cả không downtime nhờ shadow proxy và account flag [[twilio-2014-thay-data-pipeline]].""", [
+ (2014, "2. Tăng trưởng", "Tách in-flight/post-flight; service trước DB; shard MySQL theo AccountSid; shard mới làm slave rồi tách, ID chẵn/lẻ.", "twilio-2014-thay-data-pipeline")]),
+"zig": ("Zig Software Foundation", """Chiều ngược với câu chuyện quen thuộc: năm 2024 ziglang.org rời S3 + CloudFront về một máy Hetzner 36 €/tháng, chấp nhận 99% uptime và dựa vào chữ ký + mirror cộng đồng [[zig-2024-aws-sang-tu-host]].""", [
+ (2024, "4. Điều chỉnh", "AWS → một máy tự host; chấp nhận SLA thấp, artifact ký bằng public key để dùng mirror.", "zig-2024-aws-sang-tu-host")]),
+"zomato": ("Zomato", """Năm 2016 Zomato chuyển Food Feed từ Redis (thiếu HA phân tán khi đó) sang Cassandra; lần đầu thất bại vì EBS giới hạn IO, rollback, chuyển sang ổ cục bộ rồi migrate không downtime [[zomato-2016-feed-redis-sang-cassandra]].""", [
+ (2016, "2. Tăng trưởng", "Feed Redis → Cassandra (2 DC × 3 node, khoảng 60 triệu key); ghi kép; EBS là nút cổ chai.", "zomato-2016-feed-redis-sang-cassandra")]),
+})
+for k, add, story in [
+ ("airbnb", [(2026, "4. Điều chỉnh", "Mussel (KV store): rate limit theo request unit, load shedding theo mức quan trọng, phát hiện hot key + cache 3 giây + gộp request.", "airbnb-2026-adaptive-traffic-kv-store")],
+  " Ở tầng dữ liệu, kho key-value Mussel đi từ quota QPS tĩnh sang quản lý traffic thích ứng: tính phí theo chi phí thật, cắt tải theo mức quan trọng, chặn hot key [[airbnb-2026-adaptive-traffic-kv-store]]."),
+ ("gocardless", [(2020, "3. Quy mô lớn", "Sập 22 phút: chứng chỉ TLS của Vault đã gia hạn nhưng chưa được nạp; envconsul kéo chết app khi gia hạn lease thất bại.", "gocardless-2020-su-co-vault-tls")],
+  " Năm 2020, một chứng chỉ TLS của Vault (phụ thuộc của gần mọi service) không được nạp lại sau khi gia hạn, kéo sập toàn bộ dịch vụ 22 phút [[gocardless-2020-su-co-vault-tls]]."),
+ ("zalando", [(2025, "4. Điều chỉnh", "Join event quảng cáo tự viết → Flink (checkpoint 3 phút); shadow 4 tuần + A/B; chi phí EC2 từ khoảng 80 xuống khoảng 30 €/ngày.", "zalando-2026-chuyen-sang-flink")],
+  " Năm 2026 họ thay join stream tự viết (không checkpoint, phải cấp dư pod) bằng Flink, giảm chi phí hơn một nửa [[zalando-2026-chuyen-sang-flink]]."),
+]:
+    name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
+# Đợt 4 (2026-10-17): phần còn lại của các series + Uber 2025, Vitess 2022, WarpStream 2025
+C.update({
+"vitess": ("Vitess (PlanetScale/CNCF)", """Dự án mã nguồn mở, sinh ra ở YouTube khoảng 2010 khi tầng định tuyến shard được tách khỏi ứng dụng [[planetscale-2026-lich-su-shard-postgres]]. Bài 2022 giải thích bước cut-over của online schema change: đệm query bằng ACL có hạn, đổi tên bảng để ghi trở nên bất khả, bắt kịp binlog, rồi đổi tên bảng mới vào; bước nào cũng quay lui được [[vitess-2022-cut-over-online-ddl]].""", [
+ (2010, "2. Tăng trưởng", "YouTube tách tầng định tuyến shard khỏi ứng dụng thành Vitess (theo bài tổng quan của PlanetScale).", "planetscale-2026-lich-su-shard-postgres"),
+ (2022, "3. Quy mô lớn", "Cut-over online DDL nhiều lớp: buffering ACL 10 giây, stall 100 ms, RENAME đục lỗ, bắt kịp binlog, audit để khôi phục.", "vitess-2022-cut-over-online-ddl")]),
+"warpstream": ("WarpStream", """Kafka "diskless" trên object storage. Năm 2025 ra mắt cụm đa region: agent ghi quorum 3 bucket ở 3 region, control plane trên DynamoDB Global Tables hoặc Spanner đa region với một leader được bầu; mất trọn một region mà không mất record nào (RPO=0) [[warpstream-2025-chiu-su-co-region]].""", [
+ (2025, "3. Quy mô lớn", "Multi-Region Cluster: quorum 3 bucket, control plane đa region nhất quán mạnh, leader theo latency; latency tăng 80–100 ms.", "warpstream-2025-chiu-su-co-region")]),
+})
+for k, add, story in [
+ ("eleme", [
+   (2015, "2. Tăng trưởng", "Shard DB đơn hàng 2 chiều × 120 shard (9/2015 → 3/2016, 10 phút chặn ghi); message broadcast bằng RabbitMQ; bản viết lại bị architecture review bác.", "eleme-2020-giao-dich-phan-2"),
+   (2016, "2. Tăng trưởng", "Team test; Robot Framework + Jenkins; performance test Locust; diễn tập lỗi Kennel tìm ra timeout và cân tải sai.", "eleme-2020-giao-dich-phan-3"),
+   (2016, "3. Quy mô lớn", "Nút cổ chai dời sang Redis: cache API polling vô dụng làm đầy cụm mới; pipeline cập nhật cache hỏng không ai biết.", "eleme-2020-giao-dich-phan-4"),
+   (2016, "3. Quy mô lớn", "Sự cố RabbitMQ dùng chung (client sai prefetch) → cụm riêng 7 node cho đơn hàng; hệ đơn hàng ảo bảng cơ bản + mở rộng.", "eleme-2020-giao-dich-phan-5"),
+   (2016, "4. Điều chỉnh", "Tách giao dịch thuận/nghịch (và team); gộp ToB/ToD sai lầm vào dữ liệu mở rộng; tác giả: một nửa tiến hoá do sự cố.", "eleme-2020-giao-dich-phan-6")],
+  " Series 6 phần kể tiếp: shard DB đơn hàng và message broadcast [[eleme-2020-giao-dich-phan-2]], dựng test tự động và diễn tập lỗi [[eleme-2020-giao-dich-phan-3]], vấn đề Redis và polling [[eleme-2020-giao-dich-phan-4]], sự cố RabbitMQ dùng chung [[eleme-2020-giao-dich-phan-5]], tách giao dịch thuận/nghịch theo domain [[eleme-2020-giao-dich-phan-6]]. Theo tác giả, một nửa quá trình tiến hoá đến từ sự cố."),
+ ("alibaba", [
+   (2016, "3. Quy mô lớn", "Hot key ở cache Tair → băm hot key ra cả cụm; giám sát theo giây, thu toàn bộ SQL.", "alibaba-2019-thap-ky-database-phan-2"),
+   (2017, "4. Điều chỉnh", "Làm ấm DB/cache/ứng dụng trước 00:00; tách compute khỏi storage (Ceph, Pangu 2.0), RDMA năm 2018.", "alibaba-2019-thap-ky-database-phan-2")],
+  " Phần 2 kể hot key ở cache Tair, làm ấm hệ thống trước đỉnh tải và tách compute khỏi storage năm 2017–2018 [[alibaba-2019-thap-ky-database-phan-2]]."),
+ ("inngest", [(2024, "3. Quy mô lớn", "Khoảng 2 năm vá Valkey (shard theo bậc giá, Constraint API, key queue v1/v2) trước khi quyết định đổi DB.", "inngest-2026-foundationdb-phan-1")],
+  " Phần 1 kể vì sao: Valkey hết RAM là cả cụm sập, có thể mất dữ liệu, đơn luồng nên không bảo đảm công bằng; họ đã vá khoảng 2 năm trước khi kết luận đó là bài toán storage engine [[inngest-2026-foundationdb-phan-1]]."),
+ ("uber", [(2025, "4. Điều chỉnh", "Hội tụ về Kubernetes: chuyển phiên notebook DSW từ Peloton (Mesos) qua Federator; giữ package user bằng inotify + cài lại.", "uber-2025-compute-len-kubernetes")],
+  " Năm 2025 Uber đang hội tụ từ Peloton (Mesos, tự xây) về Kubernetes, ví dụ chuyển hàng nghìn phiên notebook mà không gián đoạn [[uber-2025-compute-len-kubernetes]]."),
+]:
+    name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
+LABEL = {  # (slug, năm sắp xếp, nguồn) -> nhãn hiển thị
+    ("github", 2008, "github-2021-partitioning-mysql"): "trước 2011 (\"hơn 10 năm trước\")",
+    ("slack", 2014, "slack-2020-vitess"): "(đầu, năm không nêu)",
+    ("segment", 2015, "segment-2018-goodbye-microservices"): "trước 2018 (năm không nêu)",
+    ("segment", 2017, "segment-2018-goodbye-microservices"): "trước 2018 (năm không nêu)",
+    ("segment", 2017, "segment-2017-ksuid"): "~2017 (theo wiki)",
+    ("allegro", 2008, "allegro-2015-tien-hoa-kien-truc"): "2008–2009",
+}
+# Đợt 5 (2026-10-17)
+C.update({
+"capitalone": ("CapitalOne", """Bài khái niệm (2020) của CapitalOne về active-active shared-nothing ở tầng DB: khác với HA, đòi ứng dụng chịu được xung đột ghi và hỏng dữ liệu âm thầm, nên hợp với cache hay session state hơn là system of record [[capitalone-2020-active-active-shared-nothing]].""", [
+ (2020, "3. Quy mô lớn", "Khung chọn active-active hay active/passive cho tầng DB theo loại kho; năm mẫu thiết kế.", "capitalone-2020-active-active-shared-nothing")]),
+"ebay": ("eBay", """Hai bài về nhất quán và độ bền ở eBay: protocol GRIT (2019) cho giao dịch ACID xuyên microservice và nhiều DB bằng OCC + log + áp bất đồng bộ [[ebay-2019-grit-giao-dich-phan-tan]]; và các phương án chạy Kafka đa region khi event phải đúng thứ tự (2020), trong đó không phương án nào miễn phí [[ebay-2020-kafka-dr]].""", [
+ (2019, "3. Quy mô lớn", "GRIT: giao dịch phân tán xuyên microservice (OCC, commit logic, áp bất đồng bộ); hiện thực cho JanusGraph.", "ebay-2019-grit-giao-dich-phan-tan"),
+ (2020, "3. Quy mô lớn", "Kafka đa region có thứ tự: 4 phương án (mirror, ghi toàn cục, active/passive, sắp lại theo version).", "ebay-2020-kafka-dr")]),
+"mercari": ("Mercari", """PaymentService của Merpay (2019) giữ nhất quán thanh toán qua nhiều service bằng cách tự làm ở tầng ứng dụng: chia pha + state machine, idempotency key bắt buộc, bù trừ kiểu TCC, đối soát và fault injection [[mercari-2019-giao-dich-thanh-toan]].""", [
+ (2019, "3. Quy mô lớn", "Thanh toán trong microservices: state machine, idempotency, compensating transaction, reconciliation.", "mercari-2019-giao-dich-thanh-toan")]),
+"openai": ("OpenAI", """Hạ tầng nghiên cứu của OpenAI chạy trên Kubernetes: từ 2.500 node (2018), nơi etcd, agent giám sát và ARP cache lần lượt vỡ [[openai-2018-kubernetes-2500-node]], lên một cụm 7.500 node (2021) với API server ngoài cụm, gang scheduling và health check GPU [[openai-2021-kubernetes-7500-node]]. Năm 2023, một bug trong thư viện redis-py làm lộ dữ liệu giữa user ChatGPT qua cache dùng chung [[openai-2023-su-co-chatgpt-20-3]].""", [
+ (2018, "2. Tăng trưởng", "Kubernetes 2.500 node: etcd sang SSD cục bộ, giảm poll của agent, tách etcd cho Events, anti-affinity KubeDNS.", "openai-2018-kubernetes-2500-node"),
+ (2021, "3. Quy mô lớn", "Một cụm 7.500 node: mạng pod native, 5 API server, EndpointSlices, preflight GPU, team taints, gang scheduling.", "openai-2021-kubernetes-7500-node"),
+ (2023, "3. Quy mô lớn", "Sự cố ChatGPT 20/3: kết nối Redis bẩn khi request bị huỷ trả dữ liệu của user khác; thêm kiểm tra chủ sở hữu.", "openai-2023-su-co-chatgpt-20-3")]),
+"stripe": ("Stripe", """Khoảng 2.000 shard MongoDB với hơn 40 kiểu bố trí; năm 2026 Stripe thay tự sửa dạng plugin bằng tìm đường (BFS rồi Dijkstra) trên state machine của shard, mô phỏng bằng chính code Temporal, giảm 30% số lần gọi người trực [[stripe-2026-tu-sua-fleet-database]].""", [
+ (2026, "4. Điều chỉnh", "Auto-remediation fleet MongoDB: đồ thị trạng thái + bất biến an toàn, BFS → Dijkstra, sửa một phần.", "stripe-2026-tu-sua-fleet-database")]),
+"triggerdev": ("Trigger.dev", """Nền tảng background job chạy trên Postgres. Năm 2024 vacuum bị chặn vì xmin horizon kẹt làm bảng queue (Graphile Worker) đầy dead tuple và CPU 99%; failover mới gỡ được [[triggerdev-2024-xmin-horizon-vacuum]]. Năm 2026, để nâng cấp cụm Aurora 56 TB mà không downtime, họ để dữ liệu nguội ở lại, đưa run mới và control plane sang PlanetScale, định tuyến theo ID [[triggerdev-2026-nang-cap-db-56tb]].""", [
+ (2024, "2. Tăng trưởng", "Sự cố CPU 99%: dead tuple trong queue trên Postgres, vacuum kẹt; failover dưới 60 giây.", "triggerdev-2024-xmin-horizon-vacuum"),
+ (2026, "3. Quy mô lớn", "56 TB, 250 GB/ngày: tách nóng/lạnh, ID mới định tuyến, PgBouncer cutover (lần 1 thất bại, lần 2 thành công).", "triggerdev-2026-nang-cap-db-56tb")]),
+"zerodha": ("Zerodha", """Công ty môi giới chứng khoán Ấn Độ, khách tăng hơn 3 lần trong một năm (2020–2021). Theo CTO, họ trụ được nhờ các nguyên tắc lẽ thường: interface ổn định, viết lại thường xuyên (ticker viết lại ít nhất 5 lần), đóng băng tính năng để dọn nợ, PubSub giữa phòng ban, tự host phần mềm mã nguồn mở [[zerodha-2021-scale-bang-le-thuong]].""", [
+ (2015, "2. Tăng trưởng", "Ra mắt Kite (Python) với khoảng 1.000 user đồng thời; API sạch sau thành Kite Connect.", "zerodha-2021-scale-bang-le-thuong"),
+ (2021, "3. Quy mô lớn", "Hơn 1 triệu user đồng thời; ticker và Console viết lại bằng Go; tự host FOSS.", "zerodha-2021-scale-bang-le-thuong")]),
+})
+for k, add, story in [
+ ("cloudflare", [(2010, "1. Khởi đầu", "Ra mắt với một nhà cung cấp transit, reverse proxy cài bằng đổi nameserver.", "cloudflare-2026-500-tbps-16-nam"),
+                 (2026, "3. Quy mô lớn", "500 Tbps ở hơn 330 thành phố; chống DDoS tự động bằng XDP/eBPF trên mọi server (chặn 31,4 Tbps năm 2025).", "cloudflare-2026-500-tbps-16-nam")],
+  " Nhìn lại 16 năm: từ một transit provider (2010) tới 500 Tbps năng lực, chống DDoS tự động ngay trên từng server [[cloudflare-2026-500-tbps-16-nam]]."),
+ ("twilio", [(2017, "3. Quy mô lớn", "Ratequeue (queue + rate limit trên Redis shard): failover tự động khoảng 1 phút, chaos test mỗi 4 giờ trên staging.", "twilio-2017-ratequeue")],
+  " Năm 2017, hệ queue Ratequeue chuyển từ failover tay (20 phút trở lên) sang tự động khoảng 1 phút, kiểm chứng bằng chaos test định kỳ [[twilio-2017-ratequeue]]."),
+]:
+    name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
+# Đợt 6 (2026-10-17)
+C.update({
+"railway": ("Railway", """Nền tảng PaaS tự vận hành datacenter, mỗi site nối ít nhất ba nhà mạng Tier 1. Sự cố 2/7/2026: ngắt một nhà mạng hỏng làm một site thế hệ đầu (nhận default route từ nhà mạng) mất internet 20 phút; sau đó kết nối storage kẹt trên mạng quản trị chậm và hàng nghìn tunnel giữ địa chỉ sai dù mạng đã lành, kéo suy giảm thành khoảng 2 giờ [[railway-2026-su-co-us-east]].""", [
+ (2026, "3. Quy mô lớn", "Sự cố US East: mất default route 20 phút; kết nối storage và tunnel kẹt trạng thái sai; chuyển site cũ sang tự sinh default route.", "railway-2026-su-co-us-east")]),
+"walmart": ("Walmart", """Nhiều team ở Walmart dùng Cassandra làm nguồn chính (hàng chục tới hàng trăm nghìn ops/giây). Năm bài học (2017): shard key nhân tạo chống partition lệch, tách Solr khỏi Cassandra, không đọc/ghi cả hàng, cẩn thận với collection (tombstone), tinh chỉnh driver [[walmart-2017-scale-cassandra]].""", [
+ (2017, "2. Tăng trưởng", "Năm cái bẫy khi scale Cassandra: shard key cho partition, SolrCloud riêng, ghi theo trường, Set thay List, driver.", "walmart-2017-scale-cassandra")]),
+"riot-games": ("Riot Games", """Chat League of Legends (2015): cụm Erlang theo region, mỗi node tự trị, bảng định tuyến nhân bản trong Mnesia và tự lành sau netsplit; viết lại 10% phần nóng bằng C [[riotgames-2015-chat-phan-2-servers]]. Kho dữ liệu chuyển từ MySQL (chỉ scale dọc, SPOF, migration cần downtime) sang Riak đặt ngay trên máy chat, giải xung đột bằng CRDT [[riotgames-2015-chat-phan-3-persistence]].""", [
+ (2015, "3. Quy mô lớn", "Server chat: Erlang + C, Mnesia nhân bản, tự lành sau netsplit; khoảng 1 tỷ event/ngày, năm số 9.", "riotgames-2015-chat-phan-2-servers"),
+ (2015, "3. Quy mô lớn", "Lưu trữ chat: MySQL (primary/backup/ETL) sang Riak co-locate, CRDT; một nửa người chơi đã chuyển cuối 2015.", "riotgames-2015-chat-phan-3-persistence")]),
+"yelp": ("Yelp", """Kafka của Yelp (hàng chục tỷ message/ngày) chuyển từ EC2 + Puppet lên PaaS nội bộ PaaSTA trên Kubernetes với operator tự viết và Cruise Control (2021) [[yelp-2021-kafka-on-paasta-phan-1]]; migration không downtime bằng cách gấp đôi broker rồi dời partition qua Cruise Control, darklaunch trước (2022) [[yelp-2022-kafka-on-paasta-phan-2]].""", [
+ (2021, "3. Quy mô lớn", "Kafka on PaaSTA: broker thành pod với EBS gắn lại được, operator + Cruise Control; dựng cụm nhanh gấp đôi.", "yelp-2021-kafka-on-paasta-phan-1"),
+ (2022, "3. Quy mô lớn", "Migrate từ EC2: hai đường vào, gấp đôi broker, remove_broker từng cái, rollback bằng git revert Terraform.", "yelp-2022-kafka-on-paasta-phan-2")]),
+"line": ("LINE (LY Corp)", """Năm 2026 LY Corp thêm mã hoá đầu-cuối giữa producer và consumer cho một topic Kafka tới 1 triệu message/giây: mã hoá từng record qua interceptor, KEK dùng chung để header không phình, consumer hiểu cả hai định dạng deploy trước rồi producer bật dần 1% → 100% [[line-2026-e2ee-kafka]].""", [
+ (2026, "3. Quy mô lớn", "E2EE cho Kafka: DEK/KEK, plaintext fallback, rollout theo tỉ lệ trong hai tuần, xoay khoá chồng lấn; CPU tăng dưới khoảng 1%.", "line-2026-e2ee-kafka")]),
+"flyio": ("Fly.io", """Fly.io khởi đầu (2019) là nền tảng edge app không có lưu trữ bền, từ chối làm database hơn 300 ngày. Họ thêm volume rồi ra Fly Postgres (2021) như một "automated database": một app Postgres HA (Stolon + Consul) chạy trên chính nền tảng; Consul thành gót chân Achilles nên thay proxy bằng HAProxy hỏi thẳng từng node [[flyio-2022-fly-postgres]].""", [
+ (2019, "1. Khởi đầu", "Nền tảng edge app không có lưu trữ bền; dữ liệu thật ở us-east-1.", "flyio-2022-fly-postgres"),
+ (2021, "2. Tăng trưởng", "fly pg create: cụm Postgres 2 node với Stolon + Consul; sau đó HAProxy định tuyến theo health check, Consul đặt gần primary, backup bằng snapshot volume.", "flyio-2022-fly-postgres")]),
+"neon": ("Neon", """Postgres serverless tách storage và compute, mỗi compute một pod Kubernetes. Sự cố 5/2025 ở us-east-1: compute rảnh không được tắt, subnet (cỡ nhỏ vì là region đời đầu) hết IP do hành vi giữ dư IP của AWS CNI; đổi cấu hình CNI giữa sự cố và revert sau đó tạo thêm lỗi [[neon-2025-aws-cni-outage]].""", [
+ (2025, "3. Quy mô lớn", "Sự cố IP: 500 pod mới/phút, 12.000 IP; WARM_ENI_TARGET giữ dư, WARM_IP_TARGET=1 chặn tạo pod 30 giây sau mỗi lần xoá.", "neon-2025-aws-cni-outage")]),
+"google": ("Google", """Năm 2020 Google Meet tăng 30 lần trong khoảng ba tháng vì COVID-19. SRE chạy một incident kéo dài cho rủi ro năng lực: năm workstream, dự báo thay cho xu hướng lịch sử, task "béo" hơn để giảm overhead, nút giảm chất lượng dựng sẵn, tự động hoá việc tăng năng lực [[google-2020-meet-30x]].""", [
+ (2020, "3. Quy mô lớn", "Meet 30x: incident cho rủi ro năng lực, task cỡ 4x xử lý 1,8 lần request, HD→SD làm lối thoát, hơn 100 triệu người/ngày.", "google-2020-meet-30x")]),
+})
+for k, add, story in [
+ ("canva", [(2026, "3. Quy mô lớn", "Worker Backpressure trong thư viện queue: tự lùi theo tỉ lệ lỗi so với set point; DLQ tăng 1 và 22 message trong hai sự cố.", "canva-2026-worker-backpressure")],
+  " Năm 2026 họ dựng Worker Backpressure vào thư viện queue chung: worker tự giảm số message kéo về khi dependency lỗi và tự tăng lại khi hồi; qua hai sự cố thật DLQ gần như không tăng, không ai bị gọi [[canva-2026-worker-backpressure]]."),
+ ("atlassian", [(2026, "3. Quy mô lớn", "StreamHub từ Kinesis sang Kafka (MSK) với Tiered Storage; 150 tỷ event/ngày; quota, quarantine, failover cluster, companion region.", "atlassian-2026-streamhub-kinesis-sang-kafka")],
+  " Năm 2026, StreamHub từ khoảng 22 tỷ lên 150 tỷ event/ngày, chuyển từ Kinesis (giá theo shard) sang Kafka trên MSK với Tiered Storage, rồi gia cố sau nhiều sự cố của dịch vụ managed: headroom theo broker nóng nhất, quota, runbook failover không phụ thuộc control plane [[atlassian-2026-streamhub-kinesis-sang-kafka]]."),
+ ("monzo", [(2024, "3. Quy mô lớn", "Queue trên Kafka: client library cho 400+ service, dead letter + retry theo consumer group, song song trong partition.", "monzo-2024-queue-tren-kafka")],
+  " Messaging chuyển từ NSQ (không bền) sang Kafka; một client library biến Kafka thành queue bằng cách bỏ thứ tự, có dead letter và xử lý song song trong partition (2024) [[monzo-2024-queue-tren-kafka]]."),
+ ("zalando", [(2025, "3. Quy mô lớn", "Sự cố search: client nội bộ gửi aggregation trên SKU làm sập cụm Elasticsearch; tách thị trường, rate limit theo loại client.", "zalando-2025-query-tu-dos-search")],
+  " Cũng năm 2025, một client nội bộ hợp lệ với vài chục query aggregation mỗi giây đã \"DoS\" cụm Elasticsearch của search [[zalando-2025-query-tu-dos-search]]."),
+ ("allegro", [(2023, "4. Điều chỉnh", "Database Azure SQL 3 TB: export ra archive, shrink, rebuild index; chi phí từ gần €3.000 xuống khoảng €125/tháng.", "allegro-2023-3tb-xuong-100gb")],
+  " Năm 2023, một database Azure SQL 3 TB (phần lớn dữ liệu lịch sử) được export sang tầng archive và thu nhỏ, giảm chi phí gần 30 lần [[allegro-2023-3tb-xuong-100gb]]."),
+ ("wix", [(2022, "3. Quy mô lớn", "Thư viện cache xuyên region: DynamoDB Global Table + CDC qua Kafka cập nhật cache trong pod ở mọi region.", "wix-2022-cache-cross-region")],
+  " Năm 2022, sau khi bỏ cách dựng cache từ Kafka compact topic (khởi động pod quá chậm), họ làm thư viện cache chung trên DynamoDB Global Table với CDC phát qua Kafka [[wix-2022-cache-cross-region]]."),
+ ("inngest", [(2026, "3. Quy mô lớn", "Sự cố 18/9: hard delete cascade + retry giữ khoá làm cạn PgBouncer dùng chung; chuyển sang soft delete, cô lập pool.", "inngest-2026-su-co-thang-9")],
+  " Tháng 9/2026, một lệnh hard delete account cascade qua hàng chục bảng cùng các retry đã làm cạn PgBouncer dùng chung, cả nền tảng mất DB hai đợt [[inngest-2026-su-co-thang-9]]."),
+ ("coinbase", [(2026, "3. Quy mô lớn", "Sự cố 14/7: config trùng tên resource làm sập Istio ingress gateway khoảng 50 phút; rollback vướng phụ thuộc vòng.", "coinbase-2026-postmortem-thang-7")],
+  " Tháng 7/2026, một thay đổi cấu hình trùng tên resource làm sập ingress gateway của cụm Kubernetes dùng chung khoảng 50 phút; công cụ deploy cũng đi qua gateway đó nên rollback phải dùng đường break-glass [[coinbase-2026-postmortem-thang-7]]."),
+ ("mozilla", [(2022, "3. Quy mô lớn", "Firefox treo gần 2 giờ: GCP âm thầm bật HTTP/3 mặc định, lộ bug header chữ thường trong ngăn xếp mạng.", "mozilla-2022-firefox-outage")],
+  " Năm 2022, GCP âm thầm đổi mặc định sang HTTP/3 làm lộ một bug lặp vô hạn trong ngăn xếp mạng, Firefox treo toàn cầu gần 2 giờ [[mozilla-2022-firefox-outage]]."),
+]:
+    name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
+# Đợt 7 (2026-10-17)
+C.update({
+"salesforce": ("Salesforce", """Cloud Atlas là kho dữ liệu định danh toàn cầu phía sau phần lớn việc xác thực của Salesforce, mục tiêu five nines. Năm 2026 họ bỏ rate limit theo từng instance (sai khi autoscale, không thấy tổng tải của khách) và tránh rate limit tập trung (thêm điểm hỏng), chuyển sang load shedding theo queue time và quota toàn cục không cần coordinator [[salesforce-2026-load-shedding-tier-0]].""", [
+ (2026, "3. Quy mô lớn", "Load shedding theo queue time, ưu tiên đăng nhập; quota toàn cục chia sẻ giữa server, chống noisy neighbor.", "salesforce-2026-load-shedding-tier-0")]),
+"algolia": ("Algolia", """Search-as-a-service đặt mục tiêu 99,9999%. Năm 2015 họ coi DNS là điểm hỏng: API client tự viết dùng hai tên miền ở hai nhà cung cấp DNS và hai TLD, chỉ dùng đường phụ khi đường chính lỗi [[algolia-2015-dns-fallback]].""", [
+ (2015, "2. Tăng trưởng", "DNS fallback trong API client: algolia.net (NSONE) chính, algolianet.com (Route53) dự phòng.", "algolia-2015-dns-fallback")]),
+"booking": ("Booking.com", """Booking.com scale đọc bằng hàng nghìn slave MySQL (2014). Crash-safe replication của MySQL 5.6 tải lại binlog từ master sau mỗi lần khởi động, đè lên card mạng của master; họ đặt Binlog Server cục bộ trên slave để phục hồi không chạm master [[booking-2014-crash-safe-replication]].""", [
+ (2014, "2. Tăng trưởng", "Hàng nghìn slave MySQL; Binlog Server cục bộ để relay log recovery không tải lại từ master.", "booking-2014-crash-safe-replication")]),
+"trivago": ("trivago", """Service PSE-kafka đẩy giá khách sạn sang dịch vụ Ads bị consumer lag kéo dài (19 sự cố P1) dù CPU chỉ 10%. Năm 2026 một đợt điều tra tìm ra ba nút thắt cùng lúc (consumer tự viết từ 2019, độ trễ cố ý trong RAM, pool gRPC nhỏ); sửa cả ba thì pod từ 60 xuống 6 [[trivago-2026-kafka-consumer-chi-phi]].""", [
+ (2019, "2. Tăng trưởng", "Thêm consume Kafka cho PSE-kafka bằng consumer reactive tự viết (reactor-kafka chưa ổn định).", "trivago-2026-kafka-consumer-chi-phi"),
+ (2026, "4. Điều chỉnh", "Sửa lag: reactor-kafka, bỏ delay 75 giây, nới pool gRPC; 60 → 6 pod, khởi động 60 → 10 giây.", "trivago-2026-kafka-consumer-chi-phi")]),
+"zillow": ("Zillow", """Dữ liệu bất động sản trước nằm trong SQL Server với cache tự làm. Năm 2016 Zillow chuyển sang nghĩ theo event stream: một producer tự viết full extract rồi lấy phần thay đổi mỗi giây, đẩy qua Kinesis Firehose vào data lake S3 [[zillow-2016-streaming-data]].""", [
+ (2016, "2. Tăng trưởng", "Từ bảng SQL Server sang event stream: Kinesis Firehose → S3 data lake, delta có checkpoint trong DynamoDB.", "zillow-2016-streaming-data")]),
+"upstash": ("Upstash", """Nhà cung cấp Redis serverless. Sau vụ mất một AZ của AWS tháng 5/2026, họ mô tả failover multi-AZ: bầu replica có số thứ tự ghi cao nhất, từ chối promote bản thiếu, trộn sau split-brain, backpressure lên ghi khi replica trễ, read-your-writes khi đọc replica [[upstash-2026-redis-khi-mat-az]].""", [
+ (2026, "3. Quy mô lớn", "Multi-AZ Redis: bầu theo sequence, tạm dừng ghi nếu không có bản đủ mới, DNS biết HA, đọc cục bộ theo AZ.", "upstash-2026-redis-khi-mat-az")]),
+"redpanda": ("Redpanda", """Streaming tương thích Kafka, Redpanda Cloud chạy BYOC trên ba cloud. Trong sự cố GCP 12/6/2025, theo Redpanda, hàng trăm cluster không bị ảnh hưởng vì không có metadata hay dịch vụ quan trọng nằm ngoài cluster (cell-based); chỉ alerting thuê ngoài mất thông báo [[redpanda-2025-su-co-gcp]].""", [
+ (2025, "3. Quy mô lớn", "Sự cố GCP: cell-based, NVMe cục bộ, RF ≥ 3; một cluster staging mất node; observability tự host.", "redpanda-2025-su-co-gcp")]),
+"doximity": ("Doximity", """Mọi app Rails dùng Kafka qua gem nội bộ dox-messaging. Năm 2022 họ thay ruby-kafka (heartbeat chung thread, gây rebalancing storm) bằng rdkafka trên librdkafka mà giữ nguyên interface; qua đợt segfault khi rollout, throughput consumer tăng vài lần [[doximity-2022-ruby-kafka]].""", [
+ (2022, "2. Tăng trưởng", "dox-messaging: ruby-kafka → rdkafka; producer registry lazy-load; consumer tối thiểu 400.000 message/phút.", "doximity-2022-ruby-kafka")]),
+})
+for k, add, story in [
+ ("atlassian", [(2026, "3. Quy mô lớn", "Events rail giao webhook: hơn 10 tỷ event/tháng, matching và delivery tách bằng queue, công bằng bốn lớp.", "atlassian-2026-events-rail-webhook")],
+  " Cùng năm, events rail giao webhook tới app Forge (hơn 10 tỷ event/tháng, tăng khoảng 18%/tháng) tách matching khỏi delivery bằng queue và dựng công bằng giữa tenant theo nhiều lớp [[atlassian-2026-events-rail-webhook]]."),
+ ("notion", [(2026, "3. Quy mô lớn", "DLQ Explorer: query dead task bằng Athena trên S3 theo cell, re-enqueue có lý do và lịch sử.", "notion-2026-dlq-explorer")],
+  " Với job queue nền, họ dựng DLQ Explorer để xem và replay task chết mà không cần quyền S3 trực tiếp (2026) [[notion-2026-dlq-explorer]]."),
+ ("wix", [(2020, "3. Quy mô lớn", "Phần 1 của sáu mẫu event-driven trên Kafka (hơn 1.400 microservice): consume and project, event-driven tới trình duyệt, KV trong RAM bằng compacted topic.", "wix-2020-6-event-driven-patterns-phan-1"),
+          (2020, "3. Quy mô lớn", "Phần 2: schedule and forget, events in transactions (exactly-once), atomic KV store đếm batch.", "wix-2020-6-event-driven-patterns-phan-2")],
+  " Năm 2020, team data-streams tổng kết sáu mẫu event-driven trên Kafka cho hơn 1.400 microservice [[wix-2020-6-event-driven-patterns-phan-1]] [[wix-2020-6-event-driven-patterns-phan-2]]."),
+ ("inngest", [(2024, "2. Tăng trưởng", "Tháng 10/2024: bảy sự cố khi nâng cấp queue (Key Queues, NATS, shard queue nóng); dời account giữa shard.", "inngest-2024-queue-retrospective-thang-10")],
+  " Trước đó, tháng 10/2024, một loạt nâng cấp queue cho ra bảy sự cố; họ shard queue và dời account giữa shard theo lô [[inngest-2024-queue-retrospective-thang-10]]."),
+ ("neon", [(2026, "4. Điều chỉnh", "Sau hai sự cố control plane: chuẩn postmortem Databricks, hơn 30 bản sửa, điểm rủi ro cho mỗi thay đổi.", "neon-2026-cai-thien-do-tin-cay")],
+  " Năm 2026, sau hai sự cố control plane trong một tuần, Neon áp chuẩn postmortem của Databricks và gắn điểm rủi ro cho mọi thay đổi [[neon-2026-cai-thien-do-tin-cay]]."),
+ ("cloudflare", [(2025, "4. Điều chỉnh", "Workers KV: sau sự cố nhà cung cấp 12/6, thêm backend riêng (distributed DB + R2), ghi đua hai bên, đối soát ba lớp.", "cloudflare-2025-workers-kv-thiet-ke-lai")],
+  " Cùng năm, Workers KV (vừa rút về một nhà cung cấp lưu trữ) sập theo nhà cung cấp đó ngày 12/6/2025; họ dựng backend thứ hai trên hạ tầng của mình [[cloudflare-2025-workers-kv-thiet-ke-lai]]."),
+ ("monzo", [(2020, "3. Quy mô lớn", "Autoscaling: ba chế độ ghép VPA/HPA trong công cụ nền tảng; rate limit eviction, PDB.", "monzo-2020-autoscaling")],
+  " Năm 2020, nền tảng tự lo kích thước service bằng VPA và HPA với ba chế độ [[monzo-2020-autoscaling]]."),
+]:
+    name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
+# Đợt 8 (2026-10-17)
+C.update({
+"grammarly": ("Grammarly", """Hạ tầng AWS ban đầu một region, mỗi team một tài khoản và một VPC, nối bằng peering. Năm 2021, để đưa model và API gần user và đạt chuẩn tuân thủ, họ chuyển sang mỗi tài khoản một môi trường của một project, Transit Gateway với route tổng hợp theo region, tài khoản tạo tự động trong khoảng hai giờ [[grammarly-2021-aws-nhieu-region]].""", [
+ (2021, "3. Quy mô lớn", "Từ tài khoản theo team, một region sang tài khoản theo môi trường/project, Transit Gateway, sẵn sàng cho ít nhất 5 region.", "grammarly-2021-aws-nhieu-region")]),
+"instacart": ("Instacart", """Năm 2020, để bật mã hoá at-rest cho RDS Postgres vài TB mà không downtime nhiều giờ, Instacart dựng replica logic từ snapshot (đẩy vị trí replication khớp LSN của snapshot) thay vì copy toàn bộ; cách này về sau dùng cho nâng cấp, đổi schema lớn và tạo shard logic [[instacart-2020-logical-replica-tu-snapshot]].""", [
+ (2020, "3. Quy mô lớn", "Replica logic từ snapshot RDS: không copy lại, hơn hai chục lần dùng (mã hoá, nâng cấp, shard logic).", "instacart-2020-logical-replica-tu-snapshot")]),
+})
+for k, add, story in [
+ ("atlassian", [(2026, "3. Quy mô lớn", "AOSC: resharding và đổi mapping OpenSearch online (backfill + changes snapshot + alias), hơn 300 cụm, 1,7 PB.", "atlassian-2026-opensearch-aosc")],
+  " Phía search, hơn 300 cụm OpenSearch (1,7 PB) được đổi shard và mapping online bằng plugin AOSC tự viết, chặn ghi chỉ vài giây [[atlassian-2026-opensearch-aosc]]."),
+ ("github", [(2026, "4. Điều chỉnh", "Search HA cho GitHub Enterprise Server: bỏ cụm Elasticsearch trải hai node, dùng cụm một node + Cross Cluster Replication.", "github-2026-search-ha-ghes")],
+  " Năm 2026, bản tự host GitHub Enterprise Server bỏ cụm Elasticsearch trải qua primary và replica (gây khoá khi bảo trì) để dùng Cross Cluster Replication [[github-2026-search-ha-ghes]]."),
+ ("gocardless", [(2020, "3. Quy mô lớn", "Nandi: DSL migration chỉ cho thao tác an toàn về khoá, phân tích tĩnh, gần 600 migration.", "gocardless-2020-postgres-migration-rails")],
+  " Bài học về hàng đợi khoá dẫn tới Nandi (khoảng 2020), một compiler migration chỉ cho phép thao tác an toàn [[gocardless-2020-postgres-migration-rails]]."),
+ ("inngest", [(2023, "2. Tăng trưởng", "Workflow engine: step bền, sleep, waitForEvent, cancelOn; mỗi hàm hai queue, worker shared-nothing.", "inngest-2023-durable-workflow-khong-can-queue")],
+  " Bài khái niệm năm 2023 mô tả workflow engine giấu queue khỏi developer [[inngest-2023-durable-workflow-khong-can-queue]]."),
+ ("pinterest", [(2021, "3. Quy mô lớn", "Ads streaming: hai pipeline Kafka Streams hot-hot, Health Monitor, chuyển tự động có grace period.", "pinterest-2021-ads-streaming-ha")],
+  " Mảng quảng cáo chạy hai pipeline Kafka Streams hot-hot cho ngân sách và pacing, tự chuyển theo health (2021) [[pinterest-2021-ads-streaming-ha]]."),
+ ("quora", [(2013, "2. Tăng trưởng", "Cron từ một máy sang worker phân tán giữ chỗ job trong bảng trung tâm, tự đặt lại job mồ côi.", "quora-2013-distributed-cron")],
+  " Từ sớm (khoảng 2013), cron chạy trên một máy được thay bằng hệ cron phân tán dựa trên một bảng trung tâm [[quora-2013-distributed-cron]]."),
+ ("railway", [(2022, "2. Tăng trưởng", "Logs V2: bỏ polling Docker mỗi 2 giây; Vector + GCS, gRPC stream tới frontend.", "railway-2022-logs-v2")],
+  " Trước đó (2022), log của hơn 500.000 deployment chuyển từ polling Docker sang một log service tập trung [[railway-2022-logs-v2]]."),
+ ("soundcloud", [(2016, "3. Quy mô lớn", "Circuit breaker từ n lỗi liên tiếp cho cả service sang tỉ lệ trong cửa sổ, theo từng instance (Finagle).", "soundcloud-2016-lessons-in-resilience")],
+  " Ở tầng RPC, circuit breaker được làm lại trên Finagle để theo từng instance và tỉ lệ lỗi (khoảng 2016) [[soundcloud-2016-lessons-in-resilience]]."),
+ ("upstash", [(2026, "3. Quy mô lớn", "QStash: pool Redis, process đối xứng; dừng fetch khi gần OOM, HostBlocker, log SQLite → Elasticsearch.", "upstash-2026-qstash-tin-cay")],
+  " QStash (2026) thêm backpressure theo bộ nhớ và chặn tạm endpoint treo của khách [[upstash-2026-qstash-tin-cay]]."),
+ ("yelp", [(2020, "3. Quy mô lớn", "Operator Cassandra trên Kubernetes: reconcile, scale từng pod, khoá etcd giữa region.", "yelp-2020-cassandra-kubernetes-operator"),
+           (2021, "3. Quy mô lớn", "Failover hai region: mỗi service luôn đủ container cho 2x traffic, autotuned defaults.", "yelp-2021-failover-strategy")],
+  " Trước Kafka, Cassandra đã lên Kubernetes bằng operator (2020) [[yelp-2020-cassandra-kubernetes-operator]]; failover giữa hai region dựa trên năng lực dư nằm sẵn trong mọi container và tài nguyên tự chỉnh (2021) [[yelp-2021-failover-strategy]]."),
+ ("planetscale", [(2025, "3. Quy mô lớn", "Bài khái niệm: logical slot của Postgres ràng buộc failover với CDC; GTID của MySQL thì không.", "planetscale-2025-postgres-ha-cdc")],
+  " Một bài khái niệm khác (2025) so sánh CDC và HA giữa Postgres và MySQL [[planetscale-2025-postgres-ha-cdc]]."),
+]:
+    name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
+# Đợt 9 (2026-10-17)
+C.update({
+"yahoo": ("Yahoo", """Yahoo tạo BookKeeper năm 2009 làm WAL cho HDFS: một kho log tuần tự nhân bản theo quorum trên phần cứng phổ thông, metadata trong ZooKeeper. Đến 2015 nó là lớp lưu bền cho Cloud Messaging Service đa tenant (hơn 60 ứng dụng, khoảng 10 tỷ message/ngày, hơn 10 data center) [[yahoo-2015-bookkeeper]].""", [
+ (2009, "2. Tăng trưởng", "BookKeeper: log nhân bản theo quorum, ban đầu làm WAL cho HDFS.", "yahoo-2015-bookkeeper"),
+ (2015, "3. Quy mô lớn", "Cloud Messaging Service trên BookKeeper: 10 tỷ message/ngày, 250+ server, 25.000 queue.", "yahoo-2015-bookkeeper")]),
+"dream11": ("Dream11", """Fantasy sports với hơn 100 triệu user, traffic dồn theo từng trận đấu nhanh hơn autoscaling phản ứng. Dream11 dự báo concurrency theo giờ, kiểm năng lực bằng game day, rồi scale chủ động theo bậc trước, trong và sau trận; theo bài chi phí hạ tầng giảm một nửa [[dream11-2021-scale-in-scale-out]].""", [
+ (2021, "3. Quy mô lớn", "Scale theo dự báo (XGBoost) và bậc sự kiện thay cho autoscaling; 5,5 triệu user đồng thời.", "dream11-2021-scale-in-scale-out")]),
+"medium": ("Medium", """Năm 2015 Medium gặp throttle trên DynamoDB dù tổng capacity còn dư, vì capacity bị chia cho các partition ẩn; họ tự dựng access log qua ELK để tìm key nóng [[medium-2015-hotspot-dynamodb]].""", [
+ (2015, "2. Tăng trưởng", "Phát hiện hot key trên DynamoDB bằng access log tự ghi + ELK.", "medium-2015-hotspot-dynamodb")]),
+"achievers": ("Achievers", """Để mở rộng sang nhiều region với data residency và có failover giữa các cụm GKE, Achievers chuyển từ Kong sang Istio làm cả gateway lẫn service mesh (migration xong cuối 2020) và gặp một loạt vấn đề do sidecar [[achievers-2022-service-mesh-phan-1]].""", [
+ (2019, "2. Tăng trưởng", "Bắt đầu dùng Kubernetes với Kong làm API gateway.", "achievers-2022-service-mesh-phan-1"),
+ (2020, "3. Quy mô lớn", "Istio multi-cluster thay Kong: locality failover, mTLS; sửa thứ tự sidecar, ngưỡng HPA, 503 do SIGTERM.", "achievers-2022-service-mesh-phan-1")]),
+})
+for k, add, story in [
+ ("vitess", [(2022, "3. Quy mô lớn", "VTOrc: orchestrator gốc của Vitess, dùng topology server và shard lock.", "vitess-2022-vtorc"),
+             (2026, "4. Điều chỉnh", "EmergencyReparentShard v25: bỏ qua tablet không thể thắng, sắp theo quan hệ trội GTID, split-brain do người chọn.", "vitess-2026-emergency-reparent")],
+  " Failover tự động do VTOrc đảm nhận từ 2022 [[vitess-2022-vtorc]]; năm 2026 ERS được làm cứng để không thất bại vì một replica trễ và không tự chọn bên khi split-brain [[vitess-2026-emergency-reparent]]."),
+ ("alibaba", [(2026, "3. Quy mô lớn", "Bài nhà cung cấp: HA của PolarDB-X (Paxos, 2 replica + logger), topology theo mức rủi ro.", "alibaba-2026-polardb-x-ha")],
+  " Bài năm 2026 của Alibaba Cloud mô tả HA của PolarDB-X theo mức rủi ro và RPO/RTO [[alibaba-2026-polardb-x-ha]]."),
+ ("allegro", [(2024, "3. Quy mô lớn", "Circuit breaker theo phương thức thanh toán, nuôi bằng event, tự ẩn phương thức hỏng.", "allegro-2024-circuit-breaker")],
+  " Năm 2024, circuit breaker được dùng cho quyết định nghiệp vụ: tự ẩn phương thức thanh toán đang hỏng [[allegro-2024-circuit-breaker]]."),
+ ("zalando", [(2024, "3. Quy mô lớn", "es-operator kẹt khi scale Elasticsearch theo lịch: retry không huỷ được, node zombie.", "zalando-2024-autoscale-elasticsearch")],
+  " Năm 2024, việc scale Elasticsearch theo lịch bị kẹt ba sáng liên tiếp vì hai bug của operator [[zalando-2024-autoscale-elasticsearch]]."),
+ ("twilio", [(2011, "2. Tăng trưởng", "Nguyên tắc HA: five nines cần tự phục hồi; lưu trữ dữ liệu là bài toán khó nhất.", "twilio-2011-ha-cloud")],
+  " Từ 2011 Twilio đã nêu nguyên tắc: five nines nghĩa là người không thể nằm trong vòng khắc phục, và lưu trữ dữ liệu là phần khó nhất [[twilio-2011-ha-cloud]]."),
+ ("neon", [(2024, "3. Quy mô lớn", "Bài khái niệm: database-per-user với môi trường cô lập cho từng khách.", "neon-2024-database-per-user")],
+  " Một bài khái niệm năm 2024 bàn database-per-user với môi trường cô lập cho từng khách [[neon-2024-database-per-user]]."),
+]:
+    name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
+# Đợt 10 (2026-10-17)
+C.update({
+"deno": ("Deno", """Deno chạy code ở nhiều region qua Deno Deploy, và theo Deno, compute phân tán thì dữ liệu cũng phải phân tán. Năm 2023 họ dựng Deno KV trên FoundationDB, thêm một transaction layer chỉ có giao dịch không tương tác và thực thi suy đoán [[deno-2023-deno-kv-internals]]. Cùng năm, một đợt DDoS vào website làm sập luôn registry module chạy chung chỗ, cho thấy coupling giữa website và hạ tầng của cả hệ sinh thái [[deno-2023-deploy-postmortem]].""", [
+ (2023, "2. Tăng trưởng", "DDoS vào deno.com kéo sập registry deno.land/x 90 phút; isolation giữa deployment giữ tenant khác an toàn.", "deno-2023-deploy-postmortem"),
+ (2023, "2. Tăng trưởng", "Deno KV trên FoundationDB: transaction layer sequencer → evaluator → writer, giao dịch không tương tác.", "deno-2023-deno-kv-internals")]),
+"gojek": ("Gojek", """Dịch vụ tìm tài xế của Gojek đi từ Postgres (không chịu được vị trí cập nhật liên tục) sang Redis, rồi khi GoFood và Logistics tăng trưởng thì phải scale ngang: đẩy đọc sang replica nhờ lệnh EVAL_RO họ đề xuất cho Redis, chia query geo cho nhiều node, chấp nhận kết quả một phần khi hết timeout [[gojek-2022-geo-search-10x]].""", [
+ (2022, "2. Tăng trưởng", "Geo-search scale ngang trên Redis Cluster: EVAL_RO, scatter-gather, best effort; 600k ghi + 200k tìm/phút.", "gojek-2022-geo-search-10x")]),
+"tigerbeetle": ("TigerBeetle", """TigerBeetle là database chỉ cho OLTP kiểu debit/credit. Bài 2026 (bản viết của một talk) lập luận rằng scale là khả năng sống sót, rằng sharding thua scale dọc khi có tranh chấp, và đề xuất "diagonal scaling": replicated state machine nhỏ, nóng, cộng object storage cho dữ liệu lạnh để giới hạn thời gian hồi phục [[tigerbeetle-2026-trillion-transactions]].""", [
+ (2026, "3. Quy mô lớn", "Demo một nghìn tỷ giao dịch: RSM + LSM + object storage để MTTR có trần.", "tigerbeetle-2026-trillion-transactions")]),
+})
+for k, add, story in [
+ ("railway", [(2026, "3. Quy mô lớn", "Cấu hình CDN sai bật cache cho domain đã tắt CDN, lộ dữ liệu giữa user 52 phút; rollout CDN chia shard.", "railway-2026-su-co-cache-du-lieu-user")],
+  " Tháng 3/2026, một thay đổi cấu hình CDN làm response của user này bị trả cho user khác trong 52 phút [[railway-2026-su-co-cache-du-lieu-user]]."),
+ ("render", [(2024, "2. Tăng trưởng", "HA cho Postgres managed: standby bất đồng bộ, failover tự động sau 30 giây.", "render-2024-ha-postgresql")],
+  " Năm 2024 Render thêm HA cho Postgres managed: standby bất đồng bộ trên phần cứng tách biệt, failover tự động dưới một phút [[render-2024-ha-postgresql]]."),
+ ("triggerdev", [(2026, "3. Quy mô lớn", "Sự cố ClickHouse: nâng cấp managed + giới hạn merge hard-code; tách instance đọc, cảnh báo số part.", "triggerdev-2026-su-co-runs-list"),
+                 (2026, "3. Quy mô lớn", "Sync Vercel ghi đè biến môi trường bằng chuỗi rỗng (121 tổ chức); khôi phục từ bản sao DB.", "triggerdev-2026-su-co-vercel-env")],
+  " Năm 2026 có hai postmortem: ClickHouse managed tự nâng cấp làm runs list và log suy giảm sáu tiếng (đường thực thi không bị ảnh hưởng) [[triggerdev-2026-su-co-runs-list]], và một tính năng mới làm lộ bug sync khiến biến môi trường bị xoá [[triggerdev-2026-su-co-vercel-env]]."),
+ ("planetscale", [(2026, "3. Quy mô lớn", "Database Traffic Control: chặn query trước khi chạy theo budget, leaky bucket đảo ngược.", "planetscale-2026-traffic-control")],
+  " Năm 2026 PlanetScale thêm Traffic Control: load shedding ngay trong extension Postgres [[planetscale-2026-traffic-control]]."),
+ ("cloudflare", [(2026, "3. Quy mô lớn", "Sự cố DNSSEC của .de: serve stale cầm cự, tắt xác thực riêng cho .de sau gần 3 giờ.", "cloudflare-2026-dnssec-de-tld")],
+  " Tháng 5/2026, sự cố DNSSEC của TLD `.de` cho thấy một dependency theo cấp bậc mà Cloudflare chỉ có thể giảm tác động [[cloudflare-2026-dnssec-de-tld]]."),
+ ("capitalone", [(2019, "4. Điều chỉnh", "Đánh giá Aurora Global, Aurora Multi-Master, DynamoDB để bỏ failover Postgres 10–15 phút.", "capitalone-2021-dynamodb-resiliency"),
+                 (2021, "4. Điều chỉnh", "Chuyển sang DynamoDB Global Tables qua chế độ hai database; failover giảm 99%.", "capitalone-2021-dynamodb-resiliency")],
+  " Một team khác chuyển từ PostgreSQL sang DynamoDB Global Tables để bỏ hẳn failover database chéo region [[capitalone-2021-dynamodb-resiliency]]."),
+ ("trivago", [(2026, "4. Điều chỉnh", "KEDA scale sink Kafka về 0 theo consumer lag: 50 → 1–2 replica-giờ/region/ngày.", "trivago-2026-keda-kafka-sinks")],
+  " Cũng năm 2026, các sink Kafka nuôi materialized view được scale về 0 theo consumer lag bằng KEDA [[trivago-2026-keda-kafka-sinks]]."),
+ ("zerodha", [(2013, "1. Khởi đầu", "Dùng PostgreSQL từ khi bắt đầu xây stack; nhiều năm chỉ một cặp master-replica.", "zerodha-2021-working-with-postgresql"),
+              (2020, "3. Quy mô lớn", "Shard DB Console (gần 20 TB) theo năm tài chính bằng postgres_fdw trong dưới 2 giờ; Postgres làm hot cache.", "zerodha-2021-working-with-postgresql")],
+  " Theo bài 2021, Console chạy trên Postgres từ 2013, một cặp master-replica nhiều năm, rồi đầu năm 2020 được shard theo năm tài chính bằng `postgres_fdw`; một Postgres khác làm hot cache cho báo cáo [[zerodha-2021-working-with-postgresql]]."),
+ ("alibaba", [(2021, "3. Quy mô lớn", "Bài nhà cung cấp: DR từ cold backup tới multi-active, unitization, chặn ghi khi chuyển.", "alibaba-2021-multi-active-dr")],
+  " Bài 2021 của Alibaba Cloud mô tả hệ multi-active DR dựa trên kinh nghiệm nội bộ [[alibaba-2021-multi-active-dr]]."),
+]:
+    name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
+for slug, (name, story, rows) in C.items():
+    p = W / "companies" / f"{slug}.md"
+    srcs = sorted({r[3] for r in rows}); assert all(s in src for s in srcs), slug
+    old = re.findall(r"\[\[([^\]]+)\]\]", p.read_text()) if p.exists() else []; missing = {s for s in old if s in src} - set(srcs)
+    assert not missing, (slug, missing)
+    concepts = sorted({c for s in srcs for c in src[s]["concepts"]})
+    yrs = [src[s]["year"] for s in srcs]
+    rows = sorted(rows, key=lambda r: r[0])
+    out = [f'---\ntype: "company"\nname: "{name}"\nyears: "{min(yrs)}–{max(yrs)}"\nsources: {len(srcs)}\n---',
+           f"# {name}", "", "## Mạch tiến hoá", story, "", "## Timeline",
+           "Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).", "",
+           "| Năm | Giai đoạn | Thay đổi | Nguồn |", "|---|---|---|---|"]
+    out += [f"| {LABEL.get((slug, y, s), y)} | {g} | {c} | [[{s}]] |" for y, g, c, s in rows]
+    out += ["", "## Concept liên quan"] + [f"- [[{c}]]" for c in concepts]
+    p.write_text("\n".join(out) + "\n"); print("ok", slug, len(rows), "rows,", len(concepts), "concepts")

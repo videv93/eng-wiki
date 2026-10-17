@@ -1,0 +1,93 @@
+# Handoff — Engineering Blog Wiki
+
+Cập nhật: 2026-10-17 (sau đợt 10). Đọc file này + `CLAUDE.md` (schema, quy trình) trước khi làm tiếp. Lịch sử chi tiết ở `wiki/log.md`.
+
+## 1. Hiện trạng
+
+| | Số lượng |
+|---|---|
+| Sources (`wiki/sources/`) | 206, đều đã đọc toàn văn |
+| Companies (`wiki/companies/`) | 80 |
+| Concepts (`wiki/concepts/`) | 20 |
+| Tổng trang (gồm index/overview) | 307; lint sạch: 0 link hỏng, 0 mồ côi; `check_sync.py` OK |
+
+**Nguồn bài:** `engineering_blog_timeline.xlsx`.
+- Sheet "Bài chọn lọc" (29 bài): đã ingest hết.
+- Sheet "Roadmap đọc" (930 bài): đã ingest 163 bài (đợt 7: 15, đợt 8: 14, đợt 9: 11, đợt 10: 14), đã bỏ 6 (lý do trong `tools/mapping.json` → `skipped`; `skipped` còn có Riot phần 1, vốn ngoài sheet). Bỏ qua mà chưa ghi vào `skipped` vì không tải được: DoorDash caching, Instacart item availability, Booking.com parallel replication (xem mục 4). Thêm 14 bài là phần tiếp của series không có trong sheet (SoundCloud, Tinder, Ele.me, Alibaba, Inngest, Riot Games, Yelp, Wix 2020 phần 2).
+
+**Concepts (20)** (mới nhất: `failover-va-replica`, tách từ do-tin-cay-va-multi-region; trước đó `tu-dong-hoa-van-hanh`, `event-driven-va-message-queue`):
+sharding-va-tach-database, chon-database-theo-workload, migration-khong-downtime, monolith-va-microservices, nen-tang-noi-bo-cho-service, hot-partition-va-thundering-herd, do-tin-cay-va-multi-region, deploy-va-release-an-toan, chi-phi-ha-tang, scale-doc-truoc, doi-ngon-ngu-va-runtime, realtime-va-fan-out, sinh-id-phan-tan, cache-va-invalidation, su-co-va-postmortem, giao-dich-phan-tan, load-shedding-va-backpressure, event-driven-va-message-queue, tu-dong-hoa-van-hanh, failover-va-replica.
+
+## 2. Cách chạy
+
+```bash
+cd ~/Downloads/eng-wiki
+# venv nằm trong project (.venv) nên còn dùng được. Nếu mất thì tạo lại (macOS chặn pip toàn hệ thống):
+#   python3 -m venv .venv && .venv/bin/pip install -q trafilatura openpyxl
+
+# Sau khi viết/sửa trang:
+python3 tools/build_companies.py   # sinh lại 80 trang company
+python3 tools/build_index.py       # sinh index.md + lint wikilink/mồ côi
+python3 tools/check_sync.py --fix-mapping   # đồng bộ source↔concept, raw, company; ghi concepts vào mapping.json
+```
+
+### Các script trong `tools/`
+| Script | Dùng khi | Ghi chú |
+|---|---|---|
+| `crawl.py` | Tải bài **có trong sheet** đã có `url_slug` | `--sheet "Roadmap đọc" --mapped`; tuỳ chọn `--only slug1,slug2 --force --min-len`. **Chạy rất lâu (>10 phút)** vì thử lại mọi bài lỗi cũ (Medium...), nên chạy nền hoặc dùng `fetch_urls.py`. Bài lỗi ghi vào `crawl_errors.tsv`. |
+| `fetch_urls.py` | Tải nhanh một danh sách URL bất kỳ (kể cả phần tiếp của series không có trong sheet) | Input JSON `[[url, slug, công_ty, năm, tiêu_đề], ...]`; thử URL gốc rồi Wayback 2026/2023; tự thêm `url_slug`. Chạy bằng `.venv/bin/python`. Bài chưa rõ năm: đặt slug tạm `<cty>-xxxx-…`, `năm` = null, tìm được năm thì đổi tên `raw/`, sửa `year:` và `url_slug` trong `mapping.json` (đợt 6 làm bằng một đoạn Python nhỏ). Medium bị chặn nhưng Wayback 2026 thường có bản (Walmart). |
+| `insert_concept_entries.py` | Chèn mốc vào timeline concept đúng thứ tự năm, kèm thêm vào `sources:` | Input JSON `[[concept, năm_bắt_đầu, "- **YYYY · Cty:** … [[src]]", [srcs]], ...]`. **Dấu `"` trong chuỗi phải escape `\"`.** Năm ghi trong nhãn `**YYYY · …**` phải khớp năm sắp xếp; đừng tự bịa năm bắt đầu kiểu `~2012→` khi bài không nêu. |
+| `tag_concept.py` | Gắn một concept (thường là concept mới) vào nhiều source (frontmatter + mục Liên quan) | `python3 tools/tag_concept.py <concept> [src ...]`; không truyền src thì lấy từ `sources:` của concept. |
+| `check_sync.py` | Sau mỗi đợt | In MISMATCH, NO RAW, source thiếu trong company. |
+| `build_companies.py` | **Nguồn sự thật cho trang company.** Không sửa tay `wiki/companies/*.md`. | Xem cấu trúc ngay bên dưới. |
+| `build_index.py` | Sinh `wiki/index.md` + lint | |
+| `filter_candidates.py` | Lọc ứng viên mới từ "Roadmap đọc" | `.venv/bin/python`; in công ty, năm, giai đoạn, tiêu đề, link; đã bỏ bài có trong mapping và source. |
+| `build_sources.py` | **Đừng chạy**: chỉ dùng khởi tạo lần đầu, sẽ ghi đè `raw/` và `wiki/`. | |
+
+### Cấu trúc `build_companies.py` (đã thành nhiều lớp qua các đợt)
+- `C` (dict gốc), `ADD`, `STORY`, `NEWCO`, `MORE`, rồi các block `# Đợt 3/4/5/6/7/8/9 …` gồm `C.update({...})` (công ty mới) và vòng `for k, add, story in [...]` (thêm mốc + nối thêm câu vào story của công ty cũ).
+- Các block đợt hiện có: 3 → 10.
+- **Thêm đợt mới:** chèn một block tương tự **ngay trước dòng `for slug, (name, story, rows) in C.items():`**.
+- Mỗi row: `(năm_sắp_xếp, "giai đoạn", "mô tả", "source-slug")`; rows tự sắp theo năm. Nhãn hiển thị đặc biệt cho năm (không rõ năm, ước lượng) thì ghi vào `LABEL`.
+- **Assert hay gặp:** story có `[[source]]` mà rows không có source đó (đã gặp với Vitess) → thêm một row cho source đó.
+
+## 3. Quy ước đã thống nhất (bổ sung cho CLAUDE.md)
+
+- **Site chặn crawler** (Medium, Quora, blog.x.com, Coinbase): đọc qua Claude in Chrome rồi viết ghi chú bằng lời của wiki.
+  - Source page ghi `fulltext: false` + `read_via: browser`; `raw/<slug>.md` chỉ là placeholder. **Không chép nguyên văn bài vào raw/.** Hiện có 23 source như vậy (đợt 8: Instacart 2020, Quora 2013 cron; đợt 9: Medium 2015, Achievers 2022).
+  - Nếu trình duyệt không dùng được: thử Wayback bằng trafilatura (`web.archive.org/web/<năm>id_/<url>`, hoặc `fetch_urls.py`). Lấy được thì ghi `fulltext: true` như bài crawl thường, kèm `year_note` nói là lấy từ Wayback (đã làm với Reddit, Zomato, OpenAI K8s, Twilio 2017).
+  - Claude in Chrome: lần đầu gọi `get_page_text` ngay sau `navigate` có thể báo "unparseable URL"; gọi `tabs_context_mcp` rồi thử lại là được. Nhớ đóng tab khi xong.
+  - Mẹo: `instagram-engineering.com/...` thì mở `medium.com/instagram-engineering/...`; `blog.twitter.com` thì mở `blog.x.com`; openai.com/research/... đã đổi đường dẫn nên dùng Wayback 2023.
+- **Bài từ "Roadmap đọc"** hoặc phần tiếp của series: wiki tự đánh giá stage/difficulty, ghi `assessed_by: wiki` + `roadmap: <giai đoạn đọc>`. Series nhiều phần: mỗi phần một source page, liên kết chéo trong dòng `>` đầu trang.
+- **Năm bài viết:** tìm ngày thật trước (metadata `datePublished`/`firstPublishedAt`, `creationTime` của Quora, ngày hiện trên trang, bản Wayback sớm nhất qua `web.archive.org/cdx/search/cdx?url=...`). Năm trong sheet có thể sai (Alibaba: sheet 2018, thật 2019) hoặc trống (đợt 6: Walmart, Riot, Wix, Google). Wayback CDX đôi khi trả trang "Temporarily Offline": chờ rồi gọi lại, thêm `-m 30` cho curl.
+  - Cẩn thận: `datePublished` có thể là ngày chuyển CMS. GoCardless: mọi bài đều 2019-07-08. Wix: blog mới ghi 2016, bài gốc 2015 ở `engineering.wix.com/...`, tìm bằng `cdx?url=<domain cũ>&matchType=domain&filter=original:.*<slug>.*`.
+  - Ghi `year_note` nói rõ ngày lấy từ đâu. Chỉ khi không tìm được mới ước lượng, slug vẫn chứa năm. Hiện còn 3 bài ước lượng: segment-2017-ksuid, instagram-2013-…, goldmansachs-2021-multi-region-rds-aurora. (Walmart 2017 lấy theo bản Wayback sớm nhất, Riot 2015 theo nội dung bài + Wayback; đều ghi trong `year_note`.)
+- **Timeline concept** sắp theo **năm bắt đầu** của mốc (`2008→2016` xếp theo 2008). Mốc dạng `- **YYYY · Công ty:** … [[source]]`.
+- **Đồng bộ hai chiều:** `concepts:` trong frontmatter của source phải khớp `sources:` của concept (kiểm bằng `check_sync.py`). Một mốc trong concept có thể dẫn thêm source khác, nhưng chỉ đưa vào `sources:` những source có tag concept đó.
+- **Nguồn thứ cấp và nguồn nhà cung cấp:** HighScalability tóm tắt talk thì ghi "theo X qua lời kể của Y". Bài quảng bá sản phẩm (PlanetScale Neki, WarpStream) hay bài khái niệm (CapitalOne) thì ghi chú ở đầu trang, và mọi nhận định ghi "theo X".
+- **Bài lệch chủ đề** (AI/ML, security, client/mobile, sản phẩm/tổ chức) thì bỏ qua, ghi vào `skipped`. Link trong sheet không phải bài blog (sách, video talk, trang mục lục) cũng ghi vào `skipped`. Bài có phần security nhưng lõi là migration/vận hành (LINE E2EE Kafka 2026) thì giữ, chỉ tóm tắt ngắn phần mật mã. Bài có cả phần AI lẫn phần hạ tầng (Meta 2025, Cloudflare 500 Tbps) thì giữ và chỉ tóm tắt ngắn phần AI. Chủ đề của wiki: *hệ thống tiến hoá từ đơn giản đến phức tạp*.
+- **Tạo concept mới** khi có ≥2 nguồn rõ ràng cho một pattern chưa có trang. Cách làm đã dùng: viết trang concept (các mục Bài toán · Diễn tiến · Lựa chọn và đánh đổi · Quy tắc · Câu hỏi mở) → `tag_concept.py` → thêm "Liên hệ" từ concept gần nó → thêm vào overview (mục giai đoạn + thứ tự đọc).
+
+## 4. Việc tiếp theo (ưu tiên giảm dần)
+
+
+1. **Bài còn treo:**
+   - Phần tiếp chưa đăng lúc kiểm tra (2026-10-17): Inngest FoundationDB phần 3 (URL 404); Canva "Worker Backpressure" phần 2 (bài hẹn "coming soon"). Đăng rồi thì ingest và cập nhật Câu hỏi mở của concept liên quan.
+   - Không tải được, có thể thử lại hoặc bỏ: DoorDash 2023 "Standardize and Improve Microservices Caching" (doordash.engineering đã chuyển; careersatdoordash.com và Wayback đều lỗi), Instacart "Item Availability Architecture" (Medium).
+2. **Mở rộng Roadmap** (còn khoảng 800 bài chưa xét). Đợt 7 đã lọc lại sheet theo từ khoá (còn khoảng 255 ứng viên sau khi bỏ bài đã có; nhiều bài lệch chủ đề hoặc là bài quảng bá). Lưu ý khi lọc: bài "Bài chọn lọc" không có `url_slug` trong mapping.json, phải loại theo `url:` trong frontmatter của `wiki/sources/*.md`. Cách chọn: lọc tiêu đề theo từ khoá kiến trúc (shard, migrat, monolith, microservice, postgres, mysql, cassandra, kafka, cache, outage, incident, scaling, architecture, multi-region…), loại AI/ML/frontend/test; ưu tiên công ty mới, bài ghép cặp được với bài sẵn có, bài lấp câu hỏi mở; mỗi đợt khoảng 10–20 bài.
+   - **Đợt 10 đã lọc lại bằng từ khoá rộng** (`tools/filter_candidates.py`: lọc `Tiêu đề bài` theo regex từ khoá kiến trúc + reliab/resilien/capacity/autoscal/replica/backup/disaster/consensus…, loại AI/ML/frontend/mobile/test; bỏ URL đã có trong `mapping.json` và `url:` của source). Ra 315 ứng viên (còn 300 sau đợt 10), phần lớn là bài nhà cung cấp hoặc lệch chủ đề. Ứng viên còn lại đáng xét cho đợt 11: Alibaba 2026 RocketMQ HA, Alibaba 2025 PolarDB smooth switchover, Walmart "Business Continuity & DR" (Medium), Twitter 2023 "Constraint Management for cluster operation" (blog.x.com, dùng trình duyệt), Uber 2026 Hybrid Core Allocation, Coinbase 2026 Temporal self-hosted → Cloud, Redpanda 2026 stretch cluster/shadow link, WarpStream 2026 Orbit (Kafka migration), LINE 2026 Flava DBaaS, Upstash 2026 uptime monitoring, Zig 2025 first outage, Anthropic 2025 postmortem (cân nhắc: AI infra), SoundCloud Cassandra counts / Roshi, GitLab "6 lessons debugging a scaling problem", Dropbox 2021 incident management, Booking.com "Incidents, fixes, and the day after", ClickHouse 2026 WAL-RUS, Cockroach 2026 Pebble value separation, Disney Hotstar 2018 EC2 Spot.
+   - Muốn xem lại toàn bộ danh sách: lọc sheet "Roadmap đọc" bằng openpyxl (cột: Công ty, Bước, Giai đoạn đọc, Năm, Tiêu đề bài, Link), bỏ các URL đã có trong `mapping.json` (`url_slug` + `skipped`).
+3. **Concept có thể tách tiếp** (làm cái đầu tiên trước; kiểm tra trùng với concept đang có trước khi tạo):
+   - Ranh giới đã chốt: `failover-va-replica` = cơ chế bên trong một cụm/kho (promote, RPO, replication vs backup, active-active vs passive); `do-tin-cay-va-multi-region` = kiến trúc nhiều vùng/AZ, cell, dependency ngoài. Nguồn mới về failover thì tag vào trang mới, không vào do-tin-cay.
+   - *trạng thái kẹt sau sự cố* (Railway 2026, Inngest 2026, Neon 2025): mới là mẫu 14 trong overview, chưa đủ để thành concept riêng.
+4. **Câu hỏi mở còn treo** (xem mục "Câu hỏi mở" trong từng concept): phản hồi của cộng đồng Postgres cho bài Uber 2016; UUIDv7/ULID; Netflix active-active multi-region (2013); Twitter timeline fan-out; resharding một tenant khổng lồ; ngưỡng build vs buy; 2PC/XA trong production; postmortem mất dữ liệu thật (GitLab 2017); cách chọn set point/tốc độ lùi cho backpressure (chờ Canva phần 2); phối hợp load shedding giữa nhiều hệ khác team (Atlassian/Salesforce 2026 trả lời phần trong một hệ); outbox pattern (Wix 2020 chỉ có Kafka transaction); cơ chế "đóng băng automation" khi tín hiệu bất thường diện rộng (tu-dong-hoa).
+5. **WhatsApp vẫn chỉ có 1 nguồn:** cả sheet chỉ có đúng bài đã ingest; cần nguồn ngoài sheet (hỏi user trước). Các công ty khác có 1 nguồn: xem `grep -l "^sources: 1$" wiki/companies/*.md`.
+
+## 5. Checklist mỗi đợt ingest
+
+1. Chọn bài → tải: bài trong sheet thì thêm `url_slug` + `crawl.py --mapped` (chạy nền), hoặc dùng `fetch_urls.py` cho nhanh; bài bị chặn thì đọc bằng trình duyệt.
+2. Kiểm tra chất lượng `raw/`: kích thước, đoạn mở đầu (trang mục lục, bài bị cắt, paywall). Tìm năm thật (mục 3), đổi slug nếu năm sai (đổi tên `raw/`, sửa `mapping.json`).
+3. Viết `wiki/sources/<slug>.md` theo template; số liệu kèm năm; ý kiến riêng ghi "theo X"; dòng `>` đầu trang cho series hoặc nguồn đặc biệt.
+4. Chèn mốc vào concept bằng `insert_concept_entries.py`; tạo concept mới nếu đủ nguồn (rồi `tag_concept.py`); cập nhật Quy tắc và Câu hỏi mở nếu nguồn mới trả lời được.
+5. Thêm block công ty/mốc vào `build_companies.py` (trước vòng `for slug, ...`), chạy nó.
+6. `build_index.py` → `check_sync.py --fix-mapping` → cập nhật `wiki/overview.md` (số nguồn/công ty, mẫu mới, thứ tự đọc) → append `wiki/log.md` → cập nhật mục 1 và 4 của file này.

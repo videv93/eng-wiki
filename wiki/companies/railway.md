@@ -1,0 +1,27 @@
+---
+type: "company"
+name: "Railway"
+years: "2022–2026"
+sources: 3
+---
+# Railway
+
+## Mạch tiến hoá
+Nền tảng PaaS tự vận hành datacenter, mỗi site nối ít nhất ba nhà mạng Tier 1. Sự cố 2/7/2026: ngắt một nhà mạng hỏng làm một site thế hệ đầu (nhận default route từ nhà mạng) mất internet 20 phút; sau đó kết nối storage kẹt trên mạng quản trị chậm và hàng nghìn tunnel giữ địa chỉ sai dù mạng đã lành, kéo suy giảm thành khoảng 2 giờ [[railway-2026-su-co-us-east]]. Trước đó (2022), log của hơn 500.000 deployment chuyển từ polling Docker sang một log service tập trung [[railway-2022-logs-v2]]. Tháng 3/2026, một thay đổi cấu hình CDN làm response của user này bị trả cho user khác trong 52 phút [[railway-2026-su-co-cache-du-lieu-user]].
+
+## Timeline
+Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
+
+| Năm | Giai đoạn | Thay đổi | Nguồn |
+|---|---|---|---|
+| 2022 | 2. Tăng trưởng | Logs V2: bỏ polling Docker mỗi 2 giây; Vector + GCS, gRPC stream tới frontend. | [[railway-2022-logs-v2]] |
+| 2026 | 3. Quy mô lớn | Sự cố US East: mất default route 20 phút; kết nối storage và tunnel kẹt trạng thái sai; chuyển site cũ sang tự sinh default route. | [[railway-2026-su-co-us-east]] |
+| 2026 | 3. Quy mô lớn | Cấu hình CDN sai bật cache cho domain đã tắt CDN, lộ dữ liệu giữa user 52 phút; rollout CDN chia shard. | [[railway-2026-su-co-cache-du-lieu-user]] |
+
+## Concept liên quan
+- [[cache-va-invalidation]]
+- [[deploy-va-release-an-toan]]
+- [[do-tin-cay-va-multi-region]]
+- [[nen-tang-noi-bo-cho-service]]
+- [[realtime-va-fan-out]]
+- [[su-co-va-postmortem]]

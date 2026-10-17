@@ -1,0 +1,35 @@
+---
+type: "company"
+name: "Uber"
+years: "2015–2026"
+sources: 6
+---
+# Uber
+
+## Mạch tiến hoá
+Một vòng đủ: monolith → microservices → tổ chức lại microservices. Năm 2012–2013 Uber có hai monolith; khi lên hàng trăm kỹ sư thì tách. Lý do chủ yếu là tổ chức. Năm 2015 họ có 500+ service và phải chuẩn hoá contract bằng Thrift [[uber-2015-soa]]. Tầng lưu trữ đổi từ Postgres sang MySQL làm nền cho Schemaless, *theo Uber* vì khuếch đại ghi, replication xuyên vùng và khó nâng cấp [[uber-2016-postgres-sang-mysql]]. Năm 2020, với ~2.200 service, họ gom thành 70 domain có layer, gateway, extension (DOMA) [[uber-2020-doma]]. Ở tầng storage, M3DB chuyển sang placement theo subcluster để thu hẹp blast radius [[uber-2026-m3db-subcluster]]. Ở đỉnh bùng nổ (2016: 2.000 kỹ sư, khoảng 1.000 service, hơn 8.000 repo), Matt Ranney tổng kết những điều ước gì biết sớm: truyền context, tracing, log có cấu trúc, "chỉ dùng cà rốt, không dùng gậy" [[uber-2016-bai-hoc-2000-ky-su]]. Năm 2025 Uber đang hội tụ từ Peloton (Mesos, tự xây) về Kubernetes, ví dụ chuyển hàng nghìn phiên notebook mà không gián đoạn [[uber-2025-compute-len-kubernetes]].
+
+## Timeline
+Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
+
+| Năm | Giai đoạn | Thay đổi | Nguồn |
+|---|---|---|---|
+| 2012 | 1. Khởi đầu | Monolith Python + Postgres; một sản phẩm (UberBLACK), một thành phố. | [[uber-2015-soa]] |
+| 2015 | 2. Tăng trưởng | 500+ microservice; Thrift làm IDL, thư viện chịu lỗi theo mẫu Hystrix/Finagle. | [[uber-2015-soa]] |
+| 2016 | 2. Tăng trưởng | Phần lớn DB chuyển sang Schemaless trên MySQL; Postgres còn lại ở bản 9.2. | [[uber-2016-postgres-sang-mysql]] |
+| 2016 | 3. Quy mô lớn | 2.000 kỹ sư (1,5 năm trước là 200), khoảng 1.000 service, hơn 8.000 repo; nhiều ngôn ngữ (Node, Python, Go, Java); tracing lấy mẫu 1% (theo HighScalability). | [[uber-2016-bai-hoc-2000-ky-su]] |
+| 2018 | 4. Điều chỉnh | Độ phức tạp bùng nổ: một sự cố phải điều tra qua ~50 service của 12 team. | [[uber-2020-doma]] |
+| 2020 | 4. Điều chỉnh | DOMA: 2.200 service → 70 domain, 5 layer, gateway, extension; onboarding nhanh hơn 25–50%. | [[uber-2020-doma]] |
+| 2025 | 4. Điều chỉnh | Hội tụ về Kubernetes: chuyển phiên notebook DSW từ Peloton (Mesos) qua Federator; giữ package user bằng inotify + cài lại. | [[uber-2025-compute-len-kubernetes]] |
+| 2026 | 4. Điều chỉnh | M3DB: placement theo subcluster thu hẹp blast radius, bảo trì song song; thuật toán tham lam tránh skew. | [[uber-2026-m3db-subcluster]] |
+
+## Concept liên quan
+- [[chon-database-theo-workload]]
+- [[deploy-va-release-an-toan]]
+- [[do-tin-cay-va-multi-region]]
+- [[doi-ngon-ngu-va-runtime]]
+- [[hot-partition-va-thundering-herd]]
+- [[migration-khong-downtime]]
+- [[monolith-va-microservices]]
+- [[nen-tang-noi-bo-cho-service]]
+- [[sharding-va-tach-database]]

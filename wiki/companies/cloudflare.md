@@ -1,0 +1,37 @@
+---
+type: "company"
+name: "Cloudflare"
+years: "2024–2026"
+sources: 5
+---
+# Cloudflare
+
+## Mạch tiến hoá
+Cloudflare bắt đầu bằng một cluster Postgres `cfdb` cho hầu hết control plane; từ 2017 các service dời dữ liệu ra dần. Đến 2022–2024 dữ liệu DNS (hàng tỷ record) được tách sang cluster riêng, sau khi mọi service đã đi qua một gRPC API [[cloudflare-2024-migrate-dns-db]]. Sự cố 9/2025 cho thấy một service nằm trên đường phân quyền có thể bị chính dashboard của mình làm quá tải [[cloudflare-2025-outage-dashboard-api]]. Nhìn lại 16 năm: từ một transit provider (2010) tới 500 Tbps năng lực, chống DDoS tự động ngay trên từng server [[cloudflare-2026-500-tbps-16-nam]]. Cùng năm, Workers KV (vừa rút về một nhà cung cấp lưu trữ) sập theo nhà cung cấp đó ngày 12/6/2025; họ dựng backend thứ hai trên hạ tầng của mình [[cloudflare-2025-workers-kv-thiet-ke-lai]]. Tháng 5/2026, sự cố DNSSEC của TLD `.de` cho thấy một dependency theo cấp bậc mà Cloudflare chỉ có thể giảm tác động [[cloudflare-2026-dnssec-de-tld]].
+
+## Timeline
+Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
+
+| Năm | Giai đoạn | Thay đổi | Nguồn |
+|---|---|---|---|
+| 2010 | 1. Khởi đầu | Ra mắt với một nhà cung cấp transit, reverse proxy cài bằng đổi nameserver. | [[cloudflare-2026-500-tbps-16-nam]] |
+| 2017 | 3. Quy mô lớn | Các service bắt đầu dời dữ liệu khỏi cluster Postgres dùng chung `cfdb`. | [[cloudflare-2024-migrate-dns-db]] |
+| 2022 | 3. Quy mô lớn | Quyết định tách dữ liệu DNS (~40% dung lượng `cfdb`); hơn 20 service chuyển sang gRPC API. | [[cloudflare-2024-migrate-dns-db]] |
+| 2024 | 3. Quy mô lớn | CDC tự viết, cutover dưới 2 giây sang `dnsdb`; request/giây tăng gấp đôi mà CPU dưới 10%. | [[cloudflare-2024-migrate-dns-db]] |
+| 2025 | 3. Quy mô lớn | Sự cố dashboard/API: vòng lặp useEffect + deploy Tenant Service; thêm jitter, Argo Rollouts. | [[cloudflare-2025-outage-dashboard-api]] |
+| 2025 | 4. Điều chỉnh | Workers KV: sau sự cố nhà cung cấp 12/6, thêm backend riêng (distributed DB + R2), ghi đua hai bên, đối soát ba lớp. | [[cloudflare-2025-workers-kv-thiet-ke-lai]] |
+| 2026 | 3. Quy mô lớn | 500 Tbps ở hơn 330 thành phố; chống DDoS tự động bằng XDP/eBPF trên mọi server (chặn 31,4 Tbps năm 2025). | [[cloudflare-2026-500-tbps-16-nam]] |
+| 2026 | 3. Quy mô lớn | Sự cố DNSSEC của .de: serve stale cầm cự, tắt xác thực riêng cho .de sau gần 3 giờ. | [[cloudflare-2026-dnssec-de-tld]] |
+
+## Concept liên quan
+- [[cache-va-invalidation]]
+- [[chon-database-theo-workload]]
+- [[deploy-va-release-an-toan]]
+- [[do-tin-cay-va-multi-region]]
+- [[failover-va-replica]]
+- [[hot-partition-va-thundering-herd]]
+- [[load-shedding-va-backpressure]]
+- [[migration-khong-downtime]]
+- [[nen-tang-noi-bo-cho-service]]
+- [[sharding-va-tach-database]]
+- [[su-co-va-postmortem]]

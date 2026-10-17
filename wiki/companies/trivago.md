@@ -1,0 +1,24 @@
+---
+type: "company"
+name: "trivago"
+years: "2026–2026"
+sources: 2
+---
+# trivago
+
+## Mạch tiến hoá
+Service PSE-kafka đẩy giá khách sạn sang dịch vụ Ads bị consumer lag kéo dài (19 sự cố P1) dù CPU chỉ 10%. Năm 2026 một đợt điều tra tìm ra ba nút thắt cùng lúc (consumer tự viết từ 2019, độ trễ cố ý trong RAM, pool gRPC nhỏ); sửa cả ba thì pod từ 60 xuống 6 [[trivago-2026-kafka-consumer-chi-phi]]. Cũng năm 2026, các sink Kafka nuôi materialized view được scale về 0 theo consumer lag bằng KEDA [[trivago-2026-keda-kafka-sinks]].
+
+## Timeline
+Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
+
+| Năm | Giai đoạn | Thay đổi | Nguồn |
+|---|---|---|---|
+| 2019 | 2. Tăng trưởng | Thêm consume Kafka cho PSE-kafka bằng consumer reactive tự viết (reactor-kafka chưa ổn định). | [[trivago-2026-kafka-consumer-chi-phi]] |
+| 2026 | 4. Điều chỉnh | Sửa lag: reactor-kafka, bỏ delay 75 giây, nới pool gRPC; 60 → 6 pod, khởi động 60 → 10 giây. | [[trivago-2026-kafka-consumer-chi-phi]] |
+| 2026 | 4. Điều chỉnh | KEDA scale sink Kafka về 0 theo consumer lag: 50 → 1–2 replica-giờ/region/ngày. | [[trivago-2026-keda-kafka-sinks]] |
+
+## Concept liên quan
+- [[chi-phi-ha-tang]]
+- [[event-driven-va-message-queue]]
+- [[tu-dong-hoa-van-hanh]]

@@ -1,0 +1,31 @@
+---
+type: "company"
+name: "Dropbox"
+years: "2016–2023"
+sources: 4
+---
+# Dropbox
+
+## Mạch tiến hoá
+Dropbox luôn là hybrid: metadata ở data center riêng, nội dung file trên S3. Ở ~500 PB họ tự xây Magic Pocket, theo Dropbox vì hiệu năng và unit economics [[dropbox-2016-magic-pocket]]. Cái giá kèm theo là phải tự dựng cả backbone và edge network [[dropbox-2017-backbone-network]]. Đổi lại là những tối ưu không có trên cloud: chuyển sang ổ SMR mật độ cao (90% fleet năm 2023, điện năng/TB giảm 5–6 lần) [[dropbox-2023-smr-storage]], và bỏ SSD cache khi chính nó thành nút thắt và điểm hỏng chung [[dropbox-2022-magic-pocket-bo-ssd-cache]]. Mạch chung: **mật độ tăng thì nút thắt dời chỗ**.
+
+## Timeline
+Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
+
+| Năm | Giai đoạn | Thay đổi | Nguồn |
+|---|---|---|---|
+| 2008 | 1. Khởi đầu | Ra mắt; nội dung file trên Amazon S3, metadata ở data center riêng. | [[dropbox-2016-magic-pocket]] |
+| 2013 | 3. Quy mô lớn | Bắt đầu Magic Pocket sau một prototype để hiểu workload. | [[dropbox-2016-magic-pocket]] |
+| 2015 | 3. Quy mô lớn | Dark launch (8/2014) → phục vụ in-house (2/2015) → 90% dữ liệu in-house (10/2015), không mất dữ liệu. | [[dropbox-2016-magic-pocket]] |
+| 2017 | 3. Quy mô lớn | Backbone riêng: IS-IS, full mesh iBGP theo vùng, MPLS-TE, QoS 4 lớp, mạng 2 tầng, dark fiber; WAN lên 100G (6/2017, +~300% dung lượng). | [[dropbox-2017-backbone-network]] |
+| 2018 | 3. Quy mô lớn | Dùng ổ SMR mật độ cao (2019 ~25% fleet; 2023 ~90%). | [[dropbox-2023-smr-storage]] |
+| 2022 | 4. Điều chỉnh | Bỏ SSD write cache khỏi Magic Pocket (sau sự cố nhiều SSD hỏng cùng lúc đầu 2020); throughput ghi +15–20%. | [[dropbox-2022-magic-pocket-bo-ssd-cache]] |
+| 2023 | 3. Quy mô lớn | SMR: điện năng/TB giảm 5–6 lần; thế hệ 6 cần ít hơn 5 MW và chỉ 1/3 diện tích rack cho mỗi exabyte; chuẩn bị cho HAMR. | [[dropbox-2023-smr-storage]] |
+
+## Concept liên quan
+- [[cache-va-invalidation]]
+- [[chi-phi-ha-tang]]
+- [[chon-database-theo-workload]]
+- [[do-tin-cay-va-multi-region]]
+- [[migration-khong-downtime]]
+- [[scale-doc-truoc]]

@@ -1,0 +1,29 @@
+---
+type: "company"
+name: "Segment"
+years: "2017–2018"
+sources: 3
+---
+# Segment
+
+## Mạch tiến hoá
+Nguồn chính kể đủ một vòng: một hàng đợi chung bị head-of-line blocking → mỗi destination một service + queue + repo → thư viện lệch phiên bản, chi phí vận hành tăng tuyến tính → gom 140+ service về một [[segment-2018-goodbye-microservices]]. Cùng thời kỳ, AWS chiếm 2/3 giá vốn; ba tháng tối ưu giảm >1 triệu USD/năm, trong đó có một hot shard DynamoDB do khách hàng dùng sai [[segment-2017-dynamodb-trieu-do]]. Thêm KSUID, cách sinh ID sắp được theo thời gian mà không cần phối hợp [[segment-2017-ksuid]].
+
+## Timeline
+Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
+
+| Năm | Giai đoạn | Thay đổi | Nguồn |
+|---|---|---|---|
+| trước 2018 (năm không nêu) | 2. Tăng trưởng | Một hàng đợi chung → head-of-line blocking; tách mỗi destination một service + queue, rồi mỗi cái một repo. | [[segment-2018-goodbye-microservices]] |
+| 2016 | 2. Tăng trưởng | AWS = 2/3 giá vốn; 3 tháng giảm >1 triệu USD/năm (hot shard DynamoDB, bin packing, auto-scaling, Terraform module). | [[segment-2017-dynamodb-trieu-do]] |
+| trước 2018 (năm không nêu) | 3. Quy mô lớn | 140+ service, thư viện chung lệch phiên bản; 3 kỹ sư chủ yếu giữ hệ thống sống. | [[segment-2018-goodbye-microservices]] |
+| ~2017 (theo wiki) | 2. Tăng trưởng | KSUID: 32 bit thời gian + 128 bit ngẫu nhiên (năm theo wiki, bài không ghi ngày). | [[segment-2017-ksuid]] |
+| 2018 | 4. Điều chỉnh | Gom về một service + monorepo (một phiên bản mỗi dependency), Centrifuge thay các queue, Traffic Recorder cho test. | [[segment-2018-goodbye-microservices]] |
+
+## Concept liên quan
+- [[chi-phi-ha-tang]]
+- [[event-driven-va-message-queue]]
+- [[hot-partition-va-thundering-herd]]
+- [[monolith-va-microservices]]
+- [[nen-tang-noi-bo-cho-service]]
+- [[sinh-id-phan-tan]]
