@@ -1,7 +1,7 @@
 ---
 type: concept
 name: Failover, replica và dự phòng dữ liệu
-sources: [meta-2014-mysql-gtid, gocardless-2017-incident-postgres, gitlab-2019-delayed-replication, quora-2016-chiu-tham-hoa, twilio-2017-ratequeue, capitalone-2020-active-active-shared-nothing, stripe-2026-tu-sua-fleet-database, flyio-2022-fly-postgres, cloudflare-2025-workers-kv-thiet-ke-lai, upstash-2026-redis-khi-mat-az, pinterest-2021-ads-streaming-ha, planetscale-2025-postgres-ha-cdc, github-2026-search-ha-ghes, booking-2014-crash-safe-replication, vitess-2022-vtorc, vitess-2026-emergency-reparent, alibaba-2026-polardb-x-ha, capitalone-2021-dynamodb-resiliency, render-2024-ha-postgresql, tigerbeetle-2026-trillion-transactions, walmart-2019-bcdr-microservices, twitter-2023-constraint-management, alibaba-2025-polardb-smooth-switchover, clickhouse-2026-wal-rus, upstash-2026-uptime-monitoring]
+sources: [meta-2014-mysql-gtid, gocardless-2017-incident-postgres, gitlab-2019-delayed-replication, quora-2016-chiu-tham-hoa, twilio-2017-ratequeue, capitalone-2020-active-active-shared-nothing, stripe-2026-tu-sua-fleet-database, flyio-2022-fly-postgres, cloudflare-2025-workers-kv-thiet-ke-lai, upstash-2026-redis-khi-mat-az, pinterest-2021-ads-streaming-ha, planetscale-2025-postgres-ha-cdc, github-2026-search-ha-ghes, booking-2014-crash-safe-replication, vitess-2022-vtorc, vitess-2026-emergency-reparent, alibaba-2026-polardb-x-ha, capitalone-2021-dynamodb-resiliency, render-2024-ha-postgresql, tigerbeetle-2026-trillion-transactions, walmart-2019-bcdr-microservices, twitter-2023-constraint-management, alibaba-2025-polardb-smooth-switchover, clickhouse-2026-wal-rus, upstash-2026-uptime-monitoring, redpanda-2026-shadow-linking, redpanda-2026-stretch-cluster]
 ---
 # Failover, replica và dự phòng dữ liệu
 
@@ -41,6 +41,7 @@ Trang này nói về cơ chế bên trong một cụm hay một kho dữ liệu.
 - **2026 · TigerBeetle:** coi **MTTR là giới hạn thiết kế**: dựng lại một replica 128 TiB mất khoảng 6 giờ, nếu MTTR > MTBF thì hệ vào vòng xoắn chết. Giới hạn kích thước replicated state machine (ví dụ 16 TiB) và đẩy dữ liệu lạnh xuống object storage để thời gian hồi phục có trần (theo TigerBeetle). [[tigerbeetle-2026-trillion-transactions]]
 - **2026 · ClickHouse:** viết lại WAL-G bằng Rust (WAL-RUS) để WAL archival có bộ nhớ dự đoán được trên máy Postgres chật; tương thích hai chiều archive và cấu hình với WAL-G. Theo ClickHouse (nhà cung cấp). [[clickhouse-2026-wal-rus]]
 - **2026 · Upstash:** failover tự động che việc mất một replica, nên **mỗi replica có check riêng và mất một replica là sự cố** dù khách không thấy. [[upstash-2026-uptime-monitoring]]
+- **2026 · Redpanda:** hai kiểu sao chép cho Kafka API (theo nhà cung cấp). **Shadow link** bất đồng bộ, chạy trong broker cụm đích, **giữ nguyên offset**, sao cả offset consumer, ACL, schema; topic bóng chỉ đọc tới khi failover; đo được RPO khoảng 4 ms ở 2,5 GiB/s. **Stretch cluster** một cụm Raft trải nhiều region: ack khi đa số đã lưu nên **RPO = 0**, không có bước promote. [[redpanda-2026-shadow-linking]] [[redpanda-2026-stretch-cluster]]
 
 ## Các lựa chọn và đánh đổi
 | Câu hỏi | Lựa chọn | Ví dụ | Đánh đổi |
@@ -69,6 +70,8 @@ Trang này nói về cơ chế bên trong một cụm hay một kho dữ liệu.
 10. **Muốn bỏ hẳn failover chéo region thì phải đổi mô hình dữ liệu** sang active-active nhất quán cuối, và trả giá bằng mất query linh hoạt (CapitalOne 2021); Render 2024 cho thấy hướng ngược lại: giữ single-primary, làm failover nhanh và chạy nó thường xuyên khi bảo trì.
 11. **Dự phòng không được kiểm chứng thì không phải dự phòng:** failover tự động che việc mất bản sao, nên phải giám sát và cảnh báo trên từng replica (Upstash 2026) và kiểm tra under-replication trước khi rút máy bảo trì (Twitter 2023).
 12. **Ở hệ nhiều service, RPO của từng database không cộng lại thành một điểm phục hồi chung**; cần log thay đổi + phát lại + idempotent ở tầng ứng dụng (Walmart 2019).
+13. **Bản sao để failover phải mang theo mọi thứ client cần, không chỉ dữ liệu**: offset consumer, ACL, schema, cấu hình; giữ nguyên offset thì failover chỉ là trỏ client sang cụm mới (Redpanda 2026, theo nhà cung cấp).
+14. **Sync quorum trải ≥3 miền lỗi đổi độ trễ ghi lấy RPO = 0 và không có bước promote; async giữ ghi nhanh nhưng luôn còn cửa sổ mất dữ liệu** — chọn theo loại dữ liệu (Redpanda 2026 stretch cluster vs shadow link).
 
 ## Câu hỏi mở
 - RPO=0 xuyên region có giá bao nhiêu latency? WarpStream nói khoảng 80–100 ms p50 ([[warpstream-2025-chiu-su-co-region]]); chưa có nguồn đối chiếu từ phía DB quan hệ.

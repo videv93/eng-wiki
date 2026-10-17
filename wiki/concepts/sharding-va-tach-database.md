@@ -1,7 +1,7 @@
 ---
 type: concept
 name: Sharding và tách database
-sources: [twitter-2010-snowflake, instagram-2011-sharding-ids, twitter-2013-tweets-per-second, discord-2017-billions-messages, slack-2020-vitess, github-2021-partitioning-mysql, figma-2023-db-growing-pains, figma-2024-horizontal-sharding, shopify-2018-pods, figma-2019-ha-tang-tong-quan, twitter-2023-scale-doc-users-db, uber-2026-m3db-subcluster, etsy-2026-sharding-sang-vitess, tinder-2019-geosharding, atlassian-2019-multi-region-latency-thap, cloudflare-2024-migrate-dns-db, tinder-2019-geosharding-kien-truc, tinder-2019-geosharding-consistency, meta-2025-tien-hoa-ha-tang, twilio-2014-thay-data-pipeline, notion-2021-shard-postgres, notion-2026-multi-region-data, inngest-2026-migrate-foundationdb, planetscale-2026-lich-su-shard-postgres, eleme-2020-giao-dich-phan-2, triggerdev-2026-nang-cap-db-56tb, inngest-2024-queue-retrospective-thang-10, atlassian-2026-opensearch-aosc, neon-2024-database-per-user, zerodha-2021-working-with-postgresql, tigerbeetle-2026-trillion-transactions]
+sources: [twitter-2010-snowflake, instagram-2011-sharding-ids, twitter-2013-tweets-per-second, discord-2017-billions-messages, slack-2020-vitess, github-2021-partitioning-mysql, figma-2023-db-growing-pains, figma-2024-horizontal-sharding, shopify-2018-pods, figma-2019-ha-tang-tong-quan, twitter-2023-scale-doc-users-db, uber-2026-m3db-subcluster, etsy-2026-sharding-sang-vitess, tinder-2019-geosharding, atlassian-2019-multi-region-latency-thap, cloudflare-2024-migrate-dns-db, tinder-2019-geosharding-kien-truc, tinder-2019-geosharding-consistency, meta-2025-tien-hoa-ha-tang, twilio-2014-thay-data-pipeline, notion-2021-shard-postgres, notion-2026-multi-region-data, inngest-2026-migrate-foundationdb, planetscale-2026-lich-su-shard-postgres, eleme-2020-giao-dich-phan-2, triggerdev-2026-nang-cap-db-56tb, inngest-2024-queue-retrospective-thang-10, atlassian-2026-opensearch-aosc, neon-2024-database-per-user, zerodha-2021-working-with-postgresql, tigerbeetle-2026-trillion-transactions, stackoverflow-2009-architecture]
 ---
 # Sharding và tách database
 
@@ -10,6 +10,7 @@ Một database quan hệ duy nhất là điểm khởi đầu của hầu hết 
 
 ## Diễn tiến theo thời gian
 - **2004 · Facebook (Meta):** shard tự nhiên ngay từ đầu: **mỗi trường đại học một database**, web server dùng chung. Về sau, ở quy mô fleet, quản lý shard thành một hệ riêng (**Shard Manager**, hàng chục triệu shard). [[meta-2025-tien-hoa-ha-tang]]
+- **2009 · Stack Overflow:** không shard, không NoSQL: kiến trúc hai tầng, một SQL Server, nâng RAM lên 48 GB khi chạm giới hạn. Theo HighScalability, đây là "điểm ngọt" của scale up (user tự giới hạn, ít media, không đồ thị xã hội), còn nhiều đường lùi (cache, denormalize, partition một phần) trước khi phải scale out. [[stackoverflow-2009-architecture]]
 - **2010 · Twitter:** MySQL đi từ một instance nhỏ → một instance lớn → nhiều cluster lớn; sau đó thay dần bằng Cassandra hoặc MySQL shard ngang (Gizzard). Việc này kéo theo nhu cầu tự sinh ID, xem [[sinh-id-phan-tan]]. [[twitter-2010-snowflake]]
 - **~2010→2026 · Etsy:** ~1.000 shard MySQL, 425 TB, 1,7 triệu req/s. ORM tự viết gán shard ngẫu nhiên và lưu ánh xạ trong **một index DB**, thành điểm hỏng chung và khiến scale ngang mất nhiều tháng. Họ chuyển sang hash vindex của Vitess, dùng SQLite cho ánh xạ cũ. [[etsy-2026-sharding-sang-vitess]]
 - **2011 · Instagram:** cân nhắc NoSQL rồi **giữ Postgres**. Hàng nghìn shard logic (mỗi cái là một schema Postgres) ánh xạ vào ít máy vật lý, nên thêm máy chỉ cần dời shard. [[instagram-2011-sharding-ids]]
@@ -73,6 +74,7 @@ Một database quan hệ duy nhất là điểm khởi đầu của hầu hết 
 9. **Chọn khoá shard theo mẫu truy vấn tự nhiên** (Tinder: vị trí với bán kính tối đa) và cân theo tải thực.
 10. **Khoá shard có thể đổi giá trị thì dời shard là việc thường ngày.** Cần thứ tự ghi theo key (partition Kafka), đọc nhất quán mạnh ở cả kho ánh xạ lẫn kho đích, và cách dựng lại từ nguồn sự thật (refeed). [[tinder-2019-geosharding-consistency]]
 11. **Chia theo trục thời gian khi truy cập dồn vào dữ liệu gần:** Zerodha 2021 tách năm tài chính cũ sang máy rẻ bằng `postgres_fdw`, gần như không đổi query.
+12. **Chưa cần shard thì đừng shard:** scale up cộng cache, denormalize vẫn đủ cho một lớp bài toán khá lớn (Stack Overflow 2009, vẫn đúng năm 2016).
 
 ## Câu hỏi mở
 - **Sharding có hợp với OLTP tranh chấp cao không?** TigerBeetle 2026 cho rằng với tranh chấp chỉ 1–10%, một cụm shard đắt vẫn thua một node Postgres, và đề xuất scale dọc phần nóng + tiering phần lạnh ([[tigerbeetle-2026-trillion-transactions]]). Các nguồn khác (Figma, Slack, GitHub) shard thành công nhưng workload ít giao dịch chéo shard. Đây là bài của nhà cung cấp và benchmark không công bố trong bài, nên chưa kết luận.

@@ -585,6 +585,38 @@ for k, add, story in [
   " Năm 2026 WarpStream mô tả cách chuyển producer từ Kafka sang không downtime: Agent làm proxy về cụm cũ, rồi cutover từng topic trong vài giây (bài nhà cung cấp) [[warpstream-2026-orbit-kafka-migration]]."),
 ]:
     name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
+# Đợt 13 (2026-10-17)
+for k, add, story in [
+ ("stack-overflow", [(2009, "1. Khởi đầu", "Hai tầng, hai web server và một SQL Server 48 GB RAM cho 16 triệu page view/tháng; scale up thay vì scale out (qua HighScalability).", "stackoverflow-2009-architecture")],
+  " Ảnh chụp sớm hơn bảy năm cho thấy lựa chọn này có từ đầu: năm 2009, với 16 triệu page view mỗi tháng, Stack Overflow chạy hai web server và một SQL Server, khi chạm giới hạn thì nâng RAM; theo Jeff Atwood, phần cứng rẻ còn lập trình viên đắt [[stackoverflow-2009-architecture]]."),
+ ("medium", [(2018, "2. Tăng trưởng", "Monolith Node.js (từ 2012) chuyển có hệ thống sang microservice: không dùng chung storage, Istio, gRPC, BBFD.", "medium-2018-microservice-architecture"),
+             (2020, "2. Tăng trưởng", "Email digest chạm trần hàng đợi SQS: tách hàng đợi, chỉ sinh cho user hoạt động, rải tải tới service gợi ý.", "medium-2020-email-digest")],
+  " Đầu 2018 Medium chuyển monolith Node.js có từ 2012 sang microservice một cách có hệ thống, với nguyên tắc mỗi loại dữ liệu chỉ một service sở hữu và một nền tảng chung lo mạng, RPC, deploy, observability [[medium-2018-microservice-architecture]]. Hai năm sau, email digest hằng ngày chạm trần hàng đợi; sửa bằng cách tách hàng đợi, bỏ việc vô ích, và rải đều tải tới service gợi ý của team khác [[medium-2020-email-digest]]."),
+ ("netflix", [(2020, "3. Quy mô lớn", "CORE: SRE trung tâm không sở hữu service, trực alert trên KPI kinh doanh, làm Incident Manager.", "netflix-2020-centralized-sre")],
+  " Về tổ chức vận hành, năm 2020 Netflix mô tả team CORE: các team tự vận hành service của mình, còn CORE canh KPI kinh doanh, chỉ huy sự cố liên team và phân tích sau sự cố [[netflix-2020-centralized-sre]]."),
+ ("mercari", [(2021, "4. Điều chỉnh", "SRE nhúng vào team sản phẩm: SLO/error budget cho service Item, Istio, chuyển monolith PHP từ GCE sang GKE (1% → 100%, xong 2/2022).", "mercari-2022-embedded-sre")],
+  " Ba năm sau, monolith PHP còn lại vẫn chạy trên GCE trong khi microservice chạy GKE; một SRE nhúng vào team chuyển nó sang GKE theo phần trăm traffic, xong 2/2022, và đưa SLO thành điều kiện release cho service Item [[mercari-2022-embedded-sre]]."),
+ ("zalando", [(2019, "3. Quy mô lớn", "Gom playbook sự cố (chuẩn bị Cyber Week); đến 2023 hơn 1.200 playbook giảm cấp được duyệt trước.", "zalando-2023-incident-playbooks")],
+  " Ở phía vận hành, từ 2019 Zalando gom playbook sự cố (thủ tục giảm cấp được chủ sở hữu kinh doanh duyệt trước) về một chỗ; đến 2023 có hơn 1.200 playbook cho 100+ team trực [[zalando-2023-incident-playbooks]]."),
+ ("booking", [(2019, "3. Quy mô lớn", "Reliability Collaboration Model: ba mức hỗ trợ giữa team reliability và team sản phẩm, Ownership Map.", "booking-2019-reliability-va-product-team")],
+  " Năm 2019, với 50.000+ server, Booking.com mô tả cách chia việc vận hành giữa team reliability và team sản phẩm theo ba mức hỗ trợ, do lãnh đạo sản phẩm chọn theo độ quan trọng; developer luôn ở trong lịch trực [[booking-2019-reliability-va-product-team]]."),
+ ("redpanda", [(2026, "3. Quy mô lớn", "Shadow link: sao chép bất đồng bộ giữ offset cho DR, active-passive (bài nhà cung cấp).", "redpanda-2026-shadow-linking"),
+               (2026, "3. Quy mô lớn", "Stretch cluster: một cụm Raft trải nhiều region (RPO = 0); probe trước/sau restart broker (bài nhà cung cấp).", "redpanda-2026-stretch-cluster")],
+  " Năm 2026 Redpanda giới thiệu hai cách chịu mất region: shadow link sao chép bất đồng bộ giữ nguyên offset [[redpanda-2026-shadow-linking]] và stretch cluster một cụm Raft trải nhiều region, kèm probe để rolling restart theo trạng thái replica thật [[redpanda-2026-stretch-cluster]]."),
+ ("quora", [(2018, "3. Quy mô lớn", "Tự động đổi convertible Reserved Instance hằng ngày; chênh dưới 0,6% so với lý tưởng, bớt 6 giờ/tuần việc tay.", "quora-2018-ec2-reserved-instances")],
+  " Về chi phí, năm 2018 Quora tự động hoá việc đổi Reserved Instance cho khớp mức dùng EC2 thật [[quora-2018-ec2-reserved-instances]]."),
+ ("uber", [(2023, "4. Điều chỉnh", "Bắt đầu đưa máy Arm (Ampere, OCI) vào đội x86: gỡ phụ thuộc vòng của công cụ build, ảnh đa kiến trúc.", "uber-2025-arm-bootstrapping"),
+           (2025, "4. Điều chỉnh", "Hơn 2.800 service Go chạy trên Arm, gần 20% dung lượng OCI; chuyển theo tier, zone, tự động bằng goal-state.", "uber-2025-arm-multi-architecture")],
+  " Cùng lúc lên cloud (từ 2/2023), Uber đưa máy Arm vào đội x86: phải gỡ phụ thuộc vòng giữa công cụ build, CI và nền tảng stateful để build được ảnh đa kiến trúc [[uber-2025-arm-bootstrapping]], rồi chuyển hơn 2.800 service theo tier và zone bằng một hệ goal-state tự revert [[uber-2025-arm-multi-architecture]]."),
+ ("twitter", [(2023, "3. Quy mô lớn", "Data Platform Cluster Operator: service tự động hoá thêm/gỡ host Hadoop qua workflow engine.", "twitter-2023-cluster-operator-hadoop")],
+  " Cũng năm 2023, SRE Data Platform thay các thao tác tay trên cụm Hadoop bằng một service điều khiển chạy qua workflow engine [[twitter-2023-cluster-operator-hadoop]]."),
+ ("gojek", [(2020, "3. Quy mô lớn", "Quy trình nâng cấp GKE mỗi quý: regional cluster, surge upgrade, PDB, luân phiên người, tự động hoá dần.", "gojek-2020-nang-cap-kubernetes-gke")],
+  " Trước đó, năm 2020, team Engineering Platform mô tả cách theo kịp nhịp nâng cấp Kubernetes mỗi quý trên GKE bằng playbook, luân phiên người và tự động hoá dần [[gojek-2020-nang-cap-kubernetes-gke]]."),
+ ("railway", [(2023, "2. Tăng trưởng", "Replica cho service: deployment instance, orchestrator trên Temporal, control plane mạng theo sự kiện (bài ra mắt tính năng).", "railway-2023-horizontal-scaling")],
+  " Ở giữa hai mốc đó, năm 2023 Railway thêm scale ngang: orchestrator riêng trên Temporal và control plane mạng đẩy endpoint mới tới proxy và DNS trong vài mili giây [[railway-2023-horizontal-scaling]]."),
+]:
+    name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
+
 for slug, (name, story, rows) in C.items():
     p = W / "companies" / f"{slug}.md"
     srcs = sorted({r[3] for r in rows}); assert all(s in src for s in srcs), slug

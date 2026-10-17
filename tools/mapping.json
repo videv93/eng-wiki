@@ -1108,6 +1108,71 @@
   "paypal-2021-incident-process": [
    "xu-ly-su-co-va-on-call",
    "su-co-va-postmortem"
+  ],
+  "quora-2018-ec2-reserved-instances": [
+   "chi-phi-ha-tang",
+   "tu-dong-hoa-van-hanh"
+  ],
+  "redpanda-2026-shadow-linking": [
+   "failover-va-replica",
+   "do-tin-cay-va-multi-region"
+  ],
+  "medium-2020-email-digest": [
+   "event-driven-va-message-queue",
+   "hot-partition-va-thundering-herd",
+   "load-shedding-va-backpressure"
+  ],
+  "stackoverflow-2009-architecture": [
+   "sharding-va-tach-database",
+   "chi-phi-ha-tang",
+   "chon-database-theo-workload"
+  ],
+  "uber-2025-arm-bootstrapping": [
+   "chi-phi-ha-tang",
+   "migration-khong-downtime"
+  ],
+  "uber-2025-arm-multi-architecture": [
+   "migration-khong-downtime",
+   "deploy-va-release-an-toan",
+   "tu-dong-hoa-van-hanh",
+   "chi-phi-ha-tang"
+  ],
+  "gojek-2020-nang-cap-kubernetes-gke": [
+   "tu-dong-hoa-van-hanh",
+   "deploy-va-release-an-toan",
+   "nen-tang-noi-bo-cho-service"
+  ],
+  "booking-2019-reliability-va-product-team": [
+   "xu-ly-su-co-va-on-call",
+   "nen-tang-noi-bo-cho-service"
+  ],
+  "medium-2018-microservice-architecture": [
+   "monolith-va-microservices",
+   "nen-tang-noi-bo-cho-service"
+  ],
+  "zalando-2023-incident-playbooks": [
+   "xu-ly-su-co-va-on-call",
+   "load-shedding-va-backpressure"
+  ],
+  "netflix-2020-centralized-sre": [
+   "xu-ly-su-co-va-on-call"
+  ],
+  "twitter-2023-cluster-operator-hadoop": [
+   "tu-dong-hoa-van-hanh"
+  ],
+  "redpanda-2026-stretch-cluster": [
+   "failover-va-replica",
+   "do-tin-cay-va-multi-region",
+   "deploy-va-release-an-toan"
+  ],
+  "railway-2023-horizontal-scaling": [
+   "nen-tang-noi-bo-cho-service",
+   "do-tin-cay-va-multi-region"
+  ],
+  "mercari-2022-embedded-sre": [
+   "xu-ly-su-co-va-on-call",
+   "nen-tang-noi-bo-cho-service",
+   "migration-khong-downtime"
   ]
  },
  "url_slug": {
@@ -1320,7 +1385,22 @@
   "https://medium.com/walmartlabs/member-transaction-history-architecture-8b6e34b87c21": "walmart-2019-member-transaction-history",
   "https://www.warpstream.com/blog/orbit-kafka-auto-migration": "warpstream-2026-orbit-kafka-migration",
   "https://medium.com/tinder-engineering/geosharded-recommendations-part-1-sharding-approach-d5d54e0ec77a": "tinder-2019-geosharding",
-  "https://medium.com/tinder-engineering/geosharded-recommendations-part-2-architecture-3396a8a7efb": "tinder-2019-geosharding-kien-truc"
+  "https://medium.com/tinder-engineering/geosharded-recommendations-part-2-architecture-3396a8a7efb": "tinder-2019-geosharding-kien-truc",
+  "https://medium.com/booking-com-infrastructure/how-reliability-and-product-teams-collaborate-at-booking-com-f6c317cc0aeb": "booking-2019-reliability-va-product-team",
+  "https://blog.gojek.io/how-we-upgrade-kubernetes-on-gke/": "gojek-2020-nang-cap-kubernetes-gke",
+  "http://highscalability.com/blog/2009/8/5/stack-overflow-architecture.html": "stackoverflow-2009-architecture",
+  "https://medium.engineering/microservice-architecture-at-medium-9c33805eb74f": "medium-2018-microservice-architecture",
+  "https://medium.engineering/scaling-email-infrastructure-for-medium-digest-254223c883b8": "medium-2020-email-digest",
+  "https://engineering.mercari.com/en/blog/entry/20220228-work-as-an-embedded-microservices-sre/": "mercari-2022-embedded-sre",
+  "https://netflixtechblog.com/keeping-customers-streaming-the-centralized-site-reliability-practice-at-netflix-205cc37aa9fb": "netflix-2020-centralized-sre",
+  "https://www.quora.com/q/quoraengineering/Automated-Infrastructure-Cost-Optimization-at-Scale-with-AWS-EC2-Reserved-Instances": "quora-2018-ec2-reserved-instances",
+  "https://blog.railway.com/p/launch-week-01-horizontal-scaling": "railway-2023-horizontal-scaling",
+  "https://www.redpanda.com/blog/shadow-linking-disaster-recovery-replication-made-easy": "redpanda-2026-shadow-linking",
+  "https://www.redpanda.com/blog/multi-region-high-availability-kafka-stretch-clusters": "redpanda-2026-stretch-cluster",
+  "https://blog.x.com/engineering/en_us/topics/infrastructure/2023/the-data-platform-cluster-operator-service-for-hadoop-cluster-management": "twitter-2023-cluster-operator-hadoop",
+  "https://www.uber.com/us/en/blog/adopting-arm-at-scale-transitioning-to-a-multi-architecture-environment/": "uber-2025-arm-multi-architecture",
+  "https://engineering.zalando.com/posts/2023/01/how-we-manage-our-1200-incident-playbooks.html": "zalando-2023-incident-playbooks",
+  "https://www.uber.com/us/en/blog/adopting-arm-at-scale-bootstrapping-infrastructure/": "uber-2025-arm-bootstrapping"
  },
  "skipped": {
   "https://engineering.zalando.com/posts/2016/07/scaling-our-tech-organization-and-architecture.html": "chỉ là link video talk, không có nội dung",
@@ -1335,6 +1415,7 @@
   "https://building.nubank.com.br/distributing-the-data-team-to-boost-innovation-reliably/": "tổ chức và governance của data team, lệch chủ đề",
   "https://building.nubank.com.br/how-we-deal-with-incidents/": "quy trình xử lý sự cố (process), không có kiến trúc",
   "https://technology.doximity.com/articles/modularizing-rails-monoliths-one-bite-at-a-time": "Chỉ là trang giới thiệu talk Rocky Mountain Ruby 2023 (video) + podcast, không có nội dung bài viết",
-  "https://www.infoq.com/presentations/quora-analytics": "video talk trên InfoQ, không phải bài blog"
+  "https://www.infoq.com/presentations/quora-analytics": "video talk trên InfoQ, không phải bài blog",
+  "https://yahooeng.tumblr.com/post/68823943185/nodejs-high-availability": "Bài hướng dẫn dùng thư viện npm (monitr/process-watcher), quá mỏng về tiến hoá hệ thống"
  }
 }

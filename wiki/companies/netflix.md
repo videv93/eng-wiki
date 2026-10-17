@@ -1,13 +1,13 @@
 ---
 type: "company"
 name: "Netflix"
-years: "2011–2018"
-sources: 3
+years: "2011–2020"
+sources: 4
 ---
 # Netflix
 
 ## Mạch tiến hoá
-Sự cố hỏng DB năm 2008 dẫn tới 7 năm lên AWS theo hướng cloud-native [[netflix-2016-cloud-migration]]. Bài kiểm tra lớn đầu tiên là sự cố AWS US-East năm 2011: kiến trúc stateless, nhiều zone, fallback chịu được, nhưng rút khỏi zone phải làm tay. Từ đây xuất hiện ý tưởng Chaos Gorilla và hướng đa region [[netflix-2011-bai-hoc-aws-outage]]. Đa region lại nhân ba dữ liệu cache, nên EVCache chuyển một phần từ RAM sang SSD [[netflix-2018-evcache-ram-sang-ssd]].
+Sự cố hỏng DB năm 2008 dẫn tới 7 năm lên AWS theo hướng cloud-native [[netflix-2016-cloud-migration]]. Bài kiểm tra lớn đầu tiên là sự cố AWS US-East năm 2011: kiến trúc stateless, nhiều zone, fallback chịu được, nhưng rút khỏi zone phải làm tay. Từ đây xuất hiện ý tưởng Chaos Gorilla và hướng đa region [[netflix-2011-bai-hoc-aws-outage]]. Đa region lại nhân ba dữ liệu cache, nên EVCache chuyển một phần từ RAM sang SSD [[netflix-2018-evcache-ram-sang-ssd]]. Về tổ chức vận hành, năm 2020 Netflix mô tả team CORE: các team tự vận hành service của mình, còn CORE canh KPI kinh doanh, chỉ huy sự cố liên team và phân tích sau sự cố [[netflix-2020-centralized-sre]].
 
 ## Timeline
 Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
@@ -19,6 +19,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 | 2015 | 3. Quy mô lớn | Mọi service phục vụ khách hàng đã trên cloud; còn billing và dữ liệu cá nhân. | [[netflix-2016-cloud-migration]] |
 | 2016 | 3. Quy mô lớn | 1/2016: tắt data center cuối cùng của streaming; mở thêm 130 quốc gia; gần bốn số 9. | [[netflix-2016-cloud-migration]] |
 | 2018 | 3. Quy mô lớn | EVCache (hàng PB, 3 region) chuyển một phần từ RAM sang SSD: Moneta (RocksDB) rồi memcached extstore. | [[netflix-2018-evcache-ram-sang-ssd]] |
+| 2020 | 3. Quy mô lớn | CORE: SRE trung tâm không sở hữu service, trực alert trên KPI kinh doanh, làm Incident Manager. | [[netflix-2020-centralized-sre]] |
 
 ## Concept liên quan
 - [[cache-va-invalidation]]
@@ -30,3 +31,4 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[nen-tang-noi-bo-cho-service]]
 - [[su-co-va-postmortem]]
 - [[tu-dong-hoa-van-hanh]]
+- [[xu-ly-su-co-va-on-call]]

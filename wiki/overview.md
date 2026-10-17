@@ -4,7 +4,7 @@ name: Lộ trình từ đơn giản đến phức tạp
 ---
 # Lộ trình: hệ thống tiến hoá từ đơn giản đến phức tạp
 
-Tổng hợp từ 234 nguồn (đã đọc toàn văn) của 82 công ty, 1999–2026. Các giai đoạn dưới đây không phải đường bắt buộc: nhiều công ty dừng lại, đi tắt hoặc quay ngược.
+Tổng hợp từ 249 nguồn (đã đọc toàn văn) của 82 công ty, 1999–2026. Các giai đoạn dưới đây không phải đường bắt buộc: nhiều công ty dừng lại, đi tắt hoặc quay ngược.
 
 ## Giai đoạn 1: Khởi đầu đơn giản
 Một app, một database quan hệ, công nghệ quen thuộc. Mục tiêu là đội nhỏ vận hành được.
@@ -13,6 +13,8 @@ Một app, một database quan hệ, công nghệ quen thuộc. Mục tiêu là 
 - Discord 2015: MongoDB một replica set, chọn cố ý để ra sản phẩm trong 2 tháng, kèm đường thoát. [[discord-2017-billions-messages]]
 - Grab 2012: Rails + RDS MySQL trên AWS; dưới 10 kỹ sư vận hành nhờ managed service. [[grab-2017-aws]]
 - Facebook 2004: LAMP, mỗi trường đại học một DB; rồi Memcache, TAO, data center riêng. [[meta-2025-tien-hoa-ha-tang]]
+- Stack Overflow 2009: hai web server và một SQL Server, khi chạm giới hạn thì nâng RAM; "phần cứng rẻ, lập trình viên đắt". [[stackoverflow-2009-architecture]]
+- Medium 2012: một monolith Node.js, module hoá theo loại dữ liệu nên 2018 bóc ra service khá dễ. [[medium-2018-microservice-architecture]]
 - GitHub, Slack, Uber đều bắt đầu bằng một monolith + một DB quan hệ. [[github-2021-partitioning-mysql]] [[slack-2020-vitess]] [[uber-2015-soa]]
 
 **Thứ vỡ đầu tiên:** lượng ghi lên một DB và ID không còn duy nhất khi phân tán, xem [[sinh-id-phan-tan]].
@@ -73,10 +75,12 @@ Một app, một database quan hệ, công nghệ quen thuộc. Mục tiêu là 
 16. **Năng lực dự phòng phải nằm sẵn, không đợi scale:** Yelp từng "làm chảy" region khoẻ khi failover nên mọi service luôn chạy đủ container cho 2 lần traffic; Atlassian coi headroom theo broker nóng nhất là tính năng độ tin cậy; Redpanda chừa sẵn dung lượng đĩa thu hồi được. Scale lúc khẩn cấp vừa chậm vừa có thể hỏng. [[yelp-2021-failover-strategy]] [[atlassian-2026-streamhub-kinesis-sang-kafka]] [[redpanda-2025-su-co-gcp]]
 17. **Các bên cùng thao tác trên một hệ va vào nhau:** hai operator cùng rút máy, hoặc operator làm việc khác giữa lúc automation rolling reboot, làm Kafka thiếu replica (Twitter 2023, sửa bằng một trọng tài chung); Yelp tắt self-healing khi migrate Kafka; Karpenter evict pod lúc Flink đang tự rescale (Zalando); công cụ deploy lấy khoá hạ tầng để không va với autoscaler (Dream11 2022). An toàn đến từ một nơi biết mọi thao tác đang diễn ra, không từ kỷ luật của từng bên. [[twitter-2023-constraint-management]] [[yelp-2022-kafka-on-paasta-phan-2]] [[zalando-2026-chuyen-sang-flink]] [[dream11-2022-oneclick-blue-green]]
 18. **Trao quyền cho team, giữ guardrail ở nền tảng:** Monzo cho deploy chỉ với một review nhưng pipeline chặn thao tác sai và phát sẵn metric, alert (2022), và để mỗi team tự trực trên nền tảng định tuyến alert chung (2021); Tinder để mỗi team dựng gateway riêng bằng cấu hình trên một framework chung giữ session và auth (2022). Khi số team tăng, phần chung chuyển từ người duyệt sang công cụ. [[monzo-2022-deploy-100-lan-ngay]] [[monzo-2022-scaling-on-call]] [[tinder-2022-api-gateway]]
+19. **Đội reliability đứng ở đâu thay đổi theo tổ chức, nhưng team sở hữu vẫn trực:** Netflix có team trung tâm không sở hữu service, canh KPI kinh doanh và chỉ huy sự cố (2020); Mercari nhúng SRE vào từng team sản phẩm (2021–2022); Booking chia việc theo ba mức hỗ trợ do lãnh đạo sản phẩm chọn theo độ quan trọng, nhưng developer luôn giữ pager (2019). [[netflix-2020-centralized-sre]] [[mercari-2022-embedded-sre]] [[booking-2019-reliability-va-product-team]]
+20. **Đổi nền tảng chạy là migration xuyên mọi tầng:** đưa máy Arm vào đội x86 buộc Uber gỡ phụ thuộc vòng giữa công cụ build, CI và nền tảng stateful, rồi chuyển theo tier và zone (2023–2025); chuyển monolith PHP từ VM sang Kubernetes vấp quota của load balancer cloud (Mercari 2022). Điều kiện chung: một artifact chạy được ở cả hai nơi để chuyển dần theo phần trăm. [[uber-2025-arm-bootstrapping]] [[uber-2025-arm-multi-architecture]] [[mercari-2022-embedded-sre]]
 
 ## Các phản ví dụ nên đọc sớm
 - LinkedIn: monolith API 400+ kỹ sư, cô lập lỗi bằng nhiều cụm chứ không bằng microservices. [[linkedin-2017-multi-cluster-monolith]]
-- Stack Overflow: monolith, 209 triệu request/ngày, thực tế chỉ cần 1 web server, nhưng mọi thứ đều dư thừa. [[stackoverflow-2016-architecture]]
+- Stack Overflow: monolith, 209 triệu request/ngày, thực tế chỉ cần 1 web server, nhưng mọi thứ đều dư thừa. [[stackoverflow-2016-architecture]] Lựa chọn scale up có từ 2009. [[stackoverflow-2009-architecture]]
 - WhatsApp: một máy 2,28 triệu kết nối. [[whatsapp-2012-2-trieu-ket-noi]]
 - Zerodha: một cặp master-replica Postgres chứa hàng tỷ dòng trong nhiều năm; tới gần 20 TB mới shard, và shard theo năm tài chính bằng `postgres_fdw` trong dưới hai giờ. [[zerodha-2021-working-with-postgresql]]
 - TigerBeetle (nhà cung cấp): lập luận rằng với OLTP có tranh chấp, scale dọc phần nóng thắng sharding. [[tigerbeetle-2026-trillion-transactions]]
@@ -104,8 +108,11 @@ Một app, một database quan hệ, công nghệ quen thuộc. Mục tiêu là 
 20. Failover của một cụm (tổng hợp ở [[failover-va-replica]]): [[meta-2014-mysql-gtid]] (GTID làm promote tự động được) → [[gocardless-2017-incident-postgres]] (automation không promote) → [[vitess-2022-vtorc]] (orchestrator dùng shard lock) → [[upstash-2026-redis-khi-mat-az]] (từ chối promote bản thiếu) → [[vitess-2026-emergency-reparent]] (không chờ bản không thể thắng, split-brain do người chọn)
 21. Cache khi hỏng (tổng hợp ở [[cache-va-invalidation]]): [[railway-2026-su-co-cache-du-lieu-user]] (cache nhầm, lộ dữ liệu giữa user) → [[cloudflare-2026-dnssec-de-tld]] (serve stale cứu khi nguồn lỗi) → [[zerodha-2021-working-with-postgresql]] (Postgres làm hot cache, xoá mỗi đêm)
 22. Bỏ hay giữ failover chéo region: [[capitalone-2021-dynamodb-resiliency]] (đổi sang active-active để khỏi failover) ↔ [[render-2024-ha-postgresql]] (giữ single-primary, failover nhanh và chạy thường xuyên)
-23. Quy trình xử lý sự cố khi tổ chức lớn lên (tổng hợp ở [[xu-ly-su-co-va-on-call]]): [[booking-2017-incidents-day-after]] (escalations are cheap) → [[shopify-2018-chatops-incident]] (IMOC, ChatOps) → [[linkedin-2018-project-star-on-call]] (lịch trực tự động) → [[monzo-2022-scaling-on-call]] (team tự trực) → [[dropbox-2021-incident-management]] (ngân sách 21 phút, tự khai báo SEV, luật 20 phút) → [[upstash-2026-uptime-monitoring]] (giám sát từ phía khách, định nghĩa "xong")
+23. Quy trình xử lý sự cố khi tổ chức lớn lên (tổng hợp ở [[xu-ly-su-co-va-on-call]]): [[booking-2017-incidents-day-after]] (escalations are cheap) → [[shopify-2018-chatops-incident]] (IMOC, ChatOps) → [[linkedin-2018-project-star-on-call]] (lịch trực tự động) → [[monzo-2022-scaling-on-call]] (team tự trực) → [[dropbox-2021-incident-management]] (ngân sách 21 phút, tự khai báo SEV, luật 20 phút) → [[upstash-2026-uptime-monitoring]] (giám sát từ phía khách, định nghĩa "xong"); đọc thêm ba mô hình đặt SRE: [[booking-2019-reliability-va-product-team]] (mức hỗ trợ) ↔ [[netflix-2020-centralized-sre]] (trung tâm) ↔ [[mercari-2022-embedded-sre]] (nhúng), và [[zalando-2023-incident-playbooks]] (playbook giảm cấp duyệt trước)
 24. Fan-out khi ghi hay khi đọc: [[soundcloud-2014-roshi]] (fan-in on read, dữ liệu vừa RAM) ↔ [[pinterest-2018-kien-truc-feed]]
 25. Chuyển hệ có trạng thái gắn với nơi chạy: [[coinbase-2026-temporal-cloud]] (workflow Temporal: drain and switch hoặc dual workers) ↔ [[line-2026-flava-dbaas]] (database: dump, replication hay CDC)
-26. Tải do chính hệ thống tạo ra: [[canva-2026-session-revocations]] (mỗi lần deploy hàng trăm pod cùng nạp cache từ MySQL) ↔ [[gitlab-2019-tyranny-of-the-clock]] (job định kỳ cùng chạy đầu phút)
+26. Tải do chính hệ thống tạo ra: [[canva-2026-session-revocations]] (mỗi lần deploy hàng trăm pod cùng nạp cache từ MySQL) ↔ [[gitlab-2019-tyranny-of-the-clock]] (job định kỳ cùng chạy đầu phút) ↔ [[medium-2020-email-digest]] (bỏ việc vô ích làm tải dồn cụm mỗi 10 phút)
 27. Migration bằng proxy ở giữa: [[warpstream-2026-orbit-kafka-migration]] (producer trỏ sang hệ mới trước, cutover từng topic) ↔ [[coinbase-2026-temporal-cloud]] (drain and switch)
+28. Đổi kiến trúc CPU cho hàng nghìn service: [[uber-2025-arm-bootstrapping]] (gỡ phụ thuộc vòng, ảnh đa kiến trúc) → [[uber-2025-arm-multi-architecture]] (chuyển theo tier, zone, goal-state)
+29. Sao chép giữa region cho streaming: [[redpanda-2026-shadow-linking]] (bất đồng bộ, giữ offset) ↔ [[redpanda-2026-stretch-cluster]] (một cụm Raft, RPO = 0)
+30. Một công ty qua hai mốc: [[stackoverflow-2009-architecture]] → [[stackoverflow-2016-architecture]] (scale up suốt 7 năm); [[medium-2018-microservice-architecture]] → [[medium-2020-email-digest]] (tách service, rồi phụ thuộc vào service của team khác)
