@@ -1,7 +1,7 @@
 ---
 type: concept
 name: Tự động hoá vận hành và auto-remediation
-sources: [netflix-2011-bai-hoc-aws-outage, meta-2014-mysql-gtid, riotgames-2015-chat-phan-2-servers, twilio-2017-ratequeue, gocardless-2017-incident-postgres, openai-2018-kubernetes-2500-node, gocardless-2020-su-co-vault-tls, monzo-2020-autoscaling, openai-2021-kubernetes-7500-node, yelp-2021-kafka-on-paasta-phan-1, yelp-2022-kafka-on-paasta-phan-2, flyio-2022-fly-postgres, zalando-2026-chuyen-sang-flink, upstash-2026-redis-khi-mat-az, stripe-2026-tu-sua-fleet-database, quora-2013-distributed-cron, yelp-2020-cassandra-kubernetes-operator, pinterest-2021-ads-streaming-ha, yelp-2021-failover-strategy, twilio-2011-ha-cloud, dream11-2021-scale-in-scale-out, vitess-2022-vtorc, zalando-2024-autoscale-elasticsearch, allegro-2024-circuit-breaker, vitess-2026-emergency-reparent, trivago-2026-keda-kafka-sinks]
+sources: [netflix-2011-bai-hoc-aws-outage, meta-2014-mysql-gtid, riotgames-2015-chat-phan-2-servers, twilio-2017-ratequeue, gocardless-2017-incident-postgres, openai-2018-kubernetes-2500-node, gocardless-2020-su-co-vault-tls, monzo-2020-autoscaling, openai-2021-kubernetes-7500-node, yelp-2021-kafka-on-paasta-phan-1, yelp-2022-kafka-on-paasta-phan-2, flyio-2022-fly-postgres, zalando-2026-chuyen-sang-flink, upstash-2026-redis-khi-mat-az, stripe-2026-tu-sua-fleet-database, quora-2013-distributed-cron, yelp-2020-cassandra-kubernetes-operator, pinterest-2021-ads-streaming-ha, yelp-2021-failover-strategy, twilio-2011-ha-cloud, dream11-2021-scale-in-scale-out, vitess-2022-vtorc, zalando-2024-autoscale-elasticsearch, allegro-2024-circuit-breaker, vitess-2026-emergency-reparent, trivago-2026-keda-kafka-sinks, dropbox-2021-incident-management, twitter-2023-constraint-management, line-2026-flava-dbaas]
 ---
 # Tự động hoá vận hành và auto-remediation
 
@@ -29,8 +29,10 @@ Khác với [[do-tin-cay-va-multi-region]] (kiến trúc dự phòng) và [[depl
 - **2021 · Pinterest:** Health Monitor đo QPS vào và độ trễ event của hai pipeline hot-hot, Ads Server tự chọn pipeline khoẻ; bản đầu lật qua lật lại mỗi khoảng 2 phút nên thêm **grace period** (phải khoẻ liên tục khoảng 10 phút mới chuyển về). [[pinterest-2021-ads-streaming-ha]]
 - **2021 · Yelp:** "autotuned defaults": công cụ tự sinh CPU/RAM tối ưu sao cho mỗi container dùng khoảng 50% (đủ chịu failover 2x), tự nâng RAM trong hai giờ sau OOM; chạy opt-in vài tuần rồi mới thành mặc định. [[yelp-2021-failover-strategy]]
 - **2021 · Dream11:** traffic dồn theo trận đấu nhanh hơn autoscaling: dự báo concurrency theo giờ (XGBoost), game day hiệu năng theo dự báo, Scaler scale chủ động theo bậc trước/trong/sau trận; theo Dream11 chi phí hạ tầng giảm 50%. [[dream11-2021-scale-in-scale-out]]
+- **2021 · Dropbox:** người trực từng phải tự quyết "có đủ mức SEV không", mất vài phút và có lần bỏ sót; DropSEV **tự khai báo SEV availability** từ mức ảnh hưởng đo được. Cấu hình PagerDuty của từng team được dịch vụ nội bộ kiểm tra tự động, không ngoại lệ. [[dropbox-2021-incident-management]]
 - **2022 · Fly.io:** Postgres HA "tự động" (Stolon + Consul) đem theo một phụ thuộc mới; Consul thành gót chân Achilles nên thay proxy bằng HAProxy hỏi thẳng từng node vai trò của nó mỗi 2 giây; supervisor `flypg` thử phục hồi process lỗi trước khi để VM bị lập lịch lại. [[flyio-2022-fly-postgres]]
 - **2022 · Vitess:** VTOrc dùng shard lock trên topology server để nhiều instance failover không giẫm nhau. [[vitess-2022-vtorc]]
+- **2023 · Twitter:** under-replication Kafka do người và automation cùng thao tác trên một cụm; dựng **dịch vụ quản lý ràng buộc** làm trọng tài cuối cùng cho drain/reboot/restart: giới hạn số máy và tần suất mỗi cụm, một thao tác mỗi máy, query kiểm tra under-replication, moratorium; **trong sự cố lớn thì thao tác tự động không chạy** trừ khi `--force` kèm lý do. [[twitter-2023-constraint-management]]
 - **2024 · Zalando:** es-operator scale Elasticsearch theo lịch bị kẹt: vòng retry drain node không phản ứng với huỷ, và bị ngắt giữa chừng thì không dọn danh sách loại trừ, để lại node "zombie"; zone awareness chặn dời shard khỏi node cuối của một AZ. Sửa gốc khó vì operator có thể crash giữa chừng. [[zalando-2024-autoscale-elasticsearch]]
 - **2024 · Allegro:** circuit breaker (Resilience4j) cho từng phương thức thanh toán, nuôi bằng event thành công/thất bại qua broker, tự ẩn phương thức hỏng trên frontend thay cho tắt tay bằng cấu hình; lượng traffic thử ở HALF_OPEN theo độ phổ biến. [[allegro-2024-circuit-breaker]]
 - **2025→2026 · Zalando:** **Karpenter evict pod** trong lúc Flink đang tự rescale; phải chặn bằng annotation hoặc PodDisruptionBudget. [[zalando-2026-chuyen-sang-flink]]
@@ -38,6 +40,7 @@ Khác với [[do-tin-cay-va-multi-region]] (kiến trúc dự phòng) và [[depl
 - **2026 · Stripe:** tự sửa fleet khoảng 2.000 shard MongoDB. V1 là plugin chạy theo thứ tự ưu tiên cố định: phụ thuộc ngầm tạo vòng, nhiều lỗi cùng lúc thì kẹt, huỷ giữa chừng để lại trạng thái lạ. V2 coi sửa chữa là **tìm đường trên đồ thị trạng thái** với bất biến an toàn (BFS, rồi Dijkstra để sửa một phần khi không về được trạng thái khoẻ), mô phỏng bằng chính code workflow Temporal. Gọi người giảm 30%. [[stripe-2026-tu-sua-fleet-database]]
 - **2026 · Vitess:** failover tự động của VTOrc không bao giờ tự chọn bên khi split-brain; chỉ thất bại kèm bằng chứng để người quyết. [[vitess-2026-emergency-reparent]]
 - **2026 · trivago:** autoscale theo **việc đang chờ** (consumer lag) thay vì CPU/RAM; mất metric 6 lần liên tiếp thì **fallback giữ 1 replica**; cooldown 300 giây chống dao động; rollout một sink → một region → một tuần → tất cả, mỗi bước so tín hiệu KEDA với metric sẵn có. [[trivago-2026-keda-kafka-sinks]]
+- **2026 · LINE (LY Corp):** DBaaS Flava theo operator pattern: API server nhận khai báo, manager reconcile CustomResource, agent trên VM chạy lệnh cục bộ; sự cố tra được từ spec/status. [[line-2026-flava-dbaas]]
 
 ## Các lựa chọn và đánh đổi
 | Kiểu tự động hoá | Ví dụ | Được | Rủi ro |
@@ -64,10 +67,12 @@ Khác với [[do-tin-cay-va-multi-region]] (kiến trúc dự phòng) và [[depl
 9. **Chuyển tự động cần độ trễ khi quay lại** (hysteresis): phải khoẻ liên tục một khoảng mới chuyển về, không thì lật qua lật lại (Pinterest 2021).
 10. **Mặc định tự động đi từ gợi ý sang mặc định sau khi đo**, giá trị đặt tay luôn thắng (Yelp 2021 autotune, Monzo 2020 VPA).
 11. Tự động hoá thêm phụ thuộc mới (kho đồng thuận, Cruise Control); đưa nó ra khỏi đường đi nóng và cấp dư cho nó (Fly.io, Yelp).
+12. **Một điểm cấp phép chung cho mọi thao tác nguy hiểm trên cụm**, cả người lẫn automation, biết thao tác nào đang diễn ra và còn bao nhiêu vùng đệm; kỷ luật của từng bên không đủ (Twitter 2023).
+13. **Tự động hoá cả bước kích hoạt quy trình**, không chỉ bước sửa: tự khai báo sự cố từ mức ảnh hưởng đo được bớt vài phút và tránh bỏ sót (Dropbox 2021).
 
 ## Câu hỏi mở
 - Bao nhiêu phần trăm sự cố nên để máy tự sửa, bao nhiêu nên gọi người? Stripe giảm 30% số lần gọi, nhưng chưa nguồn nào nêu tiêu chí dừng tự động hoá.
-- Tự động hoá trong lúc sự cố có thể khuếch đại (OpenAI 2018, Neon 2026 có vòng tự khuếch đại ở control plane [[neon-2026-cai-thien-do-tin-cay]]): cơ chế "đóng băng automation" khi tín hiệu bất thường diện rộng được thiết kế thế nào? Chưa có nguồn mô tả.
+- Tự động hoá trong lúc sự cố có thể khuếch đại (OpenAI 2018, Neon 2026 có vòng tự khuếch đại ở control plane [[neon-2026-cai-thien-do-tin-cay]]): cơ chế "đóng băng automation" khi tín hiệu bất thường diện rộng được thiết kế thế nào? Twitter 2023 trả lời một phần: khi đang có sự cố ảnh hưởng site thì thao tác tự động bị chặn, người muốn chạy phải `--force` kèm lý do, và chủ cụm đặt được moratorium ([[twitter-2023-constraint-management]]). Còn thiếu: tự phát hiện "bất thường diện rộng" để đóng băng mà không cần người tuyên bố sự cố.
 - Mất kỹ năng tay khi automation chạy tốt (GoCardless): các công ty khác giữ kỹ năng bằng cách nào ngoài game day?
 - Liên hệ: [[do-tin-cay-va-multi-region]] (failover là một phần của kiến trúc dự phòng), [[su-co-va-postmortem]] (automation như bộ khuếch đại), [[nen-tang-noi-bo-cho-service]] (operator và autoscaling là việc của nền tảng), [[deploy-va-release-an-toan]] (rollback tự động).
 - Liên hệ: [[failover-va-replica]] (promote replica tự động: luật chọn bản, khi nào từ chối promote).

@@ -1,7 +1,7 @@
 ---
 type: concept
 name: Giao dịch phân tán và nhất quán xuyên service
-sources: [wix-2015-mysql-thay-nosql, eleme-2020-giao-dich-phan-6, ebay-2019-grit-giao-dich-phan-tan, mercari-2019-giao-dich-thanh-toan, notion-2021-shard-postgres, figma-2024-horizontal-sharding, triggerdev-2024-xmin-horizon-vacuum, shopify-2026-redis-sang-mysql, riotgames-2015-chat-phan-3-persistence, wix-2020-6-event-driven-patterns-phan-2, deno-2023-deno-kv-internals]
+sources: [wix-2015-mysql-thay-nosql, eleme-2020-giao-dich-phan-6, ebay-2019-grit-giao-dich-phan-tan, mercari-2019-giao-dich-thanh-toan, notion-2021-shard-postgres, figma-2024-horizontal-sharding, triggerdev-2024-xmin-horizon-vacuum, shopify-2026-redis-sang-mysql, riotgames-2015-chat-phan-3-persistence, wix-2020-6-event-driven-patterns-phan-2, deno-2023-deno-kv-internals, walmart-2019-bcdr-microservices]
 ---
 # Giao dịch phân tán và nhất quán xuyên service
 
@@ -30,6 +30,7 @@ Với một DB quan hệ, `BEGIN … COMMIT` lo hết. Khi dữ liệu bị chia
   - fault injection bắt buộc cho mọi luồng.
 
   Không dùng XA/2PC vì lo ngại hiệu năng, khả dụng và không áp dụng được cho bên ngoài. [[mercari-2019-giao-dich-thanh-toan]]
+- **2019 · Walmart:** DR cho microservice gặp đúng định lý BAC: không thể vừa availability vừa consistency khi backup cả hệ; chọn về **trạng thái nhất quán gần nhất** bằng Entity Mutation Log + phát lại + consumer idempotent, chấp nhận mất một ít dữ liệu. [[walmart-2019-bcdr-microservices]]
 - **2020→2021 · Notion:** shard theo workspace và đưa **mọi bảng nối tới `block`** vào cùng shard, chính để xoá block và cập nhật comment vẫn nằm trong một transaction. [[notion-2021-shard-postgres]]
 - **2020 · Wix:** trong luồng Payments → Checkout → Delivery/Inventory, Checkout phát trùng là giao hai lần; họ dùng **Kafka transaction** gói event mới cùng offset vừa đọc và idempotent producer ở đầu luồng, để cặp consume-produce exactly-once. Chỉ phủ phần nằm trong Kafka. [[wix-2020-6-event-driven-patterns-phan-2]]
 - **2022→2024 · Figma:** sharding tự xây **cố ý không hỗ trợ transaction nguyên tử xuyên shard**. Bảng cùng khoá shard được gom thành "colo" để vẫn join và transaction được bên trong. Transaction xuyên shard cho nghiệp vụ sống còn vẫn là việc còn lại. [[figma-2024-horizontal-sharding]]

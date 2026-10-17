@@ -1,19 +1,19 @@
 # Handoff — Engineering Blog Wiki
 
-Cập nhật: 2026-10-17 (sau đợt 10). Đọc file này + `CLAUDE.md` (schema, quy trình) trước khi làm tiếp. Lịch sử chi tiết ở `wiki/log.md`.
+Cập nhật: 2026-10-17 (sau đợt 11). Đọc file này + `CLAUDE.md` (schema, quy trình) trước khi làm tiếp. Lịch sử chi tiết ở `wiki/log.md`.
 
 ## 1. Hiện trạng
 
 | | Số lượng |
 |---|---|
-| Sources (`wiki/sources/`) | 206, đều đã đọc toàn văn |
-| Companies (`wiki/companies/`) | 80 |
+| Sources (`wiki/sources/`) | 221, đều đã đọc toàn văn |
+| Companies (`wiki/companies/`) | 81 |
 | Concepts (`wiki/concepts/`) | 20 |
-| Tổng trang (gồm index/overview) | 307; lint sạch: 0 link hỏng, 0 mồ côi; `check_sync.py` OK |
+| Tổng trang (gồm index/overview) | 323; lint sạch: 0 link hỏng, 0 mồ côi; `check_sync.py` OK |
 
 **Nguồn bài:** `engineering_blog_timeline.xlsx`.
 - Sheet "Bài chọn lọc" (29 bài): đã ingest hết.
-- Sheet "Roadmap đọc" (930 bài): đã ingest 163 bài (đợt 7: 15, đợt 8: 14, đợt 9: 11, đợt 10: 14), đã bỏ 6 (lý do trong `tools/mapping.json` → `skipped`; `skipped` còn có Riot phần 1, vốn ngoài sheet). Bỏ qua mà chưa ghi vào `skipped` vì không tải được: DoorDash caching, Instacart item availability, Booking.com parallel replication (xem mục 4). Thêm 14 bài là phần tiếp của series không có trong sheet (SoundCloud, Tinder, Ele.me, Alibaba, Inngest, Riot Games, Yelp, Wix 2020 phần 2).
+- Sheet "Roadmap đọc" (930 bài): đã ingest 178 bài (đợt 7: 15, đợt 8: 14, đợt 9: 11, đợt 10: 14, đợt 11: 15), đã bỏ 6 (lý do trong `tools/mapping.json` → `skipped`; `skipped` còn có Riot phần 1, vốn ngoài sheet). Bỏ qua mà chưa ghi vào `skipped` vì không tải được: DoorDash caching, Instacart item availability, Booking.com parallel replication (xem mục 4). Thêm 14 bài là phần tiếp của series không có trong sheet (SoundCloud, Tinder, Ele.me, Alibaba, Inngest, Riot Games, Yelp, Wix 2020 phần 2).
 
 **Concepts (20)** (mới nhất: `failover-va-replica`, tách từ do-tin-cay-va-multi-region; trước đó `tu-dong-hoa-van-hanh`, `event-driven-va-message-queue`):
 sharding-va-tach-database, chon-database-theo-workload, migration-khong-downtime, monolith-va-microservices, nen-tang-noi-bo-cho-service, hot-partition-va-thundering-herd, do-tin-cay-va-multi-region, deploy-va-release-an-toan, chi-phi-ha-tang, scale-doc-truoc, doi-ngon-ngu-va-runtime, realtime-va-fan-out, sinh-id-phan-tan, cache-va-invalidation, su-co-va-postmortem, giao-dich-phan-tan, load-shedding-va-backpressure, event-driven-va-message-queue, tu-dong-hoa-van-hanh, failover-va-replica.
@@ -26,7 +26,7 @@ cd ~/Downloads/eng-wiki
 #   python3 -m venv .venv && .venv/bin/pip install -q trafilatura openpyxl
 
 # Sau khi viết/sửa trang:
-python3 tools/build_companies.py   # sinh lại 80 trang company
+python3 tools/build_companies.py   # sinh lại 81 trang company
 python3 tools/build_index.py       # sinh index.md + lint wikilink/mồ côi
 python3 tools/check_sync.py --fix-mapping   # đồng bộ source↔concept, raw, company; ghi concepts vào mapping.json
 ```
@@ -46,7 +46,7 @@ python3 tools/check_sync.py --fix-mapping   # đồng bộ source↔concept, raw
 
 ### Cấu trúc `build_companies.py` (đã thành nhiều lớp qua các đợt)
 - `C` (dict gốc), `ADD`, `STORY`, `NEWCO`, `MORE`, rồi các block `# Đợt 3/4/5/6/7/8/9 …` gồm `C.update({...})` (công ty mới) và vòng `for k, add, story in [...]` (thêm mốc + nối thêm câu vào story của công ty cũ).
-- Các block đợt hiện có: 3 → 10.
+- Các block đợt hiện có: 3 → 11.
 - **Thêm đợt mới:** chèn một block tương tự **ngay trước dòng `for slug, (name, story, rows) in C.items():`**.
 - Mỗi row: `(năm_sắp_xếp, "giai đoạn", "mô tả", "source-slug")`; rows tự sắp theo năm. Nhãn hiển thị đặc biệt cho năm (không rõ năm, ước lượng) thì ghi vào `LABEL`.
 - **Assert hay gặp:** story có `[[source]]` mà rows không có source đó (đã gặp với Vitess) → thêm một row cho source đó.
@@ -54,7 +54,7 @@ python3 tools/check_sync.py --fix-mapping   # đồng bộ source↔concept, raw
 ## 3. Quy ước đã thống nhất (bổ sung cho CLAUDE.md)
 
 - **Site chặn crawler** (Medium, Quora, blog.x.com, Coinbase): đọc qua Claude in Chrome rồi viết ghi chú bằng lời của wiki.
-  - Source page ghi `fulltext: false` + `read_via: browser`; `raw/<slug>.md` chỉ là placeholder. **Không chép nguyên văn bài vào raw/.** Hiện có 23 source như vậy (đợt 8: Instacart 2020, Quora 2013 cron; đợt 9: Medium 2015, Achievers 2022).
+  - Source page ghi `fulltext: false` + `read_via: browser`; `raw/<slug>.md` chỉ là placeholder. **Không chép nguyên văn bài vào raw/.** Hiện có 24 source như vậy (đợt 8: Instacart 2020, Quora 2013 cron; đợt 9: Medium 2015, Achievers 2022; đợt 11: Coinbase 2026 Temporal).
   - Nếu trình duyệt không dùng được: thử Wayback bằng trafilatura (`web.archive.org/web/<năm>id_/<url>`, hoặc `fetch_urls.py`). Lấy được thì ghi `fulltext: true` như bài crawl thường, kèm `year_note` nói là lấy từ Wayback (đã làm với Reddit, Zomato, OpenAI K8s, Twilio 2017).
   - Claude in Chrome: lần đầu gọi `get_page_text` ngay sau `navigate` có thể báo "unparseable URL"; gọi `tabs_context_mcp` rồi thử lại là được. Nhớ đóng tab khi xong.
   - Mẹo: `instagram-engineering.com/...` thì mở `medium.com/instagram-engineering/...`; `blog.twitter.com` thì mở `blog.x.com`; openai.com/research/... đã đổi đường dẫn nên dùng Wayback 2023.
@@ -75,12 +75,16 @@ python3 tools/check_sync.py --fix-mapping   # đồng bộ source↔concept, raw
    - Phần tiếp chưa đăng lúc kiểm tra (2026-10-17): Inngest FoundationDB phần 3 (URL 404); Canva "Worker Backpressure" phần 2 (bài hẹn "coming soon"). Đăng rồi thì ingest và cập nhật Câu hỏi mở của concept liên quan.
    - Không tải được, có thể thử lại hoặc bỏ: DoorDash 2023 "Standardize and Improve Microservices Caching" (doordash.engineering đã chuyển; careersatdoordash.com và Wayback đều lỗi), Instacart "Item Availability Architecture" (Medium).
 2. **Mở rộng Roadmap** (còn khoảng 800 bài chưa xét). Đợt 7 đã lọc lại sheet theo từ khoá (còn khoảng 255 ứng viên sau khi bỏ bài đã có; nhiều bài lệch chủ đề hoặc là bài quảng bá). Lưu ý khi lọc: bài "Bài chọn lọc" không có `url_slug` trong mapping.json, phải loại theo `url:` trong frontmatter của `wiki/sources/*.md`. Cách chọn: lọc tiêu đề theo từ khoá kiến trúc (shard, migrat, monolith, microservice, postgres, mysql, cassandra, kafka, cache, outage, incident, scaling, architecture, multi-region…), loại AI/ML/frontend/test; ưu tiên công ty mới, bài ghép cặp được với bài sẵn có, bài lấp câu hỏi mở; mỗi đợt khoảng 10–20 bài.
-   - **Đợt 10 đã lọc lại bằng từ khoá rộng** (`tools/filter_candidates.py`: lọc `Tiêu đề bài` theo regex từ khoá kiến trúc + reliab/resilien/capacity/autoscal/replica/backup/disaster/consensus…, loại AI/ML/frontend/mobile/test; bỏ URL đã có trong `mapping.json` và `url:` của source). Ra 315 ứng viên (còn 300 sau đợt 10), phần lớn là bài nhà cung cấp hoặc lệch chủ đề. Ứng viên còn lại đáng xét cho đợt 11: Alibaba 2026 RocketMQ HA, Alibaba 2025 PolarDB smooth switchover, Walmart "Business Continuity & DR" (Medium), Twitter 2023 "Constraint Management for cluster operation" (blog.x.com, dùng trình duyệt), Uber 2026 Hybrid Core Allocation, Coinbase 2026 Temporal self-hosted → Cloud, Redpanda 2026 stretch cluster/shadow link, WarpStream 2026 Orbit (Kafka migration), LINE 2026 Flava DBaaS, Upstash 2026 uptime monitoring, Zig 2025 first outage, Anthropic 2025 postmortem (cân nhắc: AI infra), SoundCloud Cassandra counts / Roshi, GitLab "6 lessons debugging a scaling problem", Dropbox 2021 incident management, Booking.com "Incidents, fixes, and the day after", ClickHouse 2026 WAL-RUS, Cockroach 2026 Pebble value separation, Disney Hotstar 2018 EC2 Spot.
+   - **Đợt 10 đã lọc lại bằng từ khoá rộng** (`tools/filter_candidates.py`: lọc `Tiêu đề bài` theo regex từ khoá kiến trúc + reliab/resilien/capacity/autoscal/replica/backup/disaster/consensus…, loại AI/ML/frontend/mobile/test; bỏ URL đã có trong `mapping.json` và `url:` của source). Ra 315 ứng viên, còn khoảng 285 sau đợt 11, phần lớn là bài nhà cung cấp hoặc lệch chủ đề.
+   - Đợt 11 đã lấy: Uber hybrid core, GitLab tyranny of the clock, Dropbox incident management, SoundCloud Roshi + counts, Zig first outage, Hotstar EC2 Spot, Walmart BCDR, Booking incidents, LINE Flava, ClickHouse WAL-RUS, Alibaba PolarDB switchover, Coinbase Temporal, Twitter constraint management, Upstash uptime.
+   - Ứng viên còn lại đáng xét cho đợt 12: Alibaba 2026 RocketMQ HA (bài về paper), Redpanda 2026 stretch cluster/shadow link, WarpStream 2026 Orbit (Kafka migration), Cockroach 2026 Pebble value separation, Anthropic 2025 postmortem (cân nhắc: AI infra), Airbnb 2022 "Automated Incident Management through Slack" (Medium), Shopify "ChatOps into Incident Management", trivago 2021 postmortem xoá user GitHub (cân nhắc: lệch sang security/tổ chức), Zig 2025 GitHub → Codeberg, Spotify 2021 Kubernetes cho developer. Chạy lại `filter_candidates.py` để tìm thêm (grep theo công ty mới hoặc từ khoá).
+   - Mẹo đợt 11: `blog.hotstar.com` bị chặn cả trong trình duyệt ("Permission denied") nhưng có bản Wayback (URL có `?gi=…`, tìm bằng `cdx?url=<url>*&filter=statuscode:200`). Ngày bài Uber chỉ hiện khi render JS (đọc bằng trình duyệt). developers.soundcloud.com có ngày dạng "May 9th, 2014" trong HTML.
    - Muốn xem lại toàn bộ danh sách: lọc sheet "Roadmap đọc" bằng openpyxl (cột: Công ty, Bước, Giai đoạn đọc, Năm, Tiêu đề bài, Link), bỏ các URL đã có trong `mapping.json` (`url_slug` + `skipped`).
 3. **Concept có thể tách tiếp** (làm cái đầu tiên trước; kiểm tra trùng với concept đang có trước khi tạo):
    - Ranh giới đã chốt: `failover-va-replica` = cơ chế bên trong một cụm/kho (promote, RPO, replication vs backup, active-active vs passive); `do-tin-cay-va-multi-region` = kiến trúc nhiều vùng/AZ, cell, dependency ngoài. Nguồn mới về failover thì tag vào trang mới, không vào do-tin-cay.
    - *trạng thái kẹt sau sự cố* (Railway 2026, Inngest 2026, Neon 2025): mới là mẫu 14 trong overview, chưa đủ để thành concept riêng.
-4. **Câu hỏi mở còn treo** (xem mục "Câu hỏi mở" trong từng concept): phản hồi của cộng đồng Postgres cho bài Uber 2016; UUIDv7/ULID; Netflix active-active multi-region (2013); Twitter timeline fan-out; resharding một tenant khổng lồ; ngưỡng build vs buy; 2PC/XA trong production; postmortem mất dữ liệu thật (GitLab 2017); cách chọn set point/tốc độ lùi cho backpressure (chờ Canva phần 2); phối hợp load shedding giữa nhiều hệ khác team (Atlassian/Salesforce 2026 trả lời phần trong một hệ); outbox pattern (Wix 2020 chỉ có Kafka transaction); cơ chế "đóng băng automation" khi tín hiệu bất thường diện rộng (tu-dong-hoa).
+   - *quy trình xử lý sự cố / on-call* (Booking 2017, Dropbox 2021, Upstash 2026, cùng các postmortem): hiện nằm trong `su-co-va-postmortem`; nếu thêm Airbnb/Shopify ChatOps thì cân nhắc tách thành concept riêng về incident response (khác postmortem từng vụ).
+4. **Câu hỏi mở còn treo** (xem mục "Câu hỏi mở" trong từng concept): phản hồi của cộng đồng Postgres cho bài Uber 2016; UUIDv7/ULID; Netflix active-active multi-region (2013); Twitter timeline fan-out; resharding một tenant khổng lồ; ngưỡng build vs buy; 2PC/XA trong production; postmortem mất dữ liệu thật (GitLab 2017); cách chọn set point/tốc độ lùi cho backpressure (chờ Canva phần 2); phối hợp load shedding giữa nhiều hệ khác team (Atlassian/Salesforce 2026 trả lời phần trong một hệ); outbox pattern (Wix 2020 chỉ có Kafka transaction); cơ chế "đóng băng automation" khi tín hiệu bất thường diện rộng (tu-dong-hoa; Twitter 2023 trả lời phần "chặn khi đã tuyên bố sự cố", còn thiếu phần tự phát hiện).
 5. **WhatsApp vẫn chỉ có 1 nguồn:** cả sheet chỉ có đúng bài đã ingest; cần nguồn ngoài sheet (hỏi user trước). Các công ty khác có 1 nguồn: xem `grep -l "^sources: 1$" wiki/companies/*.md`.
 
 ## 5. Checklist mỗi đợt ingest

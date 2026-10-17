@@ -989,6 +989,68 @@
    "scale-doc-truoc",
    "hot-partition-va-thundering-herd",
    "chon-database-theo-workload"
+  ],
+  "twitter-2023-constraint-management": [
+   "tu-dong-hoa-van-hanh",
+   "failover-va-replica"
+  ],
+  "dropbox-2021-incident-management": [
+   "su-co-va-postmortem",
+   "tu-dong-hoa-van-hanh"
+  ],
+  "gitlab-2019-tyranny-of-the-clock": [
+   "hot-partition-va-thundering-herd",
+   "load-shedding-va-backpressure",
+   "su-co-va-postmortem"
+  ],
+  "line-2026-flava-dbaas": [
+   "nen-tang-noi-bo-cho-service",
+   "migration-khong-downtime",
+   "tu-dong-hoa-van-hanh"
+  ],
+  "soundcloud-2014-roshi": [
+   "realtime-va-fan-out",
+   "chon-database-theo-workload"
+  ],
+  "soundcloud-2018-keeping-counts-in-sync": [
+   "cache-va-invalidation",
+   "hot-partition-va-thundering-herd",
+   "chon-database-theo-workload"
+  ],
+  "coinbase-2026-temporal-cloud": [
+   "migration-khong-downtime",
+   "nen-tang-noi-bo-cho-service"
+  ],
+  "hotstar-2018-ec2-spot": [
+   "chi-phi-ha-tang"
+  ],
+  "uber-2026-hybrid-core-allocation": [
+   "chi-phi-ha-tang",
+   "nen-tang-noi-bo-cho-service"
+  ],
+  "zig-2025-first-outage": [
+   "su-co-va-postmortem",
+   "chi-phi-ha-tang"
+  ],
+  "upstash-2026-uptime-monitoring": [
+   "su-co-va-postmortem",
+   "failover-va-replica"
+  ],
+  "clickhouse-2026-wal-rus": [
+   "doi-ngon-ngu-va-runtime",
+   "failover-va-replica"
+  ],
+  "walmart-2019-bcdr-microservices": [
+   "do-tin-cay-va-multi-region",
+   "failover-va-replica",
+   "giao-dich-phan-tan"
+  ],
+  "booking-2017-incidents-day-after": [
+   "su-co-va-postmortem"
+  ],
+  "alibaba-2025-polardb-smooth-switchover": [
+   "failover-va-replica",
+   "do-tin-cay-va-multi-region"
   ]
  },
  "url_slug": {
@@ -1170,7 +1232,22 @@
   "https://trigger.dev/blog/incident-report-jun-30-2026": "triggerdev-2026-su-co-runs-list",
   "https://trigger.dev/blog/incident-report-oct-6-2026": "triggerdev-2026-su-co-vercel-env",
   "https://tech.trivago.com/post/2026-02-18-from-always-on-to-on-demand-scaling-kafka-sinks-with-keda": "trivago-2026-keda-kafka-sinks",
-  "https://zerodha.tech/blog/working-with-postgresql/": "zerodha-2021-working-with-postgresql"
+  "https://zerodha.tech/blog/working-with-postgresql/": "zerodha-2021-working-with-postgresql",
+  "https://www.uber.com/us/en/blog/hybrid-core-allocation/": "uber-2026-hybrid-core-allocation",
+  "https://about.gitlab.com/blog/tyranny-of-the-clock/": "gitlab-2019-tyranny-of-the-clock",
+  "https://dropbox.tech/infrastructure/lessons-learned-in-incident-management": "dropbox-2021-incident-management",
+  "https://developers.soundcloud.com/blog/roshi-a-crdt-system-for-timestamped-events": "soundcloud-2014-roshi",
+  "https://developers.soundcloud.com/blog/keeping-counts-in-sync": "soundcloud-2018-keeping-counts-in-sync",
+  "https://ziglang.org/news/first-outage/": "zig-2025-first-outage",
+  "https://blog.hotstar.com/saving-millions-leveraging-ec2-spots-at-scale-dbcb573ff557": "hotstar-2018-ec2-spot",
+  "https://medium.com/walmartlabs/business-continuity-disaster-recovery-in-the-microservices-world-ef2adca363df": "walmart-2019-bcdr-microservices",
+  "https://medium.com/booking-com-infrastructure/incidents-fixes-and-the-day-after-c5d9aeae28c3": "booking-2017-incidents-day-after",
+  "https://techblog.lycorp.co.jp/en/techverse2026-231": "line-2026-flava-dbaas",
+  "https://clickhouse.com/blog/walrus-postgres-backups-in-rust": "clickhouse-2026-wal-rus",
+  "https://www.alibabacloud.com/blog/technical-secrets-of-polardb-high-availability---smooth-switchover_602268": "alibaba-2025-polardb-smooth-switchover",
+  "https://www.coinbase.com/blog/migrating-namespaces-from-self-hosted-temporal-to-temporal-cloud": "coinbase-2026-temporal-cloud",
+  "https://blog.x.com/engineering/en_us/topics/infrastructure/2023/constraint-management-for-cluster-operation-safety-and-reliability-at-twitter": "twitter-2023-constraint-management",
+  "https://upstash.com/blog/how-upstash-monitors-uptime": "upstash-2026-uptime-monitoring"
  },
  "skipped": {
   "https://engineering.zalando.com/posts/2016/07/scaling-our-tech-organization-and-architecture.html": "chỉ là link video talk, không có nội dung",

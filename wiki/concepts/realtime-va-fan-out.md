@@ -1,7 +1,7 @@
 ---
 type: concept
 name: Realtime và fan-out
-sources: [instagram-2011-what-powers-instagram, whatsapp-2012-2-trieu-ket-noi, twitter-2013-tweets-per-second, stackoverflow-2016-architecture, discord-2017-elixir-5m-users, figma-2019-ha-tang-tong-quan, discord-2026-voice-outage, pinterest-2018-kien-truc-feed, zalando-2025-event-driven-sang-api, atlassian-2019-jira-event-driven, zomato-2016-feed-redis-sang-cassandra, eleme-2020-giao-dich-phan-2, eleme-2020-giao-dich-phan-4, ebay-2020-kafka-dr, zerodha-2021-scale-bang-le-thuong, riotgames-2015-chat-phan-2-servers, railway-2022-logs-v2]
+sources: [instagram-2011-what-powers-instagram, whatsapp-2012-2-trieu-ket-noi, twitter-2013-tweets-per-second, stackoverflow-2016-architecture, discord-2017-elixir-5m-users, figma-2019-ha-tang-tong-quan, discord-2026-voice-outage, pinterest-2018-kien-truc-feed, zalando-2025-event-driven-sang-api, atlassian-2019-jira-event-driven, zomato-2016-feed-redis-sang-cassandra, eleme-2020-giao-dich-phan-2, eleme-2020-giao-dich-phan-4, ebay-2020-kafka-dr, zerodha-2021-scale-bang-le-thuong, riotgames-2015-chat-phan-2-servers, railway-2022-logs-v2, soundcloud-2014-roshi]
 ---
 # Realtime và fan-out
 
@@ -12,6 +12,7 @@ Một sự kiện (tin nhắn, ảnh, tweet, vote) phải tới rất nhiều ng
 - **2011 · Instagram:** fan-out feed chạy **bất đồng bộ** trong Gearman (~200 worker Python), nhờ vậy đăng ảnh nhanh như nhau với user ít hay nhiều follower. Feed lưu trong Redis. [[instagram-2011-what-powers-instagram]]
 - **2012 · WhatsApp:** giữ kết nối. Một server Erlang giữ 2,28 triệu kết nối TCP. [[whatsapp-2012-2-trieu-ket-noi]]
 - **2013 · Twitter:** chịu đỉnh 143.199 tweet/giây (~25 lần bình thường) sau khi tách service "timeline" riêng và đổi storage tweet sang hash. *Lưu ý:* bài này **không** mô tả cơ chế fan-out timeline; phần đó cần nguồn khác. [[twitter-2013-tweets-per-second]]
+- **2014 · SoundCloud:** stream từ fan-out on write trên Cassandra (lưu trữ tăng theo bậc hai, đổi graph gần như không được) sang **fan-in on read**: mỗi hành động một lần append vào outbox, đọc thì merge outbox của người mình follow. Dữ liệu cỡ trăm GB nên để hết trong RAM; Roshi dùng CRDT kiểu LWW-element-set trên Redis ZSET. [[soundcloud-2014-roshi]]
 - **2015→2018 · Pinterest:** following feed từ **fan-out lúc ghi** (job chấm điểm Pin cho mọi follower, ghi vào HBase) sang **sinh lúc đọc** (Apiary, Polaris, Aperture, Scorpion). Lý do: tiết kiệm lưu trữ, tín hiệu tươi hơn, thử nghiệm dễ hơn. [[pinterest-2018-kien-truc-feed]]
 - **2015→2016 · Ele.me:** message broadcast cho đơn hàng (RabbitMQ): **phát sự kiện, không phát trạng thái**; message chỉ để báo, consumer cần thêm thì gọi API tra ngược; consumer phải idempotent. Polling của merchant được thay bằng long connection + push/pull, nhưng push qua mạng public có lúc nhanh hơn replication, nên client đọc replica không thấy đơn mới. [[eleme-2020-giao-dich-phan-2]] [[eleme-2020-giao-dich-phan-4]]
 - **2015 · Riot Games:** chat LoL khoảng 1 tỷ event/ngày trên Erlang: mỗi player một process, tra bảng định tuyến nhân bản trong RAM rồi gửi bằng message passing; viết lại 10% phần xử lý chuỗi bằng C giảm CPU hơn 60% và bộ nhớ mỗi session từ 150 kB còn 25 kB. [[riotgames-2015-chat-phan-2-servers]]
@@ -43,6 +44,6 @@ Một sự kiện (tin nhắn, ảnh, tweet, vote) phải tới rất nhiều ng
 6. **Sinh sẵn hay sinh lúc đọc là đánh đổi giữa chi phí lưu trữ/độ tươi và latency đọc** (Pinterest 2015 → 2018).
 
 ## Câu hỏi mở
-- Fan-out-on-write hay fan-out-on-read? Pinterest trả lời một phần: chuyển từ sinh sẵn (rẻ khi đọc nhưng tốn lưu trữ cho cả user không quay lại, khó thử nghiệm) sang sinh lúc đọc, với hạ tầng latency cực thấp ([[pinterest-2018-kien-truc-feed]]). Vẫn thiếu nguồn về trường hợp tài khoản cực nhiều follower (ứng viên: các bài về timeline của Twitter).
+- Fan-out-on-write hay fan-out-on-read? SoundCloud 2014 lật từ inbox trên Cassandra sang fan-in on read vì dữ liệu outbox đủ nhỏ để nằm trong RAM ([[soundcloud-2014-roshi]]). Pinterest trả lời một phần: chuyển từ sinh sẵn (rẻ khi đọc nhưng tốn lưu trữ cho cả user không quay lại, khó thử nghiệm) sang sinh lúc đọc, với hạ tầng latency cực thấp ([[pinterest-2018-kien-truc-feed]]). Vẫn thiếu nguồn về trường hợp tài khoản cực nhiều follower (ứng viên: các bài về timeline của Twitter).
 - WhatsApp 2012 chỉ có số liệu, thiếu kiến trúc. Cần nguồn chi tiết hơn.
 - Liên hệ: [[event-driven-va-message-queue]] (luồng event giữa các service ở backend: thứ tự, dead letter, Kafka đa region).

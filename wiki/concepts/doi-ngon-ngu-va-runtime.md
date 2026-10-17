@@ -1,7 +1,7 @@
 ---
 type: concept
 name: Đổi ngôn ngữ và runtime
-sources: [whatsapp-2012-2-trieu-ket-noi, twitter-2013-tweets-per-second, grab-2016-rails-sang-go, slack-2016-php, discord-2017-elixir-5m-users, instagram-2017-tat-python-gc, discord-2020-go-sang-rust, discord-2023-trillions-messages, grab-2025-counter-service-rust, allegro-2015-tien-hoa-kien-truc, uber-2016-bai-hoc-2000-ky-su, pinterest-2018-kien-truc-feed, zerodha-2021-scale-bang-le-thuong]
+sources: [whatsapp-2012-2-trieu-ket-noi, twitter-2013-tweets-per-second, grab-2016-rails-sang-go, slack-2016-php, discord-2017-elixir-5m-users, instagram-2017-tat-python-gc, discord-2020-go-sang-rust, discord-2023-trillions-messages, grab-2025-counter-service-rust, allegro-2015-tien-hoa-kien-truc, uber-2016-bai-hoc-2000-ky-su, pinterest-2018-kien-truc-feed, zerodha-2021-scale-bang-le-thuong, clickhouse-2026-wal-rus]
 ---
 # Đổi ngôn ngữ và runtime
 
@@ -26,6 +26,7 @@ Ngôn ngữ ban đầu được chọn để làm nhanh. Khi lớn lên, nó có
 - **2019–2020 · Discord:** viết lại **đúng một** service (Read States) từ Go sang Rust. Lý do: Go ép GC mỗi 2 phút và phải quét toàn bộ LRU cache, gây spike. Bản Rust tốt hơn ở mọi chỉ số và cho phép cache lớn hơn hẳn. Discord tự ghi chú: không nên viết lại mọi thứ bằng Rust. [[discord-2020-go-sang-rust]]
 - **2022–2023 · Discord:** Rust thành ngôn ngữ của data service đứng trước DB (request coalescing); migrator viết lại bằng Rust rút thời gian migrate từ 3 tháng xuống 9 ngày. Engine DB cũng đổi từ Java (Cassandra) sang C++ (ScyllaDB) để bỏ GC. [[discord-2023-trillions-messages]]
 - **2025 · Grab:** viết lại Counter Service (Go) bằng Rust, chọn theo ba tiêu chí: đơn giản, traffic lớn, team sẵn lòng học. Viết lại theo contract (hộp đen), shadow traffic. Kết quả: cùng QPS từ 20 xuống 4,5 core, p99 tương đương. Kết luận của Grab: Rust không nhanh hơn Go nhưng hiệu quả hơn; async là chỗ dễ vấp. [[grab-2025-counter-service-rust]]
+- **2026 · ClickHouse:** viết lại WAL-G (Go) thành WAL-RUS (Rust) không vì tốc độ mà vì **bộ nhớ dự đoán được**: đỉnh virtual memory từ gần 2,8 GB xuống dưới 1 GB trong benchmark của họ, throughput tương đương; quan trọng khi Postgres chạy với overcommit tắt. Theo ClickHouse (nhà cung cấp). [[clickhouse-2026-wal-rus]]
 
 ## Ba hướng
 | Hướng | Ví dụ | Khi nào |

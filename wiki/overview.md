@@ -4,7 +4,7 @@ name: Lộ trình từ đơn giản đến phức tạp
 ---
 # Lộ trình: hệ thống tiến hoá từ đơn giản đến phức tạp
 
-Tổng hợp từ 206 nguồn (đã đọc toàn văn) của 80 công ty, 1999–2026. Các giai đoạn dưới đây không phải đường bắt buộc: nhiều công ty dừng lại, đi tắt hoặc quay ngược.
+Tổng hợp từ 221 nguồn (đã đọc toàn văn) của 81 công ty, 1999–2026. Các giai đoạn dưới đây không phải đường bắt buộc: nhiều công ty dừng lại, đi tắt hoặc quay ngược.
 
 ## Giai đoạn 1: Khởi đầu đơn giản
 Một app, một database quan hệ, công nghệ quen thuộc. Mục tiêu là đội nhỏ vận hành được.
@@ -70,6 +70,7 @@ Một app, một database quan hệ, công nghệ quen thuộc. Mục tiêu là 
 14. **Trạng thái kẹt sau khi lỗi đã hết:** kết nối hay pool bắt lấy trạng thái xấu trong lúc bất ổn và giữ nó sau khi gốc đã lành: Railway 2026 (kết nối storage trên mạng quản trị, tunnel sai địa chỉ), Inngest 2026 (PgBouncer hồi sau DB 10 phút), Neon 2025 (IP trong cooldown). Phục hồi cần một bước khẳng định lại trạng thái. [[railway-2026-su-co-us-east]] [[inngest-2026-su-co-thang-9]] [[neon-2025-aws-cni-outage]]
 15. **Dự phòng không chạy thường xuyên thì mục:** Cloudflare rút Workers KV về một nhà cung cấp để bớt phức tạp, khi nhà cung cấp đó sập thì hạ tầng và code của backend thứ hai đã không bật lại được; GoCardless có failover tự động chạy tốt hai năm rồi không promote được. Ngược lại, Algolia giữ đường DNS dự phòng ngay trong client. [[cloudflare-2025-workers-kv-thiet-ke-lai]] [[gocardless-2017-incident-postgres]] [[algolia-2015-dns-fallback]]
 16. **Năng lực dự phòng phải nằm sẵn, không đợi scale:** Yelp từng "làm chảy" region khoẻ khi failover nên mọi service luôn chạy đủ container cho 2 lần traffic; Atlassian coi headroom theo broker nóng nhất là tính năng độ tin cậy; Redpanda chừa sẵn dung lượng đĩa thu hồi được. Scale lúc khẩn cấp vừa chậm vừa có thể hỏng. [[yelp-2021-failover-strategy]] [[atlassian-2026-streamhub-kinesis-sang-kafka]] [[redpanda-2025-su-co-gcp]]
+17. **Các bên cùng thao tác trên một hệ va vào nhau:** hai operator cùng rút máy, hoặc operator làm việc khác giữa lúc automation rolling reboot, làm Kafka thiếu replica (Twitter 2023, sửa bằng một trọng tài chung); Yelp tắt self-healing khi migrate Kafka; Karpenter evict pod lúc Flink đang tự rescale (Zalando). An toàn đến từ một nơi biết mọi thao tác đang diễn ra, không từ kỷ luật của từng bên. [[twitter-2023-constraint-management]] [[yelp-2022-kafka-on-paasta-phan-2]] [[zalando-2026-chuyen-sang-flink]]
 
 ## Các phản ví dụ nên đọc sớm
 - LinkedIn: monolith API 400+ kỹ sư, cô lập lỗi bằng nhiều cụm chứ không bằng microservices. [[linkedin-2017-multi-cluster-monolith]]
@@ -101,3 +102,6 @@ Một app, một database quan hệ, công nghệ quen thuộc. Mục tiêu là 
 20. Failover của một cụm (tổng hợp ở [[failover-va-replica]]): [[meta-2014-mysql-gtid]] (GTID làm promote tự động được) → [[gocardless-2017-incident-postgres]] (automation không promote) → [[vitess-2022-vtorc]] (orchestrator dùng shard lock) → [[upstash-2026-redis-khi-mat-az]] (từ chối promote bản thiếu) → [[vitess-2026-emergency-reparent]] (không chờ bản không thể thắng, split-brain do người chọn)
 21. Cache khi hỏng (tổng hợp ở [[cache-va-invalidation]]): [[railway-2026-su-co-cache-du-lieu-user]] (cache nhầm, lộ dữ liệu giữa user) → [[cloudflare-2026-dnssec-de-tld]] (serve stale cứu khi nguồn lỗi) → [[zerodha-2021-working-with-postgresql]] (Postgres làm hot cache, xoá mỗi đêm)
 22. Bỏ hay giữ failover chéo region: [[capitalone-2021-dynamodb-resiliency]] (đổi sang active-active để khỏi failover) ↔ [[render-2024-ha-postgresql]] (giữ single-primary, failover nhanh và chạy thường xuyên)
+23. Quy trình xử lý sự cố khi tổ chức lớn lên: [[booking-2017-incidents-day-after]] (escalations are cheap) → [[dropbox-2021-incident-management]] (ngân sách 21 phút, tự khai báo SEV, luật 20 phút) → [[upstash-2026-uptime-monitoring]] (giám sát từ phía khách, định nghĩa "xong")
+24. Fan-out khi ghi hay khi đọc: [[soundcloud-2014-roshi]] (fan-in on read, dữ liệu vừa RAM) ↔ [[pinterest-2018-kien-truc-feed]]
+25. Chuyển hệ có trạng thái gắn với nơi chạy: [[coinbase-2026-temporal-cloud]] (workflow Temporal: drain and switch hoặc dual workers) ↔ [[line-2026-flava-dbaas]] (database: dump, replication hay CDC)

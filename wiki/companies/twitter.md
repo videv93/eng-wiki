@@ -2,12 +2,12 @@
 type: "company"
 name: "Twitter"
 years: "2010–2023"
-sources: 4
+sources: 5
 ---
 # Twitter
 
 ## Mạch tiến hoá
-Khi rời một MySQL duy nhất sang Cassandra và MySQL shard (Gizzard), thứ vỡ đầu tiên là sinh ID, dẫn tới Snowflake (64 bit, k-sorted, không phối hợp) [[twitter-2010-snowflake]]. Sau World Cup 2010, họ nhận ra monolith Rails (~200 kỹ sư) và storage shard theo thời gian đều là nút thắt. Họ chuyển sang JVM theo từng service (Tweet, timeline, user), xây Finagle, Zipkin, Decider, và hash tweet qua T-Bird. Năm 2013 số máy giảm 5–12 lần và họ chịu được đỉnh 143.199 TPS [[twitter-2013-tweets-per-second]]. Một thập kỷ sau, chính Gizzard được thay bằng MySQL + Vitess cho Users DB [[twitter-2023-scale-doc-users-db]], và dữ liệu phân tích (gần 1 exabyte) lên BigQuery trong khi serving vẫn on-prem [[twitter-2022-exabyte-len-gcp]].
+Khi rời một MySQL duy nhất sang Cassandra và MySQL shard (Gizzard), thứ vỡ đầu tiên là sinh ID, dẫn tới Snowflake (64 bit, k-sorted, không phối hợp) [[twitter-2010-snowflake]]. Sau World Cup 2010, họ nhận ra monolith Rails (~200 kỹ sư) và storage shard theo thời gian đều là nút thắt. Họ chuyển sang JVM theo từng service (Tweet, timeline, user), xây Finagle, Zipkin, Decider, và hash tweet qua T-Bird. Năm 2013 số máy giảm 5–12 lần và họ chịu được đỉnh 143.199 TPS [[twitter-2013-tweets-per-second]]. Một thập kỷ sau, chính Gizzard được thay bằng MySQL + Vitess cho Users DB [[twitter-2023-scale-doc-users-db]], và dữ liệu phân tích (gần 1 exabyte) lên BigQuery trong khi serving vẫn on-prem [[twitter-2022-exabyte-len-gcp]]. Năm 2023 Twitter mô tả dịch vụ quản lý ràng buộc làm trọng tài cho mọi thao tác bảo trì trên cụm, sau nhiều lần Kafka thiếu replica do người và automation va nhau [[twitter-2023-constraint-management]].
 
 ## Timeline
 Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
@@ -19,6 +19,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 | 2013 | 3. Quy mô lớn | Ruby → JVM theo service; Finagle, Viz/Zipkin, Decider; T-Bird (Gizzard + MySQL, hash). Đỉnh 143.199 TPS, số máy giảm 5–12 lần. | [[twitter-2013-tweets-per-second]] |
 | 2019 | 4. Điều chỉnh | Bắt đầu đưa dữ liệu phân tích từ HDFS lên BigQuery; 2022: gần 1 exabyte, ingest một dataset 2 tuần → 1 giờ. | [[twitter-2022-exabyte-len-gcp]] |
 | 2023 | 4. Điều chỉnh | URS từ Gizzard sang MySQL + Vitess; VTGate scale đọc lên hàng triệu QPS. | [[twitter-2023-scale-doc-users-db]] |
+| 2023 | 3. Quy mô lớn | Dịch vụ quản lý ràng buộc làm trọng tài cho thao tác bảo trì cụm; chặn under-replication Kafka. | [[twitter-2023-constraint-management]] |
 
 ## Concept liên quan
 - [[chi-phi-ha-tang]]
@@ -26,6 +27,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[deploy-va-release-an-toan]]
 - [[do-tin-cay-va-multi-region]]
 - [[doi-ngon-ngu-va-runtime]]
+- [[failover-va-replica]]
 - [[hot-partition-va-thundering-herd]]
 - [[migration-khong-downtime]]
 - [[monolith-va-microservices]]
@@ -34,3 +36,4 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[sharding-va-tach-database]]
 - [[sinh-id-phan-tan]]
 - [[su-co-va-postmortem]]
+- [[tu-dong-hoa-van-hanh]]

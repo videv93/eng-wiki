@@ -12,11 +12,11 @@ Nhiều năm Tinder dùng một index Elasticsearch cho gợi ý; năm 2019 chia
 ## Timeline
 Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 
-| Năm | Giai đoạn | Thay đổi | Nguồn |
-|---|---|---|---|
-| 2019 | 3. Quy mô lớn | Geoshard trên Elasticsearch bằng S2/Hilbert, 40–100 shard toàn cầu. | [[tinder-2019-geosharding]] |
-| 2019 | 3. Quy mô lớn | Multi-index trong một cluster; performance test; rải ngẫu nhiên replica chống lệch múi giờ. | [[tinder-2019-geosharding-kien-truc]] |
-| 2019 | 3. Quy mô lớn | Thứ tự ghi qua Kafka, GET + Index thay Reindex, retry có jitter, refeed. | [[tinder-2019-geosharding-consistency]] |
+| Năm  | Giai đoạn     | Thay đổi                                                                                    | Nguồn                                   |
+| ---- | ------------- | ------------------------------------------------------------------------------------------- | --------------------------------------- |
+| 2019 | 3. Quy mô lớn | Geoshard trên Elasticsearch bằng S2/Hilbert, 40–100 shard toàn cầu.                         | [[tinder-2019-geosharding]]             |
+| 2019 | 3. Quy mô lớn | Multi-index trong một cluster; performance test; rải ngẫu nhiên replica chống lệch múi giờ. | [[tinder-2019-geosharding-kien-truc]]   |
+| 2019 | 3. Quy mô lớn | Thứ tự ghi qua Kafka, GET + Index thay Reindex, retry có jitter, refeed.                    | [[tinder-2019-geosharding-consistency]] |
 
 ## Concept liên quan
 - [[event-driven-va-message-queue]]

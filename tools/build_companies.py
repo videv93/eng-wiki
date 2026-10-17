@@ -519,6 +519,41 @@ for k, add, story in [
   " Bài 2021 của Alibaba Cloud mô tả hệ multi-active DR dựa trên kinh nghiệm nội bộ [[alibaba-2021-multi-active-dr]]."),
 ]:
     name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
+# Đợt 11 (2026-10-17)
+C.update({
+"clickhouse": ("ClickHouse", """ClickHouse Cloud có thêm Postgres managed, và với dịch vụ đó WAL archival là thứ bảo đảm khôi phục được. Năm 2026, khi đưa Postgres vào môi trường ít tài nguyên, họ viết lại WAL-G (Go) thành WAL-RUS (Rust) để bộ nhớ dự đoán được, giữ tương thích hai chiều với WAL-G; đây là bài của nhà cung cấp và số liệu do họ tự đo [[clickhouse-2026-wal-rus]].""", [
+ (2026, "4. Điều chỉnh", "WAL-RUS: viết lại WAL-G bằng Rust cho bộ nhớ dự đoán được, tương thích archive hai chiều.", "clickhouse-2026-wal-rus")]),
+})
+for k, add, story in [
+ ("uber", [(2026, "4. Điều chỉnh", "Odin cấp CPU lai: core riêng + core chia sẻ cấp vượt, cpu.shares khi tranh chấp, scale tại chỗ.", "uber-2026-hybrid-core-allocation")],
+  " Cũng năm 2026, Odin (điều phối workload có trạng thái) chuyển từ cấp trọn core sang cấp lai core riêng và core chia sẻ để giảm cấp thừa cho workload bùng nổ [[uber-2026-hybrid-core-allocation]]."),
+ ("gitlab", [(2019, "2. Tăng trưởng", "Lỗi SSH chập chờn do cron đầu phút vượt MaxStartups; tăng ngưỡng, rate limit HAProxy, đổi sang leastconn.", "gitlab-2019-tyranny-of-the-clock")],
+  " Cùng năm, một lỗi SSH chập chờn hoá ra là \"tyranny of the clock\": job định kỳ của người dùng cùng chạy đầu phút làm sshd từ chối kết nối [[gitlab-2019-tyranny-of-the-clock]]."),
+ ("dropbox", [(2021, "3. Quy mô lớn", "Quy trình SEV: tự khai báo sự cố availability, kiểm tra on-call bắt buộc, luật 20 phút cho kịch bản phục hồi.", "dropbox-2021-incident-management")],
+  " Năm 2021 Dropbox mô tả quy trình xử lý sự cố để giữ mục tiêu 99,95%: tự khai báo SEV, chuẩn hoá on-call, và loại bỏ các kịch bản phục hồi lâu hơn 20 phút [[dropbox-2021-incident-management]]."),
+ ("soundcloud", [(2014, "2. Tăng trưởng", "Stream từ fan-out on write trên Cassandra sang fan-in on read; Roshi (CRDT trên Redis ZSET).", "soundcloud-2014-roshi"),
+                 (2018, "3. Quy mô lớn", "Bộ đếm lượt nghe: Lambda Architecture tăng dần trên Cassandra, Memcached xoá hằng ngày với TTL ngẫu nhiên.", "soundcloud-2018-keeping-counts-in-sync")],
+  " Ở tầng dữ liệu, năm 2014 stream được dựng lại theo fan-in on read với Roshi, một kho CRDT tự viết trên Redis [[soundcloud-2014-roshi]]; năm 2018 hệ đếm lượt nghe vẫn giữ Lambda Architecture trên Cassandra sau khi thử nhiều phương án khác [[soundcloud-2018-keeping-counts-in-sync]]."),
+ ("zig", [(2025, "4. Điều chỉnh", "Sự cố đầu tiên: bot tải một tarball hơn 1 triệu lần; chặn bot, dựa vào mirror cộng đồng, thêm giới hạn timeout.", "zig-2025-first-outage")],
+  " Năm 2025, sự cố đầu tiên (một bot crawl điên cuồng) là lần đầu kiểm chứng thiết kế mirror cộng đồng: chạy được, nhưng mirror thử lại quá lâu nên phải thêm giới hạn timeout [[zig-2025-first-outage]]."),
+ ("disney-hotstar", [(2018, "2. Tăng trưởng", "EC2 Spot cho service stateless, task node EMR và máy tạo tải; tiết kiệm 75–80%.", "hotstar-2018-ec2-spot")],
+  " Từ 2018 Hotstar đã chạy phần không giữ trạng thái (service stateless, task node EMR, máy load test) trên EC2 Spot để giảm chi phí [[hotstar-2018-ec2-spot]]."),
+ ("walmart", [(2019, "3. Quy mô lớn", "DR cho fulfillment microservice: replication async, phát lại Entity Mutation Log, GSLB, app chịu gián đoạn.", "walmart-2019-bcdr-microservices")],
+  " Năm 2019, hệ fulfillment được thiết kế DR theo Ring: replication async, phát lại log thay đổi để về trạng thái nhất quán, app chịu được backend gián đoạn [[walmart-2019-bcdr-microservices]]."),
+ ("booking", [(2017, "3. Quy mô lớn", "Quy trình sự cố cho gần 2.000 người: escalations are cheap, Incident Leader, RFO không đổ lỗi.", "booking-2017-incidents-day-after")],
+  " Năm 2017, khi bộ phận đã gần 2.000 người, Booking.com viết lại quy trình xử lý sự cố quanh nguyên tắc \"escalations are cheap\" [[booking-2017-incidents-day-after]]."),
+ ("line", [(2026, "4. Điều chỉnh", "Flava DBaaS: operator trên Kubernetes, infra operator tách IaaS, công cụ migrate tự phục vụ.", "line-2026-flava-dbaas")],
+  " Sau sáp nhập, LY Corp gộp hai private cloud thành Flava; DBaaS mới dựng theo operator pattern và coi migration là sản phẩm tự phục vụ [[line-2026-flava-dbaas]]."),
+ ("alibaba", [(2025, "4. Điều chỉnh", "Bài nhà cung cấp: PolarDB failover qua lease trên storage chia sẻ, giao dịch chạy tiếp qua proxy.", "alibaba-2025-polardb-smooth-switchover")],
+  " Bài 2025 về PolarDB (bản storage chia sẻ) mô tả failover bằng lease và I/O fence trên storage, giữ cả giao dịch đang chạy qua proxy [[alibaba-2025-polardb-smooth-switchover]]."),
+ ("coinbase", [(2026, "4. Điều chỉnh", "Hơn 300 namespace Temporal tự host sang Temporal Cloud: drain and switch, dual workers, định tuyến theo %.", "coinbase-2026-temporal-cloud")],
+  " Cũng năm 2026, Coinbase chuyển hơn 300 namespace Temporal từ một cụm tự host dùng chung sang Temporal Cloud, qua một pha trung gian tự vận hành [[coinbase-2026-temporal-cloud]]."),
+ ("twitter", [(2023, "3. Quy mô lớn", "Dịch vụ quản lý ràng buộc làm trọng tài cho thao tác bảo trì cụm; chặn under-replication Kafka.", "twitter-2023-constraint-management")],
+  " Năm 2023 Twitter mô tả dịch vụ quản lý ràng buộc làm trọng tài cho mọi thao tác bảo trì trên cụm, sau nhiều lần Kafka thiếu replica do người và automation va nhau [[twitter-2023-constraint-management]]."),
+ ("upstash", [(2026, "3. Quy mô lớn", "Giám sát từ bên ngoài: check từng replica mỗi phút từ 18 nơi, benchmark latency, QStash check bằng message thật.", "upstash-2026-uptime-monitoring")],
+  " Upstash cũng mô tả lớp giám sát từ bên ngoài: mỗi replica một check, và sự cố chỉ đóng khi check bên ngoài xanh lại [[upstash-2026-uptime-monitoring]]."),
+]:
+    name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
 for slug, (name, story, rows) in C.items():
     p = W / "companies" / f"{slug}.md"
     srcs = sorted({r[3] for r in rows}); assert all(s in src for s in srcs), slug
