@@ -1,7 +1,7 @@
 ---
 type: concept
 name: Batching và khấu hao round-trip
-sources: [booking-2015-slave-group-commit, yahoo-2015-streaming-benchmark, deno-2023-deno-kv-internals, tigerbeetle-2024-transaction-processing, warpstream-2025-robinhood-logging, warpstream-2026-delayed-sequencing, alibaba-2026-kafka-sang-iceberg, scylladb-2026-storage-io-pitfalls, cloudflare-2026-scaling-security-scans, memsql-2012-kien-truc, duckdb-2026-ducklake-data-inlining]
+sources: [booking-2015-slave-group-commit, yahoo-2015-streaming-benchmark, deno-2023-deno-kv-internals, tigerbeetle-2024-transaction-processing, warpstream-2025-robinhood-logging, warpstream-2026-delayed-sequencing, alibaba-2026-kafka-sang-iceberg, scylladb-2026-storage-io-pitfalls, cloudflare-2026-scaling-security-scans, memsql-2012-kien-truc, duckdb-2026-ducklake-data-inlining, ebay-2019-cal-logging-tap-trung]
 ---
 # Batching và khấu hao round-trip
 
@@ -19,6 +19,7 @@ Cái giá của gom lô luôn là **latency** (chờ cho đủ lô), **lượng 
 - **2012 · MemSQL:** DB trong RAM bỏ buffer pool, đĩa chỉ còn dùng để ghi log và snapshot tuần tự; giao dịch commit vào buffer trong RAM, một thread flush log vài mili giây một lần bằng **group commit** (buffer bằng 0 thì đồng bộ hoàn toàn). Theo MemSQL qua lời kể của HighScalability, group commit là thứ làm ghi nhanh khi có nhiều người ghi đồng thời. [[memsql-2012-kien-truc]]
 - **2015 · Booking.com:** intermediate master ở DC xa nằm trên đĩa dùng chung nên phải bật `sync_binlog = 1`; slave đơn luồng mỗi transaction hai lần sync khoảng 1 ms, trần khoảng 500–1000 transaction/giây. **Slave group commit** của MariaDB 10.0 (chờ tối đa 40 ms, nhóm tối đa 15) chia chi phí sync cho cả nhóm: tắt write cache mà vẫn theo kịp master, tắt group commit thì tụt lại. Gặp phụ thuộc giữa transaction thì pipeline đứng tới hết thời gian chờ (sửa ở 10.0.18 bằng cách thả sớm). [[booking-2015-slave-group-commit]]
 - **2015 · Yahoo:** benchmark Storm, Flink, Spark Streaming: micro-batch của Spark cho latency bậc thang, độ dài batch là nút chỉnh trực tiếp giữa latency và thông lượng, tìm giá trị tốt tốn nhiều lượt đo 30 phút; Storm và Flink xử lý từng event, latency gần tuyến tính. [[yahoo-2015-streaming-benchmark]]
+- **2019 · eBay:** CAL Ingress gom các gói đọc nhỏ tới 160 KB rồi mới nén (số lần nén còn 1/10), ghi xuống Filer chậm theo lô qua ring buffer. [[ebay-2019-cal-logging-tap-trung]]
 - **2023 · Deno:** Deno KV dùng **giao dịch không tương tác**: điều kiện, lệnh ghi và mutation gói thành một "túi", xong trong 1–2 round-trip thay vì nhiều lượt; evaluator xử lý theo lô và writer ghi FoundationDB theo lô. Theo Deno, giao dịch tương tác qua khoảng cách địa lý làm latency cộng dồn. [[deno-2023-deno-kv-internals]]
 - **2024 · TigerBeetle:** theo TigerBeetle, payments switch trên database đa dụng tốn 10–20 câu SQL mỗi giao dịch trong lúc giữ row lock, và vài tài khoản nội bộ nóng tuần tự hoá cả hệ; thêm phần cứng không tăng thông lượng. Thiết kế lại: debit/credit 128 byte là primitive, một request 1 MiB chở tới 8000 giao dịch, một round-trip, không row lock. [[tigerbeetle-2024-transaction-processing]]
 - **2025 · WarpStream (Robinhood):** log từ Kafka trên EBS sang Kafka trên S3: tăng kích thước batch để giảm số request S3, latency 0,2 → 0,45 giây, chấp nhận được với log. [[warpstream-2025-robinhood-logging]]

@@ -33,4 +33,5 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[monolith-va-microservices]]
 - [[nen-tang-noi-bo-cho-service]]
 - [[pipeline-du-lieu-va-analytics]]
+- [[quan-ly-fleet-va-migrate-code]]
 - [[tu-dong-hoa-van-hanh]]

@@ -1,13 +1,13 @@
 ---
 type: "company"
 name: "Fly.io"
-years: "2022–2024"
-sources: 3
+years: "2020–2024"
+sources: 4
 ---
 # Fly.io
 
 ## Mạch tiến hoá
-Fly.io khởi đầu (2019) là nền tảng edge app không có lưu trữ bền, từ chối làm database hơn 300 ngày. Họ thêm volume rồi ra Fly Postgres (2021) như một "automated database": một app Postgres HA (Stolon + Consul) chạy trên chính nền tảng; Consul thành gót chân Achilles nên thay proxy bằng HAProxy hỏi thẳng từng node [[flyio-2022-fly-postgres]]. Năm 2024, thay vì tự làm object storage, Fly.io hợp tác với Tigris: storage tương thích S3 tự phân phối object tới region có nhu cầu [[flyio-2024-tigris-object-storage]]. Năm 2023 họ thay Nomad bằng orchestrator tự viết `flyd`: không bin packing, không đồng thuận, thất bại nhanh và đồng bộ để scale từ 0 theo request [[flyio-2023-tach-scheduler-khoi-orchestrator]].
+Fly.io khởi đầu (2019) là nền tảng edge app không có lưu trữ bền, từ chối làm database hơn 300 ngày. Họ thêm volume rồi ra Fly Postgres (2021) như một "automated database": một app Postgres HA (Stolon + Consul) chạy trên chính nền tảng; Consul thành gót chân Achilles nên thay proxy bằng HAProxy hỏi thẳng từng node [[flyio-2022-fly-postgres]]. Năm 2024, thay vì tự làm object storage, Fly.io hợp tác với Tigris: storage tương thích S3 tự phân phối object tới region có nhu cầu [[flyio-2024-tigris-object-storage]]. Năm 2023 họ thay Nomad bằng orchestrator tự viết `flyd`: không bin packing, không đồng thuận, thất bại nhanh và đồng bộ để scale từ 0 theo request [[flyio-2023-tach-scheduler-khoi-orchestrator]]. Cùng năm 2020, pipeline log bỏ cụm Graylog tập trung, xử lý log ngay trên từng server bằng Vector [[flyio-2020-logging]].
 
 ## Timeline
 Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
@@ -16,6 +16,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 |---|---|---|---|
 | 2019 | 1. Khởi đầu | Nền tảng edge app không có lưu trữ bền; dữ liệu thật ở us-east-1. | [[flyio-2022-fly-postgres]] |
 | 2020 | 2. Tăng trưởng | Nền tảng ban đầu: proxy Rust + driver Nomad (Firecracker). | [[flyio-2023-tach-scheduler-khoi-orchestrator]] |
+| 2020 | 2. Tăng trưởng | Log: 7 server Graylog tập trung → Vector trên mọi server gửi thẳng Elasticsearch, schema ECS. | [[flyio-2020-logging]] |
 | 2021 | 2. Tăng trưởng | fly pg create: cụm Postgres 2 node với Stolon + Consul; sau đó HAProxy định tuyến theo health check, Consul đặt gần primary, backup bằng snapshot volume. | [[flyio-2022-fly-postgres]] |
 | 2023 | 4. Điều chỉnh | Bỏ Nomad: orchestrator `flyd` kiểu thị trường, mỗi worker là nguồn sự thật (BoltDB), trạng thái toàn hệ qua Corrosion, chính sách đẩy ra client. | [[flyio-2023-tach-scheduler-khoi-orchestrator]] |
 | 2024 | 2. Tăng trưởng | Object storage qua đối tác Tigris: S3-compatible, FoundationDB cho metadata, NVMe làm cache, phân phối object tới region có nhu cầu. | [[flyio-2024-tigris-object-storage]] |
@@ -24,5 +25,6 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[do-tin-cay-va-multi-region]]
 - [[failover-va-replica]]
 - [[nen-tang-noi-bo-cho-service]]
+- [[observability-va-monitoring]]
 - [[tach-compute-va-storage]]
 - [[tu-dong-hoa-van-hanh]]

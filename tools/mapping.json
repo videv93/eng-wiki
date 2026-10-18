@@ -1435,7 +1435,8 @@
   ],
   "ebay-2022-library-releases": [
    "nen-tang-noi-bo-cho-service",
-   "load-shedding-va-backpressure"
+   "load-shedding-va-backpressure",
+   "quan-ly-fleet-va-migrate-code"
   ],
   "gocardless-2019-postgres-query-planner": [
    "query-planner-va-hieu-nang-truy-van",
@@ -1459,7 +1460,8 @@
   ],
   "allegro-2024-tu-dong-migrate-code": [
    "nen-tang-noi-bo-cho-service",
-   "migration-khong-downtime"
+   "migration-khong-downtime",
+   "quan-ly-fleet-va-migrate-code"
   ],
   "kubernetes-2026-controller-runtime-cache": [
    "cache-va-invalidation",
@@ -1622,7 +1624,8 @@
   ],
   "spotify-2026-honk-migrate-dataset": [
    "migration-khong-downtime",
-   "pipeline-du-lieu-va-analytics"
+   "pipeline-du-lieu-va-analytics",
+   "quan-ly-fleet-va-migrate-code"
   ],
   "memsql-2012-kien-truc": [
    "chon-database-theo-workload",
@@ -1759,7 +1762,8 @@
   ],
   "spotify-2022-doi-data-orchestration": [
    "pipeline-du-lieu-va-analytics",
-   "nen-tang-noi-bo-cho-service"
+   "nen-tang-noi-bo-cho-service",
+   "quan-ly-fleet-va-migrate-code"
   ],
   "slack-2025-chef-an-toan": [
    "deploy-va-release-an-toan",
@@ -1769,6 +1773,60 @@
    "deploy-va-release-an-toan",
    "nen-tang-noi-bo-cho-service",
    "tu-dong-hoa-van-hanh"
+  ],
+  "goldmansachs-2023-secdb-observability": [
+   "observability-va-monitoring",
+   "xu-ly-su-co-va-on-call"
+  ],
+  "ebay-2019-cal-logging-tap-trung": [
+   "observability-va-monitoring",
+   "batching-va-round-trip"
+  ],
+  "spotify-2023-fleet-management-phan-3": [
+   "quan-ly-fleet-va-migrate-code",
+   "deploy-va-release-an-toan"
+  ],
+  "uber-2026-monitoring-sang-observability": [
+   "observability-va-monitoring"
+  ],
+  "shopify-2022-cache-khong-marshal-phan-2": [
+   "cache-va-invalidation",
+   "migration-khong-downtime"
+  ],
+  "spotify-2023-fleet-management-phan-2": [
+   "quan-ly-fleet-va-migrate-code",
+   "tu-dong-hoa-van-hanh",
+   "nen-tang-noi-bo-cho-service"
+  ],
+  "flyio-2020-logging": [
+   "observability-va-monitoring"
+  ],
+  "grab-2019-logging-stack": [
+   "observability-va-monitoring",
+   "chi-phi-ha-tang",
+   "ha-tang-tim-kiem"
+  ],
+  "ebay-2020-prefetch-cache-item": [
+   "cache-va-invalidation"
+  ],
+  "zillow-2018-event-logging-race-condition": [
+   "ha-tang-tim-kiem",
+   "event-driven-va-message-queue",
+   "observability-va-monitoring"
+  ],
+  "stripe-2025-realtime-analytics-billing": [
+   "pipeline-du-lieu-va-analytics"
+  ],
+  "gitlab-2020-toi-uu-chi-phi-ha-tang": [
+   "chi-phi-ha-tang"
+  ],
+  "shopify-2022-cache-khong-marshal-phan-1": [
+   "cache-va-invalidation",
+   "deploy-va-release-an-toan"
+  ],
+  "spotify-2023-fleet-management-phan-1": [
+   "quan-ly-fleet-va-migrate-code",
+   "nen-tang-noi-bo-cho-service"
   ]
  },
  "url_slug": {
@@ -2135,7 +2193,21 @@
   "https://slack.engineering/advancing-our-chef-infrastructure-safety-without-disruption/": "slack-2025-chef-an-toan",
   "https://developers.soundcloud.com/blog/alerting-on-slos": "soundcloud-2019-alert-theo-slo",
   "https://engineering.atspotify.com/2022/03/why-we-switched-our-data-orchestration-service/": "spotify-2022-doi-data-orchestration",
-  "https://trigger.dev/blog/firebun": "triggerdev-2026-node-sang-bun"
+  "https://trigger.dev/blog/firebun": "triggerdev-2026-node-sang-bun",
+  "https://tech.ebayinc.com/engineering/prefetch-caching-of-ebay-items/": "ebay-2020-prefetch-cache-item",
+  "https://tech.ebayinc.com/engineering/low-latency-and-high-throughput-cal-ingress/": "ebay-2019-cal-logging-tap-trung",
+  "https://fly.io/blog/fly-behind-the-scenes-fresh-logging/": "flyio-2020-logging",
+  "https://about.gitlab.com/blog/2020/10/27/how-we-optimized-our-infrastructure-spend-at-gitlab/": "gitlab-2020-toi-uu-chi-phi-ha-tang",
+  "https://developer.gs.com/blog/posts/secdb-observability-journey": "goldmansachs-2023-secdb-observability",
+  "https://engineering.grab.com/how-built-logging-stack": "grab-2019-logging-stack",
+  "https://shopify.engineering/caching-without-marshal-part-one": "shopify-2022-cache-khong-marshal-phan-1",
+  "https://engineering.atspotify.com/2023/04/spotifys-shift-to-a-fleet-first-mindset-part-1/": "spotify-2023-fleet-management-phan-1",
+  "https://engineering.atspotify.com/2023/05/fleet-management-at-spotify-part-2-the-path-to-declarative-infrastructure": "spotify-2023-fleet-management-phan-2",
+  "https://engineering.atspotify.com/2023/5/fleet-management-at-spotify-part-3-fleet-wide-refactoring": "spotify-2023-fleet-management-phan-3",
+  "https://stripe.dev/blog/how-we-built-it-real-time-analytics-for-stripe-billing": "stripe-2025-realtime-analytics-billing",
+  "https://www.uber.com/us/en/blog/from-monitoring-to-observability-cloud-native/": "uber-2026-monitoring-sang-observability",
+  "https://www.zillow.com/engineering/debugging-production-event-logging/": "zillow-2018-event-logging-race-condition",
+  "https://shopify.engineering/caching-without-marshal-part-two-messagepack": "shopify-2022-cache-khong-marshal-phan-2"
  },
  "skipped": {
   "https://engineering.zalando.com/posts/2016/07/scaling-our-tech-organization-and-architecture.html": "chỉ là link video talk, không có nội dung",
@@ -2172,6 +2244,7 @@
   "https://redis.io/blog/smooth-scaling-in-redis-cloud-pro/": "Đợt 20: thông báo sản phẩm Redis Cloud mỏng; ingest bài gốc kỹ thuật 'Atomic slot migration with Redis 8.4' (redis-2026-atomic-slot-migration) thay thế.",
   "https://www.scylladb.com/2026/06/02/rewrote-cqlsh-in-rust/": "lõi là quy trình viết lại công cụ bằng AI coding agent; phần lý do (đóng gói Python) quá mỏng",
   "https://istio.io/latest/blog/2020/docker-rate-limit/": "hướng dẫn ngắn đổi registry, không có nội dung kiến trúc",
-  "https://www.confluent.io/blog/tableflow-kafka-iceberg/": "hướng dẫn bấm console của sản phẩm, không có nội dung kiến trúc"
+  "https://www.confluent.io/blog/tableflow-kafka-iceberg/": "hướng dẫn bấm console của sản phẩm, không có nội dung kiến trúc",
+  "http://highscalability.com/blog/2013/6/18/scaling-mailbox-from-0-to-one-million-users-in-6-weeks-and-1.html": "lời khuyên chung (tóm tắt phỏng vấn), không có chi tiết kỹ thuật"
  }
 }

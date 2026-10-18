@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "2. Lõi dữ liệu & mở rộng"
 url: "https://blog.allegro.tech/2024/09/automating-code-migrations-at-scale.html"
 tags: "Code migration, Dependabot, OpenRewrite, GitHub App, Breaking change, Internal library, Spring Boot"
-concepts: ["nen-tang-noi-bo-cho-service", "migration-khong-downtime"]
+concepts: ["nen-tang-noi-bo-cho-service", "migration-khong-downtime", "quan-ly-fleet-va-migrate-code"]
 fulltext: true
 ---
 # Automating Code Migrations at Scale
@@ -38,5 +38,6 @@ fulltext: true
 - Tự động hoá mất niềm tin rất nhanh khi PR khó hiểu hoặc chồng chất; giải thích trong PR là một phần của sản phẩm.
 
 ## Liên quan
+- [[quan-ly-fleet-va-migrate-code]]
 - [[ebay-2022-library-releases]] · [[allegro-2024-circuit-breaker]] · [[allegro-2015-tien-hoa-kien-truc]] · [[slack-2023-migrate-imdsv2]]
 - [[nen-tang-noi-bo-cho-service]] · [[migration-khong-downtime]]

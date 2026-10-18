@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "1. Bức tranh tổng thể"
 url: "https://tech.ebayinc.com/engineering/a-lightweight-distributed-architecture-to-handle-thousands-of-library-releases-at-ebay/"
 tags: "Release, Maven, Jenkins, DAG, Work queue, Push vs pull, Build system migration"
-concepts: ["nen-tang-noi-bo-cho-service", "load-shedding-va-backpressure"]
+concepts: ["nen-tang-noi-bo-cho-service", "load-shedding-va-backpressure", "quan-ly-fleet-va-migrate-code"]
 fulltext: true
 ---
 # A Lightweight Distributed Architecture to Handle Thousands of Library Releases at eBay
@@ -37,5 +37,6 @@ fulltext: true
 - Theo eBay, mẫu "service trung tâm giữ hàng đợi + worker kéo việc" dùng lại được cho chạy test tích hợp phân tán hay thu thập dữ liệu nhiều kênh; đây là công cụ nền tảng phục vụ một cuộc migrate hệ build ([[nen-tang-noi-bo-cho-service]]).
 
 ## Liên quan
+- [[quan-ly-fleet-va-migrate-code]]
 - [[allegro-2024-tu-dong-migrate-code]] (cùng bài toán thay đổi hàng nghìn repo/thư viện) · [[ebay-2026-minerva-observability]]
 - [[nen-tang-noi-bo-cho-service]] · [[load-shedding-va-backpressure]]

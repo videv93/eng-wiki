@@ -4,7 +4,7 @@ name: Lộ trình từ đơn giản đến phức tạp
 ---
 # Lộ trình: hệ thống tiến hoá từ đơn giản đến phức tạp
 
-Tổng hợp từ 388 nguồn (đã đọc toàn văn) của 102 công ty, 1999–2026. Các giai đoạn dưới đây không phải đường bắt buộc: nhiều công ty dừng lại, đi tắt hoặc quay ngược.
+Tổng hợp từ 402 nguồn (đã đọc toàn văn) của 102 công ty, 1999–2026. Các giai đoạn dưới đây không phải đường bắt buộc: nhiều công ty dừng lại, đi tắt hoặc quay ngược.
 
 ## Giai đoạn 1: Khởi đầu đơn giản
 Một app, một database quan hệ, công nghệ quen thuộc. Mục tiêu là đội nhỏ vận hành được.
@@ -48,6 +48,7 @@ Một app, một database quan hệ, công nghệ quen thuộc. Mục tiêu là 
 - Ít SRE, nhiều team: đội reliability đứng ở trung tâm, nhúng vào team hay chia theo mức, và nhân rộng thực hành bằng mặc định: [[mo-hinh-to-chuc-sre]]
 - Hệ quan sát thành một hệ phân tán riêng: pipeline log/metric phải đo độ đầy đủ, tách nóng/lạnh, và không được chết cùng hạ tầng nó quan sát: [[observability-va-monitoring]]
 - Theo một request qua hàng chục service: truyền trace context, lấy mẫu theo hình dạng tải, hay một dòng log tổng hợp mỗi request: [[tracing-phan-tan]]
+- Số component tăng nhanh hơn số người: thay đổi xuyên suốt phải làm cho cả fleet (BOM, biến đổi code tự động, automerge, rollout theo cohort): [[quan-ly-fleet-va-migrate-code]]
 - Hoá đơn hạ tầng thành một trục scale riêng; tự xây hay thuê: [[chi-phi-ha-tang]]
 - Dữ liệu bền rời khỏi máy xử lý (đĩa qua mạng, storage dùng chung, object storage) để compute co giãn và thay thế mà không chép dữ liệu, đổi lại latency mỗi lần ghi: [[tach-compute-va-storage]]
 
@@ -96,6 +97,7 @@ Một app, một database quan hệ, công nghệ quen thuộc. Mục tiêu là 
 28. **Đo từng phần trước khi tối ưu, vì phần tưởng là chi phí thường không phải:** Mercari 2026 làm tải image nhanh hơn 70–80% mà job chỉ nhanh hơn 15%, vì giải nén mới chiếm phần lớn [[mercari-2026-cache-ci-image-runner-tam]]; ScyllaDB 2026 so IOTune với `fio` để biết lỗi ở phía mình, rồi tắt hẳn bộ điều tiết để xác nhận nghi phạm [[scylladb-2026-bigger-instances-khong-scale]]; công cụ benchmark nghẽn CPU làm DB trông như nút thắt (YCSB, [[scylladb-2026-rust-driver-dynamodb]]); Snowflake 2026 gỡ ghi thì metadata thành chi phí chính, gỡ tiếp thì chờ I/O lộ ra [[snowflake-2026-adaptive-warehouses]].
 29. **Tách thứ giữ trạng thái lâu khỏi thứ hay thay đổi:** Postman 2019 tách gateway giữ một triệu WebSocket khỏi logic hay deploy, vì mỗi lần deploy là một đợt kết nối lại 6–8 giờ [[postman-2020-trieu-ket-noi-dong-thoi]]; Hotstar 2019 bỏ cụm broker đồng bộ trạng thái, để node lá tự kéo tin [[hotstar-2019-pubsub-50m-ket-noi]]; Fly.io 2023 để mỗi worker tự là nguồn sự thật của mình, chính sách thay đổi thường xuyên đẩy ra client [[flyio-2023-tach-scheduler-khoi-orchestrator]].
 30. **Thư viện dày không nâng cấp được, dịch vụ + SDK mỏng thì được:** Spotify 2022 không đẩy được bản sửa của Luigi/Flo tới hơn 1.000 repo nên chuyển điều phối sang dịch vụ Flyte [[spotify-2022-doi-data-orchestration]]; Salesforce 2026 thu telemetry Spark ở gateway nộp job chung thay vì nhờ từng team instrument [[salesforce-2026-toi-uu-spark-8-trieu-job]]; Slack 2026 chuyển công việc nặng từ Chef chạy nền trên từng máy sang image bake sẵn do nền tảng phát hành [[slack-2026-shipyard-ec2]]. Cùng họ với eBay 2022 (push → pull thư viện) [[ebay-2022-library-releases]].
+31. **Hai phiên bản luôn cùng chạy trong lúc deploy, và dữ liệu dùng chung phải hiểu được cả hai:** cache Marshal ghi tên class làm một refactor đúng đắn thành sự cố (Shopify 2020) [[shopify-2022-cache-khong-marshal-phan-1]]; Discord 2026 cho phía nhận chấp nhận cả message cũ lẫn mới khi thêm trace context [[discord-2026-tracing-elixir]]; etcd 2025 có kho phụ sai âm thầm tới khi đổi nguồn sự thật [[etcd-2025-loi-nang-cap-3-5-len-3-6]]; job phát trước commit đọc dữ liệu cũ (Zillow 2018) [[zillow-2018-event-logging-race-condition]].
 ## Các phản ví dụ nên đọc sớm
 - LinkedIn: monolith API 400+ kỹ sư, cô lập lỗi bằng nhiều cụm chứ không bằng microservices. [[linkedin-2017-multi-cluster-monolith]]
 - Stack Overflow: monolith, 209 triệu request/ngày, thực tế chỉ cần 1 web server, nhưng mọi thứ đều dư thừa. [[stackoverflow-2016-architecture]] Lựa chọn scale up có từ 2009. [[stackoverflow-2009-architecture]]
@@ -157,3 +159,6 @@ Một app, một database quan hệ, công nghệ quen thuộc. Mục tiêu là 
 51. Alert và lịch trực: [[soundcloud-2019-alert-theo-slo]] (page theo burn rate SLO) → [[loveholidays-2021-alert-routing-theo-team]] (định tuyến theo nhãn team trên resource) ↔ [[monzo-2019-tien-hoa-on-call]] (primary + specialist) ↔ [[nubank-2019-on-call-dung-chung]] (gộp lịch trực, runbook bắt buộc) → [[monzo-2022-scaling-on-call]]; giám sát chính pipeline: [[mercari-2022-giam-sat-he-giam-sat]]
 52. Batch và CDC song song: [[doximity-2026-batch-sang-near-real-time]] (snapshot làm mốc cho CDC) ↔ [[netflix-2022-data-mesh-platform]] (nền tảng CDC/stream có schema bắt buộc) ↔ [[spotify-2022-doi-data-orchestration]] (điều phối batch từ thư viện sang dịch vụ)
 53. Hạ tầng EC2 từ sửa tại chỗ tới bất biến (series Slack): [[slack-2024-chef-infrastructure]] → [[slack-2025-chef-an-toan]] → [[slack-2026-shipyard-ec2]]; tự giữ hay thuê máy: [[dropbox-2022-phan-cung-the-he-6]] ↔ [[memgraph-2026-chuyen-sang-hetzner]]
+54. Quản lý fleet (tổng hợp ở [[quan-ly-fleet-va-migrate-code]]): [[spotify-2023-fleet-management-phan-1]] (fleet-first, vì sao) → [[spotify-2023-fleet-management-phan-2]] (hạ tầng khai báo) → [[spotify-2023-fleet-management-phan-3]] (Fleetshift, automerge, cohort) ↔ [[allegro-2024-tu-dong-migrate-code]] (OpenRewrite trong PR của Dependabot) ↔ [[ebay-2022-library-releases]] (3.000 thư viện, pull thay push)
+55. Pipeline log cỡ PB: [[grab-2019-logging-stack]] (ELK, phí giữa AZ) ↔ [[ebay-2019-cal-logging-tap-trung]] (đọc kịp để client không bỏ dữ liệu) ↔ [[flyio-2020-logging]] (dời xử lý về nguồn); hệ di sản: [[goldmansachs-2023-secdb-observability]]
+56. Cache và tương thích phiên bản: [[shopify-2022-cache-khong-marshal-phan-1]] → [[shopify-2022-cache-khong-marshal-phan-2]] ↔ [[ebay-2020-prefetch-cache-item]] (cache fail-open có đường quay về)

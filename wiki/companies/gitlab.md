@@ -1,13 +1,13 @@
 ---
 type: "company"
 name: "GitLab"
-years: "2019–2019"
-sources: 5
+years: "2019–2020"
+sources: 6
 ---
 # GitLab
 
 ## Mạch tiến hoá
-GitLab.com (~3 triệu user, 2019) dùng một replica Postgres trễ 8 giờ để khôi phục sau một lần xoá nhầm trong 90 phút [[gitlab-2019-delayed-replication]]. Cùng năm, team Delivery bỏ release tháng có feature freeze và làm continuous delivery ngay trên hạ tầng cũ, trước khi lên Kubernetes: số deploy tăng từ khoảng 7 lên 35 mỗi tháng [[gitlab-2019-hanh-trinh-cicd-kubernetes]]. Cùng năm, một lỗi SSH chập chờn hoá ra là "tyranny of the clock": job định kỳ của người dùng cùng chạy đầu phút làm sshd từ chối kết nối [[gitlab-2019-tyranny-of-the-clock]]. Cùng năm 2019, GitLab kể hai bước đưa Elasticsearch lên GitLab.com: index quá lớn (khoảng 66% dung lượng repo) nên chuyển sang index chọn lọc theo group và tự dogfood [[gitlab-2019-elasticsearch-phan-1]] [[gitlab-2019-elasticsearch-phan-2]].
+GitLab.com (~3 triệu user, 2019) dùng một replica Postgres trễ 8 giờ để khôi phục sau một lần xoá nhầm trong 90 phút [[gitlab-2019-delayed-replication]]. Cùng năm, team Delivery bỏ release tháng có feature freeze và làm continuous delivery ngay trên hạ tầng cũ, trước khi lên Kubernetes: số deploy tăng từ khoảng 7 lên 35 mỗi tháng [[gitlab-2019-hanh-trinh-cicd-kubernetes]]. Cùng năm, một lỗi SSH chập chờn hoá ra là "tyranny of the clock": job định kỳ của người dùng cùng chạy đầu phút làm sshd từ chối kết nối [[gitlab-2019-tyranny-of-the-clock]]. Cùng năm 2019, GitLab kể hai bước đưa Elasticsearch lên GitLab.com: index quá lớn (khoảng 66% dung lượng repo) nên chuyển sang index chọn lọc theo group và tự dogfood [[gitlab-2019-elasticsearch-phan-1]] [[gitlab-2019-elasticsearch-phan-2]]. Năm 2020 họ công bố khung 5 giai đoạn kiểm soát chi phí cloud, từ gán chi phí theo service tới cảnh báo chi tiêu bất thường [[gitlab-2020-toi-uu-chi-phi-ha-tang]].
 
 ## Timeline
 Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
@@ -19,6 +19,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 | 2019 | 2. Tăng trưởng | Lỗi SSH chập chờn do cron đầu phút vượt MaxStartups; tăng ngưỡng, rate limit HAProxy, đổi sang leastconn. | [[gitlab-2019-tyranny-of-the-clock]] |
 | 2019 | 3. Quy mô lớn | Bật Elasticsearch trên GitLab.com: index tốn khoảng 66% dung lượng repo, ngõ cụt forcemerge/NGram, chuyển sang cải thiện quản trị. | [[gitlab-2019-elasticsearch-phan-1]] |
 | 2019 | 3. Quy mô lớn | Index chọn lọc theo group; bật cho gitlab-org (24/6/2019) sau production readiness review; tự động backfill. | [[gitlab-2019-elasticsearch-phan-2]] |
+| 2020 | 4. Điều chỉnh | Khung 5 giai đoạn tối ưu chi phí GCP: billing export, label theo service, lifecycle backup (−900 TB), runner tải thẳng từ GCS. | [[gitlab-2020-toi-uu-chi-phi-ha-tang]] |
 
 ## Concept liên quan
 - [[chi-phi-ha-tang]]

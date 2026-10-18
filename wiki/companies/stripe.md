@@ -2,12 +2,12 @@
 type: "company"
 name: "Stripe"
 years: "2019–2026"
-sources: 2
+sources: 3
 ---
 # Stripe
 
 ## Mạch tiến hoá
-Khoảng 2.000 shard MongoDB với hơn 40 kiểu bố trí; năm 2026 Stripe thay tự sửa dạng plugin bằng tìm đường (BFS rồi Dijkstra) trên state machine của shard, mô phỏng bằng chính code Temporal, giảm 30% số lần gọi người trực [[stripe-2026-tu-sua-fleet-database]]. Năm 2019, họ kể kỹ thuật canonical log line: mỗi request phát một dòng log gom mọi thông tin chính, dùng cho cả điều tra sự cố, analytics và dashboard của khách [[stripe-2019-canonical-log-lines]].
+Khoảng 2.000 shard MongoDB với hơn 40 kiểu bố trí; năm 2026 Stripe thay tự sửa dạng plugin bằng tìm đường (BFS rồi Dijkstra) trên state machine của shard, mô phỏng bằng chính code Temporal, giảm 30% số lần gọi người trực [[stripe-2026-tu-sua-fleet-database]]. Năm 2019, họ kể kỹ thuật canonical log line: mỗi request phát một dòng log gom mọi thông tin chính, dùng cho cả điều tra sự cố, analytics và dashboard của khách [[stripe-2019-canonical-log-lines]]. Năm 2025, analytics của Stripe Billing chuyển từ batch tính lại toàn lịch sử sang stream có state, kèm quy trình đổi định nghĩa metric mà vẫn nhất quán [[stripe-2025-realtime-analytics-billing]].
 
 ## Timeline
 Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
@@ -15,6 +15,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 | Năm | Giai đoạn | Thay đổi | Nguồn |
 |---|---|---|---|
 | 2019 | 3. Quy mô lớn | Canonical log line: một dòng mỗi request mỗi service; schema protobuf, Kafka → S3 → Redshift/Presto, nuôi Developer Dashboard. | [[stripe-2019-canonical-log-lines]] |
+| 2025 | 3. Quy mô lớn | Analytics Billing: batch trễ 24 giờ → Flink state tăng dần + Pinot engine đa tầng; dưới 15 phút, query dưới 300 ms. | [[stripe-2025-realtime-analytics-billing]] |
 | 2026 | 4. Điều chỉnh | Auto-remediation fleet MongoDB: đồ thị trạng thái + bất biến an toàn, BFS → Dijkstra, sửa một phần. | [[stripe-2026-tu-sua-fleet-database]] |
 
 ## Concept liên quan

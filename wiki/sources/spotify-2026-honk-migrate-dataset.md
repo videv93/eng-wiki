@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "4. Hành trình tiến hoá"
 url: "https://engineering.atspotify.com/2026/4/background-coding-agents-dataset-migrations-honk-part-4"
 tags: "Dataset deprecation, Downstream consumers, Data lineage, Backstage, Fleet Management, Fleetshift, BigQuery Runner, dbt, Scio, Coding agent"
-concepts: ["migration-khong-downtime", "pipeline-du-lieu-va-analytics"]
+concepts: ["migration-khong-downtime", "pipeline-du-lieu-va-analytics", "quan-ly-fleet-va-migrate-code"]
 fulltext: true
 ---
 # Background Coding Agents: Downstream Consumer Dataset Migrations (Honk, Part 4)
@@ -38,5 +38,6 @@ fulltext: true
 - Ánh xạ tường minh (bảng) tốt hơn văn xuôi, cho cả máy lẫn người.
 
 ## Liên quan
+- [[quan-ly-fleet-va-migrate-code]]
 - [[allegro-2024-tu-dong-migrate-code]] · [[ebay-2022-library-releases]] · [[spotify-2021-kubernetes-cho-developer]]
 - [[migration-khong-downtime]] · [[pipeline-du-lieu-va-analytics]]

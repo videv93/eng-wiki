@@ -1,0 +1,44 @@
+---
+type: concept
+name: Quản lý fleet và migrate code hàng loạt
+sources: [spotify-2022-doi-data-orchestration, ebay-2022-library-releases, spotify-2023-fleet-management-phan-1, spotify-2023-fleet-management-phan-2, spotify-2023-fleet-management-phan-3, allegro-2024-tu-dong-migrate-code, spotify-2026-honk-migrate-dataset]
+---
+# Quản lý fleet và migrate code hàng loạt
+
+## Bài toán
+Khi số component (repo, service, pipeline, thư viện) tăng nhanh hơn số kỹ sư, chi phí của mỗi thay đổi xuyên suốt (nâng thư viện, vá bảo mật, đổi API nội bộ, khai tử dataset) tỉ lệ với số component chứ không với độ khó của thay đổi. Mỗi team tự làm thì một migration kéo dài nhiều tháng (Spotify: nâng Java mất 8 tháng, khoảng 2.000 PR) và luôn có đuôi dài không ai làm. Bài toán ở đây là **đổi đơn vị thay đổi từ "một repo" sang "cả fleet"**: ai viết thay đổi, máy áp nó thế nào, và vì sao chủ của mỗi repo tin được thay đổi mà họ không viết.
+
+Trang này nói về thay đổi code và cấu hình trên nhiều repo. Migration dữ liệu/hệ thống đang chạy nằm ở [[migration-khong-downtime]]; nền tảng nói chung nằm ở [[nen-tang-noi-bo-cho-service]].
+
+## Diễn tiến theo thời gian
+- **2019→2022 · Spotify:** điều phối 20.000 pipeline batch phát hành dưới dạng thư viện (Luigi, Flo) đóng trong image; user không nâng phiên bản nên nền tảng không đẩy được bản sửa tới hơn 1.000 repo. Chuyển sang dịch vụ Flyte với SDK mỏng: logic ở backend, nâng cấp tập trung. [[spotify-2022-doi-data-orchestration]]
+- **2021→2023 · Spotify (Fleet Management):** fleet-first: hơn 80% component production được quản lý; BOM Java tự onboard mọi backend và tự merge (96% dùng BOM, 80% bản dưới 7 ngày tuổi); Fleetshift chạy biến đổi code đóng trong image Docker trên Kubernetes, automerger mặc định bật (opt-out), Fleetsweep thử trước khi gửi PR, rollout theo cohort cho pipeline batch. 2022: hơn 270.000 PR, 77% tự merge; framework mới tới 70% service từ khoảng 200 ngày còn dưới 7 ngày; Log4j tới 80% backend trong 9 giờ. Hạ tầng phải khai báo dạng dữ liệu (Kubernetes CRD, khoảng 20 operator) mới thay đổi hàng loạt được. [[spotify-2023-fleet-management-phan-1]] [[spotify-2023-fleet-management-phan-2]] [[spotify-2023-fleet-management-phan-3]]
+- **2022 · eBay:** release lại hơn 3.000 thư viện cũ sau khi chuyển sang Maven: dựng DAG phụ thuộc, ưu tiên nút chặn nhiều cha; đổi từ push (service trung tâm kích job Jenkins) sang pull (job tự hỏi việc tiếp theo): từ 2–3 ngày còn khoảng 2 giờ. [[ebay-2022-library-releases]]
+- **2024 · Allegro:** hơn 2.000 service; breaking change của thư viện nội bộ được migrate bằng recipe OpenRewrite chạy vào chính PR của Dependabot; tự động 90% là đủ; migration có hạn chót thì force-merge PR đã build xanh. Theo Allegro, ai gây breaking change thì viết cách sửa; niềm tin mất nhanh khi PR khó hiểu hoặc chồng chất. [[allegro-2024-tu-dong-migrate-code]]
+- **2025 · Spotify (Honk):** dùng lineage trong Backstage, Fleetshift và coding agent chuyển khoảng 1.800 pipeline khỏi hai dataset bị khai tử: 240 PR; bảng ánh xạ trường tường minh; bỏ Scio vì mỗi team viết một kiểu; repo không có test thì phải kiểm tay. [[spotify-2026-honk-migrate-dataset]]
+
+## Các lựa chọn và đánh đổi
+| Lựa chọn | Được | Mất | Nguồn |
+|---|---|---|---|
+| Mỗi team tự migrate theo hướng dẫn | Không cần công cụ | Nhiều tháng, đuôi dài, công lặp lại N lần | [[spotify-2023-fleet-management-phan-1]] |
+| Team gây thay đổi viết bản sửa tự động (recipe/image) | Tổng chi phí giảm khi N lớn | Thêm việc cho người giữ thư viện; phải học công cụ | [[allegro-2024-tu-dong-migrate-code]], [[spotify-2023-fleet-management-phan-3]] |
+| Tự merge khi qua test | Thay đổi phủ fleet trong ngày | Phụ thuộc chất lượng test từng repo; cần theo dõi sau merge | [[spotify-2023-fleet-management-phan-3]] |
+| Rollout theo cohort dựa trên kết quả chạy thật | Bắt lỗi mà test trước merge không thấy | Chậm hơn; cần hệ đo sức khoẻ (deploy/chạy thành công) | [[spotify-2023-fleet-management-phan-3]] |
+| Thư viện dày vs dịch vụ + SDK mỏng | Dịch vụ: nâng cấp tập trung, nhìn được workload | Phải vận hành dịch vụ; migrate người dùng sang | [[spotify-2022-doi-data-orchestration]] |
+| Pull thay push khi phân việc cho worker | Ít node, không chờ lập lịch, dùng lại cache | Cần service trung tâm giữ hàng đợi | [[ebay-2022-library-releases]] |
+
+## Quy tắc rút ra
+1. **Chuẩn hoá trước, tự động hoá sau:** component càng giống nhau (framework, BOM, chuẩn công nghệ) thì thay đổi hàng loạt càng rẻ; phần không chuẩn hoá luôn là đuôi tự động hoá không với tới (Spotify 2023, Honk 2025). [[spotify-2023-fleet-management-phan-1]] [[spotify-2026-honk-migrate-dataset]]
+2. **Ai gây breaking change thì viết bản sửa**, chạy vào luồng có sẵn (PR của Dependabot, shift hằng ngày) thay vì bắt người dùng học công cụ mới. [[allegro-2024-tu-dong-migrate-code]] [[spotify-2023-fleet-management-phan-3]]
+3. **Thay đổi không ai review cần test, canary, theo dõi sau merge, và khả năng deploy từ main bất kỳ lúc nào** (repave hằng tuần). [[spotify-2023-fleet-management-phan-1]]
+4. **Mặc định bật (opt-out) cộng chỉ số sẵn sàng theo component** tạo động lực bổ sung test, thay vì chờ team tự chọn tham gia. [[spotify-2023-fleet-management-phan-3]]
+5. **Cấu hình phải là dữ liệu và nằm trong version control** thì máy mới sửa hàng loạt được; nhập được hạ tầng sẵn có mà không đổi nó. [[spotify-2023-fleet-management-phan-2]]
+6. **Thử trên toàn fleet trước khi gửi PR** (chạy biến đổi + build trên nhánh tạm) để không làm phiền người khác bằng PR hỏng. [[spotify-2023-fleet-management-phan-3]]
+7. **Hạn chót + force-merge** là đuôi của danh sách ngoại lệ co dần khi migration có lý do bảo mật. [[allegro-2024-tu-dong-migrate-code]]
+8. **Đo thời gian để một thay đổi phủ X% fleet** làm chỉ số tốc độ của nền tảng. [[spotify-2023-fleet-management-phan-1]]
+
+## Câu hỏi mở
+- Mọi nguồn là tự kể; chưa có nguồn nêu tỉ lệ sự cố do thay đổi tự merge gây ra.
+- Monorepo (Google, Shopify monolith) và polyrepo (Spotify, Allegro) đối xử bài toán này khác nhau; chưa có nguồn so sánh trực tiếp trong wiki. Spotify cho rằng cách làm của họ vẫn áp được nếu chuyển sang monorepo.
+- Coding agent (Honk) mở rộng được tới loại thay đổi nào khi repo thiếu test: Spotify 2025 dừng ở việc để team chủ kiểm tay.
+- Liên hệ: [[nen-tang-noi-bo-cho-service]] (nền tảng đẩy mặc định), [[migration-khong-downtime]] (migration hệ đang chạy, danh sách ngoại lệ co dần), [[deploy-va-release-an-toan]] (canary, rollout theo cohort), [[tu-dong-hoa-van-hanh]] (operator, reconcile), [[pipeline-du-lieu-va-analytics]] (khai tử dataset, lineage).

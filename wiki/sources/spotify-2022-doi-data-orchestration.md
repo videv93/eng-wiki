@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "2. Lõi dữ liệu & mở rộng"
 url: "https://engineering.atspotify.com/2022/03/why-we-switched-our-data-orchestration-service/"
 tags: "Data orchestration, Luigi, Flo, Styx, Flyte, Library vs service, Thin SDK, Workflow visibility, Batch pipeline"
-concepts: ["pipeline-du-lieu-va-analytics", "nen-tang-noi-bo-cho-service"]
+concepts: ["pipeline-du-lieu-va-analytics", "nen-tang-noi-bo-cho-service", "quan-ly-fleet-va-migrate-code"]
 fulltext: true
 ---
 # Why We Switched Our Data Orchestration Service
@@ -37,5 +37,6 @@ fulltext: true
 - Muốn tự động hoá trên workflow (backfill, báo trễ) thì nền tảng phải thấy được cấu trúc workflow trước khi chạy.
 
 ## Liên quan
+- [[quan-ly-fleet-va-migrate-code]]
 - [[spotify-2026-honk-migrate-dataset]] · [[shopify-2022-airflow]] · [[render-2026-workflows-data-pipeline]] · [[ebay-2022-library-releases]]
 - [[pipeline-du-lieu-va-analytics]] · [[nen-tang-noi-bo-cho-service]]

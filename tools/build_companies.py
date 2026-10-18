@@ -950,6 +950,35 @@ for k, add, story in [
 ]:
     name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
 
+# Đợt 24 (2026-10-18)
+for k, add, story in [
+ ("ebay", [(2019, "3. Quy mô lớn", "CAL Ingress gom khoảng 2,5 PB log/ngày qua 1 triệu kết nối: tách đọc/xử lý (Netty), off-heap, nén theo lô, ghi lười qua ring buffer.", "ebay-2019-cal-logging-tap-trung"),
+           (2020, "3. Quy mô lớn", "Prefetch trang item từ kết quả tìm kiếm vào memcached (fail-open, TTL vài phút): phủ 70% traffic, nhanh hơn khoảng 400 ms.", "ebay-2020-prefetch-cache-item")],
+  " Ở tầng vận hành và tốc độ, CAL gom khoảng 2,5 PB log mỗi ngày với yêu cầu đọc kịp để client không bỏ dữ liệu [[ebay-2019-cal-logging-tap-trung]], và trang item được prefetch vào cache ngay khi user còn ở trang tìm kiếm [[ebay-2020-prefetch-cache-item]]."),
+ ("flyio", [(2020, "2. Tăng trưởng", "Log: 7 server Graylog tập trung → Vector trên mọi server gửi thẳng Elasticsearch, schema ECS.", "flyio-2020-logging")],
+  " Cùng năm 2020, pipeline log bỏ cụm Graylog tập trung, xử lý log ngay trên từng server bằng Vector [[flyio-2020-logging]]."),
+ ("gitlab", [(2020, "4. Điều chỉnh", "Khung 5 giai đoạn tối ưu chi phí GCP: billing export, label theo service, lifecycle backup (−900 TB), runner tải thẳng từ GCS.", "gitlab-2020-toi-uu-chi-phi-ha-tang")],
+  " Năm 2020 họ công bố khung 5 giai đoạn kiểm soát chi phí cloud, từ gán chi phí theo service tới cảnh báo chi tiêu bất thường [[gitlab-2020-toi-uu-chi-phi-ha-tang]]."),
+ ("goldman-sachs", [(2020, "4. Điều chỉnh", "SecDb (hơn 10.000 DB trong RAM): TSDB + email → Prometheus/Alertmanager qua probe ngoài, metric server trong DB, Prometheus khu vực (khoảng 2020–2023).", "goldmansachs-2023-secdb-observability")],
+  " Ở nền tảng giao dịch 30 năm tuổi SecDb, họ chuyển giám sát từ TSDB và email batch sang Prometheus theo từng bước, bắt đầu bằng probe không đụng vào DB [[goldmansachs-2023-secdb-observability]]."),
+ ("grab", [(2018, "3. Quy mô lớn", "Logging ELK tự vận hành: 25 TB/ngày, hơn 400 node; field data cache, segment memory, analyzer; ghim index theo zone vì phí giữa AZ khoảng 30%.", "grab-2019-logging-stack")],
+  " Trước đó (bài 2019), họ dựng cụm ELK cho log cỡ PB và phát hiện phí traffic giữa AZ chiếm khoảng 30% chi phí cụm [[grab-2019-logging-stack]]."),
+ ("zillow", [(2018, "2. Tăng trưởng", "Index Elasticsearch lệch DB: event logging có ngữ cảnh + job đối chiếu tìm ra job chạy trước commit và đọc replica trễ.", "zillow-2018-event-logging-race-condition")],
+  " Năm 2018, sau khi chuyển dữ liệu căn hộ từ MongoDB sang SQL, index tìm kiếm lệch với DB vì job phát trước commit; họ tìm ra bằng event logging có ngữ cảnh [[zillow-2018-event-logging-race-condition]]."),
+ ("shopify", [(2020, "3. Quy mô lớn", "Sự cố khi deploy refactor: cache Marshal chứa tên class; chuyển cache monolith sang MessagePack có tiền tố phiên bản (khoảng 6 tháng song song).", "shopify-2022-cache-khong-marshal-phan-1"),
+              (2021, "3. Quy mô lớn", "Migrate cache: ghi MessagePack, fallback Marshal kèm log, 95% ngay, đuôi dài bằng type packable, rồi bỏ Marshal.", "shopify-2022-cache-khong-marshal-phan-2")],
+  " Một refactor đúng đắn từng gây sự cố vì cache Marshal của monolith chứa tên class; họ chuyển cache sang MessagePack để dữ liệu không hiểu được chỉ thành trượt cache [[shopify-2022-cache-khong-marshal-phan-1]] [[shopify-2022-cache-khong-marshal-phan-2]]."),
+ ("spotify", [(2021, "3. Quy mô lớn", "Fleet Management: fleet-first, hơn 80% component được quản lý; Log4j tới 80% backend trong 9 giờ; framework mới tới 70% service dưới 7 ngày.", "spotify-2023-fleet-management-phan-1"),
+              (2021, "3. Quy mô lớn", "Hạ tầng khai báo trên Kubernetes CRD (hơn 3.000 project GCP, khoảng 20 operator) thay cấu hình theo máy sau lift and shift.", "spotify-2023-fleet-management-phan-2"),
+              (2022, "3. Quy mô lớn", "Fleetshift + automerger + Fleetsweep + BOM: hơn 270.000 PR năm 2022, 77% tự merge; rollout theo cohort.", "spotify-2023-fleet-management-phan-3")],
+  " Từ 2021, Fleet Management biến thay đổi xuyên suốt thành việc của cả fleet: hạ tầng khai báo trên Kubernetes, BOM và Fleetshift gửi PR tự merge tới hàng nghìn repo [[spotify-2023-fleet-management-phan-1]] [[spotify-2023-fleet-management-phan-2]] [[spotify-2023-fleet-management-phan-3]]."),
+ ("stripe", [(2025, "3. Quy mô lớn", "Analytics Billing: batch trễ 24 giờ → Flink state tăng dần + Pinot engine đa tầng; dưới 15 phút, query dưới 300 ms.", "stripe-2025-realtime-analytics-billing")],
+  " Năm 2025, analytics của Stripe Billing chuyển từ batch tính lại toàn lịch sử sang stream có state, kèm quy trình đổi định nghĩa metric mà vẫn nhất quán [[stripe-2025-realtime-analytics-billing]]."),
+ ("uber", [(2026, "4. Điều chỉnh", "Giám sát mạng nội bộ: hệ thương mại → Telegraf + Prometheus/Thanos, cấu hình sinh từ inventory, tầng nhập alert gom trùng.", "uber-2026-monitoring-sang-observability")],
+  " Cùng năm, mạng nội bộ công ty chuyển sang stack giám sát mã nguồn mở với cấu hình sinh từ inventory [[uber-2026-monitoring-sang-observability]]."),
+]:
+    name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
+
 for slug, (name, story, rows) in C.items():
     p = W / "companies" / f"{slug}.md"
     srcs = sorted({r[3] for r in rows}); assert all(s in src for s in srcs), slug
