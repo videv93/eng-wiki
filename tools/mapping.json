@@ -768,7 +768,8 @@
   ],
   "neon-2026-cai-thien-do-tin-cay": [
    "su-co-va-postmortem",
-   "deploy-va-release-an-toan"
+   "deploy-va-release-an-toan",
+   "query-planner-va-hieu-nang-truy-van"
   ],
   "algolia-2015-dns-fallback": [
    "do-tin-cay-va-multi-region"
@@ -968,7 +969,8 @@
   "zerodha-2021-working-with-postgresql": [
    "sharding-va-tach-database",
    "cache-va-invalidation",
-   "chon-database-theo-workload"
+   "chon-database-theo-workload",
+   "query-planner-va-hieu-nang-truy-van"
   ],
   "railway-2026-su-co-cache-du-lieu-user": [
    "cache-va-invalidation",
@@ -1410,6 +1412,59 @@
   "walmart-2018-item-availability-analytics": [
    "pipeline-du-lieu-va-analytics",
    "chon-database-theo-workload"
+  ],
+  "kubernetes-2018-ipvs-load-balancing": [
+   "nen-tang-noi-bo-cho-service"
+  ],
+  "prometheus-2019-remote-read-streaming": [
+   "observability-va-monitoring",
+   "load-shedding-va-backpressure"
+  ],
+  "render-2024-postgres-stats": [
+   "query-planner-va-hieu-nang-truy-van"
+  ],
+  "ebay-2022-library-releases": [
+   "nen-tang-noi-bo-cho-service",
+   "load-shedding-va-backpressure"
+  ],
+  "gocardless-2019-postgres-query-planner": [
+   "query-planner-va-hieu-nang-truy-van",
+   "su-co-va-postmortem"
+  ],
+  "clickhouse-2025-cdc-timescale": [
+   "pipeline-du-lieu-va-analytics",
+   "migration-khong-downtime"
+  ],
+  "render-2026-workflows-data-pipeline": [
+   "pipeline-du-lieu-va-analytics",
+   "chi-phi-ha-tang"
+  ],
+  "slack-2026-emr-ssh-sang-rest": [
+   "pipeline-du-lieu-va-analytics",
+   "migration-khong-downtime"
+  ],
+  "grab-2026-data-mesh-certification": [
+   "pipeline-du-lieu-va-analytics",
+   "event-driven-va-message-queue"
+  ],
+  "allegro-2024-tu-dong-migrate-code": [
+   "nen-tang-noi-bo-cho-service",
+   "migration-khong-downtime"
+  ],
+  "kubernetes-2026-controller-runtime-cache": [
+   "cache-va-invalidation",
+   "scale-doc-truoc"
+  ],
+  "netflix-2020-hexagonal": [
+   "monolith-va-microservices",
+   "migration-khong-downtime"
+  ],
+  "medium-2016-dynamodb-spark": [
+   "pipeline-du-lieu-va-analytics"
+  ],
+  "grab-2025-data-mesh-signals-marketplace": [
+   "pipeline-du-lieu-va-analytics",
+   "nen-tang-noi-bo-cho-service"
   ]
  },
  "url_slug": {
@@ -1688,7 +1743,21 @@
   "https://medium.com/tinder-engineering/how-we-improved-our-performance-using-elasticsearch-plugins-part-1-b0850a7e5224": "tinder-2019-elasticsearch-plugins-phan-1",
   "https://medium.com/tinder-engineering/how-we-improved-our-performance-using-elasticsearch-plugins-part-2-b051da2ee85b": "tinder-2019-elasticsearch-plugins-phan-2",
   "https://tech.trivago.com/post/2024-05-14-image-migration-to-gcp": "trivago-2024-image-migration-gcp",
-  "https://medium.com/walmartlabs/how-we-build-a-robust-analytics-platform-using-spark-kafka-and-cassandra-lambda-architecture-70c2d1bc8981": "walmart-2018-item-availability-analytics"
+  "https://medium.com/walmartlabs/how-we-build-a-robust-analytics-platform-using-spark-kafka-and-cassandra-lambda-architecture-70c2d1bc8981": "walmart-2018-item-availability-analytics",
+  "https://engineering.grab.com/signals-market-place": "grab-2025-data-mesh-signals-marketplace",
+  "https://engineering.grab.com/data-mesh-part-2-the-foundational-tools-behind-certification": "grab-2026-data-mesh-certification",
+  "https://medium.engineering/mediums-dynamodb-data-source-for-apache-spark-62c6599a6dfd": "medium-2016-dynamodb-spark",
+  "https://render.com/blog/postgresql-slow-query-to-fast-via-stats": "render-2024-postgres-stats",
+  "https://gocardless.com/blog/debugging-the-postgres-query-planner/": "gocardless-2019-postgres-query-planner",
+  "https://render.com/blog/how-render-workflows-powers-our-internal-data-pipeline": "render-2026-workflows-data-pipeline",
+  "https://slack.engineering/from-ssh-to-rest-a-security-driven-modernization-of-slacks-emr-data-pipelines/": "slack-2026-emr-ssh-sang-rest",
+  "https://clickhouse.com/blog/timescale-to-clickhouse-clickpipe-cdc": "clickhouse-2025-cdc-timescale",
+  "https://prometheus.io/blog/2019/10/10/remote-read-meets-streaming/": "prometheus-2019-remote-read-streaming",
+  "https://kubernetes.io/blog/2018/07/09/ipvs-based-in-cluster-load-balancing-deep-dive/": "kubernetes-2018-ipvs-load-balancing",
+  "https://kubernetes.io/blog/2026/07/29/controller-runtime-cache-explained/": "kubernetes-2026-controller-runtime-cache",
+  "https://tech.ebayinc.com/engineering/a-lightweight-distributed-architecture-to-handle-thousands-of-library-releases-at-ebay/": "ebay-2022-library-releases",
+  "https://blog.allegro.tech/2024/09/automating-code-migrations-at-scale.html": "allegro-2024-tu-dong-migrate-code",
+  "https://netflixtechblog.com/ready-for-changes-with-hexagonal-architecture-b315ec967749": "netflix-2020-hexagonal"
  },
  "skipped": {
   "https://engineering.zalando.com/posts/2016/07/scaling-our-tech-organization-and-architecture.html": "chỉ là link video talk, không có nội dung",

@@ -25,5 +25,6 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[chon-database-theo-workload]]
 - [[doi-ngon-ngu-va-runtime]]
 - [[event-driven-va-message-queue]]
+- [[query-planner-va-hieu-nang-truy-van]]
 - [[realtime-va-fan-out]]
 - [[sharding-va-tach-database]]

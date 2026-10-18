@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "3. Vận hành & độ tin cậy"
 url: "https://neon.com/blog/how-we-systematically-improved-our-reliability"
 tags: "Postmortem, Control plane, Risk score, Premortem, Cell"
-concepts: ["su-co-va-postmortem", "deploy-va-release-an-toan"]
+concepts: ["su-co-va-postmortem", "deploy-va-release-an-toan", "query-planner-va-hieu-nang-truy-van"]
 fulltext: true
 ---
 # How we systematically improved our reliability
@@ -54,4 +54,5 @@ fulltext: true
 ## Liên quan
 - [[su-co-va-postmortem]]
 - [[deploy-va-release-an-toan]]
+- [[query-planner-va-hieu-nang-truy-van]]
 - Cùng công ty: [[neon-2025-aws-cni-outage]]

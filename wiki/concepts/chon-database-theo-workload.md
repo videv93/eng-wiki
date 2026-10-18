@@ -91,4 +91,4 @@ Không có database tốt nhất, chỉ có database hợp với mẫu đọc/gh
 
 ## Câu hỏi mở
 - Uber chọn MySQL, còn Instagram và Figma gắn bó với Postgres ở quy mô lớn. Từ toàn văn, các yếu tố Uber nêu (nhiều index + nhiều update, replication xuyên vùng, nâng cấp major) không được Figma nhắc tới; Figma thì dùng logical replication để nâng cấp major ([[figma-2023-db-growing-pains]]). Có thể là do khác workload và Postgres đã tiến bộ sau 9.2, nhưng **chưa có nguồn đối chiếu trực tiếp**. Cần ingest phản hồi của cộng đồng Postgres năm 2016.
-- Liên hệ: [[sharding-va-tach-database]], [[hot-partition-va-thundering-herd]].
+- Liên hệ: [[sharding-va-tach-database]], [[hot-partition-va-thundering-herd]], [[query-planner-va-hieu-nang-truy-van]] (plan sai vì thống kê trước khi kết luận phải đổi DB).

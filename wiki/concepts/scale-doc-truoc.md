@@ -1,7 +1,7 @@
 ---
 type: concept
 name: Scale dọc trước khi scale ngang
-sources: [instagram-2011-what-powers-instagram, whatsapp-2012-2-trieu-ket-noi, stackoverflow-2016-architecture, instagram-2017-tat-python-gc, github-2021-partitioning-mysql, figma-2023-db-growing-pains, instagram-2013-postgres-5-meo, shopify-2018-pods, figma-2019-ha-tang-tong-quan, dropbox-2022-magic-pocket-bo-ssd-cache, meta-2025-tien-hoa-ha-tang, openai-2018-kubernetes-2500-node, booking-2014-crash-safe-replication, wix-2020-6-event-driven-patterns-phan-1, upstash-2026-redis-khi-mat-az, gojek-2022-geo-search-10x, triggerdev-2026-su-co-runs-list, canva-2026-session-revocations, github-2026-git-cho-agent, alibaba-2018-polardb-tien-hoa]
+sources: [instagram-2011-what-powers-instagram, whatsapp-2012-2-trieu-ket-noi, stackoverflow-2016-architecture, instagram-2017-tat-python-gc, github-2021-partitioning-mysql, figma-2023-db-growing-pains, instagram-2013-postgres-5-meo, shopify-2018-pods, figma-2019-ha-tang-tong-quan, dropbox-2022-magic-pocket-bo-ssd-cache, meta-2025-tien-hoa-ha-tang, openai-2018-kubernetes-2500-node, booking-2014-crash-safe-replication, wix-2020-6-event-driven-patterns-phan-1, upstash-2026-redis-khi-mat-az, gojek-2022-geo-search-10x, triggerdev-2026-su-co-runs-list, canva-2026-session-revocations, github-2026-git-cho-agent, alibaba-2018-polardb-tien-hoa, kubernetes-2026-controller-runtime-cache]
 ---
 # Scale dọc trước khi scale ngang
 
@@ -29,6 +29,7 @@ Thêm máy (scale ngang) kéo theo độ phức tạp phân tán. Bắt mỗi m�
 - **2026 · Trigger.dev:** query dashboard nặng tranh RAM với merge nền của ClickHouse và góp phần gây sự cố; tách **instance ClickHouse chỉ đọc** cho runs list và log. [[triggerdev-2026-su-co-runs-list]]
 - **2026 · Canva:** read replica được thêm để chịu tải đọc do **chính hệ thống** tạo ra (gateway nạp cache khi deploy). Chuyển phần nạp hàng loạt sang object storage, chỉ còn 2 replica để dự phòng. [[canva-2026-session-revocations]]
 - **2026 · GitHub:** "đọc dễ scale, ghi khó hơn nhiều": thêm replica đầy đủ để đỡ đọc làm mọi push chậm đi; tách năng lực đọc sang worker nhẹ có cache trên một lớp storage bền, để spike đọc (CI fan-out, đội agent, clone lớn) không thêm việc cho ghi. [[github-2026-git-cho-agent]]
+- **2026 · Kubernetes:** mọi controller đọc từ bản sao trong bộ nhớ cập nhật bằng watch thay vì gọi API server mỗi lần reconcile; hàng đợi theo key có gộp biến bão sự kiện thành ít lần reconcile. [[kubernetes-2026-controller-runtime-cache]]
 
 ## Quy tắc rút ra
 1. **Đo trước, tối ưu đúng điểm nghẽn**, rồi mới phân tán. Instagram dùng `perf` để tìm thủ phạm; Stack Overflow đo mọi request bằng MiniProfiler.

@@ -21,5 +21,6 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 ## Concept liên quan
 - [[deploy-va-release-an-toan]]
 - [[migration-khong-downtime]]
+- [[query-planner-va-hieu-nang-truy-van]]
 - [[sharding-va-tach-database]]
 - [[su-co-va-postmortem]]

@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "2. Lõi dữ liệu & mở rộng"
 url: "https://zerodha.tech/blog/working-with-postgresql/"
 tags: "Postgres, Partitioning, postgres_fdw, Sharding theo thời gian, Vacuum, Hot cache, Denormalize"
-concepts: ["sharding-va-tach-database", "cache-va-invalidation", "chon-database-theo-workload"]
+concepts: ["sharding-va-tach-database", "cache-va-invalidation", "chon-database-theo-workload", "query-planner-va-hieu-nang-truy-van"]
 fulltext: true
 ---
 # Working with PostgreSQL
@@ -41,4 +41,5 @@ fulltext: true
 
 ## Liên quan
 - [[zerodha-2021-scale-bang-le-thuong]]
+- [[query-planner-va-hieu-nang-truy-van]]
 - [[sharding-va-tach-database]] · [[cache-va-invalidation]] · [[chon-database-theo-workload]]

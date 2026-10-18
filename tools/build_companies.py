@@ -743,6 +743,40 @@ for k, add, story in [
     name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
 LABEL[("trivago", 2018, "trivago-2024-image-migration-gcp")] = "2018→2024"
 
+# Đợt 18 (2026-10-18)
+C.update({
+"kubernetes": ("Kubernetes", """Hai nguồn của dự án Kubernetes trong wiki đều kể quyết định kiến trúc nằm bên trong nền tảng mà nhiều công ty khác dựng lên trên. Năm 2018, kube-proxy dùng iptables (danh sách luật vốn cho firewall) là nút cổ chai thật của cụm 5.000 node dù control plane đã hỗ trợ cỡ đó; chế độ IPVS dùng bảng băm lên GA ở bản 1.11 [[kubernetes-2018-ipvs-load-balancing]]. Bài năm 2026 giải thích vì sao controller không làm sập API server: mọi lần đọc đi vào cache cục bộ dựng bằng list + watch, ghi mới đi thẳng server; cái giá là đọc có thể cũ và bộ nhớ phải được giới hạn chủ động [[kubernetes-2026-controller-runtime-cache]].""", [
+ (2018, "3. Quy mô lớn", "kube-proxy chế độ IPVS lên GA (1.11): bảng băm thay cho danh sách luật iptables, vốn là nút cổ chai ở cụm 5.000 node.", "kubernetes-2018-ipvs-load-balancing"),
+ (2026, "3. Quy mô lớn", "Giải thích cache của controller-runtime: list + watch theo resourceVersion, RealFIFO, index ngược, đọc cache/ghi server, kiểm soát bộ nhớ.", "kubernetes-2026-controller-runtime-cache")]),
+"prometheus": ("Prometheus", """Nguồn duy nhất của dự án Prometheus trong wiki là thay đổi giao thức remote read ở bản 2.13 (2019): thay vì gom toàn bộ kết quả chưa nén vào một message protobuf (tới 2,5 GB mỗi bên cho 10.000 series), server stream từng frame khoảng 1 MB chứa chính chunk nén của TSDB, nên bộ nhớ mỗi request gần như không đổi; Thanos là bên hưởng lợi chính [[prometheus-2019-remote-read-streaming]].""", [
+ (2019, "3. Quy mô lớn", "Remote read dạng stream (STREAMED_XOR_CHUNKS): bộ nhớ khoảng 50 MB/request không đổi, latency giảm khoảng 2,5 lần; tương thích hai chiều.", "prometheus-2019-remote-read-streaming")]),
+})
+for k, add, story in [
+ ("allegro", [(2024, "3. Quy mô lớn", "Migrate code tự động trên hơn 2.000 repo: Dependabot + GitHub App chạy OpenRewrite, hạn chót và force-merge PR build xanh.", "allegro-2024-tu-dong-migrate-code")],
+  " Cũng năm 2024, với hơn 2.000 service, Allegro chuyển việc sửa breaking change của thư viện nội bộ sang PR tự động do chính người giữ thư viện viết recipe [[allegro-2024-tu-dong-migrate-code]]."),
+ ("clickhouse", [(2025, "2. Tăng trưởng", "(Bài sản phẩm) CDC từ Postgres/TimescaleDB sang ClickHouse: snapshot song song theo ctid, xử lý chunk của hypertable, theo dõi replication slot.", "clickhouse-2025-cdc-timescale")],
+  " Năm 2025, ClickHouse quảng bá connector CDC từ TimescaleDB, cho migrate từng bước hay cho hai kho cùng tồn tại [[clickhouse-2025-cdc-timescale]]."),
+ ("ebay", [(2022, "3. Quy mô lớn", "Release hơn 3.000 thư viện sau khi bỏ Ant: DAG phụ thuộc + hàng đợi ưu tiên; Jenkins đổi từ push (2–3 ngày) sang pull (khoảng 2 giờ).", "ebay-2022-library-releases")],
+  " Ở mảng công cụ, năm 2022 eBay kể cách release hàng nghìn thư viện theo DAG phụ thuộc, với worker tự kéo việc thay vì bị đẩy job [[ebay-2022-library-releases]]."),
+ ("gocardless", [(2019, "2. Tăng trưởng", "Query LIMIT 1 trên bảng gần nửa tỉ dòng đột ngột chậm: n_distinct ước thiếu hai bậc do ANALYZE lấy mẫu theo page; tăng statistics target lên 5.000.", "gocardless-2019-postgres-query-planner")],
+  " Năm 2019, khi DB khoảng 2 TB, một sự cố hiệu năng dẫn GoCardless vào bên trong query planner: thống kê sai làm planner chọn quét cả bảng [[gocardless-2019-postgres-query-planner]]."),
+ ("grab", [(2024, "3. Quy mô lớn", "Data mesh phần 1 (Signals Marketplace, từ 2024): chủ theo domain, hợp đồng, chứng nhận; 75% query vào bảng chứng nhận, bảng P80 giảm hơn 58%.", "grab-2025-data-mesh-signals-marketplace"),
+           (2026, "3. Quy mô lớn", "Data mesh phần 2: catalog Hubble tính chứng nhận từ event metadata, Genchi chạy test khi pipeline xong, registry hợp đồng giữ tham chiếu.", "grab-2026-data-mesh-certification")],
+  " Hai phần đầu của series data mesh kể phần tổ chức (chủ sở hữu, chứng nhận, chỉ số chung) [[grab-2025-data-mesh-signals-marketplace]] và các công cụ tính chứng nhận theo event [[grab-2026-data-mesh-certification]]."),
+ ("medium", [(2016, "2. Tăng trưởng", "Data source Spark cho DynamoDB: scan song song có giới hạn tốc độ, backup ra S3 rồi nạp Redshift/Databricks.", "medium-2016-dynamodb-spark")],
+  " Năm 2016, Medium mở mã nguồn công cụ đưa dữ liệu DynamoDB sang Spark để backup và nạp warehouse mà không ăn hết capacity của bảng production [[medium-2016-dynamodb-spark]]."),
+ ("netflix", [(2020, "4. Điều chỉnh", "App Studio dùng kiến trúc lục giác để sống cạnh monolith đang bị tách; đổi nguồn đọc sang service mới bằng một dòng cấu hình trong 2 giờ.", "netflix-2020-hexagonal")],
+  " Ở mảng Studio, năm 2020 một app mới đặt ranh giới repository để đổi nguồn dữ liệu từ monolith sang service mới mà không đụng logic [[netflix-2020-hexagonal]]."),
+ ("render", [(2024, "2. Tăng trưởng", "DB nội bộ: query join theo trường JSON chạy hàng giờ vì thiếu thống kê trên biểu thức; CREATE STATISTICS đưa về dưới 1 ms.", "render-2024-postgres-stats"),
+             (2026, "1. Khởi đầu", "Pipeline dữ liệu nội bộ (team 2 người): sentinel thay đoán giờ, chia model dbt theo phụ thuộc, ba chế độ chạy; ước tiết kiệm 100 nghìn USD/năm.", "render-2026-workflows-data-pipeline")],
+  " Hai bài về hệ nội bộ: gỡ một query chậm bằng thống kê mở rộng của Postgres (2024) [[render-2024-postgres-stats]], và pipeline dữ liệu chờ tín hiệu thật thay vì chạy lại theo giờ (2026) [[render-2026-workflows-data-pipeline]]."),
+ ("slack", [(2024, "4. Điều chỉnh", "Bỏ SSH khỏi hơn 700 job Airflow trên EMR (8 region, 3 quý): nộp job qua gateway Quarry → YARN, lệnh shell qua YARN Distributed Shell.", "slack-2026-emr-ssh-sang-rest")],
+  " Ở data platform, lối tắt SSH vào master EMR từ khoảng 2017 lan tới hơn 700 job; năm 2024 Slack chuyển hết sang nộp job qua REST, mở đường cho Spark on Kubernetes [[slack-2026-emr-ssh-sang-rest]]."),
+]:
+    name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
+LABEL[("grab", 2024, "grab-2025-data-mesh-signals-marketplace")] = "2024→2025"
+LABEL[("slack", 2024, "slack-2026-emr-ssh-sang-rest")] = "2017→2024"
+
 for slug, (name, story, rows) in C.items():
     p = W / "companies" / f"{slug}.md"
     srcs = sorted({r[3] for r in rows}); assert all(s in src for s in srcs), slug
