@@ -471,7 +471,8 @@
   ],
   "linkedin-2018-search-federation": [
    "monolith-va-microservices",
-   "migration-khong-downtime"
+   "migration-khong-downtime",
+   "ha-tang-tim-kiem"
   ],
   "quora-2016-chiu-tham-hoa": [
    "failover-va-replica",
@@ -678,7 +679,8 @@
   ],
   "zalando-2025-query-tu-dos-search": [
    "su-co-va-postmortem",
-   "load-shedding-va-backpressure"
+   "load-shedding-va-backpressure",
+   "ha-tang-tim-kiem"
   ],
   "yelp-2022-kafka-on-paasta-phan-2": [
    "migration-khong-downtime",
@@ -859,11 +861,13 @@
   "atlassian-2026-opensearch-aosc": [
    "migration-khong-downtime",
    "sharding-va-tach-database",
-   "load-shedding-va-backpressure"
+   "load-shedding-va-backpressure",
+   "ha-tang-tim-kiem"
   ],
   "github-2026-search-ha-ghes": [
    "failover-va-replica",
-   "migration-khong-downtime"
+   "migration-khong-downtime",
+   "ha-tang-tim-kiem"
   ],
   "planetscale-2025-postgres-ha-cdc": [
    "chon-database-theo-workload",
@@ -909,7 +913,8 @@
   ],
   "zalando-2024-autoscale-elasticsearch": [
    "tu-dong-hoa-van-hanh",
-   "su-co-va-postmortem"
+   "su-co-va-postmortem",
+   "ha-tang-tim-kiem"
   ],
   "vitess-2026-emergency-reparent": [
    "failover-va-replica",
@@ -1287,6 +1292,56 @@
    "observability-va-monitoring",
    "load-shedding-va-backpressure",
    "event-driven-va-message-queue"
+  ],
+  "dream11-2021-graphql-at-scale": [
+   "chi-phi-ha-tang",
+   "monolith-va-microservices",
+   "hot-partition-va-thundering-herd"
+  ],
+  "meta-2013-graph-search": [
+   "ha-tang-tim-kiem",
+   "migration-khong-downtime"
+  ],
+  "gitlab-2019-elasticsearch-phan-1": [
+   "ha-tang-tim-kiem",
+   "chi-phi-ha-tang"
+  ],
+  "dream11-2019-realtime-analytics-alerting": [
+   "event-driven-va-message-queue",
+   "observability-va-monitoring"
+  ],
+  "vitess-2015-cloud-native-sharding": [
+   "sharding-va-tach-database",
+   "migration-khong-downtime"
+  ],
+  "google-2006-chubby": [
+   "failover-va-replica",
+   "nen-tang-noi-bo-cho-service",
+   "cache-va-invalidation",
+   "hot-partition-va-thundering-herd"
+  ],
+  "linkedin-2014-galene": [
+   "ha-tang-tim-kiem",
+   "monolith-va-microservices"
+  ],
+  "grab-2022-search-revamp": [
+   "ha-tang-tim-kiem",
+   "nen-tang-noi-bo-cho-service"
+  ],
+  "github-2026-git-cho-agent": [
+   "failover-va-replica",
+   "hot-partition-va-thundering-herd",
+   "scale-doc-truoc",
+   "chon-database-theo-workload"
+  ],
+  "shopify-2022-airflow": [
+   "hot-partition-va-thundering-herd",
+   "nen-tang-noi-bo-cho-service",
+   "load-shedding-va-backpressure"
+  ],
+  "gitlab-2019-elasticsearch-phan-2": [
+   "ha-tang-tim-kiem",
+   "deploy-va-release-an-toan"
   ]
  },
  "url_slug": {
@@ -1540,7 +1595,18 @@
   "https://www.allthingsdistributed.com/2014/11/apollo-amazon-deployment-engine.html": "amazon-2014-apollo-deployment",
   "https://engineering.mercari.com/en/blog/entry/20220221-embedded-sre-at-mercari/": "mercari-2022-gioi-thieu-embedded-sre",
   "https://engineering.grab.com/our-journey-to-apache-iceberg-adoption": "grab-2026-data-lake-iceberg",
-  "https://slack.engineering/our-journey-migrating-to-aws-imdsv2/": "slack-2023-migrate-imdsv2"
+  "https://slack.engineering/our-journey-migrating-to-aws-imdsv2/": "slack-2023-migrate-imdsv2",
+  "https://blog.dream11engineering.com/building-scalable-real-time-analytics-alerting-and-anomaly-detection-architecture-at-dream11-e20edec91d33": "dream11-2019-realtime-analytics-alerting",
+  "https://blog.dream11engineering.com/lessons-learned-from-running-graphql-at-scale-2ad60b3cefeb": "dream11-2021-graphql-at-scale",
+  "https://github.blog/engineering/architecture-optimization/building-git-infrastructure-for-agent-scale-development/": "github-2026-git-cho-agent",
+  "https://about.gitlab.com/blog/2020/04/28/elasticsearch-update/": "gitlab-2019-elasticsearch-phan-2",
+  "https://blog.acolyer.org/2015/02/13/the-chubby-lock-service-for-loosely-coupled-distributed-systems/": "google-2006-chubby",
+  "https://engineering.grab.com/search-architecture-revamp": "grab-2022-search-revamp",
+  "https://engineering.linkedin.com/search/did-you-mean-galene": "linkedin-2014-galene",
+  "https://engineering.fb.com/2013/03/06/core-infra/under-the-hood-building-out-the-infrastructure-for-graph-search/": "meta-2013-graph-search",
+  "https://shopifyengineering.myshopify.com/blogs/engineering/lessons-learned-apache-airflow-scale": "shopify-2022-airflow",
+  "https://vitess.io/blog/2015-10-06-cloud-native-mysql-sharding-with-vitess-and-kubernetes/": "vitess-2015-cloud-native-sharding",
+  "https://about.gitlab.com/blog/enabling-global-search-elasticsearch-gitlab-com/": "gitlab-2019-elasticsearch-phan-1"
  },
  "skipped": {
   "https://engineering.zalando.com/posts/2016/07/scaling-our-tech-organization-and-architecture.html": "chỉ là link video talk, không có nội dung",
@@ -1562,6 +1628,14 @@
   "https://www.zdnet.com/article/how-amazon-handles-a-new-software-deployment-every-second/": "bài ZDNet tóm tắt bài gốc của Werner Vogels (2014); đã ingest bài gốc: amazon-2014-apollo-deployment",
   "https://clickhouse.com/blog/otel-to-rotel-petabyte-scaling-tracing-4x-greater-throughput": "bài khách mời của nhà cung cấp (Streamfold/Rotel): benchmark trên tải tổng hợp, không phải hệ production đang tiến hoá",
   "https://medium.com/paypal-tech/implementing-observability-in-a-service-mesh-273c7409283d": "bài hướng dẫn dựng demo Consul Connect + Envoy (SRE iZettle), không có câu chuyện hệ production",
-  "http://highscalability.com/blog/2018/4/5/do-you-have-too-many-microservices-five-design-attributes-th.html": "bài khách mời tổng hợp lời khuyên chung (CEO ButterCMS phỏng vấn CTO), chỉ có ví dụ nhỏ SparkPost gộp hai service; không phải câu chuyện tiến hoá của một hệ"
+  "http://highscalability.com/blog/2018/4/5/do-you-have-too-many-microservices-five-design-attributes-th.html": "bài khách mời tổng hợp lời khuyên chung (CEO ButterCMS phỏng vấn CTO), chỉ có ví dụ nhỏ SparkPost gộp hai service; không phải câu chuyện tiến hoá của một hệ",
+  "https://vitess.io/blog/2015-03-20-scaling-mysql-in-the-cloud-with-vitess-and-kubernetes/": "bài thông báo ngắn (vài đoạn); nội dung có đầy đủ hơn ở bài 10/2015 cùng tác giả, đã ingest: vitess-2015-cloud-native-sharding",
+  "https://vitess.io/blog/2020-11-09-vitess-operator-for-kubernetes/": "bài hướng dẫn từng lệnh cài Vitess Operator trên GKE (backup, failover, schema change dạng demo), không có câu chuyện hệ production",
+  "https://tech.grammarly.com/blog/building-a-versatile-analytics-pipeline-on-top-of-apache-spark": "trang giới thiệu video talk Spark Summit 2017 (vài đoạn); trang gốc đã bị gỡ",
+  "https://tech.loveholidays.com/the-5-principles-that-helped-scale-loveholidays-7ea0b0fd3df9": "bài nguyên tắc tổ chức/văn hoá kỹ thuật, không có chi tiết hệ thống (lệch chủ đề)",
+  "https://www.instacart.com/company/how-its-made/how-instacarts-item-availability-evolved-over-the-pandemic/": "phần 1/3 (2023-07-10) về sản phẩm và ML (ngưỡng hiển thị, badge tồn kho), lệch chủ đề; phần 3 về kiến trúc hệ thống mới đáng ingest",
+  "https://github.blog/engineering/architecture-optimization/from-latency-to-instant-modernizing-github-issues-navigation-performance/": "tối ưu hiệu năng phía client (IndexedDB, stale-while-revalidate trong trình duyệt, service worker), lệch sang client/frontend",
+  "https://planetscale.com/blog/update-to-our-workflow-safe-migrations": "thông báo tính năng của nhà cung cấp (cho phép tắt safe migrations), không có câu chuyện hệ",
+  "https://planetscale.com/blog/declarative-schema-changes": "bài giới thiệu khái niệm declarative schema của nhà cung cấp, không có câu chuyện hệ"
  }
 }

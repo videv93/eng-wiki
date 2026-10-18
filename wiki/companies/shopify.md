@@ -2,12 +2,12 @@
 type: "company"
 name: "Shopify"
 years: "2018–2026"
-sources: 5
+sources: 6
 ---
 # Shopify
 
 ## Mạch tiến hoá
-Năm 2015 không còn mua được DB to hơn nên Shopify shard, rồi phát hiện thao tác lặp mọi shard làm mất cô lập lỗi. Kiến trúc **pod** (mỗi request chỉ chạm một tập datastore cô lập, Pod Mover dời pod sang DR) ra đời [[shopify-2018-pods]]. Monolith Rails từ 2006, hơn 1.000 developer. Năm 2016 lợi ích của monolith bắt đầu thua tác hại. Họ **loại microservices**, chọn modular monolith: tổ chức lại ~6.000 class theo domain bằng một PR lớn, theo dõi vi phạm bằng Wedge [[shopify-2019-modular-monolith]]. 18 tháng sau, ý tưởng giữ nguyên nhưng gần như mọi chi tiết đã đổi: Wedge → Packwerk, Rails Engines, Sorbet. Họ cũng nhận ra đây chủ yếu là **bài toán con người** (Architecture Guild, mô hình hành vi Fogg) [[shopify-2020-monolith-state]]. Họ chỉ tách service khi có lý do rõ (storefront, vault thẻ). Năm 2025 họ đưa reservation tồn kho từ Redis về MySQL để có ACID, và phát hiện nút thắt thật là connection [[shopify-2026-redis-sang-mysql]]. Cùng năm 2018, Shopify mô tả vai IMOC (trực để điều phối, không để sửa) và bot Spy cho phép chạy thao tác giảm thiểu như failover data center ngay từ kênh sự cố [[shopify-2018-chatops-incident]].
+Năm 2015 không còn mua được DB to hơn nên Shopify shard, rồi phát hiện thao tác lặp mọi shard làm mất cô lập lỗi. Kiến trúc **pod** (mỗi request chỉ chạm một tập datastore cô lập, Pod Mover dời pod sang DR) ra đời [[shopify-2018-pods]]. Monolith Rails từ 2006, hơn 1.000 developer. Năm 2016 lợi ích của monolith bắt đầu thua tác hại. Họ **loại microservices**, chọn modular monolith: tổ chức lại ~6.000 class theo domain bằng một PR lớn, theo dõi vi phạm bằng Wedge [[shopify-2019-modular-monolith]]. 18 tháng sau, ý tưởng giữ nguyên nhưng gần như mọi chi tiết đã đổi: Wedge → Packwerk, Rails Engines, Sorbet. Họ cũng nhận ra đây chủ yếu là **bài toán con người** (Architecture Guild, mô hình hành vi Fogg) [[shopify-2020-monolith-state]]. Họ chỉ tách service khi có lý do rõ (storefront, vault thẻ). Năm 2025 họ đưa reservation tồn kho từ Redis về MySQL để có ACID, và phát hiện nút thắt thật là connection [[shopify-2026-redis-sang-mysql]]. Cùng năm 2018, Shopify mô tả vai IMOC (trực để điều phối, không để sửa) và bot Spy cho phép chạy thao tác giảm thiểu như failover data center ngay từ kênh sự cố [[shopify-2018-chatops-incident]]. Ở phía dữ liệu, năm 2022 Shopify chia sẻ cách chạy Airflow đa tenant với hơn 10.000 DAG, trong đó có lịch ngẫu nhiên tất định để san tải [[shopify-2022-airflow]].
 
 ## Timeline
 Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
@@ -20,6 +20,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 | 2017 | 3. Quy mô lớn | Bắt đầu Componentization: tổ chức lại code theo domain (một PR big-bang); Wedge chấm điểm vi phạm ranh giới. | [[shopify-2019-modular-monolith]] |
 | 2018 | 3. Quy mô lớn | IMOC theo Incident Command System; bot Spy (ChatOps) gắn sự cố vào #war-room, chạy failover và khoá deploy từ chat. | [[shopify-2018-chatops-incident]] |
 | 2020 | 3. Quy mô lớn | 37 component; Packwerk (phân tích tĩnh trong PR) thay Wedge, áp dụng ~1/3 component; Rails Engines + Sorbet; Architecture Guild ~400 người. | [[shopify-2020-monolith-state]] |
+| 2022 | 3. Quy mô lớn | Airflow đa tenant (hơn 10.000 DAG): NFS thay GCSFuse, giữ metadata 28 ngày, manifest + DAG policy, lịch ngẫu nhiên tất định, pool và worker riêng. | [[shopify-2022-airflow]] |
 | 2025 | 4. Điều chỉnh | Reservation tồn kho từ Redis về MySQL (`SKIP LOCKED`); nút thắt thật là connection; shadow mode, rollout từng pod. | [[shopify-2026-redis-sang-mysql]] |
 
 ## Concept liên quan
@@ -27,6 +28,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[do-tin-cay-va-multi-region]]
 - [[giao-dich-phan-tan]]
 - [[hot-partition-va-thundering-herd]]
+- [[load-shedding-va-backpressure]]
 - [[migration-khong-downtime]]
 - [[monolith-va-microservices]]
 - [[nen-tang-noi-bo-cho-service]]

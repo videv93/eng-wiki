@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "1. Bức tranh tổng thể"
 url: "https://github.blog/engineering/architecture-optimization/how-we-rebuilt-the-search-architecture-for-high-availability-in-github-enterprise-server/"
 tags: "Elasticsearch, Cross Cluster Replication, Leader/follower, HA, GitHub Enterprise Server"
-concepts: ["failover-va-replica", "migration-khong-downtime"]
+concepts: ["failover-va-replica", "migration-khong-downtime", "ha-tang-tim-kiem"]
 fulltext: true
 ---
 # How we rebuilt the search architecture for high availability in GitHub Enterprise Server
@@ -38,3 +38,4 @@ fulltext: true
 ## Liên quan
 - [[failover-va-replica]]
 - [[migration-khong-downtime]]
+- [[ha-tang-tim-kiem]]

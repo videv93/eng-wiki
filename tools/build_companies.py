@@ -305,6 +305,7 @@ for k, add, story in [
 ]:
     name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
 LABEL = {  # (slug, năm sắp xếp, nguồn) -> nhãn hiển thị
+    ("linkedin", 2013, "linkedin-2014-galene"): "2013–2014", ("meta", 2011, "meta-2013-graph-search"): "2011–2013", ("grab", 2021, "grab-2022-search-revamp"): "2021",
     ("github", 2008, "github-2021-partitioning-mysql"): "trước 2011 (\"hơn 10 năm trước\")",
     ("slack", 2014, "slack-2020-vitess"): "(đầu, năm không nêu)",
     ("segment", 2015, "segment-2018-goodbye-microservices"): "trước 2018 (năm không nêu)",
@@ -680,6 +681,31 @@ for k, add, story in [
   " Ở tầng dữ liệu phân tích, năm 2026 Grab chuyển data lake từ Hive Parquet sang Apache Iceberg từng bảng, với một catalog chuyển hướng để truy vấn không vỡ khi bảng đổi định dạng [[grab-2026-data-lake-iceberg]]."),
  ("slack", [(2023, "3. Quy mô lớn", "Chuyển khoảng 60.000 EC2 sang IMDSv2: đo theo instance, module Terraform chung với danh sách ngoại lệ, SCP, EventBridge và tự khắc phục.", "slack-2023-migrate-imdsv2")],
   " Ở tầng hạ tầng, năm 2023 Slack chuyển khoảng 60.000 instance EC2 sang IMDSv2 bằng module Terraform chung, danh sách ngoại lệ co dần, chặn ở tầng tổ chức và tự khắc phục [[slack-2023-migrate-imdsv2]]."),
+]:
+    name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
+
+# Đợt 16 (2026-10-18)
+for k, add, story in [
+ ("google", [(2006, "3. Quy mô lớn", "Chubby (paper OSDI 2006, qua tóm tắt của Adrian Colyer): dịch vụ khoá thô bằng Paxos, thành name service chính; lease + invalidation; bài học về client retry vô hạn.", "google-2006-chubby")],
+  " Mốc sớm nhất của Google trong wiki là Chubby (paper 2006, đọc qua tóm tắt của Adrian Colyer): thay cơ chế bầu primary tự chế bằng một dịch vụ khoá dùng chung, rồi dịch vụ này thành name service chính của Google [[google-2006-chubby]]."),
+ ("vitess", [(2015, "3. Quy mô lớn", "Vitess 2.0 trên Kubernetes: shard theo khoảng keyspace ID, resharding trong suốt bằng filtered replication, cutover khoảng một giây.", "vitess-2015-cloud-native-sharding")],
+  " Gốc của Vitess là YouTube: năm 2015, khi đưa Vitess lên Kubernetes, bài giới thiệu cách shard theo khoảng keyspace ID và resharding trong suốt mà theo Vitess YouTube đã dùng cho gần như mọi database MySQL [[vitess-2015-cloud-native-sharding]]."),
+ ("dream11", [(2019, "2. Tăng trưởng", "Analytics và alert thời gian thực: CDC từ Aurora (Debezium, JDBC) → Kafka → KSQL → Elasticsearch → ElastAlert; khoảng 40.000 sự kiện/giây.", "dream11-2019-realtime-analytics-alerting"),
+              (2021, "3. Quy mô lớn", "Tối ưu tầng GraphQL (từ 2017) trước IPL 2021: GC, Fastify, cache parse/validate, bớt LB; ít hơn 80% instance, chi phí ngày giảm 60% (theo Dream11).", "dream11-2021-graphql-at-scale")],
+  " Hai bài khác lấp hai phía: năm 2019 là pipeline CDC từ Aurora sang Elasticsearch để alert theo chỉ số kinh doanh gần thời gian thực [[dream11-2019-realtime-analytics-alerting]]; năm 2021 là tối ưu tầng GraphQL đứng trước mọi microservice, từ service đắt nhất xuống ngang các service khác [[dream11-2021-graphql-at-scale]]."),
+ ("github", [(2026, "4. Điều chỉnh", "Làm lại hạ tầng Git cho tải agent: tách độ bền (Azure Blob) khỏi năng lực đọc (worker có cache), thu nhỏ đường găng của push; ghi tới 35 lần (benchmark nội bộ).", "github-2026-git-cho-agent")],
+  " Cuối 2026, GitHub bắt đầu làm lại chính hạ tầng Git (Spokes) vì tải từ agent: tách lớp bền khỏi lớp phục vụ đọc để ghi và đọc scale độc lập [[github-2026-git-cho-agent]]."),
+ ("gitlab", [(2019, "3. Quy mô lớn", "Bật Elasticsearch trên GitLab.com: index tốn khoảng 66% dung lượng repo, ngõ cụt forcemerge/NGram, chuyển sang cải thiện quản trị.", "gitlab-2019-elasticsearch-phan-1"),
+             (2019, "3. Quy mô lớn", "Index chọn lọc theo group; bật cho gitlab-org (24/6/2019) sau production readiness review; tự động backfill.", "gitlab-2019-elasticsearch-phan-2")],
+  " Cùng năm 2019, GitLab kể hai bước đưa Elasticsearch lên GitLab.com: index quá lớn (khoảng 66% dung lượng repo) nên chuyển sang index chọn lọc theo group và tự dogfood [[gitlab-2019-elasticsearch-phan-1]] [[gitlab-2019-elasticsearch-phan-2]]."),
+ ("grab", [(2021, "3. Quy mô lớn", "Làm lại search Deliveries: boosting → multi-recall → ranking, trộn vertical trong search, framework + plugin (bài đăng 5/2022).", "grab-2022-search-revamp")],
+  " Ở search, nửa cuối 2021 Grab làm lại kiến trúc từ khớp văn bản sang nhiều tầng recall và xếp hạng, với framework của nền tảng và plugin của các team [[grab-2022-search-revamp]]."),
+ ("linkedin", [(2013, "3. Quy mô lớn", "Galene: bỏ các lớp đắp trên Lucene (Sensei, Zoie...), index dựng offline trên Hadoop + live update theo field, static rank; typeahead nhanh gấp đôi với một phần ba phần cứng.", "linkedin-2014-galene")],
+  " Trước đó, năm 2014 LinkedIn đã thay hẳn stack search đắp dần trên Lucene bằng Galene, một framework thống nhất với index dựng offline trên Hadoop [[linkedin-2014-galene]]; bài 2018 về federation là bước gộp tiếp ở tầng giữa."),
+ ("meta", [(2011, "3. Quy mô lớn", "Unicorn mở rộng thành search engine (2011), mọi backend search cũ chuyển sang trước khi ra Graph Search (bài 3/2013); cạnh đồ thị làm từ khoá, static rank.", "meta-2013-graph-search")],
+  " Một mốc sớm hơn: năm 2011–2013 Facebook gom các backend search riêng về Unicorn, một inverted index trên đồ thị xã hội, làm nền cho Graph Search [[meta-2013-graph-search]]."),
+ ("shopify", [(2022, "3. Quy mô lớn", "Airflow đa tenant (hơn 10.000 DAG): NFS thay GCSFuse, giữ metadata 28 ngày, manifest + DAG policy, lịch ngẫu nhiên tất định, pool và worker riêng.", "shopify-2022-airflow")],
+  " Ở phía dữ liệu, năm 2022 Shopify chia sẻ cách chạy Airflow đa tenant với hơn 10.000 DAG, trong đó có lịch ngẫu nhiên tất định để san tải [[shopify-2022-airflow]]."),
 ]:
     name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
 

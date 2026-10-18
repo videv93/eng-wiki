@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "2. Lõi dữ liệu & mở rộng"
 url: "https://engineering.zalando.com/posts/2024/06/failing-to-auto-scale-elasticsearch-in-kubernetes.html"
 tags: "Elasticsearch, Kubernetes operator, Scheduled scaling, Zone awareness, Partial failure, Postmortem"
-concepts: ["tu-dong-hoa-van-hanh", "su-co-va-postmortem"]
+concepts: ["tu-dong-hoa-van-hanh", "su-co-va-postmortem", "ha-tang-tim-kiem"]
 fulltext: true
 ---
 # Failing to Auto Scale Elasticsearch in Kubernetes
@@ -41,4 +41,5 @@ fulltext: true
 ## Liên quan
 - [[tu-dong-hoa-van-hanh]]
 - [[su-co-va-postmortem]]
+- [[ha-tang-tim-kiem]]
 - Cùng công ty: [[zalando-2025-query-tu-dos-search]], [[zalando-2026-chuyen-sang-flink]]

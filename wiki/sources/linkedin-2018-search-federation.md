@@ -9,7 +9,7 @@ assessed_by: wiki   # sheet "Roadmap đọc" không có stage/difficulty
 roadmap: "1. Bức tranh tổng thể"
 url: "https://engineering.linkedin.com/blog/2018/03/search-federation-architecture-at-linkedin"
 tags: "Search, Federation, Gộp service, Migration"
-concepts: ["monolith-va-microservices", "migration-khong-downtime"]
+concepts: ["monolith-va-microservices", "migration-khong-downtime", "ha-tang-tim-kiem"]
 fulltext: true
 ---
 # Search Federation Architecture at LinkedIn
@@ -45,3 +45,4 @@ Lợi ích họ nêu: gom logic chung để tái sử dụng, dễ dùng hơn (k
 ## Liên quan
 - [[monolith-va-microservices]]
 - [[migration-khong-downtime]]
+- [[ha-tang-tim-kiem]]

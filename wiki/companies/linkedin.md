@@ -1,19 +1,20 @@
 ---
 type: "company"
 name: "LinkedIn"
-years: "2017–2019"
-sources: 4
+years: "2014–2019"
+sources: 5
 ---
 # LinkedIn
 
 ## Mạch tiến hoá
-Voyager-API là monolith API cho web và mobile (400+ kỹ sư, gần 300 service phía dưới). Thay vì tách microservice, LinkedIn chạy cùng một codebase thành nhiều cụm theo product vertical để cô lập lỗi [[linkedin-2017-multi-cluster-monolith]]. Ở mảng search, họ đi chiều gộp: ba mid-tier federation (2012–2014) được gộp thành một trong 2015–2018, migrate có parity check; đổi lại service gộp thành monolith mới [[linkedin-2018-search-federation]]. Ở phía vận hành, từ đầu 2017 LinkedIn tự động hoá lịch trực cho app flagship hơn 600 engineer và gắn on-call vào đánh giá năng lực [[linkedin-2018-project-star-on-call]]. Ở phía dữ liệu, năm 2019 LinkedIn chuyển giám sát pipeline ingest vào Hadoop từ trạng thái pass/fail của job sang lag, độ đầy đủ và độ sẵn sàng theo dataset, kèm tự khắc phục [[linkedin-2019-data-pipeline-monitoring]].
+Voyager-API là monolith API cho web và mobile (400+ kỹ sư, gần 300 service phía dưới). Thay vì tách microservice, LinkedIn chạy cùng một codebase thành nhiều cụm theo product vertical để cô lập lỗi [[linkedin-2017-multi-cluster-monolith]]. Ở mảng search, họ đi chiều gộp: ba mid-tier federation (2012–2014) được gộp thành một trong 2015–2018, migrate có parity check; đổi lại service gộp thành monolith mới [[linkedin-2018-search-federation]]. Ở phía vận hành, từ đầu 2017 LinkedIn tự động hoá lịch trực cho app flagship hơn 600 engineer và gắn on-call vào đánh giá năng lực [[linkedin-2018-project-star-on-call]]. Ở phía dữ liệu, năm 2019 LinkedIn chuyển giám sát pipeline ingest vào Hadoop từ trạng thái pass/fail của job sang lag, độ đầy đủ và độ sẵn sàng theo dataset, kèm tự khắc phục [[linkedin-2019-data-pipeline-monitoring]]. Trước đó, năm 2014 LinkedIn đã thay hẳn stack search đắp dần trên Lucene bằng Galene, một framework thống nhất với index dựng offline trên Hadoop [[linkedin-2014-galene]]; bài 2018 về federation là bước gộp tiếp ở tầng giữa.
 
 ## Timeline
 Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 
 | Năm | Giai đoạn | Thay đổi | Nguồn |
 |---|---|---|---|
+| 2013–2014 | 3. Quy mô lớn | Galene: bỏ các lớp đắp trên Lucene (Sensei, Zoie...), index dựng offline trên Hadoop + live update theo field, static rank; typeahead nhanh gấp đôi với một phần ba phần cứng. | [[linkedin-2014-galene]] |
 | 2015 | 4. Điều chỉnh | Gộp ba mid-tier search/typeahead về một, workflow theo vertical; parity check; QPS 16K → 8K. | [[linkedin-2018-search-federation]] |
 | 2017 | 3. Quy mô lớn | Multi-clustering Voyager-API theo vertical; fan-out tới service phía dưới giảm còn 35%. | [[linkedin-2017-multi-cluster-monolith]] |
 | 2017 | 3. Quy mô lớn | Project STAR*: lịch trực app flagship (600+ engineer) sinh tự động từ commit, on-call tính vào đánh giá. | [[linkedin-2018-project-star-on-call]] |
@@ -21,6 +22,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 
 ## Concept liên quan
 - [[do-tin-cay-va-multi-region]]
+- [[ha-tang-tim-kiem]]
 - [[hot-partition-va-thundering-herd]]
 - [[migration-khong-downtime]]
 - [[monolith-va-microservices]]

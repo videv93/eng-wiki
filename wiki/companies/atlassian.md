@@ -26,6 +26,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[chi-phi-ha-tang]]
 - [[do-tin-cay-va-multi-region]]
 - [[event-driven-va-message-queue]]
+- [[ha-tang-tim-kiem]]
 - [[hot-partition-va-thundering-herd]]
 - [[load-shedding-va-backpressure]]
 - [[migration-khong-downtime]]

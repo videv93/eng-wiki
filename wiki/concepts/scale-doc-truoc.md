@@ -1,7 +1,7 @@
 ---
 type: concept
 name: Scale dọc trước khi scale ngang
-sources: [instagram-2011-what-powers-instagram, whatsapp-2012-2-trieu-ket-noi, stackoverflow-2016-architecture, instagram-2017-tat-python-gc, github-2021-partitioning-mysql, figma-2023-db-growing-pains, instagram-2013-postgres-5-meo, shopify-2018-pods, figma-2019-ha-tang-tong-quan, dropbox-2022-magic-pocket-bo-ssd-cache, meta-2025-tien-hoa-ha-tang, openai-2018-kubernetes-2500-node, booking-2014-crash-safe-replication, wix-2020-6-event-driven-patterns-phan-1, upstash-2026-redis-khi-mat-az, gojek-2022-geo-search-10x, triggerdev-2026-su-co-runs-list, canva-2026-session-revocations]
+sources: [instagram-2011-what-powers-instagram, whatsapp-2012-2-trieu-ket-noi, stackoverflow-2016-architecture, instagram-2017-tat-python-gc, github-2021-partitioning-mysql, figma-2023-db-growing-pains, instagram-2013-postgres-5-meo, shopify-2018-pods, figma-2019-ha-tang-tong-quan, dropbox-2022-magic-pocket-bo-ssd-cache, meta-2025-tien-hoa-ha-tang, openai-2018-kubernetes-2500-node, booking-2014-crash-safe-replication, wix-2020-6-event-driven-patterns-phan-1, upstash-2026-redis-khi-mat-az, gojek-2022-geo-search-10x, triggerdev-2026-su-co-runs-list, canva-2026-session-revocations, github-2026-git-cho-agent]
 ---
 # Scale dọc trước khi scale ngang
 
@@ -27,6 +27,7 @@ Thêm máy (scale ngang) kéo theo độ phức tạp phân tán. Bắt mỗi m�
 - **2026 · Upstash:** đọc từ replica chỉ khi replica đã áp lần ghi mới nhất của chính client (không thì chuyển sang primary), nên có read-your-writes kể cả khi đọc ở AZ khác; proxy đặt cạnh replica để đọc cục bộ, giảm phí xuyên AZ. Theo Upstash. [[upstash-2026-redis-khi-mat-az]]
 - **2026 · Trigger.dev:** query dashboard nặng tranh RAM với merge nền của ClickHouse và góp phần gây sự cố; tách **instance ClickHouse chỉ đọc** cho runs list và log. [[triggerdev-2026-su-co-runs-list]]
 - **2026 · Canva:** read replica được thêm để chịu tải đọc do **chính hệ thống** tạo ra (gateway nạp cache khi deploy). Chuyển phần nạp hàng loạt sang object storage, chỉ còn 2 replica để dự phòng. [[canva-2026-session-revocations]]
+- **2026 · GitHub:** "đọc dễ scale, ghi khó hơn nhiều": thêm replica đầy đủ để đỡ đọc làm mọi push chậm đi; tách năng lực đọc sang worker nhẹ có cache trên một lớp storage bền, để spike đọc (CI fan-out, đội agent, clone lớn) không thêm việc cho ghi. [[github-2026-git-cho-agent]]
 
 ## Quy tắc rút ra
 1. **Đo trước, tối ưu đúng điểm nghẽn**, rồi mới phân tán. Instagram dùng `perf` để tìm thủ phạm; Stack Overflow đo mọi request bằng MiniProfiler.
@@ -34,6 +35,7 @@ Thêm máy (scale ngang) kéo theo độ phức tạp phân tán. Bắt mỗi m�
 3. **Trần thật của scale dọc thường là database.** Khi chạm trần thì sang [[sharding-va-tach-database]] (GitHub, Figma).
 4. **Theo dõi khoảng cách tới trần** và hành động trước khi chạm (Figma bắt đầu ở 65% CPU).
 5. **Scale dọc không có nghĩa là một máy duy nhất.** Stack Overflow vừa scale dọc vừa dư thừa theo chiều ngang ở mức hạ tầng (xem dưới).
+6. **Scale đọc bằng thêm bản sao đầy đủ có giới hạn khi mọi bản sao tham gia mọi lần ghi;** đọc fan-out lớn (CI, agent) nên đi qua lớp cache tách khỏi lớp bền (GitHub 2026). [[github-2026-git-cho-agent]]
 
 ## Trả lời câu hỏi cũ: scale dọc thì xử lý một điểm hỏng thế nào?
 Theo Stack Overflow (2016): "mọi thứ đều dư thừa": mỗi server có cặp ở rack còn lại, 2 nguồn điện/UPS/máy phát, 4 ISP, SQL Server AlwaysOn với replica ở New York và ở data center DR (Colorado), cả hệ thống nhân đôi ở Colorado. Web tier cố ý cấp dư (11 máy dù chỉ cần 1) cho rolling build và headroom. [[stackoverflow-2016-architecture]]

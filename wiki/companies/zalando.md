@@ -26,6 +26,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[cache-va-invalidation]]
 - [[chi-phi-ha-tang]]
 - [[event-driven-va-message-queue]]
+- [[ha-tang-tim-kiem]]
 - [[hot-partition-va-thundering-herd]]
 - [[load-shedding-va-backpressure]]
 - [[migration-khong-downtime]]

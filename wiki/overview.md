@@ -4,7 +4,7 @@ name: Lộ trình từ đơn giản đến phức tạp
 ---
 # Lộ trình: hệ thống tiến hoá từ đơn giản đến phức tạp
 
-Tổng hợp từ 275 nguồn (đã đọc toàn văn) của 88 công ty, 1999–2026. Các giai đoạn dưới đây không phải đường bắt buộc: nhiều công ty dừng lại, đi tắt hoặc quay ngược.
+Tổng hợp từ 286 nguồn (đã đọc toàn văn) của 88 công ty, 1999–2026. Các giai đoạn dưới đây không phải đường bắt buộc: nhiều công ty dừng lại, đi tắt hoặc quay ngược.
 
 ## Giai đoạn 1: Khởi đầu đơn giản
 Một app, một database quan hệ, công nghệ quen thuộc. Mục tiêu là đội nhỏ vận hành được.
@@ -24,6 +24,7 @@ Một app, một database quan hệ, công nghệ quen thuộc. Mục tiêu là 
 - Thêm cache trước DB, rồi trả giá bằng invalidation và miss đồng loạt: [[cache-va-invalidation]]
 - Rồi replica, tách dọc, shard ngang: [[sharding-va-tach-database]]
 - Đổi DB khi workload không còn hợp: [[chon-database-theo-workload]]
+- Tìm kiếm thành một hệ có trạng thái riêng: index dẫn xuất phải dựng lại được, nhiều backend search gom về một: [[ha-tang-tim-kiem]]
 - Chia dữ liệu xong thì gặp tải lệch: [[hot-partition-va-thundering-herd]]
 
 ## Giai đoạn 3: Quy mô lớn, nhiều team và nhiều vùng
@@ -81,6 +82,7 @@ Một app, một database quan hệ, công nghệ quen thuộc. Mục tiêu là 
 20. **Đổi nền tảng chạy là migration xuyên mọi tầng:** đưa máy Arm vào đội x86 buộc Uber gỡ phụ thuộc vòng giữa công cụ build, CI và nền tảng stateful, rồi chuyển theo tier và zone (2023–2025); chuyển monolith PHP từ VM sang Kubernetes vấp quota của load balancer cloud (Mercari 2022). Điều kiện chung: một artifact chạy được ở cả hai nơi để chuyển dần theo phần trăm. [[uber-2025-arm-bootstrapping]] [[uber-2025-arm-multi-architecture]] [[mercari-2022-embedded-sre]]
 21. **Hệ giám sát chung miền lỗi với hệ được giám sát thì tắt đúng lúc cần:** Airbnb 2026 tách metrics platform khỏi cluster và service mesh dùng chung, thêm meta-monitoring và dead man's switch [[airbnb-2026-monitoring-reliably]]; Upstash giám sát từ bên ngoài, mỗi replica một check [[upstash-2026-uptime-monitoring]]; cùng ý với mẫu 13 (control plane chết thì data plane vẫn phải sống), mà WarpStream 2026 áp vào đường ghi [[warpstream-2026-delayed-sequencing]].
 22. **Đổi mặc định ở nền tảng, kèm lối thoát có kiểm soát:** Slack 2023 bật IMDSv2 trong module Terraform chung với danh sách account ngoại lệ co dần, dùng cùng danh sách cho policy chặn [[slack-2023-migrate-imdsv2]]; Achievers 2022 sinh dashboard và alert mặc định cho mọi service, team tắt hay tuỳ biến được [[achievers-2022-observability-phan-2]]; Notion 2026 đưa đánh đổi spot/on-demand ra thành vài mức có tên [[notion-2026-spark-kubernetes-chi-phi]]; Amazon Apollo (2014) gói logic deploy an toàn vào một dịch vụ chung [[amazon-2014-apollo-deployment]].
+23. **Một cơ chế làm hai việc thì kẹt khi một việc tăng:** GitHub 2026 dùng cùng bản sao đầy đủ cho độ bền và cho đọc, nên thêm replica để đỡ đọc làm push chậm đi, và tách storage khỏi compute [[github-2026-git-cho-agent]]; LinkedIn 2014 dựng index tăng dần nên không dựng lại được, và tách index offline bất biến khỏi lớp cập nhật [[linkedin-2014-galene]]; Chubby (2006) được thiết kế làm khoá nhưng thành name service, phải thêm đường chuyên cho tra tên [[google-2006-chubby]].
 
 ## Các phản ví dụ nên đọc sớm
 - LinkedIn: monolith API 400+ kỹ sư, cô lập lỗi bằng nhiều cụm chứ không bằng microservices. [[linkedin-2017-multi-cluster-monolith]]
@@ -125,3 +127,5 @@ Một app, một database quan hệ, công nghệ quen thuộc. Mục tiêu là 
 33. Capacity và chi phí theo hình dạng tải: [[expedia-2020-hpa]] (HPA: target, trễ, maxReplicas) ↔ [[fastly-2026-gini-edge-capacity]] (độ tập trung traffic quyết định cache và CPU)
 34. Đội reliability trong tổ chức (tổng hợp ở [[mo-hinh-to-chuc-sre]]): [[booking-2019-reliability-va-product-team]] (mức hỗ trợ theo độ quan trọng) → [[netflix-2020-centralized-sre]] (nhóm trung tâm canh KPI kinh doanh) → [[mercari-2022-gioi-thieu-embedded-sre]] (SRE nhúng, luân chuyển) → [[mercari-2022-embedded-sre]] (một SRE nhúng kể lại) → [[achievers-2022-observability-phan-2]] (mặc định cho team tự sở hữu)
 35. Dữ liệu quan sát lớn và đắt: [[linkedin-2019-data-pipeline-monitoring]] (lag, độ đầy đủ theo dataset) ↔ [[clickhouse-2025-observability-100pb]] (collector đa dụng quá đắt, đường riêng cho nguồn lớn nhất, wide event) ↔ [[ebay-2026-minerva-observability]] (telemetry ra khỏi đường nóng, alert theo chỉ số kinh doanh)
+36. Hạ tầng tìm kiếm (tổng hợp ở [[ha-tang-tim-kiem]]): [[meta-2013-graph-search]] (gom backend về Unicorn) → [[linkedin-2014-galene]] (index offline + live update) → [[linkedin-2018-search-federation]] (gộp tầng giữa) → [[gitlab-2019-elasticsearch-phan-1]] → [[gitlab-2019-elasticsearch-phan-2]] (index quá lớn, bật chọn lọc) → [[zalando-2025-query-tu-dos-search]] (query nặng làm nóng cụm) → [[atlassian-2026-opensearch-aosc]] (đổi hình index online)
+37. Lịch định kỳ và client retry tự tạo đỉnh tải: [[google-2006-chubby]] (retry vô hạn, làm đường sai rẻ đi) → [[gitlab-2019-tyranny-of-the-clock]] (cron đầu phút) → [[shopify-2022-airflow]] (lịch ngẫu nhiên tất định)

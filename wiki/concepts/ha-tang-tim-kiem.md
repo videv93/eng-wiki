@@ -1,0 +1,62 @@
+---
+type: concept
+name: Hạ tầng tìm kiếm
+sources: [meta-2013-graph-search, linkedin-2014-galene, linkedin-2018-search-federation, gitlab-2019-elasticsearch-phan-1, gitlab-2019-elasticsearch-phan-2, grab-2022-search-revamp, zalando-2024-autoscale-elasticsearch, zalando-2025-query-tu-dos-search, atlassian-2026-opensearch-aosc, github-2026-search-ha-ghes]
+---
+# Hạ tầng tìm kiếm
+
+## Bài toán
+Lúc đầu, tìm kiếm là `LIKE` trên database hoặc một thư viện (Lucene) nhúng trong app. Khi dữ liệu và tính năng tăng, search thành một hệ có trạng thái riêng, khác database ở mấy điểm:
+- Index là **dữ liệu dẫn xuất** (từ database, từ repo): phải dựng, cập nhật, và **dựng lại** được khi đổi schema hay khi hỏng.
+- Index có thể **lớn ngang dữ liệu gốc** (NGram, soft delete, replica) và đắt.
+- Mỗi query **fan-out** tới mọi shard; query nặng (aggregation, cardinality cao) đủ để làm nóng cả cụm.
+- Nhiều tính năng cần search (typeahead, tìm theo quan hệ, theo vertical), dễ dẫn tới **nhiều backend riêng**, rồi phải gom lại.
+
+Trang này nói về **hạ tầng** (index, cập nhật, phân phối, HA, vận hành cụm search). Relevance và ranking bằng ML nằm ngoài phạm vi wiki.
+
+## Diễn tiến theo thời gian
+- **2009→2013 · Facebook:** nhiều backend search chồng nhau (PPS theo từ khoá, Typeahead 2010 với index giới hạn, backend riêng cho Nearby và tag). Unicorn (inverted index trong bộ nhớ, từ 2009) được mở rộng thành search engine năm 2011 và **mọi backend cũ chuyển sang** trước khi ra Graph Search. Cạnh đồ thị là "từ khoá" (`friend:<id>`), có toán tử apply cho truy vấn nhiều bước nhảy; posting list sắp theo **static rank**; index dựng bằng MapReduce từ Hive cộng pipeline cập nhật trực tuyến trong vài giây. [[meta-2013-graph-search]]
+- **2013→2014 · LinkedIn:** Lucene được đắp thêm Sensei, Search Content Store, Zoie và nhiều thành phần nhỏ, đến mức không dựng lại được index và không ai sở hữu trọn. **Galene** giữ Lucene làm tầng index, bỏ hết phần còn lại: index **dựng offline trên Hadoop hằng tuần, bất biến**, cộng buffer cập nhật trong bộ nhớ và snapshot vài giờ một lần do **indexer riêng** gộp; phân phối index bằng BitTorrent; Federator/Broker/Searcher với plugin rewriter và scorer. Typeahead nhanh gấp đôi với một phần ba phần cứng (theo LinkedIn). [[linkedin-2014-galene]]
+- **2015→2018 · LinkedIn:** ba mid-tier federation (search, typeahead...) có logic gần giống nhau được gộp về một, mỗi vertical là một workflow ghép từ operator dùng chung; QPS của mid-tier từ 16K xuống 8K. [[linkedin-2018-search-federation]]
+- **2019 · GitLab:** muốn bật Elasticsearch cho GitLab.com nhưng index tốn khoảng **66% dung lượng repo**; forcemerge để lấy lại chỗ soft delete làm sụt hiệu năng nên bỏ; tách index không bớt chỗ nhưng index nhanh hơn. Chuyển sang **index chọn lọc theo group/project** và dogfood: bật cho `gitlab-org` (2,2 triệu document, 15 GB) ngày 24/6/2019 sau một production readiness review; tự động backfill khi thêm group; đổi schema vẫn phải re-index tất cả. [[gitlab-2019-elasticsearch-phan-1]] [[gitlab-2019-elasticsearch-phan-2]]
+- **2021→2022 · Grab:** search chỉ khớp văn bản, trộn kết quả nhiều vertical ở tầng API phía sau. Làm lại thành boosting → multi-recall → ranking, trộn vertical **trong** search; framework của nền tảng cộng plugin của team service. [[grab-2022-search-revamp]]
+- **2024 · Zalando:** cụm Elasticsearch trên Kubernetes scale theo lịch kẹt ở 7 node vì zone awareness không cho dời shard khỏi node duy nhất ở một AZ, cộng bug operator không bỏ việc dở và để lại node "zombie" trong danh sách loại trừ. [[zalando-2024-autoscale-elasticsearch]]
+- **2025 · Zalando:** một ứng dụng nội bộ gửi query facet aggregation trên trường cardinality cao (chỉ 20–100 request/giây) giữ cụm nóng và bỏ đói traffic thường; cô lập theo nhóm thị trường giới hạn được phạm vi. Khắc phục: rate limit theo loại client, `X-Opaque-Id` cho slow log, giới hạn bucket. [[zalando-2025-query-tu-dos-search]]
+- **2026 · Atlassian:** hơn 300 cụm OpenSearch, 1,7 PB, index **chính là sản phẩm** nên không dựng lại offline được. Plugin AOSC đổi hình index online theo mẫu database: copy ban đầu + phát lại thay đổi theo sequence number (retention lease) + chặn ghi vài giây + đổi alias; chạy chậm, đều, có giới hạn để không làm hại cụm đang phục vụ. [[atlassian-2026-opensearch-aosc]]
+- **2026 · GitHub:** trong bản tự host, một cụm Elasticsearch trải cả primary lẫn replica tạo phụ thuộc vòng khi bảo trì; chuyển sang mỗi node một cụm một node và **Cross Cluster Replication** để khớp mô hình leader/follower của hệ chứa nó. [[github-2026-search-ha-ghes]]
+
+## Các lựa chọn và đánh đổi
+| Câu hỏi | Lựa chọn | Ví dụ | Đánh đổi |
+|---|---|---|---|
+| Bao nhiêu backend search | Mỗi tính năng một backend | Facebook trước 2011, LinkedIn trước 2015 | Nhanh lúc đầu; nhân việc duy trì, khó làm tính năng chéo |
+| | Một hạ tầng index chung, plugin theo use case | Unicorn 2013, Galene 2014, Grab 2022 | Một lần đầu tư lớn; tính năng mới chỉ là plugin/cấu hình |
+| Dựng index | Tăng dần, sửa tại chỗ | LinkedIn trước Galene | Đơn giản; dựng lại toàn bộ cực khó, phục hồi khi hỏng tốn kém |
+| | Dựng offline định kỳ, bất biến + lớp cập nhật trực tuyến | Facebook Unicorn, LinkedIn Galene | Dựng lại là chuyện thường; cần pipeline offline và cơ chế gộp lớp |
+| | Index là nguồn dữ liệu sống, đổi hình online | Atlassian 2026 | Không cần pipeline offline; đổi schema phải dùng copy + CDC + cutover |
+| Đổi schema index | Re-index toàn bộ | GitLab 2019 | Đơn giản; không scale khi index lớn |
+| | Copy + phát lại thay đổi + đổi alias | Atlassian AOSC 2026 | Online, chặn ghi vài giây; phải chạy bên trong cụm, cần giới hạn tốc độ |
+| | Ghi kép ở ứng dụng | (Atlassian cân nhắc rồi bỏ) | Không cần plugin; đẩy migration vào code indexer, khó chắc hai bên bằng nhau |
+| Phạm vi bật | Tất cả hoặc không | GitLab trước 2019 | Không bật được trên instance lớn nhất |
+| | Theo group/project, mở rộng dần | GitLab 2019 | Có dữ liệu thật để tối ưu; quản trị phức tạp hơn |
+| Trộn kết quả nhiều nguồn | Ở tầng API sau search | Grab trước 2021 | Đơn giản; mất dữ liệu recall khi xếp hạng chung |
+| | Trong search (federator/multi-recall) | LinkedIn Galene, Grab 2022 | Xếp hạng chung được; hệ search phức tạp hơn |
+| Cô lập tải | Chung một cụm | (mặc định) | Rẻ; một query nặng ảnh hưởng tất cả |
+| | Cụm theo nhóm thị trường/tenant, rate limit theo loại client | Zalando 2025, Atlassian | Giới hạn phạm vi sự cố; nhiều cụm hơn |
+| HA trong hệ chứa nó | Một cụm trải qua primary và replica | GitHub GHES trước 2026 | Replication có sẵn; phụ thuộc vòng khi bảo trì |
+| | Cụm riêng mỗi node + replication theo leader/follower | GitHub GHES 2026 | Khớp mô hình HA của hệ chứa; tự viết workflow failover |
+
+## Quy tắc rút ra
+1. Khi nhiều tính năng cần search, **gom về một hạ tầng index chung** có plugin, thay vì mỗi tính năng một backend; làm nền trước rồi chuyển hệ cũ sang trước khi ra tính năng mới. [[meta-2013-graph-search]] [[linkedin-2014-galene]] [[linkedin-2018-search-federation]]
+2. Thiết kế để **dựng lại toàn bộ index là chuyện thường** (index offline bất biến + lớp cập nhật nhỏ); nếu index là dữ liệu sống không dựng lại được, cần cơ chế đổi hình online kiểu CDC. [[linkedin-2014-galene]] [[atlassian-2026-opensearch-aosc]]
+3. Việc tốn kém của index (gộp segment, snapshot, migration) chạy ở máy hay luồng không phục vụ query, hoặc chạy chậm và có giới hạn. [[linkedin-2014-galene]] [[atlassian-2026-opensearch-aosc]]
+4. **Kích thước index là chi phí hạng nhất**: NGram, soft delete, replica có thể đưa nó lên ngang dữ liệu gốc. [[gitlab-2019-elasticsearch-phan-1]]
+5. Bật search trên instance lớn bằng **phạm vi chọn lọc, mở rộng dần, tự dogfood**, và tự động backfill theo vòng đời dữ liệu nguồn. [[gitlab-2019-elasticsearch-phan-2]]
+6. **Một loại query nặng đủ làm nóng cả cụm** dù lượng nhỏ; cần định danh client trong slow log, rate limit theo loại client, và giới hạn aggregation. [[zalando-2025-query-tu-dos-search]]
+7. Mô hình HA và tự động hoá của cụm search phải khớp với hệ chứa nó và với ràng buộc an toàn của chính nó (zone awareness). [[github-2026-search-ha-ghes]] [[zalando-2024-autoscale-elasticsearch]]
+8. Static rank sắp posting list theo độ quan trọng để dừng sớm, dành CPU cho scorer. [[meta-2013-graph-search]] [[linkedin-2014-galene]]
+
+## Câu hỏi mở
+- Chưa có nguồn kể chi phí vận hành search theo thời gian (tỉ lệ hạ tầng search trên tổng) hay so sánh tự vận hành Elasticsearch/OpenSearch với dịch vụ managed.
+- Search vector (embedding) cho hạ tầng chỉ được nhắc lướt (Grab 2022, Zalando 2025); sheet có nhiều bài nhà cung cấp về vector search nhưng wiki chưa lấy vì nghiêng về sản phẩm.
+- GitLab 2019 nói muốn quản lý thay đổi index "như migration database" nhưng chưa có bài tiếp kể kết quả.
+- Liên hệ: [[migration-khong-downtime]] (đổi hình index online), [[sharding-va-tach-database]] (shard index, tenant lớn), [[load-shedding-va-backpressure]] (cắt tải khi cụm nóng), [[failover-va-replica]] (replication của cụm search), [[chi-phi-ha-tang]] (kích thước index).

@@ -1,7 +1,7 @@
 ---
 type: concept
 name: Cache và invalidation
-sources: [instagram-2011-what-powers-instagram, instagram-2015-multi-datacenter, stackoverflow-2016-architecture, slack-2018-workspace-preferences-eav, netflix-2018-evcache-ram-sang-ssd, pinterest-2018-kien-truc-feed, atlassian-2019-multi-region-latency-thap, grab-2019-bulkhead-fallback, discord-2020-go-sang-rust, pinterest-2020-scale-cache, dropbox-2022-magic-pocket-bo-ssd-cache, monzo-2023-giam-tai-khi-spike, meta-2025-tien-hoa-ha-tang, zalando-2025-event-driven-sang-api, airbnb-2026-adaptive-traffic-kv-store, canva-2024-su-co-api-gateway, eleme-2020-giao-dich-phan-4, alibaba-2019-thap-ky-database-phan-2, openai-2023-su-co-chatgpt-20-3, wix-2022-cache-cross-region, zerodha-2021-working-with-postgresql, railway-2026-su-co-cache-du-lieu-user, cloudflare-2026-dnssec-de-tld, soundcloud-2018-keeping-counts-in-sync, google-2021-microservice-dependency, canva-2026-session-revocations, fastly-2026-gini-edge-capacity]
+sources: [instagram-2011-what-powers-instagram, instagram-2015-multi-datacenter, stackoverflow-2016-architecture, slack-2018-workspace-preferences-eav, netflix-2018-evcache-ram-sang-ssd, pinterest-2018-kien-truc-feed, atlassian-2019-multi-region-latency-thap, grab-2019-bulkhead-fallback, discord-2020-go-sang-rust, pinterest-2020-scale-cache, dropbox-2022-magic-pocket-bo-ssd-cache, monzo-2023-giam-tai-khi-spike, meta-2025-tien-hoa-ha-tang, zalando-2025-event-driven-sang-api, airbnb-2026-adaptive-traffic-kv-store, canva-2024-su-co-api-gateway, eleme-2020-giao-dich-phan-4, alibaba-2019-thap-ky-database-phan-2, openai-2023-su-co-chatgpt-20-3, wix-2022-cache-cross-region, zerodha-2021-working-with-postgresql, railway-2026-su-co-cache-du-lieu-user, cloudflare-2026-dnssec-de-tld, soundcloud-2018-keeping-counts-in-sync, google-2021-microservice-dependency, canva-2026-session-revocations, fastly-2026-gini-edge-capacity, google-2006-chubby]
 ---
 # Cache và invalidation
 
@@ -14,6 +14,7 @@ Cache là cách rẻ nhất để một DB chịu được lượng đọc tăng
 
 ## Diễn tiến theo thời gian
 - **2004→2010 · Facebook (Meta):** đỡ tải DB bằng **Memcache**, rồi xây **TAO** (cache/kho cho social graph) và nhiều hệ cache khác, trước khi phải xuống tới tầng data center. [[meta-2025-tien-hoa-ha-tang]]
+- **2006 · Google:** cache phía client của Chubby giữ bằng **lease + invalidation tường minh**, không bao giờ đẩy cập nhật (đẩy có thể bắt client nhận vô hạn thay đổi cho file nó đã thôi dùng); keep-alive đủ giữ số entry bất kỳ. Nhờ vậy Chubby thay được DNS làm name service: với TTL 60 giây, một job 3.000 client cần khoảng 150.000 lượt tra DNS mỗi giây. [[google-2006-chubby]]
 - **2010→2020 · Meta:** phục vụ mỗi phần user từ một region thì **cache giữa các region bất nhất**: nhận thông báo được tag mà chưa thấy ảnh, tin nhắn sai thứ tự. Họ xây hệ phân phối cache invalidation, rồi một consistency API. [[meta-2025-tien-hoa-ha-tang]]
 - **2011 · Instagram:** monolith Django + Postgres + Redis + **6 máy Memcached** cho 14 triệu user. Họ tự chạy memcached vì ElastiCache không rẻ hơn. Nguyên tắc: app stateless, working set nằm trong RAM. [[instagram-2011-what-powers-instagram]]
 - **2013→2018 · Netflix:** EVCache (memcached + tích hợp AWS) thành dịch vụ tier-0: hàng PB, hàng nghìn tỷ thao tác/ngày, 3 region. Kiến trúc global cloud **nhân ba dữ liệu cache**, nên họ chuyển một phần sang SSD:
@@ -84,6 +85,7 @@ Cache là cách rẻ nhất để một DB chịu được lượng đọc tăng
 8. **Lỗi cache tệ nhất là trả dữ liệu của người khác:** response cá nhân hoá phải tự khai `Cache-Control: private/no-store`, không dựa vào việc tầng phía trước "mặc định không cache" (Railway 2026).
 9. **Dữ liệu cũ có thể là chế độ suy giảm có chủ đích:** serve stale giữ dịch vụ khi nguồn lỗi (Cloudflare 2026; cache cục bộ từng vùng theo Google 2021). Xem [[load-shedding-va-backpressure]].
 10. **Cache cục bộ lớn cần đường nạp và đường cập nhật riêng** khỏi database nguồn: object storage chia khối theo thời gian + GET có điều kiện là một cách rẻ; định dạng đặc (mảng đã sắp) đổi được cả bộ nhớ lẫn thời gian nạp (Canva 2026).
+11. **Lease + invalidation (không đẩy cập nhật) giữ ngữ nghĩa cache đơn giản và tải server thấp** (Chubby 2006). [[google-2006-chubby]]
 
 ## Câu hỏi mở
 - Các nguồn đều dùng **lookaside** hoặc cache trong process. Chưa có nguồn nào kể kinh nghiệm write-through hay write-behind ở quy mô lớn (Dropbox write-back là cache đĩa, không phải cache dữ liệu ứng dụng).

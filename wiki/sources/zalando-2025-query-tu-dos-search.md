@@ -8,7 +8,7 @@ assessed_by: wiki
 roadmap: "1. Bức tranh tổng thể"
 url: "https://engineering.zalando.com/posts/2025/12/we-hacked-ourselves-so-you-dont-have-to.html"
 tags: "Postmortem, Elasticsearch, Aggregation, Noisy neighbor, Load shedding"
-concepts: ["su-co-va-postmortem", "load-shedding-va-backpressure"]
+concepts: ["su-co-va-postmortem", "load-shedding-va-backpressure", "ha-tang-tim-kiem"]
 fulltext: true
 ---
 # The Day Our Own Queries DoS'ed Us: Inside Zalando Search
@@ -46,4 +46,5 @@ fulltext: true
 ## Liên quan
 - [[su-co-va-postmortem]]
 - [[load-shedding-va-backpressure]]
+- [[ha-tang-tim-kiem]]
 - Cùng công ty: [[zalando-2025-event-driven-sang-api]], [[zalando-2021-parallel-run]], [[zalando-2026-chuyen-sang-flink]]
