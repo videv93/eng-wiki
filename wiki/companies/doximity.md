@@ -1,13 +1,13 @@
 ---
 type: "company"
 name: "Doximity"
-years: "2022–2022"
-sources: 1
+years: "2022–2026"
+sources: 2
 ---
 # Doximity
 
 ## Mạch tiến hoá
-Mọi app Rails dùng Kafka qua gem nội bộ dox-messaging. Năm 2022 họ thay ruby-kafka (heartbeat chung thread, gây rebalancing storm) bằng rdkafka trên librdkafka mà giữ nguyên interface; qua đợt segfault khi rollout, throughput consumer tăng vài lần [[doximity-2022-ruby-kafka]].
+Mọi app Rails dùng Kafka qua gem nội bộ dox-messaging. Năm 2022 họ thay ruby-kafka (heartbeat chung thread, gây rebalancing storm) bằng rdkafka trên librdkafka mà giữ nguyên interface; qua đợt segfault khi rollout, throughput consumer tăng vài lần [[doximity-2022-ruby-kafka]]. Năm 2026 họ thêm CDC để dữ liệu warehouse tươi trong vài phút mà vẫn giữ snapshot batch làm mốc khởi tạo, phục hồi và đối chiếu [[doximity-2026-batch-sang-near-real-time]].
 
 ## Timeline
 Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
@@ -15,7 +15,9 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 | Năm | Giai đoạn | Thay đổi | Nguồn |
 |---|---|---|---|
 | 2022 | 2. Tăng trưởng | dox-messaging: ruby-kafka → rdkafka; producer registry lazy-load; consumer tối thiểu 400.000 message/phút. | [[doximity-2022-ruby-kafka]] |
+| 2026 | 3. Quy mô lớn | CDC (Debezium → Kafka → Snowflake) bên cạnh snapshot batch: khởi tạo từ snapshot, view base + delta, delete tổng hợp cho cascade; 95% sự kiện dưới 8 phút. | [[doximity-2026-batch-sang-near-real-time]] |
 
 ## Concept liên quan
 - [[event-driven-va-message-queue]]
 - [[nen-tang-noi-bo-cho-service]]
+- [[pipeline-du-lieu-va-analytics]]

@@ -1714,6 +1714,61 @@
   "alibaba-2023-dubbo3-thay-hsf2": [
    "nen-tang-noi-bo-cho-service",
    "migration-khong-downtime"
+  ],
+  "memgraph-2026-chuyen-sang-hetzner": [
+   "chi-phi-ha-tang"
+  ],
+  "monzo-2019-tien-hoa-on-call": [
+   "xu-ly-su-co-va-on-call"
+  ],
+  "triggerdev-2026-node-sang-bun": [
+   "doi-ngon-ngu-va-runtime"
+  ],
+  "soundcloud-2019-alert-theo-slo": [
+   "xu-ly-su-co-va-on-call",
+   "observability-va-monitoring"
+  ],
+  "dropbox-2022-phan-cung-the-he-6": [
+   "chi-phi-ha-tang"
+  ],
+  "nubank-2019-on-call-dung-chung": [
+   "xu-ly-su-co-va-on-call"
+  ],
+  "mercari-2022-giam-sat-he-giam-sat": [
+   "observability-va-monitoring"
+  ],
+  "netflix-2022-data-mesh-platform": [
+   "pipeline-du-lieu-va-analytics",
+   "nen-tang-noi-bo-cho-service"
+  ],
+  "doximity-2026-batch-sang-near-real-time": [
+   "pipeline-du-lieu-va-analytics",
+   "event-driven-va-message-queue"
+  ],
+  "salesforce-2026-toi-uu-spark-8-trieu-job": [
+   "chi-phi-ha-tang",
+   "pipeline-du-lieu-va-analytics"
+  ],
+  "slack-2024-chef-infrastructure": [
+   "deploy-va-release-an-toan",
+   "tu-dong-hoa-van-hanh"
+  ],
+  "loveholidays-2021-alert-routing-theo-team": [
+   "xu-ly-su-co-va-on-call",
+   "nen-tang-noi-bo-cho-service"
+  ],
+  "spotify-2022-doi-data-orchestration": [
+   "pipeline-du-lieu-va-analytics",
+   "nen-tang-noi-bo-cho-service"
+  ],
+  "slack-2025-chef-an-toan": [
+   "deploy-va-release-an-toan",
+   "tu-dong-hoa-van-hanh"
+  ],
+  "slack-2026-shipyard-ec2": [
+   "deploy-va-release-an-toan",
+   "nen-tang-noi-bo-cho-service",
+   "tu-dong-hoa-van-hanh"
   ]
  },
  "url_slug": {
@@ -2065,7 +2120,22 @@
   "https://slack.engineering/how-slack-rebuilt-notifications/": "slack-2026-xay-lai-notifications",
   "https://stackoverflow.blog/2026/05/06/how-we-replaced-nginx-ingress-at-stack-overflow/": "stackoverflow-2026-thay-ingress-nginx",
   "https://stripe.com/blog/canonical-log-lines": "stripe-2019-canonical-log-lines",
-  "https://trigger.dev/blog/how-we-built-realtime": "triggerdev-2025-realtime-20000-update"
+  "https://trigger.dev/blog/how-we-built-realtime": "triggerdev-2025-realtime-20000-update",
+  "https://technology.doximity.com/articles/from-batch-snapshots-to-near-real-time-data": "doximity-2026-batch-sang-near-real-time",
+  "https://dropbox.tech/infrastructure/sixth-generation-server-hardware": "dropbox-2022-phan-cung-the-he-6",
+  "https://tech.loveholidays.com/dynamic-alert-routing-with-prometheus-and-alertmanager-f6a919edb5f8": "loveholidays-2021-alert-routing-theo-team",
+  "https://memgraph.com/blog/memgraph-infrastructure-move-to-hetzner": "memgraph-2026-chuyen-sang-hetzner",
+  "https://engineering.mercari.com/en/blog/entry/20220805-who-watches-the-watchmen-keeping-an-eye-on-our-monitoring-systems/": "mercari-2022-giam-sat-he-giam-sat",
+  "https://monzo.com/blog/how-weve-evolved-on-call-at-monzo": "monzo-2019-tien-hoa-on-call",
+  "https://netflixtechblog.com/data-mesh-a-data-movement-and-processing-platform-netflix-1288bcab2873": "netflix-2022-data-mesh-platform",
+  "https://building.nubank.com.br/how-we-do-on-call-rotations-at-nubank/": "nubank-2019-on-call-dung-chung",
+  "https://engineering.salesforce.com/apache-spark-resource-optimization-lessons-from-eight-million-jobs-a-day/": "salesforce-2026-toi-uu-spark-8-trieu-job",
+  "https://slack.engineering/shipyard-how-we-built-slacks-next-generation-ec2-platform/": "slack-2026-shipyard-ec2",
+  "https://slack.engineering/advancing-our-chef-infrastructure/": "slack-2024-chef-infrastructure",
+  "https://slack.engineering/advancing-our-chef-infrastructure-safety-without-disruption/": "slack-2025-chef-an-toan",
+  "https://developers.soundcloud.com/blog/alerting-on-slos": "soundcloud-2019-alert-theo-slo",
+  "https://engineering.atspotify.com/2022/03/why-we-switched-our-data-orchestration-service/": "spotify-2022-doi-data-orchestration",
+  "https://trigger.dev/blog/firebun": "triggerdev-2026-node-sang-bun"
  },
  "skipped": {
   "https://engineering.zalando.com/posts/2016/07/scaling-our-tech-organization-and-architecture.html": "chỉ là link video talk, không có nội dung",

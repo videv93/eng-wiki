@@ -915,6 +915,41 @@ for k, add, story in [
 ]:
     name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
 
+# Đợt 23 (2026-10-18)
+C.update({
+"nubank": ("Nubank", """Nguồn duy nhất của Nubank trong wiki (2019): thay vì mỗi team nhỏ (2–8 người) tự trực, họ gộp nhiều team vào một lịch trực chung để mỗi người trực ít ngày hơn, với điều kiện mọi alert có runbook thử với người ngoài team và không còn alert chập chờn; team sở hữu là lớp hai best-effort [[nubank-2019-on-call-dung-chung]].""", [
+ (2019, "3. Quy mô lớn", "Lịch trực chung cho nhiều team: 5 ca/tuần, runbook bắt buộc, không alert chập chờn, lớp hai best-effort; dọn alert trước khi gộp.", "nubank-2019-on-call-dung-chung")]),
+"loveholidays": ("Loveholidays", """Nguồn duy nhất của Loveholidays trong wiki (2021): với văn hoá "you build it, you run it", team Platform cấp sẵn rule alert Prometheus chung, còn việc định tuyến tới đúng team dựa vào nhãn `team` gắn trên resource Kubernetes và được kéo vào alert bằng `kube_*_labels` [[loveholidays-2021-alert-routing-theo-team]].""", [
+ (2021, "3. Quy mô lớn", "Định tuyến alert theo nhãn team trên resource (kube_*_labels + group_right); hơn 1 triệu time series, 10 TB Prometheus.", "loveholidays-2021-alert-routing-theo-team")]),
+"memgraph": ("Memgraph", """Nguồn duy nhất của Memgraph (công ty database) trong wiki: năm 2026 họ bỏ colocation tự giữ máy cho CI và benchmark sang thuê Hetzner, chi phí giảm khoảng một nửa; CI chạy trên vCPU dùng chung, benchmark trên bare metal để giảm nhiễu [[memgraph-2026-chuyen-sang-hetzner]].""", [
+ (2026, "4. Điều chỉnh", "Colocation → Hetzner: chi phí −50%, build nhanh hơn 35%, benchmark trên bare metal (phương sai thấp hơn hơn 10 lần so với vCPU dùng chung).", "memgraph-2026-chuyen-sang-hetzner")]),
+})
+for k, add, story in [
+ ("monzo", [(2019, "3. Quy mô lớn", "On-call hai tuyến: primary + shadow (trả £500/tuần) và specialist theo mảng (£300/tuần); alert có chủ gọi thẳng specialist; công cụ Response.", "monzo-2019-tien-hoa-on-call")],
+  " Trước bước chuyển 2022, năm 2019 họ đã thêm tuyến specialist theo mảng sau tuyến primary/shadow và bắt đầu gọi thẳng team sở hữu khi alert có chủ rõ [[monzo-2019-tien-hoa-on-call]]."),
+ ("soundcloud", [(2019, "3. Quy mô lớn", "Alert theo SLO: multiwindow multi-burn-rate trên tỉ lệ 5xx ở HAProxy; page/ticket; định tuyến sinh từ registry sở hữu.", "soundcloud-2019-alert-theo-slo")],
+  " Năm 2019 họ chuyển alert sang SLO: page theo tốc độ đốt error budget đo ở tầng HAProxy, định tuyến tới team sở hữu bằng cấu hình sinh tự động [[soundcloud-2019-alert-theo-slo]]."),
+ ("mercari", [(2022, "3. Quy mô lớn", "Giám sát pipeline log bảo mật (SOAR): Error Reporting, alert vắng event, tỉ lệ lỗi, backlog Pub/Sub; module Terraform.", "mercari-2022-giam-sat-he-giam-sat")],
+  " Cùng năm 2022, team Security giám sát chính pipeline log của mình bằng alert vắng event và module Terraform trong template service [[mercari-2022-giam-sat-he-giam-sat]]."),
+ ("doximity", [(2026, "3. Quy mô lớn", "CDC (Debezium → Kafka → Snowflake) bên cạnh snapshot batch: khởi tạo từ snapshot, view base + delta, delete tổng hợp cho cascade; 95% sự kiện dưới 8 phút.", "doximity-2026-batch-sang-near-real-time")],
+  " Năm 2026 họ thêm CDC để dữ liệu warehouse tươi trong vài phút mà vẫn giữ snapshot batch làm mốc khởi tạo, phục hồi và đối chiếu [[doximity-2026-batch-sang-near-real-time]]."),
+ ("netflix", [(2022, "3. Quy mô lớn", "Data Mesh: từ CDC cho Studio thành nền tảng di chuyển/xử lý dữ liệu chung (connector, Flink processor, Kafka, schema Avro bắt buộc).", "netflix-2022-data-mesh-platform")],
+  " Năm 2022 nền tảng Data Mesh mở rộng từ CDC thành đường mặc định để di chuyển và xử lý dữ liệu giữa các hệ [[netflix-2022-data-mesh-platform]]."),
+ ("spotify", [(2019, "3. Quy mô lớn", "20.000 pipeline batch/ngày trên Luigi/Flo (thư viện) → dịch vụ điều phối Flyte với SDK mỏng (quyết định 2019, bài 2022).", "spotify-2022-doi-data-orchestration")],
+  " Trước đó, từ 2019, nền tảng dữ liệu chuyển điều phối 20.000 pipeline mỗi ngày từ thư viện Luigi/Flo sang dịch vụ Flyte để nâng cấp tập trung và nhìn được workflow [[spotify-2022-doi-data-orchestration]]."),
+ ("salesforce", [(2026, "3. Quy mô lớn", "Data 360: khoảng 8 triệu lần chạy Spark/ngày; telemetry qua gateway DPC, right-size theo bằng chứng (executor 0 task); chi phí compute tuần −31%.", "salesforce-2026-toi-uu-spark-8-trieu-job")],
+  " Cũng năm 2026, mảng Data 360 giảm 31% chi phí compute của Spark bằng cách thu telemetry ở gateway nộp job và chỉnh tài nguyên theo bằng chứng [[salesforce-2026-toi-uu-spark-8-trieu-job]]."),
+ ("slack", [(2024, "3. Quy mô lớn", "Chef cho hàng chục nghìn EC2: một stack → nhiều stack, Chef Librarian phiên bản hoá cookbook, promote có công tắc chặn.", "slack-2024-chef-infrastructure"),
+            (2025, "3. Quy mô lớn", "Tách prod thành 6 môi trường theo AZ: canary prod-1 mỗi giờ, release train prod-2..6; Chef chạy theo tín hiệu.", "slack-2025-chef-an-toan"),
+            (2026, "4. Điều chỉnh", "Shipyard: EC2 bất biến (AMI phân lớp, bake/provision, Gondola, Reaper thay máy quá tuổi hoặc bị SSH vào).", "slack-2026-shipyard-ec2")],
+  " Ở tầng EC2, chuỗi ba bài kể đường đi từ một stack Chef cập nhật mọi nơi cùng lúc, qua shard và phiên bản hoá cookbook [[slack-2024-chef-infrastructure]], tách prod theo AZ với canary và release train [[slack-2025-chef-an-toan]], tới nền tảng EC2 bất biến Shipyard [[slack-2026-shipyard-ec2]]."),
+ ("dropbox", [(2022, "3. Quy mô lớn", "Phần cứng tự thiết kế thế hệ 6: bốn loại máy (storage hơn 2 PB/máy, database, compute 1U, edge) thay vì máy riêng cho 100+ service.", "dropbox-2022-phan-cung-the-he-6")],
+  " Năm 2022 họ ra thế hệ phần cứng tự thiết kế thứ 6, giữ chỉ bốn loại máy đa dụng thay vì cấu hình riêng cho từng service [[dropbox-2022-phan-cung-the-he-6]]."),
+ ("triggerdev", [(2026, "3. Quy mô lớn", "Broker warm start Node.js → Bun: bỏ SQLite trong RAM, dọn đường nóng, binary biên dịch; 5 lần throughput; leak do Promise<Response> không settle.", "triggerdev-2026-node-sang-bun")],
+  " Cũng năm 2026, broker warm start chuyển từ Node.js sang Bun sau bốn vòng profile, gấp 5 lần throughput, kèm một memory leak chỉ có ở mô hình HTTP của Bun [[triggerdev-2026-node-sang-bun]]."),
+]:
+    name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
+
 for slug, (name, story, rows) in C.items():
     p = W / "companies" / f"{slug}.md"
     srcs = sorted({r[3] for r in rows}); assert all(s in src for s in srcs), slug
