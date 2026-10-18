@@ -1600,6 +1600,55 @@
    "pipeline-du-lieu-va-analytics",
    "batching-va-round-trip",
    "load-shedding-va-backpressure"
+  ],
+  "scylladb-2026-ghi-xuong-dia-xfs": [
+   "load-shedding-va-backpressure",
+   "chi-phi-ha-tang"
+  ],
+  "bytedance-2022-hertz-http-framework": [
+   "nen-tang-noi-bo-cho-service",
+   "doi-ngon-ngu-va-runtime"
+  ],
+  "snowflake-2026-adaptive-warehouses": [
+   "pipeline-du-lieu-va-analytics",
+   "tach-compute-va-storage"
+  ],
+  "scylladb-2026-bigger-instances-khong-scale": [
+   "load-shedding-va-backpressure",
+   "chi-phi-ha-tang",
+   "observability-va-monitoring"
+  ],
+  "spotify-2026-honk-migrate-dataset": [
+   "migration-khong-downtime",
+   "pipeline-du-lieu-va-analytics"
+  ],
+  "memsql-2012-kien-truc": [
+   "chon-database-theo-workload",
+   "batching-va-round-trip",
+   "failover-va-replica"
+  ],
+  "scylladb-2026-rust-driver-dynamodb": [
+   "hot-partition-va-thundering-herd",
+   "chon-database-theo-workload"
+  ],
+  "scylladb-2026-integrated-gauges-io": [
+   "observability-va-monitoring"
+  ],
+  "duckdb-2026-ducklake-data-inlining": [
+   "batching-va-round-trip",
+   "pipeline-du-lieu-va-analytics",
+   "tach-compute-va-storage"
+  ],
+  "kubernetes-2024-spdy-sang-websockets": [
+   "migration-khong-downtime"
+  ],
+  "deno-2023-deno-queues": [
+   "event-driven-va-message-queue"
+  ],
+  "mercari-2026-cache-ci-image-runner-tam": [
+   "nen-tang-noi-bo-cho-service",
+   "cache-va-invalidation",
+   "tu-dong-hoa-van-hanh"
   ]
  },
  "url_slug": {
@@ -1924,7 +1973,19 @@
   "https://yahooeng.tumblr.com/post/135321837876/benchmarking-streaming-computation-engines-at": "yahoo-2015-streaming-benchmark",
   "https://redis.io/blog/atomic-slot-migration/": "redis-2026-atomic-slot-migration",
   "https://medium.com/booking-com-infrastructure/better-parallel-replication-for-mysql-14e2d7857813": "booking-2015-better-parallel-replication",
-  "https://medium.com/booking-com-infrastructure/evaluating-mysql-parallel-replication-part-2-slave-group-commit-459026a141d2": "booking-2015-slave-group-commit"
+  "https://medium.com/booking-com-infrastructure/evaluating-mysql-parallel-replication-part-2-slave-group-commit-459026a141d2": "booking-2015-slave-group-commit",
+  "https://www.scylladb.com/2026/02/10/when-bigger-instances-dont-scale/": "scylladb-2026-bigger-instances-khong-scale",
+  "https://www.scylladb.com/2026/02/18/the-deceptively-simple-act-of-writing-to-disk/": "scylladb-2026-ghi-xuong-dia-xfs",
+  "https://www.scylladb.com/2026/08/27/new-rust-driver-for-scylladbs-dynamodb-api/": "scylladb-2026-rust-driver-dynamodb",
+  "https://www.scylladb.com/2026/03/17/integrated-gauges-lessons-learned-monitoring-seastars-io-stack/": "scylladb-2026-integrated-gauges-io",
+  "https://www.cloudwego.io/blog/2022/06/21/hertz-an-ultra-large-scale-enterprise-level-microservice-http-framework-is-now-officially-open-source/": "bytedance-2022-hertz-http-framework",
+  "https://kubernetes.io/blog/2024/08/20/websockets-transition/": "kubernetes-2024-spdy-sang-websockets",
+  "https://ducklake.select/2026/04/02/data-inlining-in-ducklake/": "duckdb-2026-ducklake-data-inlining",
+  "https://www.snowflake.com/en/blog/engineering/adaptive-warehouses-dml-performance/": "snowflake-2026-adaptive-warehouses",
+  "http://highscalability.com/blog/2012/8/14/memsql-architecture-the-fast-mvcc-inmem-lockfree-codegen-and.html": "memsql-2012-kien-truc",
+  "https://engineering.atspotify.com/2026/4/background-coding-agents-dataset-migrations-honk-part-4": "spotify-2026-honk-migrate-dataset",
+  "https://deno.com/blog/queues": "deno-2023-deno-queues",
+  "https://engineering.mercari.com/en/blog/entry/20260927-a-kubernetes-resource-that-doesnt-exist-caching-ci-images-on-ephemeral-runners/": "mercari-2026-cache-ci-image-runner-tam"
  },
  "skipped": {
   "https://engineering.zalando.com/posts/2016/07/scaling-our-tech-organization-and-architecture.html": "chỉ là link video talk, không có nội dung",
@@ -1958,6 +2019,9 @@
   "https://slack.engineering/how-we-built-enterprise-search-to-be-secure-and-private/": "chủ yếu nguyên tắc security/privacy cho Slack AI; phần kiến trúc chỉ là một đoạn (federated qua API đối tác, không index), quá mỏng",
   "https://blog.railway.com/p/slack-overflow": "lệch chủ đề: công cụ support/sales qua Slack (Help Station), không phải tiến hoá hệ thống",
   "https://dagger.io/blog/cutting-deployment-time": "Đợt 20: lời chứng thực khách hàng ngắn (deploy Lambda tay → pipeline Dagger chạy song song), không có kiến trúc.",
-  "https://redis.io/blog/smooth-scaling-in-redis-cloud-pro/": "Đợt 20: thông báo sản phẩm Redis Cloud mỏng; ingest bài gốc kỹ thuật 'Atomic slot migration with Redis 8.4' (redis-2026-atomic-slot-migration) thay thế."
+  "https://redis.io/blog/smooth-scaling-in-redis-cloud-pro/": "Đợt 20: thông báo sản phẩm Redis Cloud mỏng; ingest bài gốc kỹ thuật 'Atomic slot migration with Redis 8.4' (redis-2026-atomic-slot-migration) thay thế.",
+  "https://www.scylladb.com/2026/06/02/rewrote-cqlsh-in-rust/": "lõi là quy trình viết lại công cụ bằng AI coding agent; phần lý do (đóng gói Python) quá mỏng",
+  "https://istio.io/latest/blog/2020/docker-rate-limit/": "hướng dẫn ngắn đổi registry, không có nội dung kiến trúc",
+  "https://www.confluent.io/blog/tableflow-kafka-iceberg/": "hướng dẫn bấm console của sản phẩm, không có nội dung kiến trúc"
  }
 }

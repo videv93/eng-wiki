@@ -1,7 +1,7 @@
 ---
 type: concept
 name: Batching và khấu hao round-trip
-sources: [booking-2015-slave-group-commit, yahoo-2015-streaming-benchmark, deno-2023-deno-kv-internals, tigerbeetle-2024-transaction-processing, warpstream-2025-robinhood-logging, warpstream-2026-delayed-sequencing, alibaba-2026-kafka-sang-iceberg, scylladb-2026-storage-io-pitfalls, cloudflare-2026-scaling-security-scans]
+sources: [booking-2015-slave-group-commit, yahoo-2015-streaming-benchmark, deno-2023-deno-kv-internals, tigerbeetle-2024-transaction-processing, warpstream-2025-robinhood-logging, warpstream-2026-delayed-sequencing, alibaba-2026-kafka-sang-iceberg, scylladb-2026-storage-io-pitfalls, cloudflare-2026-scaling-security-scans, memsql-2012-kien-truc, duckdb-2026-ducklake-data-inlining]
 ---
 # Batching và khấu hao round-trip
 
@@ -16,6 +16,7 @@ Ba dạng hay gặp trong wiki:
 Cái giá của gom lô luôn là **latency** (chờ cho đủ lô), **lượng việc phải làm lại khi lỗi** giữa lô, và độ phức tạp khi lô gặp phụ thuộc. Trang này nói về đánh đổi đó. Backpressure như cơ chế điều tiết nằm ở [[load-shedding-va-backpressure]]; micro-batch như kiến trúc pipeline nằm ở [[pipeline-du-lieu-va-analytics]].
 
 ## Diễn tiến theo thời gian
+- **2012 · MemSQL:** DB trong RAM bỏ buffer pool, đĩa chỉ còn dùng để ghi log và snapshot tuần tự; giao dịch commit vào buffer trong RAM, một thread flush log vài mili giây một lần bằng **group commit** (buffer bằng 0 thì đồng bộ hoàn toàn). Theo MemSQL qua lời kể của HighScalability, group commit là thứ làm ghi nhanh khi có nhiều người ghi đồng thời. [[memsql-2012-kien-truc]]
 - **2015 · Booking.com:** intermediate master ở DC xa nằm trên đĩa dùng chung nên phải bật `sync_binlog = 1`; slave đơn luồng mỗi transaction hai lần sync khoảng 1 ms, trần khoảng 500–1000 transaction/giây. **Slave group commit** của MariaDB 10.0 (chờ tối đa 40 ms, nhóm tối đa 15) chia chi phí sync cho cả nhóm: tắt write cache mà vẫn theo kịp master, tắt group commit thì tụt lại. Gặp phụ thuộc giữa transaction thì pipeline đứng tới hết thời gian chờ (sửa ở 10.0.18 bằng cách thả sớm). [[booking-2015-slave-group-commit]]
 - **2015 · Yahoo:** benchmark Storm, Flink, Spark Streaming: micro-batch của Spark cho latency bậc thang, độ dài batch là nút chỉnh trực tiếp giữa latency và thông lượng, tìm giá trị tốt tốn nhiều lượt đo 30 phút; Storm và Flink xử lý từng event, latency gần tuyến tính. [[yahoo-2015-streaming-benchmark]]
 - **2023 · Deno:** Deno KV dùng **giao dịch không tương tác**: điều kiện, lệnh ghi và mutation gói thành một "túi", xong trong 1–2 round-trip thay vì nhiều lượt; evaluator xử lý theo lô và writer ghi FoundationDB theo lô. Theo Deno, giao dịch tương tác qua khoảng cách địa lý làm latency cộng dồn. [[deno-2023-deno-kv-internals]]
@@ -26,6 +27,7 @@ Cái giá của gom lô luôn là **latency** (chờ cho đủ lô), **lượng 
 - **2026 · ScyllaDB:** băng thông ≈ IOPS × kích thước request; 4K ở 350 nghìn IOPS chỉ khoảng 1,3 GB/s trên máy làm được 3,5 GB/s, vì request nhỏ chạm trần IOPS và chi phí cố định mỗi I/O trước. Mặc định 128K cho ghi tuần tự, đủ song song theo Little's Law (14,5 GB/s, 1 ms cần khoảng 113 request đang bay), và IO Scheduler giữ mục tiêu latency. [[scylladb-2026-storage-io-pitfalls]]
 - **2026 · Redis:** dời slot theo **cả slot** (snapshot + delta + một lần chuyển quyền) thay vì `MIGRATE` từng key nhanh tới 30 lần; phần lớn chênh lệch là chi phí round-trip mỗi key. [[redis-2026-atomic-slot-migration]]
 - **2026 · Cloudflare:** endpoint ghi kết quả quét lặp `INSERT ... ON CONFLICT` từng dòng, có lần 500.000 round-trip trong một lời gọi API. Đổi sang `UNNEST` dưới ngưỡng và `COPY` trên ngưỡng (`COPY` qua bảng tạm làm phình bảng hệ thống nên không dùng cho mọi kích thước). Consumer Kafka cũng đọc theo lô, xử lý mỗi message một goroutine; đổi lại crash giữa lô thì làm lại nhiều hơn. [[cloudflare-2026-scaling-security-scans]]
+- **2026 · DuckDB Labs:** "small files problem" của data lake khi streaming: mỗi lần chèn nhỏ vào Iceberg là một file Parquet cộng vài file metadata trên object storage. DuckLake **inline** thay đổi dưới 10 dòng vào database catalog rồi flush thành một file Parquet khi checkpoint; theo benchmark của họ, chèn nhanh hơn 5,2 lần, aggregation 926 lần vì không phải mở 30.000 file. Gom lô ở phía server giữ được ACID, khác với đệm ở client. [[duckdb-2026-ducklake-data-inlining]]
 
 ## Các lựa chọn và đánh đổi
 | Câu hỏi | Lựa chọn | Ví dụ | Đánh đổi |
@@ -48,6 +50,7 @@ Cái giá của gom lô luôn là **latency** (chờ cho đủ lô), **lượng 
 5. **Kích thước lô bị chặn bởi latency chấp nhận được của workload:** log chịu 0,45 giây (Robinhood 2025), Kafka cho giao dịch thì không (WarpStream 2026). Chọn theo workload, không theo mặc định.
 6. **Gom lô dời chi phí sang chỗ khác:** lỗi giữa lô thì làm lại nhiều hơn (Cloudflare 2026); file nhỏ nếu không gom thì dồn sang compaction (Alibaba 2026); metadata commit thành phần lớn latency khi lô nhỏ (WarpStream 2026).
 7. **Lô lớn cần đủ việc đang bay:** request lớn mà gửi một cái một lúc vẫn không bão hoà thiết bị; tính độ sâu hàng đợi theo Little's Law và chỉnh lại khi đổi phần cứng (ScyllaDB 2026).
+8. **Đặt ghi nhỏ vào tầng rẻ cho ghi nhỏ, rồi đổ ra tầng rẻ cho file lớn:** database catalog trước, Parquet trên object storage sau (DuckLake 2026); gom ở phía server giữ được giao dịch, gom ở phía client thì không. [[duckdb-2026-ducklake-data-inlining]]
 
 ## Câu hỏi mở
 - Chưa có nguồn đo **latency đuôi** của group commit hay batch theo thời gian ở production dưới tải dao động (khi tải thấp, lô chờ hết trần thời gian).

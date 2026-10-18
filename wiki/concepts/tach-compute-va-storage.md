@@ -1,7 +1,7 @@
 ---
 type: concept
 name: Tách compute khỏi storage
-sources: [etcd-2017-trien-khai-tren-aws, alibaba-2019-thap-ky-database-phan-2, alibaba-2018-polardb-tien-hoa, yelp-2020-cassandra-kubernetes-operator, warpstream-2025-grafana-labs-kien-truc, warpstream-2025-robinhood-logging, warpstream-2026-delayed-sequencing, alibaba-2026-rocketmq-ha, github-2026-git-cho-agent, alibaba-2026-kafka-sang-iceberg, neon-2026-restore-theo-branch, anthropic-2026-managed-agents, flyio-2024-tigris-object-storage]
+sources: [etcd-2017-trien-khai-tren-aws, alibaba-2019-thap-ky-database-phan-2, alibaba-2018-polardb-tien-hoa, yelp-2020-cassandra-kubernetes-operator, warpstream-2025-grafana-labs-kien-truc, warpstream-2025-robinhood-logging, warpstream-2026-delayed-sequencing, alibaba-2026-rocketmq-ha, github-2026-git-cho-agent, alibaba-2026-kafka-sang-iceberg, neon-2026-restore-theo-branch, anthropic-2026-managed-agents, flyio-2024-tigris-object-storage, duckdb-2026-ducklake-data-inlining, snowflake-2026-adaptive-warehouses]
 ---
 # Tách compute khỏi storage
 
@@ -30,6 +30,8 @@ Trang này nói về **ranh giới giữa nơi xử lý và nơi giữ dữ li�
 - **2026 · Alibaba (Kafka → Iceberg):** đưa việc đổ dữ liệu vào lake vào sát broker; vì lưu trữ bền nằm ở object storage, tầng compute bỏ được giao thức ISR nặng, replica follower chỉ là hot standby cho compute, node mới nhận việc nhanh. [[alibaba-2026-kafka-sang-iceberg]]
 - **2026 · Neon:** compute Postgres không giữ bản bền; safekeeper (quorum nhận WAL), pageserver (dựng page tại mọi LSN), object storage (lịch sử bất biến). Restore thành **tạo branch tại một thời điểm**, thao tác metadata không phụ thuộc kích thước, thay cho dựng instance + nạp snapshot + replay WAL hàng giờ (theo Neon). [[neon-2026-restore-theo-branch]]
 - **2026 · Anthropic:** Managed Agents ban đầu đặt session, harness và sandbox trong một container: container là **pet**, chết thì mất phiên, treo thì không gỡ được (chứa dữ liệu user). Tách **session log** ra ngoài, harness gọi sandbox như một tool (`execute`): container và harness đều thành cattle, harness chết thì `wake(sessionId)` đọc lại log và chạy tiếp; container chỉ cấp khi cần nên TTFT p50 giảm khoảng 60%, p95 hơn 90%. [[anthropic-2026-managed-agents]]
+- **2026 · DuckDB Labs:** object storage đắt cho thao tác nhỏ, nên DuckLake giữ ghi nhỏ trong database catalog (Postgres, SQLite) và chỉ đổ ra Parquet trên S3 khi đủ lớn: mỗi cỡ ghi vào đúng tầng lưu trữ. [[duckdb-2026-ducklake-data-inlining]]
+- **2026 · Snowflake:** micro-partition bất biến trên storage từ xa làm mọi sửa nhỏ thành viết lại cả file; lớp delta đưa chi phí ghi về tỉ lệ với thay đổi. Giảm CPU xong thì chờ I/O lộ ra, phải chồng tải nền với xử lý (chờ I/O từ 1 phút 17 giây còn 14 giây trong một MERGE). [[snowflake-2026-adaptive-warehouses]]
 
 ## Các lựa chọn và đánh đổi
 | Câu hỏi | Lựa chọn | Ví dụ | Đánh đổi |

@@ -1,7 +1,7 @@
 ---
 type: concept
 name: Cache và invalidation
-sources: [instagram-2011-what-powers-instagram, instagram-2015-multi-datacenter, stackoverflow-2016-architecture, slack-2018-workspace-preferences-eav, netflix-2018-evcache-ram-sang-ssd, pinterest-2018-kien-truc-feed, atlassian-2019-multi-region-latency-thap, grab-2019-bulkhead-fallback, discord-2020-go-sang-rust, pinterest-2020-scale-cache, dropbox-2022-magic-pocket-bo-ssd-cache, monzo-2023-giam-tai-khi-spike, meta-2025-tien-hoa-ha-tang, zalando-2025-event-driven-sang-api, airbnb-2026-adaptive-traffic-kv-store, canva-2024-su-co-api-gateway, eleme-2020-giao-dich-phan-4, alibaba-2019-thap-ky-database-phan-2, openai-2023-su-co-chatgpt-20-3, wix-2022-cache-cross-region, zerodha-2021-working-with-postgresql, railway-2026-su-co-cache-du-lieu-user, cloudflare-2026-dnssec-de-tld, soundcloud-2018-keeping-counts-in-sync, google-2021-microservice-dependency, canva-2026-session-revocations, fastly-2026-gini-edge-capacity, google-2006-chubby, instacart-2023-item-availability-kien-truc, kubernetes-2026-controller-runtime-cache]
+sources: [instagram-2011-what-powers-instagram, instagram-2015-multi-datacenter, stackoverflow-2016-architecture, slack-2018-workspace-preferences-eav, netflix-2018-evcache-ram-sang-ssd, pinterest-2018-kien-truc-feed, atlassian-2019-multi-region-latency-thap, grab-2019-bulkhead-fallback, discord-2020-go-sang-rust, pinterest-2020-scale-cache, dropbox-2022-magic-pocket-bo-ssd-cache, monzo-2023-giam-tai-khi-spike, meta-2025-tien-hoa-ha-tang, zalando-2025-event-driven-sang-api, airbnb-2026-adaptive-traffic-kv-store, canva-2024-su-co-api-gateway, eleme-2020-giao-dich-phan-4, alibaba-2019-thap-ky-database-phan-2, openai-2023-su-co-chatgpt-20-3, wix-2022-cache-cross-region, zerodha-2021-working-with-postgresql, railway-2026-su-co-cache-du-lieu-user, cloudflare-2026-dnssec-de-tld, soundcloud-2018-keeping-counts-in-sync, google-2021-microservice-dependency, canva-2026-session-revocations, fastly-2026-gini-edge-capacity, google-2006-chubby, instacart-2023-item-availability-kien-truc, kubernetes-2026-controller-runtime-cache, mercari-2026-cache-ci-image-runner-tam]
 ---
 # Cache và invalidation
 
@@ -63,6 +63,7 @@ Cache là cách rẻ nhất để một DB chịu được lượng đọc tăng
 - **2026 · Canva:** danh sách thu hồi session (12 giờ, hơn một triệu bản ghi) giữ trong bộ nhớ gateway. Bỏ nạp từ MySQL, chuyển sang **khối 30 phút trên S3**, mảng 16 byte đã sắp xếp (bộ nhớ giảm 87,5%); worker ghi bằng PUT có điều kiện, gateway cập nhật bằng GET có điều kiện. Không chọn Redis vì theo Canva chỉ dời vấn đề sang kho khác. [[canva-2026-session-revocations]]
 - **2026 · Fastly:** cache hit ratio ở POP dự đoán được từ **độ tập trung traffic** (căn bậc hai hệ số Gini + tỉ lệ top N khách); hai POP cùng tổng traffic có thể khác hẳn về cache và CPU. [[fastly-2026-gini-edge-capacity]]
 - **2026 · Kubernetes:** controller đọc từ **cache cục bộ** dựng bằng list + watch (snapshot kèm `resourceVersion`, rồi luồng thay đổi từ đúng version đó; tụt quá xa thì relist); ghi đi thẳng API server với optimistic concurrency. Cái giá: đọc có thể cũ, cache có thể tốn nhiều GB nếu không giới hạn (namespace, selector, metadata-only, transform), `List` không index là quét O(n). [[kubernetes-2026-controller-runtime-cache]]
+- **2026 · Mercari:** runner CI tạm không giữ gì nên cache image phải nằm ở tầng sống lâu hơn: node. Pull-through cache giảm 70–80% thời gian tải mà job chỉ nhanh hơn 15% vì giải nén mới là phần lớn; giữ layer trên node thì khởi động còn khoảng 12 giây. Job đầu trên node mới vẫn lạnh, nên giữ vài runner rảnh. [[mercari-2026-cache-ci-image-runner-tam]]
 
 ## Các lựa chọn và đánh đổi
 | Lựa chọn | Ví dụ | Được | Mất |
@@ -89,6 +90,7 @@ Cache là cách rẻ nhất để một DB chịu được lượng đọc tăng
 10. **Cache cục bộ lớn cần đường nạp và đường cập nhật riêng** khỏi database nguồn: object storage chia khối theo thời gian + GET có điều kiện là một cách rẻ; định dạng đặc (mảng đã sắp) đổi được cả bộ nhớ lẫn thời gian nạp (Canva 2026).
 11. **Lease + invalidation (không đẩy cập nhật) giữ ngữ nghĩa cache đơn giản và tải server thấp** (Chubby 2006). [[google-2006-chubby]]
 12. Làm mới theo lượt đọc (khi quá tuổi, chạy nền) giảm tải nhưng bỏ sót thứ không bao giờ được đọc, như item đã bị lọc khỏi kết quả; luôn kèm một lượt quét toàn bộ định kỳ. [[instacart-2023-item-availability-kien-truc]]
+13. **Đo phần nào của cold start mới là chi phí** trước khi chọn kiểu cache: tải nhanh hơn 80% chỉ cho 15% khi giải nén chiếm phần lớn; cache phải nằm ở tầng sống lâu hơn worker tạm (Mercari 2026). [[mercari-2026-cache-ci-image-runner-tam]]
 
 ## Câu hỏi mở
 - Các nguồn đều dùng **lookaside** hoặc cache trong process. Chưa có nguồn nào kể kinh nghiệm write-through hay write-behind ở quy mô lớn (Dropbox write-back là cache đĩa, không phải cache dữ liệu ứng dụng).

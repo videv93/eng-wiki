@@ -2,7 +2,7 @@
 type: "source"
 company: "ScyllaDB"
 year: 2026
-year_note: "Ngày đăng 2026-02-23 (trong URL). Phần 3 (tổng kết) của một series ba phần; phần 1 (2026-02-10, IO Scheduler) và phần 2 (2026-02-18, XFS) chưa ingest."
+year_note: "Ngày đăng 2026-02-23 (trong URL). Phần 3 (tổng kết) của một series ba phần; phần 1 (2026-02-10, IO Scheduler) và phần 2 (2026-02-18, XFS) đã ingest ở đợt 21."
 stage: "3. Quy mô lớn"
 difficulty: "Khó"
 assessed_by: wiki
@@ -16,7 +16,7 @@ fulltext: true
 
 **[[scylladb]] · 2026 · 3. Quy mô lớn · Độ khó: Khó** — [bài gốc](https://www.scylladb.com/2026/02/23/common-performance-pitfalls-of-modern-storage-i-o/)
 
-> Bài tổng kết của nhà cung cấp database, rút từ các cuộc điều tra hiệu năng trên instance NVMe (AWS i7i). Các con số là của ScyllaDB trên phần cứng của họ.
+> Bài tổng kết của nhà cung cấp database, rút từ các cuộc điều tra hiệu năng trên instance NVMe (AWS i7i). Các con số là của ScyllaDB trên phần cứng của họ. Series: phần 1 [[scylladb-2026-bigger-instances-khong-scale]] (IO Scheduler) · phần 2 [[scylladb-2026-ghi-xuong-dia-xfs]] (XFS) · phần 3 (bài này).
 
 ## Bối cảnh
 - Hai phần trước của series tìm ra hai nguyên nhân làm instance lớn "không scale": hàng đợi công bằng trong IO Scheduler của Seastar tự bóp băng thông còn một phần nhỏ so với thông số, và block size/căn chỉnh của XFS gây read-modify-write. Phần này gom lại thành checklist theo ba tầng: đĩa, filesystem, ứng dụng. Mỗi tầng có giả định riêng về "request tối ưu"; lệch nhau thì hậu quả dồn xuống.
@@ -44,5 +44,6 @@ fulltext: true
 - Ba tầng (đĩa, filesystem, ứng dụng) đều có "đơn vị tối ưu" riêng; nút thắt hay nằm ở chỗ chúng lệch nhau, như mẫu "trần ghi nằm ở chỗ ít ai nhìn" ([[tigerdata-2026-chi-phi-mot-insert]], [[prometheus-2026-uncached-io]]).
 
 ## Liên quan
+- [[scylladb-2026-bigger-instances-khong-scale]] · [[scylladb-2026-ghi-xuong-dia-xfs]] · [[scylladb-2026-integrated-gauges-io]]
 - [[prometheus-2026-uncached-io]] · [[tigerdata-2026-chi-phi-mot-insert]] · [[etcd-2017-trien-khai-tren-aws]]
 - [[batching-va-round-trip]] · [[chi-phi-ha-tang]] · [[load-shedding-va-backpressure]]

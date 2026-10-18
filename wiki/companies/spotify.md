@@ -1,13 +1,13 @@
 ---
 type: "company"
 name: "Spotify"
-years: "2021–2021"
-sources: 1
+years: "2021–2026"
+sources: 2
 ---
 # Spotify
 
 ## Mạch tiến hoá
-Hiện mới có một nguồn, về tổ chức nền tảng: khi team hạ tầng giữ cluster Kubernetes ở nhiều region và team tính năng chỉ deploy lên, năm 2021 Spotify viết plugin Kubernetes cho Backstage (developer portal nội bộ, nay mã nguồn mở) để người sở hữu service xem trạng thái service của mình trên mọi cluster ở một chỗ [[spotify-2021-kubernetes-cho-developer]].
+Hai nguồn của Spotify trong wiki đều về nền tảng nội bộ Backstage. Năm 2021, khi team hạ tầng giữ cluster Kubernetes ở nhiều region và team tính năng chỉ deploy lên, Spotify viết plugin Kubernetes cho Backstage để người sở hữu service xem service của mình trên mọi cluster ở một chỗ [[spotify-2021-kubernetes-cho-developer]]. Năm 2025–2026, lineage trong Backstage và công cụ Fleet Management (cùng coding agent Honk) được dùng để chuyển khoảng 1.800 pipeline khỏi hai dataset bị khai tử; phần không chuẩn hoá hoặc thiếu test thì tự động hoá không với tới [[spotify-2026-honk-migrate-dataset]].
 
 ## Timeline
 Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
@@ -15,6 +15,9 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 | Năm | Giai đoạn | Thay đổi | Nguồn |
 |---|---|---|---|
 | 2021 | 3. Quy mô lớn | Plugin Kubernetes cho Backstage: góc nhìn theo service, gom trạng thái từ nhiều cluster/region vào service catalog. | [[spotify-2021-kubernetes-cho-developer]] |
+| 2025 | 3. Quy mô lớn | Khai tử hai dataset (khoảng 1.800 pipeline phụ thuộc): lineage Backstage + Fleetshift + coding agent, 240 PR tự động; bỏ Scio vì không chuẩn hoá. | [[spotify-2026-honk-migrate-dataset]] |
 
 ## Concept liên quan
+- [[migration-khong-downtime]]
 - [[nen-tang-noi-bo-cho-service]]
+- [[pipeline-du-lieu-va-analytics]]
