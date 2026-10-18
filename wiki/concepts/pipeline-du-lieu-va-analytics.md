@@ -1,7 +1,7 @@
 ---
 type: concept
 name: Pipeline dữ liệu và analytics
-sources: [pinterest-2014-analytics-pipeline, zillow-2016-streaming-data, walmart-2018-item-availability-analytics, linkedin-2019-data-pipeline-monitoring, twitter-2022-exabyte-len-gcp, shopify-2022-airflow, instacart-2023-item-availability-ml, instacart-2023-item-availability-kien-truc, allegro-2024-db-sang-data-warehouse, trivago-2024-image-migration-gcp, grab-2026-data-lake-iceberg, grab-2026-data-mesh-dpi, meta-2026-migrate-data-ingestion, notion-2026-spark-kubernetes-chi-phi, zalando-2026-chuyen-sang-flink, medium-2016-dynamodb-spark, slack-2026-emr-ssh-sang-rest, grab-2025-data-mesh-signals-marketplace, clickhouse-2025-cdc-timescale, grab-2026-data-mesh-certification, render-2026-workflows-data-pipeline]
+sources: [pinterest-2014-analytics-pipeline, zillow-2016-streaming-data, walmart-2018-item-availability-analytics, linkedin-2019-data-pipeline-monitoring, twitter-2022-exabyte-len-gcp, shopify-2022-airflow, instacart-2023-item-availability-ml, instacart-2023-item-availability-kien-truc, allegro-2024-db-sang-data-warehouse, trivago-2024-image-migration-gcp, grab-2026-data-lake-iceberg, grab-2026-data-mesh-dpi, meta-2026-migrate-data-ingestion, notion-2026-spark-kubernetes-chi-phi, zalando-2026-chuyen-sang-flink, medium-2016-dynamodb-spark, slack-2026-emr-ssh-sang-rest, grab-2025-data-mesh-signals-marketplace, clickhouse-2025-cdc-timescale, grab-2026-data-mesh-certification, render-2026-workflows-data-pipeline, alibaba-2026-kafka-sang-iceberg]
 ---
 # Pipeline dữ liệu và analytics
 
@@ -36,6 +36,7 @@ Trang này nói về pipeline dữ liệu cho analytics, data warehouse/lake và
 - **2026 · Grab:** data mesh với **hợp đồng dữ liệu**; vi phạm hợp đồng mới thành sự cố (DPI), phân loại lỗi thô (upstream, platform, job, data) để tự giao chủ, tự sửa lỗi đã biết; 86,9% DPI tự giải quyết. [[grab-2026-data-mesh-dpi]]
 - **2026 · Grab:** công cụ cho chứng nhận: catalog Hubble (DataHub, lineage tới mức cột) với **chứng nhận được tính từ event metadata** (có CertifiedPlus đòi cả upstream đạt); test chất lượng Genchi chạy **khi pipeline xong** (nghe event của Lighthouse) thay vì cron đoán giờ; registry hợp đồng chỉ giữ tham chiếu + health URL. [[grab-2026-data-mesh-certification]]
 - **2026 · Render:** team dữ liệu 2 người bỏ việc chạy dbt hai, ba lần mỗi ngày "cho chắc" vì một dataset đến muộn: chia model theo phụ thuộc, chờ **sentinel** từ job nguồn bằng cơ chế retry của bộ điều phối, ghi event mỗi task để dự đoán giờ dữ liệu sẵn sàng; theo Render tiết kiệm khoảng 100 nghìn USD/năm (dbt + cache dashboard). [[render-2026-workflows-data-pipeline]]
+- **2026 · Alibaba:** bỏ job Flink/Spark chỉ dùng để chép Kafka vào bảng Iceberg: chuyển việc giải mã, tự tiến hoá schema tương thích, upsert từ CDC, commit snapshot và kiểm soát file nhỏ (micro-batch 32 MB, file 64 MB, compaction nền) vào sát broker; tiến độ lưu trong metadata của leader Kafka. Theo Alibaba, job tính toán thật (cửa sổ, join nhiều stream) vẫn cần Flink. Bài nhà cung cấp, beta. [[alibaba-2026-kafka-sang-iceberg]]
 
 ## Các lựa chọn và đánh đổi
 | Câu hỏi | Lựa chọn | Ví dụ | Đánh đổi |

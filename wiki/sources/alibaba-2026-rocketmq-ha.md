@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "2. Lõi dữ liệu & mở rộng"
 url: "https://www.alibabacloud.com/blog/rocketmq-high-availability-paper-admitted-to-acm-fse-second-level-takeover-of-stateful-services-without-replicating-business-data_603575"
 tags: "RocketMQ, Failover, Shared disk, NVMe Persistent Reservation, Fencing, Lease, Single replica, Stateful service"
-concepts: ["failover-va-replica", "chi-phi-ha-tang"]
+concepts: ["failover-va-replica", "chi-phi-ha-tang", "tach-compute-va-storage"]
 fulltext: true
 ---
 # RocketMQ High-Availability Paper Admitted to ACM FSE: Replication-Free Failover
@@ -39,5 +39,6 @@ fulltext: true
 - Đánh đổi chi phí: một replica + fence rẻ hơn hai replica, đổi lại phụ thuộc vào tính năng của storage cloud (Multi-Attach, NVMe PR) ([[chi-phi-ha-tang]]).
 
 ## Liên quan
+- [[tach-compute-va-storage]]
 - Cùng công ty: [[alibaba-2025-polardb-smooth-switchover]] · [[alibaba-2026-polardb-x-ha]] · [[alibaba-2021-multi-active-dr]]
 - [[failover-va-replica]] · [[chi-phi-ha-tang]]

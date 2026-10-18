@@ -32,3 +32,4 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[nen-tang-noi-bo-cho-service]]
 - [[scale-doc-truoc]]
 - [[sharding-va-tach-database]]
+- [[tach-compute-va-storage]]

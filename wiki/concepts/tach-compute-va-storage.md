@@ -1,0 +1,64 @@
+---
+type: concept
+name: Tách compute khỏi storage
+sources: [etcd-2017-trien-khai-tren-aws, alibaba-2019-thap-ky-database-phan-2, alibaba-2018-polardb-tien-hoa, yelp-2020-cassandra-kubernetes-operator, warpstream-2025-grafana-labs-kien-truc, warpstream-2025-robinhood-logging, warpstream-2026-delayed-sequencing, alibaba-2026-rocketmq-ha, github-2026-git-cho-agent, alibaba-2026-kafka-sang-iceberg, neon-2026-restore-theo-branch]
+---
+# Tách compute khỏi storage
+
+## Bài toán
+Hệ có trạng thái kiểu cổ điển (database, broker Kafka, fileserver Git) đặt **dữ liệu bền trên đĩa của chính máy xử lý**. Máy đó vừa là compute vừa là storage, nên:
+- **Dời compute là dời dữ liệu:** thêm node, thay node chết, scale theo giờ cao điểm đều phải chép dữ liệu, mất hàng giờ và tốn mạng.
+- **Độ bền và năng lực phục vụ dính nhau:** muốn thêm năng lực đọc thì thêm một bản sao bền, mà bản sao nào cũng tham gia mọi lần ghi.
+- **Cấp phát theo đỉnh:** đĩa và máy phải đủ cho lúc bận nhất, kể cả khi đêm và cuối tuần gần như rảnh.
+- **Chi phí mạng giữa AZ:** replicate giữa các vùng sẵn sàng tốn tiền theo từng byte.
+
+Tách ra nghĩa là lớp bền (block storage qua mạng, storage dùng chung, object storage như S3, hay một log bền) giữ dữ liệu và độ bền, còn lớp compute **gần như không trạng thái**, có thể thêm, bớt, thay mà không chép dữ liệu. Đổi lại là latency (mỗi lần ghi phải qua mạng), phụ thuộc vào lớp storage, và thường phải viết lại storage engine.
+
+Trang này nói về **ranh giới giữa nơi xử lý và nơi giữ dữ liệu**. Cơ chế promote/failover trong một cụm ở [[failover-va-replica]]; kiến trúc nhiều vùng ở [[do-tin-cay-va-multi-region]]; chọn loại DB ở [[chon-database-theo-workload]].
+
+## Diễn tiến theo thời gian
+- **2017 · etcd:** hướng dẫn chạy etcd trên EC2 nêu đánh đổi cơ bản ở mức đĩa: **EBS** (đĩa qua mạng) có vòng đời tách khỏi máy, tách ra và snapshot được, nên một etcd một node trên EBS đã khá bền; **instance store** (gắn thẳng vào host) nhanh và ổn định hơn nhưng mất theo máy. EBS dao động có thể làm cụm etcd mất ổn định. [[etcd-2017-trien-khai-tren-aws]]
+- **2017→2018 · Alibaba:** tranh luận nội bộ kéo dài về tách compute khỏi storage ở tầng DB; lý do quyết định: compute gắn với storage thì dời compute là phải dời dữ liệu, không co giãn tối đa được. Double 11 năm 2018 dùng tách compute/storage trên diện rộng, cho phép online mượn tài nguyên của offline. [[alibaba-2019-thap-ky-database-phan-2]]
+- **2018 · Alibaba:** **PolarDB** (cùng hướng Amazon Aurora 2014): một node ghi, nhiều node đọc chung **một bản dữ liệu** trên storage dùng chung; replication vật lý bằng redo log, thêm read node không cần chép dữ liệu, trễ mức mili giây, failover dưới 30 giây. Điều kiện: mạng RDMA, chunk server nhiều bản sao bằng Parallel-Raft. [[alibaba-2018-polardb-tien-hoa]]
+- **2020 · Yelp:** Cassandra lên Kubernetes bằng operator, dữ liệu trên EBS gắn lại được, nên thay node đơn giản hơn nhiều. Nhưng vẫn **"compute theo dữ liệu"**: volume rải qua AZ trước, pod tạo cùng AZ với volume, vì stream dữ liệu rất đắt. [[yelp-2020-cassandra-kubernetes-operator]]
+- **2025 · Grafana Labs (qua WarpStream):** ingester của Mimir vừa nhận ghi vừa phục vụ đọc, giữ WAL cục bộ trên volume; query nặng làm nhiễu ghi. Thiết kế lại đặt **Kafka giữa đường ghi và đường đọc** để chúng hỏng độc lập; riêng Grafana Cloud chọn WarpStream (Kafka trên object storage) vì phí mạng giữa AZ làm chạy đa AZ diện rộng quá đắt. Load test 1,5 GiB/s ghi, 7,5 GiB/s đọc (fan-out 4). [[warpstream-2025-grafana-labs-kien-truc]]
+- **2025 · Robinhood (qua WarpStream):** log tải theo giờ giao dịch chứng khoán; Kafka trên EBS không co giãn. Chuyển sang Kafka trên S3, Agent stateless với HPA theo từng AZ, batch lớn (latency 0,2 → 0,45 giây): **rẻ hơn 45%** (hết phí giữa AZ, compute −36%, storage −13%), hết under-replicated partition. [[warpstream-2025-robinhood-logging]]
+- **2026 · WarpStream:** cái giá của dữ liệu chỉ nằm trên object storage là latency (p99 produce mặc định khoảng 400 ms). Ack ngay khi file đã bền, làm sequencing bất đồng bộ (Lightning Topics): median 33 ms với S3 Express One Zone; cùng cơ chế cho Agent nhận produce khi Control Plane sập. [[warpstream-2026-delayed-sequencing]]
+- **2026 · Alibaba (RocketMQ):** chọn **không** làm node stateless (phải viết lại storage engine, WAL chung, object storage) và không thêm replica ở tầng ứng dụng. Giữ một replica trên cloud disk, cho node dự bị Multi-Attach đĩa từ trước và rào quyền ghi bằng NVMe Persistent Reservation: phục hồi từ vài phút xuống vài giây mà không đổi lõi Broker. [[alibaba-2026-rocketmq-ha]]
+- **2026 · GitHub:** Spokes giữ mỗi repo đầy đủ trên đĩa của năm fileserver, mỗi bản đều là nguồn sự thật và đều phục vụ đọc, nên thêm replica để đỡ đọc làm push chậm đi. Thiết kế mới đặt bản có thẩm quyền trên **Azure Blob Storage**, đọc qua worker nhẹ có cache: mất một worker chỉ như một lần cache miss, thông lượng ghi cao tới 35 lần (benchmark nội bộ). [[github-2026-git-cho-agent]]
+- **2026 · Alibaba (Kafka → Iceberg):** đưa việc đổ dữ liệu vào lake vào sát broker; vì lưu trữ bền nằm ở object storage, tầng compute bỏ được giao thức ISR nặng, replica follower chỉ là hot standby cho compute, node mới nhận việc nhanh. [[alibaba-2026-kafka-sang-iceberg]]
+- **2026 · Neon:** compute Postgres không giữ bản bền; safekeeper (quorum nhận WAL), pageserver (dựng page tại mọi LSN), object storage (lịch sử bất biến). Restore thành **tạo branch tại một thời điểm**, thao tác metadata không phụ thuộc kích thước, thay cho dựng instance + nạp snapshot + replay WAL hàng giờ (theo Neon). [[neon-2026-restore-theo-branch]]
+
+## Các lựa chọn và đánh đổi
+| Câu hỏi | Lựa chọn | Ví dụ | Đánh đổi |
+|---|---|---|---|
+| Dữ liệu bền nằm ở đâu | Đĩa gắn liền máy (instance store, shared-nothing) | etcd 2017 (khi ưu tiên hiệu năng), Spokes trước 2026 | Nhanh, ổn định; dời/thay node phải chép dữ liệu, thêm bản sao để đọc làm chậm ghi |
+| | Block storage qua mạng (EBS, cloud disk) | etcd 2017, Yelp 2020, RocketMQ 2026 | Đĩa sống lâu hơn máy, thay node dễ; latency cao và dao động hơn; vẫn gắn với AZ |
+| | Storage dùng chung chuyên dụng (redo log, page) | PolarDB 2018, Neon 2026 | Thêm reader không chép dữ liệu, failover nhanh; phải viết lại storage engine, cần mạng rất nhanh |
+| | Object storage | WarpStream 2025–2026, GitHub 2026, Alibaba Kafka→Iceberg 2026 | Rẻ, bền, không phí giữa AZ, compute stateless; latency trăm ms, phải gom lô, cần lớp metadata/sequencing riêng |
+| Làm gì với latency của lớp bền | Chấp nhận (workload không nhạy latency) | Robinhood 2025 (log) | Đơn giản nhất; không dùng cho đường nóng |
+| | Gom lô lớn hơn | Robinhood 2025 | Rẻ hơn (ít request S3), latency tăng |
+| | Ack khi đã bền, sắp thứ tự sau | WarpStream 2026 | Latency thấp; mất idempotent producer, transaction, thứ tự ngoài |
+| | Storage class nhanh hơn (S3 Express One Zone) | WarpStream 2026 | Nhanh hơn; chỉ một AZ, đắt hơn |
+| Có đáng tách không | Tách hẳn (viết lại engine) | PolarDB, Neon, WarpStream | Lợi ích lớn và lâu dài; công sức lớn, lệch khỏi bản cộng đồng |
+| | Không tách, chỉ làm lại đường failover trên đĩa chung | RocketMQ 2026 | Giữ lõi đã chín, nâng phiên bản rẻ; vẫn một replica, vẫn gắn đĩa |
+| Đường đọc và đường ghi | Chung một thành phần | Mimir trước 2025, Spokes | Ít thành phần; đọc nặng làm hỏng ghi |
+| | Tách bằng log bền ở giữa | Mimir 2025 | Hỏng độc lập, scale độc lập; thêm một hệ phải vận hành |
+
+## Quy tắc rút ra
+1. Dấu hiệu nên tách: **thêm bản sao để phục vụ đọc làm ghi chậm đi**, hoặc thay một node chết mất hàng giờ vì phải chép dữ liệu. Khi đó độ bền và năng lực phục vụ đang bị ghép vào một cơ chế. [[github-2026-git-cho-agent]] [[alibaba-2019-thap-ky-database-phan-2]]
+2. Tách xong, node compute chết chỉ là **một lần cache miss**; phục hồi và scale tính bằng giây thay vì giờ. [[github-2026-git-cho-agent]] [[neon-2026-restore-theo-branch]]
+3. Lớp bền ở xa thì mỗi ghi chậm hơn: hợp nhất với workload **chịu được latency** (log, analytics, lake), hoặc phải đổi ngữ nghĩa (ack khi bền, sắp thứ tự sau) để lấy lại latency. [[warpstream-2025-robinhood-logging]] [[warpstream-2026-delayed-sequencing]]
+4. **Phí mạng giữa AZ** thường là lý do kinh tế mạnh nhất: ghi qua object storage xoá khoản replicate giữa AZ mà Kafka truyền thống phải trả. [[warpstream-2025-robinhood-logging]] [[warpstream-2025-grafana-labs-kien-truc]]
+5. Compute stateless co giãn theo tải thật; với tải chu kỳ, **scale lên nhanh, scale xuống chậm**, và scale từng AZ riêng. [[warpstream-2025-robinhood-logging]]
+6. Tách được đường đọc khỏi đường ghi là lợi ích riêng, nhiều khi quan trọng hơn chi phí: query nặng không còn làm hỏng ghi. [[warpstream-2025-grafana-labs-kien-truc]]
+7. Khi lịch sử đã nằm bất biến ở lớp bền, các thao tác đắt (restore, clone, thêm replica đọc) thành **thao tác metadata**. [[neon-2026-restore-theo-branch]] [[alibaba-2018-polardb-tien-hoa]]
+8. Tách compute không xoá hẳn vị trí: block storage vẫn gắn với một AZ, nên lập lịch compute phải theo dữ liệu. [[yelp-2020-cassandra-kubernetes-operator]] [[etcd-2017-trien-khai-tren-aws]]
+9. Không tách cũng là một lựa chọn hợp lý: nếu vấn đề chỉ là phục hồi chậm, làm lại **đường chuyển quyền ghi** trên đĩa chung (fencing ở tầng storage) có thể đủ, mà giữ được lõi đã chín. [[alibaba-2026-rocketmq-ha]]
+
+## Câu hỏi mở
+- Phần lớn nguồn là nhà cung cấp (WarpStream, Neon, Alibaba Cloud) hoặc kể về thiết kế đang triển khai (GitHub 2026, Grafana 2025); chưa có nguồn kể **vận hành nhiều năm** sau khi tách, kể cả sự cố của chính lớp storage (S3 chậm, region object storage sập). WarpStream 2025 về chịu sự cố region ([[warpstream-2025-chiu-su-co-region]]) trả lời một phần.
+- Chi phí request object storage (PUT/GET, LIST) ở quy mô lớn so với khoản tiết kiệm phí giữa AZ: Robinhood 2025 chỉ nói tổng −45%, không tách khoản S3 API.
+- Ngưỡng nào thì đáng viết lại storage engine (PolarDB, Neon) thay vì chỉ làm lại failover (RocketMQ 2026)? Hai nguồn Alibaba chọn hai hướng cho hai sản phẩm, không nguồn nào đối chiếu trực tiếp.
+- Latency đuôi khi cache của worker nguội (sau deploy, sau scale lên) chưa có nguồn đo; liên hệ [[hot-partition-va-thundering-herd]] (tải do chính hệ thống tạo ra).
+- Liên hệ: [[failover-va-replica]] (replica và độ bền), [[chi-phi-ha-tang]] (phí giữa AZ, cấp phát theo đỉnh), [[event-driven-va-message-queue]] (Kafka diskless), [[pipeline-du-lieu-va-analytics]] (lake trên object storage), [[scale-doc-truoc]] (thêm replica đọc), [[chon-database-theo-workload]].

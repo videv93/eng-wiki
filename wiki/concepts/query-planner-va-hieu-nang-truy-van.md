@@ -1,7 +1,7 @@
 ---
 type: concept
 name: Query planner và hiệu năng truy vấn
-sources: [gocardless-2019-postgres-query-planner, zerodha-2021-working-with-postgresql, render-2024-postgres-stats, neon-2026-cai-thien-do-tin-cay]
+sources: [gocardless-2019-postgres-query-planner, zerodha-2021-working-with-postgresql, render-2024-postgres-stats, neon-2026-cai-thien-do-tin-cay, render-2024-postgres-query-don-gian, tigerdata-2026-chi-phi-mot-insert, tigerdata-2026-composite-index-chi-phi-ghi]
 ---
 # Query planner và hiệu năng truy vấn
 
@@ -12,15 +12,19 @@ Hệ quả cho hệ đang lớn:
 - Một query nhanh hôm qua có thể chậm cả nghìn lần hôm nay **mà không đổi code**, chỉ vì dữ liệu lớn lên hoặc thống kê được tính lại.
 - Plan sai không chỉ làm chậm một query: nó quét hàng chục GB, đẩy dữ liệu nóng khỏi cache, kéo chậm cả DB.
 - Có index chưa đủ: planner phải *tin* rằng index đó rẻ.
+- Index không miễn phí: **mọi insert trả tiền cho mọi index** (một lần đi cây, một bản ghi WAL), còn chỉ những query dùng nó mới hưởng lợi.
 
-Trang này nói về **plan và thống kê** trong một DB. Chia dữ liệu ra nhiều DB ở [[sharding-va-tach-database]]; chọn loại DB ở [[chon-database-theo-workload]].
+Trang này nói về **plan, thống kê và chi phí của index** trong một DB, kể cả cách tìm query đang gây hại ở production. Chia dữ liệu ra nhiều DB ở [[sharding-va-tach-database]]; chọn loại DB ở [[chon-database-theo-workload]].
 
 ## Diễn tiến theo thời gian
 - **2019 · GoCardless:** DB Postgres khoảng 2 TB, bảng `payment_transitions` gần nửa tỉ dòng. Query `WHERE payout_id = … ORDER BY id LIMIT 1` đột ngột chậm vì `n_distinct` của `payout_id` bị ước **25.650 thay vì khoảng 3,5 triệu**; planner tưởng mỗi payout có khoảng 2.600 dòng nên chọn quét primary key "để dừng sớm", thực tế quét khoảng 17,5 triệu dòng. Nguyên nhân gốc: `ANALYZE` lấy mẫu theo page, mà các dòng cùng payout nằm cạnh nhau trên đĩa, nên mẫu bị lệch; phải tăng statistics target của cột lên 5.000 mới ổn định. [[gocardless-2019-postgres-query-planner]]
 - **2021 · Zerodha:** chỉnh `work_mem` (khoảng 600 MB vì sort/JOIN lớn) và `shared_buffers` dựa trên `EXPLAIN ANALYZE`; theo Zerodha, phần lớn vấn đề của RDBMS là do index và vacuum kém, chưa phải lúc chia shard. [[zerodha-2021-working-with-postgresql]]
 - **2021 · GitHub:** khi tách bảng MySQL ra cụm riêng phải gỡ JOIN; join ở phía app đôi khi lại **nhanh hơn** vì planner của MySQL có lúc chọn plan tệ. [[github-2021-partitioning-mysql]]
 - **2024 · Render:** query join hai bảng (100 nghìn và 90 triệu dòng) theo `data ->> 'serviceId'` trong cột JSON chạy hàng giờ ở staging. Merge join phải đi qua 87% index trước khi gặp dòng join được; bỏ `LIMIT` thì planner đổi sang hash join + quét toàn bảng. Nguyên nhân: thống kê được tính trên cả object JSON, không trên biểu thức. `CREATE STATISTICS` trên biểu thức làm query gốc chạy dưới 1 ms bằng nested loop. [[render-2024-postgres-stats]]
+- **2024 · Render (phần 1):** trước khi biết vì sao query chậm, phải tìm ra nó: deploy staging tắc vì migration `CREATE OR REPLACE VIEW` chờ khoá sau một query ad-hoc chạy hơn 4 giờ từ `psql`. Công cụ: biểu đồ tuổi transaction mở lâu nhất, `pg_stat_activity` (query `active` quá 5 phút, wait event cho thấy query đang đọc đĩa chứ không bị chặn), `pg_blocking_pids()`, cột `application_name`/`usename` để biết ai chạy. [[render-2024-postgres-query-don-gian]]
 - **2026 · Neon:** trong đợt sửa độ tin cậy sau hai sự cố, DB Postgres của control plane phải sửa các lần **query plan bị thoái hoá**, chặn tái diễn, và tắt parallel query vì gây lỗi plan. [[neon-2026-cai-thien-do-tin-cay]]
+- **2026 · Tiger Data:** mặt ghi của index (theo nhà cung cấp, Postgres 16 mặc định): bảng 3 index sinh 4 bản ghi WAL mỗi dòng, khoảng **345 byte WAL cho dòng 40 byte**; bỏ index thì tỉ lệ từ 8,7 xuống 2,4 lần, tức khoảng 70% WAL là bảo trì index. Full page image sau checkpoint làm WAL vọt lên. Cách giảm theo rủi ro: `COPY`/gom lô, bỏ index `idx_scan` gần 0, `wal_compression`, giãn checkpoint. [[tigerdata-2026-chi-phi-mot-insert]]
+- **2026 · Tiger Data:** quyết định có giữ một composite index hay không: đo lợi ích bằng số buffer trong `EXPLAIN (ANALYZE, BUFFERS)` (254.781 → 506), đo chi phí theo **cột đầu**: `(tag_id, ts)` với 10.000 tag rải chèn khắp cây, dựng bằng insert chỉ đầy 57,6% (236 MB so với 150 MB nếu dựng một lần), thêm WAL; `pgbench` trên bảng 40 triệu dòng giảm trần ingest 7,8% (bảng nhỏ chỉ thấy 4,7% vì index vừa cache). So với **đỉnh** ingest, không phải trung bình. Index không khớp cột đầu vẫn có thể được planner chọn mà gần như không giúp. [[tigerdata-2026-composite-index-chi-phi-ghi]]
 
 ## Các lựa chọn và đánh đổi
 | Câu hỏi | Lựa chọn | Ví dụ | Đánh đổi |
@@ -33,6 +37,10 @@ Trang này nói về **plan và thống kê** trong một DB. Chia dữ liệu r
 | | Thống kê mở rộng trên biểu thức / cột tương quan | Render 2024 | Đúng chỗ planner cần; phải biết tạo, thêm chi phí khi analyze |
 | Dữ liệu đa dạng trong một bảng | Giữ một bảng, vặn thống kê | GoCardless 2019 | Ít thay đổi schema; planner vẫn dễ chọn sai |
 | | Partition theo loại/thời gian | (GoCardless gợi ý) | Ít plan ứng viên, khó chọn sai; thêm độ phức tạp vận hành |
+| Thêm một index | Thêm ngay khi query chậm | Thói quen phổ biến | Query nhanh; thuế ghi vĩnh viễn, cây phình nếu cột đầu rải chèn |
+| | Đo cả hai phía rồi so với đỉnh ingest | Tiger Data 2026 | Quyết định có số; tốn công benchmark trên dữ liệu cỡ thật |
+| Index đang có | Giữ hết | Mặc định | An toàn cho query hiếm; WAL, replica lag, trần ingest xấu dần |
+| | Kiểm tra `idx_scan` rồi xoá `CONCURRENTLY` | Tiger Data 2026 | Lấy lại throughput rẻ nhất; phải chờ đủ một chu kỳ, xem cả replica, không xoá index unique |
 | Tính năng planner rủi ro | Bật (parallel query) | Mặc định Postgres | Nhanh cho query lớn; có thể sinh plan lỗi |
 | | Tắt cho hệ cần ổn định | Neon 2026 (control plane) | Dễ đoán hơn; mất tốc độ cho query lớn |
 
@@ -46,9 +54,15 @@ Trang này nói về **plan và thống kê** trong một DB. Chia dữ liệu r
 7. Thống kê là **trạng thái vận hành**: nâng major version Postgres xoá thống kê, nên thời gian `ANALYZE` nằm trong thời gian downtime của upgrade. [[gocardless-2019-postgres-query-planner]]
 8. Tinh chỉnh dựa trên `EXPLAIN ANALYZE` và vệ sinh index/vacuum đi trước chuyện chia shard. [[zerodha-2021-working-with-postgresql]]
 9. Với DB làm nền cho hệ khác (control plane), plan thoái hoá là một loại sự cố; cần chặn tái diễn, không chỉ sửa lần đó. [[neon-2026-cai-thien-do-tin-cay]]
+10. Tìm query đang gây hại trước khi tối ưu: **tuổi transaction mở lâu nhất** trên dashboard, `pg_stat_activity` + wait event (đang làm việc hay đang chờ), `pg_blocking_pids()` (ai chặn ai), `application_name` (ai chạy). Migration treo không có lỗi thường là chờ khoá. [[render-2024-postgres-query-don-gian]]
+11. Index là **thuế ghi trên mọi dòng**: đo bằng WAL (`pg_stat_wal`, `pg_current_wal_lsn()`), không đoán. Bảng nhiều index có thể có phần lớn WAL là bảo trì index. [[tigerdata-2026-chi-phi-mot-insert]]
+12. Câu hỏi về index là "nó có **rải** ghi ra không": cột đầu cardinality cao làm page split nhiều, cây trống một nửa, nhiều full page image. Benchmark ghi trên bảng nhỏ nói dối vì index nằm gọn trong cache. [[tigerdata-2026-composite-index-chi-phi-ghi]]
+13. Quyết định index theo **trần ingest so với đỉnh tải**, không theo mili giây tiết kiệm; với index đang có, `idx_scan` gần 0 qua đủ một chu kỳ là ứng viên xoá. [[tigerdata-2026-composite-index-chi-phi-ghi]]
 
 ## Câu hỏi mở
 - Chưa có nguồn kể cách **phát hiện sớm** plan thoái hoá ở production (theo dõi plan theo thời gian, `auto_explain`, `pg_stat_statements`, so sánh plan sau `ANALYZE`) hay cách ghim plan (plan hint, `pg_hint_plan`).
+- Render 2024 cho rằng Ctrl+C trong `psql` chỉ dừng phía client còn backend vẫn chạy; nhận định này cần kiểm chứng (`psql` có cơ chế gửi yêu cầu huỷ, có thể bị chặn bởi proxy hay pooler ở giữa). Chưa có nguồn thứ hai nói về chuyện này.
+- Hai bài Tiger Data 2026 là của nhà cung cấp, đo trên một máy 7 GB; chưa có nguồn production kể chi phí ghi của index ở quy mô lớn (replica lag, backup) trước/sau khi dọn index.
 - Các nguồn đều là Postgres (MySQL chỉ có một câu ở GitHub 2021); chưa có nguồn đối chiếu planner của MySQL, hay của DB phân tán (CockroachDB, Vitess) khi phải chọn plan xuyên shard.
 - GoCardless 2019 gợi ý partition để planner ít chọn sai nhưng không kể đã làm hay chưa.
-- Liên hệ: [[sharding-va-tach-database]] (tách DB như lựa chọn sau cùng), [[migration-khong-downtime]] (upgrade major và thống kê), [[su-co-va-postmortem]] (plan thoái hoá là nguyên nhân sự cố), [[chon-database-theo-workload]].
+- Liên hệ: [[sharding-va-tach-database]] (tách DB như lựa chọn sau cùng), [[migration-khong-downtime]] (upgrade major và thống kê), [[su-co-va-postmortem]] (plan thoái hoá là nguyên nhân sự cố), [[chon-database-theo-workload]], [[failover-va-replica]] (lượng WAL do index sinh ra quyết định replica lag).

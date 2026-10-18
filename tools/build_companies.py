@@ -777,6 +777,39 @@ for k, add, story in [
 LABEL[("grab", 2024, "grab-2025-data-mesh-signals-marketplace")] = "2024→2025"
 LABEL[("slack", 2024, "slack-2026-emr-ssh-sang-rest")] = "2017→2024"
 
+# Đợt 19 (2026-10-18)
+C.update({
+"tigerdata": ("Tiger Data", """Tiger Data (trước là Timescale) là nhà cung cấp Postgres cho time-series; cả hai nguồn trong wiki là bài hướng dẫn kiêm quảng bá, nên mọi nhận định là theo Tiger Data. Chủ đề chung là **mặt ghi của index**: trên Postgres 16 mặc định, bảng 3 index sinh 4 bản ghi WAL mỗi dòng, khoảng 345 byte WAL cho dòng 40 byte, và khoảng 70% WAL là bảo trì index [[tigerdata-2026-chi-phi-mot-insert]]. Bài thứ hai biến điều đó thành quy trình quyết định: đo lợi ích bằng số buffer trong EXPLAIN, đo chi phí theo cột đầu của index (rải chèn hay dồn chèn), rồi so trần ingest có index với đỉnh tải [[tigerdata-2026-composite-index-chi-phi-ghi]]. Cả hai kết thúc bằng lời giới thiệu engine cột và hypertable của họ.""", [
+ (2026, "2. Tăng trưởng", "(Nhà cung cấp) Đo write amplification của một insert: 4 bản ghi WAL/dòng với 3 index, khoảng 70% WAL là bảo trì index; bốn cách giảm theo rủi ro.", "tigerdata-2026-chi-phi-mot-insert"),
+ (2026, "2. Tăng trưởng", "(Nhà cung cấp) Composite index có đáng chi phí ghi: buffer tiết kiệm vs mật độ lá 57,6%, WAL thêm, trần ingest −7,8%; so với đỉnh ingest.", "tigerdata-2026-composite-index-chi-phi-ghi")]),
+"etcd": ("etcd", """Nguồn duy nhất của etcd trong wiki là hướng dẫn thiết kế triển khai trên AWS EC2 (đăng 2017, chuyển từ tài liệu cũ). Điểm chính theo etcd: kho đồng thuận mạnh thêm node là thêm độ bền nhưng ghi chậm đi, nên scale dọc chứ không scale ngang; ASG dùng để giữ số node chứ không để co giãn; tối thiểu 3 thành viên trên 2 AZ; EBS bền hơn nhưng chậm và dao động hơn instance store [[etcd-2017-trien-khai-tren-aws]].""", [
+ (2017, "3. Quy mô lớn", "Hướng dẫn chạy etcd trên EC2: scale dọc, ASG để tự chữa lành, 3 thành viên/2 AZ, snapshot lên S3, EBS vs instance store.", "etcd-2017-trien-khai-tren-aws")]),
+})
+for k, add, story in [
+ ("render", [(2024, "2. Tăng trưởng", "Phần 1 câu chuyện query chậm: deploy staging tắc vì migration chờ khoá sau một query ad-hoc chạy 4 giờ; tìm bằng pg_stat_activity, pg_blocking_pids.", "render-2024-postgres-query-don-gian")],
+  " Phần đầu của câu chuyện đó (2024) kể cách tìm ra query: một query ad-hoc từ `psql` giữ khoá làm migration của mọi lần deploy chồng lên nhau [[render-2024-postgres-query-don-gian]]."),
+ ("booking", [(2015, "3. Quy mô lớn", "Đo parallel replication (MariaDB 10.0) trên workload production: chỉ 1,3–2,1 lần; theo Booking không phải lời giải để tránh sharding.", "booking-2015-parallel-replication-benchmark"),
+              (2016, "3. Quy mô lớn", "Optimistic parallel replication (MariaDB 10.1): tốt hơn kiểu bảo thủ, tốt nhất 3,78 lần nhờ prefetch IO; DDL dày đặc làm tắc pipeline.", "booking-2016-optimistic-parallel-replication")],
+  " Năm 2015–2016, Booking đo parallel replication của MySQL/MariaDB trên chính workload production để xem có nâng được trần ghi của master hay không: kiểu bảo thủ chỉ 1,3–2,1 lần [[booking-2015-parallel-replication-benchmark]], kiểu lạc quan tới 3,78 lần nhưng vẫn xa mức mong muốn [[booking-2016-optimistic-parallel-replication]]."),
+ ("redpanda", [(2023, "2. Tăng trưởng", "(Bài khách, Equal Experts) Hệ cảnh báo thị trường đổi Kafka managed sang Redpanda tự host trên Graviton để đạt latency vài chục ms.", "redpanda-2023-equal-experts-kafka-sang-redpanda")],
+  " Trước đó, một bài khách năm 2023 kể dự án FinTech đổi từ Kafka managed sang Redpanda tự host vì latency, giữ nguyên client Kafka [[redpanda-2023-equal-experts-kafka-sang-redpanda]]."),
+ ("warpstream", [(2025, "3. Quy mô lớn", "(Bài của Grafana Labs) Mimir tách đường ghi/đọc qua Kafka; Grafana Cloud chọn WarpStream để chạy đa AZ không phí giữa AZ.", "warpstream-2025-grafana-labs-kien-truc"),
+                 (2025, "3. Quy mô lớn", "(Case study Robinhood) Log từ Kafka trên EBS sang WarpStream: migration hai pha, HPA theo AZ, rẻ hơn 45%.", "warpstream-2025-robinhood-logging")],
+  " Hai case study năm 2025 cho thấy ai dùng Kafka trên object storage và vì sao: Grafana Labs tách đường ghi khỏi đường đọc của Mimir và tránh phí giữa AZ [[warpstream-2025-grafana-labs-kien-truc]]; Robinhood chuyển log theo giờ giao dịch, rẻ hơn 45% [[warpstream-2025-robinhood-logging]]."),
+ ("alibaba", [(2026, "3. Quy mô lớn", "(Nhà cung cấp) Kafka × OSS Tables: bỏ job Flink chỉ để chép vào Iceberg, đưa schema, CDC upsert, file nhỏ, commit vào sát broker.", "alibaba-2026-kafka-sang-iceberg")],
+  " Cùng năm 2026, team Messaging quảng bá việc đổ dữ liệu Kafka thẳng vào bảng Iceberg trên object storage, bỏ job ETL trung gian cho trường hợp chỉ cần chép [[alibaba-2026-kafka-sang-iceberg]]."),
+ ("kubernetes", [(2026, "4. Điều chỉnh", "Storage version migration GA (1.37): controller tự ghi lại object cũ sang storage version mới, cần trước khi gỡ version CRD hay sau khi bật mã hoá.", "kubernetes-2026-storage-version-migration"),
+                 (2026, "4. Điều chỉnh", "Viết lại kpromo qua chín pha, không đổi giao diện: pipeline bảy pha tuần tự hết lỗi rate limit, code nhỏ đi 20%, 17 giờ → 15 phút.", "kubernetes-2026-viet-lai-image-promoter")],
+  " Năm 2026 còn có hai thay đổi ở tầng vận hành của chính dự án: API khai báo để ghi lại toàn bộ object cũ khi đổi storage version [[kubernetes-2026-storage-version-migration]], và việc viết lại công cụ promote image mà mọi bản phát hành phụ thuộc, theo từng pha, không ai nhận ra [[kubernetes-2026-viet-lai-image-promoter]]."),
+ ("disney-hotstar", [(2020, "3. Quy mô lớn", "CI/CD: Jenkins → GoCD trên Kubernetes; elastic agent lấy secret từ Vault, pipeline và cấu hình GoCD là code, tự viết backup và exporter.", "hotstar-2020-gocd-tren-kubernetes")],
+  " Cũng năm 2020, Platform Team đổi CI/CD sang GoCD trên Kubernetes để biết chính xác artifact nào đang ở production [[hotstar-2020-gocd-tren-kubernetes]]."),
+ ("prometheus", [(2026, "4. Điều chỉnh", "Feature flag use-uncached-io: ghi chunk lúc compaction bằng direct I/O, page cache giảm 20–50%.", "prometheus-2026-uncached-io")],
+  " Năm 2026, Prometheus thêm chế độ ghi bỏ qua page cache cho compaction, để bộ nhớ của container dễ đoán hơn [[prometheus-2026-uncached-io]]."),
+ ("neon", [(2026, "3. Quy mô lớn", "(Nhà cung cấp) Restore = tạo branch tại một LSN trên storage bất biến (safekeeper, pageserver, object storage), tính bằng giây.", "neon-2026-restore-theo-branch")],
+  " Cùng năm, Neon giải thích vì sao kiến trúc tách compute khỏi storage biến restore từ việc chép dữ liệu hàng giờ thành thao tác metadata [[neon-2026-restore-theo-branch]]."),
+]:
+    name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
+
 for slug, (name, story, rows) in C.items():
     p = W / "companies" / f"{slug}.md"
     srcs = sorted({r[3] for r in rows}); assert all(s in src for s in srcs), slug

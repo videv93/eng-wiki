@@ -4,7 +4,7 @@ name: Lộ trình từ đơn giản đến phức tạp
 ---
 # Lộ trình: hệ thống tiến hoá từ đơn giản đến phức tạp
 
-Tổng hợp từ 315 nguồn (đã đọc toàn văn) của 90 công ty, 1999–2026. Các giai đoạn dưới đây không phải đường bắt buộc: nhiều công ty dừng lại, đi tắt hoặc quay ngược.
+Tổng hợp từ 330 nguồn (đã đọc toàn văn) của 92 công ty, 1999–2026. Các giai đoạn dưới đây không phải đường bắt buộc: nhiều công ty dừng lại, đi tắt hoặc quay ngược.
 
 ## Giai đoạn 1: Khởi đầu đơn giản
 Một app, một database quan hệ, công nghệ quen thuộc. Mục tiêu là đội nhỏ vận hành được.
@@ -47,6 +47,7 @@ Một app, một database quan hệ, công nghệ quen thuộc. Mục tiêu là 
 - Ít SRE, nhiều team: đội reliability đứng ở trung tâm, nhúng vào team hay chia theo mức, và nhân rộng thực hành bằng mặc định: [[mo-hinh-to-chuc-sre]]
 - Hệ quan sát thành một hệ phân tán riêng: pipeline log/metric phải đo độ đầy đủ, tách nóng/lạnh, và không được chết cùng hạ tầng nó quan sát: [[observability-va-monitoring]]
 - Hoá đơn hạ tầng thành một trục scale riêng; tự xây hay thuê: [[chi-phi-ha-tang]]
+- Dữ liệu bền rời khỏi máy xử lý (đĩa qua mạng, storage dùng chung, object storage) để compute co giãn và thay thế mà không chép dữ liệu, đổi lại latency mỗi lần ghi: [[tach-compute-va-storage]]
 
 ## Giai đoạn 4: Điều chỉnh, sửa chính những gì đã làm
 - Segment gom 140+ service về một và chấp nhận mất cô lập lỗi. [[segment-2018-goodbye-microservices]]
@@ -88,6 +89,7 @@ Một app, một database quan hệ, công nghệ quen thuộc. Mục tiêu là 
 24. **Dữ liệu dẫn xuất chỉ cần luồng cập nhật "đủ tốt" nếu dựng lại hay đối chiếu được:** Instagram 2015 chấp nhận mất sự kiện trên Firehose vì có base build từ snapshot [[instagram-2015-search-unicorn]]; Allegro 2024 chọn batch idempotent và so số dòng thay vì CDC [[allegro-2024-db-sang-data-warehouse]]; Instacart 2023 làm mới theo lượt search nhưng vẫn quét toàn bộ định kỳ [[instacart-2023-item-availability-kien-truc]]; Meta 2026 so checksum trong suốt migration ingest [[meta-2026-migrate-data-ingestion]].
 
 25. **Chờ tín hiệu thật thay vì đoán giờ:** Render 2026 bỏ việc chạy dbt hai, ba lần mỗi ngày bằng cách chờ một dòng sentinel do job nguồn ghi [[render-2026-workflows-data-pipeline]]; Grab 2026 cho test chất lượng dữ liệu chạy khi nhận event "pipeline xong" thay vì cron chép tay kèm offset, nên bớt alert nhiễu và DPI báo sai [[grab-2026-data-mesh-certification]]; cùng họ với lịch ngẫu nhiên tất định của Shopify 2022 (đừng để mọi thứ phụ thuộc vào cùng một mốc giờ) [[shopify-2022-airflow]]. Pipeline nối bằng khoảng thời gian vừa chạy thừa vừa khó gỡ lỗi.
+26. **Trần ghi nằm ở chỗ ít ai nhìn:** replication đơn luồng giới hạn master ở khoảng một core, và parallel replication chỉ nâng 1,3 đến 3,8 lần (Booking 2015–2016) [[booking-2015-parallel-replication-benchmark]] [[booking-2016-optimistic-parallel-replication]]; mỗi index là một lần ghi WAL nữa trên mọi dòng (Tiger Data 2026) [[tigerdata-2026-chi-phi-mot-insert]]; hệ đồng thuận thêm node là ghi chậm đi (etcd 2017) [[etcd-2017-trien-khai-tren-aws]].
 ## Các phản ví dụ nên đọc sớm
 - LinkedIn: monolith API 400+ kỹ sư, cô lập lỗi bằng nhiều cụm chứ không bằng microservices. [[linkedin-2017-multi-cluster-monolith]]
 - Stack Overflow: monolith, 209 triệu request/ngày, thực tế chỉ cần 1 web server, nhưng mọi thứ đều dư thừa. [[stackoverflow-2016-architecture]] Lựa chọn scale up có từ 2009. [[stackoverflow-2009-architecture]]
@@ -135,6 +137,7 @@ Một app, một database quan hệ, công nghệ quen thuộc. Mục tiêu là 
 37. Lịch định kỳ và client retry tự tạo đỉnh tải: [[google-2006-chubby]] (retry vô hạn, làm đường sai rẻ đi) → [[gitlab-2019-tyranny-of-the-clock]] (cron đầu phút) → [[shopify-2022-airflow]] (lịch ngẫu nhiên tất định)
 38. Pipeline dữ liệu (tổng hợp ở [[pipeline-du-lieu-va-analytics]]): [[pinterest-2014-analytics-pipeline]] (batch hằng ngày + HBase gộp sẵn) → [[walmart-2018-item-availability-analytics]] (lambda) → [[linkedin-2019-data-pipeline-monitoring]] (job thành công chưa phải dữ liệu đúng) → [[allegro-2024-db-sang-data-warehouse]] (batch có đối chiếu) → [[instacart-2023-item-availability-ml]] (tính lại theo độ nóng) → [[grab-2026-data-mesh-dpi]] (hợp đồng dữ liệu, sự cố dữ liệu tự động)
 39. Search từ nhỏ tới lớn: [[mozilla-2021-mdn-autocomplete-search]] (ngay trên trình duyệt) → [[github-2023-docs-search]] (bộ nhớ tiến trình sang Elasticsearch) → [[tinder-2019-elasticsearch-plugins-phan-1]] → [[tinder-2019-elasticsearch-plugins-phan-2]] (code tuỳ biến trong cụm) → [[instagram-2015-search-unicorn]] (dùng lại Unicorn của công ty mẹ)
-40. Query planner (tổng hợp ở [[query-planner-va-hieu-nang-truy-van]]): [[gocardless-2019-postgres-query-planner]] (`n_distinct` ước thiếu do lấy mẫu theo page) ↔ [[render-2024-postgres-stats]] (thiếu thống kê trên biểu thức JSON) → [[zerodha-2021-working-with-postgresql]] (tinh chỉnh trước khi shard)
+40. Query planner (tổng hợp ở [[query-planner-va-hieu-nang-truy-van]]): [[gocardless-2019-postgres-query-planner]] (`n_distinct` ước thiếu do lấy mẫu theo page) ↔ [[render-2024-postgres-stats]] (thiếu thống kê trên biểu thức JSON) → [[zerodha-2021-working-with-postgresql]] (tinh chỉnh trước khi shard) → [[render-2024-postgres-query-don-gian]] (tìm query gây hại: tuổi transaction, `pg_blocking_pids`) → [[tigerdata-2026-chi-phi-mot-insert]] ↔ [[tigerdata-2026-composite-index-chi-phi-ghi]] (mặt ghi của index, nhà cung cấp)
 41. Data mesh của Grab, ba phần: [[grab-2025-data-mesh-signals-marketplace]] (chủ sở hữu, chứng nhận, chỉ số chung) → [[grab-2026-data-mesh-certification]] (chứng nhận tính từ event, test theo lần chạy pipeline) → [[grab-2026-data-mesh-dpi]] (sự cố dữ liệu tự động)
 42. Thay đổi trên hàng nghìn repo, thư viện, job: [[allegro-2024-tu-dong-migrate-code]] (PR tự động, người gây breaking change viết recipe) ↔ [[ebay-2022-library-releases]] (DAG + worker kéo việc) ↔ [[slack-2026-emr-ssh-sang-rest]] (700 job, migrate theo loại operator) ↔ [[slack-2023-migrate-imdsv2]]
+43. Tách compute khỏi storage (tổng hợp ở [[tach-compute-va-storage]]): [[etcd-2017-trien-khai-tren-aws]] (EBS vs instance store) → [[alibaba-2018-polardb-tien-hoa]] (storage dùng chung, một ghi nhiều đọc) → [[yelp-2020-cassandra-kubernetes-operator]] (compute theo dữ liệu) → [[warpstream-2025-grafana-labs-kien-truc]] ↔ [[warpstream-2025-robinhood-logging]] (Kafka trên object storage: tách đường đọc/ghi, phí giữa AZ) → [[github-2026-git-cho-agent]] (một cơ chế cho bền và đọc thì kẹt) → [[neon-2026-restore-theo-branch]] (restore thành thao tác metadata); đối trọng: [[alibaba-2026-rocketmq-ha]] (không tách, chỉ làm lại failover).

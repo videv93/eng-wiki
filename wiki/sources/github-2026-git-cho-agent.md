@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "2. Lõi dữ liệu & mở rộng"
 url: "https://github.blog/engineering/architecture-optimization/building-git-infrastructure-for-agent-scale-development/"
 tags: "Git, Spokes, Replication, Quorum, Three-phase commit, Durability, Storage-compute separation, Azure Blob, Hot ref, Agents"
-concepts: ["failover-va-replica", "hot-partition-va-thundering-herd", "scale-doc-truoc", "chon-database-theo-workload"]
+concepts: ["failover-va-replica", "hot-partition-va-thundering-herd", "scale-doc-truoc", "chon-database-theo-workload", "tach-compute-va-storage"]
 fulltext: true
 ---
 # Building Git infrastructure for agent-scale development
@@ -49,6 +49,7 @@ fulltext: true
 - Dùng object storage có sẵn làm lớp bền thay vì tự giữ N bản trên đĩa cục bộ là một lựa chọn kho dữ liệu theo workload ([[chon-database-theo-workload]]).
 
 ## Liên quan
+- [[tach-compute-va-storage]]
 - Cùng công ty: [[github-2021-cai-thien-deploy]] · [[github-2021-partitioning-mysql]] · [[github-2026-search-ha-ghes]]
 - [[warpstream-2026-orbit-kafka-migration]] (Kafka trên object storage, cùng hướng tách storage)
 - [[failover-va-replica]] · [[hot-partition-va-thundering-herd]] · [[scale-doc-truoc]] · [[chon-database-theo-workload]]

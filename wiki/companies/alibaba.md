@@ -2,12 +2,12 @@
 type: "company"
 name: "Alibaba"
 years: "2018–2026"
-sources: 7
+sources: 8
 ---
 # Alibaba
 
 ## Mạch tiến hoá
-Database của Alibaba đi qua ba giai đoạn, đều do đỉnh tải Double 11 dẫn dắt: thương mại (IBM/Oracle/EMC, 2005–2009) → "De-IOE" sang mã nguồn mở với middleware TDDL và AliSQL (2010–2015) → tự phát triển X-DB (từ 2016). Sự cố bán vượt tồn kho năm 2012 dẫn tới vá hot row trong kernel và stress test toàn hệ thống bằng shadow table năm 2013 [[alibaba-2019-thap-ky-tien-hoa-database]]. Phần 2 kể hot key ở cache Tair, làm ấm hệ thống trước đỉnh tải và tách compute khỏi storage năm 2017–2018 [[alibaba-2019-thap-ky-database-phan-2]]. Bài năm 2026 của Alibaba Cloud mô tả HA của PolarDB-X theo mức rủi ro và RPO/RTO [[alibaba-2026-polardb-x-ha]]. Bài 2021 của Alibaba Cloud mô tả hệ multi-active DR dựa trên kinh nghiệm nội bộ [[alibaba-2021-multi-active-dr]]. Bài 2025 về PolarDB (bản storage chia sẻ) mô tả failover bằng lease và I/O fence trên storage, giữ cả giao dịch đang chạy qua proxy [[alibaba-2025-polardb-smooth-switchover]]. Cùng hướng đó ở tầng messaging, năm 2026 team RocketMQ giữ một replica trên cloud disk và chỉ thiết kế lại đường failover bằng rào ghi ở tầng storage, theo Alibaba từ vài phút xuống vài giây [[alibaba-2026-rocketmq-ha]]. Gốc của PolarDB được kể năm 2018: từ các bản RDS MySQL (cơ bản, HA qua binlog, tài chính với Raft) sang kiến trúc storage dùng chung theo hướng Aurora, để thêm read node không phải copy dữ liệu [[alibaba-2018-polardb-tien-hoa]].
+Database của Alibaba đi qua ba giai đoạn, đều do đỉnh tải Double 11 dẫn dắt: thương mại (IBM/Oracle/EMC, 2005–2009) → "De-IOE" sang mã nguồn mở với middleware TDDL và AliSQL (2010–2015) → tự phát triển X-DB (từ 2016). Sự cố bán vượt tồn kho năm 2012 dẫn tới vá hot row trong kernel và stress test toàn hệ thống bằng shadow table năm 2013 [[alibaba-2019-thap-ky-tien-hoa-database]]. Phần 2 kể hot key ở cache Tair, làm ấm hệ thống trước đỉnh tải và tách compute khỏi storage năm 2017–2018 [[alibaba-2019-thap-ky-database-phan-2]]. Bài năm 2026 của Alibaba Cloud mô tả HA của PolarDB-X theo mức rủi ro và RPO/RTO [[alibaba-2026-polardb-x-ha]]. Bài 2021 của Alibaba Cloud mô tả hệ multi-active DR dựa trên kinh nghiệm nội bộ [[alibaba-2021-multi-active-dr]]. Bài 2025 về PolarDB (bản storage chia sẻ) mô tả failover bằng lease và I/O fence trên storage, giữ cả giao dịch đang chạy qua proxy [[alibaba-2025-polardb-smooth-switchover]]. Cùng hướng đó ở tầng messaging, năm 2026 team RocketMQ giữ một replica trên cloud disk và chỉ thiết kế lại đường failover bằng rào ghi ở tầng storage, theo Alibaba từ vài phút xuống vài giây [[alibaba-2026-rocketmq-ha]]. Gốc của PolarDB được kể năm 2018: từ các bản RDS MySQL (cơ bản, HA qua binlog, tài chính với Raft) sang kiến trúc storage dùng chung theo hướng Aurora, để thêm read node không phải copy dữ liệu [[alibaba-2018-polardb-tien-hoa]]. Cùng năm 2026, team Messaging quảng bá việc đổ dữ liệu Kafka thẳng vào bảng Iceberg trên object storage, bỏ job ETL trung gian cho trường hợp chỉ cần chép [[alibaba-2026-kafka-sang-iceberg]].
 
 ## Timeline
 Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
@@ -26,6 +26,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 | 2025 | 4. Điều chỉnh | Bài nhà cung cấp: PolarDB failover qua lease trên storage chia sẻ, giao dịch chạy tiếp qua proxy. | [[alibaba-2025-polardb-smooth-switchover]] |
 | 2026 | 3. Quy mô lớn | Bài nhà cung cấp: HA của PolarDB-X (Paxos, 2 replica + logger), topology theo mức rủi ro. | [[alibaba-2026-polardb-x-ha]] |
 | 2026 | 4. Điều chỉnh | Bài giới thiệu paper FSE 2026: RocketMQ failover không thêm bản sao, rào ghi bằng NVMe PR trên đĩa Multi-Attach, lease trên đĩa chung. | [[alibaba-2026-rocketmq-ha]] |
+| 2026 | 3. Quy mô lớn | (Nhà cung cấp) Kafka × OSS Tables: bỏ job Flink chỉ để chép vào Iceberg, đưa schema, CDC upsert, file nhỏ, commit vào sát broker. | [[alibaba-2026-kafka-sang-iceberg]] |
 
 ## Concept liên quan
 - [[cache-va-invalidation]]
@@ -34,5 +35,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[do-tin-cay-va-multi-region]]
 - [[failover-va-replica]]
 - [[hot-partition-va-thundering-herd]]
+- [[pipeline-du-lieu-va-analytics]]
 - [[scale-doc-truoc]]
 - [[su-co-va-postmortem]]
+- [[tach-compute-va-storage]]

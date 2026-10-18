@@ -9,7 +9,7 @@ assessed_by: wiki   # không có trong sheet; phần tiếp theo của bài shee
 roadmap: "4. Hành trình tiến hoá"
 url: "https://www.alibabacloud.com/blog/a-decade-of-evolution-of-alibabas-databases---part-2_594445"
 tags: "Hot key, Cache, Warm-up, Tách compute/storage, Monitoring"
-concepts: ["hot-partition-va-thundering-herd", "cache-va-invalidation", "chon-database-theo-workload"]
+concepts: ["hot-partition-va-thundering-herd", "cache-va-invalidation", "chon-database-theo-workload", "tach-compute-va-storage"]
 fulltext: true
 ---
 # A Decade of Evolution of Alibaba's Databases - Part 2
@@ -37,4 +37,5 @@ fulltext: true
 - [[hot-partition-va-thundering-herd]]
 - [[cache-va-invalidation]]
 - [[chon-database-theo-workload]]
+- [[tach-compute-va-storage]]
 - Cùng công ty: [[alibaba-2019-thap-ky-tien-hoa-database]]

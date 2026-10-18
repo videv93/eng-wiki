@@ -2,12 +2,12 @@
 type: "company"
 name: "Kubernetes"
 years: "2018–2026"
-sources: 2
+sources: 4
 ---
 # Kubernetes
 
 ## Mạch tiến hoá
-Hai nguồn của dự án Kubernetes trong wiki đều kể quyết định kiến trúc nằm bên trong nền tảng mà nhiều công ty khác dựng lên trên. Năm 2018, kube-proxy dùng iptables (danh sách luật vốn cho firewall) là nút cổ chai thật của cụm 5.000 node dù control plane đã hỗ trợ cỡ đó; chế độ IPVS dùng bảng băm lên GA ở bản 1.11 [[kubernetes-2018-ipvs-load-balancing]]. Bài năm 2026 giải thích vì sao controller không làm sập API server: mọi lần đọc đi vào cache cục bộ dựng bằng list + watch, ghi mới đi thẳng server; cái giá là đọc có thể cũ và bộ nhớ phải được giới hạn chủ động [[kubernetes-2026-controller-runtime-cache]].
+Hai nguồn của dự án Kubernetes trong wiki đều kể quyết định kiến trúc nằm bên trong nền tảng mà nhiều công ty khác dựng lên trên. Năm 2018, kube-proxy dùng iptables (danh sách luật vốn cho firewall) là nút cổ chai thật của cụm 5.000 node dù control plane đã hỗ trợ cỡ đó; chế độ IPVS dùng bảng băm lên GA ở bản 1.11 [[kubernetes-2018-ipvs-load-balancing]]. Bài năm 2026 giải thích vì sao controller không làm sập API server: mọi lần đọc đi vào cache cục bộ dựng bằng list + watch, ghi mới đi thẳng server; cái giá là đọc có thể cũ và bộ nhớ phải được giới hạn chủ động [[kubernetes-2026-controller-runtime-cache]]. Năm 2026 còn có hai thay đổi ở tầng vận hành của chính dự án: API khai báo để ghi lại toàn bộ object cũ khi đổi storage version [[kubernetes-2026-storage-version-migration]], và việc viết lại công cụ promote image mà mọi bản phát hành phụ thuộc, theo từng pha, không ai nhận ra [[kubernetes-2026-viet-lai-image-promoter]].
 
 ## Timeline
 Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
@@ -16,8 +16,12 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 |---|---|---|---|
 | 2018 | 3. Quy mô lớn | kube-proxy chế độ IPVS lên GA (1.11): bảng băm thay cho danh sách luật iptables, vốn là nút cổ chai ở cụm 5.000 node. | [[kubernetes-2018-ipvs-load-balancing]] |
 | 2026 | 3. Quy mô lớn | Giải thích cache của controller-runtime: list + watch theo resourceVersion, RealFIFO, index ngược, đọc cache/ghi server, kiểm soát bộ nhớ. | [[kubernetes-2026-controller-runtime-cache]] |
+| 2026 | 4. Điều chỉnh | Storage version migration GA (1.37): controller tự ghi lại object cũ sang storage version mới, cần trước khi gỡ version CRD hay sau khi bật mã hoá. | [[kubernetes-2026-storage-version-migration]] |
+| 2026 | 4. Điều chỉnh | Viết lại kpromo qua chín pha, không đổi giao diện: pipeline bảy pha tuần tự hết lỗi rate limit, code nhỏ đi 20%, 17 giờ → 15 phút. | [[kubernetes-2026-viet-lai-image-promoter]] |
 
 ## Concept liên quan
 - [[cache-va-invalidation]]
+- [[deploy-va-release-an-toan]]
+- [[migration-khong-downtime]]
 - [[nen-tang-noi-bo-cho-service]]
 - [[scale-doc-truoc]]

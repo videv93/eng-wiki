@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "1. Bức tranh tổng thể"
 url: "https://www.alibabacloud.com/blog/polardb-alibaba-clouds-relational-database-services-architecture_579134"
 tags: "PolarDB, RDS, MySQL, Compute-storage separation, Shared storage, Redo log, Physical replication, RDMA, Parallel-Raft, Aurora, Read replica"
-concepts: ["failover-va-replica", "chon-database-theo-workload", "scale-doc-truoc"]
+concepts: ["failover-va-replica", "chon-database-theo-workload", "scale-doc-truoc", "tach-compute-va-storage"]
 fulltext: true
 ---
 # The Evolution of Alibaba Cloud's Relational Database Services Architecture - PolarDB
@@ -40,5 +40,6 @@ fulltext: true
 - "Một writer, nhiều reader" là cách né độ phức tạp của database phân tán ghi đa điểm, đủ cho phần lớn OLTP ([[chon-database-theo-workload]]).
 
 ## Liên quan
+- [[tach-compute-va-storage]]
 - Cùng công ty: [[alibaba-2019-thap-ky-tien-hoa-database]] · [[alibaba-2019-thap-ky-database-phan-2]] · [[alibaba-2021-multi-active-dr]] · [[alibaba-2025-polardb-smooth-switchover]] · [[alibaba-2026-polardb-x-ha]] · [[alibaba-2026-rocketmq-ha]]
 - [[failover-va-replica]] · [[chon-database-theo-workload]] · [[scale-doc-truoc]]

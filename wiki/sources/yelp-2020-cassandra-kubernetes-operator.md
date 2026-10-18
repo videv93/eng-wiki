@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "2. Lõi dữ liệu & mở rộng"
 url: "https://engineeringblog.yelp.com/2020/11/orchestrating-cassandra-on-kubernetes-with-operators.html"
 tags: "Cassandra, Kubernetes, Operator, StatefulSet, Reconcile, etcd lock, Multi-region"
-concepts: ["tu-dong-hoa-van-hanh", "nen-tang-noi-bo-cho-service"]
+concepts: ["tu-dong-hoa-van-hanh", "nen-tang-noi-bo-cho-service", "tach-compute-va-storage"]
 fulltext: true
 ---
 # Orchestrating Cassandra on Kubernetes with Operators
@@ -45,4 +45,5 @@ fulltext: true
 ## Liên quan
 - [[tu-dong-hoa-van-hanh]]
 - [[nen-tang-noi-bo-cho-service]]
+- [[tach-compute-va-storage]]
 - Cùng công ty: [[yelp-2021-kafka-on-paasta-phan-1]], [[yelp-2022-kafka-on-paasta-phan-2]]

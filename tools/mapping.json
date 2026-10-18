@@ -595,7 +595,8 @@
   "alibaba-2019-thap-ky-database-phan-2": [
    "hot-partition-va-thundering-herd",
    "cache-va-invalidation",
-   "chon-database-theo-workload"
+   "chon-database-theo-workload",
+   "tach-compute-va-storage"
   ],
   "warpstream-2025-chiu-su-co-region": [
    "do-tin-cay-va-multi-region",
@@ -880,7 +881,8 @@
   ],
   "yelp-2020-cassandra-kubernetes-operator": [
    "tu-dong-hoa-van-hanh",
-   "nen-tang-noi-bo-cho-service"
+   "nen-tang-noi-bo-cho-service",
+   "tach-compute-va-storage"
   ],
   "railway-2022-logs-v2": [
    "nen-tang-noi-bo-cho-service",
@@ -1193,14 +1195,16 @@
   ],
   "alibaba-2026-rocketmq-ha": [
    "failover-va-replica",
-   "chi-phi-ha-tang"
+   "chi-phi-ha-tang",
+   "tach-compute-va-storage"
   ],
   "spotify-2021-kubernetes-cho-developer": [
    "nen-tang-noi-bo-cho-service"
   ],
   "warpstream-2026-delayed-sequencing": [
    "event-driven-va-message-queue",
-   "do-tin-cay-va-multi-region"
+   "do-tin-cay-va-multi-region",
+   "tach-compute-va-storage"
   ],
   "airbnb-2026-monitoring-reliably": [
    "observability-va-monitoring",
@@ -1341,7 +1345,8 @@
    "failover-va-replica",
    "hot-partition-va-thundering-herd",
    "scale-doc-truoc",
-   "chon-database-theo-workload"
+   "chon-database-theo-workload",
+   "tach-compute-va-storage"
   ],
   "shopify-2022-airflow": [
    "hot-partition-va-thundering-herd",
@@ -1376,7 +1381,8 @@
   "alibaba-2018-polardb-tien-hoa": [
    "failover-va-replica",
    "chon-database-theo-workload",
-   "scale-doc-truoc"
+   "scale-doc-truoc",
+   "tach-compute-va-storage"
   ],
   "mozilla-2021-mdn-autocomplete-search": [
    "ha-tang-tim-kiem"
@@ -1464,6 +1470,62 @@
   ],
   "grab-2025-data-mesh-signals-marketplace": [
    "pipeline-du-lieu-va-analytics",
+   "nen-tang-noi-bo-cho-service"
+  ],
+  "warpstream-2025-robinhood-logging": [
+   "event-driven-va-message-queue",
+   "chi-phi-ha-tang",
+   "tach-compute-va-storage"
+  ],
+  "tigerdata-2026-composite-index-chi-phi-ghi": [
+   "query-planner-va-hieu-nang-truy-van"
+  ],
+  "etcd-2017-trien-khai-tren-aws": [
+   "failover-va-replica",
+   "do-tin-cay-va-multi-region",
+   "tach-compute-va-storage"
+  ],
+  "render-2024-postgres-query-don-gian": [
+   "query-planner-va-hieu-nang-truy-van",
+   "su-co-va-postmortem"
+  ],
+  "kubernetes-2026-storage-version-migration": [
+   "migration-khong-downtime"
+  ],
+  "booking-2016-optimistic-parallel-replication": [
+   "failover-va-replica"
+  ],
+  "booking-2015-parallel-replication-benchmark": [
+   "failover-va-replica",
+   "sharding-va-tach-database"
+  ],
+  "neon-2026-restore-theo-branch": [
+   "failover-va-replica",
+   "tach-compute-va-storage"
+  ],
+  "alibaba-2026-kafka-sang-iceberg": [
+   "pipeline-du-lieu-va-analytics",
+   "tach-compute-va-storage"
+  ],
+  "tigerdata-2026-chi-phi-mot-insert": [
+   "query-planner-va-hieu-nang-truy-van"
+  ],
+  "prometheus-2026-uncached-io": [
+   "observability-va-monitoring"
+  ],
+  "kubernetes-2026-viet-lai-image-promoter": [
+   "deploy-va-release-an-toan",
+   "migration-khong-downtime"
+  ],
+  "redpanda-2023-equal-experts-kafka-sang-redpanda": [
+   "event-driven-va-message-queue"
+  ],
+  "warpstream-2025-grafana-labs-kien-truc": [
+   "observability-va-monitoring",
+   "tach-compute-va-storage"
+  ],
+  "hotstar-2020-gocd-tren-kubernetes": [
+   "deploy-va-release-an-toan",
    "nen-tang-noi-bo-cho-service"
   ]
  },
@@ -1757,7 +1819,23 @@
   "https://kubernetes.io/blog/2026/07/29/controller-runtime-cache-explained/": "kubernetes-2026-controller-runtime-cache",
   "https://tech.ebayinc.com/engineering/a-lightweight-distributed-architecture-to-handle-thousands-of-library-releases-at-ebay/": "ebay-2022-library-releases",
   "https://blog.allegro.tech/2024/09/automating-code-migrations-at-scale.html": "allegro-2024-tu-dong-migrate-code",
-  "https://netflixtechblog.com/ready-for-changes-with-hexagonal-architecture-b315ec967749": "netflix-2020-hexagonal"
+  "https://netflixtechblog.com/ready-for-changes-with-hexagonal-architecture-b315ec967749": "netflix-2020-hexagonal",
+  "https://render.com/blog/postgresql-simple-query-big-problem": "render-2024-postgres-query-don-gian",
+  "https://www.tigerdata.com/blog/real-cost-of-single-insert-in-postgres": "tigerdata-2026-chi-phi-mot-insert",
+  "https://www.tigerdata.com/blog/knowing-when-composite-index-earns-write-cost": "tigerdata-2026-composite-index-chi-phi-ghi",
+  "https://kubernetes.io/blog/2026/08/31/kubernetes-v1-37-storage-version-migration-ga/": "kubernetes-2026-storage-version-migration",
+  "https://kubernetes.io/blog/2026/03/17/image-promoter-rewrite/": "kubernetes-2026-viet-lai-image-promoter",
+  "https://www.redpanda.com/blog/equal-experts-migration-kafka-redpanda": "redpanda-2023-equal-experts-kafka-sang-redpanda",
+  "https://www.warpstream.com/blog/robinhood-swaps-kafka-for-warpstream-to-tame-logging-workloads-and-costs": "warpstream-2025-robinhood-logging",
+  "https://www.warpstream.com/blog/how-warpstream-powers-grafana-labs-redesigned-architecture": "warpstream-2025-grafana-labs-kien-truc",
+  "https://www.alibabacloud.com/blog/in-the-ai-era-real-time-data-lake-ingestion-is-saying-goodbye-to-etl-architectural-subtraction-from-kafka-to-iceberg_603582": "alibaba-2026-kafka-sang-iceberg",
+  "https://etcd.io/blog/2017/etcd-deployments-on-aws/": "etcd-2017-trien-khai-tren-aws",
+  "https://blog.hotstar.com/gocd-on-kubernetes-a4d90212d5f4": "hotstar-2020-gocd-tren-kubernetes",
+  "https://prometheus.io/blog/2026/03/05/uncached-io/": "prometheus-2026-uncached-io",
+  "https://neon.com/blog/inside-branch-based-restores-in-lakebase-postgres": "neon-2026-restore-theo-branch",
+  "https://medium.com/booking-com-infrastructure/evaluating-mysql-parallel-replication-part-4-annex-under-the-hood-eb456cf8b2fb": "booking-2016-optimistic-parallel-replication",
+  "https://medium.com/booking-com-infrastructure/evaluating-mysql-parallel-replication-part-4-more-benchmarks-in-production-49ee255043ab": "booking-2016-optimistic-parallel-replication",
+  "https://medium.com/booking-com-infrastructure/evaluating-mysql-parallel-replication-part-3-benchmarks-in-production-db5811058d74": "booking-2015-parallel-replication-benchmark"
  },
  "skipped": {
   "https://engineering.zalando.com/posts/2016/07/scaling-our-tech-organization-and-architecture.html": "chỉ là link video talk, không có nội dung",
@@ -1788,6 +1866,7 @@
   "https://github.blog/engineering/architecture-optimization/from-latency-to-instant-modernizing-github-issues-navigation-performance/": "tối ưu hiệu năng phía client (IndexedDB, stale-while-revalidate trong trình duyệt, service worker), lệch sang client/frontend",
   "https://planetscale.com/blog/update-to-our-workflow-safe-migrations": "thông báo tính năng của nhà cung cấp (cho phép tắt safe migrations), không có câu chuyện hệ",
   "https://planetscale.com/blog/declarative-schema-changes": "bài giới thiệu khái niệm declarative schema của nhà cung cấp, không có câu chuyện hệ",
-  "https://slack.engineering/how-we-built-enterprise-search-to-be-secure-and-private/": "chủ yếu nguyên tắc security/privacy cho Slack AI; phần kiến trúc chỉ là một đoạn (federated qua API đối tác, không index), quá mỏng"
+  "https://slack.engineering/how-we-built-enterprise-search-to-be-secure-and-private/": "chủ yếu nguyên tắc security/privacy cho Slack AI; phần kiến trúc chỉ là một đoạn (federated qua API đối tác, không index), quá mỏng",
+  "https://blog.railway.com/p/slack-overflow": "lệch chủ đề: công cụ support/sales qua Slack (Help Station), không phải tiến hoá hệ thống"
  }
 }

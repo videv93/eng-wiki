@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "2. Lõi dữ liệu & mở rộng"
 url: "https://www.warpstream.com/blog/the-art-of-being-lazy-log-lower-latency-and-higher-availability-with-delayed-sequencing"
 tags: "Kafka, Object storage, S3 Express One Zone, Sequencing, LazyLog, Control plane, Latency, Availability, Ripcord"
-concepts: ["event-driven-va-message-queue", "do-tin-cay-va-multi-region"]
+concepts: ["event-driven-va-message-queue", "do-tin-cay-va-multi-region", "tach-compute-va-storage"]
 fulltext: true
 ---
 # The Art of Being Lazy(log): Lower Latency and Higher Availability With Delayed Sequencing
@@ -39,5 +39,6 @@ fulltext: true
 - Thành phần trung tâm trên đường ghi là phụ thuộc chung của mọi request; giữ được phần ghi khi nó sập là một kiểu giảm cấp có chủ đích, nhưng phải liệt kê rõ cái gì vẫn chết (đọc, khởi động node mới) ([[do-tin-cay-va-multi-region]]).
 
 ## Liên quan
+- [[tach-compute-va-storage]]
 - Cùng công ty: [[warpstream-2025-chiu-su-co-region]] · [[warpstream-2026-orbit-kafka-migration]]
 - [[event-driven-va-message-queue]] · [[do-tin-cay-va-multi-region]]
