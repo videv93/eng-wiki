@@ -9,7 +9,7 @@ assessed_by: wiki   # sheet "Roadmap đọc" không có stage/difficulty
 roadmap: "2. Lõi dữ liệu & mở rộng"
 url: "https://engineering.zalando.com/posts/2026/07/migrating-ad-event-processing-to-flink.html"
 tags: "Stream processing, Flink, Checkpoint, Shadow pipeline, Chi phí"
-concepts: ["migration-khong-downtime", "chi-phi-ha-tang", "event-driven-va-message-queue", "tu-dong-hoa-van-hanh"]
+concepts: ["migration-khong-downtime", "chi-phi-ha-tang", "event-driven-va-message-queue", "tu-dong-hoa-van-hanh", "pipeline-du-lieu-va-analytics"]
 fulltext: true
 ---
 # From Homegrown to Flink: Migrating a Stateful Ad Event Join at Scale
@@ -55,4 +55,5 @@ Nhờ checkpoint, autoscale an toàn: trung bình từ 20 pod cố định xuố
 - [[chi-phi-ha-tang]]
 - [[event-driven-va-message-queue]]
 - [[tu-dong-hoa-van-hanh]]
+- [[pipeline-du-lieu-va-analytics]]
 - Cùng công ty: [[zalando-2021-parallel-run]], [[zalando-2025-event-driven-sang-api]]

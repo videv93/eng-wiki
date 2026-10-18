@@ -18,3 +18,4 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 
 ## Concept liên quan
 - [[event-driven-va-message-queue]]
+- [[pipeline-du-lieu-va-analytics]]

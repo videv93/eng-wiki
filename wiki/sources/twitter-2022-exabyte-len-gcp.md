@@ -8,7 +8,7 @@ assessed_by: wiki   # sheet "Roadmap đọc" không có stage/difficulty
 roadmap: "2. Lõi dữ liệu & mở rộng"
 url: "https://blog.x.com/engineering/en_us/topics/infrastructure/2022/scaling-data-access-by-moving-an-exabyte-of-data-to-google-cloud"
 tags: "Data warehouse, BigQuery, Hadoop, Cloud"
-concepts: ["chi-phi-ha-tang", "nen-tang-noi-bo-cho-service", "migration-khong-downtime"]
+concepts: ["chi-phi-ha-tang", "nen-tang-noi-bo-cho-service", "migration-khong-downtime", "pipeline-du-lieu-va-analytics"]
 fulltext: true
 ---
 # Scaling data access by moving an exabyte of data to Google Cloud
@@ -47,3 +47,4 @@ Theo Twitter: on-prem giới hạn dung lượng xử lý và đòi hỏi lên k
 - [[chi-phi-ha-tang]]
 - [[nen-tang-noi-bo-cho-service]]
 - [[migration-khong-downtime]]
+- [[pipeline-du-lieu-va-analytics]]

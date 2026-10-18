@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "2. Lõi dữ liệu & mở rộng"
 url: "https://www.notion.com/blog/balancing-cost-and-reliability-for-spark-on-kubernetes"
 tags: "Spark, Kubernetes, EMR on EKS, Karpenter, Bin packing, Spot Instances, Cost, Admission webhook"
-concepts: ["chi-phi-ha-tang", "nen-tang-noi-bo-cho-service"]
+concepts: ["chi-phi-ha-tang", "nen-tang-noi-bo-cho-service", "pipeline-du-lieu-va-analytics"]
 fulltext: true
 ---
 # Balancing cost and reliability for Spark on Kubernetes
@@ -40,5 +40,6 @@ fulltext: true
 - Cùng hướng với Hotstar 2018 dùng EC2 Spot cho tải chịu được mất máy ([[hotstar-2018-ec2-spot]]).
 
 ## Liên quan
+- [[pipeline-du-lieu-va-analytics]]
 - Cùng công ty: [[notion-2021-shard-postgres]] · [[notion-2026-dlq-explorer]] · [[notion-2026-multi-region-data]]
 - [[chi-phi-ha-tang]] · [[nen-tang-noi-bo-cho-service]]

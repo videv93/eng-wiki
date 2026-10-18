@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "2. Lõi dữ liệu & mở rộng"
 url: "https://shopifyengineering.myshopify.com/blogs/engineering/lessons-learned-apache-airflow-scale"
 tags: "Airflow, Kubernetes, Celery, Multi-tenant, NFS, GCS, Metadata retention, DAG policy, Scheduling jitter, Pools, Resource contention"
-concepts: ["hot-partition-va-thundering-herd", "nen-tang-noi-bo-cho-service", "load-shedding-va-backpressure"]
+concepts: ["hot-partition-va-thundering-herd", "nen-tang-noi-bo-cho-service", "load-shedding-va-backpressure", "pipeline-du-lieu-va-analytics"]
 fulltext: true
 ---
 # Lessons Learned From Running Apache Airflow at Scale
@@ -36,5 +36,6 @@ fulltext: true
 - Metadata vận hành cũng cần chính sách lưu giữ, nếu không nó làm chậm chính hệ và cả lần nâng cấp.
 
 ## Liên quan
+- [[pipeline-du-lieu-va-analytics]]
 - Cùng công ty: [[shopify-2018-pods]] · [[shopify-2019-modular-monolith]] · [[shopify-2020-monolith-state]] · [[shopify-2018-chatops-incident]] · [[shopify-2026-redis-sang-mysql]]
 - [[hot-partition-va-thundering-herd]] · [[nen-tang-noi-bo-cho-service]] · [[load-shedding-va-backpressure]]

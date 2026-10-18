@@ -9,7 +9,7 @@ assessed_by: wiki   # sheet "Roadmap đọc" không có stage/difficulty
 roadmap: "2. Lõi dữ liệu & mở rộng"
 url: "https://engineering.fb.com/2026/05/12/data-infrastructure/migrating-data-ingestion-systems-at-meta-scale/"
 tags: "Migration, CDC, Data warehouse, Shadow"
-concepts: ["migration-khong-downtime"]
+concepts: ["migration-khong-downtime", "pipeline-du-lieu-va-analytics"]
 fulltext: true
 ---
 # Migrating Data Ingestion Systems at Meta Scale
@@ -54,4 +54,5 @@ fulltext: true
 
 ## Liên quan
 - [[migration-khong-downtime]]
+- [[pipeline-du-lieu-va-analytics]]
 - Cùng công ty: [[meta-2014-mysql-gtid]], [[meta-2025-tien-hoa-ha-tang]]

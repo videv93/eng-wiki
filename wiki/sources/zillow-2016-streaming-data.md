@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "1. Bức tranh tổng thể"
 url: "https://www.zillow.com/news/streaming-data-architecture/"
 tags: "Streaming, Kinesis, Data lake, CDC, Event stream"
-concepts: ["event-driven-va-message-queue"]
+concepts: ["event-driven-va-message-queue", "pipeline-du-lieu-va-analytics"]
 fulltext: true
 ---
 # Zillow Transitions to Streaming Data Architecture
@@ -38,3 +38,4 @@ Cần một kiến trúc scale được, sẵn sàng cao, chịu lỗi, xử lý
 
 ## Liên quan
 - [[event-driven-va-message-queue]]
+- [[pipeline-du-lieu-va-analytics]]

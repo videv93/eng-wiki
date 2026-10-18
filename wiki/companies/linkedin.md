@@ -27,5 +27,6 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[migration-khong-downtime]]
 - [[monolith-va-microservices]]
 - [[observability-va-monitoring]]
+- [[pipeline-du-lieu-va-analytics]]
 - [[tu-dong-hoa-van-hanh]]
 - [[xu-ly-su-co-va-on-call]]

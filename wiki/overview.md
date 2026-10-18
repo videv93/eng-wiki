@@ -4,7 +4,7 @@ name: Lộ trình từ đơn giản đến phức tạp
 ---
 # Lộ trình: hệ thống tiến hoá từ đơn giản đến phức tạp
 
-Tổng hợp từ 286 nguồn (đã đọc toàn văn) của 88 công ty, 1999–2026. Các giai đoạn dưới đây không phải đường bắt buộc: nhiều công ty dừng lại, đi tắt hoặc quay ngược.
+Tổng hợp từ 301 nguồn (đã đọc toàn văn) của 88 công ty, 1999–2026. Các giai đoạn dưới đây không phải đường bắt buộc: nhiều công ty dừng lại, đi tắt hoặc quay ngược.
 
 ## Giai đoạn 1: Khởi đầu đơn giản
 Một app, một database quan hệ, công nghệ quen thuộc. Mục tiêu là đội nhỏ vận hành được.
@@ -26,6 +26,7 @@ Một app, một database quan hệ, công nghệ quen thuộc. Mục tiêu là 
 - Đổi DB khi workload không còn hợp: [[chon-database-theo-workload]]
 - Tìm kiếm thành một hệ có trạng thái riêng: index dẫn xuất phải dựng lại được, nhiều backend search gom về một: [[ha-tang-tim-kiem]]
 - Chia dữ liệu xong thì gặp tải lệch: [[hot-partition-va-thundering-herd]]
+- Tách tải phân tích khỏi DB giao dịch: mặt phẳng dữ liệu thứ hai (batch, stream, warehouse/lake) với bài toán riêng về độ tươi, độ đầy đủ và điều phối: [[pipeline-du-lieu-va-analytics]]
 
 ## Giai đoạn 3: Quy mô lớn, nhiều team và nhiều vùng
 - Tách service vì **tổ chức** nhiều hơn vì traffic: [[monolith-va-microservices]]
@@ -83,6 +84,7 @@ Một app, một database quan hệ, công nghệ quen thuộc. Mục tiêu là 
 21. **Hệ giám sát chung miền lỗi với hệ được giám sát thì tắt đúng lúc cần:** Airbnb 2026 tách metrics platform khỏi cluster và service mesh dùng chung, thêm meta-monitoring và dead man's switch [[airbnb-2026-monitoring-reliably]]; Upstash giám sát từ bên ngoài, mỗi replica một check [[upstash-2026-uptime-monitoring]]; cùng ý với mẫu 13 (control plane chết thì data plane vẫn phải sống), mà WarpStream 2026 áp vào đường ghi [[warpstream-2026-delayed-sequencing]].
 22. **Đổi mặc định ở nền tảng, kèm lối thoát có kiểm soát:** Slack 2023 bật IMDSv2 trong module Terraform chung với danh sách account ngoại lệ co dần, dùng cùng danh sách cho policy chặn [[slack-2023-migrate-imdsv2]]; Achievers 2022 sinh dashboard và alert mặc định cho mọi service, team tắt hay tuỳ biến được [[achievers-2022-observability-phan-2]]; Notion 2026 đưa đánh đổi spot/on-demand ra thành vài mức có tên [[notion-2026-spark-kubernetes-chi-phi]]; Amazon Apollo (2014) gói logic deploy an toàn vào một dịch vụ chung [[amazon-2014-apollo-deployment]].
 23. **Một cơ chế làm hai việc thì kẹt khi một việc tăng:** GitHub 2026 dùng cùng bản sao đầy đủ cho độ bền và cho đọc, nên thêm replica để đỡ đọc làm push chậm đi, và tách storage khỏi compute [[github-2026-git-cho-agent]]; LinkedIn 2014 dựng index tăng dần nên không dựng lại được, và tách index offline bất biến khỏi lớp cập nhật [[linkedin-2014-galene]]; Chubby (2006) được thiết kế làm khoá nhưng thành name service, phải thêm đường chuyên cho tra tên [[google-2006-chubby]].
+24. **Dữ liệu dẫn xuất chỉ cần luồng cập nhật "đủ tốt" nếu dựng lại hay đối chiếu được:** Instagram 2015 chấp nhận mất sự kiện trên Firehose vì có base build từ snapshot [[instagram-2015-search-unicorn]]; Allegro 2024 chọn batch idempotent và so số dòng thay vì CDC [[allegro-2024-db-sang-data-warehouse]]; Instacart 2023 làm mới theo lượt search nhưng vẫn quét toàn bộ định kỳ [[instacart-2023-item-availability-kien-truc]]; Meta 2026 so checksum trong suốt migration ingest [[meta-2026-migrate-data-ingestion]].
 
 ## Các phản ví dụ nên đọc sớm
 - LinkedIn: monolith API 400+ kỹ sư, cô lập lỗi bằng nhiều cụm chứ không bằng microservices. [[linkedin-2017-multi-cluster-monolith]]
@@ -129,3 +131,5 @@ Một app, một database quan hệ, công nghệ quen thuộc. Mục tiêu là 
 35. Dữ liệu quan sát lớn và đắt: [[linkedin-2019-data-pipeline-monitoring]] (lag, độ đầy đủ theo dataset) ↔ [[clickhouse-2025-observability-100pb]] (collector đa dụng quá đắt, đường riêng cho nguồn lớn nhất, wide event) ↔ [[ebay-2026-minerva-observability]] (telemetry ra khỏi đường nóng, alert theo chỉ số kinh doanh)
 36. Hạ tầng tìm kiếm (tổng hợp ở [[ha-tang-tim-kiem]]): [[meta-2013-graph-search]] (gom backend về Unicorn) → [[linkedin-2014-galene]] (index offline + live update) → [[linkedin-2018-search-federation]] (gộp tầng giữa) → [[gitlab-2019-elasticsearch-phan-1]] → [[gitlab-2019-elasticsearch-phan-2]] (index quá lớn, bật chọn lọc) → [[zalando-2025-query-tu-dos-search]] (query nặng làm nóng cụm) → [[atlassian-2026-opensearch-aosc]] (đổi hình index online)
 37. Lịch định kỳ và client retry tự tạo đỉnh tải: [[google-2006-chubby]] (retry vô hạn, làm đường sai rẻ đi) → [[gitlab-2019-tyranny-of-the-clock]] (cron đầu phút) → [[shopify-2022-airflow]] (lịch ngẫu nhiên tất định)
+38. Pipeline dữ liệu (tổng hợp ở [[pipeline-du-lieu-va-analytics]]): [[pinterest-2014-analytics-pipeline]] (batch hằng ngày + HBase gộp sẵn) → [[walmart-2018-item-availability-analytics]] (lambda) → [[linkedin-2019-data-pipeline-monitoring]] (job thành công chưa phải dữ liệu đúng) → [[allegro-2024-db-sang-data-warehouse]] (batch có đối chiếu) → [[instacart-2023-item-availability-ml]] (tính lại theo độ nóng) → [[grab-2026-data-mesh-dpi]] (hợp đồng dữ liệu, sự cố dữ liệu tự động)
+39. Search từ nhỏ tới lớn: [[mozilla-2021-mdn-autocomplete-search]] (ngay trên trình duyệt) → [[github-2023-docs-search]] (bộ nhớ tiến trình sang Elasticsearch) → [[tinder-2019-elasticsearch-plugins-phan-1]] → [[tinder-2019-elasticsearch-plugins-phan-2]] (code tuỳ biến trong cụm) → [[instagram-2015-search-unicorn]] (dùng lại Unicorn của công ty mẹ)

@@ -1,7 +1,7 @@
 ---
 type: concept
 name: Xử lý sự cố và on-call
-sources: [booking-2017-incidents-day-after, linkedin-2018-project-star-on-call, shopify-2018-chatops-incident, paypal-2021-incident-process, monzo-2022-scaling-on-call, dropbox-2021-incident-management, airbnb-2022-incident-management-slack, upstash-2026-uptime-monitoring, booking-2019-reliability-va-product-team, zalando-2023-incident-playbooks, netflix-2020-centralized-sre, mercari-2022-embedded-sre, meta-2025-drp-root-cause]
+sources: [booking-2017-incidents-day-after, linkedin-2018-project-star-on-call, shopify-2018-chatops-incident, paypal-2021-incident-process, monzo-2022-scaling-on-call, dropbox-2021-incident-management, airbnb-2022-incident-management-slack, upstash-2026-uptime-monitoring, booking-2019-reliability-va-product-team, zalando-2023-incident-playbooks, netflix-2020-centralized-sre, mercari-2022-embedded-sre, meta-2025-drp-root-cause, grab-2026-data-mesh-dpi]
 ---
 # Xử lý sự cố và on-call
 
@@ -28,6 +28,7 @@ Trang này nói về **quy trình, vai trò, công cụ và tổ chức trực**
 - **2022 · Airbnb:** hơn 1.000 microservice, hàng trăm team. Bot Slack là **phễu duy nhất**: mở ticket Jira, tạo kênh, page qua danh mục service của PagerDuty, gom timeline từ tin nhắn gắn emoji, nhắc hạn ticket khắc phục. Log4j (12/2021): bot **page hơn 300 team trong vài phút**. [[airbnb-2022-incident-management-slack]]
 - **2025 · Meta:** DrP: playbook điều tra viết thành code (analyzer), **tự chạy khi alert bắn**, kết quả gắn vào alert cho người trực; theo Meta hơn 300 team, 50.000 lần phân tích/ngày, MTTR giảm 20–80%. [[meta-2025-drp-root-cause]]
 - **2026 · Upstash:** mất một replica cũng page on-call dù khách không thấy; tách kênh cảnh báo "chậm" (không đánh thức ai) khỏi "chết"; **sự cố chỉ đóng khi check bên ngoài xanh từ mọi điểm** và latency về nền. [[upstash-2026-uptime-monitoring]]
+- **2026 · Grab:** sự cố dữ liệu (DPI) có vòng đời riêng: chỉ **vi phạm hợp đồng dữ liệu** mới thành sự cố (alert nền tảng chỉ là tín hiệu), khử trùng và gom theo nguyên nhân, phân loại lỗi thô (upstream, platform, job, data) để **tự giao chủ**; DPI hạ nguồn thừa kế chủ của DPI upstream. Hơn 95% DPI do hệ tự mở, MTTR của DPI tự động nhanh gấp 6 lần. [[grab-2026-data-mesh-dpi]]
 
 ## Các lựa chọn và đánh đổi
 | Câu hỏi | Lựa chọn | Ví dụ | Đánh đổi |
@@ -63,6 +64,7 @@ Trang này nói về **quy trình, vai trò, công cụ và tổ chức trực**
 10. **Giữ developer trong lịch trực ngay cả khi có team reliability;** chia việc vận hành theo mức, nhưng pager vẫn chia chung để người viết code thấy hậu quả (Booking 2019).
 11. **Ra quyết định đánh đổi trước, thực thi trong sự cố:** playbook giảm cấp do chủ sở hữu kinh doanh duyệt sẵn, xếp theo tác động thấp nhất trước (Zalando 2019–2023).
 12. **Có một tầng alert trên KPI kinh doanh**, do một nhóm nhìn toàn hệ trực, để bắt sự cố liên service mà alert từng team bỏ sót (Netflix 2020).
+13. Với dữ liệu, sự cố là **vi phạm hợp đồng** với consumer chứ không phải mỗi alert của nền tảng; khử trùng theo điều kiện đang hỏng và giao chủ theo nguyên nhân upstream. [[grab-2026-data-mesh-dpi]]
 
 ## Câu hỏi mở
 - Các nguồn đều tự đánh giá quy trình của mình (khảo sát nội bộ, giờ tiết kiệm ước tính); chưa có số liệu kiểu MTTA/MTTR trước và sau thay đổi. Meta 2025 (DrP) là nguồn đầu tiên nêu mức giảm MTTR (20–80%), nhưng cho công cụ chẩn đoán tự động chứ không cho thay đổi quy trình trực, và vẫn là tự đo ([[meta-2025-drp-root-cause]]).

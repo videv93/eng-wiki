@@ -27,4 +27,5 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[giao-dich-phan-tan]]
 - [[migration-khong-downtime]]
 - [[nen-tang-noi-bo-cho-service]]
+- [[pipeline-du-lieu-va-analytics]]
 - [[sharding-va-tach-database]]

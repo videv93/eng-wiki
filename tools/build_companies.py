@@ -709,6 +709,40 @@ for k, add, story in [
 ]:
     name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
 
+# Đợt 17 (2026-10-18)
+for k, add, story in [
+ ("alibaba", [(2018, "3. Quy mô lớn", "PolarDB (bài giới thiệu của nhà cung cấp): tách compute khỏi storage dùng chung, một writer nhiều reader, replication vật lý bằng redo log, failover dưới 30 giây (theo Alibaba).", "alibaba-2018-polardb-tien-hoa")],
+  " Gốc của PolarDB được kể năm 2018: từ các bản RDS MySQL (cơ bản, HA qua binlog, tài chính với Raft) sang kiến trúc storage dùng chung theo hướng Aurora, để thêm read node không phải copy dữ liệu [[alibaba-2018-polardb-tien-hoa]]."),
+ ("allegro", [(2024, "2. Tăng trưởng", "Copy Postgres → BigQuery bằng batch theo khoảng thời gian, load idempotent qua bảng tạm, đối chiếu số dòng; bỏ outbox + Debezium.", "allegro-2024-db-sang-data-warehouse")],
+  " Cuối 2024, Allegro kể cách đưa dữ liệu chỉ thêm từ Postgres sang BigQuery bằng batch có đối chiếu thay vì CDC, vì yêu cầu không được mất dòng nào [[allegro-2024-db-sang-data-warehouse]]."),
+ ("github", [(2023, "2. Tăng trưởng", "Search của GitHub Docs: từ index trong bộ nhớ Node.js sang Elasticsearch; một query với ma trận boost và độ phổ biến.", "github-2023-docs-search")],
+  " Ở quy mô nhỏ hơn, năm 2023 search của GitHub Docs rời index trong bộ nhớ tiến trình sang Elasticsearch khi nhân 8 ngôn ngữ × 5 phiên bản [[github-2023-docs-search]]."),
+ ("grab", [(2026, "3. Quy mô lớn", "Data mesh phần 3: hợp đồng dữ liệu, sự cố dữ liệu (DPI) tự mở, tự giao chủ, tự sửa; 86,9% DPI tự giải quyết.", "grab-2026-data-mesh-dpi")],
+  " Cũng năm 2026, Grab biến chất lượng dữ liệu trong data mesh thành quy trình sự cố tự động dựa trên hợp đồng dữ liệu [[grab-2026-data-mesh-dpi]]."),
+ ("instacart", [(2023, "4. Điều chỉnh", "Dự đoán còn hàng: từ batch chấm mọi item mỗi 2–4 giờ sang lịch phân tầng theo độ nóng và real-time; chi phí tính toán giảm khoảng 80%.", "instacart-2023-item-availability-ml"),
+               (2023, "4. Điều chỉnh", "Phục vụ điểm còn hàng: full sync từ Snowflake + lazy refresh khi item hiện trong search (giảm 2/3 tải ingest); mỗi model một cột để thử song song.", "instacart-2023-item-availability-kien-truc")],
+  " Năm 2023, sau đại dịch, Instacart làm lại hệ dự đoán còn hàng: chấm điểm theo độ nóng thay vì đồng loạt [[instacart-2023-item-availability-ml]], và đưa điểm vào DB phục vụ bằng full sync cộng làm mới theo lượt search [[instacart-2023-item-availability-kien-truc]]."),
+ ("instagram", [(2015, "3. Quy mô lớn", "Đầu 2015 chuyển search từ Elasticsearch sang Unicorn của Facebook; Firehose best-effort + base build từ Hive; media search cho Explore.", "instagram-2015-search-unicorn")],
+  " Năm 2015, Instagram chuyển toàn bộ search sang Unicorn của Facebook, dùng luồng sự kiện best-effort cộng dựng lại định kỳ từ snapshot DB [[instagram-2015-search-unicorn]]."),
+ ("mozilla", [(2021, "1. Khởi đầu", "Autocomplete của MDN chạy hoàn toàn ở trình duyệt: 11.690 tiêu đề, khoảng 144 KB nén, tải khi focus ô search.", "mozilla-2021-mdn-autocomplete-search")],
+  " Ngoài sự cố, năm 2021 MDN kể một lựa chọn kiến trúc nhỏ: autocomplete search chạy hẳn ở client vì dữ liệu đủ nhỏ và phải chạy cả trên bản preview tĩnh [[mozilla-2021-mdn-autocomplete-search]]."),
+ ("pinterest", [(2014, "2. Tăng trưởng", "Analytics cho doanh nghiệp: pipeline Hadoop MapReduce hằng ngày (khoảng 100 job, từng mất 19 giờ) ghi vào HBase gộp sẵn.", "pinterest-2014-analytics-pipeline")],
+  " Mốc sớm nhất trong wiki là năm 2014: pipeline analytics batch hằng ngày trên Hadoop ghi vào HBase đã gộp sẵn [[pinterest-2014-analytics-pipeline]]."),
+ ("riot-games", [(2021, "2. Tăng trưởng", "CI/CD của Legends of Runeterra: nhánh phân cấp, môi trường test theo nhánh, build plan theo hash, Iteration vs Merge Readiness; 50 dependency ≈ 60% tin cậy.", "riotgames-2021-runeterra-cicd")],
+  " Năm 2021, Riot kể pipeline build/test/deploy của Legends of Runeterra, nơi chi phí một build hỏng đẩy việc kiểm tra xuống từng nhánh [[riotgames-2021-runeterra-cicd]]."),
+ ("salesforce", [(2019, "2. Tăng trưởng", "Giám sát sản phẩm ghép từ microservice: khả dụng từ trên xuống, synthetic transaction cho ETL, outbound/inbound monitoring, cardinality cao để trong log.", "salesforce-2019-monitoring-microservices")],
+  " Năm 2019, một team Salesforce kể cách trả lời \"sản phẩm có dùng được không\" khi nó ghép từ nhiều microservice [[salesforce-2019-monitoring-microservices]]."),
+ ("tinder", [(2019, "3. Quy mô lớn", "Elasticsearch plugin nạp jar lúc chạy cho hàm relevance, phát hành qua canary và dark run; latency 500 → dưới 400 ms.", "tinder-2019-elasticsearch-plugins-phan-1"),
+             (2019, "3. Quy mô lớn", "Danh sách bỏ qua dạng RoaringBitmap thay terms query: latency giảm khoảng 80%, CPU giảm 35–50%.", "tinder-2019-elasticsearch-plugins-phan-2")],
+  " Cùng năm 2019, hệ gợi ý trên Elasticsearch được tối ưu bằng plugin nạp lúc chạy rồi bằng bitmap nén cho danh sách bỏ qua [[tinder-2019-elasticsearch-plugins-phan-1]] [[tinder-2019-elasticsearch-plugins-phan-2]]."),
+ ("trivago", [(2018, "4. Điều chỉnh", "Hạ tầng ảnh: data center → AWS (2018) → một phần GCP, rồi thiết kế lại trên GCP (2022–2024); đổi ảnh chính từ khoảng một ngày xuống vài giây.", "trivago-2024-image-migration-gcp")],
+  " Bài 2024 kể ba lần dời hạ tầng ảnh (2018 sang AWS, rồi GCP hai lần) và vì sao lần cuối phải thiết kế lại thay vì dời tiếp [[trivago-2024-image-migration-gcp]]."),
+ ("walmart", [(2018, "2. Tăng trưởng", "Dashboard còn hàng dạng lambda: Kafka → Spark Streaming → Cassandra, Spark batch 6 giờ → Parquet → Tableau.", "walmart-2018-item-availability-analytics")],
+  " Năm 2018, Walmart dựng nền tảng analytics còn hàng theo dạng lambda trên Kafka, Spark và Cassandra [[walmart-2018-item-availability-analytics]]."),
+]:
+    name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
+LABEL[("trivago", 2018, "trivago-2024-image-migration-gcp")] = "2018→2024"
+
 for slug, (name, story, rows) in C.items():
     p = W / "companies" / f"{slug}.md"
     srcs = sorted({r[3] for r in rows}); assert all(s in src for s in srcs), slug

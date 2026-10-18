@@ -31,6 +31,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[load-shedding-va-backpressure]]
 - [[migration-khong-downtime]]
 - [[monolith-va-microservices]]
+- [[pipeline-du-lieu-va-analytics]]
 - [[realtime-va-fan-out]]
 - [[su-co-va-postmortem]]
 - [[tu-dong-hoa-van-hanh]]

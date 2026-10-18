@@ -30,6 +30,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[ha-tang-tim-kiem]]
 - [[migration-khong-downtime]]
 - [[observability-va-monitoring]]
+- [[pipeline-du-lieu-va-analytics]]
 - [[scale-doc-truoc]]
 - [[sharding-va-tach-database]]
 - [[tu-dong-hoa-van-hanh]]

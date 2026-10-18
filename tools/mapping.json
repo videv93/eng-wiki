@@ -256,7 +256,8 @@
   "twitter-2022-exabyte-len-gcp": [
    "chi-phi-ha-tang",
    "nen-tang-noi-bo-cho-service",
-   "migration-khong-downtime"
+   "migration-khong-downtime",
+   "pipeline-du-lieu-va-analytics"
   ],
   "uber-2016-postgres-sang-mysql": [
    "chon-database-theo-workload",
@@ -446,7 +447,8 @@
    "deploy-va-release-an-toan"
   ],
   "meta-2026-migrate-data-ingestion": [
-   "migration-khong-downtime"
+   "migration-khong-downtime",
+   "pipeline-du-lieu-va-analytics"
   ],
   "monzo-2023-giam-tai-khi-spike": [
    "hot-partition-va-thundering-herd",
@@ -543,7 +545,8 @@
    "migration-khong-downtime",
    "chi-phi-ha-tang",
    "event-driven-va-message-queue",
-   "tu-dong-hoa-van-hanh"
+   "tu-dong-hoa-van-hanh",
+   "pipeline-du-lieu-va-analytics"
   ],
   "gocardless-2020-su-co-vault-tls": [
    "su-co-va-postmortem",
@@ -784,7 +787,8 @@
    "nen-tang-noi-bo-cho-service"
   ],
   "zillow-2016-streaming-data": [
-   "event-driven-va-message-queue"
+   "event-driven-va-message-queue",
+   "pipeline-du-lieu-va-analytics"
   ],
   "upstash-2026-redis-khi-mat-az": [
    "failover-va-replica",
@@ -1264,7 +1268,8 @@
   ],
   "linkedin-2019-data-pipeline-monitoring": [
    "observability-va-monitoring",
-   "tu-dong-hoa-van-hanh"
+   "tu-dong-hoa-van-hanh",
+   "pipeline-du-lieu-va-analytics"
   ],
   "achievers-2022-observability-phan-2": [
    "observability-va-monitoring",
@@ -1273,11 +1278,13 @@
   ],
   "grab-2026-data-lake-iceberg": [
    "migration-khong-downtime",
-   "chi-phi-ha-tang"
+   "chi-phi-ha-tang",
+   "pipeline-du-lieu-va-analytics"
   ],
   "notion-2026-spark-kubernetes-chi-phi": [
    "chi-phi-ha-tang",
-   "nen-tang-noi-bo-cho-service"
+   "nen-tang-noi-bo-cho-service",
+   "pipeline-du-lieu-va-analytics"
   ],
   "anthropic-2025-postmortem-ba-su-co": [
    "su-co-va-postmortem",
@@ -1337,11 +1344,72 @@
   "shopify-2022-airflow": [
    "hot-partition-va-thundering-herd",
    "nen-tang-noi-bo-cho-service",
-   "load-shedding-va-backpressure"
+   "load-shedding-va-backpressure",
+   "pipeline-du-lieu-va-analytics"
   ],
   "gitlab-2019-elasticsearch-phan-2": [
    "ha-tang-tim-kiem",
    "deploy-va-release-an-toan"
+  ],
+  "trivago-2024-image-migration-gcp": [
+   "migration-khong-downtime",
+   "pipeline-du-lieu-va-analytics"
+  ],
+  "tinder-2019-elasticsearch-plugins-phan-2": [
+   "ha-tang-tim-kiem",
+   "chi-phi-ha-tang"
+  ],
+  "instagram-2015-search-unicorn": [
+   "ha-tang-tim-kiem",
+   "event-driven-va-message-queue"
+  ],
+  "instacart-2023-item-availability-kien-truc": [
+   "cache-va-invalidation",
+   "pipeline-du-lieu-va-analytics"
+  ],
+  "allegro-2024-db-sang-data-warehouse": [
+   "pipeline-du-lieu-va-analytics",
+   "event-driven-va-message-queue"
+  ],
+  "alibaba-2018-polardb-tien-hoa": [
+   "failover-va-replica",
+   "chon-database-theo-workload",
+   "scale-doc-truoc"
+  ],
+  "mozilla-2021-mdn-autocomplete-search": [
+   "ha-tang-tim-kiem"
+  ],
+  "riotgames-2021-runeterra-cicd": [
+   "deploy-va-release-an-toan",
+   "nen-tang-noi-bo-cho-service"
+  ],
+  "pinterest-2014-analytics-pipeline": [
+   "pipeline-du-lieu-va-analytics",
+   "hot-partition-va-thundering-herd"
+  ],
+  "salesforce-2019-monitoring-microservices": [
+   "observability-va-monitoring",
+   "monolith-va-microservices"
+  ],
+  "instacart-2023-item-availability-ml": [
+   "pipeline-du-lieu-va-analytics",
+   "chi-phi-ha-tang"
+  ],
+  "grab-2026-data-mesh-dpi": [
+   "pipeline-du-lieu-va-analytics",
+   "tu-dong-hoa-van-hanh",
+   "xu-ly-su-co-va-on-call"
+  ],
+  "tinder-2019-elasticsearch-plugins-phan-1": [
+   "ha-tang-tim-kiem",
+   "deploy-va-release-an-toan"
+  ],
+  "github-2023-docs-search": [
+   "ha-tang-tim-kiem"
+  ],
+  "walmart-2018-item-availability-analytics": [
+   "pipeline-du-lieu-va-analytics",
+   "chon-database-theo-workload"
   ]
  },
  "url_slug": {
@@ -1441,7 +1509,7 @@
   "https://doordash.engineering/2023/10/19/how-doordash-standardized-and-improved-microservices-caching/": "doordash-2023-chuan-hoa-cache",
   "https://tech.ebayinc.com/engineering/grit-a-protocol-for-distributed-transactions-across-microservices/": "ebay-2019-grit-giao-dich-phan-tan",
   "https://tech.ebayinc.com/engineering/resiliency-and-disaster-recovery-with-kafka/": "ebay-2020-kafka-dr",
-  "https://tech.instacart.com/instacarts-item-availability-architecture-solving-for-scale-and-consistency-f5661acb20a6": "instacart-0000-item-availability",
+  "https://tech.instacart.com/instacarts-item-availability-architecture-solving-for-scale-and-consistency-f5661acb20a6": "instacart-2023-item-availability-kien-truc",
   "https://engineering.mercari.com/en/blog/entry/20210831-2019-06-07-155849/": "mercari-2019-giao-dich-thanh-toan",
   "https://openai.com/research/scaling-kubernetes-to-2500-nodes": "openai-2018-kubernetes-2500-node",
   "https://openai.com/research/scaling-kubernetes-to-7500-nodes": "openai-2021-kubernetes-7500-node",
@@ -1606,7 +1674,21 @@
   "https://engineering.fb.com/2013/03/06/core-infra/under-the-hood-building-out-the-infrastructure-for-graph-search/": "meta-2013-graph-search",
   "https://shopifyengineering.myshopify.com/blogs/engineering/lessons-learned-apache-airflow-scale": "shopify-2022-airflow",
   "https://vitess.io/blog/2015-10-06-cloud-native-mysql-sharding-with-vitess-and-kubernetes/": "vitess-2015-cloud-native-sharding",
-  "https://about.gitlab.com/blog/enabling-global-search-elasticsearch-gitlab-com/": "gitlab-2019-elasticsearch-phan-1"
+  "https://about.gitlab.com/blog/enabling-global-search-elasticsearch-gitlab-com/": "gitlab-2019-elasticsearch-phan-1",
+  "https://www.alibabacloud.com/blog/polardb-alibaba-clouds-relational-database-services-architecture_579134": "alibaba-2018-polardb-tien-hoa",
+  "https://blog.allegro.tech/2024/12/automating-periodic-data-transfer-from-operational-database-to-a-data-warehouse.html": "allegro-2024-db-sang-data-warehouse",
+  "https://github.blog/engineering/architecture-optimization/how-github-docs-new-search-works/": "github-2023-docs-search",
+  "https://engineering.grab.com/data-mesh-at-grab-part-three": "grab-2026-data-mesh-dpi",
+  "https://tech.instacart.com/how-instacart-modernized-the-prediction-of-real-time-availability-for-hundreds-of-millions-of-items-59b2a82c89fe": "instacart-2023-item-availability-ml",
+  "https://instagram-engineering.com/search-architecture-eeb34a936d3a": "instagram-2015-search-unicorn",
+  "https://hacks.mozilla.org/2021/08/mdns-autocomplete-search/": "mozilla-2021-mdn-autocomplete-search",
+  "https://medium.com/@Pinterest_Engineering/behind-the-pins-building-analytics-f7b508cdacab": "pinterest-2014-analytics-pipeline",
+  "https://technology.riotgames.com/news/legends-runeterra-cicd-pipeline": "riotgames-2021-runeterra-cicd",
+  "https://engineering.salesforce.com/implementation-of-a-monitoring-strategy-for-products-based-on-microservices-24ad24c4c3e5": "salesforce-2019-monitoring-microservices",
+  "https://medium.com/tinder-engineering/how-we-improved-our-performance-using-elasticsearch-plugins-part-1-b0850a7e5224": "tinder-2019-elasticsearch-plugins-phan-1",
+  "https://medium.com/tinder-engineering/how-we-improved-our-performance-using-elasticsearch-plugins-part-2-b051da2ee85b": "tinder-2019-elasticsearch-plugins-phan-2",
+  "https://tech.trivago.com/post/2024-05-14-image-migration-to-gcp": "trivago-2024-image-migration-gcp",
+  "https://medium.com/walmartlabs/how-we-build-a-robust-analytics-platform-using-spark-kafka-and-cassandra-lambda-architecture-70c2d1bc8981": "walmart-2018-item-availability-analytics"
  },
  "skipped": {
   "https://engineering.zalando.com/posts/2016/07/scaling-our-tech-organization-and-architecture.html": "chỉ là link video talk, không có nội dung",
@@ -1636,6 +1718,7 @@
   "https://www.instacart.com/company/how-its-made/how-instacarts-item-availability-evolved-over-the-pandemic/": "phần 1/3 (2023-07-10) về sản phẩm và ML (ngưỡng hiển thị, badge tồn kho), lệch chủ đề; phần 3 về kiến trúc hệ thống mới đáng ingest",
   "https://github.blog/engineering/architecture-optimization/from-latency-to-instant-modernizing-github-issues-navigation-performance/": "tối ưu hiệu năng phía client (IndexedDB, stale-while-revalidate trong trình duyệt, service worker), lệch sang client/frontend",
   "https://planetscale.com/blog/update-to-our-workflow-safe-migrations": "thông báo tính năng của nhà cung cấp (cho phép tắt safe migrations), không có câu chuyện hệ",
-  "https://planetscale.com/blog/declarative-schema-changes": "bài giới thiệu khái niệm declarative schema của nhà cung cấp, không có câu chuyện hệ"
+  "https://planetscale.com/blog/declarative-schema-changes": "bài giới thiệu khái niệm declarative schema của nhà cung cấp, không có câu chuyện hệ",
+  "https://slack.engineering/how-we-built-enterprise-search-to-be-secure-and-private/": "chủ yếu nguyên tắc security/privacy cho Slack AI; phần kiến trúc chỉ là một đoạn (federated qua API đối tác, không index), quá mỏng"
  }
 }

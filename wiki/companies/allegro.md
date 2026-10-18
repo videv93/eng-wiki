@@ -2,12 +2,12 @@
 type: "company"
 name: "Allegro"
 years: "2015–2024"
-sources: 4
+sources: 5
 ---
 # Allegro
 
 ## Mạch tiến hoá
-Allegro (Ba Lan) đi từ 3 developer với dữ liệu lưu trong file (1999) → scale bằng tự viết cache, connection pool, search engine bằng C trên Oracle (~2005) → framework tự chế trong cùng codebase (2008–2009, code mới vẫn gọi code cũ) → SOA "new platform" → microservices theo DDD trên JVM [[allegro-2015-tien-hoa-kien-truc]]. Song song ở tầng vật lý, Allegro tự vận hành data center: năm 2014–2015 họ dời khoảng 2.000 thiết bị và khoảng 250 service sang DC mới trong 6 tháng mà không gián đoạn, chi phí điện giảm 71% [[allegro-2016-chuyen-data-center-dc5]]. Năm 2023, một database Azure SQL 3 TB (phần lớn dữ liệu lịch sử) được export sang tầng archive và thu nhỏ, giảm chi phí gần 30 lần [[allegro-2023-3tb-xuong-100gb]]. Năm 2024, circuit breaker được dùng cho quyết định nghiệp vụ: tự ẩn phương thức thanh toán đang hỏng [[allegro-2024-circuit-breaker]].
+Allegro (Ba Lan) đi từ 3 developer với dữ liệu lưu trong file (1999) → scale bằng tự viết cache, connection pool, search engine bằng C trên Oracle (~2005) → framework tự chế trong cùng codebase (2008–2009, code mới vẫn gọi code cũ) → SOA "new platform" → microservices theo DDD trên JVM [[allegro-2015-tien-hoa-kien-truc]]. Song song ở tầng vật lý, Allegro tự vận hành data center: năm 2014–2015 họ dời khoảng 2.000 thiết bị và khoảng 250 service sang DC mới trong 6 tháng mà không gián đoạn, chi phí điện giảm 71% [[allegro-2016-chuyen-data-center-dc5]]. Năm 2023, một database Azure SQL 3 TB (phần lớn dữ liệu lịch sử) được export sang tầng archive và thu nhỏ, giảm chi phí gần 30 lần [[allegro-2023-3tb-xuong-100gb]]. Năm 2024, circuit breaker được dùng cho quyết định nghiệp vụ: tự ẩn phương thức thanh toán đang hỏng [[allegro-2024-circuit-breaker]]. Cuối 2024, Allegro kể cách đưa dữ liệu chỉ thêm từ Postgres sang BigQuery bằng batch có đối chiếu thay vì CDC, vì yêu cầu không được mất dòng nào [[allegro-2024-db-sang-data-warehouse]].
 
 ## Timeline
 Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
@@ -21,12 +21,15 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 | 2015 | 4. Điều chỉnh | Microservices theo DDD, chuyển PHP sang Java, event bus, frontend riêng cho mỗi context. | [[allegro-2015-tien-hoa-kien-truc]] |
 | 2023 | 4. Điều chỉnh | Database Azure SQL 3 TB: export ra archive, shrink, rebuild index; chi phí từ gần €3.000 xuống khoảng €125/tháng. | [[allegro-2023-3tb-xuong-100gb]] |
 | 2024 | 3. Quy mô lớn | Circuit breaker theo phương thức thanh toán, nuôi bằng event, tự ẩn phương thức hỏng. | [[allegro-2024-circuit-breaker]] |
+| 2024 | 2. Tăng trưởng | Copy Postgres → BigQuery bằng batch theo khoảng thời gian, load idempotent qua bảng tạm, đối chiếu số dòng; bỏ outbox + Debezium. | [[allegro-2024-db-sang-data-warehouse]] |
 
 ## Concept liên quan
 - [[chi-phi-ha-tang]]
 - [[doi-ngon-ngu-va-runtime]]
+- [[event-driven-va-message-queue]]
 - [[load-shedding-va-backpressure]]
 - [[migration-khong-downtime]]
 - [[monolith-va-microservices]]
 - [[nen-tang-noi-bo-cho-service]]
+- [[pipeline-du-lieu-va-analytics]]
 - [[tu-dong-hoa-van-hanh]]

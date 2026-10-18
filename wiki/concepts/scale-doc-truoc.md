@@ -1,7 +1,7 @@
 ---
 type: concept
 name: Scale dọc trước khi scale ngang
-sources: [instagram-2011-what-powers-instagram, whatsapp-2012-2-trieu-ket-noi, stackoverflow-2016-architecture, instagram-2017-tat-python-gc, github-2021-partitioning-mysql, figma-2023-db-growing-pains, instagram-2013-postgres-5-meo, shopify-2018-pods, figma-2019-ha-tang-tong-quan, dropbox-2022-magic-pocket-bo-ssd-cache, meta-2025-tien-hoa-ha-tang, openai-2018-kubernetes-2500-node, booking-2014-crash-safe-replication, wix-2020-6-event-driven-patterns-phan-1, upstash-2026-redis-khi-mat-az, gojek-2022-geo-search-10x, triggerdev-2026-su-co-runs-list, canva-2026-session-revocations, github-2026-git-cho-agent]
+sources: [instagram-2011-what-powers-instagram, whatsapp-2012-2-trieu-ket-noi, stackoverflow-2016-architecture, instagram-2017-tat-python-gc, github-2021-partitioning-mysql, figma-2023-db-growing-pains, instagram-2013-postgres-5-meo, shopify-2018-pods, figma-2019-ha-tang-tong-quan, dropbox-2022-magic-pocket-bo-ssd-cache, meta-2025-tien-hoa-ha-tang, openai-2018-kubernetes-2500-node, booking-2014-crash-safe-replication, wix-2020-6-event-driven-patterns-phan-1, upstash-2026-redis-khi-mat-az, gojek-2022-geo-search-10x, triggerdev-2026-su-co-runs-list, canva-2026-session-revocations, github-2026-git-cho-agent, alibaba-2018-polardb-tien-hoa]
 ---
 # Scale dọc trước khi scale ngang
 
@@ -19,6 +19,7 @@ Thêm máy (scale ngang) kéo theo độ phức tạp phân tán. Bắt mỗi m�
 - **2016 · Stack Overflow:** 209 triệu request/ngày, trang câu hỏi trung bình 22,7ms; *thực tế* chỉ cần 1 web server. So với 2013: thêm 61 triệu request/ngày mà tổng thời gian xử lý giảm (757 → 447 giờ) nhờ phần cứng mới và tối ưu code. Redis ~160 tỷ op/tháng dưới 2% CPU. [[stackoverflow-2016-architecture]]
 - **2017 · Instagram:** tắt GC của CPython (`gc.set_threshold(0)` + `os._exit` khi thoát) giúp tiết kiệm 8GB RAM mỗi máy và ~10% capacity toàn cầu, không phải viết lại. [[instagram-2017-tat-python-gc]]
 - **2018 · OpenAI:** scale một cụm Kubernetes là chuỗi nút cổ chai lần lượt lộ ra: khoảng 500 node thì etcd chậm vì ổ mạng (chuyển sang SSD cục bộ: 2 ms → 200 µs), khoảng 1.000 node thì agent giám sát quá tải API server, rồi etcd chạm giới hạn 2 GB, KubeDNS dồn một máy, ARP cache đầy. [[openai-2018-kubernetes-2500-node]]
+- **2018 · Alibaba:** với storage dùng chung, thêm read node **không cần copy toàn bộ dữ liệu**, chỉ đồng bộ metadata redo log; khác read replica binlog phải nhân bản cả dữ liệu và trễ theo replication đơn luồng (theo Alibaba). [[alibaba-2018-polardb-tien-hoa]]
 - **2019 · Figma:** "điều khiến người ta sốc nhất": cả Figma chạy trên **một DB instance**, máy mạnh nhất của AWS, theo nguyên tắc KISS. Họ đã thấy sắp chạm trần. [[figma-2019-ha-tang-tong-quan]]
 - **2020 · Figma:** một RDS Postgres lên máy lớn nhất (r5.12xlarge → r5.24xlarge), mua thêm ~1 năm, rồi mới tách. Theo Figma: nếu DB bão hoà hoàn toàn thì sản phẩm ngừng. [[figma-2023-db-growing-pains]]
 - **2020 · Wix:** service MetaSite bị đọc hơn 1 triệu request/phút: stream dữ liệu lên Kafka, dựng **materialized view** riêng cho một nhu cầu (Installed Apps) trong service chỉ-đọc, scale bằng replica ở nhiều data center. [[wix-2020-6-event-driven-patterns-phan-1]]
