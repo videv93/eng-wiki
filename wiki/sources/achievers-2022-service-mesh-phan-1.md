@@ -17,7 +17,7 @@ read_via: browser
 
 **[[achievers]] · 2022 · 3. Quy mô lớn · Độ khó: Trung bình** — [bài gốc](https://achievers.engineering/scaling-production-globally-service-mesh-face-lift-part-1-30ad6d393d04)
 
-> Site chặn crawler; wiki đọc toàn văn qua trình duyệt, ghi chú bằng lời của wiki. Phần 1 (phần 2 về observability chưa ingest).
+> Site chặn crawler; wiki đọc toàn văn qua trình duyệt, ghi chú bằng lời của wiki. Phần 1; phần 2 (observability, SLO, canary): [[achievers-2022-observability-phan-2]].
 
 ## Bối cảnh
 - Achievers tăng nhanh trong hai năm, mở rộng microservice sang nhiều region trên GKE với yêu cầu **data residency** chặt. Các cụm Kubernetes đã có nhưng **không có failover giữa region**; theo team SRE, mất một cụm hay một service trong region dễ xảy ra hơn mất toàn bộ GCP.

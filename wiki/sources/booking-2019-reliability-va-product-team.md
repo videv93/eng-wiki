@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "3. Vận hành & độ tin cậy"
 url: "https://medium.com/booking-com-infrastructure/how-reliability-and-product-teams-collaborate-at-booking-com-f6c317cc0aeb"
 tags: "SRE, Ownership, Reliability Collaboration Model, Support level, Pager, Criticality, Tổ chức"
-concepts: ["xu-ly-su-co-va-on-call", "nen-tang-noi-bo-cho-service"]
+concepts: ["xu-ly-su-co-va-on-call", "nen-tang-noi-bo-cho-service", "mo-hinh-to-chuc-sre"]
 fulltext: false
 read_via: browser
 ---
@@ -42,6 +42,7 @@ read_via: browser
 - Mặc định tự chủ + công cụ, tài liệu, đào tạo từ nhóm nền tảng ([[nen-tang-noi-bo-cho-service]]).
 
 ## Liên quan
+- [[mo-hinh-to-chuc-sre]]
 - [[booking-2017-incidents-day-after]] (hai năm trước: quy trình sự cố) · [[booking-2014-crash-safe-replication]]
 - [[netflix-2020-centralized-sre]] · [[mercari-2022-embedded-sre]] · [[monzo-2022-scaling-on-call]]
 - [[xu-ly-su-co-va-on-call]] · [[nen-tang-noi-bo-cho-service]]

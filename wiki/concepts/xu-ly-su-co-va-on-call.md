@@ -67,7 +67,7 @@ Trang này nói về **quy trình, vai trò, công cụ và tổ chức trực**
 ## Câu hỏi mở
 - Các nguồn đều tự đánh giá quy trình của mình (khảo sát nội bộ, giờ tiết kiệm ước tính); chưa có số liệu kiểu MTTA/MTTR trước và sau thay đổi. Meta 2025 (DrP) là nguồn đầu tiên nêu mức giảm MTTR (20–80%), nhưng cho công cụ chẩn đoán tự động chứ không cho thay đổi quy trình trực, và vẫn là tự đo ([[meta-2025-drp-root-cause]]).
 - Khi nào nên chuyển từ nhóm trực chung sang trực theo team? Monzo đổi ở khoảng 100–150 engineer; chưa có nguồn thứ hai nêu ngưỡng theo số người. Booking 2019 trả lời theo hướng khác: không có ngưỡng chung, mà chọn **theo từng hệ**, dựa trên độ quan trọng kinh doanh (mức hỗ trợ 1–3). Netflix 2020 kết hợp cả hai: team tự trực service, nhóm trung tâm trực KPI kinh doanh.
-- Ba mô hình SRE (trung tâm ở Netflix, nhúng ở Mercari, theo mức ở Booking) đều do chính công ty tự mô tả; chưa có nguồn so sánh kết quả giữa các mô hình.
+- Ba mô hình SRE (trung tâm ở Netflix, nhúng ở Mercari, theo mức ở Booking) đều do chính công ty tự mô tả; chưa có nguồn so sánh kết quả giữa các mô hình. Phần này đã tách thành [[mo-hinh-to-chuc-sre]].
 - Bot ChatOps là phụ thuộc trong lúc sự cố: nếu Slack hoặc chính bot hỏng thì sao? Các nguồn không nói về đường dự phòng.
 - Liên hệ: [[su-co-va-postmortem]] (nội dung từng sự cố, postmortem), [[tu-dong-hoa-van-hanh]] (tự động khai báo, ChatOps), [[nen-tang-noi-bo-cho-service]] (nền tảng monitoring và định tuyến alert cho team), [[deploy-va-release-an-toan]] (khoá deploy, rollback trong sự cố).
-- Liên hệ: [[observability-va-monitoring]] (hạ tầng alert, giám sát từ bên ngoài, chẩn đoán tự động khi alert bắn).
+- Liên hệ: [[observability-va-monitoring]] (hạ tầng alert, giám sát từ bên ngoài, chẩn đoán tự động khi alert bắn), [[mo-hinh-to-chuc-sre]] (đội reliability đứng ở đâu trong tổ chức, cách nhân rộng thực hành SRE).

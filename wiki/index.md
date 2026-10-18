@@ -17,6 +17,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - [[hot-partition-va-thundering-herd]]: Hot partition và thundering herd
 - [[load-shedding-va-backpressure]]: Load shedding, rate limit và backpressure
 - [[migration-khong-downtime]]: Migration không downtime
+- [[mo-hinh-to-chuc-sre]]: Mô hình tổ chức SRE
 - [[monolith-va-microservices]]: Monolith và microservices: đi và quay lại
 - [[nen-tang-noi-bo-cho-service]]: Nền tảng nội bộ cho service (đường ray chung)
 - [[observability-va-monitoring]]: Observability và monitoring
@@ -29,16 +30,18 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - [[xu-ly-su-co-va-on-call]]: Xử lý sự cố và on-call
 
 ## Companies
-- [[achievers]]: Achievers (2022–2022, 1 nguồn)
+- [[achievers]]: Achievers (2022–2022, 2 nguồn)
 - [[airbnb]]: Airbnb (2020–2026, 5 nguồn)
 - [[algolia]]: Algolia (2015–2015, 1 nguồn)
 - [[alibaba]]: Alibaba (2019–2026, 6 nguồn)
 - [[allegro]]: Allegro (2015–2024, 4 nguồn)
+- [[amazon]]: Amazon (2014–2014, 1 nguồn)
+- [[anthropic]]: Anthropic (2025–2025, 1 nguồn)
 - [[atlassian]]: Atlassian (2019–2026, 5 nguồn)
 - [[booking]]: Booking.com (2014–2019, 3 nguồn)
 - [[canva]]: Canva (2024–2026, 3 nguồn)
 - [[capitalone]]: CapitalOne (2020–2021, 2 nguồn)
-- [[clickhouse]]: ClickHouse (2026–2026, 1 nguồn)
+- [[clickhouse]]: ClickHouse (2025–2026, 2 nguồn)
 - [[cloudflare]]: Cloudflare (2024–2026, 5 nguồn)
 - [[cockroach-labs]]: Cockroach Labs (2026–2026, 1 nguồn)
 - [[coinbase]]: Coinbase (2026–2026, 3 nguồn)
@@ -48,10 +51,10 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - [[doximity]]: Doximity (2022–2022, 1 nguồn)
 - [[dream11]]: Dream11 (2021–2022, 2 nguồn)
 - [[dropbox]]: Dropbox (2016–2023, 5 nguồn)
-- [[ebay]]: eBay (2019–2020, 2 nguồn)
+- [[ebay]]: eBay (2019–2026, 3 nguồn)
 - [[eleme]]: Ele.me (2020–2020, 6 nguồn)
 - [[etsy]]: Etsy (2024–2026, 2 nguồn)
-- [[expedia]]: Expedia (2018–2020, 2 nguồn)
+- [[expedia]]: Expedia (2016–2020, 3 nguồn)
 - [[fastly]]: Fastly (2026–2026, 1 nguồn)
 - [[figma]]: Figma (2017–2024, 4 nguồn)
 - [[flyio]]: Fly.io (2022–2022, 1 nguồn)
@@ -61,26 +64,26 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - [[gojek]]: Gojek (2020–2022, 2 nguồn)
 - [[goldman-sachs]]: Goldman Sachs (2021–2021, 1 nguồn)
 - [[google]]: Google (2020–2021, 2 nguồn)
-- [[grab]]: Grab (2016–2025, 7 nguồn)
+- [[grab]]: Grab (2016–2026, 8 nguồn)
 - [[grammarly]]: Grammarly (2021–2023, 2 nguồn)
 - [[inngest]]: Inngest (2023–2026, 5 nguồn)
 - [[instacart]]: Instacart (2020–2020, 1 nguồn)
 - [[instagram]]: Instagram (2011–2017, 5 nguồn)
 - [[line]]: LINE (LY Corp) (2026–2026, 2 nguồn)
-- [[linkedin]]: LinkedIn (2017–2018, 3 nguồn)
+- [[linkedin]]: LinkedIn (2017–2019, 4 nguồn)
 - [[medium]]: Medium (2015–2020, 3 nguồn)
-- [[mercari]]: Mercari (2019–2022, 2 nguồn)
-- [[meta]]: Meta (2014–2026, 4 nguồn)
+- [[mercari]]: Mercari (2019–2022, 3 nguồn)
+- [[meta]]: Meta (2014–2026, 5 nguồn)
 - [[miro]]: Miro (2020–2020, 1 nguồn)
 - [[monzo]]: Monzo (2020–2024, 6 nguồn)
 - [[mozilla]]: Mozilla (2019–2022, 2 nguồn)
 - [[neon]]: Neon (2024–2026, 3 nguồn)
 - [[netflix]]: Netflix (2011–2020, 4 nguồn)
-- [[notion]]: Notion (2021–2026, 3 nguồn)
+- [[notion]]: Notion (2021–2026, 4 nguồn)
 - [[openai]]: OpenAI (2018–2023, 3 nguồn)
 - [[paypal]]: PayPal (2021–2021, 1 nguồn)
 - [[pinterest]]: Pinterest (2018–2021, 3 nguồn)
-- [[planetscale]]: PlanetScale (2025–2026, 4 nguồn)
+- [[planetscale]]: PlanetScale (2025–2026, 5 nguồn)
 - [[quora]]: Quora (2013–2021, 4 nguồn)
 - [[railway]]: Railway (2022–2026, 4 nguồn)
 - [[reddit]]: Reddit (2020–2020, 1 nguồn)
@@ -90,7 +93,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - [[salesforce]]: Salesforce (2017–2026, 2 nguồn)
 - [[segment]]: Segment (2017–2018, 3 nguồn)
 - [[shopify]]: Shopify (2018–2026, 5 nguồn)
-- [[slack]]: Slack (2016–2020, 3 nguồn)
+- [[slack]]: Slack (2016–2023, 4 nguồn)
 - [[soundcloud]]: SoundCloud (2014–2021, 6 nguồn)
 - [[spotify]]: Spotify (2021–2021, 1 nguồn)
 - [[stack-overflow]]: Stack Overflow (2009–2023, 3 nguồn)
@@ -98,7 +101,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - [[tigerbeetle]]: TigerBeetle (2026–2026, 1 nguồn)
 - [[tinder]]: Tinder (2019–2022, 4 nguồn)
 - [[triggerdev]]: Trigger.dev (2024–2026, 4 nguồn)
-- [[trivago]]: trivago (2018–2026, 3 nguồn)
+- [[trivago]]: trivago (2018–2026, 4 nguồn)
 - [[twilio]]: Twilio (2011–2017, 3 nguồn)
 - [[twitter]]: Twitter (2010–2023, 6 nguồn)
 - [[uber]]: Uber (2015–2026, 9 nguồn)
@@ -127,6 +130,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2013 · [[instagram-2013-postgres-5-meo]]: Handling Growth with Postgres: 5 Tips From Instagram
 - 2013 · [[quora-2013-distributed-cron]]: Quora's Distributed Cron Architecture
 - 2013 · [[twitter-2013-tweets-per-second]]: New Tweets per second record, and how!
+- 2014 · [[amazon-2014-apollo-deployment]]: The Story of Apollo – Amazon's Deployment Engine
 - 2014 · [[booking-2014-crash-safe-replication]]: Better Crash-safe replication for MySQL
 - 2014 · [[meta-2014-mysql-gtid]]: Lessons from Deploying MySQL GTID at Scale
 - 2014 · [[soundcloud-2014-roshi]]: Roshi: a CRDT system for timestamped events
@@ -143,6 +147,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2015 · [[yahoo-2015-bookkeeper]]: BookKeeper: Yahoo's Distributed Log Storage
 - 2016 · [[allegro-2016-chuyen-data-center-dc5]]: The great adventure of migrating Allegro infrastructure to new Data Center - DC5
 - 2016 · [[dropbox-2016-magic-pocket]]: Scaling to exabytes and beyond (Magic Pocket)
+- 2016 · [[expedia-2016-aws-data-pipeline]]: AWS Lessons Learned for Data Processing Pipelines
 - 2016 · [[grab-2016-rails-sang-go]]: This Rocket Ain't Stopping - Achieving Zero Downtime for Rails to Golang API Migration
 - 2016 · [[netflix-2016-cloud-migration]]: Completing the Netflix Cloud Migration
 - 2016 · [[quora-2016-chiu-tham-hoa]]: Ensuring Quora's Resilience to Disaster
@@ -195,6 +200,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2019 · [[gitlab-2019-tyranny-of-the-clock]]: 6 Lessons we learned when debugging a scaling problem on GitLab.com
 - 2019 · [[grab-2019-bulkhead-fallback]]: Designing Resilient Systems Beyond Retries (Part 2): Bulkheading, Load Balancing, and Fallbacks
 - 2019 · [[hotstar-2019-traffic-song-than]]: Scaling for Tsunami traffic
+- 2019 · [[linkedin-2019-data-pipeline-monitoring]]: An inside look at LinkedIn's data pipeline monitoring system
 - 2019 · [[mercari-2019-giao-dich-thanh-toan]]: Payment Transaction Management in Microservices
 - 2019 · [[mozilla-2019-su-co-add-ons-chung-chi]]: Add-Ons Outage Post-Mortem Result
 - 2019 · [[shopify-2019-modular-monolith]]: Deconstructing the Monolith: Designing Software that Maximizes Developer Productivity
@@ -241,6 +247,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2021 · [[goldmansachs-2021-multi-region-rds-aurora]]: Building Multi-Region Resiliency with Amazon RDS and Amazon Aurora
 - 2021 · [[google-2021-microservice-dependency]]: Pitfalls and Patterns in Microservice Dependency Management
 - 2021 · [[grammarly-2021-aws-nhieu-region]]: Scaling AWS Infrastructure to Support Multiple Regions
+- 2021 · [[meta-2021-pcie-faults]]: How Facebook deals with PCIe faults to keep our data centers running reliably
 - 2021 · [[notion-2021-shard-postgres]]: Herding elephants: Lessons learned from sharding Postgres at Notion
 - 2021 · [[openai-2021-kubernetes-7500-node]]: Scaling Kubernetes to 7,500 nodes
 - 2021 · [[paypal-2021-incident-process]]: Triggered: Incident #1234 (incident process needs fixing)
@@ -250,12 +257,14 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2021 · [[soundcloud-2021-domain-gateway]]: Service Architecture at SoundCloud — Part 3: Domain Gateways
 - 2021 · [[soundcloud-2021-value-added-services]]: Service Architecture at SoundCloud — Part 2: Value-Added Services
 - 2021 · [[spotify-2021-kubernetes-cho-developer]]: Designing a Better Kubernetes Experience for Developers
+- 2021 · [[trivago-2021-postmortem-xoa-user-github]]: Postmortem: Removing all users from github.com/trivago
 - 2021 · [[wix-2021-3-cach-migrate-db]]: Wix Inbox Journey: 3 Approaches for Zero Downtime Database Migration
 - 2021 · [[yelp-2021-failover-strategy]]: The process: Implementing Yelp's failover strategy
 - 2021 · [[yelp-2021-kafka-on-paasta-phan-1]]: Kafka on PaaSTA: Running Kafka on Kubernetes at Yelp (Part 1 - Architecture)
 - 2021 · [[zalando-2021-parallel-run]]: Parallel Run Pattern - A Migration Technique in Microservices Architecture
 - 2021 · [[zerodha-2021-scale-bang-le-thuong]]: Scaling with common sense #2: Being future ready
 - 2021 · [[zerodha-2021-working-with-postgresql]]: Working with PostgreSQL
+- 2022 · [[achievers-2022-observability-phan-2]]: Scaling Production Globally: Solving observability problems for developers (Part-2)
 - 2022 · [[achievers-2022-service-mesh-phan-1]]: Scaling Production Globally — The service mesh facelift (Part-1)
 - 2022 · [[airbnb-2022-incident-management-slack]]: Automated Incident Management Through Slack
 - 2022 · [[doximity-2022-ruby-kafka]]: Taking our Ruby & Kafka stack to the next level
@@ -265,6 +274,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2022 · [[gojek-2022-geo-search-10x]]: Scaling Our Geo-Search Service For 10x Load
 - 2022 · [[grab-2022-orders-oltp-olap]]: How we store and process millions of orders daily
 - 2022 · [[mercari-2022-embedded-sre]]: What it's like to work as an embedded microservices SRE
+- 2022 · [[mercari-2022-gioi-thieu-embedded-sre]]: Embedded SRE at Mercari
 - 2022 · [[monzo-2022-argo-rollouts]]: Argo Rollouts at scale: Bringing Automated Rollbacks to 2,100+ services at Monzo
 - 2022 · [[monzo-2022-deploy-100-lan-ngay]]: How we deploy to production over 100 times a day
 - 2022 · [[monzo-2022-scaling-on-call]]: Scaling our on-call process
@@ -287,6 +297,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2023 · [[monzo-2023-giam-tai-khi-spike]]: Protecting our platform from spikes in usage by reducing load from the Monzo app
 - 2023 · [[openai-2023-su-co-chatgpt-20-3]]: March 20 ChatGPT outage: Here's what happened
 - 2023 · [[railway-2023-horizontal-scaling]]: So You Think You Can Scale?
+- 2023 · [[slack-2023-migrate-imdsv2]]: Our Journey Migrating to AWS IMDSv2
 - 2023 · [[stackoverflow-2023-teams-len-azure]]: Journey to the cloud part I: Migrating Stack Overflow Teams to Azure
 - 2023 · [[twitter-2023-cluster-operator-hadoop]]: The data platform cluster operator service for Hadoop cluster management
 - 2023 · [[twitter-2023-constraint-management]]: Constraint Management for cluster operation safety and reliability at Twitter
@@ -307,6 +318,8 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2024 · [[zig-2024-aws-sang-tu-host]]: Migrating from AWS to Self-Hosting
 - 2025 · [[airbnb-2025-du-lieu-da-san-pham]]: Scaling beyond one: How Airbnb evolved its data architecture for a multi-product world
 - 2025 · [[alibaba-2025-polardb-smooth-switchover]]: Technical Secrets of PolarDB: High Availability - Smooth Switchover
+- 2025 · [[anthropic-2025-postmortem-ba-su-co]]: A postmortem of three recent issues
+- 2025 · [[clickhouse-2025-observability-100pb]]: Scaling our Observability platform beyond 100 Petabytes by embracing wide events and replacing OTel
 - 2025 · [[cloudflare-2025-outage-dashboard-api]]: A deep dive into Cloudflare's September 12, 2025 dashboard and API outage
 - 2025 · [[cloudflare-2025-workers-kv-thiet-ke-lai]]: Redesigning Workers KV for increased availability and faster performance
 - 2025 · [[grab-2025-counter-service-rust]]: Counter Service: How we rewrote it in Rust
@@ -342,9 +355,11 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2026 · [[coinbase-2026-postmortem-thang-7]]: A postmortem of our July 14, 2026 incident
 - 2026 · [[coinbase-2026-temporal-cloud]]: Migrating 300+ namespaces from self-hosted Temporal to Temporal Cloud
 - 2026 · [[discord-2026-voice-outage]]: You've Got (Too Much) Mail: Behind the Scenes of the 3/25/26 Voice Outage
+- 2026 · [[ebay-2026-minerva-observability]]: Inside Minerva: building scalable observability for eBay's monetization platform
 - 2026 · [[etsy-2026-sharding-sang-vitess]]: Migrating Etsy's database sharding to Vitess
 - 2026 · [[fastly-2026-gini-edge-capacity]]: Using the Gini Coefficient to Plan Edge Capacity
 - 2026 · [[github-2026-search-ha-ghes]]: How we rebuilt the search architecture for high availability in GitHub Enterprise Server
+- 2026 · [[grab-2026-data-lake-iceberg]]: Scaling Grab's Data Lake: Our journey to Apache Iceberg adoption
 - 2026 · [[inngest-2026-foundationdb-phan-1]]: Our Migration to FoundationDB, Part 1
 - 2026 · [[inngest-2026-migrate-foundationdb]]: Attack of the Shards: Our Migration to FoundationDB, Part 2
 - 2026 · [[inngest-2026-su-co-thang-9]]: Incident report for September 18, 2026: When Deletion Cascades Exhausted Our Database Connections
@@ -354,7 +369,9 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2026 · [[neon-2026-cai-thien-do-tin-cay]]: How we systematically improved our reliability
 - 2026 · [[notion-2026-dlq-explorer]]: Building observability into Notion's dead-letter queue
 - 2026 · [[notion-2026-multi-region-data]]: Enabling Multi-Region Data Systems at Notion
+- 2026 · [[notion-2026-spark-kubernetes-chi-phi]]: Balancing cost and reliability for Spark on Kubernetes
 - 2026 · [[planetscale-2026-lich-su-shard-postgres]]: The history of Postgres sharding
+- 2026 · [[planetscale-2026-postgres-backups]]: Postgres backups under the hood
 - 2026 · [[planetscale-2026-traffic-control]]: Behind the scenes: How Database Traffic Control works
 - 2026 · [[railway-2026-su-co-cache-du-lieu-user]]: Incident Report: March 30th, 2026 — Authenticated user data cached
 - 2026 · [[railway-2026-su-co-us-east]]: Incident Report: July 2, 2026 — US East Services Outage

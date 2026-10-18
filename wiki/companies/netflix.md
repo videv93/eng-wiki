@@ -27,6 +27,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[do-tin-cay-va-multi-region]]
 - [[load-shedding-va-backpressure]]
 - [[migration-khong-downtime]]
+- [[mo-hinh-to-chuc-sre]]
 - [[monolith-va-microservices]]
 - [[nen-tang-noi-bo-cho-service]]
 - [[su-co-va-postmortem]]

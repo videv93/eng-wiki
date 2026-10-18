@@ -648,6 +648,41 @@ for k, add, story in [
 ]:
     name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
 
+# Đợt 15 (2026-10-18)
+C.update({
+"amazon": ("Amazon", """Hiện mới có một nguồn, về deploy: khi chuyển sang service-oriented architecture với các team nhỏ tự chủ, deploy thành nút cổ chai, và Amazon dựng Apollo làm dịch vụ deploy dùng chung cho cả fleet nhiều data center (rolling update, chia đều theo data center, tự dừng khi số máy lỗi vượt ngưỡng). Theo bài của Werner Vogels năm 2014, Apollo chạy 50 triệu lần deploy trong 12 tháng, hơn một lần mỗi giây [[amazon-2014-apollo-deployment]].""", [
+ (2014, "3. Quy mô lớn", "Apollo: dịch vụ deploy chung sau khi chuyển sang SOA; rolling update, ngưỡng tự dừng, 50 triệu deploy/12 tháng (năm Apollo ra đời không nêu).", "amazon-2014-apollo-deployment")]),
+"anthropic": ("Anthropic", """Nguồn duy nhất của Anthropic trong wiki là một postmortem về hạ tầng phục vụ model: tháng 8–9/2025, ba lỗi hạ tầng độc lập (định tuyến sai pool context, cấu hình sai trên TPU, lỗi compiler XLA bị một workaround cũ che) cùng làm giảm chất lượng câu trả lời; một thay đổi load balancing thường lệ khuếch đại lỗi định tuyến từ 0,8% lên 16% request. Theo Anthropic, phát hiện chậm vì eval không bắt được và triệu chứng khác nhau theo nền tảng [[anthropic-2025-postmortem-ba-su-co]].""", [
+ (2025, "3. Quy mô lớn", "Postmortem ba lỗi hạ tầng (8–9/2025): routing sticky sai pool, cấu hình TPU, lỗi XLA approximate top-k; thêm eval chất lượng liên tục trên production.", "anthropic-2025-postmortem-ba-su-co")]),
+})
+for k, add, story in [
+ ("achievers", [(2022, "3. Quy mô lớn", "Observability cho developer: dashboard và alert mặc định theo golden signals, chỉ gửi metric chọn lọc lên New Relic, SLO với product owner, canary tự rollback.", "achievers-2022-observability-phan-2")],
+  " Phần 2 của series (2022) kể bước tiếp theo khi engineer bắt đầu tự sở hữu service: SRE sinh sẵn dashboard và alert mặc định từ metric Istio, đặt SLO cùng product owner và dùng cùng metric cho canary tự rollback [[achievers-2022-observability-phan-2]]."),
+ ("clickhouse", [(2025, "3. Quy mô lớn", "LogHouse lên 100 PB: thay OpenTelemetry bằng SysEx (pull system tables, chép byte nguyên bản) cho nguồn lớn nhất; wide event (bài nhà cung cấp).", "clickhouse-2025-observability-100pb")],
+  " Một năm trước đó (2025), ClickHouse kể về hệ log nội bộ LogHouse của chính họ: lên hơn 100 PB, nguồn lớn nhất chuyển từ OpenTelemetry sang một scraper riêng, theo ClickHouse xử lý gấp 20 lần sự kiện với dưới 10% CPU [[clickhouse-2025-observability-100pb]]."),
+ ("ebay", [(2026, "3. Quy mô lớn", "Minerva: giám sát hệ tính phí theo chỉ số kinh doanh; hàng đợi cục bộ có giới hạn, enrich bất đồng bộ, ClickHouse, alert theo phân đoạn.", "ebay-2026-minerva-observability")],
+  " Năm 2026, team Monetization dựng Minerva để giám sát hệ tính phí theo chỉ số kinh doanh mà không thêm độ trễ hay rủi ro vào đường thu tiền [[ebay-2026-minerva-observability]]."),
+ ("expedia", [(2016, "2. Tăng trưởng", "Pipeline xử lý ảnh lên AWS: SQS visibility timeout gây xử lý trùng, S3 không có thư mục thật, rời DynamoDB sang Aurora vì tải đột biến.", "expedia-2016-aws-data-pipeline")],
+  " Sớm hơn cả hai, năm 2016 team Media Services kể bài học sau một năm đưa pipeline xử lý ảnh lên AWS, trong đó có việc rời DynamoDB sang Aurora vì tải đột biến, chiều ngược lại với câu chuyện 2018 [[expedia-2016-aws-data-pipeline]]."),
+ ("linkedin", [(2019, "3. Quy mô lớn", "Giám sát pipeline ingest Hadoop: sự kiện Gobblin, lag/loss/availability theo dataset, tương quan alert và auto-remediation bằng Nurse.", "linkedin-2019-data-pipeline-monitoring")],
+  " Ở phía dữ liệu, năm 2019 LinkedIn chuyển giám sát pipeline ingest vào Hadoop từ trạng thái pass/fail của job sang lag, độ đầy đủ và độ sẵn sàng theo dataset, kèm tự khắc phục [[linkedin-2019-data-pipeline-monitoring]]."),
+ ("meta", [(2021, "3. Quy mô lớn", "Phát hiện và khắc phục tự động lỗi PCIe trên hàng triệu linh kiện: ngưỡng theo nền tảng, khắc phục theo bậc, rate limit.", "meta-2021-pcie-faults")],
+  " Ở tầng phần cứng, năm 2021 Meta mô tả cách tự phát hiện và khắc phục lỗi PCIe trên hàng triệu linh kiện, với rate limit để automation không rút máy hàng loạt [[meta-2021-pcie-faults]]."),
+ ("notion", [(2026, "3. Quy mô lớn", "Spark từ EMR trên EC2 cố định sang EMR on EKS, Karpenter, bin packing; Spot Balancer giữ tỉ lệ spot theo job, chi phí giảm 60–90% (theo Notion).", "notion-2026-spark-kubernetes-chi-phi")],
+  " Cũng năm 2026, Notion kể cách giảm 60–90% chi phí Spark bằng một nền Kubernetes chung và Spot Balancer giữ tỉ lệ spot/on-demand theo từng job [[notion-2026-spark-kubernetes-chi-phi]]."),
+ ("planetscale", [(2026, "3. Quy mô lớn", "Bài giải thích backup Postgres: pg_dump, file system, continuous archiving (wal-g, full page write); backup mỗi 12 giờ trên node dùng một lần; Neki backup theo shard.", "planetscale-2026-postgres-backups")],
+  " Năm 2026 PlanetScale còn giải thích cách họ backup Postgres (continuous archiving mỗi 12 giờ, chụp trên node dùng một lần) và vì sao chia shard cũng để restore nhanh [[planetscale-2026-postgres-backups]]."),
+ ("trivago", [(2021, "4. Điều chỉnh", "Postmortem: xoá nhầm security group Azure AD, đồng bộ SCIM gỡ toàn bộ nhân viên khỏi GitHub org trong 1 giờ 19 phút.", "trivago-2021-postmortem-xoa-user-github")],
+  " Năm 2021 trivago công bố một postmortem blameless: xoá nhầm security group trong một thao tác tay lặp lại khiến đồng bộ SCIM gỡ toàn bộ nhân viên khỏi GitHub organization [[trivago-2021-postmortem-xoa-user-github]]."),
+ ("mercari", [(2022, "3. Quy mô lớn", "Bài giới thiệu mô hình SRE nhúng: tách Platform (80%) khỏi SRE (20%), luân chuyển mỗi hai quý, đánh giá bằng khảo sát EM/TL.", "mercari-2022-gioi-thieu-embedded-sre")],
+  " Bài giới thiệu đi kèm (2/2022) giải thích mô hình từ góc nhìn quản lý: SRE tách khỏi Platform, nhúng tạm thời rồi luân chuyển mỗi hai quý, mục tiêu là team tự vận hành được khi SRE rời đi [[mercari-2022-gioi-thieu-embedded-sre]]."),
+ ("grab", [(2026, "4. Điều chỉnh", "Data lake từ Hive Parquet sang Apache Iceberg từng bảng; UnifiedSparkCatalog chuyển hướng theo định dạng; S3 API giảm tới 95% ở một bảng (theo Grab).", "grab-2026-data-lake-iceberg")],
+  " Ở tầng dữ liệu phân tích, năm 2026 Grab chuyển data lake từ Hive Parquet sang Apache Iceberg từng bảng, với một catalog chuyển hướng để truy vấn không vỡ khi bảng đổi định dạng [[grab-2026-data-lake-iceberg]]."),
+ ("slack", [(2023, "3. Quy mô lớn", "Chuyển khoảng 60.000 EC2 sang IMDSv2: đo theo instance, module Terraform chung với danh sách ngoại lệ, SCP, EventBridge và tự khắc phục.", "slack-2023-migrate-imdsv2")],
+  " Ở tầng hạ tầng, năm 2023 Slack chuyển khoảng 60.000 instance EC2 sang IMDSv2 bằng module Terraform chung, danh sách ngoại lệ co dần, chặn ở tầng tổ chức và tự khắc phục [[slack-2023-migrate-imdsv2]]."),
+]:
+    name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
+
 for slug, (name, story, rows) in C.items():
     p = W / "companies" / f"{slug}.md"
     srcs = sorted({r[3] for r in rows}); assert all(s in src for s in srcs), slug

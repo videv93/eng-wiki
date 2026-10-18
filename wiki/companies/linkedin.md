@@ -1,13 +1,13 @@
 ---
 type: "company"
 name: "LinkedIn"
-years: "2017–2018"
-sources: 3
+years: "2017–2019"
+sources: 4
 ---
 # LinkedIn
 
 ## Mạch tiến hoá
-Voyager-API là monolith API cho web và mobile (400+ kỹ sư, gần 300 service phía dưới). Thay vì tách microservice, LinkedIn chạy cùng một codebase thành nhiều cụm theo product vertical để cô lập lỗi [[linkedin-2017-multi-cluster-monolith]]. Ở mảng search, họ đi chiều gộp: ba mid-tier federation (2012–2014) được gộp thành một trong 2015–2018, migrate có parity check; đổi lại service gộp thành monolith mới [[linkedin-2018-search-federation]]. Ở phía vận hành, từ đầu 2017 LinkedIn tự động hoá lịch trực cho app flagship hơn 600 engineer và gắn on-call vào đánh giá năng lực [[linkedin-2018-project-star-on-call]].
+Voyager-API là monolith API cho web và mobile (400+ kỹ sư, gần 300 service phía dưới). Thay vì tách microservice, LinkedIn chạy cùng một codebase thành nhiều cụm theo product vertical để cô lập lỗi [[linkedin-2017-multi-cluster-monolith]]. Ở mảng search, họ đi chiều gộp: ba mid-tier federation (2012–2014) được gộp thành một trong 2015–2018, migrate có parity check; đổi lại service gộp thành monolith mới [[linkedin-2018-search-federation]]. Ở phía vận hành, từ đầu 2017 LinkedIn tự động hoá lịch trực cho app flagship hơn 600 engineer và gắn on-call vào đánh giá năng lực [[linkedin-2018-project-star-on-call]]. Ở phía dữ liệu, năm 2019 LinkedIn chuyển giám sát pipeline ingest vào Hadoop từ trạng thái pass/fail của job sang lag, độ đầy đủ và độ sẵn sàng theo dataset, kèm tự khắc phục [[linkedin-2019-data-pipeline-monitoring]].
 
 ## Timeline
 Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
@@ -17,11 +17,13 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 | 2015 | 4. Điều chỉnh | Gộp ba mid-tier search/typeahead về một, workflow theo vertical; parity check; QPS 16K → 8K. | [[linkedin-2018-search-federation]] |
 | 2017 | 3. Quy mô lớn | Multi-clustering Voyager-API theo vertical; fan-out tới service phía dưới giảm còn 35%. | [[linkedin-2017-multi-cluster-monolith]] |
 | 2017 | 3. Quy mô lớn | Project STAR*: lịch trực app flagship (600+ engineer) sinh tự động từ commit, on-call tính vào đánh giá. | [[linkedin-2018-project-star-on-call]] |
+| 2019 | 3. Quy mô lớn | Giám sát pipeline ingest Hadoop: sự kiện Gobblin, lag/loss/availability theo dataset, tương quan alert và auto-remediation bằng Nurse. | [[linkedin-2019-data-pipeline-monitoring]] |
 
 ## Concept liên quan
 - [[do-tin-cay-va-multi-region]]
 - [[hot-partition-va-thundering-herd]]
 - [[migration-khong-downtime]]
 - [[monolith-va-microservices]]
+- [[observability-va-monitoring]]
 - [[tu-dong-hoa-van-hanh]]
 - [[xu-ly-su-co-va-on-call]]

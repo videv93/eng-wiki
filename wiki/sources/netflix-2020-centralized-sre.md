@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "2. Lõi dữ liệu & mở rộng"
 url: "https://netflixtechblog.com/keeping-customers-streaming-the-centralized-site-reliability-practice-at-netflix-205cc37aa9fb"
 tags: "SRE, Incident manager, Service ownership, Business KPI alert, Post-incident analysis, Sociotechnical"
-concepts: ["xu-ly-su-co-va-on-call"]
+concepts: ["xu-ly-su-co-va-on-call", "mo-hinh-to-chuc-sre"]
 fulltext: true
 ---
 # Keeping Customers Streaming — The Centralized Site Reliability Practice at Netflix
@@ -36,6 +36,7 @@ fulltext: true
 - Postmortem nên nhìn cả con người và tổ chức, không chỉ máy.
 
 ## Liên quan
+- [[mo-hinh-to-chuc-sre]]
 - [[netflix-2011-bai-hoc-aws-outage]] · [[netflix-2016-cloud-migration]] · [[netflix-2018-evcache-ram-sang-ssd]]
 - So với [[mercari-2022-embedded-sre]] (SRE nhúng vào team) và [[booking-2019-reliability-va-product-team]] (mức hỗ trợ theo độ quan trọng)
 - [[monzo-2022-scaling-on-call]] (alert về team sở hữu, giữ nhóm technical incident manager chung)

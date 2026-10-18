@@ -1,7 +1,7 @@
 ---
 type: concept
 name: Observability và monitoring
-sources: [salesforce-2017-log-pipeline, trivago-2018-tach-monitoring-monolith, miro-2020-prometheus-ha, railway-2022-logs-v2, meta-2025-drp-root-cause, airbnb-2026-monitoring-reliably, upstash-2026-uptime-monitoring]
+sources: [salesforce-2017-log-pipeline, trivago-2018-tach-monitoring-monolith, miro-2020-prometheus-ha, railway-2022-logs-v2, meta-2025-drp-root-cause, airbnb-2026-monitoring-reliably, upstash-2026-uptime-monitoring, linkedin-2019-data-pipeline-monitoring, meta-2021-pcie-faults, achievers-2022-observability-phan-2, anthropic-2025-postmortem-ba-su-co, clickhouse-2025-observability-100pb, ebay-2026-minerva-observability]
 ---
 # Observability và monitoring
 
@@ -17,11 +17,17 @@ Trang này nói về **hạ tầng quan sát** (metric, log, alert, giám sát t
 ## Diễn tiến theo thời gian
 - **2015→2017 · Salesforce:** pipeline log mới (Logstash → Kafka mỗi data center → MirrorMaker → Kafka tổng → Camus → HDFS) cho lượng log tăng khoảng 100%/năm. Đo độ đầy đủ đầu-cuối: 12/2016 chỉ khoảng 25%, rồi 99,999% (7/2017) và 99,99999% (9/2017) sau khi **đo toàn fleet thay vì lấy mẫu**, at-least-once, id duy nhất trên từng bản ghi để khử trùng, sửa giới hạn batch không nhất quán. [[salesforce-2017-log-pipeline]]
 - **2018 · trivago:** công cụ PHP nguyên khối kéo metric từ API của CDN được tách thành các exporter Go cho Prometheus; API hay timeout thì đẩy qua Pushgateway thay vì chờ scrape. [[trivago-2018-tach-monitoring-monolith]]
+- **2019 · LinkedIn:** giám sát ingest vào Hadoop từ **trạng thái pass/fail của job** sang sự kiện theo từng bước (Gobblin) và chỉ số theo dataset: **ingestion lag**, **data loss** theo mapper, **data availability** (cách nhanh đếm từ Kafka audit, cách chậm mà chính xác bằng consumption test). Mở đầu bằng một lỗi bootstrap job vẫn báo thành công, 1,5 ngày sau mới lộ, gần hai tuần mới đuổi kịp. [[linkedin-2019-data-pipeline-monitoring]]
 - **2020 · Miro:** HA cho Prometheus bằng **hai bản giống hệt** cùng scrape, Alertmanager cluster khử trùng alert, PushGateway active/passive sau DNS; chia nhiều nhóm Prometheus nhỏ theo phần hạ tầng. Lưu dài hạn tách sang VictoriaMetrics (insert/select stateless, storage trên đĩa cloud rẻ, khử trùng metric từ hai bản). [[miro-2020-prometheus-ha]]
+- **2021 · Meta:** với phần cứng, lỗi "đã tự sửa" vẫn là tín hiệu: dịch vụ parse dmesg/SEL ghi **tốc độ lỗi corrected** theo cửa sổ 10 phút tới 1 ngày; ngưỡng xác định bằng tương quan với stall hệ thống trong Scuba; dữ liệu sửa chữa gom lại chỉ ra một bản firmware lỗi của một nhà cung cấp. [[meta-2021-pcie-faults]]
 - **2022 · Railway:** log của hơn 500.000 deployment trước đọc thẳng từ Docker bằng polling mỗi 2 giây, đè lên daemon giữ deployment chạy. Chuyển sang Vector trên mỗi node → Vector trung tâm, hai tầng lưu (filesystem vài giờ cho stream, GCS cho lâu dài), đọc bằng stream. [[railway-2022-logs-v2]]
+- **2022 · Achievers:** khi engineer bắt đầu tự sở hữu service, SRE sinh sẵn **dashboard và alert mặc định** theo golden signals cho mọi service từ metric Istio; chỉ gửi metric được chọn lên New Relic, phần còn lại giữ ở Prometheus trong cluster để tiết kiệm. Metric tầng mesh bắt được lỗi 503 do tắt không êm mà APM bỏ sót. [[achievers-2022-observability-phan-2]]
 - **2025 · Meta:** DrP, nền tảng viết **playbook điều tra thành code** (analyzer), tự chạy khi alert bắn, có backtest trong code review; theo Meta hơn 300 team, khoảng 2.000 analyzer, 50.000 lần phân tích/ngày, MTTR giảm 20–80%. [[meta-2025-drp-root-cause]]
+- **2025 · Anthropic:** với lỗi biểu hiện bằng **chất lượng đầu ra giảm** (không phải 5xx), metric hạ tầng không đủ; thêm eval chất lượng chạy liên tục trên hệ production thật và coi phản hồi người dùng (`/bug`, thumbs down) là tín hiệu giám sát chính thức. [[anthropic-2025-postmortem-ba-su-co]]
+- **2025 · ClickHouse:** LogHouse (log nội bộ) từ 19 PiB lên hơn 100 PB chưa nén. OpenTelemetry collector tốn hơn 800 core cho 2 triệu log/giây và **rơi log ở edge** khi spike; thay nguồn lớn nhất bằng **SysEx**, scraper pull system tables theo cửa sổ trễ 5 phút, chép byte nguyên bản: 70 core cho 37 triệu log/giây (theo ClickHouse). OTel vẫn giữ cho lúc service crash-loop, chỉ thu info trở lên. Chuyển sang wide event, tổng hợp lúc truy vấn. [[clickhouse-2025-observability-100pb]]
 - **2026 · Airbnb:** gỡ **phụ thuộc vòng** của metrics platform: cluster Kubernetes riêng (vẫn do team Cloud vận hành), tầng ingress Envoy riêng thay vì đi qua service mesh Istio, meta-monitoring bằng Prometheus khác AZ, và **dead man's switch** qua SNS + CloudWatch cho tầng cuối. [[airbnb-2026-monitoring-reliably]]
 - **2026 · Upstash:** giám sát **từ bên ngoài**, mỗi replica một check mỗi phút từ 18 điểm, định nghĩa bằng Terraform; benchmark latency ở cụm riêng làm đường page thứ hai; QStash kiểm bằng message thật tới heartbeat. [[upstash-2026-uptime-monitoring]]
+- **2026 · eBay:** Minerva giám sát hệ tính phí theo chỉ số kinh doanh: service tính phí chỉ đặt định danh vào **hàng đợi cục bộ có giới hạn** (quá hạn thì bỏ kiểu ring buffer), enrich bất đồng bộ từ read database, lưu ClickHouse, rồi module chạy query theo lịch, xử lý use case (độ lệch phí theo site/giờ, kết hợp khuyến mãi) và định tuyến alert tới PagerDuty, email hay Slack theo mức độ. [[ebay-2026-minerva-observability]]
 
 ## Các lựa chọn và đánh đổi
 | Câu hỏi | Lựa chọn | Ví dụ | Đánh đổi |
@@ -34,6 +40,13 @@ Trang này nói về **hạ tầng quan sát** (metric, log, alert, giám sát t
 | | Nóng ngắn hạn + lạnh dài hạn | Miro (VictoriaMetrics), Railway (filesystem + GCS) | Rẻ hơn nhiều; thêm một hệ, truy vấn hai nơi |
 | Kéo hay đẩy | Pull (scrape) | Prometheus | Biết ngay mục tiêu nào chết; nguồn chậm hay timeout thì mất mẫu |
 | | Push | trivago (Pushgateway), Salesforce (Logstash → Kafka) | Hợp nguồn ngắn hạn hoặc không ổn định; cần điểm nhận HA |
+| | Pull theo cửa sổ thời gian, trễ cố định | ClickHouse SysEx 2025 | Tự điều tốc, backfill khi đích sập; cần nguồn còn sống, dữ liệu trễ vài phút |
+| Thu thập log | Collector đa dụng (OpenTelemetry) cho mọi nguồn | ClickHouse trước 2025 | Chuẩn chung, tách producer khỏi consumer, đọc được log khi service crash; tốn CPU cho chuyển định dạng, rơi log khi agent bị giới hạn tài nguyên |
+| | Đường riêng cho nguồn lớn nhất + collector chung cho phần còn lại | ClickHouse 2025 | Rẻ hơn hàng chục lần cho nguồn chính; hai hệ phải duy trì, đường riêng gắn chặt với nội bộ nguồn |
+| Metric hay sự kiện | Metric tiền tổng hợp (histogram) | Prometheus | Rẻ, alert tốt; mất chi tiết, giới hạn cardinality |
+| | Wide event, tổng hợp lúc truy vấn | ClickHouse 2025, eBay Minerva 2026 | Trả lời được câu hỏi không biết trước, drill-down tới từng sự kiện; cần kho cột đủ rẻ |
+| Telemetry từ đường nóng | Gửi đồng bộ tới stream từ xa | (tránh) | Đơn giản; broker chậm làm chậm request |
+| | Hàng đợi cục bộ có giới hạn, bỏ khi đầy | eBay Minerva 2026 | Đường nóng không phụ thuộc giám sát; có khoảng trống dữ liệu khi downstream sập lâu |
 | Đo pipeline có mất dữ liệu không | Lấy mẫu | Salesforce 12/2016 | Rẻ; dao động lớn, không kết luận được |
 | | Đếm toàn bộ ở từng chặng | Salesforce từ 3/2017 | Khoanh được chặng mất; phải định danh từng bản ghi |
 | Từ alert tới chẩn đoán | Playbook bằng chữ, người chạy tay | Đa số | Linh hoạt; cũ dần, chậm |
@@ -48,9 +61,15 @@ Trang này nói về **hạ tầng quan sát** (metric, log, alert, giám sát t
 6. HA cho metric có thể rất đơn giản (hai bản giống hệt, khử trùng ở sau); đồng thuận là thừa với dữ liệu chịu được trùng. [[miro-2020-prometheus-ha]]
 7. Giám sát từ góc nhìn khách hàng và từng bản sao, vì failover tự động che mất việc mất bản sao. [[upstash-2026-uptime-monitoring]]
 8. Lưu lại câu hỏi chẩn đoán đúng dưới dạng code chạy tự động khi alert bắn; đó là cách biến dữ liệu quan sát thành MTTR thấp hơn. [[meta-2025-drp-root-cause]]
+9. **Đo chi phí của chính pipeline quan sát** như mọi hệ khác: collector đa dụng có thể tốn hàng trăm core và vẫn rơi dữ liệu khi spike; nguồn lớn nhất, có cấu trúc thì đáng một đường riêng, còn chuẩn chung (OTel) giữ cho phần còn lại và cho lúc service hỏng. [[clickhouse-2025-observability-100pb]]
+10. Telemetry trên đường nóng đi qua **hàng đợi cục bộ có giới hạn** và chính sách bỏ rõ ràng: giám sát được phép mất dữ liệu, giao dịch thì không. [[ebay-2026-minerva-observability]]
+11. Với pipeline batch, "job thành công" không có nghĩa dữ liệu đúng và kịp; giám sát **lag, độ đầy đủ, độ sẵn sàng theo dataset**. [[linkedin-2019-data-pipeline-monitoring]] [[salesforce-2017-log-pipeline]]
+12. Lỗi thể hiện bằng **chất lượng đầu ra giảm** hay bằng lỗi "đã tự sửa" (corrected) không hiện trên metric lỗi thông thường; cần kiểm tra chất lượng chạy liên tục trên production, hoặc theo dõi tốc độ lỗi với ngưỡng xác định từ tác động thật. [[anthropic-2025-postmortem-ba-su-co]] [[meta-2021-pcie-faults]]
+13. Khi team bắt đầu tự sở hữu service, **dashboard và alert mặc định** do nền tảng sinh là cách nhanh nhất để mọi service có observability; chỉ gửi lên hệ trung tâm (tính tiền theo lượng) phần metric được chọn. [[achievers-2022-observability-phan-2]]
+14. Alert trên **chỉ số kinh doanh theo từng phân đoạn** (site, loại phí, khuyến mãi) bắt được lỗi mà tổng toàn cục che mất. [[ebay-2026-minerva-observability]]
 
 ## Câu hỏi mở
-- Chưa có nguồn nào kể **chi phí** của observability ở quy mô lớn (tỉ lệ so với hạ tầng sản phẩm) và cách cắt giảm (sampling, giảm cardinality). Airbnb 2026 chỉ nói telemetry lớn hơn traffic nghiệp vụ nhiều bậc.
+- **Chi phí** của observability ở quy mô lớn: ClickHouse 2025 trả lời một phần (thay hoá đơn Datadog bằng hệ tự dựng, cắt CPU của collector, chỉ thu log info trở lên, Achievers 2022 chỉ gửi metric được chọn lên SaaS) ([[clickhouse-2025-observability-100pb]], [[achievers-2022-observability-phan-2]]). Vẫn chưa có tỉ lệ chi phí observability so với hạ tầng sản phẩm, và hai nguồn đi hai hướng ngược nhau về cardinality: ClickHouse lưu mọi sự kiện với đủ chiều, Achievers giảm lượng gửi đi; ClickHouse là nhà cung cấp kho dữ liệu nên lời khuyên "lưu hết" cần đọc với ngữ cảnh đó.
 - Tracing phân tán (ngoài log và metric) chưa có nguồn riêng; Grammarly 2023 chỉ nhắc có dùng ([[grammarly-2023-billing-platform]]).
 - Các nguồn đều là tự kể; chưa có số liệu MTTR trước-sau khi tách hệ quan sát (Airbnb) hay số liệu độc lập cho mức giảm MTTR của DrP (Meta).
-- Liên hệ: [[xu-ly-su-co-va-on-call]] (alert định tuyến tới ai, quy trình sau khi alert bắn), [[do-tin-cay-va-multi-region]] (phụ thuộc vòng và miền lỗi chung), [[tu-dong-hoa-van-hanh]] (chẩn đoán và khắc phục tự động).
+- Liên hệ: [[xu-ly-su-co-va-on-call]] (alert định tuyến tới ai, quy trình sau khi alert bắn), [[mo-hinh-to-chuc-sre]] (ai dựng mặc định observability cho team), [[load-shedding-va-backpressure]] (telemetry không được đè lên đường nóng), [[do-tin-cay-va-multi-region]] (phụ thuộc vòng và miền lỗi chung), [[tu-dong-hoa-van-hanh]] (chẩn đoán và khắc phục tự động).

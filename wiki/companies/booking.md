@@ -20,6 +20,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 
 ## Concept liên quan
 - [[failover-va-replica]]
+- [[mo-hinh-to-chuc-sre]]
 - [[nen-tang-noi-bo-cho-service]]
 - [[scale-doc-truoc]]
 - [[su-co-va-postmortem]]

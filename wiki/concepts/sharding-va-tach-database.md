@@ -1,7 +1,7 @@
 ---
 type: concept
 name: Sharding và tách database
-sources: [twitter-2010-snowflake, instagram-2011-sharding-ids, twitter-2013-tweets-per-second, discord-2017-billions-messages, slack-2020-vitess, github-2021-partitioning-mysql, figma-2023-db-growing-pains, figma-2024-horizontal-sharding, shopify-2018-pods, figma-2019-ha-tang-tong-quan, twitter-2023-scale-doc-users-db, uber-2026-m3db-subcluster, etsy-2026-sharding-sang-vitess, tinder-2019-geosharding, atlassian-2019-multi-region-latency-thap, cloudflare-2024-migrate-dns-db, tinder-2019-geosharding-kien-truc, tinder-2019-geosharding-consistency, meta-2025-tien-hoa-ha-tang, twilio-2014-thay-data-pipeline, notion-2021-shard-postgres, notion-2026-multi-region-data, inngest-2026-migrate-foundationdb, planetscale-2026-lich-su-shard-postgres, eleme-2020-giao-dich-phan-2, triggerdev-2026-nang-cap-db-56tb, inngest-2024-queue-retrospective-thang-10, atlassian-2026-opensearch-aosc, neon-2024-database-per-user, zerodha-2021-working-with-postgresql, tigerbeetle-2026-trillion-transactions, stackoverflow-2009-architecture]
+sources: [twitter-2010-snowflake, instagram-2011-sharding-ids, twitter-2013-tweets-per-second, discord-2017-billions-messages, slack-2020-vitess, github-2021-partitioning-mysql, figma-2023-db-growing-pains, figma-2024-horizontal-sharding, shopify-2018-pods, figma-2019-ha-tang-tong-quan, twitter-2023-scale-doc-users-db, uber-2026-m3db-subcluster, etsy-2026-sharding-sang-vitess, tinder-2019-geosharding, atlassian-2019-multi-region-latency-thap, cloudflare-2024-migrate-dns-db, tinder-2019-geosharding-kien-truc, tinder-2019-geosharding-consistency, meta-2025-tien-hoa-ha-tang, twilio-2014-thay-data-pipeline, notion-2021-shard-postgres, notion-2026-multi-region-data, inngest-2026-migrate-foundationdb, planetscale-2026-lich-su-shard-postgres, eleme-2020-giao-dich-phan-2, triggerdev-2026-nang-cap-db-56tb, inngest-2024-queue-retrospective-thang-10, atlassian-2026-opensearch-aosc, neon-2024-database-per-user, zerodha-2021-working-with-postgresql, tigerbeetle-2026-trillion-transactions, stackoverflow-2009-architecture, planetscale-2026-postgres-backups]
 ---
 # Sharding và tách database
 
@@ -46,6 +46,7 @@ Một database quan hệ duy nhất là điểm khởi đầu của hầu hết 
 - **2026 · Trigger.dev:** tách theo **nóng/lạnh** thay vì theo khoá: 99% run xong trong 8,4 ngày, nên run cũ ở lại DB cũ, run mới ở DB mới; ID mới mang ký tự region và version để định tuyến. Lý do phải tách: đĩa NVMe lớn nhất (60 TB) không chứa nổi 56 TB đang tăng. [[triggerdev-2026-nang-cap-db-56tb]]
 - **2026 · Atlassian:** hơn 300 cụm OpenSearch (1,7 PB): tách tenant lớn khỏi index dùng chung và tăng shard khi tenant lớn lên là việc hằng ngày, nên dựng AOSC để resharding online; routing key tuỳ chỉnh làm phức tạp việc phát lại delete. [[atlassian-2026-opensearch-aosc]]
 - **2026 · TigerBeetle:** phản biện sharding cho OLTP có tranh chấp: sharding phá cache locality của giao dịch chéo key và đụng định luật Amdahl; theo TigerBeetle, một cụm ngang khoảng 1 triệu USD/năm thua một node Postgres khi tranh chấp 10%, thậm chí 1% hay 0%. [[tigerbeetle-2026-trillion-transactions]]
+- **2026 · PlanetScale:** một lý do khác cho sharding: database rất lớn có backup quá 12 giờ và restore mất nhiều ngày; Neki chia Postgres thành shard để **mỗi shard backup và restore độc lập** (theo PlanetScale). [[planetscale-2026-postgres-backups]]
 
 ## Các lựa chọn và đánh đổi
 | Bước | Làm gì | Giá phải trả |
@@ -75,6 +76,7 @@ Một database quan hệ duy nhất là điểm khởi đầu của hầu hết 
 10. **Khoá shard có thể đổi giá trị thì dời shard là việc thường ngày.** Cần thứ tự ghi theo key (partition Kafka), đọc nhất quán mạnh ở cả kho ánh xạ lẫn kho đích, và cách dựng lại từ nguồn sự thật (refeed). [[tinder-2019-geosharding-consistency]]
 11. **Chia theo trục thời gian khi truy cập dồn vào dữ liệu gần:** Zerodha 2021 tách năm tài chính cũ sang máy rẻ bằng `postgres_fdw`, gần như không đổi query.
 12. **Chưa cần shard thì đừng shard:** scale up cộng cache, denormalize vẫn đủ cho một lớp bài toán khá lớn (Stack Overflow 2009, vẫn đúng năm 2016).
+13. **Thời gian backup và restore cũng là lý do để chia nhỏ:** một máy quá lớn để restore kịp thì chia shard để mỗi phần backup và restore độc lập (PlanetScale Neki 2026). [[planetscale-2026-postgres-backups]]
 
 ## Câu hỏi mở
 - **Sharding có hợp với OLTP tranh chấp cao không?** TigerBeetle 2026 cho rằng với tranh chấp chỉ 1–10%, một cụm shard đắt vẫn thua một node Postgres, và đề xuất scale dọc phần nóng + tiering phần lạnh ([[tigerbeetle-2026-trillion-transactions]]). Các nguồn khác (Figma, Slack, GitHub) shard thành công nhưng workload ít giao dịch chéo shard. Đây là bài của nhà cung cấp và benchmark không công bố trong bài, nên chưa kết luận.

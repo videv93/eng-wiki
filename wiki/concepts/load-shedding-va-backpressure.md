@@ -1,7 +1,7 @@
 ---
 type: concept
 name: Load shedding, rate limit và backpressure
-sources: [netflix-2011-bai-hoc-aws-outage, figma-2017-rate-limiting, grab-2019-bulkhead-fallback, google-2020-meet-30x, monzo-2023-giam-tai-khi-spike, canva-2024-su-co-api-gateway, cloudflare-2025-outage-dashboard-api, zalando-2025-query-tu-dos-search, airbnb-2026-adaptive-traffic-kv-store, atlassian-2026-streamhub-kinesis-sang-kafka, canva-2026-worker-backpressure, discord-2026-voice-outage, inngest-2026-su-co-thang-9, atlassian-2026-events-rail-webhook, salesforce-2026-load-shedding-tier-0, soundcloud-2016-lessons-in-resilience, atlassian-2026-opensearch-aosc, upstash-2026-qstash-tin-cay, allegro-2024-circuit-breaker, planetscale-2026-traffic-control, triggerdev-2026-su-co-runs-list, gitlab-2019-tyranny-of-the-clock, zalando-2023-incident-playbooks, medium-2020-email-digest]
+sources: [netflix-2011-bai-hoc-aws-outage, figma-2017-rate-limiting, grab-2019-bulkhead-fallback, google-2020-meet-30x, monzo-2023-giam-tai-khi-spike, canva-2024-su-co-api-gateway, cloudflare-2025-outage-dashboard-api, zalando-2025-query-tu-dos-search, airbnb-2026-adaptive-traffic-kv-store, atlassian-2026-streamhub-kinesis-sang-kafka, canva-2026-worker-backpressure, discord-2026-voice-outage, inngest-2026-su-co-thang-9, atlassian-2026-events-rail-webhook, salesforce-2026-load-shedding-tier-0, soundcloud-2016-lessons-in-resilience, atlassian-2026-opensearch-aosc, upstash-2026-qstash-tin-cay, allegro-2024-circuit-breaker, planetscale-2026-traffic-control, triggerdev-2026-su-co-runs-list, gitlab-2019-tyranny-of-the-clock, zalando-2023-incident-playbooks, medium-2020-email-digest, ebay-2026-minerva-observability]
 ---
 # Load shedding, rate limit và backpressure
 
@@ -40,6 +40,7 @@ Khác với [[hot-partition-va-thundering-herd]] (vì sao tải lệch và dồn
 - **2026 · Upstash:** QStash dừng kéo việc khi heap vượt ngưỡng (traffic dồn kèm payload lớn đến nhanh hơn autoscaling) và báo người trực; **HostBlocker** chặn tạm endpoint của khách hay timeout với thời gian chờ tăng dần. [[upstash-2026-qstash-tin-cay]]
 - **2026 · PlanetScale:** Traffic Control trong extension Postgres chặn query **trước khi thực thi** theo budget: giới hạn concurrency, chi phí từng query (cost planner × hệ số `k` tự hiệu chỉnh theo CPU thật của từng pattern), và **leaky bucket đảo ngược** (burst + server share; chỉ lưu bucket còn nợ). Rule đẩy qua `postgresql.conf` trong 1–2 giây vì lúc quá tải có thể không mở nổi kết nối SQL. Bài của nhà cung cấp. [[planetscale-2026-traffic-control]]
 - **2026 · Trigger.dev:** một khách poll API runs list dày đặc giữ vòng phản hồi (nhiều part → query `FINAL` tốn RAM → merge chậm) quay lúc tệ nhất; thêm **giới hạn chi phí query và rate limit** trên đường đó. [[triggerdev-2026-su-co-runs-list]]
+- **2026 · eBay:** telemetry ra khỏi đường tính phí qua hàng đợi cục bộ **giới hạn theo dung lượng và tuổi**; khi producer không xả kịp thì xả hoặc ghi đè bản ghi cũ thay vì để backlog phình và ảnh hưởng service. Chủ ý: dữ liệu giám sát được phép mất, giao dịch thì không. [[ebay-2026-minerva-observability]]
 
 ## Các lựa chọn và đánh đổi
 | Cơ chế | Ví dụ | Được | Mất |
@@ -62,6 +63,7 @@ Khác với [[hot-partition-va-thundering-herd]] (vì sao tải lệch và dồn
 7. **Rate limit không bắt được bên nhận chậm**: cần giới hạn concurrency theo đích (Atlassian 2026). Rate limit cục bộ cố định sai khi fleet autoscale; cần quota theo tổng tải, chia sẻ giữa node mà không thêm coordinator (Salesforce 2026).
 8. Thay đổi cơ chế cắt tải cũng cần rollout an toàn: shadow mode, bật theo lô (Monzo). Xem [[deploy-va-release-an-toan]].
 9. **Chặn trước khi thực thi, và giữ kênh điều khiển ngoài data plane:** PlanetScale 2026 chặn query dựa trên chi phí dự đoán trước khi chạy, và đẩy rule qua file cấu hình vì lúc quá tải có thể không mở nổi kết nối SQL.
+10. **Việc phụ trên đường nóng (telemetry) dùng hàng đợi có giới hạn và được phép bỏ:** eBay 2026 giới hạn theo dung lượng và tuổi, ghi đè kiểu ring buffer; giám sát mất một đoạn còn hơn để backlog làm chậm tính phí. [[ebay-2026-minerva-observability]]
 
 ## Câu hỏi mở
 - Chọn set point và tốc độ lùi/hồi cho backpressure thế nào: phần 2 của Canva chưa đăng.

@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "4. Hành trình tiến hoá"
 url: "https://engineering.mercari.com/en/blog/entry/20220228-work-as-an-embedded-microservices-sre/"
 tags: "Embedded SRE, SLO, Error budget, Istio, HPA, GCE sang GKE, Monolith PHP, k8s-kit"
-concepts: ["xu-ly-su-co-va-on-call", "nen-tang-noi-bo-cho-service", "migration-khong-downtime"]
+concepts: ["xu-ly-su-co-va-on-call", "nen-tang-noi-bo-cho-service", "migration-khong-downtime", "mo-hinh-to-chuc-sre"]
 fulltext: true
 ---
 # What it's like to work as an embedded microservices SRE
@@ -39,7 +39,8 @@ fulltext: true
 - Nền tảng gói sẵn cách sửa lỗi đã biết vào mặc định, để team không cần biết lỗi đó ([[nen-tang-noi-bo-cho-service]]).
 
 ## Liên quan
-- [[mercari-2019-giao-dich-thanh-toan]]
+- [[mo-hinh-to-chuc-sre]]
+- [[mercari-2019-giao-dich-thanh-toan]] · [[mercari-2022-gioi-thieu-embedded-sre]] (bài giới thiệu mô hình, một tuần trước)
 - [[gitlab-2019-tyranny-of-the-clock]] (tác vụ định kỳ gây lỗi theo giờ)
 - [[booking-2019-reliability-va-product-team]] · [[netflix-2020-centralized-sre]]
 - [[xu-ly-su-co-va-on-call]] · [[nen-tang-noi-bo-cho-service]] · [[migration-khong-downtime]]

@@ -1147,7 +1147,8 @@
   ],
   "booking-2019-reliability-va-product-team": [
    "xu-ly-su-co-va-on-call",
-   "nen-tang-noi-bo-cho-service"
+   "nen-tang-noi-bo-cho-service",
+   "mo-hinh-to-chuc-sre"
   ],
   "medium-2018-microservice-architecture": [
    "monolith-va-microservices",
@@ -1158,7 +1159,8 @@
    "load-shedding-va-backpressure"
   ],
   "netflix-2020-centralized-sre": [
-   "xu-ly-su-co-va-on-call"
+   "xu-ly-su-co-va-on-call",
+   "mo-hinh-to-chuc-sre"
   ],
   "twitter-2023-cluster-operator-hadoop": [
    "tu-dong-hoa-van-hanh"
@@ -1175,7 +1177,8 @@
   "mercari-2022-embedded-sre": [
    "xu-ly-su-co-va-on-call",
    "nen-tang-noi-bo-cho-service",
-   "migration-khong-downtime"
+   "migration-khong-downtime",
+   "mo-hinh-to-chuc-sre"
   ],
   "alibaba-2026-rocketmq-ha": [
    "failover-va-replica",
@@ -1223,6 +1226,66 @@
   ],
   "grammarly-2023-billing-platform": [
    "giao-dich-phan-tan",
+   "event-driven-va-message-queue"
+  ],
+  "slack-2023-migrate-imdsv2": [
+   "migration-khong-downtime",
+   "tu-dong-hoa-van-hanh",
+   "nen-tang-noi-bo-cho-service"
+  ],
+  "planetscale-2026-postgres-backups": [
+   "failover-va-replica",
+   "sharding-va-tach-database"
+  ],
+  "amazon-2014-apollo-deployment": [
+   "deploy-va-release-an-toan",
+   "nen-tang-noi-bo-cho-service"
+  ],
+  "expedia-2016-aws-data-pipeline": [
+   "event-driven-va-message-queue",
+   "chon-database-theo-workload"
+  ],
+  "meta-2021-pcie-faults": [
+   "tu-dong-hoa-van-hanh",
+   "observability-va-monitoring"
+  ],
+  "trivago-2021-postmortem-xoa-user-github": [
+   "su-co-va-postmortem",
+   "tu-dong-hoa-van-hanh"
+  ],
+  "clickhouse-2025-observability-100pb": [
+   "observability-va-monitoring",
+   "chi-phi-ha-tang"
+  ],
+  "linkedin-2019-data-pipeline-monitoring": [
+   "observability-va-monitoring",
+   "tu-dong-hoa-van-hanh"
+  ],
+  "achievers-2022-observability-phan-2": [
+   "observability-va-monitoring",
+   "mo-hinh-to-chuc-sre",
+   "deploy-va-release-an-toan"
+  ],
+  "grab-2026-data-lake-iceberg": [
+   "migration-khong-downtime",
+   "chi-phi-ha-tang"
+  ],
+  "notion-2026-spark-kubernetes-chi-phi": [
+   "chi-phi-ha-tang",
+   "nen-tang-noi-bo-cho-service"
+  ],
+  "anthropic-2025-postmortem-ba-su-co": [
+   "su-co-va-postmortem",
+   "deploy-va-release-an-toan",
+   "observability-va-monitoring"
+  ],
+  "mercari-2022-gioi-thieu-embedded-sre": [
+   "mo-hinh-to-chuc-sre",
+   "nen-tang-noi-bo-cho-service"
+  ],
+  "ebay-2026-minerva-observability": [
+   "observability-va-monitoring",
+   "load-shedding-va-backpressure",
    "event-driven-va-message-queue"
   ]
  },
@@ -1463,7 +1526,21 @@
   "https://medium.com/miro-engineering/prometheus-high-availability-and-fault-tolerance-strategy-long-term-storage-with-victoriametrics-82f6f3f0409e": "miro-2020-prometheus-ha",
   "https://engineering.salesforce.com/our-journey-to-a-near-perfect-log-pipeline-6ae2f80cf7a0": "salesforce-2017-log-pipeline",
   "https://medium.com/expedia-group-tech/autoscaling-in-kubernetes-why-doesnt-the-horizontal-pod-autoscaler-work-for-me-5f0094694054": "expedia-2020-hpa",
-  "https://www.grammarly.com/blog/engineering/billing-and-payments-platform/": "grammarly-2023-billing-platform"
+  "https://www.grammarly.com/blog/engineering/billing-and-payments-platform/": "grammarly-2023-billing-platform",
+  "https://achievers.engineering/scaling-production-globally-solving-observability-problems-for-developers-part-2-b5416ce5eb8a": "achievers-2022-observability-phan-2",
+  "https://www.anthropic.com/engineering/a-postmortem-of-three-recent-issues": "anthropic-2025-postmortem-ba-su-co",
+  "https://clickhouse.com/blog/scaling-observability-beyond-100pb-wide-events-replacing-otel": "clickhouse-2025-observability-100pb",
+  "https://innovation.ebayinc.com/stories/inside-minerva-building-scalable-observability-for-ebays-monetization-platform/": "ebay-2026-minerva-observability",
+  "https://medium.com/expedia-group-tech/aws-lessons-learned-for-data-processing-pipelines-2c5107bcb048": "expedia-2016-aws-data-pipeline",
+  "https://engineering.linkedin.com/blog/2019/an-inside-look-at-linkedins-data-pipeline-monitoring-system-": "linkedin-2019-data-pipeline-monitoring",
+  "https://engineering.fb.com/2021/06/02/data-center-engineering/how-facebook-deals-with-pcie-faults-to-keep-our-data-centers-running-reliably/": "meta-2021-pcie-faults",
+  "https://www.notion.com/blog/balancing-cost-and-reliability-for-spark-on-kubernetes": "notion-2026-spark-kubernetes-chi-phi",
+  "https://planetscale.com/blog/postgres-backups-under-the-hood": "planetscale-2026-postgres-backups",
+  "https://tech.trivago.com/post/2021-10-05-postmortem-removing-all-users-from-github-trivago": "trivago-2021-postmortem-xoa-user-github",
+  "https://www.allthingsdistributed.com/2014/11/apollo-amazon-deployment-engine.html": "amazon-2014-apollo-deployment",
+  "https://engineering.mercari.com/en/blog/entry/20220221-embedded-sre-at-mercari/": "mercari-2022-gioi-thieu-embedded-sre",
+  "https://engineering.grab.com/our-journey-to-apache-iceberg-adoption": "grab-2026-data-lake-iceberg",
+  "https://slack.engineering/our-journey-migrating-to-aws-imdsv2/": "slack-2023-migrate-imdsv2"
  },
  "skipped": {
   "https://engineering.zalando.com/posts/2016/07/scaling-our-tech-organization-and-architecture.html": "chỉ là link video talk, không có nội dung",
@@ -1481,6 +1558,10 @@
   "https://www.infoq.com/presentations/quora-analytics": "video talk trên InfoQ, không phải bài blog",
   "https://yahooeng.tumblr.com/post/68823943185/nodejs-high-availability": "Bài hướng dẫn dùng thư viện npm (monitr/process-watcher), quá mỏng về tiến hoá hệ thống",
   "https://discord.com/blog/how-discord-seamlessly-upgraded-millions-of-users-to-64-bit-architecture": "Bài về client desktop (nâng app 32-bit lên 64-bit, 2025), lệch chủ đề hệ thống backend",
-  "https://discord.com/blog/how-it-all-goes-live-an-overview-of-discords-streaming-technology": "Bài tổng quan pipeline client (capture/encode/decode) của Go Live, gần như không có phần backend; lệch chủ đề"
+  "https://discord.com/blog/how-it-all-goes-live-an-overview-of-discords-streaming-technology": "Bài tổng quan pipeline client (capture/encode/decode) của Go Live, gần như không có phần backend; lệch chủ đề",
+  "https://www.zdnet.com/article/how-amazon-handles-a-new-software-deployment-every-second/": "bài ZDNet tóm tắt bài gốc của Werner Vogels (2014); đã ingest bài gốc: amazon-2014-apollo-deployment",
+  "https://clickhouse.com/blog/otel-to-rotel-petabyte-scaling-tracing-4x-greater-throughput": "bài khách mời của nhà cung cấp (Streamfold/Rotel): benchmark trên tải tổng hợp, không phải hệ production đang tiến hoá",
+  "https://medium.com/paypal-tech/implementing-observability-in-a-service-mesh-273c7409283d": "bài hướng dẫn dựng demo Consul Connect + Envoy (SRE iZettle), không có câu chuyện hệ production",
+  "http://highscalability.com/blog/2018/4/5/do-you-have-too-many-microservices-five-design-attributes-th.html": "bài khách mời tổng hợp lời khuyên chung (CEO ButterCMS phỏng vấn CTO), chỉ có ví dụ nhỏ SparkPost gộp hai service; không phải câu chuyện tiến hoá của một hệ"
  }
 }
