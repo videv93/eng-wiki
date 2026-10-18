@@ -4,7 +4,7 @@ name: Lộ trình từ đơn giản đến phức tạp
 ---
 # Lộ trình: hệ thống tiến hoá từ đơn giản đến phức tạp
 
-Tổng hợp từ 249 nguồn (đã đọc toàn văn) của 82 công ty, 1999–2026. Các giai đoạn dưới đây không phải đường bắt buộc: nhiều công ty dừng lại, đi tắt hoặc quay ngược.
+Tổng hợp từ 261 nguồn (đã đọc toàn văn) của 86 công ty, 1999–2026. Các giai đoạn dưới đây không phải đường bắt buộc: nhiều công ty dừng lại, đi tắt hoặc quay ngược.
 
 ## Giai đoạn 1: Khởi đầu đơn giản
 Một app, một database quan hệ, công nghệ quen thuộc. Mục tiêu là đội nhỏ vận hành được.
@@ -41,6 +41,7 @@ Một app, một database quan hệ, công nghệ quen thuộc. Mục tiêu là 
 - Để máy tự phát hiện và tự sửa (failover, health check, operator, tự sửa fleet), và giới hạn quyền của nó: [[tu-dong-hoa-van-hanh]]
 - Sự cố lớn thường là tổ hợp thay đổi nhỏ + bộ khuếch đại + giới hạn ẩn, và hay là lý do của thay đổi kiến trúc: [[su-co-va-postmortem]]
 - Hàng trăm service, hàng trăm người: ai được gọi, ai chỉ huy, lịch trực sinh tự động, ChatOps: [[xu-ly-su-co-va-on-call]]
+- Hệ quan sát thành một hệ phân tán riêng: pipeline log/metric phải đo độ đầy đủ, tách nóng/lạnh, và không được chết cùng hạ tầng nó quan sát: [[observability-va-monitoring]]
 - Hoá đơn hạ tầng thành một trục scale riêng; tự xây hay thuê: [[chi-phi-ha-tang]]
 
 ## Giai đoạn 4: Điều chỉnh, sửa chính những gì đã làm
@@ -77,6 +78,7 @@ Một app, một database quan hệ, công nghệ quen thuộc. Mục tiêu là 
 18. **Trao quyền cho team, giữ guardrail ở nền tảng:** Monzo cho deploy chỉ với một review nhưng pipeline chặn thao tác sai và phát sẵn metric, alert (2022), và để mỗi team tự trực trên nền tảng định tuyến alert chung (2021); Tinder để mỗi team dựng gateway riêng bằng cấu hình trên một framework chung giữ session và auth (2022). Khi số team tăng, phần chung chuyển từ người duyệt sang công cụ. [[monzo-2022-deploy-100-lan-ngay]] [[monzo-2022-scaling-on-call]] [[tinder-2022-api-gateway]]
 19. **Đội reliability đứng ở đâu thay đổi theo tổ chức, nhưng team sở hữu vẫn trực:** Netflix có team trung tâm không sở hữu service, canh KPI kinh doanh và chỉ huy sự cố (2020); Mercari nhúng SRE vào từng team sản phẩm (2021–2022); Booking chia việc theo ba mức hỗ trợ do lãnh đạo sản phẩm chọn theo độ quan trọng, nhưng developer luôn giữ pager (2019). [[netflix-2020-centralized-sre]] [[mercari-2022-embedded-sre]] [[booking-2019-reliability-va-product-team]]
 20. **Đổi nền tảng chạy là migration xuyên mọi tầng:** đưa máy Arm vào đội x86 buộc Uber gỡ phụ thuộc vòng giữa công cụ build, CI và nền tảng stateful, rồi chuyển theo tier và zone (2023–2025); chuyển monolith PHP từ VM sang Kubernetes vấp quota của load balancer cloud (Mercari 2022). Điều kiện chung: một artifact chạy được ở cả hai nơi để chuyển dần theo phần trăm. [[uber-2025-arm-bootstrapping]] [[uber-2025-arm-multi-architecture]] [[mercari-2022-embedded-sre]]
+21. **Hệ giám sát chung miền lỗi với hệ được giám sát thì tắt đúng lúc cần:** Airbnb 2026 tách metrics platform khỏi cluster và service mesh dùng chung, thêm meta-monitoring và dead man's switch [[airbnb-2026-monitoring-reliably]]; Upstash giám sát từ bên ngoài, mỗi replica một check [[upstash-2026-uptime-monitoring]]; cùng ý với mẫu 13 (control plane chết thì data plane vẫn phải sống), mà WarpStream 2026 áp vào đường ghi [[warpstream-2026-delayed-sequencing]].
 
 ## Các phản ví dụ nên đọc sớm
 - LinkedIn: monolith API 400+ kỹ sư, cô lập lỗi bằng nhiều cụm chứ không bằng microservices. [[linkedin-2017-multi-cluster-monolith]]
@@ -116,3 +118,6 @@ Một app, một database quan hệ, công nghệ quen thuộc. Mục tiêu là 
 28. Đổi kiến trúc CPU cho hàng nghìn service: [[uber-2025-arm-bootstrapping]] (gỡ phụ thuộc vòng, ảnh đa kiến trúc) → [[uber-2025-arm-multi-architecture]] (chuyển theo tier, zone, goal-state)
 29. Sao chép giữa region cho streaming: [[redpanda-2026-shadow-linking]] (bất đồng bộ, giữ offset) ↔ [[redpanda-2026-stretch-cluster]] (một cụm Raft, RPO = 0)
 30. Một công ty qua hai mốc: [[stackoverflow-2009-architecture]] → [[stackoverflow-2016-architecture]] (scale up suốt 7 năm); [[medium-2018-microservice-architecture]] → [[medium-2020-email-digest]] (tách service, rồi phụ thuộc vào service của team khác)
+31. Hạ tầng quan sát (tổng hợp ở [[observability-va-monitoring]]): [[salesforce-2017-log-pipeline]] (đo độ đầy đủ pipeline log) → [[miro-2020-prometheus-ha]] (HA cho Prometheus, lưu dài hạn rẻ) → [[airbnb-2026-monitoring-reliably]] (gỡ phụ thuộc vòng) → [[meta-2025-drp-root-cause]] (chẩn đoán tự động khi alert bắn)
+32. HA không thêm bản sao, khi storage đã tự dự phòng: [[alibaba-2025-polardb-smooth-switchover]] (PolarDB, lease và fence) ↔ [[alibaba-2026-rocketmq-ha]] (RocketMQ, NVMe PR trên đĩa chung)
+33. Capacity và chi phí theo hình dạng tải: [[expedia-2020-hpa]] (HPA: target, trễ, maxReplicas) ↔ [[fastly-2026-gini-edge-capacity]] (độ tập trung traffic quyết định cache và CPU)

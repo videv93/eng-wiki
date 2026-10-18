@@ -875,7 +875,8 @@
   ],
   "railway-2022-logs-v2": [
    "nen-tang-noi-bo-cho-service",
-   "realtime-va-fan-out"
+   "realtime-va-fan-out",
+   "observability-va-monitoring"
   ],
   "soundcloud-2016-lessons-in-resilience": [
    "load-shedding-va-backpressure",
@@ -1036,7 +1037,8 @@
   "upstash-2026-uptime-monitoring": [
    "su-co-va-postmortem",
    "failover-va-replica",
-   "xu-ly-su-co-va-on-call"
+   "xu-ly-su-co-va-on-call",
+   "observability-va-monitoring"
   ],
   "clickhouse-2026-wal-rus": [
    "doi-ngon-ngu-va-runtime",
@@ -1069,7 +1071,8 @@
    "nen-tang-noi-bo-cho-service"
   ],
   "trivago-2018-tach-monitoring-monolith": [
-   "monolith-va-microservices"
+   "monolith-va-microservices",
+   "observability-va-monitoring"
   ],
   "linkedin-2018-project-star-on-call": [
    "xu-ly-su-co-va-on-call",
@@ -1173,6 +1176,54 @@
    "xu-ly-su-co-va-on-call",
    "nen-tang-noi-bo-cho-service",
    "migration-khong-downtime"
+  ],
+  "alibaba-2026-rocketmq-ha": [
+   "failover-va-replica",
+   "chi-phi-ha-tang"
+  ],
+  "spotify-2021-kubernetes-cho-developer": [
+   "nen-tang-noi-bo-cho-service"
+  ],
+  "warpstream-2026-delayed-sequencing": [
+   "event-driven-va-message-queue",
+   "do-tin-cay-va-multi-region"
+  ],
+  "airbnb-2026-monitoring-reliably": [
+   "observability-va-monitoring",
+   "do-tin-cay-va-multi-region"
+  ],
+  "salesforce-2017-log-pipeline": [
+   "observability-va-monitoring",
+   "event-driven-va-message-queue"
+  ],
+  "cockroach-2026-pebble-value-separation": [
+   "chi-phi-ha-tang",
+   "chon-database-theo-workload"
+  ],
+  "miro-2020-prometheus-ha": [
+   "observability-va-monitoring",
+   "chi-phi-ha-tang"
+  ],
+  "meta-2025-drp-root-cause": [
+   "xu-ly-su-co-va-on-call",
+   "tu-dong-hoa-van-hanh",
+   "observability-va-monitoring"
+  ],
+  "expedia-2020-hpa": [
+   "tu-dong-hoa-van-hanh",
+   "chi-phi-ha-tang"
+  ],
+  "fastly-2026-gini-edge-capacity": [
+   "chi-phi-ha-tang",
+   "cache-va-invalidation",
+   "hot-partition-va-thundering-herd"
+  ],
+  "zig-2025-github-sang-codeberg": [
+   "migration-khong-downtime"
+  ],
+  "grammarly-2023-billing-platform": [
+   "giao-dich-phan-tan",
+   "event-driven-va-message-queue"
   ]
  },
  "url_slug": {
@@ -1400,7 +1451,19 @@
   "https://blog.x.com/engineering/en_us/topics/infrastructure/2023/the-data-platform-cluster-operator-service-for-hadoop-cluster-management": "twitter-2023-cluster-operator-hadoop",
   "https://www.uber.com/us/en/blog/adopting-arm-at-scale-transitioning-to-a-multi-architecture-environment/": "uber-2025-arm-multi-architecture",
   "https://engineering.zalando.com/posts/2023/01/how-we-manage-our-1200-incident-playbooks.html": "zalando-2023-incident-playbooks",
-  "https://www.uber.com/us/en/blog/adopting-arm-at-scale-bootstrapping-infrastructure/": "uber-2025-arm-bootstrapping"
+  "https://www.uber.com/us/en/blog/adopting-arm-at-scale-bootstrapping-infrastructure/": "uber-2025-arm-bootstrapping",
+  "https://www.alibabacloud.com/blog/rocketmq-high-availability-paper-admitted-to-acm-fse-second-level-takeover-of-stateful-services-without-replicating-business-data_603575": "alibaba-2026-rocketmq-ha",
+  "https://www.cockroachlabs.com/blog/value-separation-pebble-optimization/": "cockroach-2026-pebble-value-separation",
+  "https://www.warpstream.com/blog/the-art-of-being-lazy-log-lower-latency-and-higher-availability-with-delayed-sequencing": "warpstream-2026-delayed-sequencing",
+  "https://ziglang.org/news/migrating-from-github-to-codeberg/": "zig-2025-github-sang-codeberg",
+  "https://engineering.atspotify.com/2021/03/01/designing-a-better-kubernetes-experience-for-developers/": "spotify-2021-kubernetes-cho-developer",
+  "https://www.fastly.com/blog/using-gini-coefficient-plan-edge-capacity": "fastly-2026-gini-edge-capacity",
+  "https://airbnb.tech/infrastructure/monitoring-reliably-at-scale/": "airbnb-2026-monitoring-reliably",
+  "https://engineering.fb.com/2025/12/19/data-infrastructure/drp-metas-root-cause-analysis-platform-at-scale/": "meta-2025-drp-root-cause",
+  "https://medium.com/miro-engineering/prometheus-high-availability-and-fault-tolerance-strategy-long-term-storage-with-victoriametrics-82f6f3f0409e": "miro-2020-prometheus-ha",
+  "https://engineering.salesforce.com/our-journey-to-a-near-perfect-log-pipeline-6ae2f80cf7a0": "salesforce-2017-log-pipeline",
+  "https://medium.com/expedia-group-tech/autoscaling-in-kubernetes-why-doesnt-the-horizontal-pod-autoscaler-work-for-me-5f0094694054": "expedia-2020-hpa",
+  "https://www.grammarly.com/blog/engineering/billing-and-payments-platform/": "grammarly-2023-billing-platform"
  },
  "skipped": {
   "https://engineering.zalando.com/posts/2016/07/scaling-our-tech-organization-and-architecture.html": "chỉ là link video talk, không có nội dung",
@@ -1416,6 +1479,8 @@
   "https://building.nubank.com.br/how-we-deal-with-incidents/": "quy trình xử lý sự cố (process), không có kiến trúc",
   "https://technology.doximity.com/articles/modularizing-rails-monoliths-one-bite-at-a-time": "Chỉ là trang giới thiệu talk Rocky Mountain Ruby 2023 (video) + podcast, không có nội dung bài viết",
   "https://www.infoq.com/presentations/quora-analytics": "video talk trên InfoQ, không phải bài blog",
-  "https://yahooeng.tumblr.com/post/68823943185/nodejs-high-availability": "Bài hướng dẫn dùng thư viện npm (monitr/process-watcher), quá mỏng về tiến hoá hệ thống"
+  "https://yahooeng.tumblr.com/post/68823943185/nodejs-high-availability": "Bài hướng dẫn dùng thư viện npm (monitr/process-watcher), quá mỏng về tiến hoá hệ thống",
+  "https://discord.com/blog/how-discord-seamlessly-upgraded-millions-of-users-to-64-bit-architecture": "Bài về client desktop (nâng app 32-bit lên 64-bit, 2025), lệch chủ đề hệ thống backend",
+  "https://discord.com/blog/how-it-all-goes-live-an-overview-of-discords-streaming-technology": "Bài tổng quan pipeline client (capture/encode/decode) của Go Live, gần như không có phần backend; lệch chủ đề"
  }
 }

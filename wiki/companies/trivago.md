@@ -23,4 +23,5 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[chi-phi-ha-tang]]
 - [[event-driven-va-message-queue]]
 - [[monolith-va-microservices]]
+- [[observability-va-monitoring]]
 - [[tu-dong-hoa-van-hanh]]

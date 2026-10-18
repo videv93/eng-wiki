@@ -24,5 +24,6 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[deploy-va-release-an-toan]]
 - [[do-tin-cay-va-multi-region]]
 - [[nen-tang-noi-bo-cho-service]]
+- [[observability-va-monitoring]]
 - [[realtime-va-fan-out]]
 - [[su-co-va-postmortem]]

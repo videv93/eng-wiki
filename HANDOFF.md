@@ -1,22 +1,22 @@
 # Handoff — Engineering Blog Wiki
 
-Cập nhật: 2026-10-17 (sau đợt 13). Đọc file này + `CLAUDE.md` (schema, quy trình) trước khi làm tiếp. Lịch sử chi tiết ở `wiki/log.md`.
+Cập nhật: 2026-10-18 (sau đợt 14). Đọc file này + `CLAUDE.md` (schema, quy trình) trước khi làm tiếp. Lịch sử chi tiết ở `wiki/log.md`.
 
 ## 1. Hiện trạng
 
 | | Số lượng |
 |---|---|
-| Sources (`wiki/sources/`) | 249, đều đã đọc toàn văn |
-| Companies (`wiki/companies/`) | 82 |
-| Concepts (`wiki/concepts/`) | 21 |
-| Tổng trang (gồm index/overview) | 353; lint sạch: 0 link hỏng, 0 mồ côi; `check_sync.py` OK |
+| Sources (`wiki/sources/`) | 261, đều đã đọc toàn văn |
+| Companies (`wiki/companies/`) | 86 |
+| Concepts (`wiki/concepts/`) | 22 |
+| Tổng trang (gồm index/overview) | 370; lint sạch: 0 link hỏng, 0 mồ côi; `check_sync.py` OK |
 
 **Nguồn bài:** `engineering_blog_timeline.xlsx`.
 - Sheet "Bài chọn lọc" (29 bài): đã ingest hết.
-- Sheet "Roadmap đọc" (930 bài): đã ingest 205 bài (đợt 7: 15, đợt 8: 14, đợt 9: 11, đợt 10: 14, đợt 11: 15, đợt 12: 13, đợt 13: 14), đã bỏ 8 (lý do trong `tools/mapping.json` → `skipped`; `skipped` còn có Riot phần 1, vốn ngoài sheet). Bỏ qua mà chưa ghi vào `skipped` vì không tải được: DoorDash caching, Instacart item availability, Booking.com parallel replication (xem mục 4). Thêm 15 bài là phần tiếp của series không có trong sheet (SoundCloud, Tinder, Ele.me, Alibaba, Inngest, Riot Games, Yelp, Wix 2020 phần 2, Uber Arm phần 1).
+- Sheet "Roadmap đọc" (930 bài): đã ingest 217 bài (đợt 7: 15, đợt 8: 14, đợt 9: 11, đợt 10: 14, đợt 11: 15, đợt 12: 13, đợt 13: 14, đợt 14: 12), đã bỏ 10 (lý do trong `tools/mapping.json` → `skipped`; `skipped` còn có Riot phần 1, vốn ngoài sheet). Bỏ qua mà chưa ghi vào `skipped` vì không tải được: DoorDash caching, Instacart item availability, Booking.com parallel replication (xem mục 4). Thêm 15 bài là phần tiếp của series không có trong sheet (SoundCloud, Tinder, Ele.me, Alibaba, Inngest, Riot Games, Yelp, Wix 2020 phần 2, Uber Arm phần 1).
 
-**Concepts (21)** (mới nhất: `xu-ly-su-co-va-on-call`, tách phần quy trình/on-call khỏi su-co-va-postmortem ở đợt 12; trước đó `failover-va-replica`, `tu-dong-hoa-van-hanh`):
-sharding-va-tach-database, chon-database-theo-workload, migration-khong-downtime, monolith-va-microservices, nen-tang-noi-bo-cho-service, hot-partition-va-thundering-herd, do-tin-cay-va-multi-region, deploy-va-release-an-toan, chi-phi-ha-tang, scale-doc-truoc, doi-ngon-ngu-va-runtime, realtime-va-fan-out, sinh-id-phan-tan, cache-va-invalidation, su-co-va-postmortem, giao-dich-phan-tan, load-shedding-va-backpressure, event-driven-va-message-queue, tu-dong-hoa-van-hanh, failover-va-replica, xu-ly-su-co-va-on-call.
+**Concepts (22)** (mới nhất: `observability-va-monitoring` ở đợt 14 (hạ tầng metric/log/alert, giám sát hệ giám sát); `xu-ly-su-co-va-on-call`, tách phần quy trình/on-call khỏi su-co-va-postmortem ở đợt 12; trước đó `failover-va-replica`, `tu-dong-hoa-van-hanh`):
+sharding-va-tach-database, chon-database-theo-workload, migration-khong-downtime, monolith-va-microservices, nen-tang-noi-bo-cho-service, hot-partition-va-thundering-herd, do-tin-cay-va-multi-region, deploy-va-release-an-toan, chi-phi-ha-tang, scale-doc-truoc, doi-ngon-ngu-va-runtime, realtime-va-fan-out, sinh-id-phan-tan, cache-va-invalidation, su-co-va-postmortem, giao-dich-phan-tan, load-shedding-va-backpressure, event-driven-va-message-queue, tu-dong-hoa-van-hanh, failover-va-replica, xu-ly-su-co-va-on-call, observability-va-monitoring.
 
 ## 2. Cách chạy
 
@@ -26,7 +26,7 @@ cd ~/Downloads/eng-wiki
 #   python3 -m venv .venv && .venv/bin/pip install -q trafilatura openpyxl
 
 # Sau khi viết/sửa trang:
-python3 tools/build_companies.py   # sinh lại 82 trang company
+python3 tools/build_companies.py   # sinh lại 86 trang company
 python3 tools/build_index.py       # sinh index.md + lint wikilink/mồ côi
 python3 tools/check_sync.py --fix-mapping   # đồng bộ source↔concept, raw, company; ghi concepts vào mapping.json
 ```
@@ -46,7 +46,7 @@ python3 tools/check_sync.py --fix-mapping   # đồng bộ source↔concept, raw
 
 ### Cấu trúc `build_companies.py` (đã thành nhiều lớp qua các đợt)
 - `C` (dict gốc), `ADD`, `STORY`, `NEWCO`, `MORE`, rồi các block `# Đợt 3/4/5/6/7/8/9 …` gồm `C.update({...})` (công ty mới) và vòng `for k, add, story in [...]` (thêm mốc + nối thêm câu vào story của công ty cũ).
-- Các block đợt hiện có: 3 → 13 (đợt 13 chỉ có vòng `for k, add, story`, không có công ty mới).
+- Các block đợt hiện có: 3 → 14 (đợt 13 chỉ có vòng `for k, add, story`, không có công ty mới; đợt 14 có 4 công ty mới).
 - **Thêm đợt mới:** chèn một block tương tự **ngay trước dòng `for slug, (name, story, rows) in C.items():`**.
 - Mỗi row: `(năm_sắp_xếp, "giai đoạn", "mô tả", "source-slug")`; rows tự sắp theo năm. Nhãn hiển thị đặc biệt cho năm (không rõ năm, ước lượng) thì ghi vào `LABEL`.
 - **Assert hay gặp:** story có `[[source]]` mà rows không có source đó (đã gặp với Vitess) → thêm một row cho source đó.
@@ -79,17 +79,20 @@ python3 tools/check_sync.py --fix-mapping   # đồng bộ source↔concept, raw
    - Đợt 12 đã lấy: Airbnb/Shopify/PayPal/Monzo/LinkedIn (cụm incident + on-call → concept mới), Monzo deploy 100 lần/ngày, Dream11 OneClick, Google (InfoQ) microservice dependency, Tinder API gateway, Walmart MTH, trivago monitoring monolith, Canva session revocations, WarpStream Orbit. **Bẫy:** sheet đôi khi dùng domain khác cho bài đã có (Tinder `medium.com/tinder-engineering` vs `medium.com/tinder`), nên trước khi tải hãy grep tiêu đề/slug trong `wiki/sources/`.
    - Đợt 11 đã lấy: Uber hybrid core, GitLab tyranny of the clock, Dropbox incident management, SoundCloud Roshi + counts, Zig first outage, Hotstar EC2 Spot, Walmart BCDR, Booking incidents, LINE Flava, ClickHouse WAL-RUS, Alibaba PolarDB switchover, Coinbase Temporal, Twitter constraint management, Upstash uptime.
    - Đợt 13 đã lấy: Stack Overflow 2009 (HighScalability), Medium 2018 microservice + 2020 email digest, cụm SRE/tổ chức (Netflix CORE 2020, Mercari embedded SRE 2022, Booking RCM 2019, Zalando playbooks 2023), Redpanda 2026 shadow link + stretch cluster, Quora 2018 RI, Uber Arm 2 phần (2025), Twitter DCO 2023, Gojek GKE upgrade 2020, Railway horizontal scaling 2023.
-   - Ứng viên còn lại đáng xét cho đợt 14: Alibaba 2026 RocketMQ HA (bài về paper), Cockroach 2026 Pebble value separation, Anthropic 2025 postmortem (cân nhắc: AI infra), trivago 2021 postmortem xoá user GitHub (cân nhắc: lệch sang security/tổ chức), Zig 2025 GitHub → Codeberg, Spotify 2021 Kubernetes cho developer, Google Chubby (paper, qua blog acolyer), Grammarly billing/analytics, WarpStream 2026 delayed sequencing, Discord 2024 streaming overview, Miro Prometheus HA, Salesforce log pipeline, HighScalability 2018 "too many microservices", Expedia HPA, Fastly 2026 Gini capacity, Airbnb 2026 monitoring reliably at scale, Meta 2025 DrP root cause analysis. Chạy lại `filter_candidates.py` để tìm thêm (grep theo công ty mới hoặc từ khoá).
+   - Đợt 14 đã lấy: cụm observability (Salesforce 2017 log pipeline, Miro 2020 Prometheus HA, Airbnb 2026 monitoring, Meta 2025 DrP → concept mới), Alibaba 2026 RocketMQ HA, Cockroach 2026 Pebble, WarpStream 2026 Lightning/Ripcord, Zig 2025 Codeberg, Spotify 2021 Backstage K8s, Fastly 2026 Gini, Expedia 2020 HPA, Grammarly 2023 billing. Bỏ 2 bài Discord (64-bit client, Go Live: lệch sang client).
+   - Ứng viên còn lại đáng xét cho đợt 15: Anthropic 2025 postmortem (cân nhắc: AI infra), trivago 2021 postmortem xoá user GitHub (cân nhắc: lệch sang security/tổ chức), Google Chubby (paper, qua blog acolyer), Grammarly analytics pipeline (Spark), HighScalability 2018 "too many microservices", Expedia 2016 AWS data pipeline, Mercari "Embedded SRE at Mercari" 2022-02-21 (bài giới thiệu đi kèm, sẽ cho concept SRE thêm nguồn). Chạy lại `filter_candidates.py` để tìm thêm (grep theo công ty mới hoặc từ khoá; observability giờ đã có concept, nên ưu tiên bài về chi phí observability hoặc tracing).
+   - Mẹo đợt 14: `fetch_urls.py` tự rơi sang Wayback 2026 cho Medium (Miro, Expedia) nên không cần trình duyệt. Ngày bài: `curl -sL -A "Mozilla/5.0" <url> | grep -oE '"datePublished"…|published_time" content=…'` (với Medium thì curl bản `web.archive.org/web/<năm>id_/<url>`); WarpStream: `datePublished` là ngày cập nhật, ngày thật nằm cạnh icon lịch (regex tên tháng); Airbnb (airbnb.tech) không có ngày, dùng bản Wayback sớm nhất (`web/timemap/json?url=…&limit=2&fl=timestamp`).
    - Mẹo đợt 13: Wayback CDX hay trả "Temporarily Offline" hoặc rỗng cho bài Medium (`medium.engineering`, `medium.com/booking-com-infrastructure`) và Quora; khi đó đọc thẳng bằng Claude in Chrome (Medium mở được, ngày hiện trên trang). Quora: ngày thật lấy bằng `javascript_tool` tìm `creationTime` (micro giây) trong HTML. Uber: ngày chỉ hiện khi render JS, lấy bằng regex tên tháng trên `document.body.innerText` (giá trị đầu tiên). Sau `navigate`, gọi `tabs_context_mcp` trước `get_page_text` để tránh lỗi "navigated to a different domain". Tải snapshot Wayback cụ thể bằng một script nhỏ: `trafilatura.fetch_url("https://web.archive.org/web/<ts>id_/<url>")` rồi ghi raw/ theo format của `fetch_urls.py`. Đừng in thẳng kết quả CDX ra terminal (trang lỗi chứa ảnh base64 rất dài), nên dùng `head -c`.
    - Mẹo đợt 11: `blog.hotstar.com` bị chặn cả trong trình duyệt ("Permission denied") nhưng có bản Wayback (URL có `?gi=…`, tìm bằng `cdx?url=<url>*&filter=statuscode:200`). Ngày bài Uber chỉ hiện khi render JS (đọc bằng trình duyệt). developers.soundcloud.com có ngày dạng "May 9th, 2014" trong HTML.
    - Muốn xem lại toàn bộ danh sách: lọc sheet "Roadmap đọc" bằng openpyxl (cột: Công ty, Bước, Giai đoạn đọc, Năm, Tiêu đề bài, Link), bỏ các URL đã có trong `mapping.json` (`url_slug` + `skipped`).
 3. **Concept có thể tách tiếp** (làm cái đầu tiên trước; kiểm tra trùng với concept đang có trước khi tạo):
+   - Ranh giới đã chốt (đợt 14): `observability-va-monitoring` = hạ tầng quan sát (pipeline log/metric, HA của monitoring, giám sát từ bên ngoài, chẩn đoán tự động); `xu-ly-su-co-va-on-call` = ai được gọi và quy trình sau khi alert bắn. Bài về alert routing/lịch trực vẫn tag vào on-call.
    - *mô hình đặt SRE/reliability* (Netflix 2020 trung tâm, Mercari 2022 nhúng, Booking 2019 theo mức): hiện là mẫu 19 trong overview và các dòng bảng trong `xu-ly-su-co-va-on-call`; chỉ tách nếu thêm nguồn (Mercari "Embedded SRE at Mercari" 2022-02-21 là bài giới thiệu đi kèm, chưa ingest).
    - Ranh giới đã chốt: `failover-va-replica` = cơ chế bên trong một cụm/kho (promote, RPO, replication vs backup, active-active vs passive); `do-tin-cay-va-multi-region` = kiến trúc nhiều vùng/AZ, cell, dependency ngoài. Nguồn mới về failover thì tag vào trang mới, không vào do-tin-cay.
    - *trạng thái kẹt sau sự cố* (Railway 2026, Inngest 2026, Neon 2025): mới là mẫu 14 trong overview, chưa đủ để thành concept riêng.
    - Ranh giới đã chốt (đợt 12): `xu-ly-su-co-va-on-call` = quy trình, vai trò (IMOC/Incident Leader), lịch trực, ChatOps, tổ chức; `su-co-va-postmortem` = nội dung và bài học từng sự cố. Nguồn mới về on-call/quy trình tag vào trang mới.
    - *tải do chính hệ thống tạo ra* (Canva 2026 deploy nạp cache, GitLab 2019 cron đầu phút, retry storm): hiện rải ở hot-partition; mới là thứ tự đọc 26.
-4. **Câu hỏi mở còn treo** (xem mục "Câu hỏi mở" trong từng concept): phản hồi của cộng đồng Postgres cho bài Uber 2016; UUIDv7/ULID; Netflix active-active multi-region (2013); Twitter timeline fan-out; resharding một tenant khổng lồ; ngưỡng build vs buy; 2PC/XA trong production; postmortem mất dữ liệu thật (GitLab 2017); cách chọn set point/tốc độ lùi cho backpressure (chờ Canva phần 2); phối hợp load shedding giữa nhiều hệ khác team (Atlassian/Salesforce 2026 trả lời phần trong một hệ); outbox pattern (Wix 2020 chỉ có Kafka transaction); MTTA/MTTR trước-sau khi đổi quy trình on-call và ngưỡng chuyển sang team tự trực (xu-ly-su-co: Monzo ~100–150 engineer; Booking 2019 trả lời theo hướng chọn theo độ quan trọng từng hệ, Netflix 2020 kết hợp; vẫn thiếu số liệu MTTA/MTTR); cơ chế "đóng băng automation" khi tín hiệu bất thường diện rộng (tu-dong-hoa; Twitter 2023 trả lời phần "chặn khi đã tuyên bố sự cố", còn thiếu phần tự phát hiện).
+4. **Câu hỏi mở còn treo** (xem mục "Câu hỏi mở" trong từng concept): phản hồi của cộng đồng Postgres cho bài Uber 2016; UUIDv7/ULID; Netflix active-active multi-region (2013); Twitter timeline fan-out; resharding một tenant khổng lồ; ngưỡng build vs buy; 2PC/XA trong production; postmortem mất dữ liệu thật (GitLab 2017); cách chọn set point/tốc độ lùi cho backpressure (chờ Canva phần 2); phối hợp load shedding giữa nhiều hệ khác team (Atlassian/Salesforce 2026 trả lời phần trong một hệ); outbox pattern (Wix 2020 chỉ có Kafka transaction; Grammarly 2023 chỉ nhắc tên); MTTA/MTTR trước-sau khi đổi quy trình on-call và ngưỡng chuyển sang team tự trực (xu-ly-su-co: Monzo ~100–150 engineer; Booking 2019 trả lời theo hướng chọn theo độ quan trọng từng hệ, Netflix 2020 kết hợp; vẫn thiếu số liệu MTTA/MTTR cho thay đổi quy trình; Meta 2025 DrP có MTTR giảm 20–80% nhưng cho công cụ chẩn đoán, tự đo); cơ chế "đóng băng automation" khi tín hiệu bất thường diện rộng (tu-dong-hoa; Twitter 2023 trả lời phần "chặn khi đã tuyên bố sự cố", còn thiếu phần tự phát hiện).
 5. **WhatsApp vẫn chỉ có 1 nguồn:** cả sheet chỉ có đúng bài đã ingest; cần nguồn ngoài sheet (hỏi user trước). Các công ty khác có 1 nguồn: xem `grep -l "^sources: 1$" wiki/companies/*.md`.
 
 ## 5. Checklist mỗi đợt ingest

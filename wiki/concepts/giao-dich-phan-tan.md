@@ -1,7 +1,7 @@
 ---
 type: concept
 name: Giao dịch phân tán và nhất quán xuyên service
-sources: [wix-2015-mysql-thay-nosql, eleme-2020-giao-dich-phan-6, ebay-2019-grit-giao-dich-phan-tan, mercari-2019-giao-dich-thanh-toan, notion-2021-shard-postgres, figma-2024-horizontal-sharding, triggerdev-2024-xmin-horizon-vacuum, shopify-2026-redis-sang-mysql, riotgames-2015-chat-phan-3-persistence, wix-2020-6-event-driven-patterns-phan-2, deno-2023-deno-kv-internals, walmart-2019-bcdr-microservices]
+sources: [wix-2015-mysql-thay-nosql, eleme-2020-giao-dich-phan-6, ebay-2019-grit-giao-dich-phan-tan, mercari-2019-giao-dich-thanh-toan, notion-2021-shard-postgres, figma-2024-horizontal-sharding, triggerdev-2024-xmin-horizon-vacuum, shopify-2026-redis-sang-mysql, riotgames-2015-chat-phan-3-persistence, wix-2020-6-event-driven-patterns-phan-2, deno-2023-deno-kv-internals, walmart-2019-bcdr-microservices, grammarly-2023-billing-platform]
 ---
 # Giao dịch phân tán và nhất quán xuyên service
 
@@ -35,6 +35,7 @@ Với một DB quan hệ, `BEGIN … COMMIT` lo hết. Khi dữ liệu bị chia
 - **2020 · Wix:** trong luồng Payments → Checkout → Delivery/Inventory, Checkout phát trùng là giao hai lần; họ dùng **Kafka transaction** gói event mới cùng offset vừa đọc và idempotent producer ở đầu luồng, để cặp consume-produce exactly-once. Chỉ phủ phần nằm trong Kafka. [[wix-2020-6-event-driven-patterns-phan-2]]
 - **2022→2024 · Figma:** sharding tự xây **cố ý không hỗ trợ transaction nguyên tử xuyên shard**. Bảng cùng khoá shard được gom thành "colo" để vẫn join và transaction được bên trong. Transaction xuyên shard cho nghiệp vụ sống còn vẫn là việc còn lại. [[figma-2024-horizontal-sharding]]
 - **2023 · Deno:** Deno KV chỉ có **giao dịch không tương tác**: điều kiện (`versionstamp`), lệnh ghi và mutation không xung đột gửi một lần, xong trong 1–2 round-trip. Sequencer cấp số thứ tự tăng đơn điệu, evaluator dựng đồ thị phụ thuộc theo lô và **thực thi suy đoán** trên kết quả chưa bền, writer ghi xuống FoundationDB; hiệu ứng chỉ lộ ra sau commit. [[deno-2023-deno-kv-internals]]
+- **2023 · Grammarly:** hệ billing/payment nhiều PSP dùng **transactional outbox**, optimistic locking, idempotent message handling và retry thay cho giao dịch xuyên service (chỉ liệt kê, không có chi tiết). [[grammarly-2023-billing-platform]]
 - **2024 · Trigger.dev:** queue trên Redis, trạng thái trên Postgres. Khi Postgres quá tải, hai bên lệch nhau và một số queue kẹt, phải can thiệp tay. Họ cần bảo đảm giao dịch mạnh hơn giữa hai kho. [[triggerdev-2024-xmin-horizon-vacuum]]
 - **2025→2026 · Shopify:** chiều ngược lại: reservation trên Redis và sổ tồn kho trên MySQL là hai hệ, nên bước claim không nguyên tử. Họ **đưa reservation về MySQL** (mỗi đơn vị hàng một dòng + `SKIP LOCKED`) để có ACID cho cả reserve lẫn claim, bỏ hẳn một lớp bug. [[shopify-2026-redis-sang-mysql]]
 
@@ -56,6 +57,6 @@ Với một DB quan hệ, `BEGIN … COMMIT` lo hết. Khi dữ liệu bị chia
 
 ## Câu hỏi mở
 - Chưa có nguồn nào kể dùng **2PC/XA trong production** ở quy mô lớn và kết quả thế nào; GRIT chỉ có bài giới thiệu protocol.
-- Saga hay outbox pattern ở các công ty khác (Uber, Grab) chưa có trong wiki.
+- Saga hay outbox pattern ở các công ty khác (Uber, Grab) chưa có trong wiki. Grammarly 2023 xác nhận dùng transactional outbox trong hệ billing nhưng chỉ liệt kê, không kể cách triển khai hay sự cố ([[grammarly-2023-billing-platform]]).
 - Liên hệ: [[monolith-va-microservices]] (tách service sinh ra bài toán này), [[migration-khong-downtime]] (ghi kép cũng là một dạng giao dịch hai kho).
-- Liên hệ: [[event-driven-va-message-queue]] (event và CDC thay giao dịch xuyên service; outbox vẫn chưa có nguồn).
+- Liên hệ: [[event-driven-va-message-queue]] (event và CDC thay giao dịch xuyên service; outbox mới chỉ có nguồn nhắc tên: Grammarly 2023).

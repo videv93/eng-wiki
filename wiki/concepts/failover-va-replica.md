@@ -1,7 +1,7 @@
 ---
 type: concept
 name: Failover, replica và dự phòng dữ liệu
-sources: [meta-2014-mysql-gtid, gocardless-2017-incident-postgres, gitlab-2019-delayed-replication, quora-2016-chiu-tham-hoa, twilio-2017-ratequeue, capitalone-2020-active-active-shared-nothing, stripe-2026-tu-sua-fleet-database, flyio-2022-fly-postgres, cloudflare-2025-workers-kv-thiet-ke-lai, upstash-2026-redis-khi-mat-az, pinterest-2021-ads-streaming-ha, planetscale-2025-postgres-ha-cdc, github-2026-search-ha-ghes, booking-2014-crash-safe-replication, vitess-2022-vtorc, vitess-2026-emergency-reparent, alibaba-2026-polardb-x-ha, capitalone-2021-dynamodb-resiliency, render-2024-ha-postgresql, tigerbeetle-2026-trillion-transactions, walmart-2019-bcdr-microservices, twitter-2023-constraint-management, alibaba-2025-polardb-smooth-switchover, clickhouse-2026-wal-rus, upstash-2026-uptime-monitoring, redpanda-2026-shadow-linking, redpanda-2026-stretch-cluster]
+sources: [meta-2014-mysql-gtid, gocardless-2017-incident-postgres, gitlab-2019-delayed-replication, quora-2016-chiu-tham-hoa, twilio-2017-ratequeue, capitalone-2020-active-active-shared-nothing, stripe-2026-tu-sua-fleet-database, flyio-2022-fly-postgres, cloudflare-2025-workers-kv-thiet-ke-lai, upstash-2026-redis-khi-mat-az, pinterest-2021-ads-streaming-ha, planetscale-2025-postgres-ha-cdc, github-2026-search-ha-ghes, booking-2014-crash-safe-replication, vitess-2022-vtorc, vitess-2026-emergency-reparent, alibaba-2026-polardb-x-ha, capitalone-2021-dynamodb-resiliency, render-2024-ha-postgresql, tigerbeetle-2026-trillion-transactions, walmart-2019-bcdr-microservices, twitter-2023-constraint-management, alibaba-2025-polardb-smooth-switchover, clickhouse-2026-wal-rus, upstash-2026-uptime-monitoring, redpanda-2026-shadow-linking, redpanda-2026-stretch-cluster, alibaba-2026-rocketmq-ha]
 ---
 # Failover, replica và dự phòng dữ liệu
 
@@ -42,6 +42,7 @@ Trang này nói về cơ chế bên trong một cụm hay một kho dữ liệu.
 - **2026 · ClickHouse:** viết lại WAL-G bằng Rust (WAL-RUS) để WAL archival có bộ nhớ dự đoán được trên máy Postgres chật; tương thích hai chiều archive và cấu hình với WAL-G. Theo ClickHouse (nhà cung cấp). [[clickhouse-2026-wal-rus]]
 - **2026 · Upstash:** failover tự động che việc mất một replica, nên **mỗi replica có check riêng và mất một replica là sự cố** dù khách không thấy. [[upstash-2026-uptime-monitoring]]
 - **2026 · Redpanda:** hai kiểu sao chép cho Kafka API (theo nhà cung cấp). **Shadow link** bất đồng bộ, chạy trong broker cụm đích, **giữ nguyên offset**, sao cả offset consumer, ACL, schema; topic bóng chỉ đọc tới khi failover; đo được RPO khoảng 4 ms ở 2,5 GiB/s. **Stretch cluster** một cụm Raft trải nhiều region: ack khi đa số đã lưu nên **RPO = 0**, không có bước promote. [[redpanda-2026-shadow-linking]] [[redpanda-2026-stretch-cluster]]
+- **2026 · Alibaba:** RocketMQ một replica trên cloud disk, failover **không thêm bản sao dữ liệu**: node dự bị thấy đĩa qua Multi-Attach, quyền ghi rào bằng NVMe Persistent Reservation; phát hiện lỗi bằng **tiến độ lease trên đĩa chung** (bắt được I/O treo) thay vì heartbeat. Theo Alibaba, từ vài phút xuống vài giây, hàng chục nghìn lần diễn tập (bài giới thiệu paper). [[alibaba-2026-rocketmq-ha]]
 
 ## Các lựa chọn và đánh đổi
 | Câu hỏi | Lựa chọn | Ví dụ | Đánh đổi |
@@ -72,6 +73,7 @@ Trang này nói về cơ chế bên trong một cụm hay một kho dữ liệu.
 12. **Ở hệ nhiều service, RPO của từng database không cộng lại thành một điểm phục hồi chung**; cần log thay đổi + phát lại + idempotent ở tầng ứng dụng (Walmart 2019).
 13. **Bản sao để failover phải mang theo mọi thứ client cần, không chỉ dữ liệu**: offset consumer, ACL, schema, cấu hình; giữ nguyên offset thì failover chỉ là trỏ client sang cụm mới (Redpanda 2026, theo nhà cung cấp).
 14. **Sync quorum trải ≥3 miền lỗi đổi độ trễ ghi lấy RPO = 0 và không có bước promote; async giữ ghi nhanh nhưng luôn còn cửa sổ mất dữ liệu** — chọn theo loại dữ liệu (Redpanda 2026 stretch cluster vs shadow link).
+15. **Nếu storage đã tự dự phòng, HA có thể là bài toán chuyển quyền ghi, không phải thêm bản sao**: rào ghi ở tầng storage (fencing) và đo "còn ghi bền không" thay vì "còn sống không" (Alibaba 2026, RocketMQ; cùng hướng PolarDB 2025).
 
 ## Câu hỏi mở
 - RPO=0 xuyên region có giá bao nhiêu latency? WarpStream nói khoảng 80–100 ms p50 ([[warpstream-2025-chiu-su-co-region]]); chưa có nguồn đối chiếu từ phía DB quan hệ.

@@ -8,7 +8,7 @@ assessed_by: wiki
 roadmap: "4. Hành trình tiến hoá"
 url: "https://tech.trivago.com/post/2018-01-10-microservices-for-monitoring"
 tags: "Monolith, Microservices, Prometheus exporter, Go, PHP, Monitoring, Nomad, Consul"
-concepts: ["monolith-va-microservices"]
+concepts: ["monolith-va-microservices", "observability-va-monitoring"]
 fulltext: true
 ---
 # Splitting a Monitoring Monolith into Separate Components
@@ -37,5 +37,6 @@ fulltext: true
 - Cùng một framework (go-kit) có thể vừa với service này và thừa với service kia.
 
 ## Liên quan
+- [[observability-va-monitoring]]
 - [[trivago-2026-kafka-consumer-chi-phi]] · [[trivago-2026-keda-kafka-sinks]]
 - [[monolith-va-microservices]]

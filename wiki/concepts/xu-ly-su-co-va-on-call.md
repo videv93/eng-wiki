@@ -1,7 +1,7 @@
 ---
 type: concept
 name: Xử lý sự cố và on-call
-sources: [booking-2017-incidents-day-after, linkedin-2018-project-star-on-call, shopify-2018-chatops-incident, paypal-2021-incident-process, monzo-2022-scaling-on-call, dropbox-2021-incident-management, airbnb-2022-incident-management-slack, upstash-2026-uptime-monitoring, booking-2019-reliability-va-product-team, zalando-2023-incident-playbooks, netflix-2020-centralized-sre, mercari-2022-embedded-sre]
+sources: [booking-2017-incidents-day-after, linkedin-2018-project-star-on-call, shopify-2018-chatops-incident, paypal-2021-incident-process, monzo-2022-scaling-on-call, dropbox-2021-incident-management, airbnb-2022-incident-management-slack, upstash-2026-uptime-monitoring, booking-2019-reliability-va-product-team, zalando-2023-incident-playbooks, netflix-2020-centralized-sre, mercari-2022-embedded-sre, meta-2025-drp-root-cause]
 ---
 # Xử lý sự cố và on-call
 
@@ -26,6 +26,7 @@ Trang này nói về **quy trình, vai trò, công cụ và tổ chức trực**
 - **2021 · Dropbox:** ngân sách 21 phút down/tháng chia cho phát hiện, chẩn đoán, phục hồi. **Tự động khai báo SEV**; dịch vụ kiểm tra **cấu hình on-call của mọi team** qua API PagerDuty theo chuẩn bắt buộc; vai IMOC/TLOC/BMOC; IMOC bị hiểu sai dần (biết quy trình nhưng không chắn nhiễu) nên lập Backup Response Team. [[dropbox-2021-incident-management]]
 - **2021→2022 · Mercari:** mô hình **SRE nhúng**: thành viên Microservices SRE vào từng team sản phẩm vài tháng, trực on-call ở đó, đưa SLO và error budget thành điều kiện release, thêm SLI gần người dùng (độ trễ từ lúc cập nhật sản phẩm tới lúc search thấy). [[mercari-2022-embedded-sre]]
 - **2022 · Airbnb:** hơn 1.000 microservice, hàng trăm team. Bot Slack là **phễu duy nhất**: mở ticket Jira, tạo kênh, page qua danh mục service của PagerDuty, gom timeline từ tin nhắn gắn emoji, nhắc hạn ticket khắc phục. Log4j (12/2021): bot **page hơn 300 team trong vài phút**. [[airbnb-2022-incident-management-slack]]
+- **2025 · Meta:** DrP: playbook điều tra viết thành code (analyzer), **tự chạy khi alert bắn**, kết quả gắn vào alert cho người trực; theo Meta hơn 300 team, 50.000 lần phân tích/ngày, MTTR giảm 20–80%. [[meta-2025-drp-root-cause]]
 - **2026 · Upstash:** mất một replica cũng page on-call dù khách không thấy; tách kênh cảnh báo "chậm" (không đánh thức ai) khỏi "chết"; **sự cố chỉ đóng khi check bên ngoài xanh từ mọi điểm** và latency về nền. [[upstash-2026-uptime-monitoring]]
 
 ## Các lựa chọn và đánh đổi
@@ -64,8 +65,9 @@ Trang này nói về **quy trình, vai trò, công cụ và tổ chức trực**
 12. **Có một tầng alert trên KPI kinh doanh**, do một nhóm nhìn toàn hệ trực, để bắt sự cố liên service mà alert từng team bỏ sót (Netflix 2020).
 
 ## Câu hỏi mở
-- Các nguồn đều tự đánh giá quy trình của mình (khảo sát nội bộ, giờ tiết kiệm ước tính); chưa có số liệu kiểu MTTA/MTTR trước và sau thay đổi.
+- Các nguồn đều tự đánh giá quy trình của mình (khảo sát nội bộ, giờ tiết kiệm ước tính); chưa có số liệu kiểu MTTA/MTTR trước và sau thay đổi. Meta 2025 (DrP) là nguồn đầu tiên nêu mức giảm MTTR (20–80%), nhưng cho công cụ chẩn đoán tự động chứ không cho thay đổi quy trình trực, và vẫn là tự đo ([[meta-2025-drp-root-cause]]).
 - Khi nào nên chuyển từ nhóm trực chung sang trực theo team? Monzo đổi ở khoảng 100–150 engineer; chưa có nguồn thứ hai nêu ngưỡng theo số người. Booking 2019 trả lời theo hướng khác: không có ngưỡng chung, mà chọn **theo từng hệ**, dựa trên độ quan trọng kinh doanh (mức hỗ trợ 1–3). Netflix 2020 kết hợp cả hai: team tự trực service, nhóm trung tâm trực KPI kinh doanh.
 - Ba mô hình SRE (trung tâm ở Netflix, nhúng ở Mercari, theo mức ở Booking) đều do chính công ty tự mô tả; chưa có nguồn so sánh kết quả giữa các mô hình.
 - Bot ChatOps là phụ thuộc trong lúc sự cố: nếu Slack hoặc chính bot hỏng thì sao? Các nguồn không nói về đường dự phòng.
 - Liên hệ: [[su-co-va-postmortem]] (nội dung từng sự cố, postmortem), [[tu-dong-hoa-van-hanh]] (tự động khai báo, ChatOps), [[nen-tang-noi-bo-cho-service]] (nền tảng monitoring và định tuyến alert cho team), [[deploy-va-release-an-toan]] (khoá deploy, rollback trong sự cố).
+- Liên hệ: [[observability-va-monitoring]] (hạ tầng alert, giám sát từ bên ngoài, chẩn đoán tự động khi alert bắn).

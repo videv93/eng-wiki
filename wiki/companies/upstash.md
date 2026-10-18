@@ -23,6 +23,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[failover-va-replica]]
 - [[load-shedding-va-backpressure]]
 - [[migration-khong-downtime]]
+- [[observability-va-monitoring]]
 - [[scale-doc-truoc]]
 - [[su-co-va-postmortem]]
 - [[tu-dong-hoa-van-hanh]]

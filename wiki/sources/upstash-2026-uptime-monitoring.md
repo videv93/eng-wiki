@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "3. Vận hành & độ tin cậy"
 url: "https://upstash.com/blog/how-upstash-monitors-uptime"
 tags: "Monitoring, Synthetic check, Replica, Monitoring as code, Latency benchmark, Heartbeat, Incident"
-concepts: ["su-co-va-postmortem", "failover-va-replica", "xu-ly-su-co-va-on-call"]
+concepts: ["su-co-va-postmortem", "failover-va-replica", "xu-ly-su-co-va-on-call", "observability-va-monitoring"]
 fulltext: true
 ---
 # How Upstash Monitors Uptime: Every Replica, Every Minute, From Everywhere
@@ -35,5 +35,6 @@ fulltext: true
 - Monitoring as code giữ cho số check khớp với số tài nguyên khi fleet lớn lên.
 
 ## Liên quan
+- [[observability-va-monitoring]]
 - [[upstash-2026-redis-khi-mat-az]] · [[upstash-2026-qstash-tin-cay]]
 - [[su-co-va-postmortem]] · [[failover-va-replica]] · [[xu-ly-su-co-va-on-call]]

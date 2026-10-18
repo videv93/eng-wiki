@@ -109,3 +109,4 @@ Phần thiết kế để chịu lỗi (zone, region, bulkhead) nằm ở [[do-t
 - Liên hệ: [[tu-dong-hoa-van-hanh]] (automation không chạy đúng lúc hoặc khuếch đại sự cố: GoCardless 2017, OpenAI 2018).
 - Liên hệ: [[failover-va-replica]] (failover không chạy hoặc dự phòng đã mục: GoCardless 2017, Cloudflare 2025).
 - Liên hệ: [[xu-ly-su-co-va-on-call]] (quy trình, vai trò IMOC/Incident Leader, ChatOps, tổ chức trực).
+- Liên hệ: [[observability-va-monitoring]] (hệ giám sát chết cùng hệ được giám sát; đo độ đầy đủ của pipeline log).

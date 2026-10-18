@@ -1,7 +1,7 @@
 ---
 type: concept
 name: Cache và invalidation
-sources: [instagram-2011-what-powers-instagram, instagram-2015-multi-datacenter, stackoverflow-2016-architecture, slack-2018-workspace-preferences-eav, netflix-2018-evcache-ram-sang-ssd, pinterest-2018-kien-truc-feed, atlassian-2019-multi-region-latency-thap, grab-2019-bulkhead-fallback, discord-2020-go-sang-rust, pinterest-2020-scale-cache, dropbox-2022-magic-pocket-bo-ssd-cache, monzo-2023-giam-tai-khi-spike, meta-2025-tien-hoa-ha-tang, zalando-2025-event-driven-sang-api, airbnb-2026-adaptive-traffic-kv-store, canva-2024-su-co-api-gateway, eleme-2020-giao-dich-phan-4, alibaba-2019-thap-ky-database-phan-2, openai-2023-su-co-chatgpt-20-3, wix-2022-cache-cross-region, zerodha-2021-working-with-postgresql, railway-2026-su-co-cache-du-lieu-user, cloudflare-2026-dnssec-de-tld, soundcloud-2018-keeping-counts-in-sync, google-2021-microservice-dependency, canva-2026-session-revocations]
+sources: [instagram-2011-what-powers-instagram, instagram-2015-multi-datacenter, stackoverflow-2016-architecture, slack-2018-workspace-preferences-eav, netflix-2018-evcache-ram-sang-ssd, pinterest-2018-kien-truc-feed, atlassian-2019-multi-region-latency-thap, grab-2019-bulkhead-fallback, discord-2020-go-sang-rust, pinterest-2020-scale-cache, dropbox-2022-magic-pocket-bo-ssd-cache, monzo-2023-giam-tai-khi-spike, meta-2025-tien-hoa-ha-tang, zalando-2025-event-driven-sang-api, airbnb-2026-adaptive-traffic-kv-store, canva-2024-su-co-api-gateway, eleme-2020-giao-dich-phan-4, alibaba-2019-thap-ky-database-phan-2, openai-2023-su-co-chatgpt-20-3, wix-2022-cache-cross-region, zerodha-2021-working-with-postgresql, railway-2026-su-co-cache-du-lieu-user, cloudflare-2026-dnssec-de-tld, soundcloud-2018-keeping-counts-in-sync, google-2021-microservice-dependency, canva-2026-session-revocations, fastly-2026-gini-edge-capacity]
 ---
 # Cache và invalidation
 
@@ -59,6 +59,7 @@ Cache là cách rẻ nhất để một DB chịu được lượng đọc tăng
 - **2026 · Railway:** một thay đổi cấu hình CDN (bật Surrogate Keys) vô tình bật cache cho khoảng 0,05% domain đã tắt CDN; trong 52 phút, response GET không có header cache tường minh bị cache mặc định, nên **user có thể thấy trang của user khác**. Origin ghi `Cache-Control` thì an toàn. [[railway-2026-su-co-cache-du-lieu-user]]
 - **2026 · Cloudflare:** khi `.de` phát hành chữ ký DNSSEC sai, tỉ lệ trả lời đúng của 1.1.1.1 giữ được nhờ **serve stale** (RFC 8767): upstream lỗi thì tiếp tục trả bản ghi đã hết TTL. SERVFAIL tăng dần trong ba giờ theo nhịp cache hết hạn. [[cloudflare-2026-dnssec-de-tld]]
 - **2026 · Canva:** danh sách thu hồi session (12 giờ, hơn một triệu bản ghi) giữ trong bộ nhớ gateway. Bỏ nạp từ MySQL, chuyển sang **khối 30 phút trên S3**, mảng 16 byte đã sắp xếp (bộ nhớ giảm 87,5%); worker ghi bằng PUT có điều kiện, gateway cập nhật bằng GET có điều kiện. Không chọn Redis vì theo Canva chỉ dời vấn đề sang kho khác. [[canva-2026-session-revocations]]
+- **2026 · Fastly:** cache hit ratio ở POP dự đoán được từ **độ tập trung traffic** (căn bậc hai hệ số Gini + tỉ lệ top N khách); hai POP cùng tổng traffic có thể khác hẳn về cache và CPU. [[fastly-2026-gini-edge-capacity]]
 
 ## Các lựa chọn và đánh đổi
 | Lựa chọn | Ví dụ | Được | Mất |

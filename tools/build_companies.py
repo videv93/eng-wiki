@@ -617,6 +617,37 @@ for k, add, story in [
 ]:
     name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
 
+# Đợt 14 (2026-10-18)
+C.update({
+"cockroach-labs": ("Cockroach Labs", """Nguồn duy nhất của Cockroach Labs trong wiki nói về bên trong storage engine Pebble của CockroachDB: từ v25.4 (bật trong benchmark nightly cuối 6/2025), value lớn được tách khỏi key ra blob file để compaction chỉ chép handle; theo Cockroach Labs, workload value 4 KiB tăng khoảng 47% throughput trên cùng phần cứng. Đây là bài của nhà cung cấp và số liệu do họ tự đo [[cockroach-2026-pebble-value-separation]].""", [
+ (2025, "4. Điều chỉnh", "Value separation trong Pebble (v25.4): blob file, value handle, giới hạn reference depth, blob file rewrite (bài nhà cung cấp, đăng 1/2026).", "cockroach-2026-pebble-value-separation")]),
+"spotify": ("Spotify", """Hiện mới có một nguồn, về tổ chức nền tảng: khi team hạ tầng giữ cluster Kubernetes ở nhiều region và team tính năng chỉ deploy lên, năm 2021 Spotify viết plugin Kubernetes cho Backstage (developer portal nội bộ, nay mã nguồn mở) để người sở hữu service xem trạng thái service của mình trên mọi cluster ở một chỗ [[spotify-2021-kubernetes-cho-developer]].""", [
+ (2021, "3. Quy mô lớn", "Plugin Kubernetes cho Backstage: góc nhìn theo service, gom trạng thái từ nhiều cluster/region vào service catalog.", "spotify-2021-kubernetes-cho-developer")]),
+"fastly": ("Fastly", """Nguồn duy nhất của Fastly trong wiki là về capacity planning ở edge: mỗi POP chạy lẫn nhiều loại tải trên phần cứng nhiều đời nên không có một con số capacity. Năm 2026 Fastly mô tả mô hình đã chạy production hơn một năm, dùng hệ số Gini của traffic theo khách để dự đoán cache hit, rồi CPU, rồi headroom theo kịch bản; theo Fastly nó chính xác hơn các mô hình ML lớn và còn dẫn tới việc cố ý dồn traffic cho phần cứng cũ [[fastly-2026-gini-edge-capacity]].""", [
+ (2026, "3. Quy mô lớn", "Capacity planning POP: hệ số Gini → cache hit → CPU → headroom theo kịch bản; sai số khoảng 5%.", "fastly-2026-gini-edge-capacity")]),
+"miro": ("Miro", """Hiện mới có một nguồn: năm 2020 Miro mô tả cách làm HA cho Prometheus bằng hai bản giống hệt cùng scrape, chia nhiều nhóm nhỏ theo phần hạ tầng, và tách lưu dài hạn sang VictoriaMetrics trên đĩa cloud rẻ [[miro-2020-prometheus-ha]].""", [
+ (2020, "2. Tăng trưởng", "Prometheus HA bằng cặp giống hệt, Alertmanager cluster, PushGateway active/passive; lưu dài hạn VictoriaMetrics.", "miro-2020-prometheus-ha")]),
+})
+for k, add, story in [
+ ("alibaba", [(2026, "4. Điều chỉnh", "Bài giới thiệu paper FSE 2026: RocketMQ failover không thêm bản sao, rào ghi bằng NVMe PR trên đĩa Multi-Attach, lease trên đĩa chung.", "alibaba-2026-rocketmq-ha")],
+  " Cùng hướng đó ở tầng messaging, năm 2026 team RocketMQ giữ một replica trên cloud disk và chỉ thiết kế lại đường failover bằng rào ghi ở tầng storage, theo Alibaba từ vài phút xuống vài giây [[alibaba-2026-rocketmq-ha]]."),
+ ("warpstream", [(2026, "4. Điều chỉnh", "Lightning Topics (ack trước khi sắp thứ tự, theo LazyLog) và Ripcord Mode (nhận produce khi Control Plane sập).", "warpstream-2026-delayed-sequencing")],
+  " Cũng năm 2026, WarpStream bỏ bước commit ở Control Plane khỏi đường ack của producer (Lightning Topics), và dùng cùng cơ chế để Agent tiếp tục nhận ghi khi Control Plane sập (Ripcord Mode) [[warpstream-2026-delayed-sequencing]]."),
+ ("zig", [(2025, "4. Điều chỉnh", "Chuyển git hosting từ GitHub sang Codeberg vì CI tắc; repo cũ read-only, issue mới đánh số từ 30000.", "zig-2025-github-sang-codeberg")],
+  " Cuối 2025, Zig rời nốt GitHub sang Codeberg, theo Zig vì GitHub Actions làm CI tắc; issue cũ để nguyên ở GitHub, issue mới đánh số từ 30000 [[zig-2025-github-sang-codeberg]]."),
+ ("airbnb", [(2026, "3. Quy mô lớn", "Gỡ phụ thuộc vòng của metrics platform: cluster riêng, ingress Envoy ngoài service mesh, meta-monitoring, dead man's switch.", "airbnb-2026-monitoring-reliably")],
+  " Năm 2026 team Observability gỡ phụ thuộc vòng giữa metrics platform và chính hạ tầng nó quan sát (Kubernetes, Istio) [[airbnb-2026-monitoring-reliably]]."),
+ ("meta", [(2025, "3. Quy mô lớn", "DrP: playbook điều tra thành code, tự chạy khi alert bắn; 300+ team, 50.000 phân tích/ngày, MTTR giảm 20–80% (theo Meta).", "meta-2025-drp-root-cause")],
+  " Ở phía vận hành, năm 2025 Meta mô tả DrP, nền tảng biến playbook điều tra sự cố thành code chạy tự động khi alert bắn [[meta-2025-drp-root-cause]]."),
+ ("salesforce", [(2017, "3. Quy mô lớn", "Pipeline log mới trên Kafka: đo độ đầy đủ toàn fleet, từ khoảng 25% (12/2016) lên 99,99999% (9/2017).", "salesforce-2017-log-pipeline")],
+  " Một mốc sớm hơn nhiều: năm 2017 Salesforce đưa pipeline log trên Kafka từ khoảng 25% lên 99,99999% độ đầy đủ bằng cách đo toàn fleet và sửa từng chặng [[salesforce-2017-log-pipeline]]."),
+ ("expedia", [(2020, "3. Quy mô lớn", "Bài hướng dẫn HPA: target utilization, spike bị trung bình che, trễ khởi động, maxReplicas.", "expedia-2020-hpa")],
+  " Năm 2020, một bài hướng dẫn nội bộ giải thích vì sao bật HPA trên Kubernetes chưa đồng nghĩa có autoscaling chạy được [[expedia-2020-hpa]]."),
+ ("grammarly", [(2023, "3. Quy mô lớn", "Tổng quan hệ billing/payment: nhiều PSP, outbox, idempotency, circuit breaker, alert theo chỉ số kinh doanh.", "grammarly-2023-billing-platform")],
+  " Năm 2023 Grammarly mô tả tổng quan hệ billing/payment cho hơn 30 triệu người dùng mỗi ngày, chủ yếu là danh sách pattern chịu lỗi [[grammarly-2023-billing-platform]]."),
+]:
+    name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
+
 for slug, (name, story, rows) in C.items():
     p = W / "companies" / f"{slug}.md"
     srcs = sorted({r[3] for r in rows}); assert all(s in src for s in srcs), slug

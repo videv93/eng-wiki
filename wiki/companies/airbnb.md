@@ -2,12 +2,12 @@
 type: "company"
 name: "Airbnb"
 years: "2020–2026"
-sources: 4
+sources: 5
 ---
 # Airbnb
 
 ## Mạch tiến hoá
-Airbnb chuyển từ một ứng dụng Rails khổng lồ sang SOA, và lộ ra chi phí test: deep integration test cho mọi service không scale, nên họ chuyển sang tháp test + CD có canary analysis [[airbnb-2020-test-pipeline-soa]]. Năm 2025 với ba trụ sản phẩm, data warehouse chọn tách hoặc gộp mô hình tuỳ domain [[airbnb-2025-du-lieu-da-san-pham]]. Ở tầng dữ liệu, kho key-value Mussel đi từ quota QPS tĩnh sang quản lý traffic thích ứng: tính phí theo chi phí thật, cắt tải theo mức quan trọng, chặn hot key [[airbnb-2026-adaptive-traffic-kv-store]]. Với hơn một nghìn microservice do hàng trăm team giữ, năm 2022 Airbnb gom quy trình sự cố vào một bot Slack; khi có Log4j, bot gọi hơn 300 team trong vài phút [[airbnb-2022-incident-management-slack]].
+Airbnb chuyển từ một ứng dụng Rails khổng lồ sang SOA, và lộ ra chi phí test: deep integration test cho mọi service không scale, nên họ chuyển sang tháp test + CD có canary analysis [[airbnb-2020-test-pipeline-soa]]. Năm 2025 với ba trụ sản phẩm, data warehouse chọn tách hoặc gộp mô hình tuỳ domain [[airbnb-2025-du-lieu-da-san-pham]]. Ở tầng dữ liệu, kho key-value Mussel đi từ quota QPS tĩnh sang quản lý traffic thích ứng: tính phí theo chi phí thật, cắt tải theo mức quan trọng, chặn hot key [[airbnb-2026-adaptive-traffic-kv-store]]. Với hơn một nghìn microservice do hàng trăm team giữ, năm 2022 Airbnb gom quy trình sự cố vào một bot Slack; khi có Log4j, bot gọi hơn 300 team trong vài phút [[airbnb-2022-incident-management-slack]]. Năm 2026 team Observability gỡ phụ thuộc vòng giữa metrics platform và chính hạ tầng nó quan sát (Kubernetes, Istio) [[airbnb-2026-monitoring-reliably]].
 
 ## Timeline
 Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
@@ -18,14 +18,17 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 | 2022 | 3. Quy mô lớn | Bot Slack quản lý sự cố cho hơn 1.000 microservice: ticket, kênh, page qua PagerDuty, timeline; Log4j page hơn 300 team. | [[airbnb-2022-incident-management-slack]] |
 | 2025 | 4. Điều chỉnh | Summer Release (Homes + Experiences + Services); nguyên tắc mô hình dữ liệu "tách hay gộp, cấm lai". | [[airbnb-2025-du-lieu-da-san-pham]] |
 | 2026 | 4. Điều chỉnh | Mussel (KV store): rate limit theo request unit, load shedding theo mức quan trọng, phát hiện hot key + cache 3 giây + gộp request. | [[airbnb-2026-adaptive-traffic-kv-store]] |
+| 2026 | 3. Quy mô lớn | Gỡ phụ thuộc vòng của metrics platform: cluster riêng, ingress Envoy ngoài service mesh, meta-monitoring, dead man's switch. | [[airbnb-2026-monitoring-reliably]] |
 
 ## Concept liên quan
 - [[cache-va-invalidation]]
 - [[chon-database-theo-workload]]
 - [[deploy-va-release-an-toan]]
+- [[do-tin-cay-va-multi-region]]
 - [[hot-partition-va-thundering-herd]]
 - [[load-shedding-va-backpressure]]
 - [[monolith-va-microservices]]
 - [[nen-tang-noi-bo-cho-service]]
+- [[observability-va-monitoring]]
 - [[tu-dong-hoa-van-hanh]]
 - [[xu-ly-su-co-va-on-call]]

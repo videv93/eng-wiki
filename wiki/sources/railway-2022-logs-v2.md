@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "2. Lõi dữ liệu & mở rộng"
 url: "https://blog.railway.com/p/building-logs-v2"
 tags: "Logging, Vector, Polling, Streaming, Object storage"
-concepts: ["nen-tang-noi-bo-cho-service", "realtime-va-fan-out"]
+concepts: ["nen-tang-noi-bo-cho-service", "realtime-va-fan-out", "observability-va-monitoring"]
 fulltext: true
 ---
 # How We Rebuilt Our Log Storage and Search Infrastructure for Scale
@@ -37,4 +37,5 @@ fulltext: true
 ## Liên quan
 - [[nen-tang-noi-bo-cho-service]]
 - [[realtime-va-fan-out]]
+- [[observability-va-monitoring]]
 - Cùng công ty: [[railway-2026-su-co-us-east]]
