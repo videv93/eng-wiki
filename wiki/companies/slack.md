@@ -2,12 +2,12 @@
 type: "company"
 name: "Slack"
 years: "2016–2026"
-sources: 5
+sources: 6
 ---
 # Slack
 
 ## Mạch tiến hoá
-Slack bắt đầu bằng LAMP và giữ PHP vì *môi trường* của nó (mỗi request trạng thái sạch, vòng lặp sửa–tải lại). Họ cải tiến dần bằng HHVM và Hack thay vì viết lại [[slack-2016-php]]. Tầng dữ liệu đi từ MySQL active-active shard theo workspace sang Vitess. Lý do: khoá shard theo workspace vỡ vì khách doanh nghiệp lớn, Slack Connect và hot spot. Họ chọn giữ MySQL thay vì sang NoSQL/NewSQL [[slack-2020-vitess]]. Theo Slack, công ty bảo thủ với công nghệ mới ở phần sống còn. Một ví dụ nhỏ hơn cùng mạch: JSON blob tuỳ chọn workspace phình lên 55 KB+ được tách sang bảng EAV bằng ghi kép, đọc kép so sánh, bật dần [[slack-2018-workspace-preferences-eav]]. Ở tầng hạ tầng, năm 2023 Slack chuyển khoảng 60.000 instance EC2 sang IMDSv2 bằng module Terraform chung, danh sách ngoại lệ co dần, chặn ở tầng tổ chức và tự khắc phục [[slack-2023-migrate-imdsv2]]. Ở data platform, lối tắt SSH vào master EMR từ khoảng 2017 lan tới hơn 700 job; năm 2024 Slack chuyển hết sang nộp job qua REST, mở đường cho Spark on Kubernetes [[slack-2026-emr-ssh-sang-rest]].
+Slack bắt đầu bằng LAMP và giữ PHP vì *môi trường* của nó (mỗi request trạng thái sạch, vòng lặp sửa–tải lại). Họ cải tiến dần bằng HHVM và Hack thay vì viết lại [[slack-2016-php]]. Tầng dữ liệu đi từ MySQL active-active shard theo workspace sang Vitess. Lý do: khoá shard theo workspace vỡ vì khách doanh nghiệp lớn, Slack Connect và hot spot. Họ chọn giữ MySQL thay vì sang NoSQL/NewSQL [[slack-2020-vitess]]. Theo Slack, công ty bảo thủ với công nghệ mới ở phần sống còn. Một ví dụ nhỏ hơn cùng mạch: JSON blob tuỳ chọn workspace phình lên 55 KB+ được tách sang bảng EAV bằng ghi kép, đọc kép so sánh, bật dần [[slack-2018-workspace-preferences-eav]]. Ở tầng hạ tầng, năm 2023 Slack chuyển khoảng 60.000 instance EC2 sang IMDSv2 bằng module Terraform chung, danh sách ngoại lệ co dần, chặn ở tầng tổ chức và tự khắc phục [[slack-2023-migrate-imdsv2]]. Ở data platform, lối tắt SSH vào master EMR từ khoảng 2017 lan tới hơn 700 job; năm 2024 Slack chuyển hết sang nộp job qua REST, mở đường cho Spark on Kubernetes [[slack-2026-emr-ssh-sang-rest]]. Năm 2026, khi xây lại thông báo, họ đổi nghĩa preference của hàng triệu user bằng trường mới và diễn giải lúc đọc để giữ đường rollback [[slack-2026-xay-lai-notifications]].
 
 ## Timeline
 Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
@@ -21,6 +21,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 | 2020 | 3. Quy mô lớn | Vitess phục vụ 99% traffic MySQL, đỉnh 2,3M QPS, p99 11ms; COVID tăng 50% query/tuần thì tách keyspace ngay. | [[slack-2020-vitess]] |
 | 2023 | 3. Quy mô lớn | Chuyển khoảng 60.000 EC2 sang IMDSv2: đo theo instance, module Terraform chung với danh sách ngoại lệ, SCP, EventBridge và tự khắc phục. | [[slack-2023-migrate-imdsv2]] |
 | 2017→2024 | 4. Điều chỉnh | Bỏ SSH khỏi hơn 700 job Airflow trên EMR (8 region, 3 quý): nộp job qua gateway Quarry → YARN, lệnh shell qua YARN Distributed Shell. | [[slack-2026-emr-ssh-sang-rest]] |
+| 2026 | 4. Điều chỉnh | Xây lại preference thông báo: trường mới + backfill + diễn giải dữ liệu cũ lúc đọc thay vì viết lại tại chỗ. | [[slack-2026-xay-lai-notifications]] |
 
 ## Concept liên quan
 - [[cache-va-invalidation]]

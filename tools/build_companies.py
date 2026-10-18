@@ -876,6 +876,45 @@ for k, add, story in [
 ]:
     name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
 
+# Đợt 22 (2026-10-18)
+C.update({
+"postman": ("Postman", """Nguồn duy nhất của Postman trong wiki: service Sync (một trong những service đầu tiên) ôm cả WebSocket lẫn giao dịch DB, phình thành monolith nhiều team cùng sửa; năm 2019, gần 1 triệu kết nối đồng thời, mỗi lần deploy là một đợt kết nối lại mất 6–8 giờ mới hồi. Họ tách gateway Bifrost (giữ kết nối, ít deploy) khỏi API (logic), chuyển dần qua service bootstrap mà không phát hành client mới [[postman-2020-trieu-ket-noi-dong-thoi]].""", [
+ (2019, "3. Quy mô lớn", "Sync gần 1 triệu WebSocket; deploy gây kết nối lại hàng loạt 6–8 giờ; tách gateway Bifrost (Fastify + Redis) và API; chuyển dần qua Godserver (2019–2020).", "postman-2020-trieu-ket-noi-dong-thoi")]),
+})
+C["etcd"] = (C["etcd"][0], """Hai nguồn của etcd trong wiki. Hướng dẫn triển khai trên AWS EC2 (đăng 2017): theo etcd, kho đồng thuận mạnh thêm node là thêm độ bền nhưng ghi chậm đi, nên scale dọc chứ không scale ngang; ASG dùng để giữ số node chứ không để co giãn; EBS bền hơn nhưng chậm hơn instance store [[etcd-2017-trien-khai-tren-aws]]. Năm 2025, nâng cấp v3.5 → v3.6 hỏng vì membership ghi ở hai kho và một bug từ 2021 chỉ ghi promote learner vào kho cũ; lỗi ngủ yên tới khi kho mới thành nguồn sự thật, và bản sửa đầu sót trường hợp learner nhận snapshot sai từ máy cũ [[etcd-2025-loi-nang-cap-3-5-len-3-6]].""", C["etcd"][2] + [
+ (2021, "4. Điều chỉnh", "Bug từ v3.5.1: promote learner chỉ ghi v2store; lộ ra khi nâng v3.6 (v3store là nguồn sự thật); sửa v3.5.20, rồi v3.5.24 cho ca snapshot từ máy cũ (2025).", "etcd-2025-loi-nang-cap-3-5-len-3-6")])
+for k, add, story in [
+ ("linkedin", [(2015, "3. Quy mô lớn", "inCapacity: call graph realtime từ trace (Samza/Kafka), pagekey, self-latency, tìm nguyên nhân gốc tự động, chi phí và capacity theo trang.", "linkedin-2015-real-time-distributed-tracing")],
+  " Ở mảng quan sát, năm 2015 họ dựng call graph realtime từ tracing phân tán, gắn trang khởi phát vào trace để tìm nguyên nhân gốc và tính chi phí theo trang [[linkedin-2015-real-time-distributed-tracing]]."),
+ ("pinterest", [(2010, "1. Khởi đầu", "1 MySQL nhỏ trên Rackspace (3/2010) → EC2, MySQL + slave, MongoDB cho counter (1/2011).", "pinterest-2013-tu-0-den-hang-chuc-ty-pageview"),
+                (2011, "2. Tăng trưởng", "Gấp đôi mỗi 1,5 tháng: 5 công nghệ DB (Cassandra, Membase, Mongo...) hỏng đủ kiểu; kiến trúc lại về MySQL shard + Redis + Memcache + Solr (1/2012).", "pinterest-2013-tu-0-den-hang-chuc-ty-pageview"),
+                (2012, "3. Quy mô lớn", "Preshard 8 máy × 512 DB, ID 64 bit nhúng shard ID; chuyển dữ liệu 4–5 tháng có feature freeze; 88 MySQL, 200 Memcache, 40 kỹ sư (10/2012).", "pinterest-2013-tu-0-den-hang-chuc-ty-pageview"),
+                (2017, "3. Quy mô lớn", "Pintrace: tracing Python/Java qua framework chung, lấy mẫu 0,3%, collector Spark Streaming → Elasticsearch, mở mã nguồn vào OpenZipkin.", "pinterest-2017-distributed-tracing")],
+  " Trước đó, theo talk được HighScalability tóm tắt (2013), họ đi từ một MySQL (2010) qua giai đoạn năm công nghệ DB cùng hỏng tới MySQL shard thủ công với ID nhúng shard (2012) [[pinterest-2013-tu-0-den-hang-chuc-ty-pageview]]; năm 2017 họ dựng tracing phân tán Pintrace [[pinterest-2017-distributed-tracing]]."),
+ ("stripe", [(2019, "3. Quy mô lớn", "Canonical log line: một dòng mỗi request mỗi service; schema protobuf, Kafka → S3 → Redshift/Presto, nuôi Developer Dashboard.", "stripe-2019-canonical-log-lines")],
+  " Năm 2019, họ kể kỹ thuật canonical log line: mỗi request phát một dòng log gom mọi thông tin chính, dùng cho cả điều tra sự cố, analytics và dashboard của khách [[stripe-2019-canonical-log-lines]]."),
+ ("discord", [(2026, "3. Quy mô lớn", "Tracing cho Elixir: Envelope mang trace context qua message passing; lấy mẫu theo kích thước fan-out; bỏ giải context của request không lấy mẫu.", "discord-2026-tracing-elixir")],
+  " Năm 2026 họ thêm tracing vào stack Elixir: bọc message để mang trace context, lấy mẫu theo số người nhận của fan-out và cắt overhead của chính tracing [[discord-2026-tracing-elixir]]."),
+ ("clickhouse", [(2024, "3. Quy mô lớn", "(Khách LinkedIn) Tracing trên ClickHouse: 0,8 nghìn tỉ span/ngày ở 1% mẫu; 2025–2026 gom metadata 13 tỉ metric từ ba hệ về một shard sau gateway.", "clickhouse-2026-linkedin-tracing-sang-metric")],
+  " Một bài 2026 kể lại hệ của khách hàng LinkedIn: tracing rồi metadata metric trên ClickHouse, migrate trong suốt nhờ gateway [[clickhouse-2026-linkedin-tracing-sang-metric]]."),
+ ("disney-hotstar", [(2019, "3. Quy mô lớn", "Pub/sub MQTT (EMQX) cho Social Feed IPL: tách node publish, ELB pre-warm, reverse bridge thay cụm; 50 triệu kết nối với 200 node.", "hotstar-2019-pubsub-50m-ket-noi")],
+  " Cùng năm 2019, Social Feed realtime cần pub/sub cho 50 triệu kết nối: họ bỏ cơ chế cụm của broker MQTT, để mỗi node subscribe tự kéo tin từ node publish [[hotstar-2019-pubsub-50m-ket-noi]]."),
+ ("triggerdev", [(2025, "3. Quy mô lớn", "Realtime: replication slot Postgres qua ElectricSQL + long poll thay WebSocket; JWT có scope; rate limit Redis Lua; 20.000 cập nhật/giây.", "triggerdev-2025-realtime-20000-update")],
+  " Năm 2025 họ dựng realtime bằng chính WAL của Postgres (replication slot qua ElectricSQL) và long poll thay vì WebSocket [[triggerdev-2025-realtime-20000-update]]."),
+ ("netflix", [(2021, "3. Quy mô lớn", "Prodicle Distribution chuyển workflow bất đồng bộ (watermark) lên nền tảng Cosmos có cổng quan sát Nirvana (1–4/2021).", "netflix-2021-observability-async-workflow")],
+  " Năm 2021 một team sản phẩm của Studio chuyển workflow bất đồng bộ lên nền tảng nội bộ Cosmos để có observability sẵn [[netflix-2021-observability-async-workflow]]."),
+ ("flyio", [(2020, "2. Tăng trưởng", "Nền tảng ban đầu: proxy Rust + driver Nomad (Firecracker).", "flyio-2023-tach-scheduler-khoi-orchestrator"),
+            (2023, "4. Điều chỉnh", "Bỏ Nomad: orchestrator `flyd` kiểu thị trường, mỗi worker là nguồn sự thật (BoltDB), trạng thái toàn hệ qua Corrosion, chính sách đẩy ra client.", "flyio-2023-tach-scheduler-khoi-orchestrator")],
+  " Năm 2023 họ thay Nomad bằng orchestrator tự viết `flyd`: không bin packing, không đồng thuận, thất bại nhanh và đồng bộ để scale từ 0 theo request [[flyio-2023-tach-scheduler-khoi-orchestrator]]."),
+ ("alibaba", [(2022, "4. Điều chỉnh", "(Blog Apache Dubbo) Thay HSF bằng Dubbo3: hơn 2.000 ứng dụng, 400.000 node trước Double 11 2022; Ele.me thay hệ tự xây; service discovery theo ứng dụng.", "alibaba-2023-dubbo3-thay-hsf2")],
+  " Ở tầng microservice, framework RPC nội bộ HSF và hệ của Ele.me hội tụ về Dubbo3 mã nguồn mở năm 2021–2022 [[alibaba-2023-dubbo3-thay-hsf2]]."),
+ ("slack", [(2026, "4. Điều chỉnh", "Xây lại preference thông báo: trường mới + backfill + diễn giải dữ liệu cũ lúc đọc thay vì viết lại tại chỗ.", "slack-2026-xay-lai-notifications")],
+  " Năm 2026, khi xây lại thông báo, họ đổi nghĩa preference của hàng triệu user bằng trường mới và diễn giải lúc đọc để giữ đường rollback [[slack-2026-xay-lai-notifications]]."),
+ ("stack-overflow", [(2025, "4. Điều chỉnh", "Ingress-NGINX bị khai tử (11/2025): đánh giá ba Gateway API bằng test từ cấu hình production, chọn Istio (bài 5/2026).", "stackoverflow-2026-thay-ingress-nginx")],
+  " Năm 2026, khi Ingress-NGINX bị khai tử, họ đánh giá và chọn Istio làm Gateway API cho các cụm Kubernetes [[stackoverflow-2026-thay-ingress-nginx]]."),
+]:
+    name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
+
 for slug, (name, story, rows) in C.items():
     p = W / "companies" / f"{slug}.md"
     srcs = sorted({r[3] for r in rows}); assert all(s in src for s in srcs), slug

@@ -2,14 +2,14 @@
 type: "company"
 name: "Discord"
 years: "2017–2026"
-sources: 5
+sources: 6
 ---
 # Discord
 
 ## Mạch tiến hoá
 Hiếm có công ty nào kể **cùng một bài toán qua 6 năm** như Discord. Năm 2015 họ cố ý dùng một replica set MongoDB để ra sản phẩm trong 2 tháng, kèm đường thoát. Họ phân tích workload rồi chuyển sang Cassandra 12 node với partition key `(channel, bucket)` [[discord-2017-billions-messages]]. Đến 2022 cụm đó lên 177 node và nhiều toil (hot partition, compaction, GC của JVM). Họ thêm data service Rust gộp request, rồi migrate sang ScyllaDB 72 node trong 9 ngày [[discord-2023-trillions-messages]].
 
-Song song là mạch về runtime. Elixir/BEAM được giữ và tối ưu bằng thư viện riêng cho fan-out và các đường nóng [[discord-2017-elixir-5m-users]]. Rust vào từ một service duy nhất (Read States) vì GC của Go [[discord-2020-go-sang-rust]] và đến 2022 thành ngôn ngữ của tầng data service. Theo Discord, họ đạt 250+ triệu user với dưới 50 kỹ sư (2020). Năm 2026 một thay đổi cấu hình khi lên Kubernetes gây sự cố voice dây chuyền; postmortem cho thấy mặt trái của mô hình actor (process đơn luồng trên đường nóng) [[discord-2026-voice-outage]].
+Song song là mạch về runtime. Elixir/BEAM được giữ và tối ưu bằng thư viện riêng cho fan-out và các đường nóng [[discord-2017-elixir-5m-users]]. Rust vào từ một service duy nhất (Read States) vì GC của Go [[discord-2020-go-sang-rust]] và đến 2022 thành ngôn ngữ của tầng data service. Theo Discord, họ đạt 250+ triệu user với dưới 50 kỹ sư (2020). Năm 2026 một thay đổi cấu hình khi lên Kubernetes gây sự cố voice dây chuyền; postmortem cho thấy mặt trái của mô hình actor (process đơn luồng trên đường nóng) [[discord-2026-voice-outage]]. Năm 2026 họ thêm tracing vào stack Elixir: bọc message để mang trace context, lấy mẫu theo số người nhận của fan-out và cắt overhead của chính tracing [[discord-2026-tracing-elixir]].
 
 ## Timeline
 Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
@@ -23,6 +23,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 | 2020 | 3. Quy mô lớn | Mọi DB trừ cụm tin nhắn đã chuyển sang ScyllaDB. | [[discord-2023-trillions-messages]] |
 | 2022 | 3. Quy mô lớn | Data service Rust (request coalescing); migrate hàng nghìn tỷ tin sang ScyllaDB trong 9 ngày; 177 → 72 node, p99 đọc 40–125ms → 15ms. | [[discord-2023-trillions-messages]] |
 | 2026 | 3. Quy mô lớn | Sự cố voice 3 giờ: đổi cấu hình pod khi lên Kubernetes làm 17% session dừng đột ngột → bão kết nối lại → supervisor đơn luồng của voice syncers tắc. Thêm admission webhook, PartitionSupervisor, rate limit. | [[discord-2026-voice-outage]] |
+| 2026 | 3. Quy mô lớn | Tracing cho Elixir: Envelope mang trace context qua message passing; lấy mẫu theo kích thước fan-out; bỏ giải context của request không lấy mẫu. | [[discord-2026-tracing-elixir]] |
 
 ## Concept liên quan
 - [[cache-va-invalidation]]
@@ -37,3 +38,4 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[sharding-va-tach-database]]
 - [[sinh-id-phan-tan]]
 - [[su-co-va-postmortem]]
+- [[tracing-phan-tan]]

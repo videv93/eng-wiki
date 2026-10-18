@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "2. Lõi dữ liệu & mở rộng"
 url: "https://clickhouse.com/blog/scaling-observability-beyond-100pb-wide-events-replacing-otel"
 tags: "Observability, Logging, OpenTelemetry, ClickHouse, Wide events, High cardinality, Pull-based, Cost"
-concepts: ["observability-va-monitoring", "chi-phi-ha-tang"]
+concepts: ["observability-va-monitoring", "chi-phi-ha-tang", "tracing-phan-tan"]
 fulltext: true
 ---
 # Scaling our Observability platform beyond 100 Petabytes by embracing wide events and replacing OTel
@@ -48,5 +48,6 @@ fulltext: true
 - Wide event + kho cột thay cho metric tiền tổng hợp khi câu hỏi điều tra không biết trước; đổi lại cần kho lưu và truy vấn đủ rẻ.
 
 ## Liên quan
+- [[tracing-phan-tan]]
 - Cùng công ty: [[clickhouse-2026-wal-rus]]
 - [[observability-va-monitoring]] · [[chi-phi-ha-tang]]

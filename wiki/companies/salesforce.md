@@ -24,3 +24,4 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[load-shedding-va-backpressure]]
 - [[monolith-va-microservices]]
 - [[observability-va-monitoring]]
+- [[tracing-phan-tan]]

@@ -1,7 +1,7 @@
 ---
 type: concept
 name: Sinh ID phân tán
-sources: [twitter-2010-snowflake, instagram-2011-sharding-ids, discord-2017-billions-messages, figma-2024-horizontal-sharding, segment-2017-ksuid, wix-2015-mysql-thay-nosql, twilio-2014-thay-data-pipeline]
+sources: [twitter-2010-snowflake, instagram-2011-sharding-ids, discord-2017-billions-messages, figma-2024-horizontal-sharding, segment-2017-ksuid, wix-2015-mysql-thay-nosql, twilio-2014-thay-data-pipeline, pinterest-2013-tu-0-den-hang-chuc-ty-pageview]
 ---
 # Sinh ID phân tán
 
@@ -16,6 +16,7 @@ Khi chỉ có một database, `AUTO_INCREMENT` là đủ. Khi dữ liệu nằm 
 
   Họ loại ticket server (không đảm bảo thứ tự), UUID (128 bit), ZooKeeper sequential (chậm, giảm availability). **Snowflake** = timestamp + worker number (lấy từ ZooKeeper lúc khởi động) + sequence. [[twitter-2010-snowflake]]
 - **2011 · Instagram:** cùng bài toán, cân nhắc cả ba phương án trên. Snowflake gần nhất với nhu cầu nhưng phải thêm service + ZooKeeper. Họ đưa ý tưởng vào **trong Postgres**: 41 bit thời gian + 13 bit shard logic + 10 bit sequence, sinh bằng PL/pgSQL. [[instagram-2011-sharding-ids]]
+- **2012 · Pinterest:** ID 64 bit = shard ID 16 bit + type 10 bit + local ID (auto increment của MySQL), không dùng bảng tra như Twitter vì mỗi query MySQL trên AWS khoảng 3 ms; đổi lại dữ liệu gắn vào shard mãi mãi. [[pinterest-2013-tu-0-den-hang-chuc-ty-pageview]]
 - **2014 · Twilio:** mẹo tạm khi tách shard mà hai master cùng nhận ghi: `auto_increment_offset/increment` cho shard0 sinh số lẻ, shard1 sinh số chẵn, rồi bỏ khi đã tách xong. [[twilio-2014-thay-data-pipeline]]
 - **2015 · Wix:** dùng MySQL như kho key/value, active-active ở 3 DC; bỏ serial key (gây lock, khó active-active), dùng **GUID do client sinh** (`varchar(50)`). [[wix-2015-mysql-thay-nosql]]
 - **2017 · Discord:** mọi ID là Snowflake. Nhờ sắp được theo thời gian, `message_id` làm luôn clustering key trong Cassandra (thay cho `created_at`, vốn có thể trùng). [[discord-2017-billions-messages]]

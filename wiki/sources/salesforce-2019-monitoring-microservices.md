@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "4. Hành trình tiến hoá"
 url: "https://engineering.salesforce.com/implementation-of-a-monitoring-strategy-for-products-based-on-microservices-24ad24c4c3e5"
 tags: "Monitoring, Availability, Microservices, Synthetic transactions, Service mesh, Inbound/outbound monitoring, Tracing, Cardinality, ETL"
-concepts: ["observability-va-monitoring", "monolith-va-microservices"]
+concepts: ["observability-va-monitoring", "monolith-va-microservices", "tracing-phan-tan"]
 fulltext: true
 ---
 # Implementation of a monitoring strategy for products based on microservices
@@ -40,5 +40,6 @@ fulltext: true
 - Một cái giá ít được nhắc của microservice: chuẩn hoá metric và chuyển tiếp trace ID là việc phải phối hợp mọi team ([[monolith-va-microservices]]).
 
 ## Liên quan
+- [[tracing-phan-tan]]
 - Cùng công ty: [[salesforce-2017-log-pipeline]] · [[salesforce-2026-load-shedding-tier-0]]
 - [[observability-va-monitoring]] · [[monolith-va-microservices]]

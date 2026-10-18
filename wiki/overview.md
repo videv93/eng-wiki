@@ -4,7 +4,7 @@ name: Lộ trình từ đơn giản đến phức tạp
 ---
 # Lộ trình: hệ thống tiến hoá từ đơn giản đến phức tạp
 
-Tổng hợp từ 358 nguồn (đã đọc toàn văn) của 98 công ty, 1999–2026. Các giai đoạn dưới đây không phải đường bắt buộc: nhiều công ty dừng lại, đi tắt hoặc quay ngược.
+Tổng hợp từ 373 nguồn (đã đọc toàn văn) của 99 công ty, 1999–2026. Các giai đoạn dưới đây không phải đường bắt buộc: nhiều công ty dừng lại, đi tắt hoặc quay ngược.
 
 ## Giai đoạn 1: Khởi đầu đơn giản
 Một app, một database quan hệ, công nghệ quen thuộc. Mục tiêu là đội nhỏ vận hành được.
@@ -47,6 +47,7 @@ Một app, một database quan hệ, công nghệ quen thuộc. Mục tiêu là 
 - Hàng trăm service, hàng trăm người: ai được gọi, ai chỉ huy, lịch trực sinh tự động, ChatOps: [[xu-ly-su-co-va-on-call]]
 - Ít SRE, nhiều team: đội reliability đứng ở trung tâm, nhúng vào team hay chia theo mức, và nhân rộng thực hành bằng mặc định: [[mo-hinh-to-chuc-sre]]
 - Hệ quan sát thành một hệ phân tán riêng: pipeline log/metric phải đo độ đầy đủ, tách nóng/lạnh, và không được chết cùng hạ tầng nó quan sát: [[observability-va-monitoring]]
+- Theo một request qua hàng chục service: truyền trace context, lấy mẫu theo hình dạng tải, hay một dòng log tổng hợp mỗi request: [[tracing-phan-tan]]
 - Hoá đơn hạ tầng thành một trục scale riêng; tự xây hay thuê: [[chi-phi-ha-tang]]
 - Dữ liệu bền rời khỏi máy xử lý (đĩa qua mạng, storage dùng chung, object storage) để compute co giãn và thay thế mà không chép dữ liệu, đổi lại latency mỗi lần ghi: [[tach-compute-va-storage]]
 
@@ -93,6 +94,7 @@ Một app, một database quan hệ, công nghệ quen thuộc. Mục tiêu là 
 26. **Trần ghi nằm ở chỗ ít ai nhìn:** replication đơn luồng giới hạn master ở khoảng một core, và parallel replication chỉ nâng 1,3 đến 3,8 lần (Booking 2015–2016) [[booking-2015-parallel-replication-benchmark]] [[booking-2016-optimistic-parallel-replication]]; mỗi index là một lần ghi WAL nữa trên mọi dòng (Tiger Data 2026) [[tigerdata-2026-chi-phi-mot-insert]]; hệ đồng thuận thêm node là ghi chậm đi (etcd 2017) [[etcd-2017-trien-khai-tren-aws]]; block size 1K của XFS do script cài đặt đặt từ trước làm mọi request ghi căn lệch trên NVMe 4K, đĩa phải read-modify-write (ScyllaDB 2026) [[scylladb-2026-ghi-xuong-dia-xfs]].
 27. **Chi phí cố định mỗi thao tác thắng chi phí của việc thật:** Cloudflare 2026 ghi kết quả quét từng dòng, có lần nửa triệu round-trip trong một lời gọi API, đổi sang `UNNEST`/`COPY` [[cloudflare-2026-scaling-security-scans]]; TigerBeetle 2024 cho rằng row lock giữ qua round-trip làm database đa dụng không scale được ghi sổ kép [[tigerbeetle-2024-transaction-processing]]; Redis 2026 dời cả slot thay vì từng key, nhanh tới 30 lần [[redis-2026-atomic-slot-migration]]. Tổng hợp ở [[batching-va-round-trip]].
 28. **Đo từng phần trước khi tối ưu, vì phần tưởng là chi phí thường không phải:** Mercari 2026 làm tải image nhanh hơn 70–80% mà job chỉ nhanh hơn 15%, vì giải nén mới chiếm phần lớn [[mercari-2026-cache-ci-image-runner-tam]]; ScyllaDB 2026 so IOTune với `fio` để biết lỗi ở phía mình, rồi tắt hẳn bộ điều tiết để xác nhận nghi phạm [[scylladb-2026-bigger-instances-khong-scale]]; công cụ benchmark nghẽn CPU làm DB trông như nút thắt (YCSB, [[scylladb-2026-rust-driver-dynamodb]]); Snowflake 2026 gỡ ghi thì metadata thành chi phí chính, gỡ tiếp thì chờ I/O lộ ra [[snowflake-2026-adaptive-warehouses]].
+29. **Tách thứ giữ trạng thái lâu khỏi thứ hay thay đổi:** Postman 2019 tách gateway giữ một triệu WebSocket khỏi logic hay deploy, vì mỗi lần deploy là một đợt kết nối lại 6–8 giờ [[postman-2020-trieu-ket-noi-dong-thoi]]; Hotstar 2019 bỏ cụm broker đồng bộ trạng thái, để node lá tự kéo tin [[hotstar-2019-pubsub-50m-ket-noi]]; Fly.io 2023 để mỗi worker tự là nguồn sự thật của mình, chính sách thay đổi thường xuyên đẩy ra client [[flyio-2023-tach-scheduler-khoi-orchestrator]].
 ## Các phản ví dụ nên đọc sớm
 - LinkedIn: monolith API 400+ kỹ sư, cô lập lỗi bằng nhiều cụm chứ không bằng microservices. [[linkedin-2017-multi-cluster-monolith]]
 - Stack Overflow: monolith, 209 triệu request/ngày, thực tế chỉ cần 1 web server, nhưng mọi thứ đều dư thừa. [[stackoverflow-2016-architecture]] Lựa chọn scale up có từ 2009. [[stackoverflow-2009-architecture]]
@@ -148,3 +150,6 @@ Một app, một database quan hệ, công nghệ quen thuộc. Mục tiêu là 
 45. Operator như vòng điều khiển: [[planetscale-2026-k8s-feedback-loops]] (level-triggered, snapshot quan sát) ↔ [[kubernetes-2026-controller-runtime-cache]] (cache và work queue bên dưới) ↔ [[kubernetes-2024-cozystack-api-server]] (khi không cần reconcile: extension API server proxy thẳng)
 46. Điều tra hiệu năng I/O (series ScyllaDB 2026): [[scylladb-2026-bigger-instances-khong-scale]] (bộ điều tiết bóp oan vì `INT_MAX`) → [[scylladb-2026-ghi-xuong-dia-xfs]] (các giả thuyết sai, XFS block 1K) → [[scylladb-2026-storage-io-pitfalls]] (checklist ba tầng) ↔ [[scylladb-2026-integrated-gauges-io]] (gauge nói dối, tích phân theo thời gian)
 47. File nhỏ và ghi thưa trên data lake: [[alibaba-2026-kafka-sang-iceberg]] (gom lô lúc ghi + compaction) ↔ [[duckdb-2026-ducklake-data-inlining]] (ghi nhỏ vào database catalog) ↔ [[snowflake-2026-adaptive-warehouses]] (file bất biến, ghi delta thay vì viết lại)
+48. Tracing phân tán (tổng hợp ở [[tracing-phan-tan]]): [[linkedin-2015-real-time-distributed-tracing]] (call graph, self-latency, chi phí theo trang) → [[pinterest-2017-distributed-tracing]] (instrumentation qua framework chung, lấy mẫu 0,3%) → [[stripe-2019-canonical-log-lines]] (một dòng log mỗi request, hướng rẻ hơn) → [[discord-2026-tracing-elixir]] (message passing, fan-out, overhead của chính tracing) ↔ [[clickhouse-2026-linkedin-tracing-sang-metric]] (kho cho 200 TB span/ngày)
+49. Realtime nhiều kết nối: [[hotstar-2019-pubsub-50m-ket-noi]] (MQTT, reverse bridge, 50 triệu kết nối) ↔ [[postman-2020-trieu-ket-noi-dong-thoi]] (tách gateway khỏi logic, deploy gây kết nối lại hàng loạt) ↔ [[triggerdev-2025-realtime-20000-update]] (WAL + long poll thay WebSocket)
+50. Lịch sử scale kiểu HighScalability: [[pinterest-2013-tu-0-den-hang-chuc-ty-pageview]] (năm công nghệ DB cùng hỏng → MySQL shard thủ công) ↔ [[memsql-2012-kien-truc]] ↔ [[stackoverflow-2009-architecture]]

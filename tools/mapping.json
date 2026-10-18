@@ -1272,7 +1272,8 @@
   ],
   "clickhouse-2025-observability-100pb": [
    "observability-va-monitoring",
-   "chi-phi-ha-tang"
+   "chi-phi-ha-tang",
+   "tracing-phan-tan"
   ],
   "linkedin-2019-data-pipeline-monitoring": [
    "observability-va-monitoring",
@@ -1399,7 +1400,8 @@
   ],
   "salesforce-2019-monitoring-microservices": [
    "observability-va-monitoring",
-   "monolith-va-microservices"
+   "monolith-va-microservices",
+   "tracing-phan-tan"
   ],
   "instacart-2023-item-availability-ml": [
    "pipeline-du-lieu-va-analytics",
@@ -1649,6 +1651,69 @@
    "nen-tang-noi-bo-cho-service",
    "cache-va-invalidation",
    "tu-dong-hoa-van-hanh"
+  ],
+  "slack-2026-xay-lai-notifications": [
+   "migration-khong-downtime"
+  ],
+  "triggerdev-2025-realtime-20000-update": [
+   "realtime-va-fan-out",
+   "event-driven-va-message-queue"
+  ],
+  "discord-2026-tracing-elixir": [
+   "tracing-phan-tan",
+   "realtime-va-fan-out"
+  ],
+  "pinterest-2017-distributed-tracing": [
+   "tracing-phan-tan"
+  ],
+  "netflix-2021-observability-async-workflow": [
+   "nen-tang-noi-bo-cho-service",
+   "observability-va-monitoring"
+  ],
+  "linkedin-2015-real-time-distributed-tracing": [
+   "tracing-phan-tan",
+   "chi-phi-ha-tang"
+  ],
+  "hotstar-2019-pubsub-50m-ket-noi": [
+   "realtime-va-fan-out"
+  ],
+  "clickhouse-2026-linkedin-tracing-sang-metric": [
+   "tracing-phan-tan",
+   "observability-va-monitoring",
+   "migration-khong-downtime"
+  ],
+  "postman-2020-trieu-ket-noi-dong-thoi": [
+   "realtime-va-fan-out",
+   "monolith-va-microservices",
+   "hot-partition-va-thundering-herd",
+   "migration-khong-downtime"
+  ],
+  "pinterest-2013-tu-0-den-hang-chuc-ty-pageview": [
+   "sharding-va-tach-database",
+   "chon-database-theo-workload",
+   "sinh-id-phan-tan",
+   "migration-khong-downtime"
+  ],
+  "flyio-2023-tach-scheduler-khoi-orchestrator": [
+   "nen-tang-noi-bo-cho-service",
+   "tu-dong-hoa-van-hanh"
+  ],
+  "stackoverflow-2026-thay-ingress-nginx": [
+   "migration-khong-downtime",
+   "nen-tang-noi-bo-cho-service"
+  ],
+  "stripe-2019-canonical-log-lines": [
+   "tracing-phan-tan",
+   "observability-va-monitoring",
+   "pipeline-du-lieu-va-analytics"
+  ],
+  "etcd-2025-loi-nang-cap-3-5-len-3-6": [
+   "migration-khong-downtime",
+   "failover-va-replica"
+  ],
+  "alibaba-2023-dubbo3-thay-hsf2": [
+   "nen-tang-noi-bo-cho-service",
+   "migration-khong-downtime"
   ]
  },
  "url_slug": {
@@ -1985,7 +2050,22 @@
   "http://highscalability.com/blog/2012/8/14/memsql-architecture-the-fast-mvcc-inmem-lockfree-codegen-and.html": "memsql-2012-kien-truc",
   "https://engineering.atspotify.com/2026/4/background-coding-agents-dataset-migrations-honk-part-4": "spotify-2026-honk-migrate-dataset",
   "https://deno.com/blog/queues": "deno-2023-deno-queues",
-  "https://engineering.mercari.com/en/blog/entry/20260927-a-kubernetes-resource-that-doesnt-exist-caching-ci-images-on-ephemeral-runners/": "mercari-2026-cache-ci-image-runner-tam"
+  "https://engineering.mercari.com/en/blog/entry/20260927-a-kubernetes-resource-that-doesnt-exist-caching-ci-images-on-ephemeral-runners/": "mercari-2026-cache-ci-image-runner-tam",
+  "https://dubbo.apache.org/en/blog/2023/01/16/alibaba-upgrades-dubbo3-to-fully-replace-hsf2/": "alibaba-2023-dubbo3-thay-hsf2",
+  "https://clickhouse.com/blog/linkedin-observability-at-scale": "clickhouse-2026-linkedin-tracing-sang-metric",
+  "https://discord.com/blog/tracing-discords-elixir-systems-without-melting-everything": "discord-2026-tracing-elixir",
+  "https://blog.hotstar.com/building-pubsub-for-50m-concurrent-socket-connections-5506e3c3dabf": "hotstar-2019-pubsub-50m-ket-noi",
+  "https://etcd.io/blog/2025/upgrade_from_3.5_to_3.6_issue_followup/": "etcd-2025-loi-nang-cap-3-5-len-3-6",
+  "https://fly.io/blog/carving-the-scheduler-out-of-our-orchestrator/": "flyio-2023-tach-scheduler-khoi-orchestrator",
+  "http://highscalability.com/blog/2013/4/15/scaling-pinterest-from-0-to-10s-of-billions-of-page-views-a.html": "pinterest-2013-tu-0-den-hang-chuc-ty-pageview",
+  "https://engineering.linkedin.com/distributed-service-call-graph/real-time-distributed-tracing-website-performance-and-efficiency": "linkedin-2015-real-time-distributed-tracing",
+  "https://netflixtechblog.com/achieving-observability-in-async-workflows-cd89b923c784": "netflix-2021-observability-async-workflow",
+  "https://medium.com/pinterest-engineering/distributed-tracing-at-pinterest-with-new-open-source-tools-a4f8a5562f6b": "pinterest-2017-distributed-tracing",
+  "https://medium.com/better-practices/how-postman-engineering-handles-a-million-concurrent-connections-15c8807f6393": "postman-2020-trieu-ket-noi-dong-thoi",
+  "https://slack.engineering/how-slack-rebuilt-notifications/": "slack-2026-xay-lai-notifications",
+  "https://stackoverflow.blog/2026/05/06/how-we-replaced-nginx-ingress-at-stack-overflow/": "stackoverflow-2026-thay-ingress-nginx",
+  "https://stripe.com/blog/canonical-log-lines": "stripe-2019-canonical-log-lines",
+  "https://trigger.dev/blog/how-we-built-realtime": "triggerdev-2025-realtime-20000-update"
  },
  "skipped": {
   "https://engineering.zalando.com/posts/2016/07/scaling-our-tech-organization-and-architecture.html": "chỉ là link video talk, không có nội dung",

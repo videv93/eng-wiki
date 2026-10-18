@@ -1,7 +1,7 @@
 ---
 type: concept
 name: Realtime và fan-out
-sources: [instagram-2011-what-powers-instagram, whatsapp-2012-2-trieu-ket-noi, twitter-2013-tweets-per-second, stackoverflow-2016-architecture, discord-2017-elixir-5m-users, figma-2019-ha-tang-tong-quan, discord-2026-voice-outage, pinterest-2018-kien-truc-feed, zalando-2025-event-driven-sang-api, atlassian-2019-jira-event-driven, zomato-2016-feed-redis-sang-cassandra, eleme-2020-giao-dich-phan-2, eleme-2020-giao-dich-phan-4, ebay-2020-kafka-dr, zerodha-2021-scale-bang-le-thuong, riotgames-2015-chat-phan-2-servers, railway-2022-logs-v2, soundcloud-2014-roshi]
+sources: [instagram-2011-what-powers-instagram, whatsapp-2012-2-trieu-ket-noi, twitter-2013-tweets-per-second, stackoverflow-2016-architecture, discord-2017-elixir-5m-users, figma-2019-ha-tang-tong-quan, discord-2026-voice-outage, pinterest-2018-kien-truc-feed, zalando-2025-event-driven-sang-api, atlassian-2019-jira-event-driven, zomato-2016-feed-redis-sang-cassandra, eleme-2020-giao-dich-phan-2, eleme-2020-giao-dich-phan-4, ebay-2020-kafka-dr, zerodha-2021-scale-bang-le-thuong, riotgames-2015-chat-phan-2-servers, railway-2022-logs-v2, soundcloud-2014-roshi, hotstar-2019-pubsub-50m-ket-noi, postman-2020-trieu-ket-noi-dong-thoi, triggerdev-2025-realtime-20000-update, discord-2026-tracing-elixir]
 ---
 # Realtime và fan-out
 
@@ -22,10 +22,14 @@ Một sự kiện (tin nhắn, ảnh, tweet, vote) phải tới rất nhiều ng
 - **2017 · Discord:** mỗi user một process session, mỗi guild một process; sự kiện trong guild fan-out tới mọi session. Với guild 30.000 người online, mỗi lần publish mất 0,9–2,1 giây. **Manifold** gom theo node đích (một message cho mỗi node) và phân phối theo core, vẫn giữ thứ tự. Thêm FastGlobal và Semaphore cho các đường nóng khác. [[discord-2017-elixir-5m-users]]
 - **2019 · Figma:** multiplayer gán **mỗi file thiết kế cho đúng một instance**; hơn 80% user ở ngoài Mỹ nên muốn đặt Multiplayer gần user (chọn data center cho từng file). LiveGraph: client đăng ký query và nhận push khi kết quả đổi. [[figma-2019-ha-tang-tong-quan]]
 - **2019 · Atlassian:** board Jira poll mỗi phút → push qua **JiRT** đọc event bus sẵn có (StreamHub) và đẩy qua FPS (pub/sub frontend trên PubNub). Event **chỉ mang ID** (ARI/AVI), client tự gọi lại backend để lấy dữ liệu có kiểm tra quyền; client đệm event và xử lý từng cái để tránh bão refetch. [[atlassian-2019-jira-event-driven]]
+- **2019 · Disney Hotstar:** Social Feed IPL đẩy tới 50 triệu kết nối bằng MQTT (EMQX). Một node 250.000 client; cụm EMQX chỉ tới khoảng 8 node vì Mnesia; tách node publish riêng để latency không tăng theo số node; ELB phải pre-warm, mỗi cái khoảng 4 triệu kết nối. Cuối cùng bỏ cụm: mỗi node subscribe chạy một **reverse bridge** tự kéo tin từ node publish, đặt trong Auto Scaling Group. [[hotstar-2019-pubsub-50m-ket-noi]]
+- **2019 · Postman:** service Sync ôm cả WebSocket lẫn giao dịch DB, gần 1 triệu kết nối đồng thời; mỗi lần deploy ngắt mọi client, đợt kết nối lại mất 6–8 giờ mới hồi. Tách gateway Bifrost (giữ kết nối, ít deploy, Redis làm broker) khỏi API (logic, deploy thường xuyên); chuyển dần qua service bootstrap, scale bằng nhiều máy nhỏ với metric autoscale riêng. [[postman-2020-trieu-ket-noi-dong-thoi]]
 - **2020 · eBay:** Kafka chỉ bảo đảm thứ tự trong một partition của một cluster. Nhân bản sang cluster khác là mất thứ tự, trừ khi chỉ ghi ở một nơi hoặc gắn số version vào header để sắp lại. [[ebay-2020-kafka-dr]]
 - **2021 · Zerodha:** ticker đẩy hàng chục triệu gói dữ liệu thị trường mỗi giây, viết lại ít nhất 5 lần trong 6 năm. Giữa các phòng ban, mạng API đồng bộ điểm-điểm được thay bằng PubSub để các hệ không còn biết nhau. [[zerodha-2021-scale-bang-le-thuong]]
 - **2022 · Railway:** trang log poll mỗi 2 giây được thay bằng GraphQL subscription → gRPC stream đẩy log thẳng về frontend. [[railway-2022-logs-v2]]
+- **2025 · Trigger.dev:** realtime cho tiến độ task không dùng WebSocket mà dùng replication slot của Postgres qua ElectricSQL: client gửi shape, nhận dòng đầu kèm transaction ID làm con trỏ, rồi long poll; subscribe được cả run đã bắt đầu trước. 20.000 cập nhật/giây, dưới 100 ms tới trình duyệt (theo Trigger.dev). [[triggerdev-2025-realtime-20000-update]]
 - **2026 · Discord:** mặt trái của mô hình monitor: 17% session chết thì mỗi process đang theo dõi nhận một `:DOWN`. Kết quả là bão kết nối lại ở gateway, và hàng loạt cuộc gọi bị dừng rồi tạo lại ở voice syncers (điều phối hơn 25.000 SFU). [[discord-2026-voice-outage]]
+- **2026 · Discord:** fan-out của guild tới hàng triệu session làm tracing nổ số span; lấy mẫu lớp hai theo số người nhận và cấm session mở trace mới sau fan-out. Trace định lượng được user mất gần 16 phút mới kết nối được tới một guild suy giảm. [[discord-2026-tracing-elixir]]
 
 ## Các lựa chọn và đánh đổi
 | Bài toán con | Ví dụ | Kỹ thuật |
@@ -42,6 +46,8 @@ Một sự kiện (tin nhắn, ảnh, tweet, vote) phải tới rất nhiều ng
 4. Runtime actor model (Erlang/Elixir) lặp lại ở bài toán này. Xem [[doi-ngon-ngu-va-runtime]].
 5. Giữ thứ tự sự kiện là ràng buộc thật; Discord loại phương án "mỗi publish một process" chính vì lý do này.
 6. **Sinh sẵn hay sinh lúc đọc là đánh đổi giữa chi phí lưu trữ/độ tươi và latency đọc** (Pinterest 2015 → 2018).
+7. **Tách lớp giữ kết nối khỏi lớp logic:** gateway giữ socket mỏng và ít deploy, logic deploy tự do; không thì mỗi lần deploy là một đợt kết nối lại hàng loạt (Postman 2019). Với broadcast một nguồn, để node lá tự kéo tin thay vì cụm đồng bộ trạng thái (Hotstar 2019). [[postman-2020-trieu-ket-noi-dong-thoi]] [[hotstar-2019-pubsub-50m-ket-noi]]
+8. **Luồng thay đổi có con trỏ thay cho hệ thông báo riêng:** khi dữ liệu đã bền trong DB, đọc WAL (replication slot) và long poll theo transaction ID cho phép subscribe sau sự kiện và tự bắt kịp (Trigger.dev 2025). [[triggerdev-2025-realtime-20000-update]]
 
 ## Câu hỏi mở
 - Fan-out-on-write hay fan-out-on-read? SoundCloud 2014 lật từ inbox trên Cassandra sang fan-in on read vì dữ liệu outbox đủ nhỏ để nằm trong RAM ([[soundcloud-2014-roshi]]). Pinterest trả lời một phần: chuyển từ sinh sẵn (rẻ khi đọc nhưng tốn lưu trữ cho cả user không quay lại, khó thử nghiệm) sang sinh lúc đọc, với hạ tầng latency cực thấp ([[pinterest-2018-kien-truc-feed]]). Vẫn thiếu nguồn về trường hợp tài khoản cực nhiều follower (ứng viên: các bài về timeline của Twitter).

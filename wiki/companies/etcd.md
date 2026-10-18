@@ -1,13 +1,13 @@
 ---
 type: "company"
 name: "etcd"
-years: "2017–2017"
-sources: 1
+years: "2017–2025"
+sources: 2
 ---
 # etcd
 
 ## Mạch tiến hoá
-Nguồn duy nhất của etcd trong wiki là hướng dẫn thiết kế triển khai trên AWS EC2 (đăng 2017, chuyển từ tài liệu cũ). Điểm chính theo etcd: kho đồng thuận mạnh thêm node là thêm độ bền nhưng ghi chậm đi, nên scale dọc chứ không scale ngang; ASG dùng để giữ số node chứ không để co giãn; tối thiểu 3 thành viên trên 2 AZ; EBS bền hơn nhưng chậm và dao động hơn instance store [[etcd-2017-trien-khai-tren-aws]].
+Hai nguồn của etcd trong wiki. Hướng dẫn triển khai trên AWS EC2 (đăng 2017): theo etcd, kho đồng thuận mạnh thêm node là thêm độ bền nhưng ghi chậm đi, nên scale dọc chứ không scale ngang; ASG dùng để giữ số node chứ không để co giãn; EBS bền hơn nhưng chậm hơn instance store [[etcd-2017-trien-khai-tren-aws]]. Năm 2025, nâng cấp v3.5 → v3.6 hỏng vì membership ghi ở hai kho và một bug từ 2021 chỉ ghi promote learner vào kho cũ; lỗi ngủ yên tới khi kho mới thành nguồn sự thật, và bản sửa đầu sót trường hợp learner nhận snapshot sai từ máy cũ [[etcd-2025-loi-nang-cap-3-5-len-3-6]].
 
 ## Timeline
 Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
@@ -15,8 +15,10 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 | Năm | Giai đoạn | Thay đổi | Nguồn |
 |---|---|---|---|
 | 2017 | 3. Quy mô lớn | Hướng dẫn chạy etcd trên EC2: scale dọc, ASG để tự chữa lành, 3 thành viên/2 AZ, snapshot lên S3, EBS vs instance store. | [[etcd-2017-trien-khai-tren-aws]] |
+| 2021 | 4. Điều chỉnh | Bug từ v3.5.1: promote learner chỉ ghi v2store; lộ ra khi nâng v3.6 (v3store là nguồn sự thật); sửa v3.5.20, rồi v3.5.24 cho ca snapshot từ máy cũ (2025). | [[etcd-2025-loi-nang-cap-3-5-len-3-6]] |
 
 ## Concept liên quan
 - [[do-tin-cay-va-multi-region]]
 - [[failover-va-replica]]
+- [[migration-khong-downtime]]
 - [[tach-compute-va-storage]]
