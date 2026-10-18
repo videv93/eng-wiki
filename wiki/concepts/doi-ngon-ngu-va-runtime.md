@@ -1,7 +1,7 @@
 ---
 type: concept
 name: Đổi ngôn ngữ và runtime
-sources: [whatsapp-2012-2-trieu-ket-noi, twitter-2013-tweets-per-second, grab-2016-rails-sang-go, slack-2016-php, discord-2017-elixir-5m-users, instagram-2017-tat-python-gc, discord-2020-go-sang-rust, discord-2023-trillions-messages, grab-2025-counter-service-rust, allegro-2015-tien-hoa-kien-truc, uber-2016-bai-hoc-2000-ky-su, pinterest-2018-kien-truc-feed, zerodha-2021-scale-bang-le-thuong, clickhouse-2026-wal-rus]
+sources: [whatsapp-2012-2-trieu-ket-noi, twitter-2013-tweets-per-second, grab-2016-rails-sang-go, slack-2016-php, discord-2017-elixir-5m-users, instagram-2017-tat-python-gc, discord-2020-go-sang-rust, discord-2023-trillions-messages, grab-2025-counter-service-rust, allegro-2015-tien-hoa-kien-truc, uber-2016-bai-hoc-2000-ky-su, pinterest-2018-kien-truc-feed, zerodha-2021-scale-bang-le-thuong, clickhouse-2026-wal-rus, bytedance-2022-cloudwego-middleware, bytedance-2024-kitex-performance]
 ---
 # Đổi ngôn ngữ và runtime
 
@@ -16,6 +16,7 @@ Ngôn ngữ ban đầu được chọn để làm nhanh. Khi lớn lên, nó có
   Sau khi viết lại: 10–20K request/giây/host. Họ viết lại **theo từng service** chứ không một lần. [[twitter-2013-tweets-per-second]]
 - **2012 · WhatsApp:** Erlang trên FreeBSD; một máy giữ hơn 2 triệu kết nối. Bài không giải thích lý do chọn. [[whatsapp-2012-2-trieu-ket-noi]]
 - **~2014–2015 · Allegro:** khi chia thành microservices theo DDD thì chuyển từ PHP sang JVM (chủ yếu Java). Cái giá họ nêu: chi phí học, phải tuyển thêm developer Java. [[allegro-2015-tien-hoa-kien-truc]]
+- **2014→2021 · ByteDance:** Go được đưa vào cho push service giữ kết nối lâu rồi lan ra nhờ framework chung (Kite 2016, Kitex 2020, hơn 30.000 microservice năm 2021). [[bytedance-2022-cloudwego-middleware]] Tối ưu tiếp (2019–2023): codec sinh code và JIT hạ phần CPU cho codec từ 3,58% còn 0,78%; **gctuner** nâng GOGC khi bộ nhớ còn dưới ngưỡng (kẹp 50–500) vì GC mặc định chạy mỗi lần heap gấp đôi dù máy còn nhiều RAM; lưu ý cgroup giới hạn thời gian CPU chứ không phải số CPU. [[bytedance-2024-kitex-performance]]
 - **2015→2018 · Pinterest:** backend chủ yếu Java; các hệ mới cần tail latency thấp, nặng CPU nên viết bằng C++11 + Folly + RocksDB. Đầu tư ban đầu chậm (thư viện nền, build/release) nhưng về sau đáng. [[pinterest-2018-kien-truc-feed]]
 - **2015→2021 · Zerodha:** Kite v1 viết bằng Python (2015); ticker viết lại ít nhất 5 lần khi đội giỏi Go hơn; Console (báo cáo trên hàng trăm tỷ dòng) bỏ hẳn bản Python, viết lại bằng Go. Nguyên tắc: interface ổn định để thay được phần bên dưới, và "sửa thứ sắp hỏng". [[zerodha-2021-scale-bang-le-thuong]]
 - **2016 · Grab:** Rails/Node → Go theo **từng endpoint**, với load test bằng log thật, shadow traffic có so sánh tự động, tăng dần theo RPS. Một hướng đi (proxy gRPC) bị bỏ sau 1 tháng. Lý do chính là tổ chức: một codebase Go chung. [[grab-2016-rails-sang-go]]

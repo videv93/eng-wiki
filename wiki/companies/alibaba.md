@@ -29,6 +29,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 | 2026 | 3. Quy mô lớn | (Nhà cung cấp) Kafka × OSS Tables: bỏ job Flink chỉ để chép vào Iceberg, đưa schema, CDC upsert, file nhỏ, commit vào sát broker. | [[alibaba-2026-kafka-sang-iceberg]] |
 
 ## Concept liên quan
+- [[batching-va-round-trip]]
 - [[cache-va-invalidation]]
 - [[chi-phi-ha-tang]]
 - [[chon-database-theo-workload]]

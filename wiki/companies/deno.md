@@ -18,6 +18,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 | 2023 | 2. Tăng trưởng | Deno KV trên FoundationDB: transaction layer sequencer → evaluator → writer, giao dịch không tương tác. | [[deno-2023-deno-kv-internals]] |
 
 ## Concept liên quan
+- [[batching-va-round-trip]]
 - [[chon-database-theo-workload]]
 - [[do-tin-cay-va-multi-region]]
 - [[giao-dich-phan-tan]]

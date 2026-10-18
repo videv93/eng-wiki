@@ -1,7 +1,7 @@
 ---
 type: concept
 name: Observability và monitoring
-sources: [salesforce-2017-log-pipeline, trivago-2018-tach-monitoring-monolith, miro-2020-prometheus-ha, railway-2022-logs-v2, meta-2025-drp-root-cause, airbnb-2026-monitoring-reliably, upstash-2026-uptime-monitoring, linkedin-2019-data-pipeline-monitoring, meta-2021-pcie-faults, achievers-2022-observability-phan-2, anthropic-2025-postmortem-ba-su-co, clickhouse-2025-observability-100pb, ebay-2026-minerva-observability, dream11-2019-realtime-analytics-alerting, salesforce-2019-monitoring-microservices, prometheus-2019-remote-read-streaming, warpstream-2025-grafana-labs-kien-truc, prometheus-2026-uncached-io]
+sources: [salesforce-2017-log-pipeline, trivago-2018-tach-monitoring-monolith, miro-2020-prometheus-ha, railway-2022-logs-v2, meta-2025-drp-root-cause, airbnb-2026-monitoring-reliably, upstash-2026-uptime-monitoring, linkedin-2019-data-pipeline-monitoring, meta-2021-pcie-faults, achievers-2022-observability-phan-2, anthropic-2025-postmortem-ba-su-co, clickhouse-2025-observability-100pb, ebay-2026-minerva-observability, dream11-2019-realtime-analytics-alerting, salesforce-2019-monitoring-microservices, prometheus-2019-remote-read-streaming, warpstream-2025-grafana-labs-kien-truc, prometheus-2026-uncached-io, prometheus-2026-composite-samples]
 ---
 # Observability và monitoring
 
@@ -33,6 +33,7 @@ Trang này nói về **hạ tầng quan sát** (metric, log, alert, giám sát t
 - **2026 · Upstash:** giám sát **từ bên ngoài**, mỗi replica một check mỗi phút từ 18 điểm, định nghĩa bằng Terraform; benchmark latency ở cụm riêng làm đường page thứ hai; QStash kiểm bằng message thật tới heartbeat. [[upstash-2026-uptime-monitoring]]
 - **2026 · eBay:** Minerva giám sát hệ tính phí theo chỉ số kinh doanh: service tính phí chỉ đặt định danh vào **hàng đợi cục bộ có giới hạn** (quá hạn thì bỏ kiểu ring buffer), enrich bất đồng bộ từ read database, lưu ClickHouse, rồi module chạy query theo lịch, xử lý use case (độ lệch phí theo site/giờ, kết hợp khuyến mãi) và định tuyến alert tới PagerDuty, email hay Slack theo mức độ. [[ebay-2026-minerva-observability]]
 - **2026 · Prometheus:** ghi chunk lúc compaction bằng direct I/O (feature flag `use-uncached-io`) để dữ liệu ít đọc lại không chiếm page cache; page cache giảm 20–50%, bộ nhớ của container dễ hiểu hơn (tránh nhầm giữa các metric bộ nhớ dẫn tới OOMKill). Khó ở yêu cầu căn lề; ràng buộc: không thoái lui CPU hay disk I/O. [[prometheus-2026-uncached-io]]
+- **2026 · Prometheus:** TSDB từ đầu chỉ lưu mẫu float, histogram là một nhóm series `_bucket`/`_count`/`_sum`: tốn index, mất tính nguyên tử qua remote write (một bucket trễ gây cảnh báo sai), bên đọc phải đoán kiểu. Hướng đi: mẫu phức hợp cho mọi kiểu (NHCB từ 2024 hiệu quả hơn ít nhất 30%), OpenMetrics 2.0 và Remote Write 2.0 chở dạng native, kèm chế độ tương thích để query cũ vẫn chạy. Theo một maintainer, chưa chính thức. [[prometheus-2026-composite-samples]]
 
 ## Các lựa chọn và đánh đổi
 | Câu hỏi | Lựa chọn | Ví dụ | Đánh đổi |

@@ -4,7 +4,7 @@ name: Lộ trình từ đơn giản đến phức tạp
 ---
 # Lộ trình: hệ thống tiến hoá từ đơn giản đến phức tạp
 
-Tổng hợp từ 330 nguồn (đã đọc toàn văn) của 92 công ty, 1999–2026. Các giai đoạn dưới đây không phải đường bắt buộc: nhiều công ty dừng lại, đi tắt hoặc quay ngược.
+Tổng hợp từ 346 nguồn (đã đọc toàn văn) của 95 công ty, 1999–2026. Các giai đoạn dưới đây không phải đường bắt buộc: nhiều công ty dừng lại, đi tắt hoặc quay ngược.
 
 ## Giai đoạn 1: Khởi đầu đơn giản
 Một app, một database quan hệ, công nghệ quen thuộc. Mục tiêu là đội nhỏ vận hành được.
@@ -27,6 +27,7 @@ Một app, một database quan hệ, công nghệ quen thuộc. Mục tiêu là 
 - Trước khi chia hay đổi DB, kiểm tra planner đang chọn plan dựa trên thống kê gì: một con số `n_distinct` sai có thể biến query 50 ms thành quét cả bảng: [[query-planner-va-hieu-nang-truy-van]]
 - Tìm kiếm thành một hệ có trạng thái riêng: index dẫn xuất phải dựng lại được, nhiều backend search gom về một: [[ha-tang-tim-kiem]]
 - Chia dữ liệu xong thì gặp tải lệch: [[hot-partition-va-thundering-herd]]
+- Trước khi thêm máy, đếm chi phí cố định trên mỗi đơn vị việc (round-trip, fsync, PUT, transaction) và gom lô; khoá giữ qua mạng là trần cứng của dòng nóng: [[batching-va-round-trip]]
 - Tách tải phân tích khỏi DB giao dịch: mặt phẳng dữ liệu thứ hai (batch, stream, warehouse/lake) với bài toán riêng về độ tươi, độ đầy đủ và điều phối: [[pipeline-du-lieu-va-analytics]]
 
 ## Giai đoạn 3: Quy mô lớn, nhiều team và nhiều vùng
@@ -90,6 +91,7 @@ Một app, một database quan hệ, công nghệ quen thuộc. Mục tiêu là 
 
 25. **Chờ tín hiệu thật thay vì đoán giờ:** Render 2026 bỏ việc chạy dbt hai, ba lần mỗi ngày bằng cách chờ một dòng sentinel do job nguồn ghi [[render-2026-workflows-data-pipeline]]; Grab 2026 cho test chất lượng dữ liệu chạy khi nhận event "pipeline xong" thay vì cron chép tay kèm offset, nên bớt alert nhiễu và DPI báo sai [[grab-2026-data-mesh-certification]]; cùng họ với lịch ngẫu nhiên tất định của Shopify 2022 (đừng để mọi thứ phụ thuộc vào cùng một mốc giờ) [[shopify-2022-airflow]]. Pipeline nối bằng khoảng thời gian vừa chạy thừa vừa khó gỡ lỗi.
 26. **Trần ghi nằm ở chỗ ít ai nhìn:** replication đơn luồng giới hạn master ở khoảng một core, và parallel replication chỉ nâng 1,3 đến 3,8 lần (Booking 2015–2016) [[booking-2015-parallel-replication-benchmark]] [[booking-2016-optimistic-parallel-replication]]; mỗi index là một lần ghi WAL nữa trên mọi dòng (Tiger Data 2026) [[tigerdata-2026-chi-phi-mot-insert]]; hệ đồng thuận thêm node là ghi chậm đi (etcd 2017) [[etcd-2017-trien-khai-tren-aws]].
+27. **Chi phí cố định mỗi thao tác thắng chi phí của việc thật:** Cloudflare 2026 ghi kết quả quét từng dòng, có lần nửa triệu round-trip trong một lời gọi API, đổi sang `UNNEST`/`COPY` [[cloudflare-2026-scaling-security-scans]]; TigerBeetle 2024 cho rằng row lock giữ qua round-trip làm database đa dụng không scale được ghi sổ kép [[tigerbeetle-2024-transaction-processing]]; Redis 2026 dời cả slot thay vì từng key, nhanh tới 30 lần [[redis-2026-atomic-slot-migration]]. Tổng hợp ở [[batching-va-round-trip]].
 ## Các phản ví dụ nên đọc sớm
 - LinkedIn: monolith API 400+ kỹ sư, cô lập lỗi bằng nhiều cụm chứ không bằng microservices. [[linkedin-2017-multi-cluster-monolith]]
 - Stack Overflow: monolith, 209 triệu request/ngày, thực tế chỉ cần 1 web server, nhưng mọi thứ đều dư thừa. [[stackoverflow-2016-architecture]] Lựa chọn scale up có từ 2009. [[stackoverflow-2009-architecture]]
@@ -141,3 +143,5 @@ Một app, một database quan hệ, công nghệ quen thuộc. Mục tiêu là 
 41. Data mesh của Grab, ba phần: [[grab-2025-data-mesh-signals-marketplace]] (chủ sở hữu, chứng nhận, chỉ số chung) → [[grab-2026-data-mesh-certification]] (chứng nhận tính từ event, test theo lần chạy pipeline) → [[grab-2026-data-mesh-dpi]] (sự cố dữ liệu tự động)
 42. Thay đổi trên hàng nghìn repo, thư viện, job: [[allegro-2024-tu-dong-migrate-code]] (PR tự động, người gây breaking change viết recipe) ↔ [[ebay-2022-library-releases]] (DAG + worker kéo việc) ↔ [[slack-2026-emr-ssh-sang-rest]] (700 job, migrate theo loại operator) ↔ [[slack-2023-migrate-imdsv2]]
 43. Tách compute khỏi storage (tổng hợp ở [[tach-compute-va-storage]]): [[etcd-2017-trien-khai-tren-aws]] (EBS vs instance store) → [[alibaba-2018-polardb-tien-hoa]] (storage dùng chung, một ghi nhiều đọc) → [[yelp-2020-cassandra-kubernetes-operator]] (compute theo dữ liệu) → [[warpstream-2025-grafana-labs-kien-truc]] ↔ [[warpstream-2025-robinhood-logging]] (Kafka trên object storage: tách đường đọc/ghi, phí giữa AZ) → [[github-2026-git-cho-agent]] (một cơ chế cho bền và đọc thì kẹt) → [[neon-2026-restore-theo-branch]] (restore thành thao tác metadata); đối trọng: [[alibaba-2026-rocketmq-ha]] (không tách, chỉ làm lại failover).
+44. Batching (tổng hợp ở [[batching-va-round-trip]]): [[booking-2015-slave-group-commit]] (group commit chia chi phí fsync) → [[deno-2023-deno-kv-internals]] (giao dịch không tương tác) → [[tigerbeetle-2024-transaction-processing]] (8000 giao dịch một round-trip) → [[scylladb-2026-storage-io-pitfalls]] (kích thước request, Little's Law) → [[cloudflare-2026-scaling-security-scans]] (ghi từng dòng sang `UNNEST`/`COPY`)
+45. Operator như vòng điều khiển: [[planetscale-2026-k8s-feedback-loops]] (level-triggered, snapshot quan sát) ↔ [[kubernetes-2026-controller-runtime-cache]] (cache và work queue bên dưới) ↔ [[kubernetes-2024-cozystack-api-server]] (khi không cần reconcile: extension API server proxy thẳng)

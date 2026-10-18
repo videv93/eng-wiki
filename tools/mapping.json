@@ -952,7 +952,8 @@
   ],
   "deno-2023-deno-kv-internals": [
    "chon-database-theo-workload",
-   "giao-dich-phan-tan"
+   "giao-dich-phan-tan",
+   "batching-va-round-trip"
   ],
   "triggerdev-2026-su-co-runs-list": [
    "su-co-va-postmortem",
@@ -1204,7 +1205,8 @@
   "warpstream-2026-delayed-sequencing": [
    "event-driven-va-message-queue",
    "do-tin-cay-va-multi-region",
-   "tach-compute-va-storage"
+   "tach-compute-va-storage",
+   "batching-va-round-trip"
   ],
   "airbnb-2026-monitoring-reliably": [
    "observability-va-monitoring",
@@ -1475,7 +1477,8 @@
   "warpstream-2025-robinhood-logging": [
    "event-driven-va-message-queue",
    "chi-phi-ha-tang",
-   "tach-compute-va-storage"
+   "tach-compute-va-storage",
+   "batching-va-round-trip"
   ],
   "tigerdata-2026-composite-index-chi-phi-ghi": [
    "query-planner-va-hieu-nang-truy-van"
@@ -1505,7 +1508,8 @@
   ],
   "alibaba-2026-kafka-sang-iceberg": [
    "pipeline-du-lieu-va-analytics",
-   "tach-compute-va-storage"
+   "tach-compute-va-storage",
+   "batching-va-round-trip"
   ],
   "tigerdata-2026-chi-phi-mot-insert": [
    "query-planner-va-hieu-nang-truy-van"
@@ -1527,6 +1531,75 @@
   "hotstar-2020-gocd-tren-kubernetes": [
    "deploy-va-release-an-toan",
    "nen-tang-noi-bo-cho-service"
+  ],
+  "warpstream-2025-schema-linking": [
+   "migration-khong-downtime",
+   "tu-dong-hoa-van-hanh"
+  ],
+  "flyio-2024-tigris-object-storage": [
+   "tach-compute-va-storage",
+   "do-tin-cay-va-multi-region"
+  ],
+  "bytedance-2022-cloudwego-middleware": [
+   "nen-tang-noi-bo-cho-service",
+   "doi-ngon-ngu-va-runtime",
+   "monolith-va-microservices"
+  ],
+  "tigerbeetle-2024-transaction-processing": [
+   "batching-va-round-trip",
+   "hot-partition-va-thundering-herd",
+   "chon-database-theo-workload"
+  ],
+  "scylladb-2026-storage-io-pitfalls": [
+   "batching-va-round-trip",
+   "chi-phi-ha-tang",
+   "load-shedding-va-backpressure"
+  ],
+  "anthropic-2026-managed-agents": [
+   "tach-compute-va-storage",
+   "monolith-va-microservices"
+  ],
+  "kubernetes-2024-cozystack-api-server": [
+   "nen-tang-noi-bo-cho-service"
+  ],
+  "planetscale-2026-k8s-feedback-loops": [
+   "tu-dong-hoa-van-hanh",
+   "nen-tang-noi-bo-cho-service"
+  ],
+  "booking-2015-slave-group-commit": [
+   "failover-va-replica",
+   "batching-va-round-trip"
+  ],
+  "prometheus-2026-composite-samples": [
+   "observability-va-monitoring",
+   "migration-khong-downtime"
+  ],
+  "bytedance-2024-kitex-performance": [
+   "monolith-va-microservices",
+   "doi-ngon-ngu-va-runtime",
+   "chi-phi-ha-tang"
+  ],
+  "cloudflare-2026-scaling-security-scans": [
+   "event-driven-va-message-queue",
+   "hot-partition-va-thundering-herd",
+   "batching-va-round-trip",
+   "do-tin-cay-va-multi-region"
+  ],
+  "neon-2025-postgres-as-platform": [
+   "event-driven-va-message-queue"
+  ],
+  "booking-2015-better-parallel-replication": [
+   "failover-va-replica"
+  ],
+  "redis-2026-atomic-slot-migration": [
+   "sharding-va-tach-database",
+   "migration-khong-downtime",
+   "hot-partition-va-thundering-herd"
+  ],
+  "yahoo-2015-streaming-benchmark": [
+   "pipeline-du-lieu-va-analytics",
+   "batching-va-round-trip",
+   "load-shedding-va-backpressure"
   ]
  },
  "url_slug": {
@@ -1835,7 +1908,23 @@
   "https://neon.com/blog/inside-branch-based-restores-in-lakebase-postgres": "neon-2026-restore-theo-branch",
   "https://medium.com/booking-com-infrastructure/evaluating-mysql-parallel-replication-part-4-annex-under-the-hood-eb456cf8b2fb": "booking-2016-optimistic-parallel-replication",
   "https://medium.com/booking-com-infrastructure/evaluating-mysql-parallel-replication-part-4-more-benchmarks-in-production-49ee255043ab": "booking-2016-optimistic-parallel-replication",
-  "https://medium.com/booking-com-infrastructure/evaluating-mysql-parallel-replication-part-3-benchmarks-in-production-db5811058d74": "booking-2015-parallel-replication-benchmark"
+  "https://medium.com/booking-com-infrastructure/evaluating-mysql-parallel-replication-part-3-benchmarks-in-production-db5811058d74": "booking-2015-parallel-replication-benchmark",
+  "https://fly.io/blog/tigris-public-beta/": "flyio-2024-tigris-object-storage",
+  "https://www.scylladb.com/2026/02/23/common-performance-pitfalls-of-modern-storage-i-o/": "scylladb-2026-storage-io-pitfalls",
+  "https://tigerbeetle.com/blog/2024-07-23-rediscovering-transaction-processing-from-history-and-first-principles": "tigerbeetle-2024-transaction-processing",
+  "https://www.warpstream.com/blog/zero-ops-schema-migration-warpstream-schema-linking": "warpstream-2025-schema-linking",
+  "https://neon.com/blog/postgres-as-your-platform": "neon-2025-postgres-as-platform",
+  "https://kubernetes.io/blog/2024/11/21/dynamic-kubernetes-api-server-for-cozystack/": "kubernetes-2024-cozystack-api-server",
+  "https://www.cloudwego.io/blog/2024/01/29/enhancing-performance-in-microservice-architecture-with-kitex/": "bytedance-2024-kitex-performance",
+  "https://www.cloudwego.io/blog/2022/03/25/an-article-to-learn-about-bytedance-microservices-middleware-cloudwego/": "bytedance-2022-cloudwego-middleware",
+  "https://blog.cloudflare.com/scaling-security-scans/": "cloudflare-2026-scaling-security-scans",
+  "https://www.anthropic.com/engineering/managed-agents": "anthropic-2026-managed-agents",
+  "https://prometheus.io/blog/2026/02/14/modernizing-prometheus-composite-samples/": "prometheus-2026-composite-samples",
+  "https://planetscale.com/blog/the-feedback-loops-behind-kubernetes": "planetscale-2026-k8s-feedback-loops",
+  "https://yahooeng.tumblr.com/post/135321837876/benchmarking-streaming-computation-engines-at": "yahoo-2015-streaming-benchmark",
+  "https://redis.io/blog/atomic-slot-migration/": "redis-2026-atomic-slot-migration",
+  "https://medium.com/booking-com-infrastructure/better-parallel-replication-for-mysql-14e2d7857813": "booking-2015-better-parallel-replication",
+  "https://medium.com/booking-com-infrastructure/evaluating-mysql-parallel-replication-part-2-slave-group-commit-459026a141d2": "booking-2015-slave-group-commit"
  },
  "skipped": {
   "https://engineering.zalando.com/posts/2016/07/scaling-our-tech-organization-and-architecture.html": "chỉ là link video talk, không có nội dung",
@@ -1867,6 +1956,8 @@
   "https://planetscale.com/blog/update-to-our-workflow-safe-migrations": "thông báo tính năng của nhà cung cấp (cho phép tắt safe migrations), không có câu chuyện hệ",
   "https://planetscale.com/blog/declarative-schema-changes": "bài giới thiệu khái niệm declarative schema của nhà cung cấp, không có câu chuyện hệ",
   "https://slack.engineering/how-we-built-enterprise-search-to-be-secure-and-private/": "chủ yếu nguyên tắc security/privacy cho Slack AI; phần kiến trúc chỉ là một đoạn (federated qua API đối tác, không index), quá mỏng",
-  "https://blog.railway.com/p/slack-overflow": "lệch chủ đề: công cụ support/sales qua Slack (Help Station), không phải tiến hoá hệ thống"
+  "https://blog.railway.com/p/slack-overflow": "lệch chủ đề: công cụ support/sales qua Slack (Help Station), không phải tiến hoá hệ thống",
+  "https://dagger.io/blog/cutting-deployment-time": "Đợt 20: lời chứng thực khách hàng ngắn (deploy Lambda tay → pipeline Dagger chạy song song), không có kiến trúc.",
+  "https://redis.io/blog/smooth-scaling-in-redis-cloud-pro/": "Đợt 20: thông báo sản phẩm Redis Cloud mỏng; ingest bài gốc kỹ thuật 'Atomic slot migration with Redis 8.4' (redis-2026-atomic-slot-migration) thay thế."
  }
 }

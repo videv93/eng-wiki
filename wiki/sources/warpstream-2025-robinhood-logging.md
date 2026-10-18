@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "2. Lõi dữ liệu & mở rộng"
 url: "https://www.warpstream.com/blog/robinhood-swaps-kafka-for-warpstream-to-tame-logging-workloads-and-costs"
 tags: "Kafka, WarpStream, Logging, Vector, Object storage, S3, Autoscaling, HPA, Cross-AZ cost, Migration, Agent Groups"
-concepts: ["event-driven-va-message-queue", "chi-phi-ha-tang", "tach-compute-va-storage"]
+concepts: ["event-driven-va-message-queue", "chi-phi-ha-tang", "tach-compute-va-storage", "batching-va-round-trip"]
 fulltext: true
 ---
 # Robinhood Swaps Kafka for WarpStream to Tame Logging Workloads and Costs
@@ -42,5 +42,6 @@ fulltext: true
 - Scale lên nhanh, scale xuống chậm: scale xuống quá nhanh gây spike latency vì client chưa kịp rời node.
 
 ## Liên quan
+- [[batching-va-round-trip]]
 - [[warpstream-2025-grafana-labs-kien-truc]] · [[warpstream-2026-delayed-sequencing]] · [[warpstream-2026-orbit-kafka-migration]] · [[redpanda-2023-equal-experts-kafka-sang-redpanda]]
 - [[event-driven-va-message-queue]] · [[chi-phi-ha-tang]] · [[tach-compute-va-storage]] · [[observability-va-monitoring]]

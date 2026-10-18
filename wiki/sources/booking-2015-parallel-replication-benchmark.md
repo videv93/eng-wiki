@@ -17,7 +17,7 @@ read_via: browser
 
 **[[booking]] · 2015 · 3. Quy mô lớn · Độ khó: Khó** — [bài gốc](https://medium.com/booking-com-infrastructure/evaluating-mysql-parallel-replication-part-3-benchmarks-in-production-db5811058d74)
 
-> Phần 3 của series "Evaluating MySQL Parallel Replication" (Jean-François Gagné); phần tiếp: [[booking-2016-optimistic-parallel-replication]]. Phần 1 (cơ chế) và phần 2 (slave group commit) chưa có trong wiki, các annex "Under the Hood" cũng không ingest. Sheet trỏ tới annex của phần 4. Đọc qua trình duyệt (Medium chặn crawler); ghi chú bằng lời của wiki.
+> Phần 3 của series "Evaluating MySQL Parallel Replication" (Jean-François Gagné); phần trước: [[booking-2015-better-parallel-replication]] (cơ chế, intermediate master) → [[booking-2015-slave-group-commit]]; phần tiếp: [[booking-2016-optimistic-parallel-replication]]. Các annex "Under the Hood" không ingest. Sheet trỏ tới annex của phần 4. Đọc qua trình duyệt (Medium chặn crawler); ghi chú bằng lời của wiki.
 
 ## Bối cảnh
 - Replication của MySQL lúc đó **đơn luồng** trên slave: muốn không có replication lag, master chỉ được ghi bằng khoảng **một core**, dù máy có 12 core trở lên. Đây là trần ghi của mỗi cụm.
@@ -43,5 +43,6 @@ read_via: browser
 - Khi tối ưu ở một máy không đủ xa, sharding vẫn là đường dài hạn ([[sharding-va-tach-database]]).
 
 ## Liên quan
+- [[booking-2015-better-parallel-replication]] · [[booking-2015-slave-group-commit]]
 - Phần tiếp: [[booking-2016-optimistic-parallel-replication]] · cùng công ty: [[booking-2014-crash-safe-replication]]
 - [[failover-va-replica]] · [[sharding-va-tach-database]] · [[scale-doc-truoc]]

@@ -1,7 +1,7 @@
 ---
 type: concept
 name: Load shedding, rate limit và backpressure
-sources: [netflix-2011-bai-hoc-aws-outage, figma-2017-rate-limiting, grab-2019-bulkhead-fallback, google-2020-meet-30x, monzo-2023-giam-tai-khi-spike, canva-2024-su-co-api-gateway, cloudflare-2025-outage-dashboard-api, zalando-2025-query-tu-dos-search, airbnb-2026-adaptive-traffic-kv-store, atlassian-2026-streamhub-kinesis-sang-kafka, canva-2026-worker-backpressure, discord-2026-voice-outage, inngest-2026-su-co-thang-9, atlassian-2026-events-rail-webhook, salesforce-2026-load-shedding-tier-0, soundcloud-2016-lessons-in-resilience, atlassian-2026-opensearch-aosc, upstash-2026-qstash-tin-cay, allegro-2024-circuit-breaker, planetscale-2026-traffic-control, triggerdev-2026-su-co-runs-list, gitlab-2019-tyranny-of-the-clock, zalando-2023-incident-playbooks, medium-2020-email-digest, ebay-2026-minerva-observability, shopify-2022-airflow, prometheus-2019-remote-read-streaming, ebay-2022-library-releases]
+sources: [netflix-2011-bai-hoc-aws-outage, figma-2017-rate-limiting, grab-2019-bulkhead-fallback, google-2020-meet-30x, monzo-2023-giam-tai-khi-spike, canva-2024-su-co-api-gateway, cloudflare-2025-outage-dashboard-api, zalando-2025-query-tu-dos-search, airbnb-2026-adaptive-traffic-kv-store, atlassian-2026-streamhub-kinesis-sang-kafka, canva-2026-worker-backpressure, discord-2026-voice-outage, inngest-2026-su-co-thang-9, atlassian-2026-events-rail-webhook, salesforce-2026-load-shedding-tier-0, soundcloud-2016-lessons-in-resilience, atlassian-2026-opensearch-aosc, upstash-2026-qstash-tin-cay, allegro-2024-circuit-breaker, planetscale-2026-traffic-control, triggerdev-2026-su-co-runs-list, gitlab-2019-tyranny-of-the-clock, zalando-2023-incident-playbooks, medium-2020-email-digest, ebay-2026-minerva-observability, shopify-2022-airflow, prometheus-2019-remote-read-streaming, ebay-2022-library-releases, scylladb-2026-storage-io-pitfalls, yahoo-2015-streaming-benchmark]
 ---
 # Load shedding, rate limit và backpressure
 
@@ -17,6 +17,7 @@ Khác với [[hot-partition-va-thundering-herd]] (vì sao tải lệch và dồn
 
 ## Diễn tiến theo thời gian
 - **2011 · Netflix:** sau sự cố EBS của AWS, ba nguyên tắc **graceful degradation**: fail fast bằng timeout gắt, fallback sang kết quả cache hoặc không cá nhân hoá, gỡ tính năng không thiết yếu mà chậm khỏi trang. [[netflix-2011-bai-hoc-aws-outage]]
+- **2015 · Yahoo:** benchmark streaming: back pressure mới của Spark 1.5 không giúp khi hệ còn theo kịp, làm latency **dài hơn** khi sát ngưỡng, và không cứu được khi đã tụt lại (vẫn spill ra đĩa). Storm 0.11.0 thêm back pressure đơn giản để **tắt acking** (vốn chỉ dùng điều tiết luồng), nhờ đó thắng Flink về latency ở thông lượng cao. [[yahoo-2015-streaming-benchmark]]
 - **2016 · SoundCloud:** circuit breaker v1 mở sau *n* lỗi liên tiếp và chặn **cả service**, phải restart client để reset; chuyển sang module của Finagle: tỉ lệ thành công trong cửa sổ thời gian, theo dõi **từng instance** kết hợp load balancing phía client, phân loại lỗi theo HTTP 5xx. [[soundcloud-2016-lessons-in-resilience]]
 - **2017 · Figma:** rate limit bằng sliding window counter trên Redis để chặn spam lời mời; khi trả 429 thì kẻ tấn công tạo tài khoản mới, nên chuyển sang **shadow ban** (vẫn trả 200 nhưng không gửi). [[figma-2017-rate-limiting]]
 - **2019 · Grab:** **bulkhead** ở mức connection/thread pool (`MaxConcurrentRequests` của Hystrix, mỗi API một tên circuit) và bốn kiểu fallback khi retry vô ích: im lặng trả rỗng, tính tại chỗ, giá trị cache có hạn dài cho lúc lỗi, backup service đơn giản. [[grab-2019-bulkhead-fallback]]
@@ -44,6 +45,7 @@ Khác với [[hot-partition-va-thundering-herd]] (vì sao tải lệch và dồn
 - **2026 · PlanetScale:** Traffic Control trong extension Postgres chặn query **trước khi thực thi** theo budget: giới hạn concurrency, chi phí từng query (cost planner × hệ số `k` tự hiệu chỉnh theo CPU thật của từng pattern), và **leaky bucket đảo ngược** (burst + server share; chỉ lưu bucket còn nợ). Rule đẩy qua `postgresql.conf` trong 1–2 giây vì lúc quá tải có thể không mở nổi kết nối SQL. Bài của nhà cung cấp. [[planetscale-2026-traffic-control]]
 - **2026 · Trigger.dev:** một khách poll API runs list dày đặc giữ vòng phản hồi (nhiều part → query `FINAL` tốn RAM → merge chậm) quay lúc tệ nhất; thêm **giới hạn chi phí query và rate limit** trên đường đó. [[triggerdev-2026-su-co-runs-list]]
 - **2026 · eBay:** telemetry ra khỏi đường tính phí qua hàng đợi cục bộ **giới hạn theo dung lượng và tuổi**; khi producer không xả kịp thì xả hoặc ghi đè bản ghi cũ thay vì để backlog phình và ảnh hưởng service. Chủ ý: dữ liệu giám sát được phép mất, giao dịch thì không. [[ebay-2026-minerva-observability]]
+- **2026 · ScyllaDB:** ở tầng I/O, IO Scheduler của Seastar điều tiết số request gửi xuống đĩa theo **mục tiêu latency** và năng lực đỉnh đo được; theo Little's Law, quá ít request đang bay thì phí thiết bị, quá nhiều thì controller SSD bão hoà và latency tăng gần tuyến tính. Số đo năng lực sai thì bộ điều tiết bóp nhầm cả hệ. [[scylladb-2026-storage-io-pitfalls]]
 
 ## Các lựa chọn và đánh đổi
 | Cơ chế | Ví dụ | Được | Mất |
@@ -67,10 +69,12 @@ Khác với [[hot-partition-va-thundering-herd]] (vì sao tải lệch và dồn
 8. Thay đổi cơ chế cắt tải cũng cần rollout an toàn: shadow mode, bật theo lô (Monzo). Xem [[deploy-va-release-an-toan]].
 9. **Chặn trước khi thực thi, và giữ kênh điều khiển ngoài data plane:** PlanetScale 2026 chặn query dựa trên chi phí dự đoán trước khi chạy, và đẩy rule qua file cấu hình vì lúc quá tải có thể không mở nổi kết nối SQL.
 10. **Việc phụ trên đường nóng (telemetry) dùng hàng đợi có giới hạn và được phép bỏ:** eBay 2026 giới hạn theo dung lượng và tuổi, ghi đè kiểu ring buffer; giám sát mất một đoạn còn hơn để backlog làm chậm tính phí. [[ebay-2026-minerva-observability]]
+11. **Backpressure không tạo thêm năng lực:** khi hệ đã không theo kịp, nó chỉ dời tồn đọng sang chỗ khác và có thể làm latency xấu hơn (Spark 1.5 trong Yahoo 2015); nó có ích khi năng lực đủ mà tải dao động, hoặc khi thay được một cơ chế điều tiết đắt hơn (Storm 0.11 bỏ acking). [[yahoo-2015-streaming-benchmark]]
 
 ## Câu hỏi mở
-- Chọn set point và tốc độ lùi/hồi cho backpressure thế nào: phần 2 của Canva chưa đăng.
+- Chọn set point và tốc độ lùi/hồi cho backpressure thế nào: phần 2 của Canva chưa đăng (kiểm lại 2026-10-18). Hai nguồn bổ sung một chiều: ScyllaDB 2026 điều tiết theo mục tiêu latency và năng lực đo được của đĩa, nên số đo sai làm bộ điều tiết bóp nhầm ([[scylladb-2026-storage-io-pitfalls]]); Yahoo 2015 thấy back pressure của Spark 1.5 làm latency xấu hơn khi hệ sát ngưỡng ([[yahoo-2015-streaming-benchmark]]).
 - Load shedding phối hợp giữa nhiều tầng (edge, gateway, service, worker) thế nào để không cắt hai lần hay cắt sai chỗ: trả lời một phần. Atlassian 2026 mô tả bốn lớp trong **một** hệ, mỗi lớp bắt một kiểu áp lực khác ([[atlassian-2026-events-rail-webhook]]); Salesforce 2026 nêu nguyên tắc "phòng thủ nhiều lớp phải phối hợp chứ không chống nhau" nhưng không nói cách làm ([[salesforce-2026-load-shedding-tier-0]]). Vẫn chưa có nguồn về phối hợp giữa nhiều hệ khác team.
 - Neon 2026 chỉ phát hiện backpressure không hoạt động khi đã có sự cố ([[neon-2026-cai-thien-do-tin-cay]]): kiểm thử cơ chế giảm tải dưới tải thật làm thế nào cho đều đặn?
 - Liên hệ: [[hot-partition-va-thundering-herd]] (nguồn gốc của tải dồn), [[su-co-va-postmortem]] (phần lớn cơ chế ở đây sinh ra sau sự cố), [[do-tin-cay-va-multi-region]] (cô lập theo vùng là một dạng bulkhead), [[event-driven-va-message-queue]] (queue, dead letter, quota của Kafka).
 - Liên hệ: [[ha-tang-tim-kiem]] (query nặng làm nóng cụm search).
+- Liên hệ: [[batching-va-round-trip]] (kích thước lô và số việc đang bay; micro-batch và backpressure).
