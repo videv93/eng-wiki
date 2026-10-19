@@ -39,3 +39,4 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[nen-tang-noi-bo-cho-service]]
 - [[sharding-va-tach-database]]
 - [[su-co-va-postmortem]]
+- [[xac-thuc-va-phan-quyen]]

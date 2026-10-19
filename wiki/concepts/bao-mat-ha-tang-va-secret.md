@@ -42,5 +42,5 @@ Trang này nói về phía hạ tầng và vận hành (secret, quyền, sự c�
 ## Câu hỏi mở
 - Chưa có nguồn đo chi phí vận hành của kho secret tập trung (độ trễ, sự cố của chính kho secret làm sập dịch vụ).
 - Xoay vòng tự động lỗi là rủi ro độ tin cậy (Uber nêu, muốn coi cập nhật secret như deploy code); chưa có nguồn kể sự cố do xoay vòng.
-- Workload identity (SPIFFE/SPIRE) mới được nhắc là hướng đi; chưa có nguồn kể triển khai trọn vẹn.
-- Liên hệ: [[ci-va-build-quy-mo-lon]] (cache CI), [[nen-tang-noi-bo-cho-service]] (đổi mặc định ở nền tảng), [[su-co-va-postmortem]], [[observability-va-monitoring]] (telemetry là nơi rò).
+- Workload identity (SPIFFE/SPIRE) mới được nhắc là hướng đi; chưa có nguồn kể triển khai trọn vẹn. Đã có nơi dùng SPIFFE ID làm định danh khi phân quyền (Uber Charter 2023, Coinbase 2026), xem [[xac-thuc-va-phan-quyen]].
+- Liên hệ: [[xac-thuc-va-phan-quyen]] (thiết kế hệ xác thực, phân quyền), [[ci-va-build-quy-mo-lon]] (cache CI), [[nen-tang-noi-bo-cho-service]] (đổi mặc định ở nền tảng), [[su-co-va-postmortem]], [[observability-va-monitoring]] (telemetry là nơi rò).

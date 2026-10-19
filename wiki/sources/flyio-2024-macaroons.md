@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "2. Lõi dữ liệu & mở rộng"
 url: "https://fly.io/blog/macaroons-escalated-quickly/"
 tags: "API token, Macaroon, Chained HMAC, Caveat, Attenuation, Third-party caveat, Discharge, SSO, Token verification service, Service token, Revocation, LiteFS, Least privilege"
-concepts: ["bao-mat-ha-tang-va-secret", "nen-tang-noi-bo-cho-service"]
+concepts: ["bao-mat-ha-tang-va-secret", "nen-tang-noi-bo-cho-service", "xac-thuc-va-phan-quyen"]
 fulltext: true
 ---
 # Macaroons Escalated Quickly
@@ -39,5 +39,6 @@ fulltext: true
 - Credential cho máy chủ nên suy ra từ hành động của khách và bị khoá vào đúng máy dùng nó.
 
 ## Liên quan
+- [[xac-thuc-va-phan-quyen]]
 - [[flyio-2023-tach-scheduler-khoi-orchestrator]] (orchestrator truyền token) · [[slack-2023-migrate-imdsv2]] (credential lấy từ metadata service)
 - [[bao-mat-ha-tang-va-secret]] · [[nen-tang-noi-bo-cho-service]]

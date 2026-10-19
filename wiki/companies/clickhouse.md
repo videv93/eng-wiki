@@ -35,3 +35,4 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[query-planner-va-hieu-nang-truy-van]]
 - [[tach-compute-va-storage]]
 - [[tracing-phan-tan]]
+- [[xac-thuc-va-phan-quyen]]

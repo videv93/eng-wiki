@@ -26,3 +26,4 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[load-shedding-va-backpressure]]
 - [[scale-doc-truoc]]
 - [[su-co-va-postmortem]]
+- [[xac-thuc-va-phan-quyen]]

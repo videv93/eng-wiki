@@ -1203,6 +1203,21 @@ for k, add, story in [
 ]:
     name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
 
+# Đợt 32 (2026-10-19): ngoài sheet, xác thực và phân quyền
+for k, add, story in [
+ ("airbnb", [(2020, "3. Quy mô lớn", "Himeji: phân quyền tập trung kiểu Zanzibar gọi từ data service, fan-out lúc ghi; 850k entity/giây, p99 12 ms (3/2021).", "airbnb-2021-himeji-authorization")],
+  " Khi tách Rails sang SOA, kiểm tra quyền bị nhân bản ở các presentation service; từ 2020 nó được dời xuống data service và gom về Himeji, một hệ phân quyền tập trung kiểu Zanzibar [[airbnb-2021-himeji-authorization]]."),
+ ("linkedin", [(2019, "3. Quy mô lớn", "ACL giữa hơn 700 microservice: client giữ ACL trong bộ nhớ, làm mới định kỳ, CDC xoá cache, log mọi lần check qua Kafka.", "linkedin-2019-authorization-quy-mo")],
+  " Phân quyền giữa các service (2019) dùng ACL tập trung nhưng thực thi trong bộ nhớ từng service để không thêm network call [[linkedin-2019-authorization-quy-mo]]."),
+ ("netflix", [(2021, "3. Quy mô lớn", "Xác thực dời ra edge (Zuul + EAS); bên trong truyền Passport có HMAC; CPU mỗi request của API −30%.", "netflix-2021-edge-authentication-passport")],
+  " Năm 2021, xác thực user và thiết bị được dời ra edge, bên trong chỉ truyền identity có ký (Passport) [[netflix-2021-edge-authentication-passport]]."),
+ ("figma", [(2021, "4. Điều chỉnh", "Phân quyền: bỏ has_access? trong monolith Ruby, tự viết DSL policy dạng JSON chạy ở Ruby/TypeScript/Go (bài 2024).", "figma-2024-permissions-dsl")],
+  " Cùng giai đoạn, logic phân quyền (khoảng 20% tải DB) được viết lại thành DSL policy dạng JSON để chạy chung ở HTTP backend và LiveGraph [[figma-2024-permissions-dsl]]."),
+ ("uber", [(2023, "3. Quy mô lớn", "Charter + authfx: policy tập trung, thực thi tại chỗ; ABAC với attribute store và CEL, 70 service.", "uber-2023-abac-charter")],
+  " Phân quyền giữa service đi qua Charter (policy tập trung, thực thi tại chỗ), mở rộng sang ABAC năm 2023 [[uber-2023-abac-charter]]."),
+]:
+    name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
+
 for slug, (name, story, rows) in C.items():
     p = W / "companies" / f"{slug}.md"
     srcs = sorted({r[3] for r in rows}); assert all(s in src for s in srcs), slug

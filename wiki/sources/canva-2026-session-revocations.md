@@ -8,7 +8,7 @@ assessed_by: wiki
 roadmap: "2. Lõi dữ liệu & mở rộng"
 url: "https://www.canva.dev/blog/engineering/session-revocations-at-scale/"
 tags: "Session, In-memory cache, S3, Thundering herd, Read replica, Optimistic concurrency, Binary format"
-concepts: ["cache-va-invalidation", "hot-partition-va-thundering-herd", "scale-doc-truoc"]
+concepts: ["cache-va-invalidation", "hot-partition-va-thundering-herd", "scale-doc-truoc", "xac-thuc-va-phan-quyen"]
 fulltext: true
 ---
 # Session revocations at scale
@@ -42,6 +42,7 @@ fulltext: true
 - Leader election không thay được fencing; tính đúng đắn phải nằm ở thao tác ghi (điều kiện, version).
 
 ## Liên quan
+- [[xac-thuc-va-phan-quyen]]
 - [[canva-2024-su-co-api-gateway]] (cũng ở tầng gateway) · [[canva-2026-worker-backpressure]]
 - [[tinder-2022-api-gateway]] (session management làm filter chung ở gateway)
 - [[cache-va-invalidation]] · [[hot-partition-va-thundering-herd]] · [[scale-doc-truoc]]

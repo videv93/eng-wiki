@@ -38,11 +38,12 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - [[tach-compute-va-storage]]: Tách compute khỏi storage
 - [[tracing-phan-tan]]: Tracing phân tán và log theo request
 - [[tu-dong-hoa-van-hanh]]: Tự động hoá vận hành và auto-remediation
+- [[xac-thuc-va-phan-quyen]]: Xác thực và phân quyền (authn/authz)
 - [[xu-ly-su-co-va-on-call]]: Xử lý sự cố và on-call
 
 ## Companies
 - [[achievers]]: Achievers (2022–2022, 2 nguồn)
-- [[airbnb]]: Airbnb (2017–2026, 7 nguồn)
+- [[airbnb]]: Airbnb (2017–2026, 8 nguồn)
 - [[algolia]]: Algolia (2015–2015, 1 nguồn)
 - [[alibaba]]: Alibaba (2018–2026, 9 nguồn)
 - [[allegro]]: Allegro (2015–2026, 7 nguồn)
@@ -75,7 +76,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - [[etsy]]: Etsy (2024–2026, 2 nguồn)
 - [[expedia]]: Expedia (2016–2020, 3 nguồn)
 - [[fastly]]: Fastly (2026–2026, 1 nguồn)
-- [[figma]]: Figma (2017–2024, 4 nguồn)
+- [[figma]]: Figma (2017–2024, 5 nguồn)
 - [[flyio]]: Fly.io (2020–2025, 7 nguồn)
 - [[github]]: GitHub (2021–2026, 7 nguồn)
 - [[gitlab]]: GitLab (2017–2020, 7 nguồn)
@@ -90,7 +91,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - [[instagram]]: Instagram (2011–2019, 7 nguồn)
 - [[kubernetes]]: Kubernetes (2018–2026, 6 nguồn)
 - [[line]]: LINE (LY Corp) (2026–2026, 2 nguồn)
-- [[linkedin]]: LinkedIn (2014–2019, 7 nguồn)
+- [[linkedin]]: LinkedIn (2014–2019, 8 nguồn)
 - [[loveholidays]]: Loveholidays (2021–2021, 2 nguồn)
 - [[lyft]]: Lyft (2019–2019, 1 nguồn)
 - [[medium]]: Medium (2015–2020, 4 nguồn)
@@ -102,7 +103,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - [[monzo]]: Monzo (2019–2024, 7 nguồn)
 - [[mozilla]]: Mozilla (2019–2022, 3 nguồn)
 - [[neon]]: Neon (2024–2026, 5 nguồn)
-- [[netflix]]: Netflix (2011–2022, 11 nguồn)
+- [[netflix]]: Netflix (2011–2022, 12 nguồn)
 - [[notion]]: Notion (2021–2026, 7 nguồn)
 - [[nubank]]: Nubank (2019–2019, 1 nguồn)
 - [[onehouse]]: Onehouse (2024–2024, 1 nguồn)
@@ -138,7 +139,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - [[trivago]]: trivago (2018–2026, 5 nguồn)
 - [[twilio]]: Twilio (2011–2017, 3 nguồn)
 - [[twitter]]: Twitter (2010–2023, 9 nguồn)
-- [[uber]]: Uber (2015–2026, 13 nguồn)
+- [[uber]]: Uber (2015–2026, 14 nguồn)
 - [[upstash]]: Upstash (2026–2026, 4 nguồn)
 - [[vitess]]: Vitess (PlanetScale/CNCF) (2015–2026, 5 nguồn)
 - [[walmart]]: Walmart (2017–2019, 4 nguồn)
@@ -277,6 +278,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2019 · [[hotstar-2019-pubsub-50m-ket-noi]]: Building Pubsub for 50M concurrent socket connections
 - 2019 · [[hotstar-2019-traffic-song-than]]: Scaling for Tsunami traffic
 - 2019 · [[instagram-2019-python-strict-modules]]: Python at Scale: Strict Modules
+- 2019 · [[linkedin-2019-authorization-quy-mo]]: Authorization at LinkedIn's Scale
 - 2019 · [[linkedin-2019-data-pipeline-monitoring]]: An inside look at LinkedIn's data pipeline monitoring system
 - 2019 · [[lyft-2019-amundsen]]: Amundsen — Lyft's data discovery & metadata engine
 - 2019 · [[mercari-2019-giao-dich-thanh-toan]]: Payment Transaction Management in Microservices
@@ -338,6 +340,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2020 · [[wix-2020-sap-xep-ci-cd]]: Making Order in CI/CD Mess
 - 2020 · [[yelp-2020-cassandra-kubernetes-operator]]: Orchestrating Cassandra on Kubernetes with Operators
 - 2020 · [[zerodha-2020-business-dsl]]: A lesson in creating and using niche business DSLs at scale
+- 2021 · [[airbnb-2021-himeji-authorization]]: Himeji: A Scalable Centralized System for Authorization at Airbnb
 - 2021 · [[alibaba-2021-multi-active-dr]]: The Enterprise Multi-Active Disaster Recovery System
 - 2021 · [[asos-2021-aks-hieu-nang-phan-1]]: An AKS Performance Journey: Part 1 — Sizing Everything Up
 - 2021 · [[asos-2021-aks-hieu-nang-phan-2]]: An AKS Performance Journey: Part 2 — Networking It Out
@@ -356,6 +359,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2021 · [[loveholidays-2021-log-fastly-loki]]: Realtime Fastly logs with Grafana Loki for under $1 a day
 - 2021 · [[meta-2021-pcie-faults]]: How Facebook deals with PCIe faults to keep our data centers running reliably
 - 2021 · [[mozilla-2021-mdn-autocomplete-search]]: How MDN's autocomplete search works
+- 2021 · [[netflix-2021-edge-authentication-passport]]: Edge Authentication and Token-Agnostic Identity Propagation
 - 2021 · [[netflix-2021-observability-async-workflow]]: Achieving observability in async workflows
 - 2021 · [[notion-2021-shard-postgres]]: Herding elephants: Lessons learned from sharding Postgres at Notion
 - 2021 · [[openai-2021-kubernetes-7500-node]]: Scaling Kubernetes to 7,500 nodes
@@ -453,6 +457,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2023 · [[twitter-2023-cluster-operator-hadoop]]: The data platform cluster operator service for Hadoop cluster management
 - 2023 · [[twitter-2023-constraint-management]]: Constraint Management for cluster operation safety and reliability at Twitter
 - 2023 · [[twitter-2023-scale-doc-users-db]]: How we scaled reads on the Twitter Users Database
+- 2023 · [[uber-2023-abac-charter]]: Attribute-Based Access Control at Uber
 - 2023 · [[zalando-2023-incident-playbooks]]: How we manage our 1200 incident playbooks
 - 2024 · [[allegro-2024-circuit-breaker]]: Circuit Breaker not only for HTTP calls! (based on resilience4j)
 - 2024 · [[allegro-2024-db-sang-data-warehouse]]: Automating Periodic Data Transfer from an Operational Database to a Data Warehouse
@@ -466,6 +471,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2024 · [[deno-2024-nen-tang-multi-tenant]]: How we built a secure, performant, multi-tenant cloud platform to run untrusted code
 - 2024 · [[etsy-2024-du-bao-chi-phi-cloud]]: Enhancing Cloud Usage Forecasting, Monitoring & Optimizing
 - 2024 · [[figma-2024-horizontal-sharding]]: How Figma's databases team lived to tell the scale
+- 2024 · [[figma-2024-permissions-dsl]]: How we rolled out our own permissions DSL at Figma
 - 2024 · [[flyio-2024-macaroons]]: Macaroons Escalated Quickly
 - 2024 · [[flyio-2024-tigris-object-storage]]: Globally Distributed Object Storage with Tigris
 - 2024 · [[github-2024-data-residency]]: GitHub Enterprise Cloud with data residency: How we built the next evolution of GitHub Enterprise using GitHub

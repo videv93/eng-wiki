@@ -35,4 +35,5 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[nen-tang-noi-bo-cho-service]]
 - [[observability-va-monitoring]]
 - [[realtime-va-fan-out]]
+- [[xac-thuc-va-phan-quyen]]
 - [[xu-ly-su-co-va-on-call]]

@@ -8,7 +8,7 @@ assessed_by: wiki   # sheet "Roadmap đọc" không có stage/difficulty
 roadmap: "3. Vận hành & độ tin cậy"
 url: "https://blog.cloudflare.com/deep-dive-into-cloudflares-sept-12-dashboard-and-api-outage/"
 tags: "Postmortem, Thundering herd, Control plane"
-concepts: ["hot-partition-va-thundering-herd", "deploy-va-release-an-toan", "do-tin-cay-va-multi-region", "su-co-va-postmortem", "load-shedding-va-backpressure"]
+concepts: ["hot-partition-va-thundering-herd", "deploy-va-release-an-toan", "do-tin-cay-va-multi-region", "su-co-va-postmortem", "load-shedding-va-backpressure", "xac-thuc-va-phan-quyen"]
 fulltext: true
 ---
 # A deep dive into Cloudflare's September 12, 2025 dashboard and API outage
@@ -48,3 +48,4 @@ fulltext: true
 - [[do-tin-cay-va-multi-region]]
 - [[su-co-va-postmortem]]
 - [[load-shedding-va-backpressure]]
+- [[xac-thuc-va-phan-quyen]]

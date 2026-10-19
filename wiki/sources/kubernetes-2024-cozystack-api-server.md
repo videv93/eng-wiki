@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "1. Bức tranh tổng thể"
 url: "https://kubernetes.io/blog/2024/11/21/dynamic-kubernetes-api-server-for-cozystack/"
 tags: "Kubernetes, API Aggregation Layer, Extension API server, CRD, Controller, RBAC, HelmRelease, FluxCD, PaaS, Public API, Cozystack"
-concepts: ["nen-tang-noi-bo-cho-service"]
+concepts: ["nen-tang-noi-bo-cho-service", "xac-thuc-va-phan-quyen"]
 fulltext: true
 ---
 # How we built a dynamic Kubernetes API Server for the API Aggregation Layer in Cozystack
@@ -41,5 +41,6 @@ fulltext: true
 - So với vòng reconcile ở [[planetscale-2026-k8s-feedback-loops]]: CRD + controller lưu trạng thái và hội tụ dần; extension API server trả lời ngay từ nguồn khác.
 
 ## Liên quan
+- [[xac-thuc-va-phan-quyen]]
 - [[planetscale-2026-k8s-feedback-loops]] · [[kubernetes-2026-controller-runtime-cache]] · [[line-2026-flava-dbaas]]
 - [[nen-tang-noi-bo-cho-service]]

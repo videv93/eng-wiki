@@ -4,7 +4,7 @@ name: Lộ trình từ đơn giản đến phức tạp
 ---
 # Lộ trình: hệ thống tiến hoá từ đơn giản đến phức tạp
 
-Tổng hợp từ 498 nguồn (đã đọc toàn văn) của 111 công ty, 1999–2026. Các giai đoạn dưới đây không phải đường bắt buộc: nhiều công ty dừng lại, đi tắt hoặc quay ngược.
+Tổng hợp từ 503 nguồn (đã đọc toàn văn) của 111 công ty, 1999–2026. Các giai đoạn dưới đây không phải đường bắt buộc: nhiều công ty dừng lại, đi tắt hoặc quay ngược.
 
 ## Giai đoạn 1: Khởi đầu đơn giản
 Một app, một database quan hệ, công nghệ quen thuộc. Mục tiêu là đội nhỏ vận hành được.
@@ -54,6 +54,7 @@ Một app, một database quan hệ, công nghệ quen thuộc. Mục tiêu là 
 - Dữ liệu bền rời khỏi máy xử lý (đĩa qua mạng, storage dùng chung, object storage) để compute co giãn và thay thế mà không chép dữ liệu, đổi lại latency mỗi lần ghi: [[tach-compute-va-storage]]
 
 - Credential tăng theo số service và nhà cung cấp; kẻ tấn công đi đường vòng qua dev, build server, CI, cache, log: [[bao-mat-ha-tang-va-secret]]
+- Tách monolith làm vỡ "một đường vào dữ liệu": logic phân quyền bị nhân bản, token đi sâu vào hệ; gom về data service hay hệ tập trung (Zanzibar, policy), xác thực ở edge: [[xac-thuc-va-phan-quyen]]
 - Chủ động gây lỗi để biết hệ thống phản ứng thế nào: chaos ở production, fault injection có hệ thống, mô phỏng tất định chạy code thật: [[kiem-thu-do-tin-cay]]
 - Frontend cũng tiến hoá: render ở đâu, gửi bao nhiêu và lúc nào, nhiều team deploy độc lập trên một trang: [[kien-truc-frontend]]
 
@@ -191,3 +192,4 @@ Một app, một database quan hệ, công nghệ quen thuộc. Mục tiêu là 
 72. Bảo mật hạ tầng (tổng hợp ở [[bao-mat-ha-tang-va-secret]]): [[stackoverflow-2021-su-co-bao-mat-2019]] (chuỗi tấn công qua dev và build server) → [[dropbox-2022-su-co-phishing]] (MFA bị phishing) → [[uber-2025-quan-ly-secret-multi-cloud]] (secret thành nền tảng) ↔ [[flyio-2024-macaroons]] (token tự thu hẹp); secret rò qua hạ tầng phụ: [[rust-2025-crates-io-session-cookie]] ↔ [[rust-2026-miri-cache-lo-secret]]
 73. Kiểm thử độ tin cậy (tổng hợp ở [[kiem-thu-do-tin-cay]]): [[netflix-2011-bai-hoc-aws-outage]] → [[netflix-2013-active-active-multi-region]] (chaos ở production) ↔ [[doordash-2022-fault-injection]] (khi production không cho phép) → [[tigerbeetle-2026-protocol-aware-dst]] (từ trong ra); khi thiếu kiểm thử: [[openai-2024-su-co-12-12]]
 74. Frontend (tổng hợp ở [[kien-truc-frontend]]): [[meta-2020-facebook-com-tech-stack]] (viết lại, ngân sách byte) ↔ [[wix-2021-hieu-nang-website-ha-tang]] (cache HTML) ↔ [[allegro-2026-micro-frontend-deploy-doc-lap]] (120 team, một trang) ↔ [[railway-2026-frontend-bo-nextjs]]; một máy làm hết: [[duckdb-2021-sort-ngoai]] → [[duckdb-2025-sort-lan-hai]]; agent ở production: [[anthropic-2025-multi-agent-research]] ↔ [[cloudflare-2026-workflows-v2]]; vector index trong DB: [[cockroach-2025-cspann-vector-index]]; SQLite trên object storage: [[flyio-2025-litestream-revamped]]
+75. Xác thực và phân quyền (tổng hợp ở [[xac-thuc-va-phan-quyen]]): [[linkedin-2019-authorization-quy-mo]] (ACL tập trung, check trong bộ nhớ) → [[airbnb-2021-himeji-authorization]] (Zanzibar ở Airbnb) ↔ [[figma-2024-permissions-dsl]] (tự viết DSL policy) ↔ [[uber-2023-abac-charter]] (ABAC + CEL); xác thực ở edge: [[netflix-2021-edge-authentication-passport]]; khi hệ phân quyền là phụ thuộc cứng: [[cloudflare-2025-outage-dashboard-api]]

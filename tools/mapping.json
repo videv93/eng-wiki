@@ -106,7 +106,8 @@
    "deploy-va-release-an-toan",
    "do-tin-cay-va-multi-region",
    "su-co-va-postmortem",
-   "load-shedding-va-backpressure"
+   "load-shedding-va-backpressure",
+   "xac-thuc-va-phan-quyen"
   ],
   "slack-2018-workspace-preferences-eav": [
    "migration-khong-downtime",
@@ -139,7 +140,8 @@
   ],
   "soundcloud-2021-domain-gateway": [
    "monolith-va-microservices",
-   "nen-tang-noi-bo-cho-service"
+   "nen-tang-noi-bo-cho-service",
+   "xac-thuc-va-phan-quyen"
   ],
   "figma-2023-db-growing-pains": [
    "sharding-va-tach-database",
@@ -420,7 +422,8 @@
   "soundcloud-2021-value-added-services": [
    "monolith-va-microservices",
    "nen-tang-noi-bo-cho-service",
-   "migration-khong-downtime"
+   "migration-khong-downtime",
+   "xac-thuc-va-phan-quyen"
   ],
   "tinder-2019-geosharding-kien-truc": [
    "sharding-va-tach-database",
@@ -1038,7 +1041,8 @@
   ],
   "coinbase-2026-temporal-cloud": [
    "migration-khong-downtime",
-   "nen-tang-noi-bo-cho-service"
+   "nen-tang-noi-bo-cho-service",
+   "xac-thuc-va-phan-quyen"
   ],
   "hotstar-2018-ec2-spot": [
    "chi-phi-ha-tang"
@@ -1081,7 +1085,8 @@
   "canva-2026-session-revocations": [
    "cache-va-invalidation",
    "hot-partition-va-thundering-herd",
-   "scale-doc-truoc"
+   "scale-doc-truoc",
+   "xac-thuc-va-phan-quyen"
   ],
   "monzo-2022-scaling-on-call": [
    "xu-ly-su-co-va-on-call",
@@ -1570,7 +1575,8 @@
    "monolith-va-microservices"
   ],
   "kubernetes-2024-cozystack-api-server": [
-   "nen-tang-noi-bo-cho-service"
+   "nen-tang-noi-bo-cho-service",
+   "xac-thuc-va-phan-quyen"
   ],
   "planetscale-2026-k8s-feedback-loops": [
    "tu-dong-hoa-van-hanh",
@@ -1887,7 +1893,8 @@
   ],
   "clickhouse-2023-internal-data-warehouse": [
    "pipeline-du-lieu-va-analytics",
-   "failover-va-replica"
+   "failover-va-replica",
+   "xac-thuc-va-phan-quyen"
   ],
   "uber-2022-giam-nua-ci-go-monorepo": [
    "ci-va-build-quy-mo-lon",
@@ -2175,7 +2182,8 @@
   ],
   "flyio-2024-macaroons": [
    "bao-mat-ha-tang-va-secret",
-   "nen-tang-noi-bo-cho-service"
+   "nen-tang-noi-bo-cho-service",
+   "xac-thuc-va-phan-quyen"
   ],
   "uber-2025-quan-ly-secret-multi-cloud": [
    "bao-mat-ha-tang-va-secret",
@@ -2225,6 +2233,27 @@
   "flyio-2025-litestream-revamped": [
    "failover-va-replica",
    "tach-compute-va-storage"
+  ],
+  "figma-2024-permissions-dsl": [
+   "xac-thuc-va-phan-quyen",
+   "monolith-va-microservices"
+  ],
+  "linkedin-2019-authorization-quy-mo": [
+   "xac-thuc-va-phan-quyen",
+   "cache-va-invalidation"
+  ],
+  "airbnb-2021-himeji-authorization": [
+   "xac-thuc-va-phan-quyen",
+   "monolith-va-microservices",
+   "cache-va-invalidation"
+  ],
+  "netflix-2021-edge-authentication-passport": [
+   "xac-thuc-va-phan-quyen",
+   "nen-tang-noi-bo-cho-service"
+  ],
+  "uber-2023-abac-charter": [
+   "xac-thuc-va-phan-quyen",
+   "nen-tang-noi-bo-cho-service"
   ]
  },
  "url_slug": {
@@ -2701,7 +2730,12 @@
   "https://duckdb.org/2021/08/27/external-sorting.html": "duckdb-2021-sort-ngoai",
   "https://duckdb.org/2025/09/24/sorting-again.html": "duckdb-2025-sort-lan-hai",
   "https://tigerbeetle.com/blog/2026-08-20-protocol-aware-dst": "tigerbeetle-2026-protocol-aware-dst",
-  "https://status.openai.com/incidents/ctrsv3lwd797/write-up": "openai-2024-su-co-12-12"
+  "https://status.openai.com/incidents/ctrsv3lwd797/write-up": "openai-2024-su-co-12-12",
+  "https://medium.com/airbnb-engineering/himeji-a-scalable-centralized-system-for-authorization-at-airbnb-341664924574": "airbnb-2021-himeji-authorization",
+  "https://engineering.linkedin.com/blog/2019/03/authorization-at-linkedins-scale": "linkedin-2019-authorization-quy-mo",
+  "https://netflixtechblog.com/edge-authentication-and-token-agnostic-identity-propagation-514e47e0b602": "netflix-2021-edge-authentication-passport",
+  "https://www.figma.com/blog/how-we-rolled-out-our-own-permissions-dsl-at-figma/": "figma-2024-permissions-dsl",
+  "https://www.uber.com/blog/attribute-based-access-control-at-uber/": "uber-2023-abac-charter"
  },
  "skipped": {
   "https://engineering.zalando.com/posts/2016/07/scaling-our-tech-organization-and-architecture.html": "chỉ là link video talk, không có nội dung",
