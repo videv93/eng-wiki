@@ -1,7 +1,7 @@
 ---
 type: concept
 name: Hạ tầng tìm kiếm
-sources: [meta-2013-graph-search, linkedin-2014-galene, linkedin-2018-search-federation, gitlab-2019-elasticsearch-phan-1, gitlab-2019-elasticsearch-phan-2, grab-2022-search-revamp, zalando-2024-autoscale-elasticsearch, zalando-2025-query-tu-dos-search, atlassian-2026-opensearch-aosc, github-2026-search-ha-ghes, instagram-2015-search-unicorn, tinder-2019-elasticsearch-plugins-phan-1, tinder-2019-elasticsearch-plugins-phan-2, mozilla-2021-mdn-autocomplete-search, github-2023-docs-search, zillow-2018-event-logging-race-condition, grab-2019-logging-stack]
+sources: [meta-2013-graph-search, linkedin-2014-galene, linkedin-2018-search-federation, gitlab-2019-elasticsearch-phan-1, gitlab-2019-elasticsearch-phan-2, grab-2022-search-revamp, zalando-2024-autoscale-elasticsearch, zalando-2025-query-tu-dos-search, atlassian-2026-opensearch-aosc, github-2026-search-ha-ghes, instagram-2015-search-unicorn, tinder-2019-elasticsearch-plugins-phan-1, tinder-2019-elasticsearch-plugins-phan-2, mozilla-2021-mdn-autocomplete-search, github-2023-docs-search, zillow-2018-event-logging-race-condition, grab-2019-logging-stack, planetscale-2026-postgres-search-engine, upstash-2026-redis-search]
 ---
 # Hạ tầng tìm kiếm
 
@@ -30,6 +30,8 @@ Trang này nói về **hạ tầng** (index, cập nhật, phân phối, HA, v�
 - **2025 · Zalando:** một ứng dụng nội bộ gửi query facet aggregation trên trường cardinality cao (chỉ 20–100 request/giây) giữ cụm nóng và bỏ đói traffic thường; cô lập theo nhóm thị trường giới hạn được phạm vi. Khắc phục: rate limit theo loại client, `X-Opaque-Id` cho slow log, giới hạn bucket. [[zalando-2025-query-tu-dos-search]]
 - **2026 · Atlassian:** hơn 300 cụm OpenSearch, 1,7 PB, index **chính là sản phẩm** nên không dựng lại offline được. Plugin AOSC đổi hình index online theo mẫu database: copy ban đầu + phát lại thay đổi theo sequence number (retention lease) + chặn ghi vài giây + đổi alias; chạy chậm, đều, có giới hạn để không làm hại cụm đang phục vụ. [[atlassian-2026-opensearch-aosc]]
 - **2026 · GitHub:** trong bản tự host, một cụm Elasticsearch trải cả primary lẫn replica tạo phụ thuộc vòng khi bảo trì; chuyển sang mỗi node một cụm một node và **Cross Cluster Replication** để khớp mô hình leader/follower của hệ chứa nó. [[github-2026-search-ha-ghes]]
+- **2026 · PlanetScale (nhà cung cấp):** giải phẫu inverted index (term dictionary, postings nén delta/bitmap, BM25, top-k bỏ khối, segment/merge/tombstone) và cái giá khi nhúng vào Postgres: index có WAL, tự giữ danh sách trang trống, merge ở worker nền, VACUUM đổi ctid, top-k vẫn phải trả đủ k dòng thấy được theo MVCC. [[planetscale-2026-postgres-search-engine]]
+- **2026 · Upstash (nhà cung cấp):** Redis Search index theo key prefix ngay trong DB: tài liệu ghi vào queue trên đĩa trước khi trả lời lệnh Redis, Tantivy (fork, writer foreground cho multi-tenant) ghi segment lên kho KV nhân bản toàn cầu (trang 8 KB mỗi key); crash thì phát lại queue từ lần commit cuối. [[upstash-2026-redis-search]]
 
 ## Các lựa chọn và đánh đổi
 | Câu hỏi | Lựa chọn | Ví dụ | Đánh đổi |
@@ -70,6 +72,8 @@ Trang này nói về **hạ tầng** (index, cập nhật, phân phối, HA, v�
 10. Index dẫn xuất không cần luồng cập nhật hoàn hảo nếu có **dựng lại định kỳ** từ snapshot nguồn để sửa phần mất. [[instagram-2015-search-unicorn]] [[linkedin-2014-galene]]
 11. Code chạy trong cụm search cần đường phát hành không restart cụm và các tầng kiểm như service (canary trên dữ liệu thật, dark run); tìm nút cổ chai bằng cách bỏ từng phần của query rồi đo. [[tinder-2019-elasticsearch-plugins-phan-1]] [[tinder-2019-elasticsearch-plugins-phan-2]]
 12. **Index dẫn xuất cập nhật bất đồng bộ cần phát sau commit và job đối chiếu định kỳ:** job phát trước commit hoặc đọc replica trễ sẽ ghi dữ liệu cũ vào index (Zillow 2018). [[zillow-2018-event-logging-race-condition]]
+13. **Search nhúng trong DB (Postgres extension, Redis Search) bỏ được việc đồng bộ hai hệ, nhưng gánh mọi đòi hỏi của DB đó** (WAL, MVCC, VACUUM, multi-tenant) cộng chi phí segment/merge chạy ngoài đường ghi (theo PlanetScale, Upstash 2026). [[planetscale-2026-postgres-search-engine]] [[upstash-2026-redis-search]]
+14. **Ghi việc index vào log bền trước khi trả lời, index bất đồng bộ, giữ log tới khi segment đã commit**; phục hồi bằng phát lại thay vì phân tích từng trường hợp ghi dở. [[upstash-2026-redis-search]]
 
 ## Câu hỏi mở
 - Chưa có nguồn kể chi phí vận hành search theo thời gian (tỉ lệ hạ tầng search trên tổng) hay so sánh tự vận hành Elasticsearch/OpenSearch với dịch vụ managed.

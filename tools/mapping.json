@@ -2007,6 +2007,63 @@
   "onehouse-2024-ha-tang-du-lieu-uber": [
    "pipeline-du-lieu-va-analytics",
    "do-tin-cay-va-multi-region"
+  ],
+  "soundcloud-2019-gradle-cache-miss-phan-1": [
+   "ci-va-build-quy-mo-lon",
+   "cache-va-invalidation"
+  ],
+  "stripe-2022-migrate-typescript": [
+   "quan-ly-fleet-va-migrate-code",
+   "doi-ngon-ngu-va-runtime"
+  ],
+  "twitter-2022-do-tac-dong-latency-mang": [
+   "do-tin-cay-va-multi-region",
+   "observability-va-monitoring"
+  ],
+  "mercari-2026-turborepo-remote-cache": [
+   "ci-va-build-quy-mo-lon",
+   "cache-va-invalidation"
+  ],
+  "upstash-2026-redis-search": [
+   "ha-tang-tim-kiem",
+   "tach-compute-va-storage",
+   "batching-va-round-trip"
+  ],
+  "mercari-2025-bat-goi-tin-kubernetes": [
+   "observability-va-monitoring",
+   "xu-ly-su-co-va-on-call",
+   "nen-tang-noi-bo-cho-service"
+  ],
+  "instagram-2019-python-strict-modules": [
+   "doi-ngon-ngu-va-runtime",
+   "monolith-va-microservices"
+  ],
+  "yelp-2026-flow-sang-typescript": [
+   "quan-ly-fleet-va-migrate-code",
+   "doi-ngon-ngu-va-runtime"
+  ],
+  "tigerdata-2026-sizing-bang-iiot": [
+   "query-planner-va-hieu-nang-truy-van",
+   "chi-phi-ha-tang"
+  ],
+  "flyio-2023-fly-kubernetes": [
+   "nen-tang-noi-bo-cho-service",
+   "tu-dong-hoa-van-hanh"
+  ],
+  "doximity-2025-deploy-data-pipeline": [
+   "pipeline-du-lieu-va-analytics",
+   "deploy-va-release-an-toan"
+  ],
+  "planetscale-2026-postgres-search-engine": [
+   "ha-tang-tim-kiem"
+  ],
+  "yelp-2026-webpack-sang-rspack": [
+   "ci-va-build-quy-mo-lon",
+   "migration-khong-downtime"
+  ],
+  "soundcloud-2019-gradle-cache-miss-phan-2": [
+   "ci-va-build-quy-mo-lon",
+   "cache-va-invalidation"
   ]
  },
  "url_slug": {
@@ -2430,7 +2487,21 @@
   "https://www.wix.engineering/post/how-we-improved-website-performance-by-evolving-our-infrastructure": "wix-2021-hieu-nang-website-ha-tang",
   "https://github.blog/engineering/engineering-principles/github-enterprise-cloud-with-data-residency/": "github-2024-data-residency",
   "https://dagger.io/blog/argo-cd-kubernetes": "dagger-2024-engine-eks-karpenter",
-  "https://blog.x.com/engineering/en_us/topics/infrastructure/2023/twitters-blobstore-hardware-lifecycle-monitoring-and-reporting-service": "twitter-2023-blobstore-vong-doi-phan-cung"
+  "https://blog.x.com/engineering/en_us/topics/infrastructure/2023/twitters-blobstore-hardware-lifecycle-monitoring-and-reporting-service": "twitter-2023-blobstore-vong-doi-phan-cung",
+  "https://engineering.mercari.com/en/blog/entry/20260216-turborepo-remote-cache-accelerating-ci-to-move-fast/": "mercari-2026-turborepo-remote-cache",
+  "https://developers.soundcloud.com/blog/gradle-remote-build-cache-misses": "soundcloud-2019-gradle-cache-miss-phan-1",
+  "https://developers.soundcloud.com/blog/gradle-remote-build-cache-misses-part-2": "soundcloud-2019-gradle-cache-miss-phan-2",
+  "https://engineeringblog.yelp.com/2026/05/optimizing-our-build-times-by-migrating-from-webpack-to-rspack.html": "yelp-2026-webpack-sang-rspack",
+  "https://stripe.dev/blog/migrating-to-typescript": "stripe-2022-migrate-typescript",
+  "https://engineeringblog.yelp.com/2026/08/migrating-a-large-flow-monorepo-to-typescript.html": "yelp-2026-flow-sang-typescript",
+  "https://instagram-engineering.com/python-at-scale-strict-modules-c0bb9245c834": "instagram-2019-python-strict-modules",
+  "https://planetscale.com/blog/anatomy-of-a-postgres-search-engine": "planetscale-2026-postgres-search-engine",
+  "https://upstash.com/blog/how-upstash-redis-search-works": "upstash-2026-redis-search",
+  "https://engineering.mercari.com/en/blog/entry/20251218-capturing-network-packets-in-kubernetes/": "mercari-2025-bat-goi-tin-kubernetes",
+  "https://fly.io/blog/fks/": "flyio-2023-fly-kubernetes",
+  "https://technology.doximity.com/articles/a-smarter-way-to-deploy-data-pipelines": "doximity-2025-deploy-data-pipeline",
+  "https://www.tigerdata.com/blog/sizing-your-iiot-table-before-you-deploy": "tigerdata-2026-sizing-bang-iiot",
+  "https://blog.x.com/engineering/en_us/topics/insights/2022/measuring-the-impact-of-twitter-network-latency-with-causalimpac": "twitter-2022-do-tac-dong-latency-mang"
  },
  "skipped": {
   "https://engineering.zalando.com/posts/2016/07/scaling-our-tech-organization-and-architecture.html": "chỉ là link video talk, không có nội dung",
@@ -2472,6 +2543,7 @@
   "https://technology.riotgames.com/news/down-rabbit-hole-performance-monitoring": "giám sát frame rate của game client (lệch sang client)",
   "https://fly.io/blog/the-tokio-1-x-upgrade/": "ghi chú đổi API khi nâng Tokio 0.2 → 1.x, không có nội dung kiến trúc",
   "https://upstash.com/blog/qstash-workflow-observability": "thông báo tính năng dashboard (histogram, top N, metrics tab), không nêu kho lưu trữ mới hay chi tiết kỹ thuật",
-  "https://neon.com/blog/velocity-future-on-call": "case study marketing của khách hàng (RDS → Neon), chỉ có trích dẫn, không có chi tiết kỹ thuật"
+  "https://neon.com/blog/velocity-future-on-call": "case study marketing của khách hàng (RDS → Neon), chỉ có trích dẫn, không có chi tiết kỹ thuật",
+  "https://upstash.com/blog/time-series-data-in-redis-patterns-and-best-practices": "bài DevRel demo dự án Hacker Trends trên Upstash Redis Search (so sánh cấu trúc dữ liệu time series), không phải hệ production"
  }
 }

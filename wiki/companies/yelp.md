@@ -1,13 +1,13 @@
 ---
 type: "company"
 name: "Yelp"
-years: "2020–2022"
-sources: 4
+years: "2020–2026"
+sources: 6
 ---
 # Yelp
 
 ## Mạch tiến hoá
-Kafka của Yelp (hàng chục tỷ message/ngày) chuyển từ EC2 + Puppet lên PaaS nội bộ PaaSTA trên Kubernetes với operator tự viết và Cruise Control (2021) [[yelp-2021-kafka-on-paasta-phan-1]]; migration không downtime bằng cách gấp đôi broker rồi dời partition qua Cruise Control, darklaunch trước (2022) [[yelp-2022-kafka-on-paasta-phan-2]]. Trước Kafka, Cassandra đã lên Kubernetes bằng operator (2020) [[yelp-2020-cassandra-kubernetes-operator]]; failover giữa hai region dựa trên năng lực dư nằm sẵn trong mọi container và tài nguyên tự chỉnh (2021) [[yelp-2021-failover-strategy]].
+Kafka của Yelp (hàng chục tỷ message/ngày) chuyển từ EC2 + Puppet lên PaaS nội bộ PaaSTA trên Kubernetes với operator tự viết và Cruise Control (2021) [[yelp-2021-kafka-on-paasta-phan-1]]; migration không downtime bằng cách gấp đôi broker rồi dời partition qua Cruise Control, darklaunch trước (2022) [[yelp-2022-kafka-on-paasta-phan-2]]. Trước Kafka, Cassandra đã lên Kubernetes bằng operator (2020) [[yelp-2020-cassandra-kubernetes-operator]]; failover giữa hai region dựa trên năng lực dư nằm sẵn trong mọi container và tài nguyên tự chỉnh (2021) [[yelp-2021-failover-strategy]]. Về front-end, monorepo JavaScript chuyển từ Flow sang TypeScript từng package trong hơn ba năm mà không lúc nào mất type checking [[yelp-2026-flow-sang-typescript]], và đổi bundler sang Rspack bằng cấu hình adapter [[yelp-2026-webpack-sang-rspack]].
 
 ## Timeline
 Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
@@ -18,12 +18,17 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 | 2021 | 3. Quy mô lớn | Kafka on PaaSTA: broker thành pod với EBS gắn lại được, operator + Cruise Control; dựng cụm nhanh gấp đôi. | [[yelp-2021-kafka-on-paasta-phan-1]] |
 | 2021 | 3. Quy mô lớn | Failover hai region: mỗi service luôn đủ container cho 2x traffic, autotuned defaults. | [[yelp-2021-failover-strategy]] |
 | 2022 | 3. Quy mô lớn | Migrate từ EC2: hai đường vào, gấp đôi broker, remove_broker từng cái, rollback bằng git revert Terraform. | [[yelp-2022-kafka-on-paasta-phan-2]] |
+| 2022 | 4. Điều chỉnh | Flow → TypeScript từng package (570 package, 1,4 triệu dòng) từ 2022 tới 2/2026; flowgen làm cầu nối, hạn EoL theo quý (bài 2026). | [[yelp-2026-flow-sang-typescript]] |
+| 2026 | 3. Quy mô lớn | Webpack → Rspack: cấu hình adapter, bật dần theo trang, cache di chuyển được; build tích hợp −52%. | [[yelp-2026-webpack-sang-rspack]] |
 
 ## Concept liên quan
 - [[chi-phi-ha-tang]]
+- [[ci-va-build-quy-mo-lon]]
 - [[do-tin-cay-va-multi-region]]
+- [[doi-ngon-ngu-va-runtime]]
 - [[event-driven-va-message-queue]]
 - [[migration-khong-downtime]]
 - [[nen-tang-noi-bo-cho-service]]
+- [[quan-ly-fleet-va-migrate-code]]
 - [[tach-compute-va-storage]]
 - [[tu-dong-hoa-van-hanh]]

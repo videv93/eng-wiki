@@ -1,7 +1,7 @@
 ---
 type: concept
 name: Batching và khấu hao round-trip
-sources: [booking-2015-slave-group-commit, yahoo-2015-streaming-benchmark, deno-2023-deno-kv-internals, tigerbeetle-2024-transaction-processing, warpstream-2025-robinhood-logging, warpstream-2026-delayed-sequencing, alibaba-2026-kafka-sang-iceberg, scylladb-2026-storage-io-pitfalls, cloudflare-2026-scaling-security-scans, memsql-2012-kien-truc, duckdb-2026-ducklake-data-inlining, ebay-2019-cal-logging-tap-trung, clickhouse-2025-kubenetmon, warpstream-2024-billing-theo-usage, asos-2021-aks-hieu-nang-phan-2, memgraph-2026-telemetry-stack]
+sources: [booking-2015-slave-group-commit, yahoo-2015-streaming-benchmark, deno-2023-deno-kv-internals, tigerbeetle-2024-transaction-processing, warpstream-2025-robinhood-logging, warpstream-2026-delayed-sequencing, alibaba-2026-kafka-sang-iceberg, scylladb-2026-storage-io-pitfalls, cloudflare-2026-scaling-security-scans, memsql-2012-kien-truc, duckdb-2026-ducklake-data-inlining, ebay-2019-cal-logging-tap-trung, clickhouse-2025-kubenetmon, warpstream-2024-billing-theo-usage, asos-2021-aks-hieu-nang-phan-2, memgraph-2026-telemetry-stack, upstash-2026-redis-search]
 ---
 # Batching và khấu hao round-trip
 
@@ -33,6 +33,7 @@ Cái giá của gom lô luôn là **latency** (chờ cho đủ lô), **lượng 
 - **2026 · Cloudflare:** endpoint ghi kết quả quét lặp `INSERT ... ON CONFLICT` từng dòng, có lần 500.000 round-trip trong một lời gọi API. Đổi sang `UNNEST` dưới ngưỡng và `COPY` trên ngưỡng (`COPY` qua bảng tạm làm phình bảng hệ thống nên không dùng cho mọi kích thước). Consumer Kafka cũng đọc theo lô, xử lý mỗi message một goroutine; đổi lại crash giữa lô thì làm lại nhiều hơn. [[cloudflare-2026-scaling-security-scans]]
 - **2026 · DuckDB Labs:** "small files problem" của data lake khi streaming: mỗi lần chèn nhỏ vào Iceberg là một file Parquet cộng vài file metadata trên object storage. DuckLake **inline** thay đổi dưới 10 dòng vào database catalog rồi flush thành một file Parquet khi checkpoint; theo benchmark của họ, chèn nhanh hơn 5,2 lần, aggregation 926 lần vì không phải mở 30.000 file. Gom lô ở phía server giữ được ACID, khác với đệm ở client. [[duckdb-2026-ducklake-data-inlining]]
 - **2026 · Memgraph:** hàng trăm nghìn request telemetry nhỏ mỗi ngày gom thành file Parquet theo ngày trước khi nạp vào ClickHouse, để bỏ vấn đề file nhỏ. [[memgraph-2026-telemetry-stack]]
+- **2026 · Upstash:** mỗi index giữ một segment mở, append tài liệu tới khi đủ kích thước, commit theo thời gian hoặc theo yêu cầu; queue trên đĩa chỉ được cắt tới sequence đã commit. [[upstash-2026-redis-search]]
 
 ## Các lựa chọn và đánh đổi
 | Câu hỏi | Lựa chọn | Ví dụ | Đánh đổi |

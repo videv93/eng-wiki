@@ -1,7 +1,7 @@
 ---
 type: concept
 name: Xử lý sự cố và on-call
-sources: [booking-2017-incidents-day-after, linkedin-2018-project-star-on-call, shopify-2018-chatops-incident, paypal-2021-incident-process, monzo-2022-scaling-on-call, dropbox-2021-incident-management, airbnb-2022-incident-management-slack, upstash-2026-uptime-monitoring, booking-2019-reliability-va-product-team, zalando-2023-incident-playbooks, netflix-2020-centralized-sre, mercari-2022-embedded-sre, meta-2025-drp-root-cause, grab-2026-data-mesh-dpi, monzo-2019-tien-hoa-on-call, soundcloud-2019-alert-theo-slo, nubank-2019-on-call-dung-chung, loveholidays-2021-alert-routing-theo-team, goldmansachs-2023-secdb-observability, airbnb-2017-alerting-framework]
+sources: [booking-2017-incidents-day-after, linkedin-2018-project-star-on-call, shopify-2018-chatops-incident, paypal-2021-incident-process, monzo-2022-scaling-on-call, dropbox-2021-incident-management, airbnb-2022-incident-management-slack, upstash-2026-uptime-monitoring, booking-2019-reliability-va-product-team, zalando-2023-incident-playbooks, netflix-2020-centralized-sre, mercari-2022-embedded-sre, meta-2025-drp-root-cause, grab-2026-data-mesh-dpi, monzo-2019-tien-hoa-on-call, soundcloud-2019-alert-theo-slo, nubank-2019-on-call-dung-chung, loveholidays-2021-alert-routing-theo-team, goldmansachs-2023-secdb-observability, airbnb-2017-alerting-framework, mercari-2025-bat-goi-tin-kubernetes]
 ---
 # Xử lý sự cố và on-call
 
@@ -33,6 +33,7 @@ Trang này nói về **quy trình, vai trò, công cụ và tổ chức trực**
 - **2021 · Loveholidays:** định tuyến alert theo nhãn `team` gắn trên resource Kubernetes: nhân query gốc với `kube_*_labels` (giá trị 1) bằng `group_right` để kéo nhãn vào alert, một rule chung tự tới đúng team; bỏ cách chép rule theo team và định tuyến theo namespace. [[loveholidays-2021-alert-routing-theo-team]]
 - **2022 · Airbnb:** hơn 1.000 microservice, hàng trăm team. Bot Slack là **phễu duy nhất**: mở ticket Jira, tạo kênh, page qua danh mục service của PagerDuty, gom timeline từ tin nhắn gắn emoji, nhắc hạn ticket khắc phục. Log4j (12/2021): bot **page hơn 300 team trong vài phút**. [[airbnb-2022-incident-management-slack]]
 - **2025 · Meta:** DrP: playbook điều tra viết thành code (analyzer), **tự chạy khi alert bắn**, kết quả gắn vào alert cho người trực; theo Meta hơn 300 team, 50.000 lần phân tích/ngày, MTTR giảm 20–80%. [[meta-2025-drp-root-cause]]
+- **2025 · Mercari:** đội Network viết sẵn và thử quy trình bắt gói tin cho developer tự làm, vì quy trình không định sẵn thì vô dụng đúng lúc sự cố gấp. [[mercari-2025-bat-goi-tin-kubernetes]]
 - **2026 · Upstash:** mất một replica cũng page on-call dù khách không thấy; tách kênh cảnh báo "chậm" (không đánh thức ai) khỏi "chết"; **sự cố chỉ đóng khi check bên ngoài xanh từ mọi điểm** và latency về nền. [[upstash-2026-uptime-monitoring]]
 - **2026 · Grab:** sự cố dữ liệu (DPI) có vòng đời riêng: chỉ **vi phạm hợp đồng dữ liệu** mới thành sự cố (alert nền tảng chỉ là tín hiệu), khử trùng và gom theo nguyên nhân, phân loại lỗi thô (upstream, platform, job, data) để **tự giao chủ**; DPI hạ nguồn thừa kế chủ của DPI upstream. Hơn 95% DPI do hệ tự mở, MTTR của DPI tự động nhanh gấp 6 lần. [[grab-2026-data-mesh-dpi]]
 
@@ -75,6 +76,7 @@ Trang này nói về **quy trình, vai trò, công cụ và tổ chức trực**
 15. **Định tuyến alert theo metadata sở hữu, không chép rule theo team:** sinh cấu hình định tuyến từ registry sở hữu (SoundCloud 2019) hoặc kéo nhãn team từ resource vào alert (Loveholidays 2021); có chủ rõ thì gọi thẳng người trực của team đó (Monzo 2019). [[soundcloud-2019-alert-theo-slo]] [[loveholidays-2021-alert-routing-theo-team]] [[monzo-2019-tien-hoa-on-call]]
 16. **Muốn người ngoài team trực được thì tri thức phải nằm trong runbook và alert phải đáng tin:** runbook cho mọi alert, thử với người ngoài team, không alert chập chờn; trả team gây quá nhiều alert về tự trực (Nubank 2019). [[nubank-2019-on-call-dung-chung]]
 17. **Alert sinh theo inventory + metadata sở hữu**, viết một lần cho mọi role, review như code; khi mỗi team tự trực, quyền sở hữu phải lấy từ dữ liệu hạ tầng chứ không nhập tay. [[airbnb-2017-alerting-framework]]
+18. **Công cụ chẩn đoán sâu phải có quy trình viết sẵn, đã thử, và tự phục vụ được** (quyền tạm, Role định sẵn), vì lúc sự cố gấp không ai kịp nghĩ ra lệnh. [[mercari-2025-bat-goi-tin-kubernetes]]
 
 ## Câu hỏi mở
 - Các nguồn đều tự đánh giá quy trình của mình (khảo sát nội bộ, giờ tiết kiệm ước tính); chưa có số liệu kiểu MTTA/MTTR trước và sau thay đổi. Meta 2025 (DrP) là nguồn đầu tiên nêu mức giảm MTTR (20–80%), nhưng cho công cụ chẩn đoán tự động chứ không cho thay đổi quy trình trực, và vẫn là tự đo ([[meta-2025-drp-root-cause]]).

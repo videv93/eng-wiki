@@ -1,7 +1,7 @@
 ---
 type: concept
 name: Đổi ngôn ngữ và runtime
-sources: [whatsapp-2012-2-trieu-ket-noi, twitter-2013-tweets-per-second, grab-2016-rails-sang-go, slack-2016-php, discord-2017-elixir-5m-users, instagram-2017-tat-python-gc, discord-2020-go-sang-rust, discord-2023-trillions-messages, grab-2025-counter-service-rust, allegro-2015-tien-hoa-kien-truc, uber-2016-bai-hoc-2000-ky-su, pinterest-2018-kien-truc-feed, zerodha-2021-scale-bang-le-thuong, clickhouse-2026-wal-rus, bytedance-2022-cloudwego-middleware, bytedance-2024-kitex-performance, bytedance-2022-hertz-http-framework, triggerdev-2026-node-sang-bun, bytedance-2022-kitex-thong-nhat-open-source]
+sources: [whatsapp-2012-2-trieu-ket-noi, twitter-2013-tweets-per-second, grab-2016-rails-sang-go, slack-2016-php, discord-2017-elixir-5m-users, instagram-2017-tat-python-gc, discord-2020-go-sang-rust, discord-2023-trillions-messages, grab-2025-counter-service-rust, allegro-2015-tien-hoa-kien-truc, uber-2016-bai-hoc-2000-ky-su, pinterest-2018-kien-truc-feed, zerodha-2021-scale-bang-le-thuong, clickhouse-2026-wal-rus, bytedance-2022-cloudwego-middleware, bytedance-2024-kitex-performance, bytedance-2022-hertz-http-framework, triggerdev-2026-node-sang-bun, bytedance-2022-kitex-thong-nhat-open-source, instagram-2019-python-strict-modules, stripe-2022-migrate-typescript, yelp-2026-flow-sang-typescript]
 ---
 # Đổi ngôn ngữ và runtime
 
@@ -25,9 +25,12 @@ Ngôn ngữ ban đầu được chọn để làm nhanh. Khi lớn lên, nó có
 - **2017 · Discord:** giữ Elixir/BEAM, viết Manifold (fan-out), FastGlobal (dữ liệu chia sẻ không copy), Semaphore. Theo Discord, nếu làm lại vẫn chọn Elixir. [[discord-2017-elixir-5m-users]]
 - **2017 · Instagram:** giữ Python, tắt GC: ~10% capacity. [[instagram-2017-tat-python-gc]]
 - **2019–2020 · Discord:** viết lại **đúng một** service (Read States) từ Go sang Rust. Lý do: Go ép GC mỗi 2 phút và phải quét toàn bộ LRU cache, gây spike. Bản Rust tốt hơn ở mọi chỉ số và cho phép cache lớn hơn hẳn. Discord tự ghi chú: không nên viết lại mọi thứ bằng Rust. [[discord-2020-go-sang-rust]]
+- **2019 · Instagram:** monolith Python vài triệu dòng khởi động hơn 20 giây vì import chạy code có side effect, không reload tăng dần được, trạng thái toàn cục khả biến gây test flaky; không viết lại được nên thêm **strict modules** (opt-in, abstract interpretation kiểm code mức module thuần, module bất biến, `__slots__` tự động). [[instagram-2019-python-strict-modules]]
 - **2021 · ByteDance:** ở lại Go nhưng thay tầng mạng: Hertz bỏ `net/http` (qua Gin) để dùng Netpoll tự viết, lấy hiệu năng và khả năng mở rộng, đổi lại phải tự làm lại hệ sinh thái. [[bytedance-2022-hertz-http-framework]]
 - **2022–2023 · Discord:** Rust thành ngôn ngữ của data service đứng trước DB (request coalescing); migrator viết lại bằng Rust rút thời gian migrate từ 3 tháng xuống 9 ngày. Engine DB cũng đổi từ Java (Cassandra) sang C++ (ScyllaDB) để bỏ GC. [[discord-2023-trillions-messages]]
 - **2022 · ByteDance:** Go là ngôn ngữ nghiệp vụ chính từ 2014; framework RPC thế hệ hai Kitex thay Kite; codec Thrift JIT (Frugal) để khỏi sinh hàng chục nghìn dòng code codec. [[bytedance-2022-kitex-thong-nhat-open-source]]
+- **2022 · Stripe:** type checker Flow (dùng từ 2016) treo laptop vì tốn bộ nhớ, tích hợp editor chậm; chuyển cả Dashboard sang TypeScript trong một PR, dùng project references để giảm bộ nhớ compiler. [[stripe-2022-migrate-typescript]]
+- **2022→2026 · Yelp:** chọn Flow năm 2017 khi chưa có bên thắng rõ; vài năm sau TypeScript có hệ sinh thái lớn hơn hẳn; chuyển xong 2/2026, type coverage từ 83,15% lên 96,44%. [[yelp-2026-flow-sang-typescript]]
 - **2025 · Grab:** viết lại Counter Service (Go) bằng Rust, chọn theo ba tiêu chí: đơn giản, traffic lớn, team sẵn lòng học. Viết lại theo contract (hộp đen), shadow traffic. Kết quả: cùng QPS từ 20 xuống 4,5 core, p99 tương đương. Kết luận của Grab: Rust không nhanh hơn Go nhưng hiệu quả hơn; async là chỗ dễ vấp. [[grab-2025-counter-service-rust]]
 - **2026 · ClickHouse:** viết lại WAL-G (Go) thành WAL-RUS (Rust) không vì tốc độ mà vì **bộ nhớ dự đoán được**: đỉnh virtual memory từ gần 2,8 GB xuống dưới 1 GB trong benchmark của họ, throughput tương đương; quan trọng khi Postgres chạy với overcommit tắt. Theo ClickHouse (nhà cung cấp). [[clickhouse-2026-wal-rus]]
 - **2026 · Trigger.dev:** broker long-poll Node.js → Bun được 5 lần throughput, nhưng hai bước đầu là bỏ SQLite trong RAM cho tra cứu 4 trường (31% CPU) và profile ra tầng `node:http` chiếm hơn 50%. Bẫy: Bun giữ trạng thái request tới khi `Promise<Response>` settle, client ngắt mà không resolve thì leak bộ nhớ. [[triggerdev-2026-node-sang-bun]]
@@ -47,6 +50,8 @@ Ngôn ngữ ban đầu được chọn để làm nhanh. Khi lớn lên, nó có
 5. Đổi ngôn ngữ thường có lý do tổ chức đi kèm: một codebase chung (Grab), kinh nghiệm sẵn có của đội (Twitter với JVM).
 6. Kỹ thuật migrate an toàn: xem [[migration-khong-downtime]].
 7. **Lợi ích của việc viết lại có thể nằm ở chi phí, không ở latency** (Grab 2025: Rust bằng ~1/4 tài nguyên, p99 không tốt hơn), ngược với Discord 2020 (viết lại vì spike latency). Xem [[chi-phi-ha-tang]].
+8. **Khi không viết lại được, thêm một tập con có kiểm chứng của chính ngôn ngữ, opt-in theo module** (Instagram 2019 strict modules: code mức module thuần, bất biến). [[instagram-2019-python-strict-modules]]
+9. **Chọn công cụ theo hệ sinh thái sẽ có, không chỉ theo hôm nay:** Stripe (2016) và Yelp (2017) chọn Flow vì lúc đó tốt hơn, vài năm sau đều phải chuyển sang TypeScript. [[stripe-2022-migrate-typescript]] [[yelp-2026-flow-sang-typescript]]
 
 ## Câu hỏi mở
 - Chi phí con người: Grab 2025 đặt điều kiện "team sẵn lòng học, không phụ thuộc một người" và nói phải mất thư viện nội bộ viết cho Go ([[grab-2025-counter-service-rust]]). Vẫn chưa có số liệu về thời gian đào tạo hay tuyển dụng.

@@ -1076,6 +1076,36 @@ for k, add, story in [
 ]:
     name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
 
+# Đợt 28 (2026-10-19)
+for k, add, story in [
+ ("doximity", [(2025, "2. Tăng trưởng", "Deploy DAG Airflow (hơn 900 DAG): bỏ build vào image + restart, xuất bản lên S3 + manifest, đồng bộ mỗi phút; deploy từ 20–30 phút còn khoảng 1 phút.", "doximity-2025-deploy-data-pipeline")],
+  " Năm 2025, deploy pipeline dữ liệu được tách khỏi image Airflow bằng manifest trên S3 và một service đồng bộ mỗi phút [[doximity-2025-deploy-data-pipeline]]."),
+ ("flyio", [(2023, "3. Quy mô lớn", "Fly Kubernetes: K3s (kine/SQLite) + Virtual Kubelet trên một Fly Machine, mỗi Pod là một Machine; K8s làm lớp reconcile trên Machines API có thể thất bại.", "flyio-2023-fly-kubernetes")],
+  " Cuối 2023, Fly Kubernetes đặt K8s lên trên Machines API như một plugin cho ai cần vòng reconcile [[flyio-2023-fly-kubernetes]]."),
+ ("instagram", [(2019, "3. Quy mô lớn", "Python at scale: monolith khởi động hơn 20 giây, import có side effect, trạng thái toàn cục; strict modules (opt-in, kiểm thuần, bất biến, __slots__).", "instagram-2019-python-strict-modules")],
+  " Năm 2019, monolith Python vài triệu dòng gặp giới hạn của tính động (khởi động hơn 20 giây, side effect khi import) và Instagram thêm strict modules thay vì viết lại [[instagram-2019-python-strict-modules]]."),
+ ("mercari", [(2025, "3. Quy mô lớn", "Quy trình bắt gói tin tự phục vụ trên Kubernetes: Ephemeral Container + quyền tạm qua Carrier, tcpdump -i any sau Istio mTLS.", "mercari-2025-bat-goi-tin-kubernetes"),
+             (2025, "3. Quy mô lớn", "Turborepo remote cache chạy ngay trong job GitHub Actions (action nền hoặc sidecar); task −50%, job −30% ở repo module hoá tốt (bài 2026).", "mercari-2026-turborepo-remote-cache")],
+  " Cũng ở nền tảng, đội Network viết quy trình bắt gói tin cho developer tự làm [[mercari-2025-bat-goi-tin-kubernetes]], và đội Web Platform chạy remote cache Turborepo ngay trong job CI [[mercari-2026-turborepo-remote-cache]]."),
+ ("planetscale", [(2026, "2. Tăng trưởng", "Giải phẫu inverted index và cái giá khi nhúng vào Postgres (WAL, MVCC, VACUUM, merge nền), đi kèm extension TIN.", "planetscale-2026-postgres-search-engine")],
+  " Năm 2026 họ còn giải thích cấu trúc inverted index và những gì phải giải khi đưa full-text search vào Postgres [[planetscale-2026-postgres-search-engine]]."),
+ ("soundcloud", [(2019, "2. Tăng trưởng", "Gradle remote build cache: sửa miss do BuildConfig, Kotlin incremental tắt trên CI.", "soundcloud-2019-gradle-cache-miss-phan-1"),
+                 (2019, "2. Tăng trưởng", "Ép đồng nhất input bằng build fail (Instant Run, thư mục rỗng), bỏ đường dẫn tuyệt đối khỏi file sinh; build 49,55 → 36,84 giây.", "soundcloud-2019-gradle-cache-miss-phan-2")],
+  " Cùng năm 2019, đội Android sửa từng nguyên nhân làm remote build cache không trúng giữa CI và máy developer [[soundcloud-2019-gradle-cache-miss-phan-1]] [[soundcloud-2019-gradle-cache-miss-phan-2]]."),
+ ("stripe", [(2022, "3. Quy mô lớn", "Flow → TypeScript cho Dashboard: một PR hơn 3,7 triệu dòng, codemod + ts-expect-error, khoá monorepo ngày Chủ nhật.", "stripe-2022-migrate-typescript")],
+  " Năm 2022, Dashboard chuyển từ Flow sang TypeScript bằng một PR duy nhất được chuẩn bị cả năm [[stripe-2022-migrate-typescript]]."),
+ ("tigerdata", [(2026, "2. Tăng trưởng", "Sizing bảng IIoT: 20 byte dữ liệu thành 95,6 byte với một index; trần ghi đo trên bảng đã nạp; chi phí tích luỹ theo bình phương thời gian giữ.", "tigerdata-2026-sizing-bang-iiot")],
+  " Một bài hướng dẫn cùng năm chỉ cách đo kích thước dòng thật và trần ghi trước khi deploy [[tigerdata-2026-sizing-bang-iiot]]."),
+ ("twitter", [(2022, "3. Quy mô lớn", "Đổi edge mặc định sang edge cloud công cộng ở vài nước; đo tác động bằng phản thực (CausalImpact) vì không chia ngẫu nhiên được.", "twitter-2022-do-tac-dong-latency-mang")],
+  " Năm 2022, Twitter thử chuyển edge mặc định sang cloud công cộng ở vài nước và đo tác động nghiệp vụ của latency khi không A/B được [[twitter-2022-do-tac-dong-latency-mang]]."),
+ ("upstash", [(2026, "3. Quy mô lớn", "Redis Search: index theo key prefix, queue trên đĩa trước khi trả lời, Tantivy fork ghi segment lên kho KV nhân bản toàn cầu.", "upstash-2026-redis-search")],
+  " Năm 2026, Redis Search được dựng trong chính DB: Tantivy ghi segment lên kho key-value được nhân bản, có queue bền để phát lại [[upstash-2026-redis-search]]."),
+ ("yelp", [(2022, "4. Điều chỉnh", "Flow → TypeScript từng package (570 package, 1,4 triệu dòng) từ 2022 tới 2/2026; flowgen làm cầu nối, hạn EoL theo quý (bài 2026).", "yelp-2026-flow-sang-typescript"),
+           (2026, "3. Quy mô lớn", "Webpack → Rspack: cấu hình adapter, bật dần theo trang, cache di chuyển được; build tích hợp −52%.", "yelp-2026-webpack-sang-rspack")],
+  " Về front-end, monorepo JavaScript chuyển từ Flow sang TypeScript từng package trong hơn ba năm mà không lúc nào mất type checking [[yelp-2026-flow-sang-typescript]], và đổi bundler sang Rspack bằng cấu hình adapter [[yelp-2026-webpack-sang-rspack]]."),
+]:
+    name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
+
 for slug, (name, story, rows) in C.items():
     p = W / "companies" / f"{slug}.md"
     srcs = sorted({r[3] for r in rows}); assert all(s in src for s in srcs), slug
