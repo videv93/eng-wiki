@@ -1,7 +1,7 @@
 ---
 type: concept
 name: Kiến trúc frontend
-sources: [meta-2020-facebook-com-tech-stack, wix-2021-hieu-nang-website-ha-tang, yelp-2026-webpack-sang-rspack, railway-2026-frontend-bo-nextjs, allegro-2026-micro-frontend-deploy-doc-lap, inngest-2026-bo-nextjs-sang-tanstack-start, cloudflare-2026-vinext-nextjs-bang-ai]
+sources: [meta-2020-facebook-com-tech-stack, wix-2021-hieu-nang-website-ha-tang, yelp-2026-webpack-sang-rspack, railway-2026-frontend-bo-nextjs, allegro-2026-micro-frontend-deploy-doc-lap, inngest-2026-bo-nextjs-sang-tanstack-start, cloudflare-2026-vinext-nextjs-bang-ai, tinder-2019-phoenix-experimentation-phan-2]
 ---
 # Kiến trúc frontend
 
@@ -13,6 +13,7 @@ Trang này giữ phần kiến trúc và hạ tầng phía frontend. Công cụ 
 ## Diễn tiến theo thời gian
 - **2004→2020 · Facebook (Meta):** từ PHP render ở server, lớp công nghệ chồng lên dần làm site chậm và khó bảo trì; viết lại thành app React phía client. CSS nguyên tử sinh lúc build (CSS trang chủ −80%), JS chia ba tầng theo thời điểm cần, code cho A/B test và loại dữ liệu chỉ gửi khi cần, ngân sách JS theo team, server chuẩn bị dữ liệu ngay khi nhận request (Relay), `@stream`/`@defer`, prefetch theo route map. [[meta-2020-facebook-com-tech-stack]]
 - **2016→2026 · Allegro:** hơn 120 team, hơn 1.200 component trong một service render (Opbox); release train thủ công hai lần mỗi ngày thành nút thắt. Thử component dạng FaaS (bỏ vì chi phí mạng), rồi registry phiên bản: phiên bản mới mặc định tắt, team tự bật theo môi trường (0% → 5% → 95%), service vẫn tự deploy ba lần mỗi ngày qua canary; khoảng 240 ngày công tiết kiệm mỗi tháng. [[allegro-2026-micro-frontend-deploy-doc-lap]]
+- **2019 · Tinder:** remote config (Levers) cho iOS, Android, Web: client khai báo manifest mọi Lever và kiểu, bỏ giá trị sai kiểu, có giá trị dự phòng khi backend đã bỏ Lever, chính sách khoá theo session; mỗi lần đọc Lever tự ghi metric. Client không revert được như server nên cấu hình từ xa là cơ chế rollback chính. [[tinder-2019-phoenix-experimentation-phan-2]]
 - **2021 · Wix:** từ render ở client (rẻ cho backend) sang SSR (tốt cho SEO, nhưng mỗi request sinh HTML riêng); tách dữ liệu riêng của khách khỏi HTML để cache được ở trình duyệt và CDN; Brotli, HTTP/2, CDN động. [[wix-2021-hieu-nang-website-ha-tang]]
 - **2026 · Railway:** app chủ yếu chạy phía client nên bỏ Next.js (build hơn 10 phút, layout chắp vá trên Pages Router) sang Vite + TanStack; hai PR: gỡ phụ thuộc framework trước rồi đổi framework; build dưới 2 phút; chunk băm theo nội dung, phần lớn traffic phục vụ từ edge. [[railway-2026-frontend-bo-nextjs]]
 - **2026 · Yelp:** đổi bundler Webpack → Rspack bằng cấu hình adapter, bật dần theo trang; build tích hợp −52%. [[yelp-2026-webpack-sang-rspack]]

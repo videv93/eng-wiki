@@ -1290,6 +1290,41 @@ for k, add, story in [
 ]:
     name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
 
+# Đợt 35 (2026-10-19): bảo mật/IAM, công cụ nội bộ có kiểm soát, experimentation, hạ tầng LLM inference
+C.update({
+"together-ai": ("Together AI", """Nhà cung cấp hạ tầng chạy model mở. Hai nguồn trong wiki (2026) đều là bài mô tả tính năng của chính họ cho Dedicated Model Inference: autoscaling theo metric của engine, với thí nghiệm cho thấy trên cùng tải chỉ tín hiệu in-flight scale được còn TTFT và GPU utilization trông khoẻ khi hệ đã bão hoà [[togetherai-2026-autoscaling-llm-inference]]; và rollout đổi model theo canary với thứ tự capacity/traffic cố định trong mỗi bậc, metric gate so với source, dừng chờ người khi gate hỏng [[togetherai-2026-canary-rollout-model]].""", [
+ (2026, "3. Quy mô lớn", "(Nhà cung cấp) Autoscaling LLM inference: vòng tỉ lệ, cửa sổ lên ngắn/xuống dài; chỉ in-flight scale được trong thí nghiệm (bài 7/2026).", "togetherai-2026-autoscaling-llm-inference"),
+ (2026, "3. Quy mô lớn", "(Nhà cung cấp) Canary đổi model: scale target → health gate → dời traffic → drain → metric gate; bắt hồi quy p95 137% ở 10% (bài 9/2026).", "togetherai-2026-canary-rollout-model")]),
+"nvidia": ("NVIDIA", """Hai nguồn của NVIDIA (2026) đều về phục vụ LLM trên Kubernetes với Dynamo, đều là bài nhà cung cấp tự đo. Đầu tiên là rút ngắn cold start bằng checkpoint/restore (CRIU + `cuda-checkpoint`), bỏ KV cache khỏi checkpoint, tăng tốc CRIU và tách weight sang GPU Memory Service [[nvidia-2026-dynamo-snapshot-khoi-dong-nhanh]]. Sau đó dùng chính GPU Memory Service để giữ một engine dự phòng trên cùng GPU dùng chung weight, phục hồi lỗi process trong 7,3 giây thay vì 283 giây [[nvidia-2026-dynamo-shadow-engine]].""", [
+ (2026, "3. Quy mô lớn", "(Nhà cung cấp) Dynamo Snapshot: checkpoint/restore worker inference; restore CRIU gpt-oss-120b 119 → 15 giây, start nhanh hơn 21 lần (bài 5/2026).", "nvidia-2026-dynamo-snapshot-khoi-dong-nhanh"),
+ (2026, "3. Quy mô lớn", "(Nhà cung cấp) Shadow engine: standby trên cùng GPU dùng chung weight, bầu active bằng flock; 283 → 7,3 giây (bài 8/2026).", "nvidia-2026-dynamo-shadow-engine")]),
+"swiggy": ("Swiggy", """Nguồn duy nhất của Swiggy (giao đồ ăn, Ấn Độ) trong wiki (2017): logic gửi push/SMS/email rải trong service của từng team được gom thành nền tảng Kabootar gồm 8 microservice nối qua RabbitMQ, message tự chứa cả kế hoạch retry/fallback, mọi domain là state machine được lưu, scheduler nhúng vào mọi service [[swiggy-2017-kabootar-communication-platform]].""", [
+ (2017, "2. Tăng trưởng", "Kabootar: nền tảng gửi tin chung, 8 microservice qua RabbitMQ (pull), state machine, retry/fallback trong message; 1 triệu message/15 phút trên 4 máy.", "swiggy-2017-kabootar-communication-platform")]),
+})
+C["postman"] = (C["postman"][0], C["postman"][1].replace("Nguồn duy nhất của Postman trong wiki: service Sync", "Service Sync"), C["postman"][2])
+C["miro"] = (C["miro"][0], C["miro"][1].replace("Hiện mới có một nguồn: năm 2020 Miro mô tả", "Năm 2020 Miro mô tả"), C["miro"][2])
+for k, add, story in [
+ ("segment", [(2018, "3. Quy mô lớn", "Từ vài tài khoản AWS lên vài chục: hub-and-spoke qua Okta, role theo team, bỏ hẳn AWS key của nhân viên, công cụ aws-okta.", "segment-2018-iam-100-tai-khoan-aws")],
+  " Cũng năm 2018, số tài khoản AWS tăng lên vài chục để cô lập bảo mật và rate limit; quyền vào được gom qua Okta và một tài khoản hub, không nhân viên nào còn AWS key [[segment-2018-iam-100-tai-khoan-aws]]."),
+ ("postman", [(2019, "2. Tăng trưởng", "IAM theo sơ đồ tổ chức; audit IAM từ tay (3 ngày) sang chạy theo lịch, kết quả vào Slack.", "postman-2019-audit-aws-iam")],
+  " Về bảo mật, năm 2019 Postman tổ chức IAM theo team và service rồi tự động hoá việc audit vốn mất 3 ngày làm tay [[postman-2019-audit-aws-iam]]."),
+ ("monzo", [(2019, "3. Quy mô lớn", "Gộp Kubernetes secrets và Vault về một Vault cấu hình bằng Terraform; service xác thực bằng service account, engineer tự thêm secret bất biến.", "monzo-2019-quan-ly-secret"),
+            (2022, "3. Quy mô lớn", "Detection rule từ hàm Go sang Sigma khi đội security tăng từ 12 lên gần 50 người; thư viện sigma-go, lint và test riêng.", "monzo-2022-security-detection-sigma")],
+  " Ở mảng bảo mật, năm 2019 (khoảng 1.100 microservice) hai cơ chế secret được gộp về một Vault dễ dùng hơn [[monzo-2019-quan-ly-secret]], và năm 2022 detection rule chuyển từ code Go sang Sigma để analyst tự viết [[monzo-2022-security-detection-sigma]]."),
+ ("coinbase", [(2018, "2. Tăng trưởng", "Odin: deployer Lambda + Step Function, blue/green dùng một lần, release khai báo bằng tag; hàng trăm deploy/ngày, traffic ×20 cuối 2017.", "coinbase-2018-odin-deployer"),
+               (2026, "3. Quy mô lớn", "Control Center: một lớp trước các backend lo authz theo khách hàng, audit khai báo, quyền just-in-time, phê duyệt nhiều người (bài 8/2026).", "coinbase-2026-control-center-van-hanh-noi-bo")],
+  " Trước đó, năm 2018, Coinbase mở mã nguồn deployer Odin, nền của hàng trăm deploy mỗi ngày [[coinbase-2018-odin-deployer]]. Tháng 8/2026, hàng chục công cụ admin nội bộ được thay bằng một lớp kiểm soát chung với quyền just-in-time và phê duyệt nhiều người [[coinbase-2026-control-center-van-hanh-noi-bo]]."),
+ ("tinder", [(2019, "3. Quy mô lớn", "Phoenix (experimentation): assignment bằng hash có salt, experiment family, feature gating khác thí nghiệm (phần 1).", "tinder-2019-phoenix-experimentation-phan-1"),
+             (2019, "3. Quy mô lớn", "Levers: remote config cho iOS/Android/Web, manifest kiểu + giá trị dự phòng; tách giao trải nghiệm khỏi bản phát hành app (phần 2).", "tinder-2019-phoenix-experimentation-phan-2"),
+             (2020, "3. Quy mô lớn", "Pipeline metric thí nghiệm: hơn 80 job Spark/ngày trên EMR, Airflow, kết quả ra RDS; chỉ hiện ý nghĩa thống kê sau 2 tuần (phần 3).", "tinder-2020-phoenix-experimentation-phan-3")],
+  " Cùng giai đoạn 2019–2020, nền tảng experimentation Phoenix gồm phần gán thí nghiệm [[tinder-2019-phoenix-experimentation-phan-1]], remote config để đổi trải nghiệm không cần phát hành app [[tinder-2019-phoenix-experimentation-phan-2]] và pipeline Spark tính kết quả [[tinder-2020-phoenix-experimentation-phan-3]]."),
+ ("miro", [(2023, "3. Quy mô lớn", "API công khai design-first: test sinh từ file OpenAPI bằng đồ thị phụ thuộc giữa endpoint.", "miro-2023-contract-testing-tu-openapi")],
+  " Năm 2023, khi đổi nguồn sự thật của API công khai sang file OpenAPI viết tay, Miro sinh test từ chính đặc tả để kiểm API khớp tài liệu [[miro-2023-contract-testing-tu-openapi]]."),
+ ("warpstream", [(2024, "3. Quy mô lớn", "(Nhà cung cấp) BYOC không cần quyền vào tài khoản khách: agent không trạng thái chỉ cần bucket + outbound.", "warpstream-2024-byoc-secure-by-default")],
+  " Năm 2024 họ lập luận rằng chính kiến trúc không trạng thái cho phép BYOC mà nhà cung cấp không cần quyền vào hạ tầng của khách [[warpstream-2024-byoc-secure-by-default]]."),
+]:
+    name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
+
 for slug, (name, story, rows) in C.items():
     p = W / "companies" / f"{slug}.md"
     srcs = sorted({r[3] for r in rows}); assert all(s in src for s in srcs), slug

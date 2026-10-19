@@ -20,6 +20,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 
 ## Concept liên quan
 - [[deploy-va-release-an-toan]]
+- [[ha-tang-llm-inference]]
 - [[monolith-va-microservices]]
 - [[observability-va-monitoring]]
 - [[su-co-va-postmortem]]

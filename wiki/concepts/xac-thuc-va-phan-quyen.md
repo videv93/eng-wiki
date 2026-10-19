@@ -1,7 +1,7 @@
 ---
 type: concept
 name: Xác thực và phân quyền (authn/authz)
-sources: [soundcloud-2021-value-added-services, soundcloud-2021-domain-gateway, linkedin-2019-authorization-quy-mo, airbnb-2021-himeji-authorization, netflix-2021-edge-authentication-passport, figma-2024-permissions-dsl, flyio-2024-macaroons, clickhouse-2023-internal-data-warehouse, uber-2023-abac-charter, kubernetes-2024-cozystack-api-server, cloudflare-2025-outage-dashboard-api, canva-2026-session-revocations, coinbase-2026-temporal-cloud, twitter-2021-security-keys]
+sources: [soundcloud-2021-value-added-services, soundcloud-2021-domain-gateway, linkedin-2019-authorization-quy-mo, airbnb-2021-himeji-authorization, netflix-2021-edge-authentication-passport, figma-2024-permissions-dsl, flyio-2024-macaroons, clickhouse-2023-internal-data-warehouse, uber-2023-abac-charter, kubernetes-2024-cozystack-api-server, cloudflare-2025-outage-dashboard-api, canva-2026-session-revocations, coinbase-2026-temporal-cloud, twitter-2021-security-keys, segment-2018-iam-100-tai-khoan-aws, postman-2019-audit-aws-iam, coinbase-2026-control-center-van-hanh-noi-bo]
 ---
 # Xác thực và phân quyền (authn/authz)
 
@@ -13,8 +13,10 @@ sources: [soundcloud-2021-value-added-services, soundcloud-2021-domain-gateway, 
 Trang này nói về **thiết kế và vận hành** hệ xác thực, phân quyền ở production: đặt quyết định ở đâu, mô hình dữ liệu quyền (ACL, RBAC, ReBAC kiểu Zanzibar, ABAC, policy), làm sao giữ nhanh và đúng. Quản lý secret, credential hạ tầng và sự cố bảo mật nằm ở [[bao-mat-ha-tang-va-secret]].
 
 ## Diễn tiến theo thời gian
+- **2018 · Segment:** quyền vào hàng chục tài khoản AWS theo mô hình hub-and-spoke: nhóm Okta → role theo team ở tài khoản hub → assume role sang spoke; hai module Terraform chỉ khác trust relationship; FP&A chỉ xem billing, đội trực on-call có ReadOnly và Administrator ở mọi tài khoản. [[segment-2018-iam-100-tai-khoan-aws]]
 - **2019 · LinkedIn:** ACL giữa các service (hơn 700 microservice, hàng chục triệu call/giây, hàng trăm nghìn resource). Client phân quyền nằm sẵn trong khung service, **giữ ACL trong bộ nhớ** và làm mới định kỳ từ ACL server (Espresso + Couchbase, CDC Brooklin để xoá cache). Log mọi lần check qua Kafka để audit. Quyền khẩn cấp lúc sự cố phải qua duyệt và tự hết hạn. [[linkedin-2019-authorization-quy-mo]]
 - **2019→2021 · SoundCloud:** sau nhiều năm BFF, logic phân quyền bị nhân bản ở từng BFF và trôi mỗi bản một kiểu; lộ track riêng tư là kịch bản tệ nhất. Gom về **Value-Added Services** theo aggregate (Tracks VAS 2019, Playlists VAS 2020), rồi mỗi domain (Consumer, Creator) một **Domain Gateway** với luật phân quyền riêng. [[soundcloud-2021-value-added-services]] [[soundcloud-2021-domain-gateway]]
+- **2019 · Postman:** IAM group theo team và mức quyền (`-admins`, `-power-users`, `-users`, `-interns`) cộng group theo service; vì cấu trúc quyền bám tổ chức nên audit được bằng truy vấn (group không phải admin có quyền phá huỷ không, quyền nào không dùng 180 ngày). [[postman-2019-audit-aws-iam]]
 - **2020→2021 · Airbnb:** tách Rails sang SOA khiến kiểm tra quyền dời lên presentation service, bị nhân bản và fan-out. Dời check xuống data service, gọi **Himeji** (dựa trên Zanzibar): tuple `entity # relation @ principal`, cấu hình theo đại số tập hợp, **fan-out lúc ghi** vì workload đọc nhiều. Cache shard theo consistent hashing, invalidate bằng CDC. Từ 0 (3/2020) lên 850k entity/giây (3/2021), p99 12 ms. [[airbnb-2021-himeji-authorization]]
 - **2021 · Netflix:** hơn 2.000 loại thiết bị, nhiều giao thức và token; cookie được tạo sâu trong stack. **Đẩy xác thực ra edge** (Zuul + Edge Authentication Services), token không đi qua ranh giới edge; bên trong truyền **Passport** (protobuf có HMAC, kèm mức tin cậy của lần xác thực). CPU mỗi request của API giảm 30%, p99 giảm 20%. [[netflix-2021-edge-authentication-passport]]
 - **2021→2024 · Figma:** hàm `has_access?` trong monolith Ruby phình to, khoảng 20% tải DB là do kiểm tra quyền, logic phải viết hai lần (HTTP và LiveGraph). Đã xét OPA, Zanzibar, Oso nhưng quyết định tự làm **DSL policy dạng JSON** (allow/deny, deny thắng). Engine nhỏ viết lại cho TypeScript/Ruby/Go, tách hẳn logic khỏi nạp dữ liệu, nạp từng đợt và dừng sớm (nhanh hơn 2 lần), có linter tĩnh và debugger. [[figma-2024-permissions-dsl]]
@@ -26,6 +28,7 @@ Trang này nói về **thiết kế và vận hành** hệ xác thực, phân qu
 - **2025 · Cloudflare:** Tenant Service nằm trên đường phân quyền của mọi API request; bug vòng lặp ở dashboard cộng với một bản deploy làm nó quá tải, khiến API trả 5xx hai đợt. **Service phân quyền là phụ thuộc cứng của mọi API.** [[cloudflare-2025-outage-dashboard-api]]
 - **2026 · Canva:** session (user ID, quyền, vai trò) nằm trong cookie mã hoá nên gateway không tra kho cho mỗi request. Bài toán còn lại là **thu hồi gần như tức thời**: danh sách thu hồi 12 giờ trong bộ nhớ mỗi gateway, chia khối 30 phút trên S3, khoảng 16 byte mỗi bản ghi. [[canva-2026-session-revocations]]
 - **2026 · Coinbase:** khi chuyển sang Temporal Cloud, mTLS chỉ chứng minh cert hợp lệ, chưa phân quyền service; thêm **danh sách SAN/SPIFFE ID được phép theo namespace**, không cho ghi qua UI/CLI ở production. [[coinbase-2026-temporal-cloud]]
+- **2026 · Coinbase:** hàng chục công cụ admin, mỗi cái tự làm authz/audit/rate limit, được thay bằng một umbrella service "Control Center": chuỗi kiểm tra có thứ tự mọi request phải qua (audit → authorization → rate limit), permission gắn năng lực chứ không gắn chức danh, kiểm theo đúng khách hàng và thiếu ID là từ chối; quyền just-in-time cấp theo case và tự hết hạn; thay đổi nhạy cảm tách đề xuất khỏi thực thi để có phê duyệt nhiều người. [[coinbase-2026-control-center-van-hanh-noi-bo]]
 
 ## Các lựa chọn và đánh đổi
 | Lựa chọn | Được | Mất | Nguồn |
@@ -38,6 +41,9 @@ Trang này nói về **thiết kế và vận hành** hệ xác thực, phân qu
 | Tự viết engine (Figma) hay dùng sẵn (CEL ở Uber; RBAC chuẩn ở Cozystack) | Khớp đúng bài toán / ít code phải giữ | Phải duy trì nhiều bản engine / bị giới hạn bởi mô hình có sẵn | [[figma-2024-permissions-dsl]] [[uber-2023-abac-charter]] [[kubernetes-2024-cozystack-api-server]] |
 | Xác thực ở edge + identity có ký truyền vào trong | Service không phải hiểu token ngoài; audit được | Edge thành điểm phức tạp; cần chiến lược chịu lỗi khi gia hạn | [[netflix-2021-edge-authentication-passport]] |
 | Session tự chứa (cookie mã hoá, token thu hẹp được) | Không tra kho mỗi request | Thu hồi khó, cần danh sách thu hồi phân phối | [[canva-2026-session-revocations]] [[flyio-2024-macaroons]] |
+| Quyền thường trực theo vai trò | Đơn giản, dễ quản trị | Danh sách "ai thấy được khách này" chỉ dài thêm | [[coinbase-2026-control-center-van-hanh-noi-bo]] |
+| Quyền just-in-time theo việc được giao, tự hết hạn | Tập người có quyền nhỏ và tự dọn | Cần pipeline sự kiện nối hệ giao việc với hệ quyền | [[coinbase-2026-control-center-van-hanh-noi-bo]] |
+| Hub-and-spoke qua IdP cho nhiều tài khoản cloud | Một chỗ cấp/thu hồi; audit team nào có role nào | Thêm một bước assume role; công cụ phải bù trải nghiệm | [[segment-2018-iam-100-tai-khoan-aws]] |
 
 ## Quy tắc rút ra
 1. **Kiểm tra quyền đi theo dữ liệu, không theo API trình bày.** Tách monolith làm vỡ "một đường vào dữ liệu"; nếu để mỗi BFF hay presentation service tự check thì logic sẽ bị nhân bản và lệch nhau. [[airbnb-2021-himeji-authorization]] [[soundcloud-2021-value-added-services]] [[clickhouse-2023-internal-data-warehouse]]
@@ -49,10 +55,14 @@ Trang này nói về **thiết kế và vận hành** hệ xác thực, phân qu
 7. **Xoá quyền cấp tay và quyền khẩn cấp phải tự hết hạn:** cấp lại từ nguồn sự thật mỗi lần chạy, quyền tạm thời qua duyệt có thời hạn. [[clickhouse-2023-internal-data-warehouse]] [[linkedin-2019-authorization-quy-mo]]
 8. **Uỷ quyền quản trị dựa trên dữ liệu sở hữu** (ai sở hữu topic, ai có role trên tài sản) thay vì để một đội nhỏ viết policy cho hàng nghìn tài sản. [[uber-2023-abac-charter]]
 9. **Xác thực người dùng nội bộ: gom về SSO rồi đổi yếu tố thứ hai ở một chỗ;** WebAuthn gắn tên miền chống được phishing, OTP thì không. Rollout bắt buộc cần đo trạng thái đăng ký theo từng người. [[twitter-2021-security-keys]] Xem [[bao-mat-ha-tang-va-secret]].
+10. **Kiểm soát không được thoái lui (authz, audit, rate limit) nên là bước bắt buộc trên đường đi của request, không phải thứ handler tự nhớ;** authz kiểm theo đúng tài nguyên và thiếu ngữ cảnh là từ chối; rate limit chỉ là throttle, ranh giới bảo mật là authz. [[coinbase-2026-control-center-van-hanh-noi-bo]]
+11. **Gắn quyền với việc đang làm và để nó tự hết hạn,** thay cho danh sách quyền thường trực; thay đổi nhạy cảm tách đề xuất khỏi thực thi để có phê duyệt nhiều người và bước thực thi idempotent. [[coinbase-2026-control-center-van-hanh-noi-bo]]
+12. **Cấu trúc quyền bám cấu trúc tổ chức (team, mức quyền, chủ service) thì audit được bằng máy;** quyền không dùng trong N ngày là tín hiệu thu hồi khách quan. [[postman-2019-audit-aws-iam]] [[segment-2018-iam-100-tai-khoan-aws]]
 
 ## Câu hỏi mở
 - **Zanzibar hay policy engine?** Airbnb chọn ReBAC tập trung kiểu Zanzibar; Figma xét Zanzibar, OPA, Oso rồi tự viết DSL policy; Uber chọn policy + CEL. Chưa có nguồn so sánh trực tiếp hai hướng trên cùng một workload, cũng chưa có nguồn kể chi phí vận hành nhiều năm sau khi chọn.
 - **Độ trễ lan truyền thay đổi quyền:** LinkedIn kéo định kỳ và muốn chuyển sang đẩy, Airbnb invalidate cache bằng CDC, Canva phân phối danh sách thu hồi qua S3. Chưa nguồn nào nêu con số "thu hồi quyền có hiệu lực sau bao lâu" ở production.
 - **Nhất quán giữa ghi quyền và check:** Himeji ghi tuple khi resource thay đổi và invalidate cache theo CDC, nhưng bài không nói một lần check ngay sau khi thu hồi quyền có thể đọc phải cache cũ trong bao lâu.
-- **Sự cố do chính hệ phân quyền:** mới có Cloudflare 2025 (quá tải). Chưa có nguồn về lỗi logic phân quyền làm lộ dữ liệu ở production và cách phát hiện.
+- **Sự cố do chính hệ phân quyền:** mới có Cloudflare 2025 (quá tải). Coinbase 2026 chấp nhận một lớp trung tâm là failure domain chung và nói đã đầu tư cho độ tin cậy của đường đó, nhưng không nêu số liệu. Chưa có nguồn về lỗi logic phân quyền làm lộ dữ liệu ở production và cách phát hiện.
+- **Agent tự động như một loại client mới:** Coinbase 2026 cho rằng điểm đòn bẩy cao nhất là cách agent xác thực; chưa có nguồn kể triển khai.
 - Liên hệ: [[bao-mat-ha-tang-va-secret]] (secret, credential hạ tầng), [[monolith-va-microservices]] (tách service làm vỡ chỗ đặt logic quyền), [[nen-tang-noi-bo-cho-service]] (client phân quyền mặc định trong khung service), [[cache-va-invalidation]] (cache dữ liệu quyền, thu hồi session).

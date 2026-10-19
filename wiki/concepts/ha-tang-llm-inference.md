@@ -1,0 +1,48 @@
+---
+type: concept
+name: Hạ tầng phục vụ LLM inference
+sources: [anthropic-2025-postmortem-ba-su-co, nvidia-2026-dynamo-snapshot-khoi-dong-nhanh, togetherai-2026-autoscaling-llm-inference, nvidia-2026-dynamo-shadow-engine, togetherai-2026-canary-rollout-model]
+---
+# Hạ tầng phục vụ LLM inference
+
+## Bài toán
+Phục vụ LLM giống một dịch vụ web ở chỗ cần scale theo tải, deploy phiên bản mới an toàn và phục hồi khi một process chết; nhưng ba đặc điểm làm các công cụ quen thuộc hỏng:
+- **Khởi động rất đắt:** một replica phải được xếp lên GPU, tải hàng chục tới hàng trăm GB weight, nạp vào HBM, compile kernel, capture CUDA graph. Cold start tính bằng phút, nên autoscaling phản ứng không kịp đỉnh, rollback về model cũ cũng phải chờ, và một worker chết để lại khoảng trống dài.
+- **Tín hiệu tải dễ đánh lừa:** engine dùng continuous batching nên áp lực dồn vào hàng đợi và latency tổng; GPU utilization và latency token đầu đo ở engine có thể trông khoẻ trong khi user chờ vài giây.
+- **Lỗi chất lượng không phải lỗi HTTP:** một cấu hình hay compiler sai làm câu trả lời tệ đi mà vẫn trả 200, và mỗi loại phần cứng có thể sai theo cách riêng.
+
+Trang này giữ phần **hạ tầng phục vụ** (scale, rollout, phục hồi, kiểm chất lượng ở production). Training, tối ưu model và kiến trúc agent nằm ngoài phạm vi; index vector cho RAG ở [[vector-search-va-index-ann]]; cluster Kubernetes cho job training lớn ở [[openai-2021-kubernetes-7500-node]] và [[nen-tang-noi-bo-cho-service]].
+
+## Diễn tiến theo thời gian
+- **2025 · Anthropic:** ba lỗi hạ tầng chồng lên nhau trên ba loại phần cứng (Trainium, GPU, TPU): định tuyến sai sang pool context 1M (một thay đổi load balancing thường lệ đẩy từ 0,8% lên 16% request ở giờ tệ nhất, định tuyến sticky làm người đã dính thì dính tiếp), cấu hình runtime TPU sinh token hiếm, lỗi approximate top-k của XLA lộ ra khi gỡ một workaround cũ. Benchmark, eval và canary đều không bắt được; khắc phục bằng eval chất lượng chạy liên tục trên production và coi phản hồi người dùng là tín hiệu giám sát. [[anthropic-2025-postmortem-ba-su-co]]
+- **2026 · NVIDIA (nhà cung cấp), 5/2026:** rút ngắn cold start bằng checkpoint/restore (CRIU + `cuda-checkpoint`) trên Kubernetes: worker dừng ở trạng thái đã nạp engine nhưng chưa kết nối control plane; bỏ KV cache khỏi checkpoint (190 GiB → 6 GiB cho model nhỏ), restore CRIU song song và bằng AIO (gpt-oss-120b 119 → 15 giây), tách weight sang GPU Memory Service để đi kênh nhanh riêng; start nhanh hơn 21 lần trong thử nghiệm. [[nvidia-2026-dynamo-snapshot-khoi-dong-nhanh]]
+- **2026 · Together AI (nhà cung cấp), 7/2026:** autoscaling theo metric của engine. Thí nghiệm trên cùng tải: chỉ policy theo `inflight_requests` scale được; policy theo TTFT p95 và theo GPU utilization không scale trong khi p95 phía client 3–5 giây. Cửa sổ scale lên ngắn, xuống dài (mặc định 5 phút) vì scale nhầm xuống phải trả cold start; khi đỉnh nhanh hơn cold start thì chỉ còn dự trữ `min_replicas`. [[togetherai-2026-autoscaling-llm-inference]]
+- **2026 · NVIDIA (nhà cung cấp), 8/2026:** shadow engine: engine thứ hai khởi tạo sẵn trên cùng GPU, dùng chung weight qua GPU Memory Service, không giữ KV cache; bầu active bằng `flock` mà kernel tự nhả khi process chết. Hai worker GLM-5.2, giết một worker: 283 giây (cold restart) so với 7,3 giây; chỉ áp dụng cho lỗi process, không cho lỗi node hay phần cứng. [[nvidia-2026-dynamo-shadow-engine]]
+- **2026 · Together AI (nhà cung cấp), 9/2026:** rollout model theo canary với thứ tự cố định trong mỗi bậc (scale target → health gate → dời traffic → chờ routing hội tụ → drain source → metric gate), gate so sánh p95 router của target với source, cửa sổ chờ ≥ window + 90 giây trễ ingest; gate hỏng thì dừng chờ người, không tự abort. Lần chạy thật bắt hồi quy p95 137% ở 10% traffic (model mới dài lời hơn), huỷ và chạy ngược với 0 request lỗi trên 6.800. [[togetherai-2026-canary-rollout-model]]
+
+## Các lựa chọn và đánh đổi
+| Lựa chọn | Được | Mất | Nguồn |
+|---|---|---|---|
+| Scale theo concurrency (in-flight) | Tín hiệu dẫn trước, đo đúng áp lực hàng đợi | Phải biết điểm bão hoà của một replica để đặt target | [[togetherai-2026-autoscaling-llm-inference]] |
+| Scale theo SLO (TTFT, e2e) | Bám đúng lời hứa với user | Tín hiệu trễ; TTFT đo ở engine có thể không phản ánh hàng đợi | [[togetherai-2026-autoscaling-llm-inference]] |
+| Scale theo GPU/token utilization | Rẻ nhất | Ít khoảng đệm; GPU bận không có nghĩa là latency khoẻ | [[togetherai-2026-autoscaling-llm-inference]] |
+| Dự trữ `min_replicas` | Đỡ được đỉnh nhanh hơn cold start | Trả tiền GPU ngồi chờ | [[togetherai-2026-autoscaling-llm-inference]] |
+| Checkpoint/restore worker | Start nhanh hơn nhiều lần | Ứng dụng phải hợp tác (quiesce/resume); cần storage nhanh; một phần còn là prototype | [[nvidia-2026-dynamo-snapshot-khoi-dong-nhanh]] |
+| Shadow engine trên cùng GPU | Phục hồi lỗi process trong vài giây | Tốn context, graph, buffer thường trực; không phủ lỗi node/phần cứng; KV cache rỗng sau cutover | [[nvidia-2026-dynamo-shadow-engine]] |
+| Canary có metric gate, dừng chờ người | Bán kính ảnh hưởng dừng ở phần trăm canary; người phân biệt hồi quy với thay đổi có chủ đích | Chậm hơn auto-rollback; cần người trực | [[togetherai-2026-canary-rollout-model]] |
+| Eval chất lượng liên tục trên production | Bắt lỗi trả 200 nhưng sai | Phải dựng eval đủ nhạy; quyền riêng tư giới hạn việc xem dữ liệu thật | [[anthropic-2025-postmortem-ba-su-co]] |
+
+## Quy tắc rút ra
+1. **Scale theo việc đang chờ, không theo mức bận của GPU;** với engine có batching, latency đo ở engine có thể khoẻ trong khi user đang chờ. [[togetherai-2026-autoscaling-llm-inference]]
+2. **Cold start dài biến autoscaling thành bài toán dự trữ và rút ngắn khởi động:** cửa sổ scale xuống phải kiên nhẫn hơn nhịp traffic; muốn phản ứng thì phải giảm thời gian start (checkpoint, tách weight). [[togetherai-2026-autoscaling-llm-inference]] [[nvidia-2026-dynamo-snapshot-khoi-dong-nhanh]]
+3. **Tách thứ lớn và bất biến (weight) khỏi vòng đời process:** khi đó restore, failover và chạy hai engine trên một GPU đều rẻ đi. [[nvidia-2026-dynamo-snapshot-khoi-dong-nhanh]] [[nvidia-2026-dynamo-shadow-engine]]
+4. **Trong mỗi bậc rollout, capacity đi trước traffic khi lên và traffic đi trước capacity khi xuống;** gate chỉ đọc traffic của bậc hiện tại và cần đủ mẫu. [[togetherai-2026-canary-rollout-model]]
+5. **Canary trên latency và lỗi không bắt được lỗi chất lượng:** cần eval chạy liên tục trên production và kênh phản hồi của người dùng như một tín hiệu giám sát. [[anthropic-2025-postmortem-ba-su-co]] Xem [[deploy-va-release-an-toan]] quy tắc 18.
+6. **Phân loại lỗi theo phạm vi (process, node, phần cứng) rồi chọn cơ chế phục hồi cho từng loại;** cơ chế nhanh nhất thường chỉ phủ loại lỗi phổ biến nhất. [[nvidia-2026-dynamo-shadow-engine]] Xem [[failover-va-replica]].
+
+## Câu hỏi mở
+- Bốn trong năm nguồn là nhà cung cấp mô tả tính năng của mình với số liệu tự đo; chưa có bài của một công ty vận hành inference ở production kể chi phí GPU, tỉ lệ dùng thật hay sự cố của autoscaling.
+- Dừng chờ người khi gate hỏng (Together AI) hay tự revert theo tín hiệu (Uber 2025, [[uber-2025-arm-multi-architecture]]): chưa có nguồn so sánh cho workload GPU, nơi rollback cũng tốn cold start.
+- KV cache đi theo khi promote shadow hay khi restore: cả hai bài NVIDIA đều nói đang làm, chưa có kết quả.
+- Eval chất lượng chạy liên tục ở production đo những gì và tốn bao nhiêu: Anthropic 2025 mới nêu hướng.
+- Liên hệ: [[tu-dong-hoa-van-hanh]] (autoscaling), [[deploy-va-release-an-toan]], [[failover-va-replica]], [[load-test-va-capacity]], [[chi-phi-ha-tang]].

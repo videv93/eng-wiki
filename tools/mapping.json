@@ -1309,7 +1309,8 @@
   "anthropic-2025-postmortem-ba-su-co": [
    "su-co-va-postmortem",
    "deploy-va-release-an-toan",
-   "observability-va-monitoring"
+   "observability-va-monitoring",
+   "ha-tang-llm-inference"
   ],
   "mercari-2022-gioi-thieu-embedded-sre": [
    "mo-hinh-to-chuc-sre",
@@ -2372,6 +2373,66 @@
   ],
   "elastic-2026-gpu-vector-indexing-cuvs": [
    "vector-search-va-index-ann"
+  ],
+  "segment-2018-iam-100-tai-khoan-aws": [
+   "xac-thuc-va-phan-quyen",
+   "bao-mat-ha-tang-va-secret"
+  ],
+  "warpstream-2024-byoc-secure-by-default": [
+   "bao-mat-ha-tang-va-secret",
+   "tach-compute-va-storage"
+  ],
+  "monzo-2019-quan-ly-secret": [
+   "bao-mat-ha-tang-va-secret",
+   "nen-tang-noi-bo-cho-service"
+  ],
+  "nvidia-2026-dynamo-snapshot-khoi-dong-nhanh": [
+   "ha-tang-llm-inference",
+   "tu-dong-hoa-van-hanh"
+  ],
+  "swiggy-2017-kabootar-communication-platform": [
+   "event-driven-va-message-queue",
+   "nen-tang-noi-bo-cho-service"
+  ],
+  "miro-2023-contract-testing-tu-openapi": [
+   "kiem-thu-do-tin-cay"
+  ],
+  "tinder-2019-phoenix-experimentation-phan-2": [
+   "deploy-va-release-an-toan",
+   "kien-truc-frontend"
+  ],
+  "tinder-2020-phoenix-experimentation-phan-3": [
+   "pipeline-du-lieu-va-analytics"
+  ],
+  "nvidia-2026-dynamo-shadow-engine": [
+   "ha-tang-llm-inference",
+   "failover-va-replica"
+  ],
+  "togetherai-2026-autoscaling-llm-inference": [
+   "ha-tang-llm-inference",
+   "tu-dong-hoa-van-hanh"
+  ],
+  "postman-2019-audit-aws-iam": [
+   "bao-mat-ha-tang-va-secret",
+   "xac-thuc-va-phan-quyen"
+  ],
+  "monzo-2022-security-detection-sigma": [
+   "bao-mat-ha-tang-va-secret"
+  ],
+  "togetherai-2026-canary-rollout-model": [
+   "ha-tang-llm-inference",
+   "deploy-va-release-an-toan"
+  ],
+  "tinder-2019-phoenix-experimentation-phan-1": [
+   "deploy-va-release-an-toan"
+  ],
+  "coinbase-2026-control-center-van-hanh-noi-bo": [
+   "xac-thuc-va-phan-quyen",
+   "nen-tang-noi-bo-cho-service"
+  ],
+  "coinbase-2018-odin-deployer": [
+   "deploy-va-release-an-toan",
+   "bao-mat-ha-tang-va-secret"
   ]
  },
  "url_slug": {
@@ -2886,7 +2947,23 @@
   "https://blog.cloudflare.com/vinext/": "cloudflare-2026-vinext-nextjs-bang-ai",
   "https://blog.dream11engineering.com/finding-order-in-chaos-how-we-automated-performance-testing-with-torque-6eb63706fcea": "dream11-2021-torque-performance-testing",
   "https://technology.riotgames.com/": "riotgames-2019-fault-injection-testing",
-  "https://technology.riotgames.com/news/controlled-chaos-fault-injection-testing": "riotgames-2019-fault-injection-testing"
+  "https://technology.riotgames.com/news/controlled-chaos-fault-injection-testing": "riotgames-2019-fault-injection-testing",
+  "https://medium.com/tinder-engineering/phoenix-tinders-testing-platform-part-iii-520728b9537": "tinder-2020-phoenix-experimentation-phan-3",
+  "https://medium.com/miro-engineering/how-the-miro-developer-platform-leverages-contract-testing-91fae20987d1": "miro-2023-contract-testing-tu-openapi",
+  "https://bytes.swiggy.com/kabootar-swiggys-communication-platform-e5a43cc25629": "swiggy-2017-kabootar-communication-platform",
+  "https://segment.com/blog/secure-access-to-100-aws-accounts/": "segment-2018-iam-100-tai-khoan-aws",
+  "https://monzo.com/blog/2019/10/11/how-our-security-team-handle-secrets": "monzo-2019-quan-ly-secret",
+  "https://monzo.com/blog/2022/08/05/scaling-our-security-detection-pipeline-with-sigma": "monzo-2022-security-detection-sigma",
+  "https://www.together.ai/blog/autoscaling-endpoints-for-llm-inference": "togetherai-2026-autoscaling-llm-inference",
+  "https://www.together.ai/blog/canary-rollouts-upgrade-models-in-production-without-downtime": "togetherai-2026-canary-rollout-model",
+  "https://developer.nvidia.com/blog/nvidia-dynamo-snapshot-fast-startup-for-inference-workloads-on-kubernetes/": "nvidia-2026-dynamo-snapshot-khoi-dong-nhanh",
+  "https://developer.nvidia.com/blog/restore-llm-inference-capacity-in-seconds-with-shadow-engine-recovery-in-nvidia-dynamo/": "nvidia-2026-dynamo-shadow-engine",
+  "https://www.coinbase.com/blog/how-coinbase-built-a-governed-platform-for-internal-operations": "coinbase-2026-control-center-van-hanh-noi-bo",
+  "https://medium.com/better-practices/auditing-identity-access-management-iam-systems-at-postman-using-postman-8e7549237813": "postman-2019-audit-aws-iam",
+  "https://www.warpstream.com/blog/secure-by-default-how-warpstreams-byoc-deployment-model-secures-the-most-sensitive-workloads": "warpstream-2024-byoc-secure-by-default",
+  "https://blog.coinbase.com/open-sourcing-coinbases-secure-deployment-pipeline-ae6c78e25517": "coinbase-2018-odin-deployer",
+  "https://medium.com/tinder-engineering/phoenix-tinders-testing-platform-part-i-8e51c19ca977": "tinder-2019-phoenix-experimentation-phan-1",
+  "https://medium.com/tinder/phoenix-tinders-testing-platform-part-ii-e99fbc72af55": "tinder-2019-phoenix-experimentation-phan-2"
  },
  "skipped": {
   "https://engineering.zalando.com/posts/2016/07/scaling-our-tech-organization-and-architecture.html": "chỉ là link video talk, không có nội dung",
@@ -2942,6 +3019,10 @@
   "http://highscalability.com/blog/2014/5/12/4-architecture-issues-when-scaling-web-applications-bottlene.html": "lời khuyên chung về scale web app (guest post), không gắn hệ thống cụ thể",
   "https://www.scylladb.com/2026/04/21/interleaving-writes-in-seastar/": "sửa một giới hạn của output stream trong Seastar bằng invariant test và debug nhờ AI; lệch sang quy trình code",
   "https://www.uber.com/blog/research/keeping-master-green-at-scale/": "trang chỉ có abstract của paper EuroSys 2019 (SubmitQueue); thay bằng bài blog uber-xxxx-giam-chi-phi-ci (Slashing CI Costs at Uber)",
-  "https://www.snowflake.com/en/blog/engineering/disaster-recovery-rpo-assurance/": "thông báo sản phẩm (Optimized Refresh, RPO Assurance: SLA, giá theo TB), không có chi tiết kiến trúc engine replication mới"
+  "https://www.snowflake.com/en/blog/engineering/disaster-recovery-rpo-assurance/": "thông báo sản phẩm (Optimized Refresh, RPO Assurance: SLA, giá theo TB), không có chi tiết kiến trúc engine replication mới",
+  "https://technology.riotgames.com/news/strategies-working-uncertain-systems": "lời khuyên chung khi gọi API bên thứ ba (adapter, retry, liên hệ tác giả), không kể hệ thống thay đổi thế nào",
+  "https://developer.gs.com/blog/posts/legend_data_engineering_platforms": "bài giới thiệu nền tảng Legend (data modeling), không có chi tiết kiến trúc hay quá trình thay đổi",
+  "https://www.onehouse.ai/blog/introducing-the-quanton-kubernetes-operator-for-apache-spark": "thông báo sản phẩm (Quanton operator), số liệu thị trường từ tin tuyển dụng, không có chi tiết kỹ thuật",
+  "https://medium.com/better-practices/chaos-d3ef238ec328": "demo DevRel (Postman + Gremlin trên app mẫu EKS), không phải hệ thống của Postman"
  }
 }

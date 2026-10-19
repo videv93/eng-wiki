@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "3. Vận hành & độ tin cậy"
 url: "https://www.anthropic.com/engineering/a-postmortem-of-three-recent-issues"
 tags: "Postmortem, Load balancing, Sticky routing, Canary, Rollback, TPU, XLA, Mixed precision, Evaluation"
-concepts: ["su-co-va-postmortem", "deploy-va-release-an-toan", "observability-va-monitoring"]
+concepts: ["su-co-va-postmortem", "deploy-va-release-an-toan", "observability-va-monitoring", "ha-tang-llm-inference"]
 fulltext: true
 ---
 # A postmortem of three recent issues
@@ -46,4 +46,5 @@ fulltext: true
 - Nhiều lỗi chồng nhau thì triệu chứng mâu thuẫn; tách theo nền tảng và theo thời điểm thay đổi giúp khoanh vùng.
 
 ## Liên quan
+- [[ha-tang-llm-inference]]
 - [[su-co-va-postmortem]] · [[deploy-va-release-an-toan]] · [[observability-va-monitoring]]
