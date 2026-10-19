@@ -1950,6 +1950,63 @@
    "observability-va-monitoring",
    "tracing-phan-tan",
    "chon-database-theo-workload"
+  ],
+  "dagger-2024-engine-eks-karpenter": [
+   "ci-va-build-quy-mo-lon",
+   "chi-phi-ha-tang"
+  ],
+  "twitter-2023-blobstore-vong-doi-phan-cung": [
+   "tu-dong-hoa-van-hanh",
+   "observability-va-monitoring"
+  ],
+  "wix-2021-velo-nhieu-container": [
+   "nen-tang-noi-bo-cho-service",
+   "hot-partition-va-thundering-herd"
+  ],
+  "clickhouse-2024-tien-hoa-observability-sql": [
+   "observability-va-monitoring"
+  ],
+  "snowflake-2026-optima-planning": [
+   "query-planner-va-hieu-nang-truy-van"
+  ],
+  "bytedance-2022-kitex-thong-nhat-open-source": [
+   "nen-tang-noi-bo-cho-service",
+   "doi-ngon-ngu-va-runtime",
+   "monolith-va-microservices"
+  ],
+  "github-2024-data-residency": [
+   "deploy-va-release-an-toan",
+   "do-tin-cay-va-multi-region"
+  ],
+  "asos-2021-aks-hieu-nang-phan-1": [
+   "migration-khong-downtime",
+   "chi-phi-ha-tang"
+  ],
+  "asos-2021-aks-hieu-nang-phan-2": [
+   "migration-khong-downtime",
+   "batching-va-round-trip"
+  ],
+  "gojek-2020-giam-sat-airflow": [
+   "pipeline-du-lieu-va-analytics",
+   "observability-va-monitoring"
+  ],
+  "wix-2021-hieu-nang-website-ha-tang": [
+   "cache-va-invalidation",
+   "scale-doc-truoc",
+   "do-tin-cay-va-multi-region"
+  ],
+  "loveholidays-2021-log-fastly-loki": [
+   "observability-va-monitoring",
+   "chi-phi-ha-tang"
+  ],
+  "memgraph-2026-telemetry-stack": [
+   "pipeline-du-lieu-va-analytics",
+   "batching-va-round-trip",
+   "tach-compute-va-storage"
+  ],
+  "onehouse-2024-ha-tang-du-lieu-uber": [
+   "pipeline-du-lieu-va-analytics",
+   "do-tin-cay-va-multi-region"
   ]
  },
  "url_slug": {
@@ -2359,7 +2416,21 @@
   "https://eng.lyft.com/amundsen-lyfts-data-discovery-metadata-engine-62d27254fbb9": "lyft-2019-amundsen",
   "https://www.notion.com/blog/how-we-evolved-our-code-notions-ratcheting-system-using-custom-eslint-rules": "notion-2025-ratcheting-eslint",
   "https://blog.railway.com/p/introducing-railpack": "railway-2025-railpack-bo-nix",
-  "https://www.warpstream.com/blog/anatomy-of-a-serverless-usage-based-billing-system": "warpstream-2024-billing-theo-usage"
+  "https://www.warpstream.com/blog/anatomy-of-a-serverless-usage-based-billing-system": "warpstream-2024-billing-theo-usage",
+  "https://clickhouse.com/blog/evolution-of-sql-based-observability-with-clickhouse": "clickhouse-2024-tien-hoa-observability-sql",
+  "https://tech.loveholidays.com/realtime-fastly-logs-with-grafana-loki-for-under-1-a-day-5b63ccf32d66": "loveholidays-2021-log-fastly-loki",
+  "https://memgraph.com/blog/memgraph-production-telemetry-stack-aws-clickhouse-grafana": "memgraph-2026-telemetry-stack",
+  "https://blog.gojek.io/how-we-monitor-apache-airflow-in-production/": "gojek-2020-giam-sat-airflow",
+  "https://www.snowflake.com/en/blog/engineering/snowflake-optima-planning-cross-query-performance/": "snowflake-2026-optima-planning",
+  "https://www.onehouse.ai/blog/diving-into-ubers-cutting-edge-data-infrastructure": "onehouse-2024-ha-tang-du-lieu-uber",
+  "https://medium.com/asos-techblog/an-aks-performance-journey-part-1-sizing-everything-up-ee6d2346ea99": "asos-2021-aks-hieu-nang-phan-1",
+  "https://medium.com/asos-techblog/an-aks-performance-journey-part-2-networking-it-out-e253f5bb4f69": "asos-2021-aks-hieu-nang-phan-2",
+  "https://www.cloudwego.io/blog/2022/09/30/kitex-unifying-open-source-practice-for-a-high-performance-rpc-framework/": "bytedance-2022-kitex-thong-nhat-open-source",
+  "https://www.wix.engineering/post/moving-velo-to-multiple-container-sites-the-why-the-how-and-the-lessons-learned": "wix-2021-velo-nhieu-container",
+  "https://www.wix.engineering/post/how-we-improved-website-performance-by-evolving-our-infrastructure": "wix-2021-hieu-nang-website-ha-tang",
+  "https://github.blog/engineering/engineering-principles/github-enterprise-cloud-with-data-residency/": "github-2024-data-residency",
+  "https://dagger.io/blog/argo-cd-kubernetes": "dagger-2024-engine-eks-karpenter",
+  "https://blog.x.com/engineering/en_us/topics/infrastructure/2023/twitters-blobstore-hardware-lifecycle-monitoring-and-reporting-service": "twitter-2023-blobstore-vong-doi-phan-cung"
  },
  "skipped": {
   "https://engineering.zalando.com/posts/2016/07/scaling-our-tech-organization-and-architecture.html": "chỉ là link video talk, không có nội dung",
@@ -2399,6 +2470,8 @@
   "https://www.confluent.io/blog/tableflow-kafka-iceberg/": "hướng dẫn bấm console của sản phẩm, không có nội dung kiến trúc",
   "http://highscalability.com/blog/2013/6/18/scaling-mailbox-from-0-to-one-million-users-in-6-weeks-and-1.html": "lời khuyên chung (tóm tắt phỏng vấn), không có chi tiết kỹ thuật",
   "https://technology.riotgames.com/news/down-rabbit-hole-performance-monitoring": "giám sát frame rate của game client (lệch sang client)",
-  "https://fly.io/blog/the-tokio-1-x-upgrade/": "ghi chú đổi API khi nâng Tokio 0.2 → 1.x, không có nội dung kiến trúc"
+  "https://fly.io/blog/the-tokio-1-x-upgrade/": "ghi chú đổi API khi nâng Tokio 0.2 → 1.x, không có nội dung kiến trúc",
+  "https://upstash.com/blog/qstash-workflow-observability": "thông báo tính năng dashboard (histogram, top N, metrics tab), không nêu kho lưu trữ mới hay chi tiết kỹ thuật",
+  "https://neon.com/blog/velocity-future-on-call": "case study marketing của khách hàng (RDS → Neon), chỉ có trích dẫn, không có chi tiết kỹ thuật"
  }
 }

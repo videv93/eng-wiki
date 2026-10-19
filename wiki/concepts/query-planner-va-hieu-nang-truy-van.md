@@ -1,7 +1,7 @@
 ---
 type: concept
 name: Query planner và hiệu năng truy vấn
-sources: [gocardless-2019-postgres-query-planner, zerodha-2021-working-with-postgresql, render-2024-postgres-stats, neon-2026-cai-thien-do-tin-cay, render-2024-postgres-query-don-gian, tigerdata-2026-chi-phi-mot-insert, tigerdata-2026-composite-index-chi-phi-ghi, clickhouse-2026-clickstack-nhanh-5-lan]
+sources: [gocardless-2019-postgres-query-planner, zerodha-2021-working-with-postgresql, render-2024-postgres-stats, neon-2026-cai-thien-do-tin-cay, render-2024-postgres-query-don-gian, tigerdata-2026-chi-phi-mot-insert, tigerdata-2026-composite-index-chi-phi-ghi, clickhouse-2026-clickstack-nhanh-5-lan, snowflake-2026-optima-planning]
 ---
 # Query planner và hiệu năng truy vấn
 
@@ -26,6 +26,7 @@ Trang này nói về **plan, thống kê và chi phí của index** trong một 
 - **2026 · Tiger Data:** mặt ghi của index (theo nhà cung cấp, Postgres 16 mặc định): bảng 3 index sinh 4 bản ghi WAL mỗi dòng, khoảng **345 byte WAL cho dòng 40 byte**; bỏ index thì tỉ lệ từ 8,7 xuống 2,4 lần, tức khoảng 70% WAL là bảo trì index. Full page image sau checkpoint làm WAL vọt lên. Cách giảm theo rủi ro: `COPY`/gom lô, bỏ index `idx_scan` gần 0, `wal_compression`, giãn checkpoint. [[tigerdata-2026-chi-phi-mot-insert]]
 - **2026 · Tiger Data:** quyết định có giữ một composite index hay không: đo lợi ích bằng số buffer trong `EXPLAIN (ANALYZE, BUFFERS)` (254.781 → 506), đo chi phí theo **cột đầu**: `(tag_id, ts)` với 10.000 tag rải chèn khắp cây, dựng bằng insert chỉ đầy 57,6% (236 MB so với 150 MB nếu dựng một lần), thêm WAL; `pgbench` trên bảng 40 triệu dòng giảm trần ingest 7,8% (bảng nhỏ chỉ thấy 4,7% vì index vừa cache). So với **đỉnh** ingest, không phải trung bình. Index không khớp cột đầu vẫn có thể được planner chọn mà gần như không giúp. [[tigerdata-2026-composite-index-chi-phi-ghi]]
 - **2026 · ClickHouse:** (nhà cung cấp) primary key `(ServiceName, Timestamp)` chặn tối ưu `read_in_order` (dừng sớm Top N); bucket 1 phút phân mảnh dữ liệu làm chậm search dài; chọn `toStartOfFiveMinutes(Timestamp)` đứng đầu. Text index cho `direct_read` nhưng làm chậm tra một dòng log, bù bằng `_block_number`/`_block_offset`. Mỗi thay đổi đo ingest trước rồi mới đo query, luôn chạy cả workload để bắt hồi quy. [[clickhouse-2026-clickstack-nhanh-5-lan]]
+- **2026 · Snowflake (nhà cung cấp):** Optima Planning băm từng plan fragment/operator trên kết quả của optimizer để truy vấn mới mượn số dòng thật từ truy vấn khác có cùng mảnh plan; có chặn khi ngữ cảnh khác. Truy vấn 19 join có predicate tương quan từ gần hai giờ xuống 30 giây ngay lần chạy đầu (theo Snowflake). [[snowflake-2026-optima-planning]]
 
 ## Các lựa chọn và đánh đổi
 | Câu hỏi | Lựa chọn | Ví dụ | Đánh đổi |
@@ -59,6 +60,7 @@ Trang này nói về **plan, thống kê và chi phí của index** trong một 
 11. Index là **thuế ghi trên mọi dòng**: đo bằng WAL (`pg_stat_wal`, `pg_current_wal_lsn()`), không đoán. Bảng nhiều index có thể có phần lớn WAL là bảo trì index. [[tigerdata-2026-chi-phi-mot-insert]]
 12. Câu hỏi về index là "nó có **rải** ghi ra không": cột đầu cardinality cao làm page split nhiều, cây trống một nửa, nhiều full page image. Benchmark ghi trên bảng nhỏ nói dối vì index nằm gọn trong cache. [[tigerdata-2026-composite-index-chi-phi-ghi]]
 13. Quyết định index theo **trần ingest so với đỉnh tải**, không theo mili giây tiết kiệm; với index đang có, `idx_scan` gần 0 qua đủ một chu kỳ là ứng viên xoá. [[tigerdata-2026-composite-index-chi-phi-ghi]]
+14. **Feedback thực thi khoá theo cấu trúc plan (không theo chữ SQL) dùng lại được giữa các truy vấn khác nhau**, giúp cả lần chạy đầu; cần cửa chặn khi ngữ cảnh khác (theo Snowflake 2026). [[snowflake-2026-optima-planning]]
 
 ## Câu hỏi mở
 - Chưa có nguồn kể cách **phát hiện sớm** plan thoái hoá ở production (theo dõi plan theo thời gian, `auto_explain`, `pg_stat_statements`, so sánh plan sau `ANALYZE`) hay cách ghim plan (plan hint, `pg_hint_plan`).

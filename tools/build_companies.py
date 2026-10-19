@@ -1043,6 +1043,39 @@ for k, add, story in [
 ]:
     name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
 
+# Đợt 27 (2026-10-19)
+C.update({
+"asos": ("ASOS", """ASOS có một series hai phần trong wiki (2021) về việc chuyển micro-frontend NodeJS từ Azure Cloud Services sang AKS trong 2019–2020. Test tải đỉnh lần lượt lộ ra giới hạn của nền tảng mới mà ứng dụng không hề đổi: cạn cổng SNAT vì mặc định chỉ 1.024 cổng mỗi node, VM thế hệ mới có vCPU là hyper-thread nên chỉ còn khoảng một phần ba sức tính, và kích thước pod phải theo core thật [[asos-2021-aks-hieu-nang-phan-1]]; rồi timeout 5 giây do race conntrack khi tra DNS song song, `ndots: 5` nhân số lần tra, thread pool libuv bị đầy, và keep-alive giảm latency một nửa. Kết quả AKS nhanh hơn nền cũ khoảng 30% [[asos-2021-aks-hieu-nang-phan-2]].""", [
+ (2019, "3. Quy mô lớn", "Cloud Services → AKS: cạn cổng SNAT (1.024/node), D4_v3 hyper-threading chỉ khoảng 33% sức tính, pod 2 vCPU (bài 2021).", "asos-2021-aks-hieu-nang-phan-1"),
+ (2020, "3. Quy mô lớn", "DNS/conntrack race (timeout 5 giây), ndots 5 → 2 (+20%), libuv 8 thread, keep-alive (latency −50%); AKS nhanh hơn nền cũ khoảng 30% (bài 2021).", "asos-2021-aks-hieu-nang-phan-2")]),
+"onehouse": ("Onehouse", """Nguồn duy nhất của Onehouse trong wiki là bản tóm tắt (2024) talk năm 2023 của Uber về hạ tầng dữ liệu, nên mọi nhận định là theo Uber qua lời kể của Onehouse: kiến trúc Lambda phục vụ bốn loại nhu cầu từ streaming dưới một phút tới batch, Hudi cho xử lý tăng dần, Presto làm lớp truy vấn chung, cụm dự phòng ở region phụ chạy job ưu tiên cao khi mất region [[onehouse-2024-ha-tang-du-lieu-uber]].""", [
+ (2023, "3. Quy mô lớn", "Uber (talk 2023): Lambda architecture Kafka/Flink/Pinot + Spark/Hudi/HDFS, Presto trên Pinot, Hive Sync sang region phụ, Alluxio cache, hybrid lên GCS.", "onehouse-2024-ha-tang-du-lieu-uber")]),
+"dagger": ("Dagger", """Nguồn duy nhất của Dagger (công cụ CI) trong wiki (2024): runner CI cho chính repo của họ được sinh theo từng phiên bản engine bằng Argo CD, node do Karpenter bật theo hàng đợi, mỗi node một engine dùng chung cache cho nhiều runner; người dùng tự chọn phiên bản thay vì nâng cấp tại chỗ, chi phí EC2 giảm 80% theo Dagger [[dagger-2024-engine-eks-karpenter]].""", [
+ (2024, "2. Tăng trưởng", "Runner + engine + node pool sinh theo release bằng Argo CD ApplicationSet; Karpenter, NVMe; chọn phiên bản qua runs-on; EC2 −80%.", "dagger-2024-engine-eks-karpenter")]),
+})
+for k, add, story in [
+ ("bytedance", [(2022, "3. Quy mô lớn", "Một năm mở mã Kitex: Kite (2016) → Kitex (2019, hơn 10.000 service cuối 2020); Core/Tool/extension nội bộ, mở mã 7/2021 với cùng codebase.", "bytedance-2022-kitex-thong-nhat-open-source")],
+  " Bài tổng kết một năm mở mã Kitex (2022) kể lại vì sao framework RPC đầu tiên phải thay sau ba năm và cách tách lõi khỏi phần gắn với hạ tầng nội bộ để mở mã mà vẫn dùng một codebase [[bytedance-2022-kitex-thong-nhat-open-source]]."),
+ ("clickhouse", [(2024, "3. Quy mô lớn", "Observability dựa trên SQL một năm sau: kiểu JSON viết lại thay Map cho thuộc tính OTel, materialized view, TimeSeries engine thử nghiệm cho Prometheus.", "clickhouse-2024-tien-hoa-observability-sql")],
+  " Năm 2024, bài cập nhật về observability dựa trên SQL nêu chỗ yếu của kiểu Map cho thuộc tính động và các bài học triển khai cho khách [[clickhouse-2024-tien-hoa-observability-sql]]."),
+ ("github", [(2024, "3. Quy mô lớn", "Data residency (EU): mở rộng Enterprise Cloud trên Azure, thêm target vào pipeline deploy then merge, pipeline sinh tự động cho hơn 100 service.", "github-2024-data-residency")],
+  " Năm 2024, data residency được làm như một target deploy thêm của cùng code, chỉ merge khi mọi target thành công [[github-2024-data-residency]]."),
+ ("gojek", [(2020, "2. Tăng trưởng", "Giám sát Airflow (hơn 1.000 pipeline): statsd → Telegraf → InfluxDB, schedule delay, deadman alert bằng Kapacitor.", "gojek-2020-giam-sat-airflow")],
+  " Cùng năm, đội Data Engineering mô tả cách giám sát hơn một nghìn pipeline Airflow bằng heartbeat và độ trễ lập lịch [[gojek-2020-giam-sat-airflow]]."),
+ ("loveholidays", [(2021, "2. Tăng trưởng", "Log Fastly hơn 30 GB/ngày: BigQuery cho dài hạn, Fluent Bit → Loki cho thời gian thực, dưới 1 USD/ngày.", "loveholidays-2021-log-fastly-loki")],
+  " Cũng năm 2021, log CDN được đưa vào Loki cho chẩn đoán thời gian thực thay vì ELK dùng chung, còn BigQuery giữ cho phân tích dài hạn [[loveholidays-2021-log-fastly-loki]]."),
+ ("memgraph", [(2026, "2. Tăng trưởng", "Telemetry sản phẩm: Lambda → S3 thô → Glue gom Parquet theo ngày → ClickHouse cột JSON → Grafana.", "memgraph-2026-telemetry-stack")],
+  " Cùng năm, telemetry sản phẩm được dựng quanh S3 làm nguồn sự thật, gom thành Parquet hằng đêm và query trong ClickHouse bằng cột JSON [[memgraph-2026-telemetry-stack]]."),
+ ("snowflake", [(2026, "3. Quy mô lớn", "Optima Planning học xuyên truy vấn: hash plan fragment/operator, mượn số dòng thật từ truy vấn khác; 19 join từ gần 2 giờ xuống 30 giây.", "snowflake-2026-optima-planning")],
+  " Một bài khác cùng năm mô tả optimizer mượn feedback thực thi giữa các truy vấn có chung mảnh plan [[snowflake-2026-optima-planning]]."),
+ ("twitter", [(2023, "3. Quy mô lớn", "Blobstore: bốn trạng thái vòng đời máy, provisioner mỗi 24 giờ, tự gửi máy hỏng sang Site Ops có giới hạn tốc độ, metric cho mọi công cụ.", "twitter-2023-blobstore-vong-doi-phan-cung")],
+  " Cũng năm 2023, vòng đời phần cứng của Blobstore được mô hình hoá thành trạng thái có automation và metric [[twitter-2023-blobstore-vong-doi-phan-cung]]."),
+ ("wix", [(2019, "3. Quy mô lớn", "Hiệu năng site: SSR, cache HTML ở hơn 15 region (Varnish + Kafka), tách dữ liệu khách ra endpoint riêng, ETag, CDN, Brotli; CWV tốt tăng 10 lần (bài 2021).", "wix-2021-hieu-nang-website-ha-tang"),
+          (2021, "3. Quy mô lớn", "Velo trên Kore (Kubernetes): pool pod ấm gắn tạm theo site, site lớn thêm từng pod một.", "wix-2021-velo-nhieu-container")],
+  " Năm 2021, Wix kể cách đưa hàng triệu site lên cache nhiều tầng bằng việc tách dữ liệu riêng của khách khỏi HTML [[wix-2021-hieu-nang-website-ha-tang]], và cách chạy code backend của người dùng trên pool pod ấm [[wix-2021-velo-nhieu-container]]."),
+]:
+    name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
+
 for slug, (name, story, rows) in C.items():
     p = W / "companies" / f"{slug}.md"
     srcs = sorted({r[3] for r in rows}); assert all(s in src for s in srcs), slug
