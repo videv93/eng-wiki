@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "1. Bức tranh tổng thể"
 url: "https://medium.com/tinder-engineering/phoenix-tinders-testing-platform-part-iii-520728b9537"
 tags: "Experimentation, Metrics pipeline, Spark, EMR, Airflow, Redshift, S3, RDS, Multiple comparison, Peeking, Batch"
-concepts: ["pipeline-du-lieu-va-analytics"]
+concepts: ["pipeline-du-lieu-va-analytics", "thu-nghiem-ab-va-experimentation"]
 fulltext: false
 read_via: browser
 ---
@@ -41,5 +41,6 @@ read_via: browser
 - Thành phần "định danh và phân bổ" là nơi độ phức tạp tích tụ theo thời gian (2 → 25 job); tách khối riêng để checkpoint.
 
 ## Liên quan
+- [[thu-nghiem-ab-va-experimentation]]
 - [[tinder-2019-phoenix-experimentation-phan-1]] · [[tinder-2019-phoenix-experimentation-phan-2]] · [[shopify-2022-airflow]] · [[twitter-2022-do-tac-dong-latency-mang]]
 - [[pipeline-du-lieu-va-analytics]]

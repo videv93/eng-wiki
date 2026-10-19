@@ -30,6 +30,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[batching-va-round-trip]]
 - [[cache-va-invalidation]]
 - [[chon-database-theo-workload]]
+- [[coding-agent-trong-engineering]]
 - [[deploy-va-release-an-toan]]
 - [[do-tin-cay-va-multi-region]]
 - [[event-driven-va-message-queue]]

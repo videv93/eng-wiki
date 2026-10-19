@@ -111,3 +111,4 @@ Phần lớn sự cố bắt đầu bằng một thay đổi: code mới, cấu 
 - Liên hệ: [[su-co-va-postmortem]] (giải phẫu các sự cố lớn và bẫy khi khôi phục).
 - Liên hệ: [[ci-va-build-quy-mo-lon]] (kiểm chứng trước merge: chọn test theo phụ thuộc, shard, remote cache, hàng đợi merge).
 - Liên hệ: [[ha-tang-llm-inference]] (cold start GPU, autoscale theo in-flight, canary model, shadow engine).
+- Liên hệ: [[thu-nghiem-ab-va-experimentation]] (gán biến thể, ramp bằng nền tảng thí nghiệm, guardrail metric trước khi launch).

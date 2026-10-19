@@ -1325,6 +1325,46 @@ for k, add, story in [
 ]:
     name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
 
+# Đợt 36 (2026-10-19): experimentation, coding agent, bảo mật hạ tầng self-serve, test e2e/IaC
+for k, old, new in [
+ ("loveholidays", "Nguồn duy nhất của Loveholidays trong wiki (2021): ", "Năm 2021: "),
+ ("snowflake", "Nguồn duy nhất của Snowflake trong wiki là bài về", "Nguồn đầu tiên của Snowflake trong wiki là bài về"),
+ ("rust", "Nguồn duy nhất của dự án Rust trong wiki (2020): ", "Năm 2020: "),
+]:
+    assert old in C[k][1], k
+    C[k] = (C[k][0], C[k][1].replace(old, new), C[k][2])
+for k, add, story in [
+ ("airbnb", [(2021, "3. Quy mô lớn", "Experiment Guardrails (từ 2019): Impact, Power, Stat Sig Negative; escalation khoảng 25 thí nghiệm/tháng, 20% bị dừng.", "airbnb-2021-experimentation-guardrails")],
+  " Về thí nghiệm sản phẩm, từ 2019 mọi thí nghiệm phải qua ba guardrail trên metric quan trọng của công ty, trượt thì đưa các bên thảo luận trước khi launch [[airbnb-2021-experimentation-guardrails]]."),
+ ("linkedin", [(2009, "2. Tăng trưởng", "Thí nghiệm A/B: từ bucket `member_id mod 1000` xin qua email sang nền tảng T-REX tập trung (khoảng 2010), evaluate cục bộ có cache (2013); 41.000 test cùng lúc năm 2020.", "linkedin-2020-t-rex-experimentation")],
+  " Nền tảng thí nghiệm cũng đi từ thủ công tới tập trung: năm 2009 bucket người dùng được chia bằng email giữa các chủ test, khoảng 2010 thiết kế lại thành T-REX với ramp không cần đổi code, tới 2020 chạy 41.000 test cùng lúc [[linkedin-2020-t-rex-experimentation]]."),
+ ("spotify", [(2021, "3. Quy mô lớn", "Thực hành thí nghiệm ở nhóm Search: template, điều phối thí nghiệm, quy tắc quyết định đặt trước, holdback theo quý (bài 2/2022).", "spotify-2022-experimentation-search")],
+  " Năm 2021 nhóm Search đưa thực hành thí nghiệm vào thói quen bằng template, champion và holdback theo quý để đo tổng tác động [[spotify-2022-experimentation-search]]."),
+ ("disney-hotstar", [(2020, "3. Quy mô lớn", "Security hạ tầng như sản phẩm: control line + mop-up, snapshot tài nguyên AWS dùng chung, chống subdomain takeover, quyền có thời hạn.", "hotstar-2020-infrastructure-security-as-a-product")],
+  " Đầu 2020, đội security mới lập siết hơn 20 tài khoản cloud trước mùa cricket bằng giám sát realtime vi phạm mới và dọn dần vi phạm cũ [[hotstar-2020-infrastructure-security-as-a-product]]."),
+ ("loveholidays", [(2021, "3. Quy mô lớn", "Hạ tầng self-serve: Terraform qua Atlantis, Workload Identity, policy as code (Regula + Conftest) trên plan.", "loveholidays-2021-policy-as-code-atlantis")],
+  " Cùng năm, developer tự sở hữu hạ tầng Terraform qua Atlantis, còn tuân thủ được kiểm bằng policy as code chạy trên plan thay vì đội hạ tầng duyệt từng PR [[loveholidays-2021-policy-as-code-atlantis]]."),
+ ("slalom", [(2018, "2. Tăng trưởng", "Kiến trúc nhiều tài khoản AWS cho khách hàng Discover: identity/logging/core, assume role, pipeline tạo tài khoản.", "slalom-2018-aws-multi-account")],
+  " Năm 2018 họ mô tả kiến trúc nhiều tài khoản AWS đã làm cho Discover: tài khoản lõi tách đăng nhập và log, tài khoản team đồng nhất tạo bằng pipeline [[slalom-2018-aws-multi-account]]."),
+ ("expedia", [(2018, "2. Tăng trưởng", "Một team đặt xác thực ở API Gateway (SigV4) trước app Fargate qua NLB + VPC Link, giữ logic xác thực ngoài code.", "expedia-2018-api-gateway-authn-authz")],
+  " Năm 2018 một team đặt xác thực ở API Gateway đứng trước ứng dụng, chờ tới khi AWS có NLB để nối vào VPC [[expedia-2018-api-gateway-authn-authz]]."),
+ ("anthropic", [(2026, "3. Quy mô lớn", "(Nhà cung cấp) Claude Code auto mode: classifier hai giai đoạn thay người duyệt lệnh; chặn nhầm 0,4%, bỏ lọt 17% (bài 3/2026).", "anthropic-2026-claude-code-auto-mode")],
+  " Tháng 3/2026 họ mô tả auto mode của Claude Code: một classifier xét từng hành động của agent theo ý định người dùng, thay cho người duyệt từng lệnh [[anthropic-2026-claude-code-auto-mode]]."),
+ ("doordash", [(2022, "3. Quy mô lớn", "Test e2e chuyển từ staging vào production bằng tenant DoorTest (OpenTelemetry baggage, database riêng, guardrail).", "doordash-2022-e2e-test-trong-production")],
+  " Năm 2022, sau khi staging cho hàng trăm microservice lệch dần khỏi production, test end-to-end chuyển vào production bằng một tenant riêng [[doordash-2022-e2e-test-trong-production]]."),
+ ("atlassian", [(2020, "3. Quy mô lớn", "Test infrastructure as code cho hơn 22 cụm Kubernetes: dựng cụm thật mỗi commit, phá bỏ bằng aws-nuke.", "atlassian-2020-test-infrastructure-as-code")],
+  " Năm 2020 team Kubernetes dựng và phá một cụm thật trên mỗi commit để test hạ tầng, bắt được lỗi đã lọt review [[atlassian-2020-test-infrastructure-as-code]]."),
+ ("reddit", [(2024, "3. Quy mô lớn", "Flaky Test Quarantine Service cho iOS: ghi từng lần chạy test, tự cách ly qua Bazel và giao ticket; chạy flaky giảm 65,7%.", "reddit-2024-flaky-tests")],
+  " Năm 2024, với hơn 22.000 test trên iOS, họ thay retry bằng một dịch vụ tự nhận diện và cách ly test flaky [[reddit-2024-flaky-tests]]."),
+ ("shopify", [(2026, "4. Điều chỉnh", "Helix: agent viết lại app hơn 300 màn hình từ React Native sang native qua checkpoint và bốn cổng (bài 9/2026).", "shopify-2026-helix-native-migration")],
+  " Tháng 9/2026, app mobile chuyển từ React Native về native bằng công cụ agent Helix, nơi mỗi lát nhỏ phải qua test hành vi, so ảnh với bản cũ và review đối kháng [[shopify-2026-helix-native-migration]]."),
+ ("coinbase", [(2026, "3. Quy mô lớn", "Mux: mỗi coding agent một worktree; hơn 600 người dùng, 5.068 PR trong một tháng tới 4/2026.", "coinbase-2026-mux-concurrency")],
+  " Cũng năm 2026, công cụ nội bộ Mux cho mỗi engineer chạy nhiều coding agent song song trên worktree riêng [[coinbase-2026-mux-concurrency]]."),
+ ("pinterest", [(2020, "3. Quy mô lớn", "Sự cố OOM app iOS khi bật HTTP/2: HTTPBodyStream thiếu delegate gặp redirect; endpoint test qua thí nghiệm (bài 2021).", "pinterest-2021-su-co-oom-ios")],
+  " Đầu 2020, bật HTTP/2 cho vài endpoint làm lộ lỗi rò bộ nhớ ở app iOS, mất vài tháng truy và gần một năm mới bật lại [[pinterest-2021-su-co-oom-ios]]."),
+]:
+    name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
+
 for slug, (name, story, rows) in C.items():
     p = W / "companies" / f"{slug}.md"
     srcs = sorted({r[3] for r in rows}); assert all(s in src for s in srcs), slug

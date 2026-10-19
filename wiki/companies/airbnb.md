@@ -2,12 +2,12 @@
 type: "company"
 name: "Airbnb"
 years: "2017–2026"
-sources: 8
+sources: 9
 ---
 # Airbnb
 
 ## Mạch tiến hoá
-Airbnb chuyển từ một ứng dụng Rails khổng lồ sang SOA, và lộ ra chi phí test: deep integration test cho mọi service không scale, nên họ chuyển sang tháp test + CD có canary analysis [[airbnb-2020-test-pipeline-soa]]. Năm 2025 với ba trụ sản phẩm, data warehouse chọn tách hoặc gộp mô hình tuỳ domain [[airbnb-2025-du-lieu-da-san-pham]]. Ở tầng dữ liệu, kho key-value Mussel đi từ quota QPS tĩnh sang quản lý traffic thích ứng: tính phí theo chi phí thật, cắt tải theo mức quan trọng, chặn hot key [[airbnb-2026-adaptive-traffic-kv-store]]. Với hơn một nghìn microservice do hàng trăm team giữ, năm 2022 Airbnb gom quy trình sự cố vào một bot Slack; khi có Log4j, bot gọi hơn 300 team trong vài phút [[airbnb-2022-incident-management-slack]]. Năm 2026 team Observability gỡ phụ thuộc vòng giữa metrics platform và chính hạ tầng nó quan sát (Kubernetes, Istio) [[airbnb-2026-monitoring-reliably]]. Về observability, năm 2017 khi chưa có đội vận hành, alert được viết như code và sinh theo inventory để định tuyến tới chủ của từng role [[airbnb-2017-alerting-framework]]; khoảng 2021–2026 họ rời nhà cung cấp tính tiền theo lượng nạp, dựng lại cả hệ metric trên Prometheus, và rút ra bài học là phải sở hữu lớp tương tác [[airbnb-2026-tu-vendor-den-tu-van-hanh-observability]]. Khi tách Rails sang SOA, kiểm tra quyền bị nhân bản ở các presentation service; từ 2020 nó được dời xuống data service và gom về Himeji, một hệ phân quyền tập trung kiểu Zanzibar [[airbnb-2021-himeji-authorization]].
+Airbnb chuyển từ một ứng dụng Rails khổng lồ sang SOA, và lộ ra chi phí test: deep integration test cho mọi service không scale, nên họ chuyển sang tháp test + CD có canary analysis [[airbnb-2020-test-pipeline-soa]]. Năm 2025 với ba trụ sản phẩm, data warehouse chọn tách hoặc gộp mô hình tuỳ domain [[airbnb-2025-du-lieu-da-san-pham]]. Ở tầng dữ liệu, kho key-value Mussel đi từ quota QPS tĩnh sang quản lý traffic thích ứng: tính phí theo chi phí thật, cắt tải theo mức quan trọng, chặn hot key [[airbnb-2026-adaptive-traffic-kv-store]]. Với hơn một nghìn microservice do hàng trăm team giữ, năm 2022 Airbnb gom quy trình sự cố vào một bot Slack; khi có Log4j, bot gọi hơn 300 team trong vài phút [[airbnb-2022-incident-management-slack]]. Năm 2026 team Observability gỡ phụ thuộc vòng giữa metrics platform và chính hạ tầng nó quan sát (Kubernetes, Istio) [[airbnb-2026-monitoring-reliably]]. Về observability, năm 2017 khi chưa có đội vận hành, alert được viết như code và sinh theo inventory để định tuyến tới chủ của từng role [[airbnb-2017-alerting-framework]]; khoảng 2021–2026 họ rời nhà cung cấp tính tiền theo lượng nạp, dựng lại cả hệ metric trên Prometheus, và rút ra bài học là phải sở hữu lớp tương tác [[airbnb-2026-tu-vendor-den-tu-van-hanh-observability]]. Khi tách Rails sang SOA, kiểm tra quyền bị nhân bản ở các presentation service; từ 2020 nó được dời xuống data service và gom về Himeji, một hệ phân quyền tập trung kiểu Zanzibar [[airbnb-2021-himeji-authorization]]. Về thí nghiệm sản phẩm, từ 2019 mọi thí nghiệm phải qua ba guardrail trên metric quan trọng của công ty, trượt thì đưa các bên thảo luận trước khi launch [[airbnb-2021-experimentation-guardrails]].
 
 ## Timeline
 Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
@@ -17,6 +17,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 | 2017 | 2. Tăng trưởng | Alert as code với Interferon: Ruby DSL, sinh alert theo inventory host + metadata sở hữu, review, dry-run, đồng bộ Datadog mỗi giờ (dùng từ cuối 2014). | [[airbnb-2017-alerting-framework]] |
 | 2020 | 3. Quy mô lớn | Rails → SOA; pipeline test mới: shallow test ở CI, deep test + canary analysis ở CD. | [[airbnb-2020-test-pipeline-soa]] |
 | 2020 | 3. Quy mô lớn | Himeji: phân quyền tập trung kiểu Zanzibar gọi từ data service, fan-out lúc ghi; 850k entity/giây, p99 12 ms (3/2021). | [[airbnb-2021-himeji-authorization]] |
+| 2021 | 3. Quy mô lớn | Experiment Guardrails (từ 2019): Impact, Power, Stat Sig Negative; escalation khoảng 25 thí nghiệm/tháng, 20% bị dừng. | [[airbnb-2021-experimentation-guardrails]] |
 | 2022 | 3. Quy mô lớn | Bot Slack quản lý sự cố cho hơn 1.000 microservice: ticket, kênh, page qua PagerDuty, timeline; Log4j page hơn 300 team. | [[airbnb-2022-incident-management-slack]] |
 | 2025 | 4. Điều chỉnh | Summer Release (Homes + Experiences + Services); nguyên tắc mô hình dữ liệu "tách hay gộp, cấm lai". | [[airbnb-2025-du-lieu-da-san-pham]] |
 | 2026 | 4. Điều chỉnh | Mussel (KV store): rate limit theo request unit, load shedding theo mức quan trọng, phát hiện hot key + cache 3 giây + gộp request. | [[airbnb-2026-adaptive-traffic-kv-store]] |
@@ -36,6 +37,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[monolith-va-microservices]]
 - [[nen-tang-noi-bo-cho-service]]
 - [[observability-va-monitoring]]
+- [[thu-nghiem-ab-va-experimentation]]
 - [[tu-dong-hoa-van-hanh]]
 - [[xac-thuc-va-phan-quyen]]
 - [[xu-ly-su-co-va-on-call]]

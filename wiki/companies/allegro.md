@@ -28,6 +28,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 
 ## Concept liên quan
 - [[chi-phi-ha-tang]]
+- [[coding-agent-trong-engineering]]
 - [[deploy-va-release-an-toan]]
 - [[doi-ngon-ngu-va-runtime]]
 - [[event-driven-va-message-queue]]

@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "4. Hành trình tiến hoá"
 url: "https://blog.allegro.tech/2026/07/how-ai-agents-halved-effort-migrating-gradle-modules-koin-to-hilt.html"
 tags: "Android, Dependency injection, Koin, Hilt, Dagger, Cold start, Migration, Proxy, AI agent, Coding agent, Crossover experiment"
-concepts: ["quan-ly-fleet-va-migrate-code"]
+concepts: ["quan-ly-fleet-va-migrate-code", "coding-agent-trong-engineering"]
 fulltext: true
 ---
 # How AI Agents Halved the Effort of Migrating 500 Gradle Modules from Koin to Hilt
@@ -43,5 +43,6 @@ fulltext: true
 - Đo hiệu quả của agent bằng thiết kế thí nghiệm có đối chứng, tách thời gian người khỏi thời gian máy.
 
 ## Liên quan
+- [[coding-agent-trong-engineering]]
 - [[allegro-2024-tu-dong-migrate-code]] (OpenRewrite cho thay đổi phá vỡ của thư viện nội bộ) · [[spotify-2026-honk-migrate-dataset]] · [[doordash-2026-don-feature-flag-bang-agent]]
 - [[quan-ly-fleet-va-migrate-code]]

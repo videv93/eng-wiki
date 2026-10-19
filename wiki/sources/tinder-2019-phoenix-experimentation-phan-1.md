@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "1. Bức tranh tổng thể"
 url: "https://medium.com/tinder-engineering/phoenix-tinders-testing-platform-part-i-8e51c19ca977"
 tags: "Experimentation, A/B testing, Assignment, Hashing, Salt, Experiment family, Feature gating, Sticky assignment"
-concepts: ["deploy-va-release-an-toan"]
+concepts: ["deploy-va-release-an-toan", "thu-nghiem-ab-va-experimentation"]
 fulltext: false
 read_via: browser
 ---
@@ -40,5 +40,6 @@ read_via: browser
 - Tách rõ cờ tính năng dùng để kiểm soát rollout và thí nghiệm dùng để đo; dùng lẫn thì kết luận đo lường bị nhiễu. Cờ dùng xong cũng thành nợ cần dọn ([[doordash-2026-don-feature-flag-bang-agent]]).
 
 ## Liên quan
+- [[thu-nghiem-ab-va-experimentation]]
 - [[tinder-2019-phoenix-experimentation-phan-2]] · [[tinder-2020-phoenix-experimentation-phan-3]] · [[tinder-2020-ultimate-load-test]] · [[twitter-2022-do-tac-dong-latency-mang]] (đo tác động khi không chạy được A/B)
 - [[deploy-va-release-an-toan]]

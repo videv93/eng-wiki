@@ -1640,7 +1640,8 @@
   "spotify-2026-honk-migrate-dataset": [
    "migration-khong-downtime",
    "pipeline-du-lieu-va-analytics",
-   "quan-ly-fleet-va-migrate-code"
+   "quan-ly-fleet-va-migrate-code",
+   "coding-agent-trong-engineering"
   ],
   "memsql-2012-kien-truc": [
    "chon-database-theo-workload",
@@ -2033,7 +2034,8 @@
   ],
   "twitter-2022-do-tac-dong-latency-mang": [
    "do-tin-cay-va-multi-region",
-   "observability-va-monitoring"
+   "observability-va-monitoring",
+   "thu-nghiem-ab-va-experimentation"
   ],
   "mercari-2026-turborepo-remote-cache": [
    "ci-va-build-quy-mo-lon",
@@ -2323,10 +2325,12 @@
    "sharding-va-tach-database"
   ],
   "cloudflare-2026-vinext-nextjs-bang-ai": [
-   "kien-truc-frontend"
+   "kien-truc-frontend",
+   "coding-agent-trong-engineering"
   ],
   "allegro-2026-agent-migrate-koin-hilt": [
-   "quan-ly-fleet-va-migrate-code"
+   "quan-ly-fleet-va-migrate-code",
+   "coding-agent-trong-engineering"
   ],
   "achievers-2023-load-test-kubernetes-phan-1": [
    "load-test-va-capacity"
@@ -2366,7 +2370,8 @@
   ],
   "doordash-2026-don-feature-flag-bang-agent": [
    "quan-ly-fleet-va-migrate-code",
-   "deploy-va-release-an-toan"
+   "deploy-va-release-an-toan",
+   "coding-agent-trong-engineering"
   ],
   "v8-2019-performance-cliff-react": [
    "doi-ngon-ngu-va-runtime"
@@ -2399,10 +2404,12 @@
   ],
   "tinder-2019-phoenix-experimentation-phan-2": [
    "deploy-va-release-an-toan",
-   "kien-truc-frontend"
+   "kien-truc-frontend",
+   "thu-nghiem-ab-va-experimentation"
   ],
   "tinder-2020-phoenix-experimentation-phan-3": [
-   "pipeline-du-lieu-va-analytics"
+   "pipeline-du-lieu-va-analytics",
+   "thu-nghiem-ab-va-experimentation"
   ],
   "nvidia-2026-dynamo-shadow-engine": [
    "ha-tang-llm-inference",
@@ -2424,7 +2431,8 @@
    "deploy-va-release-an-toan"
   ],
   "tinder-2019-phoenix-experimentation-phan-1": [
-   "deploy-va-release-an-toan"
+   "deploy-va-release-an-toan",
+   "thu-nghiem-ab-va-experimentation"
   ],
   "coinbase-2026-control-center-van-hanh-noi-bo": [
    "xac-thuc-va-phan-quyen",
@@ -2433,6 +2441,53 @@
   "coinbase-2018-odin-deployer": [
    "deploy-va-release-an-toan",
    "bao-mat-ha-tang-va-secret"
+  ],
+  "spotify-2022-experimentation-search": [
+   "thu-nghiem-ab-va-experimentation"
+  ],
+  "pinterest-2021-su-co-oom-ios": [
+   "su-co-va-postmortem"
+  ],
+  "airbnb-2021-experimentation-guardrails": [
+   "thu-nghiem-ab-va-experimentation"
+  ],
+  "coinbase-2026-mux-concurrency": [
+   "coding-agent-trong-engineering"
+  ],
+  "anthropic-2026-claude-code-auto-mode": [
+   "xac-thuc-va-phan-quyen",
+   "coding-agent-trong-engineering"
+  ],
+  "atlassian-2020-test-infrastructure-as-code": [
+   "kiem-thu-do-tin-cay",
+   "ci-va-build-quy-mo-lon"
+  ],
+  "hotstar-2020-infrastructure-security-as-a-product": [
+   "bao-mat-ha-tang-va-secret"
+  ],
+  "linkedin-2020-t-rex-experimentation": [
+   "thu-nghiem-ab-va-experimentation"
+  ],
+  "shopify-2026-helix-native-migration": [
+   "coding-agent-trong-engineering",
+   "kien-truc-frontend"
+  ],
+  "expedia-2018-api-gateway-authn-authz": [
+   "xac-thuc-va-phan-quyen"
+  ],
+  "loveholidays-2021-policy-as-code-atlantis": [
+   "bao-mat-ha-tang-va-secret",
+   "nen-tang-noi-bo-cho-service"
+  ],
+  "slalom-2018-aws-multi-account": [
+   "bao-mat-ha-tang-va-secret"
+  ],
+  "reddit-2024-flaky-tests": [
+   "ci-va-build-quy-mo-lon"
+  ],
+  "doordash-2022-e2e-test-trong-production": [
+   "kiem-thu-do-tin-cay",
+   "monolith-va-microservices"
   ]
  },
  "url_slug": {
@@ -2963,7 +3018,21 @@
   "https://www.warpstream.com/blog/secure-by-default-how-warpstreams-byoc-deployment-model-secures-the-most-sensitive-workloads": "warpstream-2024-byoc-secure-by-default",
   "https://blog.coinbase.com/open-sourcing-coinbases-secure-deployment-pipeline-ae6c78e25517": "coinbase-2018-odin-deployer",
   "https://medium.com/tinder-engineering/phoenix-tinders-testing-platform-part-i-8e51c19ca977": "tinder-2019-phoenix-experimentation-phan-1",
-  "https://medium.com/tinder/phoenix-tinders-testing-platform-part-ii-e99fbc72af55": "tinder-2019-phoenix-experimentation-phan-2"
+  "https://medium.com/tinder/phoenix-tinders-testing-platform-part-ii-e99fbc72af55": "tinder-2019-phoenix-experimentation-phan-2",
+  "https://medium.com/airbnb-engineering/designing-experimentation-guardrails-ed6a976ec669": "airbnb-2021-experimentation-guardrails",
+  "https://engineering.linkedin.com/blog/2020/our-evolution-towards-t-rex--the-prehistory-of-experimentation-i": "linkedin-2020-t-rex-experimentation",
+  "https://engineering.atspotify.com/2022/02/search-journey-towards-better-experimentation-practices/": "spotify-2022-experimentation-search",
+  "https://blog.hotstar.com/realizing-infrastructure-security-as-a-product-for-hotstar-in-90-120-days-4e24f84b65f0": "hotstar-2020-infrastructure-security-as-a-product",
+  "https://tech.loveholidays.com/enforcing-best-practice-on-self-serve-infrastructure-with-terraform-atlantis-and-policy-as-code-911f4f8c3e00": "loveholidays-2021-policy-as-code-atlantis",
+  "https://medium.com/slalom-build/aws-multi-account-architecture-with-terraform-yeoman-and-jenkins-7fd42ddcdda8": "slalom-2018-aws-multi-account",
+  "https://medium.com/expedia-group-tech/using-api-gateway-for-authorization-and-authentication-894a403d8614": "expedia-2018-api-gateway-authn-authz",
+  "https://www.anthropic.com/engineering/claude-code-auto-mode": "anthropic-2026-claude-code-auto-mode",
+  "https://doordash.engineering/2022/03/03/moving-e2e-testing-into-production-with-multi-tenancy-for-increased-speed-and-reliability/": "doordash-2022-e2e-test-trong-production",
+  "https://www.reddit.com/r/RedditEng/comments/1ap4axo/from_fragile_to_agile_automating_the_fight/?utm_source=share&utm_medium=web2x&context=3": "reddit-2024-flaky-tests",
+  "https://www.atlassian.com/engineering/automated-testing-5-lessons-from-atlassians-kubernetes-team-on-testing-infrastructure-as-code": "atlassian-2020-test-infrastructure-as-code",
+  "https://shopify.engineering/helix": "shopify-2026-helix-native-migration",
+  "https://www.coinbase.com/blog/coding-had-a-concurrency-problem-how-mux-helped-solve-it": "coinbase-2026-mux-concurrency",
+  "https://medium.com/pinterest-engineering/what-we-learned-from-an-ios-app-ooms-incident-eb31eada251": "pinterest-2021-su-co-oom-ios"
  },
  "skipped": {
   "https://engineering.zalando.com/posts/2016/07/scaling-our-tech-organization-and-architecture.html": "chỉ là link video talk, không có nội dung",
@@ -3023,6 +3092,13 @@
   "https://technology.riotgames.com/news/strategies-working-uncertain-systems": "lời khuyên chung khi gọi API bên thứ ba (adapter, retry, liên hệ tác giả), không kể hệ thống thay đổi thế nào",
   "https://developer.gs.com/blog/posts/legend_data_engineering_platforms": "bài giới thiệu nền tảng Legend (data modeling), không có chi tiết kiến trúc hay quá trình thay đổi",
   "https://www.onehouse.ai/blog/introducing-the-quanton-kubernetes-operator-for-apache-spark": "thông báo sản phẩm (Quanton operator), số liệu thị trường từ tin tuyển dụng, không có chi tiết kỹ thuật",
-  "https://medium.com/better-practices/chaos-d3ef238ec328": "demo DevRel (Postman + Gremlin trên app mẫu EKS), không phải hệ thống của Postman"
+  "https://medium.com/better-practices/chaos-d3ef238ec328": "demo DevRel (Postman + Gremlin trên app mẫu EKS), không phải hệ thống của Postman",
+  "https://www.grammarly.com/blog/engineering/security-infrastructure-aws/": "danh mục dịch vụ AWS dùng cho SecOps, không kể hệ thống thay đổi thế nào",
+  "https://istio.io/latest/blog/2020/large-scale-security-policy-performance-tests/": "benchmark của dự án, số liệu chỉ nằm trong đồ thị, không kể hệ thống thay đổi",
+  "https://blog.rust-lang.org/2026/09/17/targeted-attacks/": "cảnh báo ngắn về chiến dịch lừa đảo, không có thay đổi hệ thống",
+  "https://monzo.com/blog/how-we-cut-time-to-sign-up-for-monzo-us-from-17-minutes-to-4-minutes": "tối ưu funnel sản phẩm (màn hình, autofill, nhà cung cấp KYC), phần hệ thống chỉ một câu",
+  "https://www.confluent.io/blog/kafka-authentication-sasl-plain-scram-config-hot-reload/": "hướng dẫn cấu hình login module SASL của nhà cung cấp",
+  "https://www.fastly.com/blog/we-built-proxy-behind-firefoxs-new-built-in-vpn-heres-how-it-works": "bài quảng bá, giải thích MASQUE/CONNECT chung, không có chi tiết vận hành",
+  "https://medium.com/atlassian-engineering/automated-testing-5-lessons-from-atlassians-kubernetes-team-on-testing-infrastructure-as-code-d908ccc2a684": "trùng bài: bản Medium của atlassian-2020-test-infrastructure-as-code (đã ingest bản atlassian.com)"
  }
 }

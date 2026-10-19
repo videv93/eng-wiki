@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "4. Hành trình tiến hoá"
 url: "https://blog.cloudflare.com/vinext/"
 tags: "Next.js, Vite, vinext, Frontend framework, Cloudflare Workers, Coding agent, Test suite as spec, ISR, Traffic-aware pre-rendering, Bundle size"
-concepts: ["kien-truc-frontend"]
+concepts: ["kien-truc-frontend", "coding-agent-trong-engineering"]
 fulltext: true
 ---
 # How we rebuilt Next.js with AI in one week
@@ -37,5 +37,6 @@ fulltext: true
 - Bọc output của một hệ đóng (adapter, dịch ngược) mong manh hơn cài lại interface công khai của nó.
 
 ## Liên quan
+- [[coding-agent-trong-engineering]]
 - [[railway-2026-frontend-bo-nextjs]] · [[inngest-2026-bo-nextjs-sang-tanstack-start]] (hai đội khác cũng rời Next.js năm 2026) · [[yelp-2026-webpack-sang-rspack]] · [[allegro-2026-agent-migrate-koin-hilt]] (coding agent theo quy trình có cổng kiểm)
 - [[kien-truc-frontend]]

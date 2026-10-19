@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "2. Lõi dữ liệu & mở rộng"
 url: "https://blog.x.com/engineering/en_us/topics/insights/2022/measuring-the-impact-of-twitter-network-latency-with-causalimpac"
 tags: "Network latency, Edge, Public cloud edge, Non-randomized experiment, CausalImpact, Bayesian structural time series, Counterfactual, p95 latency, External shock"
-concepts: ["do-tin-cay-va-multi-region", "observability-va-monitoring"]
+concepts: ["do-tin-cay-va-multi-region", "observability-va-monitoring", "thu-nghiem-ab-va-experimentation"]
 fulltext: false
 read_via: browser
 ---
@@ -38,5 +38,6 @@ read_via: browser
 - Nhóm người dùng chậm nhất là nơi thay đổi hạ tầng có tác động lớn nhất; nhìn p95 chứ không chỉ trung vị.
 
 ## Liên quan
+- [[thu-nghiem-ab-va-experimentation]]
 - [[twitter-2023-blobstore-vong-doi-phan-cung]] · [[twitter-2023-constraint-management]] · [[wix-2021-hieu-nang-website-ha-tang]] (đưa nội dung tới gần người dùng)
 - [[do-tin-cay-va-multi-region]] · [[observability-va-monitoring]]

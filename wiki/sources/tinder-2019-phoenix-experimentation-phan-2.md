@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "1. Bức tranh tổng thể"
 url: "https://medium.com/tinder/phoenix-tinders-testing-platform-part-ii-e99fbc72af55"
 tags: "Remote configuration, Feature flag, Levers, Mobile release, Config manifest, Fallback value, Experimentation"
-concepts: ["deploy-va-release-an-toan", "kien-truc-frontend"]
+concepts: ["deploy-va-release-an-toan", "kien-truc-frontend", "thu-nghiem-ab-va-experimentation"]
 fulltext: false
 read_via: browser
 ---
@@ -40,5 +40,6 @@ read_via: browser
 - Gắn đo lường vào chính đường đọc cấu hình làm dữ liệu thí nghiệm đúng mà không phụ thuộc kỷ luật của từng team.
 
 ## Liên quan
+- [[thu-nghiem-ab-va-experimentation]]
 - [[tinder-2019-phoenix-experimentation-phan-1]] · [[tinder-2020-phoenix-experimentation-phan-3]] · [[doordash-2026-don-feature-flag-bang-agent]] · [[meta-2020-facebook-com-tech-stack]]
 - [[deploy-va-release-an-toan]] · [[kien-truc-frontend]]
