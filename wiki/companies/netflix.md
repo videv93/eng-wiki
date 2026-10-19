@@ -2,12 +2,12 @@
 type: "company"
 name: "Netflix"
 years: "2011–2022"
-sources: 8
+sources: 9
 ---
 # Netflix
 
 ## Mạch tiến hoá
-Sự cố hỏng DB năm 2008 dẫn tới 7 năm lên AWS theo hướng cloud-native [[netflix-2016-cloud-migration]]. Bài kiểm tra lớn đầu tiên là sự cố AWS US-East năm 2011: kiến trúc stateless, nhiều zone, fallback chịu được, nhưng rút khỏi zone phải làm tay. Từ đây xuất hiện ý tưởng Chaos Gorilla và hướng đa region [[netflix-2011-bai-hoc-aws-outage]]. Đa region lại nhân ba dữ liệu cache, nên EVCache chuyển một phần từ RAM sang SSD [[netflix-2018-evcache-ram-sang-ssd]]. Về tổ chức vận hành, năm 2020 Netflix mô tả team CORE: các team tự vận hành service của mình, còn CORE canh KPI kinh doanh, chỉ huy sự cố liên team và phân tích sau sự cố [[netflix-2020-centralized-sre]]. Ở mảng Studio, năm 2020 một app mới đặt ranh giới repository để đổi nguồn dữ liệu từ monolith sang service mới mà không đụng logic [[netflix-2020-hexagonal]]. Năm 2021 một team sản phẩm của Studio chuyển workflow bất đồng bộ lên nền tảng nội bộ Cosmos để có observability sẵn [[netflix-2021-observability-async-workflow]]. Năm 2022 nền tảng Data Mesh mở rộng từ CDC thành đường mặc định để di chuyển và xử lý dữ liệu giữa các hệ [[netflix-2022-data-mesh-platform]]. Ở mảng dữ liệu, ngay từ 2014 data warehouse đã nằm trên S3 tách khỏi compute, nên thêm Presto cho truy vấn tương tác chỉ là dựng thêm một cụm đọc chung dữ liệu [[netflix-2014-presto-tren-aws]].
+Sự cố hỏng DB năm 2008 dẫn tới 7 năm lên AWS theo hướng cloud-native [[netflix-2016-cloud-migration]]. Bài kiểm tra lớn đầu tiên là sự cố AWS US-East năm 2011: kiến trúc stateless, nhiều zone, fallback chịu được, nhưng rút khỏi zone phải làm tay. Từ đây xuất hiện ý tưởng Chaos Gorilla và hướng đa region [[netflix-2011-bai-hoc-aws-outage]]. Đa region lại nhân ba dữ liệu cache, nên EVCache chuyển một phần từ RAM sang SSD [[netflix-2018-evcache-ram-sang-ssd]]. Về tổ chức vận hành, năm 2020 Netflix mô tả team CORE: các team tự vận hành service của mình, còn CORE canh KPI kinh doanh, chỉ huy sự cố liên team và phân tích sau sự cố [[netflix-2020-centralized-sre]]. Ở mảng Studio, năm 2020 một app mới đặt ranh giới repository để đổi nguồn dữ liệu từ monolith sang service mới mà không đụng logic [[netflix-2020-hexagonal]]. Năm 2021 một team sản phẩm của Studio chuyển workflow bất đồng bộ lên nền tảng nội bộ Cosmos để có observability sẵn [[netflix-2021-observability-async-workflow]]. Năm 2022 nền tảng Data Mesh mở rộng từ CDC thành đường mặc định để di chuyển và xử lý dữ liệu giữa các hệ [[netflix-2022-data-mesh-platform]]. Ở mảng dữ liệu, ngay từ 2014 data warehouse đã nằm trên S3 tách khỏi compute, nên thêm Presto cho truy vấn tương tác chỉ là dựng thêm một cụm đọc chung dữ liệu [[netflix-2014-presto-tren-aws]]. Năm 2018, công cụ observability của Netflix bỏ việc lưu hết log, chuyển sang lọc trên luồng, và gom trace theo phiên phát thay vì theo request [[netflix-2018-bai-hoc-cong-cu-observability]].
 
 ## Timeline
 Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
@@ -20,6 +20,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 | 2015 | 3. Quy mô lớn | Mọi service phục vụ khách hàng đã trên cloud; còn billing và dữ liệu cá nhân. | [[netflix-2016-cloud-migration]] |
 | 2016 | 3. Quy mô lớn | 1/2016: tắt data center cuối cùng của streaming; mở thêm 130 quốc gia; gần bốn số 9. | [[netflix-2016-cloud-migration]] |
 | 2018 | 3. Quy mô lớn | EVCache (hàng PB, 3 region) chuyển một phần từ RAM sang SSD: Moneta (RocksDB) rồi memcached extstore. | [[netflix-2018-evcache-ram-sang-ssd]] |
+| 2018 | 3. Quy mô lớn | Công cụ observability: lọc log trên luồng bằng Mantis, trace gom theo playback session + analyzer, kho theo cách đọc (Elasticsearch → Cassandra khi ghi tăng, Hive cho dữ liệu cũ). | [[netflix-2018-bai-hoc-cong-cu-observability]] |
 | 2020 | 3. Quy mô lớn | CORE: SRE trung tâm không sở hữu service, trực alert trên KPI kinh doanh, làm Incident Manager. | [[netflix-2020-centralized-sre]] |
 | 2020 | 4. Điều chỉnh | App Studio dùng kiến trúc lục giác để sống cạnh monolith đang bị tách; đổi nguồn đọc sang service mới bằng một dòng cấu hình trong 2 giờ. | [[netflix-2020-hexagonal]] |
 | 2021 | 3. Quy mô lớn | Prodicle Distribution chuyển workflow bất đồng bộ (watermark) lên nền tảng Cosmos có cổng quan sát Nirvana (1–4/2021). | [[netflix-2021-observability-async-workflow]] |
@@ -39,5 +40,6 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[pipeline-du-lieu-va-analytics]]
 - [[su-co-va-postmortem]]
 - [[tach-compute-va-storage]]
+- [[tracing-phan-tan]]
 - [[tu-dong-hoa-van-hanh]]
 - [[xu-ly-su-co-va-on-call]]

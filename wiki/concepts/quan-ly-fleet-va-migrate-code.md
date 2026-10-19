@@ -1,7 +1,7 @@
 ---
 type: concept
 name: Quản lý fleet và migrate code hàng loạt
-sources: [spotify-2022-doi-data-orchestration, ebay-2022-library-releases, spotify-2023-fleet-management-phan-1, spotify-2023-fleet-management-phan-2, spotify-2023-fleet-management-phan-3, allegro-2024-tu-dong-migrate-code, spotify-2026-honk-migrate-dataset]
+sources: [spotify-2022-doi-data-orchestration, ebay-2022-library-releases, spotify-2023-fleet-management-phan-1, spotify-2023-fleet-management-phan-2, spotify-2023-fleet-management-phan-3, allegro-2024-tu-dong-migrate-code, spotify-2026-honk-migrate-dataset, notion-2025-ratcheting-eslint]
 ---
 # Quản lý fleet và migrate code hàng loạt
 
@@ -16,6 +16,7 @@ Trang này nói về thay đổi code và cấu hình trên nhiều repo. Migrat
 - **2022 · eBay:** release lại hơn 3.000 thư viện cũ sau khi chuyển sang Maven: dựng DAG phụ thuộc, ưu tiên nút chặn nhiều cha; đổi từ push (service trung tâm kích job Jenkins) sang pull (job tự hỏi việc tiếp theo): từ 2–3 ngày còn khoảng 2 giờ. [[ebay-2022-library-releases]]
 - **2024 · Allegro:** hơn 2.000 service; breaking change của thư viện nội bộ được migrate bằng recipe OpenRewrite chạy vào chính PR của Dependabot; tự động 90% là đủ; migration có hạn chót thì force-merge PR đã build xanh. Theo Allegro, ai gây breaking change thì viết cách sửa; niềm tin mất nhanh khi PR khó hiểu hoặc chồng chất. [[allegro-2024-tu-dong-migrate-code]]
 - **2025 · Spotify (Honk):** dùng lineage trong Backstage, Fleetshift và coding agent chuyển khoảng 1.800 pipeline khỏi hai dataset bị khai tử: 240 PR; bảng ánh xạ trường tường minh; bỏ Scio vì mỗi team viết một kiểu; repo không có test thì phải kiểm tay. [[spotify-2026-honk-migrate-dataset]]
+- **2025 · Notion:** migrate code bằng ratchet: rule ESLint + baseline số lỗi theo file, CI cấm thêm, hạn mức chỉ đi xuống; lỗi đơn giản có autofixer chạy một lần trên toàn codebase, lỗi khó để người hiểu code sửa dần. Đã dùng cho class → function component, bỏ `any`, bỏ module cũ. [[notion-2025-ratcheting-eslint]]
 
 ## Các lựa chọn và đánh đổi
 | Lựa chọn | Được | Mất | Nguồn |
@@ -36,6 +37,7 @@ Trang này nói về thay đổi code và cấu hình trên nhiều repo. Migrat
 6. **Thử trên toàn fleet trước khi gửi PR** (chạy biến đổi + build trên nhánh tạm) để không làm phiền người khác bằng PR hỏng. [[spotify-2023-fleet-management-phan-3]]
 7. **Hạn chót + force-merge** là đuôi của danh sách ngoại lệ co dần khi migration có lý do bảo mật. [[allegro-2024-tu-dong-migrate-code]]
 8. **Đo thời gian để một thay đổi phủ X% fleet** làm chỉ số tốc độ của nền tảng. [[spotify-2023-fleet-management-phan-1]]
+9. **Trong một repo, ratchet thay cho đợt migrate lớn:** baseline số vi phạm, CI cấm thêm, hạn mức chỉ đi xuống, autofixer cho ca dễ, ca khó để người hiểu code sửa dần (Notion 2025). [[notion-2025-ratcheting-eslint]]
 
 ## Câu hỏi mở
 - Mọi nguồn là tự kể; chưa có nguồn nêu tỉ lệ sự cố do thay đổi tự merge gây ra.

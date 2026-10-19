@@ -1,19 +1,20 @@
 ---
 type: "company"
 name: "WarpStream"
-years: "2025–2026"
-sources: 6
+years: "2024–2026"
+sources: 7
 ---
 # WarpStream
 
 ## Mạch tiến hoá
-Kafka "diskless" trên object storage. Năm 2025 ra mắt cụm đa region: agent ghi quorum 3 bucket ở 3 region, control plane trên DynamoDB Global Tables hoặc Spanner đa region với một leader được bầu; mất trọn một region mà không mất record nào (RPO=0) [[warpstream-2025-chiu-su-co-region]]. Năm 2026 WarpStream mô tả cách chuyển producer từ Kafka sang không downtime: Agent làm proxy về cụm cũ, rồi cutover từng topic trong vài giây (bài nhà cung cấp) [[warpstream-2026-orbit-kafka-migration]]. Cũng năm 2026, WarpStream bỏ bước commit ở Control Plane khỏi đường ack của producer (Lightning Topics), và dùng cùng cơ chế để Agent tiếp tục nhận ghi khi Control Plane sập (Ripcord Mode) [[warpstream-2026-delayed-sequencing]]. Hai case study năm 2025 cho thấy ai dùng Kafka trên object storage và vì sao: Grafana Labs tách đường ghi khỏi đường đọc của Mimir và tránh phí giữa AZ [[warpstream-2025-grafana-labs-kien-truc]]; Robinhood chuyển log theo giờ giao dịch, rẻ hơn 45% [[warpstream-2025-robinhood-logging]]. Để khách chuyển sang, WarpStream migrate cả schema registry bằng vòng reconcile liên tục giữ nguyên schema ID (2025) [[warpstream-2025-schema-linking]].
+Kafka "diskless" trên object storage. Năm 2025 ra mắt cụm đa region: agent ghi quorum 3 bucket ở 3 region, control plane trên DynamoDB Global Tables hoặc Spanner đa region với một leader được bầu; mất trọn một region mà không mất record nào (RPO=0) [[warpstream-2025-chiu-su-co-region]]. Năm 2026 WarpStream mô tả cách chuyển producer từ Kafka sang không downtime: Agent làm proxy về cụm cũ, rồi cutover từng topic trong vài giây (bài nhà cung cấp) [[warpstream-2026-orbit-kafka-migration]]. Cũng năm 2026, WarpStream bỏ bước commit ở Control Plane khỏi đường ack của producer (Lightning Topics), và dùng cùng cơ chế để Agent tiếp tục nhận ghi khi Control Plane sập (Ripcord Mode) [[warpstream-2026-delayed-sequencing]]. Hai case study năm 2025 cho thấy ai dùng Kafka trên object storage và vì sao: Grafana Labs tách đường ghi khỏi đường đọc của Mimir và tránh phí giữa AZ [[warpstream-2025-grafana-labs-kien-truc]]; Robinhood chuyển log theo giờ giao dịch, rẻ hơn 45% [[warpstream-2025-robinhood-logging]]. Để khách chuyển sang, WarpStream migrate cả schema registry bằng vòng reconcile liên tục giữ nguyên schema ID (2025) [[warpstream-2025-schema-linking]]. Năm 2024 họ mô tả phần đo usage cho billing: gửi lại thoải mái nhờ idempotency key và gom số đo trong bộ nhớ ở Proxy [[warpstream-2024-billing-theo-usage]].
 
 ## Timeline
 Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 
 | Năm | Giai đoạn | Thay đổi | Nguồn |
 |---|---|---|---|
+| 2024 | 2. Tăng trưởng | Billing theo usage với Orb: event time series có idempotency key, heartbeat cụm, Proxy gom byte vào/ra hai tầng trong bộ nhớ theo tenant. | [[warpstream-2024-billing-theo-usage]] |
 | 2025 | 3. Quy mô lớn | Multi-Region Cluster: quorum 3 bucket, control plane đa region nhất quán mạnh, leader theo latency; latency tăng 80–100 ms. | [[warpstream-2025-chiu-su-co-region]] |
 | 2025 | 3. Quy mô lớn | (Bài của Grafana Labs) Mimir tách đường ghi/đọc qua Kafka; Grafana Cloud chọn WarpStream để chạy đa AZ không phí giữa AZ. | [[warpstream-2025-grafana-labs-kien-truc]] |
 | 2025 | 3. Quy mô lớn | (Case study Robinhood) Log từ Kafka trên EBS sang WarpStream: migration hai pha, HPA theo AZ, rẻ hơn 45%. | [[warpstream-2025-robinhood-logging]] |

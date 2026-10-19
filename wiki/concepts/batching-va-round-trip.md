@@ -1,7 +1,7 @@
 ---
 type: concept
 name: Batching và khấu hao round-trip
-sources: [booking-2015-slave-group-commit, yahoo-2015-streaming-benchmark, deno-2023-deno-kv-internals, tigerbeetle-2024-transaction-processing, warpstream-2025-robinhood-logging, warpstream-2026-delayed-sequencing, alibaba-2026-kafka-sang-iceberg, scylladb-2026-storage-io-pitfalls, cloudflare-2026-scaling-security-scans, memsql-2012-kien-truc, duckdb-2026-ducklake-data-inlining, ebay-2019-cal-logging-tap-trung, clickhouse-2025-kubenetmon]
+sources: [booking-2015-slave-group-commit, yahoo-2015-streaming-benchmark, deno-2023-deno-kv-internals, tigerbeetle-2024-transaction-processing, warpstream-2025-robinhood-logging, warpstream-2026-delayed-sequencing, alibaba-2026-kafka-sang-iceberg, scylladb-2026-storage-io-pitfalls, cloudflare-2026-scaling-security-scans, memsql-2012-kien-truc, duckdb-2026-ducklake-data-inlining, ebay-2019-cal-logging-tap-trung, clickhouse-2025-kubenetmon, warpstream-2024-billing-theo-usage]
 ---
 # Batching và khấu hao round-trip
 
@@ -22,6 +22,7 @@ Cái giá của gom lô luôn là **latency** (chờ cho đủ lô), **lượng 
 - **2019 · eBay:** CAL Ingress gom các gói đọc nhỏ tới 160 KB rồi mới nén (số lần nén còn 1/10), ghi xuống Filer chậm theo lô qua ring buffer. [[ebay-2019-cal-logging-tap-trung]]
 - **2023 · Deno:** Deno KV dùng **giao dịch không tương tác**: điều kiện, lệnh ghi và mutation gói thành một "túi", xong trong 1–2 round-trip thay vì nhiều lượt; evaluator xử lý theo lô và writer ghi FoundationDB theo lô. Theo Deno, giao dịch tương tác qua khoảng cách địa lý làm latency cộng dồn. [[deno-2023-deno-kv-internals]]
 - **2024 · TigerBeetle:** theo TigerBeetle, payments switch trên database đa dụng tốn 10–20 câu SQL mỗi giao dịch trong lúc giữ row lock, và vài tài khoản nội bộ nóng tuần tự hoá cả hệ; thêm phần cứng không tăng thông lượng. Thiết kế lại: debit/credit 128 byte là primitive, một request 1 MiB chở tới 8000 giao dịch, một round-trip, không row lock. [[tigerbeetle-2024-transaction-processing]]
+- **2024 · WarpStream:** đo usage ở Proxy: một event mỗi message (hàng triệu/giây) hay mỗi kết nối (client tạo hàng trăm nghìn kết nối) đều quá nhiều; gom hai tầng trong bộ nhớ (kết nối → aggregator theo tenant trên cùng node, xả theo thời gian hoặc số lượng) cho O(tenant × node) event. Cái giá: phần đang gom không bền, mất node thì tính thiếu. Idempotency key cho phép gửi lại thoải mái. [[warpstream-2024-billing-theo-usage]]
 - **2025 · WarpStream (Robinhood):** log từ Kafka trên EBS sang Kafka trên S3: tăng kích thước batch để giảm số request S3, latency 0,2 → 0,45 giây, chấp nhận được với log. [[warpstream-2025-robinhood-logging]]
 - **2025 · ClickHouse:** kubenetmon gom quan sát kết nối thành lô trong bộ nhớ, flush khi quá cũ hoặc quá lớn, cộng async insert của ClickHouse (vẫn chờ xác nhận). Lỗi đã gặp: chỉ kiểm tuổi lô khi có dữ liệu mới đến, nên ở môi trường ít tải lô nằm im quá hạn. Token chống trùng ngẫu nhiên để hai lô giống hệt không bị bỏ. [[clickhouse-2025-kubenetmon]]
 - **2026 · WarpStream:** một produce là gom record (mặc định 250 ms hoặc 4 MB) → ghi file lên object storage → commit metadata → ack. Hạ batch xuống 25–50 ms và dùng S3 Express One Zone thì phần commit metadata trở thành phần lớn latency; tách ack khỏi sắp thứ tự để còn median 33 ms. [[warpstream-2026-delayed-sequencing]]
@@ -53,6 +54,7 @@ Cái giá của gom lô luôn là **latency** (chờ cho đủ lô), **lượng 
 6. **Gom lô dời chi phí sang chỗ khác:** lỗi giữa lô thì làm lại nhiều hơn (Cloudflare 2026); file nhỏ nếu không gom thì dồn sang compaction (Alibaba 2026); metadata commit thành phần lớn latency khi lô nhỏ (WarpStream 2026).
 7. **Lô lớn cần đủ việc đang bay:** request lớn mà gửi một cái một lúc vẫn không bão hoà thiết bị; tính độ sâu hàng đợi theo Little's Law và chỉnh lại khi đổi phần cứng (ScyllaDB 2026).
 8. **Đặt ghi nhỏ vào tầng rẻ cho ghi nhỏ, rồi đổ ra tầng rẻ cho file lớn:** database catalog trước, Parquet trên object storage sau (DuckLake 2026); gom ở phía server giữ được giao dịch, gom ở phía client thì không. [[duckdb-2026-ducklake-data-inlining]]
+9. **Gom số đo ở đường nóng theo khoá ổn định (tenant) trước khi gửi**, để số event tỉ lệ với số khách chứ không với lưu lượng; chọn rõ hướng sai số cho phần đang gom trong bộ nhớ (WarpStream 2024: tính thiếu). [[warpstream-2024-billing-theo-usage]]
 
 ## Câu hỏi mở
 - Chưa có nguồn đo **latency đuôi** của group commit hay batch theo thời gian ở production dưới tải dao động (khi tải thấp, lô chờ hết trần thời gian).

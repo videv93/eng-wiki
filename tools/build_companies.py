@@ -1008,6 +1008,41 @@ for k, add, story in [
 ]:
     name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
 
+# Đợt 26 (2026-10-19)
+C.update({
+"rust": ("Rust", """Nguồn duy nhất của dự án Rust trong wiki (2020): để giữ master luôn xanh, Rust test và merge từng PR một qua bors, nên với 57 builder chạy mỗi lượt 3–4 giờ, PR thường chờ nhiều ngày; chuyển CI sang GitHub Actions với VM 8 core được tài trợ là để rút ngắn mỗi lượt [[rust-2020-ci-sang-github-actions]].""", [
+ (2020, "2. Tăng trưởng", "CI sang GitHub Actions (VM 8 core thay 2 core); merge từng PR một qua bors, 57 builder, mỗi lượt 3–4 giờ trên hệ cũ.", "rust-2020-ci-sang-github-actions")]),
+"lyft": ("Lyft", """Nguồn duy nhất của Lyft trong wiki (2019): Amundsen, công cụ tìm dữ liệu dựa trên metadata, xếp hạng bảng theo số lần được query và lấy "ai hay dùng" từ audit log; metadata cơ bản công khai cho mọi người, metadata giàu chỉ cho người có quyền [[lyft-2019-amundsen]].""", [
+ (2019, "2. Tăng trưởng", "Amundsen: tìm dữ liệu kiểu search engine, xếp hạng theo lượt query, metadata hành vi từ audit log; thời gian tìm còn khoảng 5%.", "lyft-2019-amundsen")]),
+})
+for k, add, story in [
+ ("airbnb", [(2017, "2. Tăng trưởng", "Alert as code với Interferon: Ruby DSL, sinh alert theo inventory host + metadata sở hữu, review, dry-run, đồng bộ Datadog mỗi giờ (dùng từ cuối 2014).", "airbnb-2017-alerting-framework"),
+             (2026, "4. Điều chỉnh", "Rời nhà cung cấp observability sang Prometheus tự vận hành: 1.000 service, 300 triệu timeseries, hơn 300.000 alert; dịch ý định query, thay khung alert.", "airbnb-2026-tu-vendor-den-tu-van-hanh-observability")],
+  " Về observability, năm 2017 khi chưa có đội vận hành, alert được viết như code và sinh theo inventory để định tuyến tới chủ của từng role [[airbnb-2017-alerting-framework]]; khoảng 2021–2026 họ rời nhà cung cấp tính tiền theo lượng nạp, dựng lại cả hệ metric trên Prometheus, và rút ra bài học là phải sở hữu lớp tương tác [[airbnb-2026-tu-vendor-den-tu-van-hanh-observability]]."),
+ ("grab", [(2022, "2. Tăng trưởng", "GitLab CI của repo pipeline ML: file 1.800 dòng sinh sẵn → dynamic child pipeline sinh từ git diff, giữ 50 dòng.", "grab-2022-giam-ci-yaml")],
+  " Năm 2022, đội nền tảng ML thay cấu hình CI sinh sẵn 1.800 dòng bằng child pipeline sinh lúc chạy từ diff [[grab-2022-giam-ci-yaml]]."),
+ ("grammarly", [(2021, "2. Tăng trưởng", "Build iOS/macOS từ dàn máy Apple ở văn phòng lên EC2 Mac: Ansible + Packer cho AMI, runner GitLab tự đăng ký; khởi động 5–7 phút, không Auto Scaling.", "grammarly-2021-macos-build-len-aws")],
+  " Cùng năm 2021, chỗ cuối cùng còn ở on-premise là build iOS/macOS cũng chuyển lên EC2 Mac [[grammarly-2021-macos-build-len-aws]]."),
+ ("netflix", [(2018, "3. Quy mô lớn", "Công cụ observability: lọc log trên luồng bằng Mantis, trace gom theo playback session + analyzer, kho theo cách đọc (Elasticsearch → Cassandra khi ghi tăng, Hive cho dữ liệu cũ).", "netflix-2018-bai-hoc-cong-cu-observability")],
+  " Năm 2018, công cụ observability của Netflix bỏ việc lưu hết log, chuyển sang lọc trên luồng, và gom trace theo phiên phát thay vì theo request [[netflix-2018-bai-hoc-cong-cu-observability]]."),
+ ("notion", [(2024, "3. Quy mô lớn", "Data catalog: DataHub ít dùng → schema event bằng kiểu TypeScript sinh JSON Schema, mô tả bảng sinh bằng LLM theo lineage có người duyệt.", "notion-2024-lich-su-data-catalog"),
+             (2025, "3. Quy mô lớn", "Ratchet cho ESLint: baseline vi phạm theo file trong TSV, CI cấm thêm, pre-commit tự hạ hạn mức; codemod dần.", "notion-2025-ratcheting-eslint")],
+  " Về dữ liệu và code, năm 2024 catalog được chữa ở nguồn bằng schema event viết trong TypeScript [[notion-2024-lich-su-data-catalog]], và năm 2025 Notion mô tả cơ chế ratchet để siết chuẩn code dần mà không cần đợt migrate lớn [[notion-2025-ratcheting-eslint]]."),
+ ("pinterest", [(2020, "3. Quy mô lớn", "CI monorepo Java Optimus: build-collector chọn target bằng Bazel rdeps, release rule riêng, chạy song song; P50 52 → 19 phút (bài 2021).", "pinterest-2021-ci-nhanh-hon-50")],
+  " Năm 2020, CI của monorepo Java dùng đồ thị Bazel để chỉ chạy target bị ảnh hưởng, P50 nhanh gấp 2,7 lần [[pinterest-2021-ci-nhanh-hon-50]]."),
+ ("railway", [(2025, "3. Quy mô lớn", "Nixpacks → Railpack: BuildKit LLB, khoá phụ thuộc, cache theo hash biến đã dùng; image nhỏ hơn 38–77%.", "railway-2025-railpack-bo-nix")],
+  " Năm 2025, builder cho khách được viết lại từ Nixpacks sang Railpack trên BuildKit vì phiên bản gắn commit nixpkgs và cache bị deployment ID phá [[railway-2025-railpack-bo-nix]]."),
+ ("stack-overflow", [(2021, "2. Tăng trưởng", "Bài quan điểm: CI/CD thật là mỗi merge tự deploy trong khoảng 15 phút; đo lead time tới production.", "stackoverflow-2021-ci-cd")],
+  " Blog của Stack Overflow năm 2021 có một bài quan điểm về continuous deployment, không mô tả hệ thống của họ [[stackoverflow-2021-ci-cd]]."),
+ ("warpstream", [(2024, "2. Tăng trưởng", "Billing theo usage với Orb: event time series có idempotency key, heartbeat cụm, Proxy gom byte vào/ra hai tầng trong bộ nhớ theo tenant.", "warpstream-2024-billing-theo-usage")],
+  " Năm 2024 họ mô tả phần đo usage cho billing: gửi lại thoải mái nhờ idempotency key và gom số đo trong bộ nhớ ở Proxy [[warpstream-2024-billing-theo-usage]]."),
+ ("wix", [(2020, "2. Tăng trưởng", "Cổng CI Lifecycle: từ TeamCity + FTP tay (khoảng 2011) lên khoảng 1.000 developer; SNAPSHOT → RC → GA, microservice nghe event qua Kafka.", "wix-2020-sap-xep-ci-cd")],
+  " Về CI/CD, cổng Lifecycle nối build, artifact, production và monitoring cho khoảng 1.000 developer (2020) [[wix-2020-sap-xep-ci-cd]]."),
+ ("yahoo", [(2017, "3. Quy mô lớn", "Screwdriver (open source): 25.000 build/ngày, pipeline trong repo, môi trường tạm cho PR, rollback bằng chạy lại trạng thái lưu; từ lớp trên Jenkins sang tự viết.", "yahoo-2017-screwdriver")],
+  " Năm 2017 Yahoo mở mã Screwdriver, hệ CD dùng chung toàn công ty đã lớn lên từ một lớp trên Jenkins [[yahoo-2017-screwdriver]]."),
+]:
+    name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
+
 for slug, (name, story, rows) in C.items():
     p = W / "companies" / f"{slug}.md"
     srcs = sorted({r[3] for r in rows}); assert all(s in src for s in srcs), slug

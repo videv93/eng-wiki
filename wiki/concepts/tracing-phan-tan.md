@@ -1,7 +1,7 @@
 ---
 type: concept
 name: Tracing phân tán và log theo request
-sources: [linkedin-2015-real-time-distributed-tracing, pinterest-2017-distributed-tracing, salesforce-2019-monitoring-microservices, stripe-2019-canonical-log-lines, clickhouse-2025-observability-100pb, discord-2026-tracing-elixir, clickhouse-2026-linkedin-tracing-sang-metric]
+sources: [linkedin-2015-real-time-distributed-tracing, pinterest-2017-distributed-tracing, salesforce-2019-monitoring-microservices, stripe-2019-canonical-log-lines, clickhouse-2025-observability-100pb, discord-2026-tracing-elixir, clickhouse-2026-linkedin-tracing-sang-metric, netflix-2018-bai-hoc-cong-cu-observability]
 ---
 # Tracing phân tán và log theo request
 
@@ -18,6 +18,7 @@ Một hướng rẻ hơn, bổ sung cho tracing: gom thông tin chính của req
 ## Diễn tiến theo thời gian
 - **2015 · LinkedIn:** trace của các service trong cùng request gốc được Samza gom và phát lên Kafka; inCapacity dựng call graph realtime, gắn **pagekey** (trang khởi phát) vào trace. **Self-latency** (latency trừ thời gian chờ phía sau) cho phép đi từ triệu chứng xuống tầng thủ phạm tự động; tính được chi phí mỗi trang và capacity theo dự báo lượt xem. [[linkedin-2015-real-time-distributed-tracing]]
 - **2017 · Pinterest:** hàng trăm microservice, home feed gọi mạng hàng trăm lần. Instrumentation là phần lớn công sức: tracer riêng cho monolith Python (một lần deploy), cấu hình toàn cục trong service framework Java (hàng trăm app phải deploy lại). Lấy mẫu 0,3% vì ghi span tốn CPU hai chữ số phần trăm; collector Spark Streaming kiểm chất lượng span, lấy mẫu thêm lúc ingest, lưu Elasticsearch. [[pinterest-2017-distributed-tracing]]
+- **2018 · Netflix:** interceptor HTTP/gRPC đẩy trace qua Kafka; theo Netflix call graph chỉ có ích cơ bản, nên cho ứng dụng gắn **định danh nghiệp vụ** (playback session) để gom nhiều trace thành một phiên, kèm analyzer trả lời câu hỏi hay gặp (vì sao không được 4K). [[netflix-2018-bai-hoc-cong-cu-observability]]
 - **2019 · Salesforce:** trace theo request qua chuỗi service và theo bản ghi qua các pha ETL; cái giá là mọi team trong chuỗi phải chuyển tiếp trace ID, một chi phí phối hợp của microservice. [[salesforce-2019-monitoring-microservices]]
 - **2019 · Stripe:** **canonical log line**: cuối mỗi request phát một dòng gom user, rate limit, thời gian DB, số query...; viết trong `ensure` để luôn có, lỗi của nó không làm hỏng request. Schema chốt bằng protobuf, gửi bất đồng bộ vào Kafka → S3 → Redshift/Presto, nuôi cả Developer Dashboard cho khách. [[stripe-2019-canonical-log-lines]]
 - **2025 · ClickHouse:** bỏ tiền tổng hợp thành metric, lưu wide event đủ chiều và tổng hợp lúc truy vấn để trả lời "spike này là insert nào"; theo ClickHouse (nhà cung cấp kho dữ liệu). [[clickhouse-2025-observability-100pb]]

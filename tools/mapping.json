@@ -1889,6 +1889,67 @@
   "uber-2022-giam-nua-ci-go-monorepo": [
    "ci-va-build-quy-mo-lon",
    "cache-va-invalidation"
+  ],
+  "notion-2024-lich-su-data-catalog": [
+   "pipeline-du-lieu-va-analytics"
+  ],
+  "stackoverflow-2021-ci-cd": [
+   "deploy-va-release-an-toan",
+   "ci-va-build-quy-mo-lon"
+  ],
+  "notion-2025-ratcheting-eslint": [
+   "quan-ly-fleet-va-migrate-code",
+   "ci-va-build-quy-mo-lon"
+  ],
+  "airbnb-2026-tu-vendor-den-tu-van-hanh-observability": [
+   "observability-va-monitoring",
+   "migration-khong-downtime",
+   "chi-phi-ha-tang"
+  ],
+  "rust-2020-ci-sang-github-actions": [
+   "ci-va-build-quy-mo-lon"
+  ],
+  "wix-2020-sap-xep-ci-cd": [
+   "ci-va-build-quy-mo-lon",
+   "deploy-va-release-an-toan",
+   "nen-tang-noi-bo-cho-service"
+  ],
+  "grammarly-2021-macos-build-len-aws": [
+   "ci-va-build-quy-mo-lon",
+   "tu-dong-hoa-van-hanh"
+  ],
+  "lyft-2019-amundsen": [
+   "pipeline-du-lieu-va-analytics"
+  ],
+  "pinterest-2021-ci-nhanh-hon-50": [
+   "ci-va-build-quy-mo-lon",
+   "nen-tang-noi-bo-cho-service"
+  ],
+  "yahoo-2017-screwdriver": [
+   "ci-va-build-quy-mo-lon",
+   "deploy-va-release-an-toan",
+   "nen-tang-noi-bo-cho-service"
+  ],
+  "railway-2025-railpack-bo-nix": [
+   "ci-va-build-quy-mo-lon",
+   "cache-va-invalidation",
+   "nen-tang-noi-bo-cho-service"
+  ],
+  "warpstream-2024-billing-theo-usage": [
+   "batching-va-round-trip",
+   "chi-phi-ha-tang"
+  ],
+  "airbnb-2017-alerting-framework": [
+   "xu-ly-su-co-va-on-call",
+   "observability-va-monitoring"
+  ],
+  "grab-2022-giam-ci-yaml": [
+   "ci-va-build-quy-mo-lon"
+  ],
+  "netflix-2018-bai-hoc-cong-cu-observability": [
+   "observability-va-monitoring",
+   "tracing-phan-tan",
+   "chon-database-theo-workload"
   ]
  },
  "url_slug": {
@@ -2283,7 +2344,22 @@
   "https://clickhouse.com/blog/kubenetmon-open-sourced": "clickhouse-2025-kubenetmon",
   "https://clickhouse.com/blog/making-clickstack-5x-faster-clickhouse-observability": "clickhouse-2026-clickstack-nhanh-5-lan",
   "https://discord.com/blog/osprey-open-sourcing-our-rule-engine": "discord-2026-osprey-rule-engine",
-  "https://stripe.dev/blog/how-we-built-stripe-credits-a-programmable-auditable-way-to-pay-your-stripe-fees": "stripe-2026-stripe-credits"
+  "https://stripe.dev/blog/how-we-built-stripe-credits-a-programmable-auditable-way-to-pay-your-stripe-fees": "stripe-2026-stripe-credits",
+  "https://medium.com/pinterest-engineering/how-we-designed-our-continuous-integration-system-to-be-more-than-50-faster-b70a59342fe2": "pinterest-2021-ci-nhanh-hon-50",
+  "https://engineering.grab.com/how-we-reduced-our-ci-yaml": "grab-2022-giam-ci-yaml",
+  "https://blog.rust-lang.org/inside-rust/2020/07/23/rust-ci-is-moving-to-github-actions/": "rust-2020-ci-sang-github-actions",
+  "https://stackoverflow.blog/2021/01/19/fulfilling-the-promise-of-ci-cd/": "stackoverflow-2021-ci-cd",
+  "https://www.wix.engineering/post/making-order-in-ci-cd-mess": "wix-2020-sap-xep-ci-cd",
+  "https://yahooeng.tumblr.com/post/155765242061/open-sourcing-screwdriver-yahoos-continuous": "yahoo-2017-screwdriver",
+  "https://www.grammarly.com/blog/engineering/moving-onpremise-macos-to-aws/": "grammarly-2021-macos-build-len-aws",
+  "https://medium.com/airbnb-engineering/alerting-framework-at-airbnb-35ba48df894f": "airbnb-2017-alerting-framework",
+  "https://airbnb.tech/infrastructure/from-vendors-to-vanguard-airbnbs-hard-won-lessons-in-observability-ownership/": "airbnb-2026-tu-vendor-den-tu-van-hanh-observability",
+  "https://netflixtechblog.com/lessons-from-building-observability-tools-at-netflix-7cfafed6ab17": "netflix-2018-bai-hoc-cong-cu-observability",
+  "https://www.notion.com/blog/a-brief-history-of-notions-data-catalog": "notion-2024-lich-su-data-catalog",
+  "https://eng.lyft.com/amundsen-lyfts-data-discovery-metadata-engine-62d27254fbb9": "lyft-2019-amundsen",
+  "https://www.notion.com/blog/how-we-evolved-our-code-notions-ratcheting-system-using-custom-eslint-rules": "notion-2025-ratcheting-eslint",
+  "https://blog.railway.com/p/introducing-railpack": "railway-2025-railpack-bo-nix",
+  "https://www.warpstream.com/blog/anatomy-of-a-serverless-usage-based-billing-system": "warpstream-2024-billing-theo-usage"
  },
  "skipped": {
   "https://engineering.zalando.com/posts/2016/07/scaling-our-tech-organization-and-architecture.html": "chỉ là link video talk, không có nội dung",
