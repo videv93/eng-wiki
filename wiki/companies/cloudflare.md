@@ -2,12 +2,12 @@
 type: "company"
 name: "Cloudflare"
 years: "2024–2026"
-sources: 6
+sources: 7
 ---
 # Cloudflare
 
 ## Mạch tiến hoá
-Cloudflare bắt đầu bằng một cluster Postgres `cfdb` cho hầu hết control plane; từ 2017 các service dời dữ liệu ra dần. Đến 2022–2024 dữ liệu DNS (hàng tỷ record) được tách sang cluster riêng, sau khi mọi service đã đi qua một gRPC API [[cloudflare-2024-migrate-dns-db]]. Sự cố 9/2025 cho thấy một service nằm trên đường phân quyền có thể bị chính dashboard của mình làm quá tải [[cloudflare-2025-outage-dashboard-api]]. Nhìn lại 16 năm: từ một transit provider (2010) tới 500 Tbps năng lực, chống DDoS tự động ngay trên từng server [[cloudflare-2026-500-tbps-16-nam]]. Cùng năm, Workers KV (vừa rút về một nhà cung cấp lưu trữ) sập theo nhà cung cấp đó ngày 12/6/2025; họ dựng backend thứ hai trên hạ tầng của mình [[cloudflare-2025-workers-kv-thiet-ke-lai]]. Tháng 5/2026, sự cố DNSSEC của TLD `.de` cho thấy một dependency theo cấp bậc mà Cloudflare chỉ có thể giảm tác động [[cloudflare-2026-dnssec-de-tld]]. Cũng năm 2026, hệ quét Security Insights tăng thông lượng hơn 10 lần mà không thêm partition hay máy: đọc Kafka theo lô và tách làn chậm, ghi Postgres theo lô, đưa API về cạnh database chính, và rải đều lịch quét [[cloudflare-2026-scaling-security-scans]].
+Cloudflare bắt đầu bằng một cluster Postgres `cfdb` cho hầu hết control plane; từ 2017 các service dời dữ liệu ra dần. Đến 2022–2024 dữ liệu DNS (hàng tỷ record) được tách sang cluster riêng, sau khi mọi service đã đi qua một gRPC API [[cloudflare-2024-migrate-dns-db]]. Sự cố 9/2025 cho thấy một service nằm trên đường phân quyền có thể bị chính dashboard của mình làm quá tải [[cloudflare-2025-outage-dashboard-api]]. Nhìn lại 16 năm: từ một transit provider (2010) tới 500 Tbps năng lực, chống DDoS tự động ngay trên từng server [[cloudflare-2026-500-tbps-16-nam]]. Cùng năm, Workers KV (vừa rút về một nhà cung cấp lưu trữ) sập theo nhà cung cấp đó ngày 12/6/2025; họ dựng backend thứ hai trên hạ tầng của mình [[cloudflare-2025-workers-kv-thiet-ke-lai]]. Tháng 5/2026, sự cố DNSSEC của TLD `.de` cho thấy một dependency theo cấp bậc mà Cloudflare chỉ có thể giảm tác động [[cloudflare-2026-dnssec-de-tld]]. Cũng năm 2026, hệ quét Security Insights tăng thông lượng hơn 10 lần mà không thêm partition hay máy: đọc Kafka theo lô và tách làn chậm, ghi Postgres theo lô, đưa API về cạnh database chính, và rải đều lịch quét [[cloudflare-2026-scaling-security-scans]]. Cùng năm, control plane của Workflows được làm lại khi khách chuyển từ workflow do người tạo sang do agent tạo [[cloudflare-2026-workflows-v2]].
 
 ## Timeline
 Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
@@ -23,6 +23,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 | 2026 | 3. Quy mô lớn | 500 Tbps ở hơn 330 thành phố; chống DDoS tự động bằng XDP/eBPF trên mọi server (chặn 31,4 Tbps năm 2025). | [[cloudflare-2026-500-tbps-16-nam]] |
 | 2026 | 3. Quy mô lớn | Sự cố DNSSEC của .de: serve stale cầm cự, tắt xác thực riêng cho .de sau gần 3 giờ. | [[cloudflare-2026-dnssec-de-tld]] |
 | 2026 | 3. Quy mô lớn | Security Insights tăng thông lượng quét hơn 10 lần: consumer Kafka theo lô, làn nhanh/chậm, UNNEST/COPY, API active-passive theo DB, scheduler có jitter và rate limit thích ứng. | [[cloudflare-2026-scaling-security-scans]] |
+| 2026 | 3. Quy mô lớn | Workflows V2: bỏ singleton Account làm điểm nóng, SousChef + Gatekeeper (slot, batch mỗi giây), migrate không downtime. | [[cloudflare-2026-workflows-v2]] |
 
 ## Concept liên quan
 - [[batching-va-round-trip]]

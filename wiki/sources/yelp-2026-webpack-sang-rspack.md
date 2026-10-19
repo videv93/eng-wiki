@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "4. Hành trình tiến hoá"
 url: "https://engineeringblog.yelp.com/2026/05/optimizing-our-build-times-by-migrating-from-webpack-to-rspack.html"
 tags: "Bundler, Webpack, Rspack, Monorepo, Adapter config, Staged rollout, Opt-in, Deployment preview, Barrel file, Persistent cache, Codemod"
-concepts: ["ci-va-build-quy-mo-lon", "migration-khong-downtime"]
+concepts: ["ci-va-build-quy-mo-lon", "migration-khong-downtime", "kien-truc-frontend"]
 fulltext: true
 ---
 # Optimizing Our Build Times by Migrating from Webpack to Rspack
@@ -37,5 +37,6 @@ fulltext: true
 - Kiểm tra cache của công cụ có di chuyển được giữa máy không trước khi dựa vào nó ở CI.
 
 ## Liên quan
+- [[kien-truc-frontend]]
 - [[yelp-2026-flow-sang-typescript]] · [[railway-2025-railpack-bo-nix]] · [[soundcloud-2019-gradle-cache-miss-phan-2]] (đường dẫn tuyệt đối phá cache)
 - [[ci-va-build-quy-mo-lon]] · [[migration-khong-downtime]]

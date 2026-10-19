@@ -33,6 +33,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[chi-phi-ha-tang]]
 - [[chon-database-theo-workload]]
 - [[do-tin-cay-va-multi-region]]
+- [[kiem-thu-do-tin-cay]]
 - [[load-shedding-va-backpressure]]
 - [[migration-khong-downtime]]
 - [[mo-hinh-to-chuc-sre]]

@@ -14,7 +14,7 @@ fulltext: true
 ---
 # A deeper dive into our May 2019 security incident
 
-**[[stackoverflow]] · 2021 · 3. Quy mô lớn · Độ khó: Trung bình** — [bài gốc](https://stackoverflow.blog/2021/01/25/a-deeper-dive-into-our-may-2019-security-incident/)
+**[[stack-overflow]] · 2021 · 3. Quy mô lớn · Độ khó: Trung bình** — [bài gốc](https://stackoverflow.blog/2021/01/25/a-deeper-dive-into-our-may-2019-security-incident/)
 
 ## Bối cảnh
 - Ngày 12/5/2019, cộng đồng báo một tài khoản lạ có quyền moderator và developer trên toàn mạng Stack Exchange. Điều tra cho thấy đó chỉ là phần nổi: kẻ tấn công đã **lấy được mã nguồn** và làm lộ thông tin cá nhân của 184 user; không DB nào bị lấy ra.

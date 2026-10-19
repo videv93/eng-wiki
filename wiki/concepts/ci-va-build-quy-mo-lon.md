@@ -1,7 +1,7 @@
 ---
 type: concept
 name: CI và build ở quy mô lớn
-sources: [airbnb-2020-test-pipeline-soa, hotstar-2020-gocd-tren-kubernetes, riotgames-2021-runeterra-cicd, uber-2022-giam-nua-ci-go-monorepo, mercari-2026-cache-ci-image-runner-tam, stripe-2026-selective-test-execution, yahoo-2017-screwdriver, wix-2020-sap-xep-ci-cd, rust-2020-ci-sang-github-actions, pinterest-2021-ci-nhanh-hon-50, grammarly-2021-macos-build-len-aws, stackoverflow-2021-ci-cd, grab-2022-giam-ci-yaml, notion-2025-ratcheting-eslint, railway-2025-railpack-bo-nix, dagger-2024-engine-eks-karpenter, soundcloud-2019-gradle-cache-miss-phan-1, soundcloud-2019-gradle-cache-miss-phan-2, mercari-2026-turborepo-remote-cache, yelp-2026-webpack-sang-rspack, meta-2018-predictive-test-selection, github-2024-merge-queue, uber-2025-giam-chi-phi-ci]
+sources: [airbnb-2020-test-pipeline-soa, hotstar-2020-gocd-tren-kubernetes, riotgames-2021-runeterra-cicd, uber-2022-giam-nua-ci-go-monorepo, mercari-2026-cache-ci-image-runner-tam, stripe-2026-selective-test-execution, yahoo-2017-screwdriver, wix-2020-sap-xep-ci-cd, rust-2020-ci-sang-github-actions, pinterest-2021-ci-nhanh-hon-50, grammarly-2021-macos-build-len-aws, stackoverflow-2021-ci-cd, grab-2022-giam-ci-yaml, notion-2025-ratcheting-eslint, railway-2025-railpack-bo-nix, dagger-2024-engine-eks-karpenter, soundcloud-2019-gradle-cache-miss-phan-1, soundcloud-2019-gradle-cache-miss-phan-2, mercari-2026-turborepo-remote-cache, yelp-2026-webpack-sang-rspack, meta-2018-predictive-test-selection, github-2024-merge-queue, uber-2025-giam-chi-phi-ci, rust-2026-miri-cache-lo-secret]
 ---
 # CI và build ở quy mô lớn
 
@@ -33,6 +33,7 @@ Trang này nói về kiểm chứng thay đổi trước khi merge (build, test,
 - **2026 · Mercari:** runner GitHub Actions tạm trên GKE kéo image 2,4 GiB mỗi job (2–3 phút trên 6–7 phút). Đo ra tải chỉ chiếm 20%, còn lại là giải nén, nên đổi hướng từ "kéo nhanh hơn" sang "giữ layer lại trên node": job chạy thành pod riêng để dùng cache image của node; quota giả qua device plugin để scheduler và autoscaler cùng hiểu ràng buộc "cùng node". Kéo image còn khoảng 12 giây, pipeline nhanh hơn 30–40%. [[mercari-2026-cache-ci-image-runner-tam]]
 - **2026 · Stripe:** monorepo Ruby 50 triệu dòng, khoảng 50.000 build/tuần. Phân tích tĩnh không đúng với Ruby, nên **ghi lại file mà mỗi test đã mở** (thư viện `LD_PRELOAD` chặn `open`), đảo thành index file → test (roaring bitmap), so hash file với build nền để chọn test. Trung bình chạy khoảng 5% bộ test (trung vị 0,5%), dưới 10% compute; luôn chạy test duyệt thư mục và test đang hỏng; build nền tìm bằng một query theo ID tăng dần theo tổ tiên commit. [[stripe-2026-selective-test-execution]]
 - **2026 · Yelp:** Webpack → Rspack bằng cấu hình adapter (chép cấu hình gốc, chỉ thay phần không tương thích), bật dần theo trang trên CI; persistent cache của Webpack chứa đường dẫn tuyệt đối nên không dùng được trên CI, cache của Rspack thì được (cache ấm −80%). Build tích hợp nhanh hơn khoảng 52%. [[yelp-2026-webpack-sang-rspack]]
+- **2026 · Rust:** Miri ghi toàn bộ biến môi trường vào `target/`; cache `target/` trong GitHub Actions (main ghi, PR đọc) làm secret lọt sang PR. Job ghi vào cache công khai không được thấy secret. [[rust-2026-miri-cache-lo-secret]]
 
 ## Các lựa chọn và đánh đổi
 | Lựa chọn | Được | Mất | Nguồn |

@@ -28,6 +28,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 | 2026 | 4. Điều chỉnh | Shipyard: EC2 bất biến (AMI phân lớp, bake/provision, Gondola, Reaper thay máy quá tuổi hoặc bị SSH vào). | [[slack-2026-shipyard-ec2]] |
 
 ## Concept liên quan
+- [[bao-mat-ha-tang-va-secret]]
 - [[cache-va-invalidation]]
 - [[chon-database-theo-workload]]
 - [[deploy-va-release-an-toan]]

@@ -1163,6 +1163,46 @@ for k, add, story in [
 ]:
     name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
 
+# Đợt 31 (2026-10-19): phạm vi mở rộng (security, AI/vector, frontend, kiểm thử độ tin cậy)
+C.update({
+"doordash": ("DoorDash", """Nguồn duy nhất của DoorDash trong wiki là bài 2022 của một thực tập sinh nghiên cứu (CMU): chaos engineering ở production không hợp với DoorDash vì khách mất đơn, nên thử fault injection có hệ thống ở mức service (Filibuster): tiêm mọi lỗi có thể ở từng chỗ gọi RPC khi chạy test chức năng, buộc developer khai báo hành vi khi dependency lỗi; mới chạy được trên hai service ở môi trường dev [[doordash-2022-fault-injection]].""", [
+ (2021, "3. Quy mô lớn", "Filibuster: fault injection có hệ thống mức service cho Kotlin/gRPC, prototype trên hai service (bài 2022).", "doordash-2022-fault-injection")]),
+})
+for k, add, story in [
+ ("stack-overflow", [(2019, "3. Quy mô lớn", "Sự cố bảo mật: dev tier + credential cũ + TeamCity admin mặc định + SSH key plaintext → lộ mã nguồn, SQL nâng quyền trên production (bài 2021).", "stackoverflow-2021-su-co-bao-mat-2019")],
+  " Năm 2019, một kẻ tấn công đi từ tầng dev qua build server tới lộ mã nguồn và nâng quyền trên production; sau đó build và source control được đưa ra sau firewall, secret chuyển sang kho lúc chạy, build tách khỏi deploy [[stackoverflow-2021-su-co-bao-mat-2019]]."),
+ ("dropbox", [(2022, "3. Quy mô lớn", "Phishing giả CircleCI lấy mật khẩu GitHub + OTP khoá phần cứng; mất 130 repo có API key; chuyển sang WebAuthn.", "dropbox-2022-su-co-phishing")],
+  " Năm 2022, một đợt phishing lấy được quyền vào một GitHub organization và 130 repo, dẫn tới việc chuyển toàn bộ sang WebAuthn [[dropbox-2022-su-co-phishing]]."),
+ ("rust", [(2025, "2. Tăng trưởng", "crates.io: cookie phiên lọt vào Sentry; che cookie, đăng xuất mọi user.", "rust-2025-crates-io-session-cookie"),
+           (2026, "2. Tăng trưởng", "Miri ghi biến môi trường vào target/; cache CI làm secret lọt sang PR; sửa Miri, khuyến nghị secret theo step.", "rust-2026-miri-cache-lo-secret")],
+  " Hai thông báo bảo mật sau đó đều là secret rò qua hạ tầng phụ: cookie phiên của crates.io lọt vào hệ giám sát lỗi (2025) [[rust-2025-crates-io-session-cookie]], và biến môi trường lọt vào cache CI qua Miri (2026) [[rust-2026-miri-cache-lo-secret]]."),
+ ("uber", [(2025, "3. Quy mô lớn", "Nền tảng quản lý secret đa cloud: 150.000 secret, 25 → 6 kho, metadata, xoay vòng tự động 20.000/tháng, trao đổi secret với nhà cung cấp.", "uber-2025-quan-ly-secret-multi-cloud")],
+  " Về bảo mật, hơn 150.000 secret được gom về kho do một đội sở hữu, có metadata và xoay vòng tự động [[uber-2025-quan-ly-secret-multi-cloud]]."),
+ ("flyio", [(2024, "3. Quy mô lớn", "Macaroon thay OAuth2: token thu hẹp bằng caveat, caveat bên thứ ba cho SSO, dịch vụ xác minh cách ly, service token khoá vào máy.", "flyio-2024-macaroons"),
+            (2025, "2. Tăng trưởng", "Litestream: định dạng LTX có compaction, lease bằng conditional write của object storage thay Consul.", "flyio-2025-litestream-revamped")],
+  " Năm 2024, token API được làm lại bằng Macaroon để người dùng tự thu hẹp quyền [[flyio-2024-macaroons]]; năm 2025, Litestream (sao chép SQLite lên object storage) mượn định dạng của LiteFS và dùng conditional write làm lease [[flyio-2025-litestream-revamped]]."),
+ ("cockroach-labs", [(2025, "3. Quy mô lớn", "(Nhà cung cấp) Vector index C-SPANN: cây K-means phân tầng trong range, RaBitQ, mỗi tenant một cây; preview ở 25.2.", "cockroach-2025-cspann-vector-index")],
+  " Năm 2025, vector index được dựng sao cho khớp đơn vị range sẵn có để thừa hưởng split và rebalance [[cockroach-2025-cspann-vector-index]]."),
+ ("anthropic", [(2025, "3. Quy mô lớn", "Research multi-agent: orchestrator-worker, subagent song song, tiếp tục sau lỗi, tracing production, rainbow deploy.", "anthropic-2025-multi-agent-research")],
+  " Tính năng Research (2025) chạy nhiều agent song song; phần vận hành gồm tiếp tục từ chỗ dừng khi lỗi và rainbow deploy cho tiến trình sống lâu [[anthropic-2025-multi-agent-research]]."),
+ ("cloudflare", [(2026, "3. Quy mô lớn", "Workflows V2: bỏ singleton Account làm điểm nóng, SousChef + Gatekeeper (slot, batch mỗi giây), migrate không downtime.", "cloudflare-2026-workflows-v2")],
+  " Cùng năm, control plane của Workflows được làm lại khi khách chuyển từ workflow do người tạo sang do agent tạo [[cloudflare-2026-workflows-v2]]."),
+ ("meta", [(2020, "4. Điều chỉnh", "Viết lại facebook.com thành app React: atomic CSS (−80%), JS ba tầng, ngân sách JS, Relay preload, @stream/@defer.", "meta-2020-facebook-com-tech-stack")],
+  " Ở frontend, năm 2020 facebook.com được viết lại từ PHP render ở server thành app phía client với ngân sách tài nguyên theo team [[meta-2020-facebook-com-tech-stack]]."),
+ ("railway", [(2026, "2. Tăng trưởng", "Frontend bỏ Next.js sang Vite + TanStack bằng hai PR; build từ hơn 10 phút xuống dưới 2 phút.", "railway-2026-frontend-bo-nextjs")],
+  " Frontend cũng được chuyển khỏi Next.js bằng hai PR [[railway-2026-frontend-bo-nextjs]]."),
+ ("allegro", [(2024, "3. Quy mô lớn", "Frontend Opbox: bỏ release train, registry phiên bản để 120 team tự bật component theo môi trường (bài 2026).", "allegro-2026-micro-frontend-deploy-doc-lap")],
+  " Ở frontend, từ 2024 hơn 120 team tự bật phiên bản component của mình thay cho release train chung [[allegro-2026-micro-frontend-deploy-doc-lap]]."),
+ ("duckdb", [(2021, "2. Tăng trưởng", "Sort song song vượt RAM: khoá chuẩn hoá + radix, cascade merge, Merge Path, pointer swizzling.", "duckdb-2021-sort-ngoai"),
+             (2025, "4. Điều chỉnh", "Sort viết lại lần hai trên layout tràn đĩa chung: k-way merge, Vergesort/Ska/pdqsort; nhanh 2–10 lần.", "duckdb-2025-sort-lan-hai")],
+  " Toán tử sort được thiết kế lại hai lần: 2021 để chạy song song và vượt RAM [[duckdb-2021-sort-ngoai]], 2025 để dùng chung layout tràn đĩa với join và aggregation [[duckdb-2025-sort-lan-hai]]."),
+ ("tigerbeetle", [(2026, "3. Quy mô lớn", "Mô phỏng tất định có hiểu giao thức: kiểm bất biến an toàn và liveness của từng replica, ngoài Jepsen.", "tigerbeetle-2026-protocol-aware-dst")],
+  " Năm 2026 họ mô tả cách kiểm chứng từ trong ra bằng simulator chạy code thật, bổ sung cho Jepsen [[tigerbeetle-2026-protocol-aware-dst]]."),
+ ("openai", [(2024, "3. Quy mô lớn", "Sự cố 11/12: service telemetry làm quá tải API server Kubernetes, DNS hỏng, mọi dịch vụ ngừng khoảng 4 giờ; bị khoá ngoài control plane.", "openai-2024-su-co-12-12")],
+  " Ngày 11/12/2024, một service telemetry mới làm sập control plane của phần lớn cụm lớn và kéo theo mọi dịch vụ [[openai-2024-su-co-12-12]]."),
+]:
+    name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
+
 for slug, (name, story, rows) in C.items():
     p = W / "companies" / f"{slug}.md"
     srcs = sorted({r[3] for r in rows}); assert all(s in src for s in srcs), slug

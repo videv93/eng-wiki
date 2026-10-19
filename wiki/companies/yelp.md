@@ -28,6 +28,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[do-tin-cay-va-multi-region]]
 - [[doi-ngon-ngu-va-runtime]]
 - [[event-driven-va-message-queue]]
+- [[kien-truc-frontend]]
 - [[migration-khong-downtime]]
 - [[nen-tang-noi-bo-cho-service]]
 - [[quan-ly-fleet-va-migrate-code]]

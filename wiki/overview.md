@@ -4,7 +4,7 @@ name: Lộ trình từ đơn giản đến phức tạp
 ---
 # Lộ trình: hệ thống tiến hoá từ đơn giản đến phức tạp
 
-Tổng hợp từ 480 nguồn (đã đọc toàn văn) của 110 công ty, 1999–2026. Các giai đoạn dưới đây không phải đường bắt buộc: nhiều công ty dừng lại, đi tắt hoặc quay ngược.
+Tổng hợp từ 498 nguồn (đã đọc toàn văn) của 111 công ty, 1999–2026. Các giai đoạn dưới đây không phải đường bắt buộc: nhiều công ty dừng lại, đi tắt hoặc quay ngược.
 
 ## Giai đoạn 1: Khởi đầu đơn giản
 Một app, một database quan hệ, công nghệ quen thuộc. Mục tiêu là đội nhỏ vận hành được.
@@ -52,6 +52,10 @@ Một app, một database quan hệ, công nghệ quen thuộc. Mục tiêu là 
 - Chạy hết test mỗi commit thành bất khả: chọn việc theo phụ thuộc (đồ thị build hay file đã mở), shard theo cây phụ thuộc, remote cache cả kết quả test, giữ trạng thái giữa các lần chạy: [[ci-va-build-quy-mo-lon]]; cấu hình CI sinh từ diff hay từ đồ thị phụ thuộc thay vì lớn theo số thành phần (Grab 2022, Pinterest 2021), công cụ CI có sẵn thành lớp điều phối riêng khi lớn (Yahoo 2017, Wix 2020)
 - Hoá đơn hạ tầng thành một trục scale riêng; tự xây hay thuê: [[chi-phi-ha-tang]]
 - Dữ liệu bền rời khỏi máy xử lý (đĩa qua mạng, storage dùng chung, object storage) để compute co giãn và thay thế mà không chép dữ liệu, đổi lại latency mỗi lần ghi: [[tach-compute-va-storage]]
+
+- Credential tăng theo số service và nhà cung cấp; kẻ tấn công đi đường vòng qua dev, build server, CI, cache, log: [[bao-mat-ha-tang-va-secret]]
+- Chủ động gây lỗi để biết hệ thống phản ứng thế nào: chaos ở production, fault injection có hệ thống, mô phỏng tất định chạy code thật: [[kiem-thu-do-tin-cay]]
+- Frontend cũng tiến hoá: render ở đâu, gửi bao nhiêu và lúc nào, nhiều team deploy độc lập trên một trang: [[kien-truc-frontend]]
 
 ## Giai đoạn 4: Điều chỉnh, sửa chính những gì đã làm
 - Segment gom 140+ service về một và chấp nhận mất cô lập lỗi. [[segment-2018-goodbye-microservices]]
@@ -184,3 +188,6 @@ Một app, một database quan hệ, công nghệ quen thuộc. Mục tiêu là 
 69. Search nhúng trong DB: [[planetscale-2026-postgres-search-engine]] (Postgres) ↔ [[upstash-2026-redis-search]] (Redis + Tantivy trên KV nhân bản); vận hành nền tảng: [[flyio-2023-fly-kubernetes]] ↔ [[doximity-2025-deploy-data-pipeline]] ↔ [[mercari-2025-bat-goi-tin-kubernetes]].
 70. Thay lõi, giữ vỏ: [[duckdb-2026-peg-parser]] (parser mới, cùng AST) ↔ [[yelp-2026-graphql-codegen]] (codegen mới, cùng output) ↔ [[scylladb-2026-async-ffi-rust-csharp]] → [[scylladb-2026-csharp-driver-tren-rust]] (driver C# trên lõi Rust); trước khi tách service: [[slalom-2016-lego-monolith]] ↔ [[shopify-2019-modular-monolith]]; rời mainframe từ phía đọc: [[capitalone-2017-serverless-transactions]]; DSL hay ngôn ngữ thật: [[zerodha-2020-business-dsl]]
 71. Câu hỏi mở được trả lời bằng nguồn ngoài sheet (đợt 30): mất dữ liệu thật [[gitlab-2017-postmortem-mat-du-lieu-db]]; từ sự cố tới active-active [[netflix-2012-su-co-dem-giang-sinh]] → [[netflix-2013-active-active-multi-region]]; fan-out cho người nổi tiếng [[twitter-2013-timeline-fan-out]]; WhatsApp đủ hơn [[whatsapp-2014-kien-truc-erlang]]; lambda hay kappa [[linkedin-2014-questioning-lambda]]; queue ảo theo tenant [[segment-2018-centrifuge]]; outbox ở production [[clearstreet-2020-transactional-outbox]]; đo độ nhất quán cache [[meta-2022-cache-made-consistent]]; UUIDv7 [[buildkite-2023-uuidv7]]; reshard không downtime [[notion-2023-great-re-shard]]; chọn test và hàng đợi merge [[meta-2018-predictive-test-selection]] ↔ [[github-2024-merge-queue]] ↔ [[uber-2025-giam-chi-phi-ci]]
+72. Bảo mật hạ tầng (tổng hợp ở [[bao-mat-ha-tang-va-secret]]): [[stackoverflow-2021-su-co-bao-mat-2019]] (chuỗi tấn công qua dev và build server) → [[dropbox-2022-su-co-phishing]] (MFA bị phishing) → [[uber-2025-quan-ly-secret-multi-cloud]] (secret thành nền tảng) ↔ [[flyio-2024-macaroons]] (token tự thu hẹp); secret rò qua hạ tầng phụ: [[rust-2025-crates-io-session-cookie]] ↔ [[rust-2026-miri-cache-lo-secret]]
+73. Kiểm thử độ tin cậy (tổng hợp ở [[kiem-thu-do-tin-cay]]): [[netflix-2011-bai-hoc-aws-outage]] → [[netflix-2013-active-active-multi-region]] (chaos ở production) ↔ [[doordash-2022-fault-injection]] (khi production không cho phép) → [[tigerbeetle-2026-protocol-aware-dst]] (từ trong ra); khi thiếu kiểm thử: [[openai-2024-su-co-12-12]]
+74. Frontend (tổng hợp ở [[kien-truc-frontend]]): [[meta-2020-facebook-com-tech-stack]] (viết lại, ngân sách byte) ↔ [[wix-2021-hieu-nang-website-ha-tang]] (cache HTML) ↔ [[allegro-2026-micro-frontend-deploy-doc-lap]] (120 team, một trang) ↔ [[railway-2026-frontend-bo-nextjs]]; một máy làm hết: [[duckdb-2021-sort-ngoai]] → [[duckdb-2025-sort-lan-hai]]; agent ở production: [[anthropic-2025-multi-agent-research]] ↔ [[cloudflare-2026-workflows-v2]]; vector index trong DB: [[cockroach-2025-cspann-vector-index]]; SQLite trên object storage: [[flyio-2025-litestream-revamped]]

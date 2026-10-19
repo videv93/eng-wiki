@@ -2,12 +2,12 @@
 type: "company"
 name: "Anthropic"
 years: "2025–2026"
-sources: 2
+sources: 3
 ---
 # Anthropic
 
 ## Mạch tiến hoá
-Nguồn đầu tiên của Anthropic trong wiki là một postmortem về hạ tầng phục vụ model: tháng 8–9/2025, ba lỗi hạ tầng độc lập (định tuyến sai pool context, cấu hình sai trên TPU, lỗi compiler XLA bị một workaround cũ che) cùng làm giảm chất lượng câu trả lời; một thay đổi load balancing thường lệ khuếch đại lỗi định tuyến từ 0,8% lên 16% request. Theo Anthropic, phát hiện chậm vì eval không bắt được và triệu chứng khác nhau theo nền tảng [[anthropic-2025-postmortem-ba-su-co]]. Bài 2026 kể việc tách hạ tầng chạy agent dài hạn: từ một container chứa tất cả (pet) sang log phiên bền đứng ngoài, harness stateless và sandbox cấp khi cần [[anthropic-2026-managed-agents]].
+Nguồn đầu tiên của Anthropic trong wiki là một postmortem về hạ tầng phục vụ model: tháng 8–9/2025, ba lỗi hạ tầng độc lập (định tuyến sai pool context, cấu hình sai trên TPU, lỗi compiler XLA bị một workaround cũ che) cùng làm giảm chất lượng câu trả lời; một thay đổi load balancing thường lệ khuếch đại lỗi định tuyến từ 0,8% lên 16% request. Theo Anthropic, phát hiện chậm vì eval không bắt được và triệu chứng khác nhau theo nền tảng [[anthropic-2025-postmortem-ba-su-co]]. Bài 2026 kể việc tách hạ tầng chạy agent dài hạn: từ một container chứa tất cả (pet) sang log phiên bền đứng ngoài, harness stateless và sandbox cấp khi cần [[anthropic-2026-managed-agents]]. Tính năng Research (2025) chạy nhiều agent song song; phần vận hành gồm tiếp tục từ chỗ dừng khi lỗi và rainbow deploy cho tiến trình sống lâu [[anthropic-2025-multi-agent-research]].
 
 ## Timeline
 Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
@@ -15,6 +15,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 | Năm | Giai đoạn | Thay đổi | Nguồn |
 |---|---|---|---|
 | 2025 | 3. Quy mô lớn | Postmortem ba lỗi hạ tầng (8–9/2025): routing sticky sai pool, cấu hình TPU, lỗi XLA approximate top-k; thêm eval chất lượng liên tục trên production. | [[anthropic-2025-postmortem-ba-su-co]] |
+| 2025 | 3. Quy mô lớn | Research multi-agent: orchestrator-worker, subagent song song, tiếp tục sau lỗi, tracing production, rainbow deploy. | [[anthropic-2025-multi-agent-research]] |
 | 2026 | 3. Quy mô lớn | Managed Agents: tách session log, harness, sandbox khỏi một container; container và harness thành cattle, TTFT p50 −60%, p95 −90%. | [[anthropic-2026-managed-agents]] |
 
 ## Concept liên quan
@@ -23,3 +24,4 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[observability-va-monitoring]]
 - [[su-co-va-postmortem]]
 - [[tach-compute-va-storage]]
+- [[tracing-phan-tan]]

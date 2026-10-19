@@ -24,6 +24,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[deploy-va-release-an-toan]]
 - [[event-driven-va-message-queue]]
 - [[hot-partition-va-thundering-herd]]
+- [[kiem-thu-do-tin-cay]]
 - [[monolith-va-microservices]]
 - [[observability-va-monitoring]]
 - [[tu-dong-hoa-van-hanh]]

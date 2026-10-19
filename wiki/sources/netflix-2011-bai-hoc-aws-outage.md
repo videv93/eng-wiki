@@ -8,7 +8,7 @@ assessed_by: wiki   # sheet "Roadmap đọc" không có stage/difficulty
 roadmap: "3. Vận hành & độ tin cậy"
 url: "https://netflixtechblog.com/lessons-netflix-learned-from-the-aws-outage-deefe5fd0c04"
 tags: "Độ tin cậy, Multi-AZ, Chaos engineering"
-concepts: ["do-tin-cay-va-multi-region", "nen-tang-noi-bo-cho-service", "su-co-va-postmortem", "load-shedding-va-backpressure", "tu-dong-hoa-van-hanh"]
+concepts: ["do-tin-cay-va-multi-region", "nen-tang-noi-bo-cho-service", "su-co-va-postmortem", "load-shedding-va-backpressure", "tu-dong-hoa-van-hanh", "kiem-thu-do-tin-cay"]
 fulltext: true
 ---
 # Lessons Netflix Learned from the AWS Outage
@@ -54,3 +54,4 @@ Kết quả: dịch vụ chạy không cần can thiệp, chỉ có tỷ lệ l�
 - [[su-co-va-postmortem]]
 - [[load-shedding-va-backpressure]]
 - [[tu-dong-hoa-van-hanh]]
+- [[kiem-thu-do-tin-cay]]

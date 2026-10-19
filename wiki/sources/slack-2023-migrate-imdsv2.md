@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "4. Hành trình tiến hoá"
 url: "https://slack.engineering/our-journey-migrating-to-aws-imdsv2/"
 tags: "AWS, EC2, IMDSv2, Fleet migration, Terraform module, Service control policy, EventBridge, Auto-remediation, Allowlist"
-concepts: ["migration-khong-downtime", "tu-dong-hoa-van-hanh", "nen-tang-noi-bo-cho-service"]
+concepts: ["migration-khong-downtime", "tu-dong-hoa-van-hanh", "nen-tang-noi-bo-cho-service", "bao-mat-ha-tang-va-secret"]
 fulltext: true
 ---
 # Our Journey Migrating to AWS IMDSv2
@@ -40,5 +40,6 @@ fulltext: true
 - Biết chỗ thủng của cơ chế chặn (account gốc, service-linked role) và lấp bằng phát hiện + tự khắc phục ([[tu-dong-hoa-van-hanh]]).
 
 ## Liên quan
+- [[bao-mat-ha-tang-va-secret]]
 - Cùng công ty: [[slack-2016-php]] · [[slack-2018-workspace-preferences-eav]] · [[slack-2020-vitess]]
 - [[migration-khong-downtime]] · [[tu-dong-hoa-van-hanh]] · [[nen-tang-noi-bo-cho-service]]

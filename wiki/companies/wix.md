@@ -32,6 +32,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[event-driven-va-message-queue]]
 - [[giao-dich-phan-tan]]
 - [[hot-partition-va-thundering-herd]]
+- [[kien-truc-frontend]]
 - [[migration-khong-downtime]]
 - [[nen-tang-noi-bo-cho-service]]
 - [[scale-doc-truoc]]

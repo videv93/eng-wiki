@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "3. Vận hành & độ tin cậy"
 url: "https://netflixtechblog.com/active-active-for-multi-regional-resiliency-c47719f6685b"
 tags: "Active-active, Multi-region, Geo-DNS, Denominator, Zuul, Load shedding, Cassandra multi-region, EVCache, Cross-region invalidation, Mimir, Chaos Kong, Split-brain, Isthmus"
-concepts: ["do-tin-cay-va-multi-region", "cache-va-invalidation", "load-shedding-va-backpressure"]
+concepts: ["do-tin-cay-va-multi-region", "cache-va-invalidation", "load-shedding-va-backpressure", "kiem-thu-do-tin-cay"]
 fulltext: true
 ---
 # Active-Active for Multi-Regional Resiliency
@@ -46,6 +46,7 @@ fulltext: true
 - Chỉ tin được failover đã diễn tập ở production, kể cả kịch bản cắt mạng giữa region.
 
 ## Liên quan
+- [[kiem-thu-do-tin-cay]]
 - [[netflix-2011-bai-hoc-aws-outage]] → [[netflix-2012-su-co-dem-giang-sinh]] → bài này → [[netflix-2016-cloud-migration]]
 - [[netflix-2018-evcache-ram-sang-ssd]] (EVCache về sau)
 - [[do-tin-cay-va-multi-region]] · [[cache-va-invalidation]] · [[load-shedding-va-backpressure]]

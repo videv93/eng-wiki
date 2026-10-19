@@ -77,7 +77,8 @@
    "nen-tang-noi-bo-cho-service",
    "su-co-va-postmortem",
    "load-shedding-va-backpressure",
-   "tu-dong-hoa-van-hanh"
+   "tu-dong-hoa-van-hanh",
+   "kiem-thu-do-tin-cay"
   ],
   "grab-2024-migrate-streaming": [
    "migration-khong-downtime",
@@ -905,7 +906,8 @@
   ],
   "dream11-2021-scale-in-scale-out": [
    "chi-phi-ha-tang",
-   "tu-dong-hoa-van-hanh"
+   "tu-dong-hoa-van-hanh",
+   "kiem-thu-do-tin-cay"
   ],
   "achievers-2022-service-mesh-phan-1": [
    "nen-tang-noi-bo-cho-service",
@@ -1249,7 +1251,8 @@
   "slack-2023-migrate-imdsv2": [
    "migration-khong-downtime",
    "tu-dong-hoa-van-hanh",
-   "nen-tang-noi-bo-cho-service"
+   "nen-tang-noi-bo-cho-service",
+   "bao-mat-ha-tang-va-secret"
   ],
   "planetscale-2026-postgres-backups": [
    "failover-va-replica",
@@ -1993,7 +1996,8 @@
   "wix-2021-hieu-nang-website-ha-tang": [
    "cache-va-invalidation",
    "scale-doc-truoc",
-   "do-tin-cay-va-multi-region"
+   "do-tin-cay-va-multi-region",
+   "kien-truc-frontend"
   ],
   "loveholidays-2021-log-fastly-loki": [
    "observability-va-monitoring",
@@ -2059,7 +2063,8 @@
   ],
   "yelp-2026-webpack-sang-rspack": [
    "ci-va-build-quy-mo-lon",
-   "migration-khong-downtime"
+   "migration-khong-downtime",
+   "kien-truc-frontend"
   ],
   "soundcloud-2019-gradle-cache-miss-phan-2": [
    "ci-va-build-quy-mo-lon",
@@ -2124,7 +2129,8 @@
   "netflix-2013-active-active-multi-region": [
    "do-tin-cay-va-multi-region",
    "cache-va-invalidation",
-   "load-shedding-va-backpressure"
+   "load-shedding-va-backpressure",
+   "kiem-thu-do-tin-cay"
   ],
   "buildkite-2023-uuidv7": [
    "sinh-id-phan-tan",
@@ -2137,7 +2143,8 @@
   "whatsapp-2014-kien-truc-erlang": [
    "scale-doc-truoc",
    "doi-ngon-ngu-va-runtime",
-   "realtime-va-fan-out"
+   "realtime-va-fan-out",
+   "kiem-thu-do-tin-cay"
   ],
   "github-2024-merge-queue": [
    "ci-va-build-quy-mo-lon",
@@ -2145,6 +2152,79 @@
   ],
   "uber-2025-giam-chi-phi-ci": [
    "ci-va-build-quy-mo-lon"
+  ],
+  "rust-2025-crates-io-session-cookie": [
+   "bao-mat-ha-tang-va-secret",
+   "observability-va-monitoring"
+  ],
+  "duckdb-2021-sort-ngoai": [
+   "scale-doc-truoc"
+  ],
+  "tigerbeetle-2026-protocol-aware-dst": [
+   "kiem-thu-do-tin-cay",
+   "failover-va-replica"
+  ],
+  "duckdb-2025-sort-lan-hai": [
+   "scale-doc-truoc"
+  ],
+  "openai-2024-su-co-12-12": [
+   "su-co-va-postmortem",
+   "deploy-va-release-an-toan",
+   "hot-partition-va-thundering-herd",
+   "kiem-thu-do-tin-cay"
+  ],
+  "flyio-2024-macaroons": [
+   "bao-mat-ha-tang-va-secret",
+   "nen-tang-noi-bo-cho-service"
+  ],
+  "uber-2025-quan-ly-secret-multi-cloud": [
+   "bao-mat-ha-tang-va-secret",
+   "nen-tang-noi-bo-cho-service"
+  ],
+  "dropbox-2022-su-co-phishing": [
+   "bao-mat-ha-tang-va-secret",
+   "su-co-va-postmortem"
+  ],
+  "allegro-2026-micro-frontend-deploy-doc-lap": [
+   "kien-truc-frontend",
+   "deploy-va-release-an-toan"
+  ],
+  "anthropic-2025-multi-agent-research": [
+   "deploy-va-release-an-toan",
+   "tracing-phan-tan"
+  ],
+  "meta-2020-facebook-com-tech-stack": [
+   "kien-truc-frontend",
+   "batching-va-round-trip"
+  ],
+  "rust-2026-miri-cache-lo-secret": [
+   "bao-mat-ha-tang-va-secret",
+   "ci-va-build-quy-mo-lon"
+  ],
+  "stackoverflow-2021-su-co-bao-mat-2019": [
+   "bao-mat-ha-tang-va-secret",
+   "su-co-va-postmortem"
+  ],
+  "cockroach-2025-cspann-vector-index": [
+   "ha-tang-tim-kiem",
+   "hot-partition-va-thundering-herd"
+  ],
+  "cloudflare-2026-workflows-v2": [
+   "hot-partition-va-thundering-herd",
+   "batching-va-round-trip",
+   "migration-khong-downtime"
+  ],
+  "doordash-2022-fault-injection": [
+   "kiem-thu-do-tin-cay",
+   "monolith-va-microservices"
+  ],
+  "railway-2026-frontend-bo-nextjs": [
+   "kien-truc-frontend",
+   "migration-khong-downtime"
+  ],
+  "flyio-2025-litestream-revamped": [
+   "failover-va-replica",
+   "tach-compute-va-storage"
   ]
  },
  "url_slug": {
@@ -2620,7 +2700,6 @@
   "https://fly.io/blog/litestream-revamped/": "flyio-2025-litestream-revamped",
   "https://duckdb.org/2021/08/27/external-sorting.html": "duckdb-2021-sort-ngoai",
   "https://duckdb.org/2025/09/24/sorting-again.html": "duckdb-2025-sort-lan-hai",
-  "https://www.snowflake.com/en/blog/engineering/disaster-recovery-rpo-assurance/": "snowflake-2026-dr-rpo",
   "https://tigerbeetle.com/blog/2026-08-20-protocol-aware-dst": "tigerbeetle-2026-protocol-aware-dst",
   "https://status.openai.com/incidents/ctrsv3lwd797/write-up": "openai-2024-su-co-12-12"
  },
@@ -2677,6 +2756,7 @@
   "https://www.alibabacloud.com/blog/best-practices-for-o%26m-of-large-scale-microservice-applications-in-the-serverless-era_598137": "bài quảng bá sản phẩm SAE",
   "http://highscalability.com/blog/2014/5/12/4-architecture-issues-when-scaling-web-applications-bottlene.html": "lời khuyên chung về scale web app (guest post), không gắn hệ thống cụ thể",
   "https://www.scylladb.com/2026/04/21/interleaving-writes-in-seastar/": "sửa một giới hạn của output stream trong Seastar bằng invariant test và debug nhờ AI; lệch sang quy trình code",
-  "https://www.uber.com/blog/research/keeping-master-green-at-scale/": "trang chỉ có abstract của paper EuroSys 2019 (SubmitQueue); thay bằng bài blog uber-xxxx-giam-chi-phi-ci (Slashing CI Costs at Uber)"
+  "https://www.uber.com/blog/research/keeping-master-green-at-scale/": "trang chỉ có abstract của paper EuroSys 2019 (SubmitQueue); thay bằng bài blog uber-xxxx-giam-chi-phi-ci (Slashing CI Costs at Uber)",
+  "https://www.snowflake.com/en/blog/engineering/disaster-recovery-rpo-assurance/": "thông báo sản phẩm (Optimized Refresh, RPO Assurance: SLA, giá theo TB), không có chi tiết kiến trúc engine replication mới"
  }
 }

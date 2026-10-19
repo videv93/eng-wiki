@@ -5,6 +5,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - [[overview]]: lộ trình tổng
 
 ## Concepts
+- [[bao-mat-ha-tang-va-secret]]: Bảo mật hạ tầng và quản lý secret
 - [[batching-va-round-trip]]: Batching và khấu hao round-trip
 - [[cache-va-invalidation]]: Cache và invalidation
 - [[chi-phi-ha-tang]]: Chi phí hạ tầng và build vs buy
@@ -18,6 +19,8 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - [[giao-dich-phan-tan]]: Giao dịch phân tán và nhất quán xuyên service
 - [[ha-tang-tim-kiem]]: Hạ tầng tìm kiếm
 - [[hot-partition-va-thundering-herd]]: Hot partition và thundering herd
+- [[kiem-thu-do-tin-cay]]: Kiểm thử độ tin cậy (chaos, fault injection, mô phỏng tất định)
+- [[kien-truc-frontend]]: Kiến trúc frontend
 - [[load-shedding-va-backpressure]]: Load shedding, rate limit và backpressure
 - [[migration-khong-downtime]]: Migration không downtime
 - [[mo-hinh-to-chuc-sre]]: Mô hình tổ chức SRE
@@ -42,9 +45,9 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - [[airbnb]]: Airbnb (2017–2026, 7 nguồn)
 - [[algolia]]: Algolia (2015–2015, 1 nguồn)
 - [[alibaba]]: Alibaba (2018–2026, 9 nguồn)
-- [[allegro]]: Allegro (2015–2024, 6 nguồn)
+- [[allegro]]: Allegro (2015–2026, 7 nguồn)
 - [[amazon]]: Amazon (2014–2014, 1 nguồn)
-- [[anthropic]]: Anthropic (2025–2026, 2 nguồn)
+- [[anthropic]]: Anthropic (2025–2026, 3 nguồn)
 - [[asos]]: ASOS (2021–2021, 2 nguồn)
 - [[atlassian]]: Atlassian (2019–2026, 5 nguồn)
 - [[booking]]: Booking.com (2014–2019, 7 nguồn)
@@ -54,17 +57,18 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - [[capitalone]]: CapitalOne (2017–2021, 3 nguồn)
 - [[clearstreet]]: Clear Street (2020–2020, 1 nguồn)
 - [[clickhouse]]: ClickHouse (2023–2026, 9 nguồn)
-- [[cloudflare]]: Cloudflare (2024–2026, 6 nguồn)
-- [[cockroach-labs]]: Cockroach Labs (2026–2026, 1 nguồn)
+- [[cloudflare]]: Cloudflare (2024–2026, 7 nguồn)
+- [[cockroach-labs]]: Cockroach Labs (2025–2026, 2 nguồn)
 - [[coinbase]]: Coinbase (2026–2026, 3 nguồn)
 - [[dagger]]: Dagger (2024–2024, 1 nguồn)
 - [[deno]]: Deno (2023–2024, 4 nguồn)
 - [[discord]]: Discord (2017–2026, 7 nguồn)
 - [[disney-hotstar]]: Disney Hotstar (2018–2020, 5 nguồn)
+- [[doordash]]: DoorDash (2022–2022, 1 nguồn)
 - [[doximity]]: Doximity (2022–2026, 3 nguồn)
 - [[dream11]]: Dream11 (2019–2022, 4 nguồn)
-- [[dropbox]]: Dropbox (2016–2023, 6 nguồn)
-- [[duckdb]]: DuckDB Labs (2026–2026, 4 nguồn)
+- [[dropbox]]: Dropbox (2016–2023, 7 nguồn)
+- [[duckdb]]: DuckDB Labs (2021–2026, 6 nguồn)
 - [[ebay]]: eBay (2019–2026, 6 nguồn)
 - [[eleme]]: Ele.me (2020–2020, 6 nguồn)
 - [[etcd]]: etcd (2017–2025, 3 nguồn)
@@ -72,7 +76,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - [[expedia]]: Expedia (2016–2020, 3 nguồn)
 - [[fastly]]: Fastly (2026–2026, 1 nguồn)
 - [[figma]]: Figma (2017–2024, 4 nguồn)
-- [[flyio]]: Fly.io (2020–2024, 5 nguồn)
+- [[flyio]]: Fly.io (2020–2025, 7 nguồn)
 - [[github]]: GitHub (2021–2026, 7 nguồn)
 - [[gitlab]]: GitLab (2017–2020, 7 nguồn)
 - [[gocardless]]: GoCardless (2015–2020, 5 nguồn)
@@ -93,7 +97,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - [[memgraph]]: Memgraph (2026–2026, 2 nguồn)
 - [[memsql]]: MemSQL (SingleStore) (2012–2012, 1 nguồn)
 - [[mercari]]: Mercari (2019–2026, 7 nguồn)
-- [[meta]]: Meta (2013–2026, 8 nguồn)
+- [[meta]]: Meta (2013–2026, 9 nguồn)
 - [[miro]]: Miro (2020–2020, 1 nguồn)
 - [[monzo]]: Monzo (2019–2024, 7 nguồn)
 - [[mozilla]]: Mozilla (2019–2022, 3 nguồn)
@@ -102,20 +106,20 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - [[notion]]: Notion (2021–2026, 7 nguồn)
 - [[nubank]]: Nubank (2019–2019, 1 nguồn)
 - [[onehouse]]: Onehouse (2024–2024, 1 nguồn)
-- [[openai]]: OpenAI (2018–2023, 3 nguồn)
+- [[openai]]: OpenAI (2018–2024, 4 nguồn)
 - [[paypal]]: PayPal (2021–2021, 1 nguồn)
 - [[pinterest]]: Pinterest (2013–2021, 7 nguồn)
 - [[planetscale]]: PlanetScale (2025–2026, 7 nguồn)
 - [[postman]]: Postman (2020–2020, 1 nguồn)
 - [[prometheus]]: Prometheus (2019–2026, 3 nguồn)
 - [[quora]]: Quora (2013–2021, 4 nguồn)
-- [[railway]]: Railway (2022–2026, 5 nguồn)
+- [[railway]]: Railway (2022–2026, 6 nguồn)
 - [[reddit]]: Reddit (2020–2020, 1 nguồn)
 - [[redis]]: Redis (2026–2026, 1 nguồn)
 - [[redpanda]]: Redpanda (2023–2026, 4 nguồn)
 - [[render]]: Render (2024–2026, 5 nguồn)
 - [[riot-games]]: Riot Games (2015–2021, 3 nguồn)
-- [[rust]]: Rust (2020–2020, 1 nguồn)
+- [[rust]]: Rust (2020–2026, 3 nguồn)
 - [[salesforce]]: Salesforce (2017–2026, 4 nguồn)
 - [[scylladb]]: ScyllaDB (2026–2026, 7 nguồn)
 - [[segment]]: Segment (2017–2018, 4 nguồn)
@@ -125,16 +129,16 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - [[snowflake]]: Snowflake (2026–2026, 2 nguồn)
 - [[soundcloud]]: SoundCloud (2014–2021, 9 nguồn)
 - [[spotify]]: Spotify (2021–2026, 6 nguồn)
-- [[stack-overflow]]: Stack Overflow (2009–2026, 5 nguồn)
+- [[stack-overflow]]: Stack Overflow (2009–2026, 6 nguồn)
 - [[stripe]]: Stripe (2019–2026, 6 nguồn)
-- [[tigerbeetle]]: TigerBeetle (2024–2026, 2 nguồn)
+- [[tigerbeetle]]: TigerBeetle (2024–2026, 3 nguồn)
 - [[tigerdata]]: Tiger Data (2026–2026, 3 nguồn)
 - [[tinder]]: Tinder (2019–2022, 6 nguồn)
 - [[triggerdev]]: Trigger.dev (2024–2026, 6 nguồn)
 - [[trivago]]: trivago (2018–2026, 5 nguồn)
 - [[twilio]]: Twilio (2011–2017, 3 nguồn)
 - [[twitter]]: Twitter (2010–2023, 9 nguồn)
-- [[uber]]: Uber (2015–2026, 12 nguồn)
+- [[uber]]: Uber (2015–2026, 13 nguồn)
 - [[upstash]]: Upstash (2026–2026, 4 nguồn)
 - [[vitess]]: Vitess (PlanetScale/CNCF) (2015–2026, 5 nguồn)
 - [[walmart]]: Walmart (2017–2019, 4 nguồn)
@@ -317,6 +321,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2020 · [[hotstar-2020-gocd-tren-kubernetes]]: GoCD on Kubernetes
 - 2020 · [[instacart-2020-logical-replica-tu-snapshot]]: Creating a Logical Replica from a Snapshot in RDS Postgres
 - 2020 · [[medium-2020-email-digest]]: Scaling Email Infrastructure for Medium Digest
+- 2020 · [[meta-2020-facebook-com-tech-stack]]: Rebuilding our tech stack for the new Facebook.com
 - 2020 · [[miro-2020-prometheus-ha]]: Prometheus High Availability and Fault Tolerance Strategy, Long Term Storage with VictoriaMetrics
 - 2020 · [[monzo-2020-autoscaling]]: Autoscaling Monzo: How we optimise our platform to be just the right size
 - 2020 · [[netflix-2020-centralized-sre]]: Keeping Customers Streaming — The Centralized Site Reliability Practice at Netflix
@@ -340,6 +345,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2021 · [[dream11-2021-graphql-at-scale]]: Lessons learned from running GraphQL at scale
 - 2021 · [[dream11-2021-scale-in-scale-out]]: To Scale In Or Scale Out? Here's How We Scale at Dream11
 - 2021 · [[dropbox-2021-incident-management]]: Lessons learned in incident management
+- 2021 · [[duckdb-2021-sort-ngoai]]: Fastest Table Sort in the West – Redesigning DuckDB's Sort
 - 2021 · [[github-2021-cai-thien-deploy]]: Improving how we deploy GitHub
 - 2021 · [[github-2021-partitioning-mysql]]: Partitioning GitHub's relational databases to handle scale
 - 2021 · [[goldmansachs-2021-multi-region-rds-aurora]]: Building Multi-Region Resiliency with Amazon RDS and Amazon Aurora
@@ -363,6 +369,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2021 · [[soundcloud-2021-value-added-services]]: Service Architecture at SoundCloud — Part 2: Value-Added Services
 - 2021 · [[spotify-2021-kubernetes-cho-developer]]: Designing a Better Kubernetes Experience for Developers
 - 2021 · [[stackoverflow-2021-ci-cd]]: Fulfilling the promise of CI/CD
+- 2021 · [[stackoverflow-2021-su-co-bao-mat-2019]]: A deeper dive into our May 2019 security incident
 - 2021 · [[trivago-2021-postmortem-xoa-user-github]]: Postmortem: Removing all users from github.com/trivago
 - 2021 · [[wix-2021-3-cach-migrate-db]]: Wix Inbox Journey: 3 Approaches for Zero Downtime Database Migration
 - 2021 · [[wix-2021-hieu-nang-website-ha-tang]]: How We Improved Website Performance by Evolving Our Infrastructure
@@ -378,10 +385,12 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2022 · [[bytedance-2022-cloudwego-middleware]]: An Article to Learn About ByteDance Microservices Middleware CloudWeGo
 - 2022 · [[bytedance-2022-hertz-http-framework]]: Hertz, an Ultra Large Scale Enterprise-Level Microservice HTTP Framework, is Now Officially Open Source
 - 2022 · [[bytedance-2022-kitex-thong-nhat-open-source]]: Kitex: Unifying Open Source Practice for a High-Performance RPC Framework
+- 2022 · [[doordash-2022-fault-injection]]: Using Fault Injection Testing to Improve DoorDash Reliability
 - 2022 · [[doximity-2022-ruby-kafka]]: Taking our Ruby & Kafka stack to the next level
 - 2022 · [[dream11-2022-oneclick-blue-green]]: Deployment At Scale: Dream11's In-House Blue-Green Deployment Platform "OneClick"
 - 2022 · [[dropbox-2022-magic-pocket-bo-ssd-cache]]: Increasing Magic Pocket write throughput by removing our SSD cache disks
 - 2022 · [[dropbox-2022-phan-cung-the-he-6]]: A look inside our sixth generation of server hardware
+- 2022 · [[dropbox-2022-su-co-phishing]]: How we handled a recent phishing incident that targeted Dropbox
 - 2022 · [[ebay-2022-library-releases]]: A Lightweight Distributed Architecture to Handle Thousands of Library Releases at eBay
 - 2022 · [[flyio-2022-fly-postgres]]: How We Built Fly Postgres
 - 2022 · [[gojek-2022-geo-search-10x]]: Scaling Our Geo-Search Service For 10x Load
@@ -457,6 +466,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2024 · [[deno-2024-nen-tang-multi-tenant]]: How we built a secure, performant, multi-tenant cloud platform to run untrusted code
 - 2024 · [[etsy-2024-du-bao-chi-phi-cloud]]: Enhancing Cloud Usage Forecasting, Monitoring & Optimizing
 - 2024 · [[figma-2024-horizontal-sharding]]: How Figma's databases team lived to tell the scale
+- 2024 · [[flyio-2024-macaroons]]: Macaroons Escalated Quickly
 - 2024 · [[flyio-2024-tigris-object-storage]]: Globally Distributed Object Storage with Tigris
 - 2024 · [[github-2024-data-residency]]: GitHub Enterprise Cloud with data residency: How we built the next evolution of GitHub Enterprise using GitHub
 - 2024 · [[github-2024-merge-queue]]: How GitHub uses merge queue to ship hundreds of changes every day
@@ -468,6 +478,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2024 · [[neon-2024-database-per-user]]: Database-per-User Architecture With Isolated Application Environments
 - 2024 · [[notion-2024-lich-su-data-catalog]]: A brief history of Notion's data catalog
 - 2024 · [[onehouse-2024-ha-tang-du-lieu-uber]]: Diving into Uber's cutting-edge data infrastructure
+- 2024 · [[openai-2024-su-co-12-12]]: API, ChatGPT & Sora Facing Issues (incident write-up)
 - 2024 · [[render-2024-ha-postgresql]]: Announcing High Availability for Render PostgreSQL
 - 2024 · [[render-2024-postgres-query-don-gian]]: PostgreSQL Stories: A simple query with a big problem
 - 2024 · [[render-2024-postgres-stats]]: PostgreSQL Stories: From slow query to fast, via stats
@@ -481,14 +492,18 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2024 · [[zig-2024-aws-sang-tu-host]]: Migrating from AWS to Self-Hosting
 - 2025 · [[airbnb-2025-du-lieu-da-san-pham]]: Scaling beyond one: How Airbnb evolved its data architecture for a multi-product world
 - 2025 · [[alibaba-2025-polardb-smooth-switchover]]: Technical Secrets of PolarDB: High Availability - Smooth Switchover
+- 2025 · [[anthropic-2025-multi-agent-research]]: How we built our multi-agent research system
 - 2025 · [[anthropic-2025-postmortem-ba-su-co]]: A postmortem of three recent issues
 - 2025 · [[clickhouse-2025-cdc-timescale]]: TimescaleDB to ClickHouse replication: Use cases, features, and how we built it
 - 2025 · [[clickhouse-2025-kubenetmon]]: Open sourcing kubenetmon: how we monitor data transfer in ClickHouse Cloud
 - 2025 · [[clickhouse-2025-observability-100pb]]: Scaling our Observability platform beyond 100 Petabytes by embracing wide events and replacing OTel
 - 2025 · [[cloudflare-2025-outage-dashboard-api]]: A deep dive into Cloudflare's September 12, 2025 dashboard and API outage
 - 2025 · [[cloudflare-2025-workers-kv-thiet-ke-lai]]: Redesigning Workers KV for increased availability and faster performance
+- 2025 · [[cockroach-2025-cspann-vector-index]]: Real-Time Indexing for Billions of Vectors: How we built fast, fresh vector indexing at scale in CockroachDB
 - 2025 · [[doximity-2025-deploy-data-pipeline]]: A Smarter Way to Deploy Data Pipelines
+- 2025 · [[duckdb-2025-sort-lan-hai]]: Redesigning DuckDB's Sort, Again
 - 2025 · [[etcd-2025-loi-nang-cap-3-5-len-3-6]]: Follow Up - Preventing Upgrade Failures from etcd v3.5 to v3.6
+- 2025 · [[flyio-2025-litestream-revamped]]: Litestream Revamped: SQLite Replication
 - 2025 · [[grab-2025-counter-service-rust]]: Counter Service: How we rewrote it in Rust
 - 2025 · [[grab-2025-data-mesh-signals-marketplace]]: Data Mesh at Grab Part I: Building trust through certification
 - 2025 · [[mercari-2025-bat-goi-tin-kubernetes]]: Capturing Network Packets in Kubernetes
@@ -502,6 +517,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2025 · [[railway-2025-railpack-bo-nix]]: Why We're Moving on From Nix (Introducing Railpack)
 - 2025 · [[redpanda-2025-su-co-gcp]]: Behind the scenes: Redpanda Cloud's response to the GCP outage
 - 2025 · [[render-2025-song-sot-su-co-aws]]: How Render Services Stayed Up During the AWS October Outage
+- 2025 · [[rust-2025-crates-io-session-cookie]]: crates.io security incident: improperly stored session cookies
 - 2025 · [[slack-2025-chef-an-toan]]: Advancing Our Chef Infrastructure: Safety Without Disruption
 - 2025 · [[stripe-2025-realtime-analytics-billing]]: How we built it: Real-time analytics for Stripe Billing
 - 2025 · [[triggerdev-2025-realtime-20000-update]]: How we built a real-time service that handles 20,000 updates per second
@@ -509,6 +525,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2025 · [[uber-2025-arm-multi-architecture]]: Adopting Arm at Scale: Transitioning to a Multi-Architecture Environment
 - 2025 · [[uber-2025-compute-len-kubernetes]]: Migrating Large-Scale Interactive Compute Workloads to Kubernetes Without Disruption
 - 2025 · [[uber-2025-giam-chi-phi-ci]]: Slashing CI Costs at Uber
+- 2025 · [[uber-2025-quan-ly-secret-multi-cloud]]: Building Uber's Multi-Cloud Secrets Management Platform to Enhance Security
 - 2025 · [[warpstream-2025-chiu-su-co-region]]: No record left behind: How WarpStream can withstand cloud provider regional outages
 - 2025 · [[warpstream-2025-grafana-labs-kien-truc]]: How WarpStream Powers Grafana Labs' Redesigned Architecture
 - 2025 · [[warpstream-2025-robinhood-logging]]: Robinhood Swaps Kafka for WarpStream to Tame Logging Workloads and Costs
@@ -523,6 +540,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2026 · [[alibaba-2026-kafka-sang-iceberg]]: Real-Time Data Lake Ingestion Is Saying Goodbye to ETL: Architectural Subtraction from Kafka to Iceberg
 - 2026 · [[alibaba-2026-polardb-x-ha]]: Disaster Recovery for Databases: High-availability Architecture of PolarDB-X
 - 2026 · [[alibaba-2026-rocketmq-ha]]: RocketMQ High-Availability Paper Admitted to ACM FSE: Replication-Free Failover
+- 2026 · [[allegro-2026-micro-frontend-deploy-doc-lap]]: How we achieved independent deployments in a micro-frontend architecture
 - 2026 · [[anthropic-2026-managed-agents]]: Scaling Managed Agents: Decoupling the brain from the hands
 - 2026 · [[atlassian-2026-events-rail-webhook]]: The Events Rail: Inside Atlassian's Webhook Delivery Platform
 - 2026 · [[atlassian-2026-opensearch-aosc]]: Online index migration and shard-scaling in OpenSearch with AOSC
@@ -535,6 +553,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2026 · [[cloudflare-2026-500-tbps-16-nam]]: 500 Tbps of capacity: 16 years of scaling our global network
 - 2026 · [[cloudflare-2026-dnssec-de-tld]]: When DNSSEC goes wrong: how we responded to the .de TLD outage
 - 2026 · [[cloudflare-2026-scaling-security-scans]]: Scaling Security Insights: how we achieved a 10x increase in global scanning capacity
+- 2026 · [[cloudflare-2026-workflows-v2]]: Rearchitecting the Workflows control plane for the agentic era
 - 2026 · [[cockroach-2026-pebble-value-separation]]: Value Separation in Pebble: Storage Engine Optimization
 - 2026 · [[coinbase-2026-postmortem-thang-5]]: A postmortem of our May 7, 2026 outage
 - 2026 · [[coinbase-2026-postmortem-thang-7]]: A postmortem of our July 14, 2026 incident
@@ -580,12 +599,14 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2026 · [[planetscale-2026-traffic-control]]: Behind the scenes: How Database Traffic Control works
 - 2026 · [[prometheus-2026-composite-samples]]: Modernizing Prometheus: Native Storage for Composite Types
 - 2026 · [[prometheus-2026-uncached-io]]: Uncached I/O in Prometheus
+- 2026 · [[railway-2026-frontend-bo-nextjs]]: Moving Railway's Frontend Off Next.js
 - 2026 · [[railway-2026-su-co-cache-du-lieu-user]]: Incident Report: March 30th, 2026 — Authenticated user data cached
 - 2026 · [[railway-2026-su-co-us-east]]: Incident Report: July 2, 2026 — US East Services Outage
 - 2026 · [[redis-2026-atomic-slot-migration]]: Atomic slot migration with Redis 8.4
 - 2026 · [[redpanda-2026-shadow-linking]]: Me and my shadow (link!): Disaster recovery replication made easy
 - 2026 · [[redpanda-2026-stretch-cluster]]: Multi-region high availability for Kafka workloads with a single Stretch Cluster
 - 2026 · [[render-2026-workflows-data-pipeline]]: How Render Workflows powers our internal data pipeline
+- 2026 · [[rust-2026-miri-cache-lo-secret]]: GitHub Actions leaking secrets when Miri output is cached
 - 2026 · [[salesforce-2026-load-shedding-tier-0]]: How Intelligent Load Shedding Prevents Cascading Failures in Tier-0 Systems
 - 2026 · [[salesforce-2026-toi-uu-spark-8-trieu-job]]: Apache Spark Resource Optimization: Lessons From Eight Million Jobs a Day
 - 2026 · [[scylladb-2026-async-ffi-rust-csharp]]: A Self-Baked Async FFI Framework for Rust <-> C# Interop
@@ -606,6 +627,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2026 · [[stripe-2026-selective-test-execution]]: Selective Test Execution at Stripe: Fast CI for a 50M-line Ruby monorepo
 - 2026 · [[stripe-2026-stripe-credits]]: How we built Stripe Credits: A programmable, auditable way to pay your Stripe fees
 - 2026 · [[stripe-2026-tu-sua-fleet-database]]: How Stripe uses graph search and state machines to auto-remediate a global database fleet
+- 2026 · [[tigerbeetle-2026-protocol-aware-dst]]: Protocol-Aware Deterministic Simulation Testing
 - 2026 · [[tigerbeetle-2026-trillion-transactions]]: A Trillion Transactions
 - 2026 · [[tigerdata-2026-chi-phi-mot-insert]]: The Real Cost of a Single Insert in Postgres
 - 2026 · [[tigerdata-2026-composite-index-chi-phi-ghi]]: Knowing When Your Composite Index Earns Its Write Cost

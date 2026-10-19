@@ -1,7 +1,7 @@
 ---
 type: concept
 name: Batching và khấu hao round-trip
-sources: [booking-2015-slave-group-commit, yahoo-2015-streaming-benchmark, deno-2023-deno-kv-internals, tigerbeetle-2024-transaction-processing, warpstream-2025-robinhood-logging, warpstream-2026-delayed-sequencing, alibaba-2026-kafka-sang-iceberg, scylladb-2026-storage-io-pitfalls, cloudflare-2026-scaling-security-scans, memsql-2012-kien-truc, duckdb-2026-ducklake-data-inlining, ebay-2019-cal-logging-tap-trung, clickhouse-2025-kubenetmon, warpstream-2024-billing-theo-usage, asos-2021-aks-hieu-nang-phan-2, memgraph-2026-telemetry-stack, upstash-2026-redis-search]
+sources: [booking-2015-slave-group-commit, yahoo-2015-streaming-benchmark, deno-2023-deno-kv-internals, tigerbeetle-2024-transaction-processing, warpstream-2025-robinhood-logging, warpstream-2026-delayed-sequencing, alibaba-2026-kafka-sang-iceberg, scylladb-2026-storage-io-pitfalls, cloudflare-2026-scaling-security-scans, memsql-2012-kien-truc, duckdb-2026-ducklake-data-inlining, ebay-2019-cal-logging-tap-trung, clickhouse-2025-kubenetmon, warpstream-2024-billing-theo-usage, asos-2021-aks-hieu-nang-phan-2, memgraph-2026-telemetry-stack, upstash-2026-redis-search, cloudflare-2026-workflows-v2, meta-2020-facebook-com-tech-stack]
 ---
 # Batching và khấu hao round-trip
 
@@ -20,6 +20,7 @@ Cái giá của gom lô luôn là **latency** (chờ cho đủ lô), **lượng 
 - **2015 · Booking.com:** intermediate master ở DC xa nằm trên đĩa dùng chung nên phải bật `sync_binlog = 1`; slave đơn luồng mỗi transaction hai lần sync khoảng 1 ms, trần khoảng 500–1000 transaction/giây. **Slave group commit** của MariaDB 10.0 (chờ tối đa 40 ms, nhóm tối đa 15) chia chi phí sync cho cả nhóm: tắt write cache mà vẫn theo kịp master, tắt group commit thì tụt lại. Gặp phụ thuộc giữa transaction thì pipeline đứng tới hết thời gian chờ (sửa ở 10.0.18 bằng cách thả sớm). [[booking-2015-slave-group-commit]]
 - **2015 · Yahoo:** benchmark Storm, Flink, Spark Streaming: micro-batch của Spark cho latency bậc thang, độ dài batch là nút chỉnh trực tiếp giữa latency và thông lượng, tìm giá trị tốt tốn nhiều lượt đo 30 phút; Storm và Flink xử lý từng event, latency gần tuyến tính. [[yahoo-2015-streaming-benchmark]]
 - **2019 · eBay:** CAL Ingress gom các gói đọc nhỏ tới 160 KB rồi mới nén (số lần nén còn 1/10), ghi xuống Filer chậm theo lô qua ring buffer. [[ebay-2019-cal-logging-tap-trung]]
+- **2020 · Facebook (Meta):** frontend mới cắt round-trip nối tiếp: server bắt đầu chuẩn bị dữ liệu ngay khi nhận request (Relay biết tĩnh trang cần gì), `@stream` gửi từng bài feed trong một query, `@defer` cho phần chậm, prefetch code và dữ liệu trước khi bấm link, tải code và dữ liệu song song. [[meta-2020-facebook-com-tech-stack]]
 - **2021 · ASOS:** trên AKS, mỗi kết nối ra ngoài trả DNS (10 lần resolve vì `ndots: 5`), NAT và handshake; bật **keep-alive** để dùng lại kết nối giảm latency một nửa và bớt cổng SNAT. [[asos-2021-aks-hieu-nang-phan-2]]
 - **2023 · Deno:** Deno KV dùng **giao dịch không tương tác**: điều kiện, lệnh ghi và mutation gói thành một "túi", xong trong 1–2 round-trip thay vì nhiều lượt; evaluator xử lý theo lô và writer ghi FoundationDB theo lô. Theo Deno, giao dịch tương tác qua khoảng cách địa lý làm latency cộng dồn. [[deno-2023-deno-kv-internals]]
 - **2024 · TigerBeetle:** theo TigerBeetle, payments switch trên database đa dụng tốn 10–20 câu SQL mỗi giao dịch trong lúc giữ row lock, và vài tài khoản nội bộ nóng tuần tự hoá cả hệ; thêm phần cứng không tăng thông lượng. Thiết kế lại: debit/credit 128 byte là primitive, một request 1 MiB chở tới 8000 giao dịch, một round-trip, không row lock. [[tigerbeetle-2024-transaction-processing]]
@@ -34,6 +35,7 @@ Cái giá của gom lô luôn là **latency** (chờ cho đủ lô), **lượng 
 - **2026 · DuckDB Labs:** "small files problem" của data lake khi streaming: mỗi lần chèn nhỏ vào Iceberg là một file Parquet cộng vài file metadata trên object storage. DuckLake **inline** thay đổi dưới 10 dòng vào database catalog rồi flush thành một file Parquet khi checkpoint; theo benchmark của họ, chèn nhanh hơn 5,2 lần, aggregation 926 lần vì không phải mở 30.000 file. Gom lô ở phía server giữ được ACID, khác với đệm ở client. [[duckdb-2026-ducklake-data-inlining]]
 - **2026 · Memgraph:** hàng trăm nghìn request telemetry nhỏ mỗi ngày gom thành file Parquet theo ngày trước khi nạp vào ClickHouse, để bỏ vấn đề file nhỏ. [[memgraph-2026-telemetry-stack]]
 - **2026 · Upstash:** mỗi index giữ một segment mở, append tài liệu tới khi đủ kích thước, commit theo thời gian hoặc theo yêu cầu; queue trên đĩa chỉ được cắt tới sequence đã commit. [[upstash-2026-redis-search]]
+- **2026 · Cloudflare:** mỗi SousChef chỉ nói chuyện với Account **mỗi giây một lần**, gom mọi yêu cầu slot vào một lời gọi RPC, nên tốc độ tạo instance không đè được thành phần trung tâm. [[cloudflare-2026-workflows-v2]]
 
 ## Các lựa chọn và đánh đổi
 | Câu hỏi | Lựa chọn | Ví dụ | Đánh đổi |

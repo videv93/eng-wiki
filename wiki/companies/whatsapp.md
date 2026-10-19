@@ -21,5 +21,6 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 
 ## Concept liên quan
 - [[doi-ngon-ngu-va-runtime]]
+- [[kiem-thu-do-tin-cay]]
 - [[realtime-va-fan-out]]
 - [[scale-doc-truoc]]
