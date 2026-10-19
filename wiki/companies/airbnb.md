@@ -23,6 +23,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 ## Concept liên quan
 - [[cache-va-invalidation]]
 - [[chon-database-theo-workload]]
+- [[ci-va-build-quy-mo-lon]]
 - [[deploy-va-release-an-toan]]
 - [[do-tin-cay-va-multi-region]]
 - [[hot-partition-va-thundering-herd]]

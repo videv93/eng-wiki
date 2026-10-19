@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "2. Lõi dữ liệu & mở rộng"
 url: "https://engineering.mercari.com/en/blog/entry/20260927-a-kubernetes-resource-that-doesnt-exist-caching-ci-images-on-ephemeral-runners/"
 tags: "GitHub Actions Runner Controller, Ephemeral runner, Docker-in-Docker, Kubernetes mode, Image cache, OutOfPods, nodeName, Device plugin, Extended resource, Cluster autoscaler, GKE"
-concepts: ["nen-tang-noi-bo-cho-service", "cache-va-invalidation", "tu-dong-hoa-van-hanh"]
+concepts: ["nen-tang-noi-bo-cho-service", "cache-va-invalidation", "tu-dong-hoa-van-hanh", "ci-va-build-quy-mo-lon"]
 fulltext: true
 ---
 # A Kubernetes Resource That Doesn't Exist: Caching CI Images on Ephemeral Runners
@@ -48,5 +48,6 @@ fulltext: true
 - Giữ đường lui một dòng cấu hình khi đổi hạ tầng CI.
 
 ## Liên quan
+- [[ci-va-build-quy-mo-lon]]
 - [[mercari-2022-embedded-sre]] · [[hotstar-2020-gocd-tren-kubernetes]] · [[kubernetes-2026-controller-runtime-cache]] · [[expedia-2020-hpa]]
 - [[nen-tang-noi-bo-cho-service]] · [[cache-va-invalidation]] · [[tu-dong-hoa-van-hanh]]

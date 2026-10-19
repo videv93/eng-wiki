@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "3. Vận hành & độ tin cậy"
 url: "https://blog.hotstar.com/gocd-on-kubernetes-a4d90212d5f4"
 tags: "CI/CD, GoCD, Jenkins, Kubernetes, Elastic agents, Vault, Pipeline as code, sops, Helm, Prometheus exporter, Backup"
-concepts: ["deploy-va-release-an-toan", "nen-tang-noi-bo-cho-service"]
+concepts: ["deploy-va-release-an-toan", "nen-tang-noi-bo-cho-service", "ci-va-build-quy-mo-lon"]
 fulltext: true
 ---
 # GoCD on Kubernetes
@@ -38,5 +38,6 @@ fulltext: true
 - Kiểm tra cấu hình pipeline trước khi merge: một file sai có thể chặn cả hàng đợi thay đổi.
 
 ## Liên quan
+- [[ci-va-build-quy-mo-lon]]
 - [[hotstar-2020-ec2-sang-container]] · [[hotstar-2019-traffic-song-than]] · [[gitlab-2019-hanh-trinh-cicd-kubernetes]] · [[riotgames-2021-runeterra-cicd]]
 - [[deploy-va-release-an-toan]] · [[nen-tang-noi-bo-cho-service]]

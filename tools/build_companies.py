@@ -979,6 +979,35 @@ for k, add, story in [
 ]:
     name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
 
+# Đợt 25 (2026-10-19)
+C["duckdb"] = (C["duckdb"][0],
+  "DuckDB Labs có ba nguồn trong wiki, đều năm 2026 và đều là nhà cung cấp viết về format lakehouse. Lập luận chung: metadata của lake nên nằm trong một database (catalog) thay vì rải thành file trên object storage. Data inlining ghi thay đổi nhỏ (dưới 10 dòng) thẳng vào catalog rồi flush thành một file khi checkpoint; theo benchmark của họ, streaming vào lake nhanh hơn Iceberg hai bậc [[duckdb-2026-ducklake-data-inlining]]. DuckLake 1.0 (4/2026), một năm sau manifesto, cam kết tương thích ngược; 68 trên 108 PR để lên 1.0 là sửa tính đúng dưới ghi đồng thời và các đường dọn dẹp [[duckdb-2026-ducklake-1-0]]. Một bài giải phẫu bảng Iceberg cho thấy phía bên kia: mọi file bất biến, catalog chỉ giữ con trỏ, mỗi commit thêm manifest nên ghi nhỏ nhiều làm chậm đọc [[duckdb-2026-ben-trong-bang-iceberg]].",
+  C["duckdb"][2] + [(2026, "3. Quy mô lớn", "DuckLake 1.0: spec ổn định, inlining mặc định cho cả delete/update, sorted tables, bucket partitioning; 68/108 PR là sửa tính đúng.", "duckdb-2026-ducklake-1-0"),
+                    (2026, "3. Quy mô lớn", "Giải phẫu bảng Iceberg: catalog giữ con trỏ, metadata → manifest list → manifest → Parquet và file xoá; commit là dời con trỏ có điều kiện.", "duckdb-2026-ben-trong-bang-iceberg")])
+for k, add, story in [
+ ("clickhouse", [(2022, "2. Tăng trưởng", "DWH nội bộ: batch theo giờ qua S3, không CDC, ReplacingMergeTree + insert_quorum=3, một DAG chính; khoảng 40.000 query/ngày, 13 TB nén (2023).", "clickhouse-2023-internal-data-warehouse"),
+                 (2024, "2. Tăng trưởng", "DWH một năm sau: 19 nguồn, 470 TB nén; dbt, tách DAG lớn thành 9 tiến trình; thêm dữ liệu gần thời gian thực; định tách compute theo workload.", "clickhouse-2024-data-warehouse-mot-nam-sau"),
+                 (2025, "3. Quy mô lớn", "kubenetmon: đo lưu lượng từng kết nối bằng conntrack, gắn nhãn Kubernetes ở server không trạng thái, SummingMergeTree; tìm ra egress và cross-AZ đắt.", "clickhouse-2025-kubenetmon"),
+                 (2026, "3. Quy mô lớn", "ClickStack: benchmark cố định rồi đổi primary key (bucket 5 phút), text index thay bloom filter, index cho Map, rollup autocomplete; query nhanh hơn 5 lần.", "clickhouse-2026-clickstack-nhanh-5-lan")],
+  " Về hệ nội bộ, DWH của chính ClickHouse bắt đầu năm 2022 bằng batch theo giờ, ghi idempotent và insert đủ quorum [[clickhouse-2023-internal-data-warehouse]]; một năm sau nó lên 470 TB nén, thêm dbt, tách DAG khổng lồ và dữ liệu gần thời gian thực [[clickhouse-2024-data-warehouse-mot-nam-sau]]. Năm 2025 họ tự viết kubenetmon để đo chi phí mạng theo workload vì không công cụ nào có cả số byte lẫn ngữ cảnh [[clickhouse-2025-kubenetmon]]. Năm 2026, schema log/trace thừa hưởng từ OpenTelemetry của ClickStack được làm lại theo benchmark lặp lại được [[clickhouse-2026-clickstack-nhanh-5-lan]]."),
+ ("deno", [(2024, "3. Quy mô lớn", "Deno Deploy: control plane/data plane, deployment bất biến vendor dependency, nhân bản lên bucket toàn cầu, Postgres ngoài đường request, isolate V8 trong runner.", "deno-2024-nen-tang-multi-tenant")],
+  " Năm 2024 Deno mô tả kiến trúc Deno Deploy: deployment là artifact bất biến được nhân bản sẵn, Postgres quản trị nằm ngoài đường request, và mỗi tenant chạy trong isolate V8 với nhiều lớp cách ly [[deno-2024-nen-tang-multi-tenant]]."),
+ ("discord", [(2025, "3. Quy mô lớn", "Osprey (open source 2026): rule engine khoảng 400 triệu action/ngày, gRPC đồng bộ + queue bất đồng bộ, Coordinator ưu tiên đồng bộ, luật phân phối qua etcd.", "discord-2026-osprey-rule-engine")],
+  " Ngoài tầng tin nhắn, rule engine safety Osprey xử lý khoảng 400 triệu action mỗi ngày (12/2025), nhận cả request đồng bộ lẫn event bất đồng bộ và được tách khỏi phụ thuộc nội bộ để mở mã năm 2026 [[discord-2026-osprey-rule-engine]]."),
+ ("etcd", [(2023, "4. Điều chỉnh", "Hướng dẫn debug DB quá lớn: quota 2–8 GB, compaction + defrag offline từng member (defrag online 3.5 có thể mất nhất quán), tách Kubernetes event ra cụm riêng.", "etcd-2023-debug-db-qua-lon")],
+  " Năm 2023, maintainer etcd hướng dẫn xử lý DB vượt quota: compaction rồi defrag offline từng member vì bản online của 3.5 có thể mất nhất quán khi crash, và tách Kubernetes event ra cụm etcd riêng [[etcd-2023-debug-db-qua-lon]]."),
+ ("netflix", [(2014, "3. Quy mô lớn", "Presto trên DW 10 PB ở S3: khoảng 250 worker, 2.500 query/ngày làm việc, cụm cách ly đọc chung S3; Hive/Pig vẫn cho production; đóng góp S3 và Parquet ngược lên upstream.", "netflix-2014-presto-tren-aws")],
+  " Ở mảng dữ liệu, ngay từ 2014 data warehouse đã nằm trên S3 tách khỏi compute, nên thêm Presto cho truy vấn tương tác chỉ là dựng thêm một cụm đọc chung dữ liệu [[netflix-2014-presto-tren-aws]]."),
+ ("slack", [(2024, "4. Điều chỉnh", "Migrate hơn 60 cụm EMR từ Spark 2/Hive 2 sang Spark 3/EMR 6 trong một năm: catalog chung, cờ định tuyến, so khớp dữ liệu chính xác; task nhanh hơn 30–60%.", "slack-2024-nang-cap-spark-3-emr-6")],
+  " Ở data platform, một dự án một năm (bài 2024) chuyển hơn 60 cụm EMR sang Spark 3 bằng cách chạy hai thế hệ song song trên cùng Hive Metastore và so khớp chính xác dữ liệu billing [[slack-2024-nang-cap-spark-3-emr-6]]."),
+ ("stripe", [(2026, "3. Quy mô lớn", "Selective Test Execution: ghi file mỗi test đã mở (LD_PRELOAD), index roaring bitmap; chạy trung bình 5% bộ test của monorepo Ruby 50 triệu dòng.", "stripe-2026-selective-test-execution"),
+             (2026, "3. Quy mô lớn", "Stripe Fee Credits: financial account chỉ là logic trên nền tảng Money Movement sẵn có, OMT ba pha, chặn rò sang tiền thật ở nền tảng.", "stripe-2026-stripe-credits")],
+  " Năm 2026, CI của monorepo Ruby 50 triệu dòng chỉ chạy test từng mở file bị đổi, khoảng 5% bộ test mỗi build [[stripe-2026-selective-test-execution]], và credit trả phí được dựng như một biến thể tài khoản chỉ là logic trên nền tảng dịch chuyển tiền có sẵn [[stripe-2026-stripe-credits]]."),
+ ("uber", [(2021, "3. Quy mô lớn", "CI monorepo Go: chặn big change giờ cao điểm → shard theo root target → Buildkite + snapshot Git, container sống lâu → remote cache Buildfarm; land thay đổi toàn repo dưới 15 phút.", "uber-2022-giam-nua-ci-go-monorepo")],
+  " Trước đó, năm 2021, CI của monorepo Go bị một thay đổi lớn chặn cả hàng đợi merge hàng giờ; họ chuyển từ chặn theo giờ sang shard theo cây phụ thuộc và remote cache, để thay đổi ảnh hưởng toàn repo land dưới 15 phút [[uber-2022-giam-nua-ci-go-monorepo]]."),
+]:
+    name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
+
 for slug, (name, story, rows) in C.items():
     p = W / "companies" / f"{slug}.md"
     srcs = sorted({r[3] for r in rows}); assert all(s in src for s in srcs), slug

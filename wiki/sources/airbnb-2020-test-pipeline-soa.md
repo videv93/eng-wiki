@@ -9,7 +9,7 @@ assessed_by: wiki   # sheet "Roadmap đọc" không có stage/difficulty
 roadmap: "1. Bức tranh tổng thể"
 url: "https://medium.com/airbnb-engineering/building-an-effective-test-pipeline-in-a-service-oriented-world-6968c513c6bd"
 tags: "SOA, Testing, CI/CD"
-concepts: ["monolith-va-microservices", "deploy-va-release-an-toan", "nen-tang-noi-bo-cho-service"]
+concepts: ["monolith-va-microservices", "deploy-va-release-an-toan", "nen-tang-noi-bo-cho-service", "ci-va-build-quy-mo-lon"]
 fulltext: true
 ---
 # Building an Effective Test Pipeline in a Service Oriented World
@@ -46,3 +46,4 @@ Mỗi service có pipeline riêng nên thêm service không ảnh hưởng pipel
 - [[monolith-va-microservices]]
 - [[deploy-va-release-an-toan]]
 - [[nen-tang-noi-bo-cho-service]]
+- [[ci-va-build-quy-mo-lon]]

@@ -23,6 +23,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 
 ## Concept liên quan
 - [[chi-phi-ha-tang]]
+- [[ci-va-build-quy-mo-lon]]
 - [[deploy-va-release-an-toan]]
 - [[hot-partition-va-thundering-herd]]
 - [[migration-khong-downtime]]

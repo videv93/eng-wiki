@@ -22,6 +22,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 
 ## Concept liên quan
 - [[cache-va-invalidation]]
+- [[ci-va-build-quy-mo-lon]]
 - [[giao-dich-phan-tan]]
 - [[migration-khong-downtime]]
 - [[mo-hinh-to-chuc-sre]]

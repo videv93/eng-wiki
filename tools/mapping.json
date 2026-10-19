@@ -314,7 +314,8 @@
   "airbnb-2020-test-pipeline-soa": [
    "monolith-va-microservices",
    "deploy-va-release-an-toan",
-   "nen-tang-noi-bo-cho-service"
+   "nen-tang-noi-bo-cho-service",
+   "ci-va-build-quy-mo-lon"
   ],
   "twitter-2023-scale-doc-users-db": [
    "sharding-va-tach-database",
@@ -1392,7 +1393,8 @@
   ],
   "riotgames-2021-runeterra-cicd": [
    "deploy-va-release-an-toan",
-   "nen-tang-noi-bo-cho-service"
+   "nen-tang-noi-bo-cho-service",
+   "ci-va-build-quy-mo-lon"
   ],
   "pinterest-2014-analytics-pipeline": [
    "pipeline-du-lieu-va-analytics",
@@ -1534,7 +1536,8 @@
   ],
   "hotstar-2020-gocd-tren-kubernetes": [
    "deploy-va-release-an-toan",
-   "nen-tang-noi-bo-cho-service"
+   "nen-tang-noi-bo-cho-service",
+   "ci-va-build-quy-mo-lon"
   ],
   "warpstream-2025-schema-linking": [
    "migration-khong-downtime",
@@ -1653,7 +1656,8 @@
   "mercari-2026-cache-ci-image-runner-tam": [
    "nen-tang-noi-bo-cho-service",
    "cache-va-invalidation",
-   "tu-dong-hoa-van-hanh"
+   "tu-dong-hoa-van-hanh",
+   "ci-va-build-quy-mo-lon"
   ],
   "slack-2026-xay-lai-notifications": [
    "migration-khong-downtime"
@@ -1827,6 +1831,64 @@
   "spotify-2023-fleet-management-phan-1": [
    "quan-ly-fleet-va-migrate-code",
    "nen-tang-noi-bo-cho-service"
+  ],
+  "duckdb-2026-ben-trong-bang-iceberg": [
+   "pipeline-du-lieu-va-analytics",
+   "tach-compute-va-storage"
+  ],
+  "clickhouse-2024-data-warehouse-mot-nam-sau": [
+   "pipeline-du-lieu-va-analytics",
+   "tach-compute-va-storage"
+  ],
+  "stripe-2026-selective-test-execution": [
+   "ci-va-build-quy-mo-lon",
+   "nen-tang-noi-bo-cho-service"
+  ],
+  "netflix-2014-presto-tren-aws": [
+   "tach-compute-va-storage",
+   "pipeline-du-lieu-va-analytics",
+   "chon-database-theo-workload"
+  ],
+  "clickhouse-2026-clickstack-nhanh-5-lan": [
+   "observability-va-monitoring",
+   "query-planner-va-hieu-nang-truy-van"
+  ],
+  "deno-2024-nen-tang-multi-tenant": [
+   "do-tin-cay-va-multi-region",
+   "deploy-va-release-an-toan"
+  ],
+  "slack-2024-nang-cap-spark-3-emr-6": [
+   "migration-khong-downtime",
+   "pipeline-du-lieu-va-analytics"
+  ],
+  "clickhouse-2025-kubenetmon": [
+   "chi-phi-ha-tang",
+   "observability-va-monitoring",
+   "batching-va-round-trip"
+  ],
+  "etcd-2023-debug-db-qua-lon": [
+   "sharding-va-tach-database",
+   "tu-dong-hoa-van-hanh"
+  ],
+  "duckdb-2026-ducklake-1-0": [
+   "pipeline-du-lieu-va-analytics",
+   "tach-compute-va-storage"
+  ],
+  "stripe-2026-stripe-credits": [
+   "nen-tang-noi-bo-cho-service",
+   "giao-dich-phan-tan"
+  ],
+  "discord-2026-osprey-rule-engine": [
+   "event-driven-va-message-queue",
+   "load-shedding-va-backpressure"
+  ],
+  "clickhouse-2023-internal-data-warehouse": [
+   "pipeline-du-lieu-va-analytics",
+   "failover-va-replica"
+  ],
+  "uber-2022-giam-nua-ci-go-monorepo": [
+   "ci-va-build-quy-mo-lon",
+   "cache-va-invalidation"
   ]
  },
  "url_slug": {
@@ -2207,7 +2269,21 @@
   "https://stripe.dev/blog/how-we-built-it-real-time-analytics-for-stripe-billing": "stripe-2025-realtime-analytics-billing",
   "https://www.uber.com/us/en/blog/from-monitoring-to-observability-cloud-native/": "uber-2026-monitoring-sang-observability",
   "https://www.zillow.com/engineering/debugging-production-event-logging/": "zillow-2018-event-logging-race-condition",
-  "https://shopify.engineering/caching-without-marshal-part-two-messagepack": "shopify-2022-cache-khong-marshal-phan-2"
+  "https://shopify.engineering/caching-without-marshal-part-two-messagepack": "shopify-2022-cache-khong-marshal-phan-2",
+  "https://netflixtechblog.com/using-presto-in-our-big-data-platform-on-aws-938035909fd4": "netflix-2014-presto-tren-aws",
+  "https://clickhouse.com/blog/building-a-data-warehouse-with-clickhouse": "clickhouse-2023-internal-data-warehouse",
+  "https://clickhouse.com/blog/building-a-data-warehouse-with-clickhouse-part-2": "clickhouse-2024-data-warehouse-mot-nam-sau",
+  "https://slack.engineering/unlocking-efficiency-and-performance-navigating-the-spark-3-and-emr-6-upgrade-journey-at-slack/": "slack-2024-nang-cap-spark-3-emr-6",
+  "https://ducklake.select/2026/04/13/ducklake-10/": "duckdb-2026-ducklake-1-0",
+  "https://duckdb.org/2026/10/13/inside-iceberg-table.html": "duckdb-2026-ben-trong-bang-iceberg",
+  "https://www.uber.com/us/en/blog/how-we-halved-go-monorepo-ci-build-time/": "uber-2022-giam-nua-ci-go-monorepo",
+  "https://stripe.dev/blog/selective-test-execution-at-stripe-fast-ci-for-a-50m-line-ruby-monorepo": "stripe-2026-selective-test-execution",
+  "https://deno.com/blog/build-secure-performant-cloud-platform": "deno-2024-nen-tang-multi-tenant",
+  "https://etcd.io/blog/2023/how_to_debug_large_db_size_issue/": "etcd-2023-debug-db-qua-lon",
+  "https://clickhouse.com/blog/kubenetmon-open-sourced": "clickhouse-2025-kubenetmon",
+  "https://clickhouse.com/blog/making-clickstack-5x-faster-clickhouse-observability": "clickhouse-2026-clickstack-nhanh-5-lan",
+  "https://discord.com/blog/osprey-open-sourcing-our-rule-engine": "discord-2026-osprey-rule-engine",
+  "https://stripe.dev/blog/how-we-built-stripe-credits-a-programmable-auditable-way-to-pay-your-stripe-fees": "stripe-2026-stripe-credits"
  },
  "skipped": {
   "https://engineering.zalando.com/posts/2016/07/scaling-our-tech-organization-and-architecture.html": "chỉ là link video talk, không có nội dung",
@@ -2245,6 +2321,8 @@
   "https://www.scylladb.com/2026/06/02/rewrote-cqlsh-in-rust/": "lõi là quy trình viết lại công cụ bằng AI coding agent; phần lý do (đóng gói Python) quá mỏng",
   "https://istio.io/latest/blog/2020/docker-rate-limit/": "hướng dẫn ngắn đổi registry, không có nội dung kiến trúc",
   "https://www.confluent.io/blog/tableflow-kafka-iceberg/": "hướng dẫn bấm console của sản phẩm, không có nội dung kiến trúc",
-  "http://highscalability.com/blog/2013/6/18/scaling-mailbox-from-0-to-one-million-users-in-6-weeks-and-1.html": "lời khuyên chung (tóm tắt phỏng vấn), không có chi tiết kỹ thuật"
+  "http://highscalability.com/blog/2013/6/18/scaling-mailbox-from-0-to-one-million-users-in-6-weeks-and-1.html": "lời khuyên chung (tóm tắt phỏng vấn), không có chi tiết kỹ thuật",
+  "https://technology.riotgames.com/news/down-rabbit-hole-performance-monitoring": "giám sát frame rate của game client (lệch sang client)",
+  "https://fly.io/blog/the-tokio-1-x-upgrade/": "ghi chú đổi API khi nâng Tokio 0.2 → 1.x, không có nội dung kiến trúc"
  }
 }

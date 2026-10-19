@@ -2,12 +2,12 @@
 type: "company"
 name: "Netflix"
 years: "2011–2022"
-sources: 7
+sources: 8
 ---
 # Netflix
 
 ## Mạch tiến hoá
-Sự cố hỏng DB năm 2008 dẫn tới 7 năm lên AWS theo hướng cloud-native [[netflix-2016-cloud-migration]]. Bài kiểm tra lớn đầu tiên là sự cố AWS US-East năm 2011: kiến trúc stateless, nhiều zone, fallback chịu được, nhưng rút khỏi zone phải làm tay. Từ đây xuất hiện ý tưởng Chaos Gorilla và hướng đa region [[netflix-2011-bai-hoc-aws-outage]]. Đa region lại nhân ba dữ liệu cache, nên EVCache chuyển một phần từ RAM sang SSD [[netflix-2018-evcache-ram-sang-ssd]]. Về tổ chức vận hành, năm 2020 Netflix mô tả team CORE: các team tự vận hành service của mình, còn CORE canh KPI kinh doanh, chỉ huy sự cố liên team và phân tích sau sự cố [[netflix-2020-centralized-sre]]. Ở mảng Studio, năm 2020 một app mới đặt ranh giới repository để đổi nguồn dữ liệu từ monolith sang service mới mà không đụng logic [[netflix-2020-hexagonal]]. Năm 2021 một team sản phẩm của Studio chuyển workflow bất đồng bộ lên nền tảng nội bộ Cosmos để có observability sẵn [[netflix-2021-observability-async-workflow]]. Năm 2022 nền tảng Data Mesh mở rộng từ CDC thành đường mặc định để di chuyển và xử lý dữ liệu giữa các hệ [[netflix-2022-data-mesh-platform]].
+Sự cố hỏng DB năm 2008 dẫn tới 7 năm lên AWS theo hướng cloud-native [[netflix-2016-cloud-migration]]. Bài kiểm tra lớn đầu tiên là sự cố AWS US-East năm 2011: kiến trúc stateless, nhiều zone, fallback chịu được, nhưng rút khỏi zone phải làm tay. Từ đây xuất hiện ý tưởng Chaos Gorilla và hướng đa region [[netflix-2011-bai-hoc-aws-outage]]. Đa region lại nhân ba dữ liệu cache, nên EVCache chuyển một phần từ RAM sang SSD [[netflix-2018-evcache-ram-sang-ssd]]. Về tổ chức vận hành, năm 2020 Netflix mô tả team CORE: các team tự vận hành service của mình, còn CORE canh KPI kinh doanh, chỉ huy sự cố liên team và phân tích sau sự cố [[netflix-2020-centralized-sre]]. Ở mảng Studio, năm 2020 một app mới đặt ranh giới repository để đổi nguồn dữ liệu từ monolith sang service mới mà không đụng logic [[netflix-2020-hexagonal]]. Năm 2021 một team sản phẩm của Studio chuyển workflow bất đồng bộ lên nền tảng nội bộ Cosmos để có observability sẵn [[netflix-2021-observability-async-workflow]]. Năm 2022 nền tảng Data Mesh mở rộng từ CDC thành đường mặc định để di chuyển và xử lý dữ liệu giữa các hệ [[netflix-2022-data-mesh-platform]]. Ở mảng dữ liệu, ngay từ 2014 data warehouse đã nằm trên S3 tách khỏi compute, nên thêm Presto cho truy vấn tương tác chỉ là dựng thêm một cụm đọc chung dữ liệu [[netflix-2014-presto-tren-aws]].
 
 ## Timeline
 Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
@@ -16,6 +16,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 |---|---|---|---|
 | 2008 | 2. Tăng trưởng | Hỏng DB, 3 ngày không gửi được DVD; quyết định lên AWS. | [[netflix-2016-cloud-migration]] |
 | 2011 | 3. Quy mô lớn | Sự cố AWS US-East: sống sót nhờ stateless, nhiều zone, fallback, N+1; rút zone bằng tay; ý tưởng Chaos Gorilla, đa region. | [[netflix-2011-bai-hoc-aws-outage]] |
+| 2014 | 3. Quy mô lớn | Presto trên DW 10 PB ở S3: khoảng 250 worker, 2.500 query/ngày làm việc, cụm cách ly đọc chung S3; Hive/Pig vẫn cho production; đóng góp S3 và Parquet ngược lên upstream. | [[netflix-2014-presto-tren-aws]] |
 | 2015 | 3. Quy mô lớn | Mọi service phục vụ khách hàng đã trên cloud; còn billing và dữ liệu cá nhân. | [[netflix-2016-cloud-migration]] |
 | 2016 | 3. Quy mô lớn | 1/2016: tắt data center cuối cùng của streaming; mở thêm 130 quốc gia; gần bốn số 9. | [[netflix-2016-cloud-migration]] |
 | 2018 | 3. Quy mô lớn | EVCache (hàng PB, 3 region) chuyển một phần từ RAM sang SSD: Moneta (RocksDB) rồi memcached extstore. | [[netflix-2018-evcache-ram-sang-ssd]] |
@@ -27,6 +28,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 ## Concept liên quan
 - [[cache-va-invalidation]]
 - [[chi-phi-ha-tang]]
+- [[chon-database-theo-workload]]
 - [[do-tin-cay-va-multi-region]]
 - [[load-shedding-va-backpressure]]
 - [[migration-khong-downtime]]
@@ -36,5 +38,6 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[observability-va-monitoring]]
 - [[pipeline-du-lieu-va-analytics]]
 - [[su-co-va-postmortem]]
+- [[tach-compute-va-storage]]
 - [[tu-dong-hoa-van-hanh]]
 - [[xu-ly-su-co-va-on-call]]

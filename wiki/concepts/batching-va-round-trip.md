@@ -1,7 +1,7 @@
 ---
 type: concept
 name: Batching và khấu hao round-trip
-sources: [booking-2015-slave-group-commit, yahoo-2015-streaming-benchmark, deno-2023-deno-kv-internals, tigerbeetle-2024-transaction-processing, warpstream-2025-robinhood-logging, warpstream-2026-delayed-sequencing, alibaba-2026-kafka-sang-iceberg, scylladb-2026-storage-io-pitfalls, cloudflare-2026-scaling-security-scans, memsql-2012-kien-truc, duckdb-2026-ducklake-data-inlining, ebay-2019-cal-logging-tap-trung]
+sources: [booking-2015-slave-group-commit, yahoo-2015-streaming-benchmark, deno-2023-deno-kv-internals, tigerbeetle-2024-transaction-processing, warpstream-2025-robinhood-logging, warpstream-2026-delayed-sequencing, alibaba-2026-kafka-sang-iceberg, scylladb-2026-storage-io-pitfalls, cloudflare-2026-scaling-security-scans, memsql-2012-kien-truc, duckdb-2026-ducklake-data-inlining, ebay-2019-cal-logging-tap-trung, clickhouse-2025-kubenetmon]
 ---
 # Batching và khấu hao round-trip
 
@@ -23,6 +23,7 @@ Cái giá của gom lô luôn là **latency** (chờ cho đủ lô), **lượng 
 - **2023 · Deno:** Deno KV dùng **giao dịch không tương tác**: điều kiện, lệnh ghi và mutation gói thành một "túi", xong trong 1–2 round-trip thay vì nhiều lượt; evaluator xử lý theo lô và writer ghi FoundationDB theo lô. Theo Deno, giao dịch tương tác qua khoảng cách địa lý làm latency cộng dồn. [[deno-2023-deno-kv-internals]]
 - **2024 · TigerBeetle:** theo TigerBeetle, payments switch trên database đa dụng tốn 10–20 câu SQL mỗi giao dịch trong lúc giữ row lock, và vài tài khoản nội bộ nóng tuần tự hoá cả hệ; thêm phần cứng không tăng thông lượng. Thiết kế lại: debit/credit 128 byte là primitive, một request 1 MiB chở tới 8000 giao dịch, một round-trip, không row lock. [[tigerbeetle-2024-transaction-processing]]
 - **2025 · WarpStream (Robinhood):** log từ Kafka trên EBS sang Kafka trên S3: tăng kích thước batch để giảm số request S3, latency 0,2 → 0,45 giây, chấp nhận được với log. [[warpstream-2025-robinhood-logging]]
+- **2025 · ClickHouse:** kubenetmon gom quan sát kết nối thành lô trong bộ nhớ, flush khi quá cũ hoặc quá lớn, cộng async insert của ClickHouse (vẫn chờ xác nhận). Lỗi đã gặp: chỉ kiểm tuổi lô khi có dữ liệu mới đến, nên ở môi trường ít tải lô nằm im quá hạn. Token chống trùng ngẫu nhiên để hai lô giống hệt không bị bỏ. [[clickhouse-2025-kubenetmon]]
 - **2026 · WarpStream:** một produce là gom record (mặc định 250 ms hoặc 4 MB) → ghi file lên object storage → commit metadata → ack. Hạ batch xuống 25–50 ms và dùng S3 Express One Zone thì phần commit metadata trở thành phần lớn latency; tách ack khỏi sắp thứ tự để còn median 33 ms. [[warpstream-2026-delayed-sequencing]]
 - **2026 · Alibaba Cloud:** đổ Kafka thẳng vào Iceberg: gộp trong bộ đệm, micro-batch 32 MB, file đích 64 MB, compaction nền. Theo Alibaba, file nhỏ phải được kiểm soát ngay lúc ghi bằng gom lô, không chỉ trông vào compaction. [[alibaba-2026-kafka-sang-iceberg]]
 - **2026 · ScyllaDB:** băng thông ≈ IOPS × kích thước request; 4K ở 350 nghìn IOPS chỉ khoảng 1,3 GB/s trên máy làm được 3,5 GB/s, vì request nhỏ chạm trần IOPS và chi phí cố định mỗi I/O trước. Mặc định 128K cho ghi tuần tự, đủ song song theo Little's Law (14,5 GB/s, 1 ms cần khoảng 113 request đang bay), và IO Scheduler giữ mục tiêu latency. [[scylladb-2026-storage-io-pitfalls]]

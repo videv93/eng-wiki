@@ -2,12 +2,12 @@
 type: "company"
 name: "Uber"
 years: "2015–2026"
-sources: 10
+sources: 11
 ---
 # Uber
 
 ## Mạch tiến hoá
-Một vòng đủ: monolith → microservices → tổ chức lại microservices. Năm 2012–2013 Uber có hai monolith; khi lên hàng trăm kỹ sư thì tách. Lý do chủ yếu là tổ chức. Năm 2015 họ có 500+ service và phải chuẩn hoá contract bằng Thrift [[uber-2015-soa]]. Tầng lưu trữ đổi từ Postgres sang MySQL làm nền cho Schemaless, *theo Uber* vì khuếch đại ghi, replication xuyên vùng và khó nâng cấp [[uber-2016-postgres-sang-mysql]]. Năm 2020, với ~2.200 service, họ gom thành 70 domain có layer, gateway, extension (DOMA) [[uber-2020-doma]]. Ở tầng storage, M3DB chuyển sang placement theo subcluster để thu hẹp blast radius [[uber-2026-m3db-subcluster]]. Ở đỉnh bùng nổ (2016: 2.000 kỹ sư, khoảng 1.000 service, hơn 8.000 repo), Matt Ranney tổng kết những điều ước gì biết sớm: truyền context, tracing, log có cấu trúc, "chỉ dùng cà rốt, không dùng gậy" [[uber-2016-bai-hoc-2000-ky-su]]. Năm 2025 Uber đang hội tụ từ Peloton (Mesos, tự xây) về Kubernetes, ví dụ chuyển hàng nghìn phiên notebook mà không gián đoạn [[uber-2025-compute-len-kubernetes]]. Cũng năm 2026, Odin (điều phối workload có trạng thái) chuyển từ cấp trọn core sang cấp lai core riêng và core chia sẻ để giảm cấp thừa cho workload bùng nổ [[uber-2026-hybrid-core-allocation]]. Cùng lúc lên cloud (từ 2/2023), Uber đưa máy Arm vào đội x86: phải gỡ phụ thuộc vòng giữa công cụ build, CI và nền tảng stateful để build được ảnh đa kiến trúc [[uber-2025-arm-bootstrapping]], rồi chuyển hơn 2.800 service theo tier và zone bằng một hệ goal-state tự revert [[uber-2025-arm-multi-architecture]]. Cùng năm, mạng nội bộ công ty chuyển sang stack giám sát mã nguồn mở với cấu hình sinh từ inventory [[uber-2026-monitoring-sang-observability]].
+Một vòng đủ: monolith → microservices → tổ chức lại microservices. Năm 2012–2013 Uber có hai monolith; khi lên hàng trăm kỹ sư thì tách. Lý do chủ yếu là tổ chức. Năm 2015 họ có 500+ service và phải chuẩn hoá contract bằng Thrift [[uber-2015-soa]]. Tầng lưu trữ đổi từ Postgres sang MySQL làm nền cho Schemaless, *theo Uber* vì khuếch đại ghi, replication xuyên vùng và khó nâng cấp [[uber-2016-postgres-sang-mysql]]. Năm 2020, với ~2.200 service, họ gom thành 70 domain có layer, gateway, extension (DOMA) [[uber-2020-doma]]. Ở tầng storage, M3DB chuyển sang placement theo subcluster để thu hẹp blast radius [[uber-2026-m3db-subcluster]]. Ở đỉnh bùng nổ (2016: 2.000 kỹ sư, khoảng 1.000 service, hơn 8.000 repo), Matt Ranney tổng kết những điều ước gì biết sớm: truyền context, tracing, log có cấu trúc, "chỉ dùng cà rốt, không dùng gậy" [[uber-2016-bai-hoc-2000-ky-su]]. Năm 2025 Uber đang hội tụ từ Peloton (Mesos, tự xây) về Kubernetes, ví dụ chuyển hàng nghìn phiên notebook mà không gián đoạn [[uber-2025-compute-len-kubernetes]]. Cũng năm 2026, Odin (điều phối workload có trạng thái) chuyển từ cấp trọn core sang cấp lai core riêng và core chia sẻ để giảm cấp thừa cho workload bùng nổ [[uber-2026-hybrid-core-allocation]]. Cùng lúc lên cloud (từ 2/2023), Uber đưa máy Arm vào đội x86: phải gỡ phụ thuộc vòng giữa công cụ build, CI và nền tảng stateful để build được ảnh đa kiến trúc [[uber-2025-arm-bootstrapping]], rồi chuyển hơn 2.800 service theo tier và zone bằng một hệ goal-state tự revert [[uber-2025-arm-multi-architecture]]. Cùng năm, mạng nội bộ công ty chuyển sang stack giám sát mã nguồn mở với cấu hình sinh từ inventory [[uber-2026-monitoring-sang-observability]]. Trước đó, năm 2021, CI của monorepo Go bị một thay đổi lớn chặn cả hàng đợi merge hàng giờ; họ chuyển từ chặn theo giờ sang shard theo cây phụ thuộc và remote cache, để thay đổi ảnh hưởng toàn repo land dưới 15 phút [[uber-2022-giam-nua-ci-go-monorepo]].
 
 ## Timeline
 Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
@@ -20,6 +20,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 | 2016 | 3. Quy mô lớn | 2.000 kỹ sư (1,5 năm trước là 200), khoảng 1.000 service, hơn 8.000 repo; nhiều ngôn ngữ (Node, Python, Go, Java); tracing lấy mẫu 1% (theo HighScalability). | [[uber-2016-bai-hoc-2000-ky-su]] |
 | 2018 | 4. Điều chỉnh | Độ phức tạp bùng nổ: một sự cố phải điều tra qua ~50 service của 12 team. | [[uber-2020-doma]] |
 | 2020 | 4. Điều chỉnh | DOMA: 2.200 service → 70 domain, 5 layer, gateway, extension; onboarding nhanh hơn 25–50%. | [[uber-2020-doma]] |
+| 2021 | 3. Quy mô lớn | CI monorepo Go: chặn big change giờ cao điểm → shard theo root target → Buildkite + snapshot Git, container sống lâu → remote cache Buildfarm; land thay đổi toàn repo dưới 15 phút. | [[uber-2022-giam-nua-ci-go-monorepo]] |
 | 2023 | 4. Điều chỉnh | Bắt đầu đưa máy Arm (Ampere, OCI) vào đội x86: gỡ phụ thuộc vòng của công cụ build, ảnh đa kiến trúc. | [[uber-2025-arm-bootstrapping]] |
 | 2025 | 4. Điều chỉnh | Hội tụ về Kubernetes: chuyển phiên notebook DSW từ Peloton (Mesos) qua Federator; giữ package user bằng inotify + cài lại. | [[uber-2025-compute-len-kubernetes]] |
 | 2025 | 4. Điều chỉnh | Hơn 2.800 service Go chạy trên Arm, gần 20% dung lượng OCI; chuyển theo tier, zone, tự động bằng goal-state. | [[uber-2025-arm-multi-architecture]] |
@@ -28,8 +29,10 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 | 2026 | 4. Điều chỉnh | Giám sát mạng nội bộ: hệ thương mại → Telegraf + Prometheus/Thanos, cấu hình sinh từ inventory, tầng nhập alert gom trùng. | [[uber-2026-monitoring-sang-observability]] |
 
 ## Concept liên quan
+- [[cache-va-invalidation]]
 - [[chi-phi-ha-tang]]
 - [[chon-database-theo-workload]]
+- [[ci-va-build-quy-mo-lon]]
 - [[deploy-va-release-an-toan]]
 - [[do-tin-cay-va-multi-region]]
 - [[doi-ngon-ngu-va-runtime]]

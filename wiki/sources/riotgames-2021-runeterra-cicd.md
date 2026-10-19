@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "2. Lõi dữ liệu & mở rộng"
 url: "https://technology.riotgames.com/news/legends-runeterra-cicd-pipeline"
 tags: "CI/CD, Jenkins, Monorepo, Git LFS, Branching, Ephemeral environment, Build cache, Test, Failure analysis, Dependencies"
-concepts: ["deploy-va-release-an-toan", "nen-tang-noi-bo-cho-service"]
+concepts: ["deploy-va-release-an-toan", "nen-tang-noi-bo-cho-service", "ci-va-build-quy-mo-lon"]
 fulltext: true
 ---
 # The Legends of Runeterra CI/CD Pipeline
@@ -43,5 +43,6 @@ fulltext: true
 - Lỗi nên được khai báo có cấu trúc tại nơi phát sinh, thay vì đoán lại từ log bằng regex.
 
 ## Liên quan
+- [[ci-va-build-quy-mo-lon]]
 - Cùng công ty: [[riotgames-2015-chat-phan-2-servers]] · [[riotgames-2015-chat-phan-3-persistence]]
 - [[deploy-va-release-an-toan]] · [[nen-tang-noi-bo-cho-service]]

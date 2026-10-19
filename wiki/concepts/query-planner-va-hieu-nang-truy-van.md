@@ -1,7 +1,7 @@
 ---
 type: concept
 name: Query planner và hiệu năng truy vấn
-sources: [gocardless-2019-postgres-query-planner, zerodha-2021-working-with-postgresql, render-2024-postgres-stats, neon-2026-cai-thien-do-tin-cay, render-2024-postgres-query-don-gian, tigerdata-2026-chi-phi-mot-insert, tigerdata-2026-composite-index-chi-phi-ghi]
+sources: [gocardless-2019-postgres-query-planner, zerodha-2021-working-with-postgresql, render-2024-postgres-stats, neon-2026-cai-thien-do-tin-cay, render-2024-postgres-query-don-gian, tigerdata-2026-chi-phi-mot-insert, tigerdata-2026-composite-index-chi-phi-ghi, clickhouse-2026-clickstack-nhanh-5-lan]
 ---
 # Query planner và hiệu năng truy vấn
 
@@ -25,6 +25,7 @@ Trang này nói về **plan, thống kê và chi phí của index** trong một 
 - **2026 · Neon:** trong đợt sửa độ tin cậy sau hai sự cố, DB Postgres của control plane phải sửa các lần **query plan bị thoái hoá**, chặn tái diễn, và tắt parallel query vì gây lỗi plan. [[neon-2026-cai-thien-do-tin-cay]]
 - **2026 · Tiger Data:** mặt ghi của index (theo nhà cung cấp, Postgres 16 mặc định): bảng 3 index sinh 4 bản ghi WAL mỗi dòng, khoảng **345 byte WAL cho dòng 40 byte**; bỏ index thì tỉ lệ từ 8,7 xuống 2,4 lần, tức khoảng 70% WAL là bảo trì index. Full page image sau checkpoint làm WAL vọt lên. Cách giảm theo rủi ro: `COPY`/gom lô, bỏ index `idx_scan` gần 0, `wal_compression`, giãn checkpoint. [[tigerdata-2026-chi-phi-mot-insert]]
 - **2026 · Tiger Data:** quyết định có giữ một composite index hay không: đo lợi ích bằng số buffer trong `EXPLAIN (ANALYZE, BUFFERS)` (254.781 → 506), đo chi phí theo **cột đầu**: `(tag_id, ts)` với 10.000 tag rải chèn khắp cây, dựng bằng insert chỉ đầy 57,6% (236 MB so với 150 MB nếu dựng một lần), thêm WAL; `pgbench` trên bảng 40 triệu dòng giảm trần ingest 7,8% (bảng nhỏ chỉ thấy 4,7% vì index vừa cache). So với **đỉnh** ingest, không phải trung bình. Index không khớp cột đầu vẫn có thể được planner chọn mà gần như không giúp. [[tigerdata-2026-composite-index-chi-phi-ghi]]
+- **2026 · ClickHouse:** (nhà cung cấp) primary key `(ServiceName, Timestamp)` chặn tối ưu `read_in_order` (dừng sớm Top N); bucket 1 phút phân mảnh dữ liệu làm chậm search dài; chọn `toStartOfFiveMinutes(Timestamp)` đứng đầu. Text index cho `direct_read` nhưng làm chậm tra một dòng log, bù bằng `_block_number`/`_block_offset`. Mỗi thay đổi đo ingest trước rồi mới đo query, luôn chạy cả workload để bắt hồi quy. [[clickhouse-2026-clickstack-nhanh-5-lan]]
 
 ## Các lựa chọn và đánh đổi
 | Câu hỏi | Lựa chọn | Ví dụ | Đánh đổi |
