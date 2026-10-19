@@ -2064,6 +2064,30 @@
   "soundcloud-2019-gradle-cache-miss-phan-2": [
    "ci-va-build-quy-mo-lon",
    "cache-va-invalidation"
+  ],
+  "capitalone-2017-serverless-transactions": [
+   "migration-khong-downtime",
+   "hot-partition-va-thundering-herd"
+  ],
+  "zerodha-2020-business-dsl": [
+   "doi-ngon-ngu-va-runtime",
+   "deploy-va-release-an-toan"
+  ],
+  "yelp-2026-graphql-codegen": [
+   "quan-ly-fleet-va-migrate-code",
+   "migration-khong-downtime"
+  ],
+  "scylladb-2026-async-ffi-rust-csharp": [
+   "doi-ngon-ngu-va-runtime"
+  ],
+  "duckdb-2026-peg-parser": [
+   "migration-khong-downtime"
+  ],
+  "slalom-2016-lego-monolith": [
+   "monolith-va-microservices"
+  ],
+  "scylladb-2026-csharp-driver-tren-rust": [
+   "doi-ngon-ngu-va-runtime"
   ]
  },
  "url_slug": {
@@ -2501,7 +2525,14 @@
   "https://fly.io/blog/fks/": "flyio-2023-fly-kubernetes",
   "https://technology.doximity.com/articles/a-smarter-way-to-deploy-data-pipelines": "doximity-2025-deploy-data-pipeline",
   "https://www.tigerdata.com/blog/sizing-your-iiot-table-before-you-deploy": "tigerdata-2026-sizing-bang-iiot",
-  "https://blog.x.com/engineering/en_us/topics/insights/2022/measuring-the-impact-of-twitter-network-latency-with-causalimpac": "twitter-2022-do-tac-dong-latency-mang"
+  "https://blog.x.com/engineering/en_us/topics/insights/2022/measuring-the-impact-of-twitter-network-latency-with-causalimpac": "twitter-2022-do-tac-dong-latency-mang",
+  "https://medium.com/slalom-build/the-lego-monolith-a-monolith-microservice-proof-of-concept-a402ca1654e4": "slalom-2016-lego-monolith",
+  "https://zerodha.tech/blog/a-lesson-in-niche-business-dsls-at-scale/": "zerodha-2020-business-dsl",
+  "https://medium.com/capital-one-tech/serverless-transactions-serve-customers-e4a279940707": "capitalone-2017-serverless-transactions",
+  "https://duckdb.org/2026/08/20/duckdb-20-peg-parser.html": "duckdb-2026-peg-parser",
+  "https://engineeringblog.yelp.com/2026/07/migrating-to-graphql-codegen.html": "yelp-2026-graphql-codegen",
+  "https://www.scylladb.com/2026/08/31/async-ffi-framework-for-rust-c-interop/": "scylladb-2026-async-ffi-rust-csharp",
+  "https://www.scylladb.com/2026/09/22/building-a-faster-c-sharp-driver/": "scylladb-2026-csharp-driver-tren-rust"
  },
  "skipped": {
   "https://engineering.zalando.com/posts/2016/07/scaling-our-tech-organization-and-architecture.html": "chỉ là link video talk, không có nội dung",
@@ -2544,6 +2575,17 @@
   "https://fly.io/blog/the-tokio-1-x-upgrade/": "ghi chú đổi API khi nâng Tokio 0.2 → 1.x, không có nội dung kiến trúc",
   "https://upstash.com/blog/qstash-workflow-observability": "thông báo tính năng dashboard (histogram, top N, metrics tab), không nêu kho lưu trữ mới hay chi tiết kỹ thuật",
   "https://neon.com/blog/velocity-future-on-call": "case study marketing của khách hàng (RDS → Neon), chỉ có trích dẫn, không có chi tiết kỹ thuật",
-  "https://upstash.com/blog/time-series-data-in-redis-patterns-and-best-practices": "bài DevRel demo dự án Hacker Trends trên Upstash Redis Search (so sánh cấu trúc dữ liệu time series), không phải hệ production"
+  "https://upstash.com/blog/time-series-data-in-redis-patterns-and-best-practices": "bài DevRel demo dự án Hacker Trends trên Upstash Redis Search (so sánh cấu trúc dữ liệu time series), không phải hệ production",
+  "https://blog.rust-lang.org/2022/02/14/crates-io-snapshot-branches/": "thông báo ngắn (khoảng 1.900 ký tự) về việc dời snapshot branch của crates.io index sang repo archive; quá mỏng để thành source",
+  "https://blog.rust-lang.org/2023/12/11/cargo-cache-cleaning/": "thông báo tính năng nightly (GC cache trong thư mục home của Cargo) của công cụ chạy trên máy developer, lệch sang client",
+  "https://deno.com/blog/deploy-cache-api": "thông báo tính năng beta (Web Cache API trên Deno Deploy), phần kiến trúc chỉ một đoạn",
+  "https://medium.com/capital-one-tech/seamless-blue-green-deployment-using-aws-codedeploy-4c36c0bbeef4": "hướng dẫn cấu hình CodeDeploy blue/green cho ECS từng bước, không phải câu chuyện hệ thống",
+  "https://medium.com/capital-one-tech/architecting-for-resiliency-9ec663db5c94": "bài khái niệm chung (active / active-passive / active-active), không gắn hệ thống cụ thể; trùng capitalone-2020-active-active-shared-nothing",
+  "https://neon.com/blog/from-xampp-to-ephemeral-postgres": "bài quan điểm/lịch sử môi trường dev local kết thúc bằng quảng bá branching của Neon",
+  "https://www.redpanda.com/blog/architecture-building-real-time-user-analytics": "kiến trúc tham chiếu chung của nhà cung cấp, không có hệ production",
+  "https://neon.com/blog/from-webpack-to-vite": "đổi bundler cho console front-end, lõi là HMR khi dev local; lệch sang frontend",
+  "https://www.alibabacloud.com/blog/best-practices-for-o%26m-of-large-scale-microservice-applications-in-the-serverless-era_598137": "bài quảng bá sản phẩm SAE",
+  "http://highscalability.com/blog/2014/5/12/4-architecture-issues-when-scaling-web-applications-bottlene.html": "lời khuyên chung về scale web app (guest post), không gắn hệ thống cụ thể",
+  "https://www.scylladb.com/2026/04/21/interleaving-writes-in-seastar/": "sửa một giới hạn của output stream trong Seastar bằng invariant test và debug nhờ AI; lệch sang quy trình code"
  }
 }

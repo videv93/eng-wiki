@@ -50,7 +50,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - [[booking]]: Booking.com (2014–2019, 7 nguồn)
 - [[bytedance]]: ByteDance (2022–2024, 4 nguồn)
 - [[canva]]: Canva (2024–2026, 3 nguồn)
-- [[capitalone]]: CapitalOne (2020–2021, 2 nguồn)
+- [[capitalone]]: CapitalOne (2017–2021, 3 nguồn)
 - [[clickhouse]]: ClickHouse (2023–2026, 9 nguồn)
 - [[cloudflare]]: Cloudflare (2024–2026, 6 nguồn)
 - [[cockroach-labs]]: Cockroach Labs (2026–2026, 1 nguồn)
@@ -62,7 +62,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - [[doximity]]: Doximity (2022–2026, 3 nguồn)
 - [[dream11]]: Dream11 (2019–2022, 4 nguồn)
 - [[dropbox]]: Dropbox (2016–2023, 6 nguồn)
-- [[duckdb]]: DuckDB Labs (2026–2026, 3 nguồn)
+- [[duckdb]]: DuckDB Labs (2026–2026, 4 nguồn)
 - [[ebay]]: eBay (2019–2026, 6 nguồn)
 - [[eleme]]: Ele.me (2020–2020, 6 nguồn)
 - [[etcd]]: etcd (2017–2025, 3 nguồn)
@@ -115,10 +115,11 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - [[riot-games]]: Riot Games (2015–2021, 3 nguồn)
 - [[rust]]: Rust (2020–2020, 1 nguồn)
 - [[salesforce]]: Salesforce (2017–2026, 4 nguồn)
-- [[scylladb]]: ScyllaDB (2026–2026, 5 nguồn)
+- [[scylladb]]: ScyllaDB (2026–2026, 7 nguồn)
 - [[segment]]: Segment (2017–2018, 3 nguồn)
 - [[shopify]]: Shopify (2018–2026, 8 nguồn)
 - [[slack]]: Slack (2016–2026, 10 nguồn)
+- [[slalom]]: Slalom Build (2016–2016, 1 nguồn)
 - [[snowflake]]: Snowflake (2026–2026, 2 nguồn)
 - [[soundcloud]]: SoundCloud (2014–2021, 9 nguồn)
 - [[spotify]]: Spotify (2021–2026, 6 nguồn)
@@ -139,9 +140,9 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - [[whatsapp]]: WhatsApp (2012–2012, 1 nguồn)
 - [[wix]]: Wix (2015–2022, 8 nguồn)
 - [[yahoo]]: Yahoo (2015–2017, 3 nguồn)
-- [[yelp]]: Yelp (2020–2026, 6 nguồn)
+- [[yelp]]: Yelp (2020–2026, 7 nguồn)
 - [[zalando]]: Zalando (2021–2026, 6 nguồn)
-- [[zerodha]]: Zerodha (2021–2021, 2 nguồn)
+- [[zerodha]]: Zerodha (2020–2021, 3 nguồn)
 - [[zig]]: Zig Software Foundation (2024–2025, 3 nguồn)
 - [[zillow]]: Zillow (2016–2018, 2 nguồn)
 - [[zomato]]: Zomato (2016–2016, 1 nguồn)
@@ -195,6 +196,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2016 · [[netflix-2016-cloud-migration]]: Completing the Netflix Cloud Migration
 - 2016 · [[quora-2016-chiu-tham-hoa]]: Ensuring Quora's Resilience to Disaster
 - 2016 · [[slack-2016-php]]: Taking PHP Seriously
+- 2016 · [[slalom-2016-lego-monolith]]: The Lego Monolith — A Monolith Microservice Proof of Concept
 - 2016 · [[soundcloud-2016-lessons-in-resilience]]: Lessons in resilience at SoundCloud
 - 2016 · [[stackoverflow-2016-architecture]]: Stack Overflow: The Architecture - 2016 Edition
 - 2016 · [[uber-2016-bai-hoc-2000-ky-su]]: Lessons Learned From Scaling Uber To 2000 Engineers, 1000 Services, And 8000 Git Repositories
@@ -203,6 +205,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2016 · [[zomato-2016-feed-redis-sang-cassandra]]: How we moved our Food Feed from Redis to Cassandra
 - 2017 · [[airbnb-2017-alerting-framework]]: Alerting Framework at Airbnb
 - 2017 · [[booking-2017-incidents-day-after]]: Incidents, fixes, and the day after
+- 2017 · [[capitalone-2017-serverless-transactions]]: Serverless Transactions Serve Customers
 - 2017 · [[discord-2017-billions-messages]]: How Discord Stores Billions of Messages
 - 2017 · [[discord-2017-elixir-5m-users]]: How Discord Scaled Elixir to 5,000,000 Concurrent Users
 - 2017 · [[dropbox-2017-backbone-network]]: Infrastructure update: evolution of the Dropbox backbone network
@@ -318,6 +321,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2020 · [[wix-2020-6-event-driven-patterns-phan-2]]: 6 Event-Driven Architecture Patterns — Part 2
 - 2020 · [[wix-2020-sap-xep-ci-cd]]: Making Order in CI/CD Mess
 - 2020 · [[yelp-2020-cassandra-kubernetes-operator]]: Orchestrating Cassandra on Kubernetes with Operators
+- 2020 · [[zerodha-2020-business-dsl]]: A lesson in creating and using niche business DSLs at scale
 - 2021 · [[alibaba-2021-multi-active-dr]]: The Enterprise Multi-Active Disaster Recovery System
 - 2021 · [[asos-2021-aks-hieu-nang-phan-1]]: An AKS Performance Journey: Part 1 — Sizing Everything Up
 - 2021 · [[asos-2021-aks-hieu-nang-phan-2]]: An AKS Performance Journey: Part 2 — Networking It Out
@@ -526,6 +530,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2026 · [[duckdb-2026-ben-trong-bang-iceberg]]: What Is Inside an Iceberg Table?
 - 2026 · [[duckdb-2026-ducklake-1-0]]: DuckLake v1.0: The Lakehouse Format Built on SQL Reaches Production-Readiness
 - 2026 · [[duckdb-2026-ducklake-data-inlining]]: Data Inlining in DuckLake: Unlocking Streaming for Data Lakes
+- 2026 · [[duckdb-2026-peg-parser]]: DuckDB v2.0: Your Database Deserves a Better Parser
 - 2026 · [[ebay-2026-minerva-observability]]: Inside Minerva: building scalable observability for eBay's monetization platform
 - 2026 · [[etsy-2026-sharding-sang-vitess]]: Migrating Etsy's database sharding to Vitess
 - 2026 · [[fastly-2026-gini-edge-capacity]]: Using the Gini Coefficient to Plan Edge Capacity
@@ -567,7 +572,9 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2026 · [[render-2026-workflows-data-pipeline]]: How Render Workflows powers our internal data pipeline
 - 2026 · [[salesforce-2026-load-shedding-tier-0]]: How Intelligent Load Shedding Prevents Cascading Failures in Tier-0 Systems
 - 2026 · [[salesforce-2026-toi-uu-spark-8-trieu-job]]: Apache Spark Resource Optimization: Lessons From Eight Million Jobs a Day
+- 2026 · [[scylladb-2026-async-ffi-rust-csharp]]: A Self-Baked Async FFI Framework for Rust <-> C# Interop
 - 2026 · [[scylladb-2026-bigger-instances-khong-scale]]: When Bigger Instances Don't Scale
+- 2026 · [[scylladb-2026-csharp-driver-tren-rust]]: Building a Faster C# Driver for ScyllaDB…on our Self-Baked C#-Rust FFI Framework
 - 2026 · [[scylladb-2026-ghi-xuong-dia-xfs]]: The Deceptively Simple Act of Writing to Disk
 - 2026 · [[scylladb-2026-integrated-gauges-io]]: Integrated Gauges: Lessons Learned Monitoring Seastar's IO Stack
 - 2026 · [[scylladb-2026-rust-driver-dynamodb]]: Building a New Rust Driver for ScyllaDB's DynamoDB API – with 58% More Throughput
@@ -604,5 +611,6 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2026 · [[warpstream-2026-delayed-sequencing]]: The Art of Being Lazy(log): Lower Latency and Higher Availability With Delayed Sequencing
 - 2026 · [[warpstream-2026-orbit-kafka-migration]]: Automatic Apache Kafka Migrations With Orbit
 - 2026 · [[yelp-2026-flow-sang-typescript]]: Migrating a Large Flow Monorepo to TypeScript
+- 2026 · [[yelp-2026-graphql-codegen]]: Migrating from Apollo Tooling to GraphQL Codegen at Yelp
 - 2026 · [[yelp-2026-webpack-sang-rspack]]: Optimizing Our Build Times by Migrating from Webpack to Rspack
 - 2026 · [[zalando-2026-chuyen-sang-flink]]: From Homegrown to Flink: Migrating a Stateful Ad Event Join at Scale

@@ -1106,6 +1106,27 @@ for k, add, story in [
 ]:
     name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
 
+# Đợt 29 (2026-10-19)
+C.update({
+"slalom": ("Slalom Build", """Nguồn duy nhất của Slalom Build (công ty tư vấn) trong wiki là bài đề xuất kèm proof of concept năm 2016: "Lego monolith" gom nhiều bounded context vào một repo và một đơn vị deploy, ép ranh giới bằng phụ thuộc module Gradle, cho service nói chuyện qua REST hoặc queue. Theo tác giả, cách này cho phần lớn lợi ích của microservices mà không đòi trước các điều kiện như provisioning nhanh, monitoring cho tracing, CD và autoscale, và tách một service ra sau là việc dễ [[slalom-2016-lego-monolith]].""", [
+ (2016, "1. Khởi đầu", "(Bài đề xuất, POC) Lego monolith: bounded context trong một repo và một deploy, module Gradle, REST/queue giữa service, datasource riêng.", "slalom-2016-lego-monolith")]),
+})
+for k, add, story in [
+ ("zerodha", [(2020, "3. Quy mô lớn", "Veto: reverse proxy kiểm tra lệnh trước OMS; luật bỏ DSL govaluate sang Go plugin (503 vs 907 ns/op), test đi kèm từng luật, hot reload.", "zerodha-2020-business-dsl")],
+  " Cuối 2020, Zerodha kể việc đặt Veto trước OMS để từ chối lệnh sai sớm, và chuyển luật của đội rủi ro từ một DSL biểu thức sang Go nạp bằng plugin [[zerodha-2020-business-dsl]]."),
+ ("capitalone", [(2017, "4. Điều chỉnh", "Rời mainframe từng phần: phần đọc giao dịch (khoảng 80% tải) sang DynamoDB + Lambda theo CQRS; dữ liệu sắp theo khoá gây hot partition, phải xáo trộn trước khi nạp.", "capitalone-2017-serverless-transactions")],
+  " Sớm hơn, năm 2017, họ bắt đầu rời mainframe bằng cách chuyển phần đọc giao dịch (khoảng 80% tải) sang một kho đọc serverless trên DynamoDB theo CQRS [[capitalone-2017-serverless-transactions]]."),
+ ("duckdb", [(2018, "1. Khởi đầu", "Dùng parser và grammar lấy từ PostgreSQL ngay từ commit đầu tiên (bài 2026).", "duckdb-2026-peg-parser"),
+             (2026, "4. Điều chỉnh", "Parser PEG thành mặc định ở v2.0 sau các bước autocomplete (v1.2) và opt-in (v1.5); giữ nguyên AST, packrat chống backtracking hàm mũ, grammar mở rộng lúc chạy.", "duckdb-2026-peg-parser")],
+  " Ở tầng SQL, parser mượn từ PostgreSQL năm 2018 được thay dần bằng parser PEG, giữ nguyên AST cho phần sau, và thành mặc định ở v2.0 năm 2026 [[duckdb-2026-peg-parser]]."),
+ ("yelp", [(2023, "4. Điều chỉnh", "apollo-tooling bị khai tử → GraphQL Codegen sinh output giống hệt; fork plugin rồi đẩy lên upstream (v6); chuyển từng lô package, developer không đổi dòng nào (bài 2026).", "yelp-2026-graphql-codegen")],
+  " Cũng trong monorepo đó, công cụ sinh kiểu GraphQL đã bị khai tử được thay bằng GraphQL Codegen theo cách trong suốt với developer, phần sửa công cụ được đẩy lên upstream [[yelp-2026-graphql-codegen]]."),
+ ("scylladb", [(2021, "3. Quy mô lớn", "\"One Driver To Rule Them All\" (hackathon 2021): driver Rust làm lõi, driver ngôn ngữ khác là binding mỏng; C++ rồi Node.js (bài 2026).", "scylladb-2026-async-ffi-rust-csharp"),
+               (2026, "3. Quy mô lớn", "C# RS Driver trên khung FFI async tự viết (Tokio ↔ .NET); nhanh gần gấp đôi fork DataStax khi đồng thời cao (theo ScyllaDB), tạm dừng để ưu tiên Node.js.", "scylladb-2026-csharp-driver-tren-rust")],
+  " Ở phía client, từ 2021 đội driver gom logic vào driver Rust và bọc mỏng cho các ngôn ngữ khác; năm 2026 tới lượt C#, với một khung FFI async tự viết [[scylladb-2026-async-ffi-rust-csharp]] [[scylladb-2026-csharp-driver-tren-rust]]."),
+]:
+    name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
+
 for slug, (name, story, rows) in C.items():
     p = W / "companies" / f"{slug}.md"
     srcs = sorted({r[3] for r in rows}); assert all(s in src for s in srcs), slug

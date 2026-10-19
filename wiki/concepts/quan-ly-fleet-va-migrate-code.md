@@ -1,7 +1,7 @@
 ---
 type: concept
 name: Quản lý fleet và migrate code hàng loạt
-sources: [spotify-2022-doi-data-orchestration, ebay-2022-library-releases, spotify-2023-fleet-management-phan-1, spotify-2023-fleet-management-phan-2, spotify-2023-fleet-management-phan-3, allegro-2024-tu-dong-migrate-code, spotify-2026-honk-migrate-dataset, notion-2025-ratcheting-eslint, stripe-2022-migrate-typescript, yelp-2026-flow-sang-typescript]
+sources: [spotify-2022-doi-data-orchestration, ebay-2022-library-releases, spotify-2023-fleet-management-phan-1, spotify-2023-fleet-management-phan-2, spotify-2023-fleet-management-phan-3, allegro-2024-tu-dong-migrate-code, spotify-2026-honk-migrate-dataset, notion-2025-ratcheting-eslint, stripe-2022-migrate-typescript, yelp-2026-flow-sang-typescript, yelp-2026-graphql-codegen]
 ---
 # Quản lý fleet và migrate code hàng loạt
 
@@ -16,6 +16,7 @@ Trang này nói về thay đổi code và cấu hình trên nhiều repo. Migrat
 - **2022 · eBay:** release lại hơn 3.000 thư viện cũ sau khi chuyển sang Maven: dựng DAG phụ thuộc, ưu tiên nút chặn nhiều cha; đổi từ push (service trung tâm kích job Jenkins) sang pull (job tự hỏi việc tiếp theo): từ 2–3 ngày còn khoảng 2 giờ. [[ebay-2022-library-releases]]
 - **2022 · Stripe:** Flow → TypeScript cho Dashboard (hơn 3,7 triệu dòng) bằng **một PR**: codebase gắn chặt nên chuyển dần là phải sống với hai hệ kiểu; codemod (gốc của Airtable) sửa nhiều tháng, lỗi còn lại chèn `@ts-expect-error` (97.000 → 37.000), khoá monorepo ngày Chủ nhật, chạy lại script và QA ngay trước khi land. [[stripe-2022-migrate-typescript]]
 - **2022→2026 · Yelp:** cùng bài toán Flow → TypeScript nhưng đi **từng package** (570 package, 1,4 triệu dòng, 3 năm 7 tháng) để không lúc nào mất type checking: `flowgen` sinh header Flow từ `.d.ts` làm cầu nối; dogfood 90 package nền trước khi mở; tiến độ tự nguyện chững lại thì chấm điểm package theo đồ thị phụ thuộc và đặt hạn EoL theo quý; phần đuôi đội nền tảng tự chuyển. [[yelp-2026-flow-sang-typescript]]
+- **2023→2026 · Yelp:** đội Client Data **tự nhận toàn bộ migration** codegen GraphQL cho monorepo hơn 500 package: fork hai plugin (yarn patch), rồi đẩy ngược lên upstream thành tuỳ chọn chính thức ở GraphQL Codegen v6 để khỏi giữ bản vá riêng; sửa vài trăm lỗi còn lại từng lô (có trợ giúp của AI). Theo Yelp, bắt từng team tự sửa sẽ thành nhiều tháng điều phối; phần khó nhất là tìm chủ sở hữu code qua các lần tái cơ cấu. [[yelp-2026-graphql-codegen]]
 - **2024 · Allegro:** hơn 2.000 service; breaking change của thư viện nội bộ được migrate bằng recipe OpenRewrite chạy vào chính PR của Dependabot; tự động 90% là đủ; migration có hạn chót thì force-merge PR đã build xanh. Theo Allegro, ai gây breaking change thì viết cách sửa; niềm tin mất nhanh khi PR khó hiểu hoặc chồng chất. [[allegro-2024-tu-dong-migrate-code]]
 - **2025 · Spotify (Honk):** dùng lineage trong Backstage, Fleetshift và coding agent chuyển khoảng 1.800 pipeline khỏi hai dataset bị khai tử: 240 PR; bảng ánh xạ trường tường minh; bỏ Scio vì mỗi team viết một kiểu; repo không có test thì phải kiểm tay. [[spotify-2026-honk-migrate-dataset]]
 - **2025 · Notion:** migrate code bằng ratchet: rule ESLint + baseline số lỗi theo file, CI cấm thêm, hạn mức chỉ đi xuống; lỗi đơn giản có autofixer chạy một lần trên toàn codebase, lỗi khó để người hiểu code sửa dần. Đã dùng cho class → function component, bỏ `any`, bỏ module cũ. [[notion-2025-ratcheting-eslint]]
@@ -43,6 +44,7 @@ Trang này nói về thay đổi code và cấu hình trên nhiều repo. Migrat
 10. **Một lần hay từng phần tuỳ vào cấu trúc phụ thuộc:** codebase gắn chặt, không chia module (Stripe Dashboard) thì một PR được chuẩn bị kỹ rẻ hơn thời kỳ hai hệ cùng sống; codebase chia package (Yelp) thì chuyển dần với cầu nối hai chiều giữ được an toàn suốt quá trình nhưng mất nhiều năm. [[stripe-2022-migrate-typescript]] [[yelp-2026-flow-sang-typescript]]
 11. **Tách "bỏ công cụ cũ" khỏi "sửa hết lỗi":** suppression có đếm (Stripe 37.000) hoặc chỉ cho phần đuôi (Yelp khoảng 2.000) để migration kết thúc trong thời hạn. [[stripe-2022-migrate-typescript]] [[yelp-2026-flow-sang-typescript]]
 12. **Khi tiến độ tự nguyện chững lại, dùng đồ thị phụ thuộc để chọn thứ tự và hạn chót theo quý**; phần đuôi thường do đội nền tảng tự làm. [[yelp-2026-flow-sang-typescript]]
+13. **Migration trong suốt: đổi engine, giữ interface** (cùng đường dẫn file sinh, cùng tên kiểu) để đội làm migration gánh hết độ phức tạp; bản vá cho công cụ bên ngoài thì đẩy ngược lên upstream thay vì giữ fork (Yelp 2026 GraphQL Codegen). [[yelp-2026-graphql-codegen]]
 
 ## Câu hỏi mở
 - Mọi nguồn là tự kể; chưa có nguồn nêu tỉ lệ sự cố do thay đổi tự merge gây ra.
