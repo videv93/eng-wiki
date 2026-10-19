@@ -2,12 +2,12 @@
 type: "company"
 name: "GitHub"
 years: "2021–2026"
-sources: 6
+sources: 7
 ---
 # GitHub
 
 ## Mạch tiến hoá
-Rails + một MySQL; sau đó tách vài tính năng, thêm replica, ProxySQL; nhưng lõi vẫn là cluster `mysql1` được scale dọc liên tục. Từ 2019 họ **tách ảo** bằng schema domain + linter rồi dời vật lý bằng Vitess hoặc write-cutover tự viết; tải mỗi host giảm một nửa [[github-2021-partitioning-mysql]]. Song song, số developer gấp đôi làm quy trình deploy qua chatops vỡ, nên họ chuyển sang deploy tự động nhiều tầng canary [[github-2021-cai-thien-deploy]]. Hai bài cho thấy hai trục scale: dữ liệu và tổ chức. Năm 2026, bản tự host GitHub Enterprise Server bỏ cụm Elasticsearch trải qua primary và replica (gây khoá khi bảo trì) để dùng Cross Cluster Replication [[github-2026-search-ha-ghes]]. Cuối 2026, GitHub bắt đầu làm lại chính hạ tầng Git (Spokes) vì tải từ agent: tách lớp bền khỏi lớp phục vụ đọc để ghi và đọc scale độc lập [[github-2026-git-cho-agent]]. Ở quy mô nhỏ hơn, năm 2023 search của GitHub Docs rời index trong bộ nhớ tiến trình sang Elasticsearch khi nhân 8 ngôn ngữ × 5 phiên bản [[github-2023-docs-search]]. Năm 2024, data residency được làm như một target deploy thêm của cùng code, chỉ merge khi mọi target thành công [[github-2024-data-residency]].
+Rails + một MySQL; sau đó tách vài tính năng, thêm replica, ProxySQL; nhưng lõi vẫn là cluster `mysql1` được scale dọc liên tục. Từ 2019 họ **tách ảo** bằng schema domain + linter rồi dời vật lý bằng Vitess hoặc write-cutover tự viết; tải mỗi host giảm một nửa [[github-2021-partitioning-mysql]]. Song song, số developer gấp đôi làm quy trình deploy qua chatops vỡ, nên họ chuyển sang deploy tự động nhiều tầng canary [[github-2021-cai-thien-deploy]]. Hai bài cho thấy hai trục scale: dữ liệu và tổ chức. Năm 2026, bản tự host GitHub Enterprise Server bỏ cụm Elasticsearch trải qua primary và replica (gây khoá khi bảo trì) để dùng Cross Cluster Replication [[github-2026-search-ha-ghes]]. Cuối 2026, GitHub bắt đầu làm lại chính hạ tầng Git (Spokes) vì tải từ agent: tách lớp bền khỏi lớp phục vụ đọc để ghi và đọc scale độc lập [[github-2026-git-cho-agent]]. Ở quy mô nhỏ hơn, năm 2023 search của GitHub Docs rời index trong bộ nhớ tiến trình sang Elasticsearch khi nhân 8 ngôn ngữ × 5 phiên bản [[github-2023-docs-search]]. Năm 2024, data residency được làm như một target deploy thêm của cùng code, chỉ merge khi mọi target thành công [[github-2024-data-residency]]. Ở khâu ship, cách gom PR thành "train" từ 2016 được thay bằng merge queue trong 2021–2023, tính năng sau đó bán cho khách [[github-2024-merge-queue]].
 
 ## Timeline
 Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
@@ -15,9 +15,11 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 | Năm | Giai đoạn | Thay đổi | Nguồn |
 |---|---|---|---|
 | trước 2011 ("hơn 10 năm trước") | 1. Khởi đầu | Ruby on Rails + một MySQL chứa phần lớn dữ liệu. | [[github-2021-partitioning-mysql]] |
+| 2016 | 3. Quy mô lớn | Deploy trước merge bằng "train" gom tới 15 PR, hay trật bánh, có lần chờ hơn 8 giờ (bài 2024). | [[github-2024-merge-queue]] |
 | 2019 | 3. Quy mô lớn | `mysql1` 950K query/giây; bắt đầu schema domain, query/transaction linter. | [[github-2021-partitioning-mysql]] |
 | 2020 | 3. Quy mô lớn | Developer gấp đôi làm chatops vỡ; deploy dạng máy trạng thái: canary 2% → 20% → 100%, gate 5 phút. | [[github-2021-cai-thien-deploy]] |
 | 2021 | 3. Quy mô lớn | Dời 130 bảng bận nhất sang cluster riêng (write-cutover vài chục ms); tải mỗi host giảm 50%. | [[github-2021-partitioning-mysql]] |
+| 2021 | 3. Quy mô lớn | Merge queue: gom nhóm động, tự loại PR xung đột; chuyển dần 2021–2023; 2.500 PR/tháng, thời gian chờ −33% (bài 2024). | [[github-2024-merge-queue]] |
 | 2023 | 2. Tăng trưởng | Search của GitHub Docs: từ index trong bộ nhớ Node.js sang Elasticsearch; một query với ma trận boost và độ phổ biến. | [[github-2023-docs-search]] |
 | 2024 | 3. Quy mô lớn | Data residency (EU): mở rộng Enterprise Cloud trên Azure, thêm target vào pipeline deploy then merge, pipeline sinh tự động cho hơn 100 service. | [[github-2024-data-residency]] |
 | 2026 | 4. Điều chỉnh | Search HA cho GitHub Enterprise Server: bỏ cụm Elasticsearch trải hai node, dùng cụm một node + Cross Cluster Replication. | [[github-2026-search-ha-ghes]] |
@@ -25,6 +27,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 
 ## Concept liên quan
 - [[chon-database-theo-workload]]
+- [[ci-va-build-quy-mo-lon]]
 - [[deploy-va-release-an-toan]]
 - [[do-tin-cay-va-multi-region]]
 - [[failover-va-replica]]

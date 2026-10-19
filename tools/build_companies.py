@@ -1127,6 +1127,42 @@ for k, add, story in [
 ]:
     name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
 
+# Đợt 30 (2026-10-19): bài ngoài sheet trả lời câu hỏi mở
+C.update({
+"buildkite": ("Buildkite", """Nguồn duy nhất của Buildkite (dịch vụ CI) trong wiki là bài 2023 về khoá chính: từ hai định danh (số nguyên tăng dần làm khoá chính, UUID cho bên ngoài) sang UUID có thời gian. Bản thử "v4 có timestamp" năm 2022 làm WAL của primary giảm 50%, còn đặt nhãn v7 thì làm hỏng hệ thống của vài khách vốn kiểm version; năm 2023 họ dùng UUIDv7 làm khoá chính cho mọi bảng mới vì sắp shard DB theo organization [[buildkite-2023-uuidv7]].""", [
+ (2022, "2. Tăng trưởng", "UUID \"v4 có timestamp\" thay UUID ngẫu nhiên; WAL primary −50%; nhãn v7 làm hỏng hệ thống của khách (bài 2023).", "buildkite-2023-uuidv7"),
+ (2023, "2. Tăng trưởng", "UUIDv7 làm khoá chính cho mọi bảng mới, chuẩn bị shard DB Pipelines theo organization.", "buildkite-2023-uuidv7")]),
+"clearstreet": ("Clear Street", """Nguồn duy nhất của Clear Street (hạ tầng môi giới chứng khoán, thành lập 2018) trong wiki là bài 2020 về transactional outbox: mỗi service có API gRPC và API streaming qua Kafka; Debezium chỉ nghe các bảng hậu tố `events` chứa message Avro do service tự ghi trong cùng giao dịch, để không phơi schema DB nội bộ lên Kafka. Chạy production khoảng hai năm; phần kể vấn đề gặp phải chưa thấy đăng [[clearstreet-2020-transactional-outbox]].""", [
+ (2018, "1. Khởi đầu", "Outbox (bảng hậu tố events, Avro, Schema Registry) + Debezium đọc WAL Postgres lên Kafka thay cho 2PC (bài 2020).", "clearstreet-2020-transactional-outbox")]),
+})
+C["whatsapp"] = (C["whatsapp"][0], """Năm 2012, một server FreeBSD + Erlang giữ 2,28 triệu kết nối TCP mà vẫn dư CPU, nhờ nâng giới hạn kernel [[whatsapp-2012-2-trieu-ket-noi]]. Bản tóm tắt của HighScalability đầu 2014 cho thêm phần câu chuyện (nguồn thứ cấp, tác giả tự nói chưa biết kiến trúc tổng thể): server bắt đầu từ ejabberd rồi viết lại phần lớn, đổi XMPP sang giao thức riêng; tin nhắn chỉ xếp hàng trên server tới khi client lấy; đi từ 200K lên 2,8 triệu kết nối mỗi máy bằng cách gỡ tranh chấp khoá trong BEAM và FreeBSD, đo mỗi giây theo độ dài hàng đợi message, kiểm thử bằng traffic production. Đầu 2014: 450 triệu user, 50 tỉ tin/ngày, 32 kỹ sư [[whatsapp-2014-kien-truc-erlang]].""", C["whatsapp"][2] + [
+ (2011, "2. Tăng trưởng", "(Qua HighScalability) 200K → 2,8 triệu kết nối/máy: gỡ tranh chấp khoá trong BEAM, vá FreeBSD, đo mỗi giây, test bằng traffic thật (bài 2014).", "whatsapp-2014-kien-truc-erlang"),
+ (2014, "3. Quy mô lớn", "(Qua HighScalability) 450 triệu user, 50 tỉ tin/ngày, 32 kỹ sư, hơn 8.000 core; ejabberd → giao thức riêng, không lưu lịch sử chat.", "whatsapp-2014-kien-truc-erlang")])
+for k, add, story in [
+ ("gitlab", [(2017, "2. Tăng trưởng", "Mất dữ liệu: xoá nhầm thư mục DB primary khi dựng lại replica; năm cơ chế dự phòng đều hỏng; khôi phục 18 giờ từ snapshot staging, mất khoảng 6 giờ dữ liệu.", "gitlab-2017-postmortem-mat-du-lieu-db")],
+  " Trước đó, ngày 31/1/2017, GitLab.com mất khoảng 6 giờ dữ liệu DB: kỹ sư dựng lại replica bằng tay đã xoá nhầm primary, và mọi backup đều hỏng âm thầm (pg_dump sai phiên bản, email cảnh báo bị chặn, không ai sở hữu việc kiểm tra) [[gitlab-2017-postmortem-mat-du-lieu-db]]."),
+ ("netflix", [(2012, "3. Quy mô lớn", "Đêm Giáng sinh: dữ liệu trạng thái ELB của AWS bị xoá nhầm, streaming trên TV ở châu Mỹ gián đoạn khoảng 7 giờ; chịu được mất AZ nhưng chưa chịu được lỗi cấp region.", "netflix-2012-su-co-dem-giang-sinh"),
+              (2013, "3. Quy mô lớn", "Active-active us-east-1 + us-west-2: stateless, không gọi xuyên region, DNS hai lớp, Zuul chặn traffic nhầm region và đặt trần, Cassandra đa region, EVCache invalidate qua SQS, Chaos Kong.", "netflix-2013-active-active-multi-region")],
+  " Sự cố ELB của AWS đêm Giáng sinh 2012 cho thấy thiết kế ba AZ không đỡ được lỗi cấp region [[netflix-2012-su-co-dem-giang-sinh]]; cuối 2013 Netflix chạy active-active giữa hai region ở Mỹ, diễn tập cả cắt mạng giữa region lẫn dồn toàn bộ traffic sang một region [[netflix-2013-active-active-multi-region]]."),
+ ("meta", [(2018, "3. Quy mô lớn", "Predictive test selection: bắt hơn 99,9% hồi quy với khoảng 1/3 số test phụ thuộc bắc cầu; hiệu suất hạ tầng test gấp đôi.", "meta-2018-predictive-test-selection"),
+           (2022, "3. Quy mô lớn", "Cache made consistent: Polaris đo bất biến từ phía client, consistency tracing; TAO từ 6 lên 10 số 9 nhất quán ở thang 5 phút.", "meta-2022-cache-made-consistent")],
+  " Ở tầng công cụ, Facebook năm 2018 chọn test theo xác suất học từ lịch sử thay vì theo phụ thuộc build [[meta-2018-predictive-test-selection]]; năm 2022 Meta kể cách đo và truy vết độ nhất quán của TAO, đưa nó từ 6 lên 10 số 9 [[meta-2022-cache-made-consistent]]."),
+ ("github", [(2016, "3. Quy mô lớn", "Deploy trước merge bằng \"train\" gom tới 15 PR, hay trật bánh, có lần chờ hơn 8 giờ (bài 2024).", "github-2024-merge-queue"),
+             (2021, "3. Quy mô lớn", "Merge queue: gom nhóm động, tự loại PR xung đột; chuyển dần 2021–2023; 2.500 PR/tháng, thời gian chờ −33% (bài 2024).", "github-2024-merge-queue")],
+  " Ở khâu ship, cách gom PR thành \"train\" từ 2016 được thay bằng merge queue trong 2021–2023, tính năng sau đó bán cho khách [[github-2024-merge-queue]]."),
+ ("twitter", [(2013, "3. Quy mô lớn", "(Qua HighScalability) Home timeline fan-out lúc ghi vào Redis (3 bản, 800 phần tử); search ngược lại; tài khoản rất lớn chuyển sang trộn lúc đọc.", "twitter-2013-timeline-fan-out")],
+  " Bản tóm tắt talk năm 2013 cho thấy timeline: 300K QPS đọc so với 6.000 ghi/giây nên fan-out lúc ghi vào Redis, trừ các tài khoản hàng chục triệu follower được trộn lúc đọc [[twitter-2013-timeline-fan-out]]."),
+ ("linkedin", [(2014, "3. Quy mô lớn", "Jay Kreps (O'Reilly): phản biện lambda, đề xuất kappa (một hệ stream, xử lý lại bằng job thứ hai từ đầu log Kafka); LinkedIn giữ hơn 1 PB Kafka online.", "linkedin-2014-questioning-lambda")],
+  " Năm 2014, Jay Kreps (khi đó ở LinkedIn) đặt tên kiến trúc kappa: thay vì giữ cả Hadoop lẫn Storm cho cùng kết quả, xử lý lại bằng cách chạy lại job stream từ đầu log Kafka [[linkedin-2014-questioning-lambda]]."),
+ ("notion", [(2023, "3. Quy mô lớn", "Reshard 32 → 96 shard Postgres: dời logical schema, logical replication (3 ngày → 12 giờ), shard PgBouncer, dark read, failover có replication ngược; không downtime.", "notion-2023-great-re-shard")],
+  " Hai năm sau lần shard đầu, đầu 2023 Notion reshard từ 32 lên 96 máy không downtime bằng cách dời logical schema có sẵn sang máy mới [[notion-2023-great-re-shard]]."),
+ ("segment", [(2018, "3. Quy mô lớn", "Centrifuge: queue ảo theo (khách, đích) trên MySQL, một Director ghi mỗi DB, xoay vòng DB 30 phút; 400K request/giây ra ngoài, giữ 85 triệu event khi một đối tác sập.", "segment-2018-centrifuge")],
+  " Cùng năm, Centrifuge thay các queue theo đích bằng queue ảo theo cặp (khách, đích) lưu trong MySQL, giữ cô lập lỗi phía đích sau khi gộp service [[segment-2018-centrifuge]]."),
+ ("uber", [(2024, "3. Quy mô lớn", "SubmitQueue: ưu tiên build để thay đổi nhỏ vượt thay đổi lớn khi giao hoán (BLRD), dự đoán thời gian build; tài nguyên CI −53%, P95 chờ −37% (bài 2025).", "uber-2025-giam-chi-phi-ci")],
+  " Năm 2024, SubmitQueue (hàng đợi giữ main luôn xanh) được đổi chiến lược ưu tiên build, giảm 53% tài nguyên CI và 37% thời gian chờ [[uber-2025-giam-chi-phi-ci]]."),
+]:
+    name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
+
 for slug, (name, story, rows) in C.items():
     p = W / "companies" / f"{slug}.md"
     srcs = sorted({r[3] for r in rows}); assert all(s in src for s in srcs), slug

@@ -1,7 +1,7 @@
 ---
 type: concept
 name: Đổi ngôn ngữ và runtime
-sources: [whatsapp-2012-2-trieu-ket-noi, twitter-2013-tweets-per-second, grab-2016-rails-sang-go, slack-2016-php, discord-2017-elixir-5m-users, instagram-2017-tat-python-gc, discord-2020-go-sang-rust, discord-2023-trillions-messages, grab-2025-counter-service-rust, allegro-2015-tien-hoa-kien-truc, uber-2016-bai-hoc-2000-ky-su, pinterest-2018-kien-truc-feed, zerodha-2021-scale-bang-le-thuong, clickhouse-2026-wal-rus, bytedance-2022-cloudwego-middleware, bytedance-2024-kitex-performance, bytedance-2022-hertz-http-framework, triggerdev-2026-node-sang-bun, bytedance-2022-kitex-thong-nhat-open-source, instagram-2019-python-strict-modules, stripe-2022-migrate-typescript, yelp-2026-flow-sang-typescript, zerodha-2020-business-dsl, scylladb-2026-async-ffi-rust-csharp, scylladb-2026-csharp-driver-tren-rust]
+sources: [whatsapp-2012-2-trieu-ket-noi, twitter-2013-tweets-per-second, grab-2016-rails-sang-go, slack-2016-php, discord-2017-elixir-5m-users, instagram-2017-tat-python-gc, discord-2020-go-sang-rust, discord-2023-trillions-messages, grab-2025-counter-service-rust, allegro-2015-tien-hoa-kien-truc, uber-2016-bai-hoc-2000-ky-su, pinterest-2018-kien-truc-feed, zerodha-2021-scale-bang-le-thuong, clickhouse-2026-wal-rus, bytedance-2022-cloudwego-middleware, bytedance-2024-kitex-performance, bytedance-2022-hertz-http-framework, triggerdev-2026-node-sang-bun, bytedance-2022-kitex-thong-nhat-open-source, instagram-2019-python-strict-modules, stripe-2022-migrate-typescript, yelp-2026-flow-sang-typescript, zerodha-2020-business-dsl, scylladb-2026-async-ffi-rust-csharp, scylladb-2026-csharp-driver-tren-rust, whatsapp-2014-kien-truc-erlang]
 ---
 # Đổi ngôn ngữ và runtime
 
@@ -14,6 +14,7 @@ Ngôn ngữ ban đầu được chọn để làm nhanh. Khi lớn lên, nó có
   - đội đã có kinh nghiệm JVM (search, Flock).
 
   Sau khi viết lại: 10–20K request/giây/host. Họ viết lại **theo từng service** chứ không một lần. [[twitter-2013-tweets-per-second]]
+- **2011→2014 · WhatsApp (qua HighScalability):** bắt đầu từ ejabberd (Erlang), viết lại phần lớn, đổi XMPP sang giao thức riêng và **vá chính máy ảo BEAM** (khoá, bộ cấp phát, tạm dừng GC khi hàng đợi dài). Theo đội WhatsApp, số server nhỏ là nhờ Erlang; HighScalability lưu ý lượng patch làm nhận định này bớt chắc. Facebook Chat từng dùng Erlang (2009) rồi bỏ vì khó tuyển người. [[whatsapp-2014-kien-truc-erlang]]
 - **2012 · WhatsApp:** Erlang trên FreeBSD; một máy giữ hơn 2 triệu kết nối. Bài không giải thích lý do chọn. [[whatsapp-2012-2-trieu-ket-noi]]
 - **~2014–2015 · Allegro:** khi chia thành microservices theo DDD thì chuyển từ PHP sang JVM (chủ yếu Java). Cái giá họ nêu: chi phí học, phải tuyển thêm developer Java. [[allegro-2015-tien-hoa-kien-truc]]
 - **2014→2021 · ByteDance:** Go được đưa vào cho push service giữ kết nối lâu rồi lan ra nhờ framework chung (Kite 2016, Kitex 2020, hơn 30.000 microservice năm 2021). [[bytedance-2022-cloudwego-middleware]] Tối ưu tiếp (2019–2023): codec sinh code và JIT hạ phần CPU cho codec từ 3,58% còn 0,78%; **gctuner** nâng GOGC khi bộ nhớ còn dưới ngưỡng (kẹp 50–500) vì GC mặc định chạy mỗi lần heap gấp đôi dù máy còn nhiều RAM; lưu ý cgroup giới hạn thời gian CPU chứ không phải số CPU. [[bytedance-2024-kitex-performance]]

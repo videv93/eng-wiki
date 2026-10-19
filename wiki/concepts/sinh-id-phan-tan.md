@@ -1,7 +1,7 @@
 ---
 type: concept
 name: Sinh ID phân tán
-sources: [twitter-2010-snowflake, instagram-2011-sharding-ids, discord-2017-billions-messages, figma-2024-horizontal-sharding, segment-2017-ksuid, wix-2015-mysql-thay-nosql, twilio-2014-thay-data-pipeline, pinterest-2013-tu-0-den-hang-chuc-ty-pageview]
+sources: [twitter-2010-snowflake, instagram-2011-sharding-ids, discord-2017-billions-messages, figma-2024-horizontal-sharding, segment-2017-ksuid, wix-2015-mysql-thay-nosql, twilio-2014-thay-data-pipeline, pinterest-2013-tu-0-den-hang-chuc-ty-pageview, buildkite-2023-uuidv7]
 ---
 # Sinh ID phân tán
 
@@ -21,6 +21,7 @@ Khi chỉ có một database, `AUTO_INCREMENT` là đủ. Khi dữ liệu nằm 
 - **2015 · Wix:** dùng MySQL như kho key/value, active-active ở 3 DC; bỏ serial key (gây lock, khó active-active), dùng **GUID do client sinh** (`varchar(50)`). [[wix-2015-mysql-thay-nosql]]
 - **2017 · Discord:** mọi ID là Snowflake. Nhờ sắp được theo thời gian, `message_id` làm luôn clustering key trong Cassandra (thay cho `created_at`, vốn có thể trùng). [[discord-2017-billions-messages]]
 - **~2017 · Segment:** UUIDv4 không sắp được nên không gom log theo khoảng ID trên S3. **KSUID** = 32 bit timestamp (theo giây) + 128 bit ngẫu nhiên, 160 bit, base62 27 ký tự, sắp theo thứ tự từ điển = sắp theo thời gian. Không host ID, không phối hợp. Bài cũng tóm lược lịch sử: Apollo UID 64 bit → UUIDv1 (MAC, làm lộ máy) → v4 ngẫu nhiên; Flake (128 bit). [[segment-2017-ksuid]]
+- **2022→2023 · Buildkite:** từ hai định danh (số nguyên làm khoá chính, UUID cho bên ngoài) sang UUID có thời gian: thử bản "v4 có timestamp" (đặt nhãn v7 làm hỏng hệ thống của vài khách hàng vốn kiểm version), WAL của primary giảm 50%; rồi **UUIDv7 làm khoá chính cho mọi bảng mới** vì sắp shard DB theo organization, số nguyên tăng dần cần phối hợp giữa DB. Đã cân nhắc ShardingID của Instagram, khoá phức hợp của Shopify. [[buildkite-2023-uuidv7]]
 - **2024 · Figma:** mặt trái. Khoá shard là auto-increment hoặc ID tiền tố timestamp kiểu Snowflake; chia theo khoảng thì dữ liệu mới dồn vào một shard. Họ **hash khoá trước khi route**. Sau khi shard ngang, họ vẫn phải giải lại bài toán **sinh ID duy nhất toàn cục cho khoá chính** (ghi trong danh sách việc còn lại). [[figma-2024-horizontal-sharding]]
 
 ## Các lựa chọn và đánh đổi
@@ -40,5 +41,5 @@ Khi chỉ có một database, `AUTO_INCREMENT` là đủ. Khi dữ liệu nằm 
 6. Có ba cách đảm bảo duy nhất: **phối hợp** (ticket server, ZooKeeper), **định danh máy** (worker/MAC), hoặc **ngẫu nhiên đủ lớn** (UUIDv4, KSUID). Cách thứ ba không cần thành phần vận hành nào, nhưng phải chấp nhận ID lớn hơn 64 bit (Segment).
 
 ## Câu hỏi mở
-- KSUID ([[segment-2017-ksuid]]) đã trả lời một phần: timestamp + ngẫu nhiên, 160 bit. UUIDv7 và ULID theo cùng ý tưởng nhưng **chưa có nguồn** trong wiki.
+- KSUID ([[segment-2017-ksuid]]) đã trả lời một phần: timestamp + ngẫu nhiên, 160 bit. UUIDv7 đã có nguồn: Buildkite 2023 chuyển khoá chính sang UUIDv7, WAL giảm 50% khi bỏ UUID ngẫu nhiên, và gặp bẫy tương thích (hệ của khách kiểm version) ([[buildkite-2023-uuidv7]]). ULID vẫn chưa có nguồn production.
 - Figma sẽ sinh ID toàn cục bằng cách nào sau khi shard? Chờ bài tiếp của Figma.

@@ -2088,6 +2088,63 @@
   ],
   "scylladb-2026-csharp-driver-tren-rust": [
    "doi-ngon-ngu-va-runtime"
+  ],
+  "clearstreet-2020-transactional-outbox": [
+   "event-driven-va-message-queue",
+   "giao-dich-phan-tan"
+  ],
+  "twitter-2013-timeline-fan-out": [
+   "realtime-va-fan-out",
+   "hot-partition-va-thundering-herd"
+  ],
+  "notion-2023-great-re-shard": [
+   "sharding-va-tach-database",
+   "migration-khong-downtime"
+  ],
+  "linkedin-2014-questioning-lambda": [
+   "pipeline-du-lieu-va-analytics",
+   "event-driven-va-message-queue"
+  ],
+  "netflix-2012-su-co-dem-giang-sinh": [
+   "su-co-va-postmortem",
+   "do-tin-cay-va-multi-region"
+  ],
+  "gitlab-2017-postmortem-mat-du-lieu-db": [
+   "su-co-va-postmortem",
+   "failover-va-replica"
+  ],
+  "meta-2018-predictive-test-selection": [
+   "ci-va-build-quy-mo-lon"
+  ],
+  "segment-2018-centrifuge": [
+   "event-driven-va-message-queue",
+   "hot-partition-va-thundering-herd",
+   "monolith-va-microservices"
+  ],
+  "netflix-2013-active-active-multi-region": [
+   "do-tin-cay-va-multi-region",
+   "cache-va-invalidation",
+   "load-shedding-va-backpressure"
+  ],
+  "buildkite-2023-uuidv7": [
+   "sinh-id-phan-tan",
+   "sharding-va-tach-database"
+  ],
+  "meta-2022-cache-made-consistent": [
+   "cache-va-invalidation",
+   "observability-va-monitoring"
+  ],
+  "whatsapp-2014-kien-truc-erlang": [
+   "scale-doc-truoc",
+   "doi-ngon-ngu-va-runtime",
+   "realtime-va-fan-out"
+  ],
+  "github-2024-merge-queue": [
+   "ci-va-build-quy-mo-lon",
+   "deploy-va-release-an-toan"
+  ],
+  "uber-2025-giam-chi-phi-ci": [
+   "ci-va-build-quy-mo-lon"
   ]
  },
  "url_slug": {
@@ -2532,7 +2589,21 @@
   "https://duckdb.org/2026/08/20/duckdb-20-peg-parser.html": "duckdb-2026-peg-parser",
   "https://engineeringblog.yelp.com/2026/07/migrating-to-graphql-codegen.html": "yelp-2026-graphql-codegen",
   "https://www.scylladb.com/2026/08/31/async-ffi-framework-for-rust-c-interop/": "scylladb-2026-async-ffi-rust-csharp",
-  "https://www.scylladb.com/2026/09/22/building-a-faster-c-sharp-driver/": "scylladb-2026-csharp-driver-tren-rust"
+  "https://www.scylladb.com/2026/09/22/building-a-faster-c-sharp-driver/": "scylladb-2026-csharp-driver-tren-rust",
+  "https://about.gitlab.com/blog/2017/02/10/postmortem-of-database-outage-of-january-31/": "gitlab-2017-postmortem-mat-du-lieu-db",
+  "https://netflixtechblog.com/active-active-for-multi-regional-resiliency-c47719f6685b": "netflix-2013-active-active-multi-region",
+  "https://netflixtechblog.com/a-closer-look-at-the-christmas-eve-outage-d7b409a529ee": "netflix-2012-su-co-dem-giang-sinh",
+  "https://engineering.fb.com/2022/06/08/core-infra/cache-made-consistent/": "meta-2022-cache-made-consistent",
+  "https://engineering.fb.com/2018/11/21/developer-tools/predictive-test-selection/": "meta-2018-predictive-test-selection",
+  "https://github.blog/engineering/engineering-principles/how-github-uses-merge-queue-to-ship-hundreds-of-changes-every-day/": "github-2024-merge-queue",
+  "https://buildkite.com/resources/blog/goodbye-integers-hello-uuids/": "buildkite-2023-uuidv7",
+  "http://highscalability.com/blog/2013/7/8/the-architecture-twitter-uses-to-deal-with-150m-active-users.html": "twitter-2013-timeline-fan-out",
+  "http://highscalability.com/blog/2014/2/26/the-whatsapp-architecture-facebook-bought-for-19-billion.html": "whatsapp-2014-kien-truc-erlang",
+  "https://www.oreilly.com/radar/questioning-the-lambda-architecture/": "linkedin-2014-questioning-lambda",
+  "https://www.notion.com/blog/the-great-re-shard": "notion-2023-great-re-shard",
+  "https://segment.com/blog/introducing-centrifuge/": "segment-2018-centrifuge",
+  "https://clearstreet.io/news/blog/transactional-outboxes": "clearstreet-2020-transactional-outbox",
+  "https://www.uber.com/blog/slashing-ci-costs-at-uber/": "uber-2025-giam-chi-phi-ci"
  },
  "skipped": {
   "https://engineering.zalando.com/posts/2016/07/scaling-our-tech-organization-and-architecture.html": "chỉ là link video talk, không có nội dung",
@@ -2586,6 +2657,7 @@
   "https://neon.com/blog/from-webpack-to-vite": "đổi bundler cho console front-end, lõi là HMR khi dev local; lệch sang frontend",
   "https://www.alibabacloud.com/blog/best-practices-for-o%26m-of-large-scale-microservice-applications-in-the-serverless-era_598137": "bài quảng bá sản phẩm SAE",
   "http://highscalability.com/blog/2014/5/12/4-architecture-issues-when-scaling-web-applications-bottlene.html": "lời khuyên chung về scale web app (guest post), không gắn hệ thống cụ thể",
-  "https://www.scylladb.com/2026/04/21/interleaving-writes-in-seastar/": "sửa một giới hạn của output stream trong Seastar bằng invariant test và debug nhờ AI; lệch sang quy trình code"
+  "https://www.scylladb.com/2026/04/21/interleaving-writes-in-seastar/": "sửa một giới hạn của output stream trong Seastar bằng invariant test và debug nhờ AI; lệch sang quy trình code",
+  "https://www.uber.com/blog/research/keeping-master-green-at-scale/": "trang chỉ có abstract của paper EuroSys 2019 (SubmitQueue); thay bằng bài blog uber-xxxx-giam-chi-phi-ci (Slashing CI Costs at Uber)"
  }
 }

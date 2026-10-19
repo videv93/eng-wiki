@@ -1,7 +1,7 @@
 ---
 type: concept
 name: Giao dịch phân tán và nhất quán xuyên service
-sources: [wix-2015-mysql-thay-nosql, eleme-2020-giao-dich-phan-6, ebay-2019-grit-giao-dich-phan-tan, mercari-2019-giao-dich-thanh-toan, notion-2021-shard-postgres, figma-2024-horizontal-sharding, triggerdev-2024-xmin-horizon-vacuum, shopify-2026-redis-sang-mysql, riotgames-2015-chat-phan-3-persistence, wix-2020-6-event-driven-patterns-phan-2, deno-2023-deno-kv-internals, walmart-2019-bcdr-microservices, grammarly-2023-billing-platform, stripe-2026-stripe-credits]
+sources: [wix-2015-mysql-thay-nosql, eleme-2020-giao-dich-phan-6, ebay-2019-grit-giao-dich-phan-tan, mercari-2019-giao-dich-thanh-toan, notion-2021-shard-postgres, figma-2024-horizontal-sharding, triggerdev-2024-xmin-horizon-vacuum, shopify-2026-redis-sang-mysql, riotgames-2015-chat-phan-3-persistence, wix-2020-6-event-driven-patterns-phan-2, deno-2023-deno-kv-internals, walmart-2019-bcdr-microservices, grammarly-2023-billing-platform, stripe-2026-stripe-credits, clearstreet-2020-transactional-outbox]
 ---
 # Giao dịch phân tán và nhất quán xuyên service
 
@@ -15,6 +15,7 @@ Với một DB quan hệ, `BEGIN … COMMIT` lo hết. Khi dữ liệu bị chia
 - **2015 · Wix:** dùng MySQL như kho key/value, **không dùng transaction**. Họ thay bằng thứ tự ghi có chủ đích: ghi site trước, ghi route sau. Route chưa có thì site chưa ai tìm thấy, nên trạng thái luôn nhất quán, cùng lắm có bản ghi mồ côi. [[wix-2015-mysql-thay-nosql]]
 - **2015 · Riot Games:** bỏ khoá và 2PC khi chuyển chat sang Riak (AP); hai server cùng sửa danh sách bạn tạo sibling, và lần đọc sau gộp **mutation log dạng CRDT** một cách xác định (hai lời mời đồng thời đều còn). [[riotgames-2015-chat-phan-3-persistence]]
 - **2016 · Ele.me:** khi tách giao dịch thuận/nghịch, họ chưa tách hẳn **trạng thái** khỏi **sự kiện nghiệp vụ** phía trên. Theo tác giả, chính điều đó gây nhiều vấn đề ở ranh giới và distributed transaction về sau. [[eleme-2020-giao-dich-phan-6]]
+- **2018→2020 · Clear Street:** bỏ 2PC (theo họ chậm và phức tạp), dùng **transactional outbox + CDC (Debezium)** để publish lên Kafka nhất quán với giao dịch Postgres. [[clearstreet-2020-transactional-outbox]]
 - **2019 · eBay (GRIT):** hướng "hạ tầng lo": kết hợp OCC, 2PC và deterministic DB.
   - thực thi lạc quan ghi lại read-set/write-set;
   - mỗi DB kiểm tra xung đột rồi một bộ điều phối toàn cục ra quyết định; commit "logic" khi write-set đã ghi bền vào log;
@@ -58,6 +59,6 @@ Với một DB quan hệ, `BEGIN … COMMIT` lo hết. Khi dữ liệu bị chia
 
 ## Câu hỏi mở
 - Chưa có nguồn nào kể dùng **2PC/XA trong production** ở quy mô lớn và kết quả thế nào; GRIT chỉ có bài giới thiệu protocol.
-- Saga hay outbox pattern ở các công ty khác (Uber, Grab) chưa có trong wiki. Grammarly 2023 xác nhận dùng transactional outbox trong hệ billing nhưng chỉ liệt kê, không kể cách triển khai hay sự cố ([[grammarly-2023-billing-platform]]).
+- Saga hay outbox pattern: Clear Street (2018–2020) kể outbox + Debezium ở production nhưng chưa kể sự cố ([[clearstreet-2020-transactional-outbox]]); saga vẫn chưa có nguồn. Grammarly 2023 xác nhận dùng transactional outbox trong hệ billing nhưng chỉ liệt kê, không kể cách triển khai hay sự cố ([[grammarly-2023-billing-platform]]).
 - Liên hệ: [[monolith-va-microservices]] (tách service sinh ra bài toán này), [[migration-khong-downtime]] (ghi kép cũng là một dạng giao dịch hai kho).
-- Liên hệ: [[event-driven-va-message-queue]] (event và CDC thay giao dịch xuyên service; outbox mới chỉ có nguồn nhắc tên: Grammarly 2023).
+- Liên hệ: [[event-driven-va-message-queue]] (event và CDC thay giao dịch xuyên service; outbox: Grammarly 2023 nhắc tên, Clear Street 2020 kể cách làm).

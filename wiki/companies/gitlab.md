@@ -1,19 +1,20 @@
 ---
 type: "company"
 name: "GitLab"
-years: "2019–2020"
-sources: 6
+years: "2017–2020"
+sources: 7
 ---
 # GitLab
 
 ## Mạch tiến hoá
-GitLab.com (~3 triệu user, 2019) dùng một replica Postgres trễ 8 giờ để khôi phục sau một lần xoá nhầm trong 90 phút [[gitlab-2019-delayed-replication]]. Cùng năm, team Delivery bỏ release tháng có feature freeze và làm continuous delivery ngay trên hạ tầng cũ, trước khi lên Kubernetes: số deploy tăng từ khoảng 7 lên 35 mỗi tháng [[gitlab-2019-hanh-trinh-cicd-kubernetes]]. Cùng năm, một lỗi SSH chập chờn hoá ra là "tyranny of the clock": job định kỳ của người dùng cùng chạy đầu phút làm sshd từ chối kết nối [[gitlab-2019-tyranny-of-the-clock]]. Cùng năm 2019, GitLab kể hai bước đưa Elasticsearch lên GitLab.com: index quá lớn (khoảng 66% dung lượng repo) nên chuyển sang index chọn lọc theo group và tự dogfood [[gitlab-2019-elasticsearch-phan-1]] [[gitlab-2019-elasticsearch-phan-2]]. Năm 2020 họ công bố khung 5 giai đoạn kiểm soát chi phí cloud, từ gán chi phí theo service tới cảnh báo chi tiêu bất thường [[gitlab-2020-toi-uu-chi-phi-ha-tang]].
+GitLab.com (~3 triệu user, 2019) dùng một replica Postgres trễ 8 giờ để khôi phục sau một lần xoá nhầm trong 90 phút [[gitlab-2019-delayed-replication]]. Cùng năm, team Delivery bỏ release tháng có feature freeze và làm continuous delivery ngay trên hạ tầng cũ, trước khi lên Kubernetes: số deploy tăng từ khoảng 7 lên 35 mỗi tháng [[gitlab-2019-hanh-trinh-cicd-kubernetes]]. Cùng năm, một lỗi SSH chập chờn hoá ra là "tyranny of the clock": job định kỳ của người dùng cùng chạy đầu phút làm sshd từ chối kết nối [[gitlab-2019-tyranny-of-the-clock]]. Cùng năm 2019, GitLab kể hai bước đưa Elasticsearch lên GitLab.com: index quá lớn (khoảng 66% dung lượng repo) nên chuyển sang index chọn lọc theo group và tự dogfood [[gitlab-2019-elasticsearch-phan-1]] [[gitlab-2019-elasticsearch-phan-2]]. Năm 2020 họ công bố khung 5 giai đoạn kiểm soát chi phí cloud, từ gán chi phí theo service tới cảnh báo chi tiêu bất thường [[gitlab-2020-toi-uu-chi-phi-ha-tang]]. Trước đó, ngày 31/1/2017, GitLab.com mất khoảng 6 giờ dữ liệu DB: kỹ sư dựng lại replica bằng tay đã xoá nhầm primary, và mọi backup đều hỏng âm thầm (pg_dump sai phiên bản, email cảnh báo bị chặn, không ai sở hữu việc kiểm tra) [[gitlab-2017-postmortem-mat-du-lieu-db]].
 
 ## Timeline
 Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 
 | Năm | Giai đoạn | Thay đổi | Nguồn |
 |---|---|---|---|
+| 2017 | 2. Tăng trưởng | Mất dữ liệu: xoá nhầm thư mục DB primary khi dựng lại replica; năm cơ chế dự phòng đều hỏng; khôi phục 18 giờ từ snapshot staging, mất khoảng 6 giờ dữ liệu. | [[gitlab-2017-postmortem-mat-du-lieu-db]] |
 | 2019 | 3. Quy mô lớn | Delayed replica 8 giờ (archive recovery) + PITR; khôi phục label bị xoá trong 90 phút. | [[gitlab-2019-delayed-replication]] |
 | 2019 | 3. Quy mô lớn | Bỏ feature freeze, CD trên hạ tầng cũ (90% release tự động), rồi mới chuyển dần sang Kubernetes. | [[gitlab-2019-hanh-trinh-cicd-kubernetes]] |
 | 2019 | 2. Tăng trưởng | Lỗi SSH chập chờn do cron đầu phút vượt MaxStartups; tăng ngưỡng, rate limit HAProxy, đổi sang leastconn. | [[gitlab-2019-tyranny-of-the-clock]] |
