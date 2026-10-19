@@ -2,12 +2,12 @@
 type: "company"
 name: "Yelp"
 years: "2020–2026"
-sources: 7
+sources: 8
 ---
 # Yelp
 
 ## Mạch tiến hoá
-Kafka của Yelp (hàng chục tỷ message/ngày) chuyển từ EC2 + Puppet lên PaaS nội bộ PaaSTA trên Kubernetes với operator tự viết và Cruise Control (2021) [[yelp-2021-kafka-on-paasta-phan-1]]; migration không downtime bằng cách gấp đôi broker rồi dời partition qua Cruise Control, darklaunch trước (2022) [[yelp-2022-kafka-on-paasta-phan-2]]. Trước Kafka, Cassandra đã lên Kubernetes bằng operator (2020) [[yelp-2020-cassandra-kubernetes-operator]]; failover giữa hai region dựa trên năng lực dư nằm sẵn trong mọi container và tài nguyên tự chỉnh (2021) [[yelp-2021-failover-strategy]]. Về front-end, monorepo JavaScript chuyển từ Flow sang TypeScript từng package trong hơn ba năm mà không lúc nào mất type checking [[yelp-2026-flow-sang-typescript]], và đổi bundler sang Rspack bằng cấu hình adapter [[yelp-2026-webpack-sang-rspack]]. Cũng trong monorepo đó, công cụ sinh kiểu GraphQL đã bị khai tử được thay bằng GraphQL Codegen theo cách trong suốt với developer, phần sửa công cụ được đẩy lên upstream [[yelp-2026-graphql-codegen]].
+Kafka của Yelp (hàng chục tỷ message/ngày) chuyển từ EC2 + Puppet lên PaaS nội bộ PaaSTA trên Kubernetes với operator tự viết và Cruise Control (2021) [[yelp-2021-kafka-on-paasta-phan-1]]; migration không downtime bằng cách gấp đôi broker rồi dời partition qua Cruise Control, darklaunch trước (2022) [[yelp-2022-kafka-on-paasta-phan-2]]. Trước Kafka, Cassandra đã lên Kubernetes bằng operator (2020) [[yelp-2020-cassandra-kubernetes-operator]]; failover giữa hai region dựa trên năng lực dư nằm sẵn trong mọi container và tài nguyên tự chỉnh (2021) [[yelp-2021-failover-strategy]]. Về front-end, monorepo JavaScript chuyển từ Flow sang TypeScript từng package trong hơn ba năm mà không lúc nào mất type checking [[yelp-2026-flow-sang-typescript]], và đổi bundler sang Rspack bằng cấu hình adapter [[yelp-2026-webpack-sang-rspack]]. Cũng trong monorepo đó, công cụ sinh kiểu GraphQL đã bị khai tử được thay bằng GraphQL Codegen theo cách trong suốt với developer, phần sửa công cụ được đẩy lên upstream [[yelp-2026-graphql-codegen]]. Tháng 4/2026, server-driven UI được nối với design system qua thư viện sinh từ một định nghĩa, có cơ chế version để app cũ vẫn hiển thị được [[yelp-2026-server-driven-ui-nhat-quan]].
 
 ## Timeline
 Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
@@ -21,6 +21,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 | 2022 | 4. Điều chỉnh | Flow → TypeScript từng package (570 package, 1,4 triệu dòng) từ 2022 tới 2/2026; flowgen làm cầu nối, hạn EoL theo quý (bài 2026). | [[yelp-2026-flow-sang-typescript]] |
 | 2023 | 4. Điều chỉnh | apollo-tooling bị khai tử → GraphQL Codegen sinh output giống hệt; fork plugin rồi đẩy lên upstream (v6); chuyển từng lô package, developer không đổi dòng nào (bài 2026). | [[yelp-2026-graphql-codegen]] |
 | 2026 | 3. Quy mô lớn | Webpack → Rspack: cấu hình adapter, bật dần theo trang, cache di chuyển được; build tích hợp −52%. | [[yelp-2026-webpack-sang-rspack]] |
+| 2026 | 3. Quy mô lớn | Konbini: định nghĩa component JSON sinh thư viện cho 4 nền tảng; spec + version của client, hàm migrate backport khi breaking change (bài 4/2026). | [[yelp-2026-server-driven-ui-nhat-quan]] |
 
 ## Concept liên quan
 - [[chi-phi-ha-tang]]

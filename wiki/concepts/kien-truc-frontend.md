@@ -1,7 +1,7 @@
 ---
 type: concept
 name: Kiến trúc frontend
-sources: [meta-2020-facebook-com-tech-stack, wix-2021-hieu-nang-website-ha-tang, yelp-2026-webpack-sang-rspack, railway-2026-frontend-bo-nextjs, allegro-2026-micro-frontend-deploy-doc-lap, inngest-2026-bo-nextjs-sang-tanstack-start, cloudflare-2026-vinext-nextjs-bang-ai, tinder-2019-phoenix-experimentation-phan-2, shopify-2026-helix-native-migration]
+sources: [meta-2020-facebook-com-tech-stack, wix-2021-hieu-nang-website-ha-tang, yelp-2026-webpack-sang-rspack, railway-2026-frontend-bo-nextjs, allegro-2026-micro-frontend-deploy-doc-lap, inngest-2026-bo-nextjs-sang-tanstack-start, cloudflare-2026-vinext-nextjs-bang-ai, tinder-2019-phoenix-experimentation-phan-2, shopify-2026-helix-native-migration, yelp-2026-server-driven-ui-nhat-quan]
 ---
 # Kiến trúc frontend
 
@@ -20,6 +20,7 @@ Trang này giữ phần kiến trúc và hạ tầng phía frontend. Công cụ 
 - **2026 · Inngest:** đội nhỏ kiêm nhiều việc thấy Next.js App Router/RSC quá nặng về nhận thức; lùi khỏi RSC, nâng cấp, thử Turbopack hai lần vẫn load trang dev 10–12 giây. Prototype ba framework, chọn TanStack Start, chuyển một lần (Dev Server khoảng một tuần, Dashboard vài tuần của một engineer có AI chép mẫu); load trang dev còn 2–3 giây; bù PR khổng lồ bằng UAT, một lần rollback. [[inngest-2026-bo-nextjs-sang-tanstack-start]]
 - **2026 · Cloudflare (nhà cung cấp):** viết lại bề mặt API Next.js trên Vite (vinext) thay vì dịch ngược output build như OpenNext, trong chưa tới một tuần bởi một người điều khiển AI (khoảng 1.100 USD token), với test chuyển từ repo Next.js làm đặc tả; build nhanh 1,6–4,4 lần, bundle nhỏ hơn khoảng 57% trên app thử 33 route. Pre-render theo traffic thật: chỉ render trước các trang chiếm 90% lượt xem. [[cloudflare-2026-vinext-nextjs-bang-ai]]
 - **2026 · Shopify:** chuyển app Shopify (hơn 300 màn hình) từ React Native về native bằng công cụ agent Helix: checkpoint nhỏ với code cũ làm đặc tả, so ảnh bản mới với bản cũ ở cùng trạng thái bằng một model làm reviewer thiết kế (so pixel không dùng được giữa hai framework), review theo tài liệu kiến trúc. [[shopify-2026-helix-native-migration]]
+- **2026 · Yelp, 4/2026:** server-driven UI dùng chung design system: một định nghĩa JSON mỗi component sinh thư viện Python, Kotlin, Swift, TypeScript; client gửi spec + version (`android@23.0`), backend chọn version component gửi được và gọi hàm `migrate` để backport khi có breaking change. [[yelp-2026-server-driven-ui-nhat-quan]]
 
 ## Các lựa chọn và đánh đổi
 | Lựa chọn | Được | Mất | Nguồn |

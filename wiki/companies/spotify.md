@@ -2,12 +2,12 @@
 type: "company"
 name: "Spotify"
 years: "2021–2026"
-sources: 7
+sources: 8
 ---
 # Spotify
 
 ## Mạch tiến hoá
-Hai nguồn của Spotify trong wiki đều về nền tảng nội bộ Backstage. Năm 2021, khi team hạ tầng giữ cluster Kubernetes ở nhiều region và team tính năng chỉ deploy lên, Spotify viết plugin Kubernetes cho Backstage để người sở hữu service xem service của mình trên mọi cluster ở một chỗ [[spotify-2021-kubernetes-cho-developer]]. Năm 2025–2026, lineage trong Backstage và công cụ Fleet Management (cùng coding agent Honk) được dùng để chuyển khoảng 1.800 pipeline khỏi hai dataset bị khai tử; phần không chuẩn hoá hoặc thiếu test thì tự động hoá không với tới [[spotify-2026-honk-migrate-dataset]]. Trước đó, từ 2019, nền tảng dữ liệu chuyển điều phối 20.000 pipeline mỗi ngày từ thư viện Luigi/Flo sang dịch vụ Flyte để nâng cấp tập trung và nhìn được workflow [[spotify-2022-doi-data-orchestration]]. Từ 2021, Fleet Management biến thay đổi xuyên suốt thành việc của cả fleet: hạ tầng khai báo trên Kubernetes, BOM và Fleetshift gửi PR tự merge tới hàng nghìn repo [[spotify-2023-fleet-management-phan-1]] [[spotify-2023-fleet-management-phan-2]] [[spotify-2023-fleet-management-phan-3]]. Năm 2021 nhóm Search đưa thực hành thí nghiệm vào thói quen bằng template, champion và holdback theo quý để đo tổng tác động [[spotify-2022-experimentation-search]].
+Hai nguồn của Spotify trong wiki đều về nền tảng nội bộ Backstage. Năm 2021, khi team hạ tầng giữ cluster Kubernetes ở nhiều region và team tính năng chỉ deploy lên, Spotify viết plugin Kubernetes cho Backstage để người sở hữu service xem service của mình trên mọi cluster ở một chỗ [[spotify-2021-kubernetes-cho-developer]]. Năm 2025–2026, lineage trong Backstage và công cụ Fleet Management (cùng coding agent Honk) được dùng để chuyển khoảng 1.800 pipeline khỏi hai dataset bị khai tử; phần không chuẩn hoá hoặc thiếu test thì tự động hoá không với tới [[spotify-2026-honk-migrate-dataset]]. Trước đó, từ 2019, nền tảng dữ liệu chuyển điều phối 20.000 pipeline mỗi ngày từ thư viện Luigi/Flo sang dịch vụ Flyte để nâng cấp tập trung và nhìn được workflow [[spotify-2022-doi-data-orchestration]]. Từ 2021, Fleet Management biến thay đổi xuyên suốt thành việc của cả fleet: hạ tầng khai báo trên Kubernetes, BOM và Fleetshift gửi PR tự merge tới hàng nghìn repo [[spotify-2023-fleet-management-phan-1]] [[spotify-2023-fleet-management-phan-2]] [[spotify-2023-fleet-management-phan-3]]. Năm 2021 nhóm Search đưa thực hành thí nghiệm vào thói quen bằng template, champion và holdback theo quý để đo tổng tác động [[spotify-2022-experimentation-search]]. Tháng 6/2026, Chief Architect tổng kết rằng đầu tư nhiều năm vào Fleet Management, Backstage và chuẩn hoá là thứ làm coding agent dùng được ở quy mô lớn, còn nút thắt chuyển sang review [[spotify-2026-coding-khong-con-la-rang-buoc]].
 
 ## Timeline
 Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
@@ -21,6 +21,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 | 2021 | 3. Quy mô lớn | Thực hành thí nghiệm ở nhóm Search: template, điều phối thí nghiệm, quy tắc quyết định đặt trước, holdback theo quý (bài 2/2022). | [[spotify-2022-experimentation-search]] |
 | 2022 | 3. Quy mô lớn | Fleetshift + automerger + Fleetsweep + BOM: hơn 270.000 PR năm 2022, 77% tự merge; rollout theo cohort. | [[spotify-2023-fleet-management-phan-3]] |
 | 2025 | 3. Quy mô lớn | Khai tử hai dataset (khoảng 1.800 pipeline phụ thuộc): lineage Backstage + Fleetshift + coding agent, 240 PR tự động; bỏ Scio vì không chuẩn hoá. | [[spotify-2026-honk-migrate-dataset]] |
+| 2026 | 3. Quy mô lớn | Talk Code with Claude: hơn 2,5 triệu PR bảo trì tự động, Honk làm phần sửa code khó, chuẩn hoá stack là hạ tầng cho agent; PR tăng 76% (bài 6/2026). | [[spotify-2026-coding-khong-con-la-rang-buoc]] |
 
 ## Concept liên quan
 - [[coding-agent-trong-engineering]]

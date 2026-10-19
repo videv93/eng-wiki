@@ -2,12 +2,12 @@
 type: "company"
 name: "Meta"
 years: "2013–2026"
-sources: 9
+sources: 11
 ---
 # Meta
 
 ## Mạch tiến hoá
-Facebook khởi đầu trên LAMP với mỗi trường đại học một DB; mở rộng bằng Memcache, rồi TAO, rồi data center riêng, edge cạnh ISP và region nhiều toà nhà. Giai đoạn 2010–2020 là các ca góc của hệ phân tán: bất nhất cache giữa region, quản lý fleet hàng triệu máy, che lỗi phần cứng [[meta-2025-tien-hoa-ha-tang]]. Ở tầng MySQL, họ bật GTID cho mọi server năm 2014 và phải sửa MySQL để nâng cấp không downtime [[meta-2014-mysql-gtid]]. Năm 2026, hệ ingestion vài PB/ngày từ MySQL vào warehouse được chuyển từ pipeline do từng team sở hữu sang một dịch vụ do nền tảng quản lý, qua shadow và reverse shadow [[meta-2026-migrate-data-ingestion]]. Từ 2020, AI thay đổi mọi giả định về hạ tầng (cluster GPU đồng bộ thay vì phần cứng rẻ cộng phần mềm che lỗi) [[meta-2025-tien-hoa-ha-tang]]. Ở phía vận hành, năm 2025 Meta mô tả DrP, nền tảng biến playbook điều tra sự cố thành code chạy tự động khi alert bắn [[meta-2025-drp-root-cause]]. Ở tầng phần cứng, năm 2021 Meta mô tả cách tự phát hiện và khắc phục lỗi PCIe trên hàng triệu linh kiện, với rate limit để automation không rút máy hàng loạt [[meta-2021-pcie-faults]]. Một mốc sớm hơn: năm 2011–2013 Facebook gom các backend search riêng về Unicorn, một inverted index trên đồ thị xã hội, làm nền cho Graph Search [[meta-2013-graph-search]]. Ở tầng công cụ, Facebook năm 2018 chọn test theo xác suất học từ lịch sử thay vì theo phụ thuộc build [[meta-2018-predictive-test-selection]]; năm 2022 Meta kể cách đo và truy vết độ nhất quán của TAO, đưa nó từ 6 lên 10 số 9 [[meta-2022-cache-made-consistent]]. Ở frontend, năm 2020 facebook.com được viết lại từ PHP render ở server thành app phía client với ngân sách tài nguyên theo team [[meta-2020-facebook-com-tech-stack]].
+Facebook khởi đầu trên LAMP với mỗi trường đại học một DB; mở rộng bằng Memcache, rồi TAO, rồi data center riêng, edge cạnh ISP và region nhiều toà nhà. Giai đoạn 2010–2020 là các ca góc của hệ phân tán: bất nhất cache giữa region, quản lý fleet hàng triệu máy, che lỗi phần cứng [[meta-2025-tien-hoa-ha-tang]]. Ở tầng MySQL, họ bật GTID cho mọi server năm 2014 và phải sửa MySQL để nâng cấp không downtime [[meta-2014-mysql-gtid]]. Năm 2026, hệ ingestion vài PB/ngày từ MySQL vào warehouse được chuyển từ pipeline do từng team sở hữu sang một dịch vụ do nền tảng quản lý, qua shadow và reverse shadow [[meta-2026-migrate-data-ingestion]]. Từ 2020, AI thay đổi mọi giả định về hạ tầng (cluster GPU đồng bộ thay vì phần cứng rẻ cộng phần mềm che lỗi) [[meta-2025-tien-hoa-ha-tang]]. Ở phía vận hành, năm 2025 Meta mô tả DrP, nền tảng biến playbook điều tra sự cố thành code chạy tự động khi alert bắn [[meta-2025-drp-root-cause]]. Ở tầng phần cứng, năm 2021 Meta mô tả cách tự phát hiện và khắc phục lỗi PCIe trên hàng triệu linh kiện, với rate limit để automation không rút máy hàng loạt [[meta-2021-pcie-faults]]. Một mốc sớm hơn: năm 2011–2013 Facebook gom các backend search riêng về Unicorn, một inverted index trên đồ thị xã hội, làm nền cho Graph Search [[meta-2013-graph-search]]. Ở tầng công cụ, Facebook năm 2018 chọn test theo xác suất học từ lịch sử thay vì theo phụ thuộc build [[meta-2018-predictive-test-selection]]; năm 2022 Meta kể cách đo và truy vết độ nhất quán của TAO, đưa nó từ 6 lên 10 số 9 [[meta-2022-cache-made-consistent]]. Ở frontend, năm 2020 facebook.com được viết lại từ PHP render ở server thành app phía client với ngân sách tài nguyên theo team [[meta-2020-facebook-com-tech-stack]]. Cũng năm 2026, agent được đưa vào hiệu năng hạ tầng: tạo PR sửa tiến cho hồi quy mà FBDetect bắt được và hiện thực cơ hội tối ưu [[meta-2026-agent-capacity-efficiency]], và tìm kernel tối ưu cho fleet phần cứng không đồng nhất [[meta-2026-kernelevolve]].
 
 ## Timeline
 Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
@@ -25,11 +25,15 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 | 2022 | 3. Quy mô lớn | Cache made consistent: Polaris đo bất biến từ phía client, consistency tracing; TAO từ 6 lên 10 số 9 nhất quán ở thang 5 phút. | [[meta-2022-cache-made-consistent]] |
 | 2025 | 3. Quy mô lớn | DrP: playbook điều tra thành code, tự chạy khi alert bắn; 300+ team, 50.000 phân tích/ngày, MTTR giảm 20–80% (theo Meta). | [[meta-2025-drp-root-cause]] |
 | 2026 | 4. Điều chỉnh | Chuyển hệ ingestion MySQL → warehouse (CDC) sang dịch vụ tự quản: shadow → reverse shadow → dọn dẹp. | [[meta-2026-migrate-data-ingestion]] |
+| 2026 | 3. Quy mô lớn | KernelEvolve: agent tìm kernel tối ưu cho GPU và MTIA bằng tree search + harness đánh giá; inference model quảng cáo tăng hơn 60% (bài 4/2026). | [[meta-2026-kernelevolve]] |
+| 2026 | 3. Quy mô lớn | Capacity Efficiency: một nền tảng MCP tools + skills cho cả tìm cơ hội tối ưu lẫn sửa tiến hồi quy hiệu năng (FBDetect); hàng trăm MW thu hồi (bài 4/2026). | [[meta-2026-agent-capacity-efficiency]] |
 
 ## Concept liên quan
 - [[batching-va-round-trip]]
 - [[cache-va-invalidation]]
+- [[chi-phi-ha-tang]]
 - [[ci-va-build-quy-mo-lon]]
+- [[coding-agent-trong-engineering]]
 - [[do-tin-cay-va-multi-region]]
 - [[failover-va-replica]]
 - [[ha-tang-tim-kiem]]

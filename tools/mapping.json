@@ -2488,6 +2488,68 @@
   "doordash-2022-e2e-test-trong-production": [
    "kiem-thu-do-tin-cay",
    "monolith-va-microservices"
+  ],
+  "salesforce-2026-multi-agent-build-test": [
+   "coding-agent-trong-engineering"
+  ],
+  "anthropic-2026-nhieu-ha-tang-trong-eval-agent": [
+   "coding-agent-trong-engineering",
+   "kiem-thu-do-tin-cay"
+  ],
+  "wix-2015-petri-ab-testing": [
+   "thu-nghiem-ab-va-experimentation",
+   "deploy-va-release-an-toan"
+  ],
+  "nubank-2023-operational-excellence": [
+   "xu-ly-su-co-va-on-call"
+  ],
+  "meta-2026-agent-capacity-efficiency": [
+   "coding-agent-trong-engineering",
+   "chi-phi-ha-tang"
+  ],
+  "zalando-2016-merchant-center-rebuild": [
+   "monolith-va-microservices"
+  ],
+  "pulumi-2026-pr-preview-kubernetes": [
+   "kiem-thu-do-tin-cay",
+   "tu-dong-hoa-van-hanh"
+  ],
+  "trivago-2023-bao-cao-test-automation": [
+   "ci-va-build-quy-mo-lon"
+  ],
+  "zalando-2026-zms-budget-split": [
+   "thu-nghiem-ab-va-experimentation"
+  ],
+  "yelp-2026-server-driven-ui-nhat-quan": [
+   "kien-truc-frontend"
+  ],
+  "github-2024-engineering-fundamentals": [
+   "mo-hinh-to-chuc-sre",
+   "nen-tang-noi-bo-cho-service"
+  ],
+  "meta-2026-kernelevolve": [
+   "coding-agent-trong-engineering",
+   "chi-phi-ha-tang"
+  ],
+  "zalando-2025-phan-tich-postmortem-bang-ai": [
+   "su-co-va-postmortem",
+   "xu-ly-su-co-va-on-call"
+  ],
+  "dropbox-2023-vendor-kiem-link-doc": [
+   "bao-mat-ha-tang-va-secret",
+   "su-co-va-postmortem"
+  ],
+  "swiggy-2021-service-level-testing": [
+   "kiem-thu-do-tin-cay",
+   "monolith-va-microservices"
+  ],
+  "spotify-2026-coding-khong-con-la-rang-buoc": [
+   "coding-agent-trong-engineering",
+   "quan-ly-fleet-va-migrate-code",
+   "nen-tang-noi-bo-cho-service"
+  ],
+  "riotgames-2016-test-pipeline-league-client": [
+   "ci-va-build-quy-mo-lon"
   ]
  },
  "url_slug": {
@@ -3032,7 +3094,24 @@
   "https://www.atlassian.com/engineering/automated-testing-5-lessons-from-atlassians-kubernetes-team-on-testing-infrastructure-as-code": "atlassian-2020-test-infrastructure-as-code",
   "https://shopify.engineering/helix": "shopify-2026-helix-native-migration",
   "https://www.coinbase.com/blog/coding-had-a-concurrency-problem-how-mux-helped-solve-it": "coinbase-2026-mux-concurrency",
-  "https://medium.com/pinterest-engineering/what-we-learned-from-an-ios-app-ooms-incident-eb31eada251": "pinterest-2021-su-co-oom-ios"
+  "https://medium.com/pinterest-engineering/what-we-learned-from-an-ios-app-ooms-incident-eb31eada251": "pinterest-2021-su-co-oom-ios",
+  "https://engineering.zalando.com/posts/2026/09/scaling-reliable-experimentation-in-two-sided-adtech-marketplace.html": "zalando-2026-zms-budget-split",
+  "https://www.wix.engineering/post/building-and-open-sourcing-wix-s-a-b-testing-system": "wix-2015-petri-ab-testing",
+  "https://engineering.atspotify.com/2026/6/code-with-claude-coding-is-no-longer-the-constraint": "spotify-2026-coding-khong-con-la-rang-buoc",
+  "https://engineering.salesforce.com/engineering-multi-agent-ai-teams-that-build-and-test-themselves/": "salesforce-2026-multi-agent-build-test",
+  "https://engineering.fb.com/2026/04/16/developer-tools/capacity-efficiency-at-meta-how-unified-ai-agents-optimize-performance-at-hyperscale/": "meta-2026-agent-capacity-efficiency",
+  "https://engineering.fb.com/2026/04/02/developer-tools/kernelevolve-how-metas-ranking-engineer-agent-optimizes-ai-infrastructure/": "meta-2026-kernelevolve",
+  "https://www.anthropic.com/engineering/infrastructure-noise": "anthropic-2026-nhieu-ha-tang-trong-eval-agent",
+  "https://engineering.zalando.com/posts/2025/09/dead-ends-or-data-goldmines-ai-powered-postmortem-analysis.html": "zalando-2025-phan-tich-postmortem-bang-ai",
+  "https://bytes.swiggy.com/service-level-testing-for-microservices-in-swiggy-62b6b3f865f4": "swiggy-2021-service-level-testing",
+  "https://engineering.zalando.com/posts/2016/06/integrated-commerce-merchant-centre-rebuild.html": "zalando-2016-merchant-center-rebuild",
+  "https://tech.trivago.com/post/2023-02-15-how-we-improved-reporting-and-monitoring-of-test-automation-results": "trivago-2023-bao-cao-test-automation",
+  "https://technology.riotgames.com/news/running-automated-test-pipeline-league-client-update": "riotgames-2016-test-pipeline-league-client",
+  "https://www.pulumi.com/blog/building-kubernetes-pr-previews-with-shared-pulumi-components/": "pulumi-2026-pr-preview-kubernetes",
+  "https://engineeringblog.yelp.com/2026/04/keeping-server-driven-ui-consistent-across-platforms.html": "yelp-2026-server-driven-ui-nhat-quan",
+  "https://dropbox.tech/security/changing-how-we-identify-malicious-urls-in-shared-documents": "dropbox-2023-vendor-kiem-link-doc",
+  "https://github.blog/engineering/engineering-principles/githubs-engineering-fundamentals-program-how-we-deliver-on-availability-security-and-accessibility/": "github-2024-engineering-fundamentals",
+  "https://building.nubank.com.br/engineering-operational-excellence-case-continuous-improvement/": "nubank-2023-operational-excellence"
  },
  "skipped": {
   "https://engineering.zalando.com/posts/2016/07/scaling-our-tech-organization-and-architecture.html": "chỉ là link video talk, không có nội dung",
@@ -3099,6 +3178,12 @@
   "https://monzo.com/blog/how-we-cut-time-to-sign-up-for-monzo-us-from-17-minutes-to-4-minutes": "tối ưu funnel sản phẩm (màn hình, autofill, nhà cung cấp KYC), phần hệ thống chỉ một câu",
   "https://www.confluent.io/blog/kafka-authentication-sasl-plain-scram-config-hot-reload/": "hướng dẫn cấu hình login module SASL của nhà cung cấp",
   "https://www.fastly.com/blog/we-built-proxy-behind-firefoxs-new-built-in-vpn-heres-how-it-works": "bài quảng bá, giải thích MASQUE/CONNECT chung, không có chi tiết vận hành",
-  "https://medium.com/atlassian-engineering/automated-testing-5-lessons-from-atlassians-kubernetes-team-on-testing-infrastructure-as-code-d908ccc2a684": "trùng bài: bản Medium của atlassian-2020-test-infrastructure-as-code (đã ingest bản atlassian.com)"
+  "https://medium.com/atlassian-engineering/automated-testing-5-lessons-from-atlassians-kubernetes-team-on-testing-infrastructure-as-code-d908ccc2a684": "trùng bài: bản Medium của atlassian-2020-test-infrastructure-as-code (đã ingest bản atlassian.com)",
+  "https://blog.hotstar.com/effective-api-testing-and-synthetic-monitoring-strategies-6bb1f69f13de": "bài mô tả mức cao (BDD + đọc log APM sau test, kiểm stream video tổng hợp), ngắn, không có số liệu hay thay đổi hệ thống",
+  "https://blog.allegro.tech/2025/10/taming-ai-chaos-a-structured-agent-workflow-for-predicable-coding.html": "hướng dẫn quy trình prompt cá nhân (Architect/Coder trong Copilot), không kể hệ thống thay đổi, không có đo đạc",
+  "https://dagger.io/blog/agent-container-use": "thông báo công cụ Container Use (nhà cung cấp), không có số liệu vận hành; cơ chế worktree/container riêng đã có ở coinbase-2026-mux-concurrency",
+  "https://neon.com/blog/docker-compose-neon-branches-testing": "bài hướng dẫn/quảng bá so sánh Docker Compose với Neon branch, không có hệ thống thật",
+  "https://vitess.io/blog/2020-01-14-vitess-graduation-retrospective/": "bài cộng đồng về tốt nghiệp CNCF, số liệu GitHub, không có thay đổi kỹ thuật",
+  "https://www.inngest.com/blog/have-lots-of-saas-integrations-you-dont-need-lots-of-reliability-models": "bài hướng dẫn của nhà cung cấp (concurrency theo tenant), không kể hệ thống thật nào"
  }
 }

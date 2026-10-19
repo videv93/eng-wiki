@@ -2,12 +2,12 @@
 type: "company"
 name: "Dropbox"
 years: "2016–2023"
-sources: 7
+sources: 8
 ---
 # Dropbox
 
 ## Mạch tiến hoá
-Dropbox luôn là hybrid: metadata ở data center riêng, nội dung file trên S3. Ở ~500 PB họ tự xây Magic Pocket, theo Dropbox vì hiệu năng và unit economics [[dropbox-2016-magic-pocket]]. Cái giá kèm theo là phải tự dựng cả backbone và edge network [[dropbox-2017-backbone-network]]. Đổi lại là những tối ưu không có trên cloud: chuyển sang ổ SMR mật độ cao (90% fleet năm 2023, điện năng/TB giảm 5–6 lần) [[dropbox-2023-smr-storage]], và bỏ SSD cache khi chính nó thành nút thắt và điểm hỏng chung [[dropbox-2022-magic-pocket-bo-ssd-cache]]. Mạch chung: **mật độ tăng thì nút thắt dời chỗ**. Năm 2021 Dropbox mô tả quy trình xử lý sự cố để giữ mục tiêu 99,95%: tự khai báo SEV, chuẩn hoá on-call, và loại bỏ các kịch bản phục hồi lâu hơn 20 phút [[dropbox-2021-incident-management]]. Năm 2022 họ ra thế hệ phần cứng tự thiết kế thứ 6, giữ chỉ bốn loại máy đa dụng thay vì cấu hình riêng cho từng service [[dropbox-2022-phan-cung-the-he-6]]. Năm 2022, một đợt phishing lấy được quyền vào một GitHub organization và 130 repo, dẫn tới việc chuyển toàn bộ sang WebAuthn [[dropbox-2022-su-co-phishing]].
+Dropbox luôn là hybrid: metadata ở data center riêng, nội dung file trên S3. Ở ~500 PB họ tự xây Magic Pocket, theo Dropbox vì hiệu năng và unit economics [[dropbox-2016-magic-pocket]]. Cái giá kèm theo là phải tự dựng cả backbone và edge network [[dropbox-2017-backbone-network]]. Đổi lại là những tối ưu không có trên cloud: chuyển sang ổ SMR mật độ cao (90% fleet năm 2023, điện năng/TB giảm 5–6 lần) [[dropbox-2023-smr-storage]], và bỏ SSD cache khi chính nó thành nút thắt và điểm hỏng chung [[dropbox-2022-magic-pocket-bo-ssd-cache]]. Mạch chung: **mật độ tăng thì nút thắt dời chỗ**. Năm 2021 Dropbox mô tả quy trình xử lý sự cố để giữ mục tiêu 99,95%: tự khai báo SEV, chuẩn hoá on-call, và loại bỏ các kịch bản phục hồi lâu hơn 20 phút [[dropbox-2021-incident-management]]. Năm 2022 họ ra thế hệ phần cứng tự thiết kế thứ 6, giữ chỉ bốn loại máy đa dụng thay vì cấu hình riêng cho từng service [[dropbox-2022-phan-cung-the-he-6]]. Năm 2022, một đợt phishing lấy được quyền vào một GitHub organization và 130 repo, dẫn tới việc chuyển toàn bộ sang WebAuthn [[dropbox-2022-su-co-phishing]]. Năm 2023, một tích hợp với vendor kiểm link độc làm lộ URL người dùng cho khách khác của vendor, khiến Dropbox chuyển sang phát hiện bằng tín hiệu hành vi [[dropbox-2023-vendor-kiem-link-doc]].
 
 ## Timeline
 Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
@@ -24,6 +24,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 | 2022 | 3. Quy mô lớn | Phần cứng tự thiết kế thế hệ 6: bốn loại máy (storage hơn 2 PB/máy, database, compute 1U, edge) thay vì máy riêng cho 100+ service. | [[dropbox-2022-phan-cung-the-he-6]] |
 | 2022 | 3. Quy mô lớn | Phishing giả CircleCI lấy mật khẩu GitHub + OTP khoá phần cứng; mất 130 repo có API key; chuyển sang WebAuthn. | [[dropbox-2022-su-co-phishing]] |
 | 2023 | 3. Quy mô lớn | SMR: điện năng/TB giảm 5–6 lần; thế hệ 6 cần ít hơn 5 MW và chỉ 1/3 diện tích rack cho mỗi exabyte; chuẩn bị cho HAMR. | [[dropbox-2023-smr-storage]] |
+| 2023 | 3. Quy mô lớn | URL trong tài liệu gửi vendor kiểm malware bị lộ cho khách khác của vendor (lỗi tích hợp); dừng gửi, chuyển sang tín hiệu hành vi. | [[dropbox-2023-vendor-kiem-link-doc]] |
 
 ## Concept liên quan
 - [[bao-mat-ha-tang-va-secret]]

@@ -1,7 +1,7 @@
 ---
 type: concept
 name: Mô hình tổ chức SRE
-sources: [booking-2019-reliability-va-product-team, netflix-2020-centralized-sre, mercari-2022-embedded-sre, mercari-2022-gioi-thieu-embedded-sre, achievers-2022-observability-phan-2]
+sources: [booking-2019-reliability-va-product-team, netflix-2020-centralized-sre, mercari-2022-embedded-sre, mercari-2022-gioi-thieu-embedded-sre, achievers-2022-observability-phan-2, github-2024-engineering-fundamentals]
 ---
 # Mô hình tổ chức SRE
 
@@ -18,6 +18,7 @@ Trang này nói về **vị trí và cách làm việc của đội reliability 
 - **2020 · Netflix:** team sở hữu tự trực service của mình; team trung tâm **CORE** không sở hữu service nào, trực alert trên **KPI kinh doanh** (lượt bắt đầu stream mỗi giây), gọi đúng team và làm Incident Manager; sau sự cố lo phân tích sociotechnical và chia sẻ bài học cho toàn công ty. [[netflix-2020-centralized-sre]]
 - **2021→2022 · Mercari:** tách **platform engineering** (công cụ để team sản phẩm tự đi hết vòng đời, khoảng 80% vấn đề chung) khỏi **SRE** (20% riêng theo service, SRE là khách hàng của Platform). SRE **nhúng tạm thời** vào team sản phẩm, trực on-call ở đó, chỉ làm việc độ tin cậy (production readiness, backup, observability, playbook, SLI/SLO), **luân chuyển mỗi hai quý**; đánh giá bằng khảo sát EM/TL, trong đó có câu "team có tự vận hành được khi SRE rời đi không". Hướng tiếp: nhúng theo division thay vì từng team. [[mercari-2022-gioi-thieu-embedded-sre]] Kể từ góc nhìn một SRE nhúng: đưa SLO và error budget thành điều kiện release, thêm SLI gần người dùng. [[mercari-2022-embedded-sre]]
 - **2022 · Achievers:** từ "chỉ SRE trực" sang "engineer sở hữu service trên production". SRE nhân rộng bằng **mặc định do nền tảng sinh**: dashboard và bộ alert golden signals cho mọi service (tắt hay tuỳ biến được), SLO và error budget mà **product owner cam kết dừng làm tính năng** khi không đạt, canary có phân tích tự rollback. [[achievers-2022-observability-phan-2]]
+- **2024 · GitHub:** chuẩn reliability/security nhân rộng bằng chương trình quản trị: scorecard áp tự động theo tier khai trong YAML, vai trò sponsor/champion/delegate ở từng tổ chức, dashboard service chưa đạt theo tier; hướng tới biến scorecard thành control (lệch là sự cố). [[github-2024-engineering-fundamentals]]
 
 ## Các lựa chọn và đánh đổi
 | Mô hình | Ví dụ | Được | Mất |

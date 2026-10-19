@@ -1365,6 +1365,50 @@ for k, add, story in [
 ]:
     name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
 
+# Đợt 37 (2026-10-20): thí nghiệm hai phía, coding agent, phân tích postmortem bằng LLM, test pipeline
+C.update({
+"pulumi": ("Pulumi", """Pulumi là nhà cung cấp infrastructure as code; nguồn duy nhất trong wiki là một bài trên blog của họ (10/2026) kể một team dựng môi trường preview cho hàng trăm PR mỗi ngày: mỗi PR một stack và namespace sinh từ cùng component với Dev/Stage/Prod, cập nhật tuần tự theo stack, và một job đối chiếu định kỳ dọn môi trường mồ côi khi webhook trượt [[pulumi-2026-pr-preview-kubernetes]].""", [
+ (2026, "3. Quy mô lớn", "(Blog nhà cung cấp) PR preview trên Kubernetes: stack + namespace mỗi PR, tuần tự hoá theo stack, job đối chiếu dọn mồ côi/drift; khoảng 4 phút tới khi dùng được.", "pulumi-2026-pr-preview-kubernetes")]),
+})
+for k, old, new in [
+ ("swiggy", "Nguồn duy nhất của Swiggy (giao đồ ăn, Ấn Độ) trong wiki (2017): ", "Swiggy (giao đồ ăn, Ấn Độ), năm 2017: "),
+ ("nubank", "Nguồn duy nhất của Nubank trong wiki (2019): ", "Năm 2019: "),
+]:
+    assert old in C[k][1], k
+    C[k] = (C[k][0], C[k][1].replace(old, new), C[k][2])
+for k, add, story in [
+ ("zalando", [(2016, "2. Tăng trưởng", "Merchant Center làm lại (kế hoạch): Partner Program Java/SOAP chỉ có backend sang REST, Scala/Akka trên AWS, có frontend cho đối tác.", "zalando-2016-merchant-center-rebuild"),
+              (2023, "3. Quy mô lớn", "Đọc hàng nghìn postmortem bằng pipeline LLM nhiều tầng có người kiểm; sự cố datastore chủ yếu do cách dùng, kiểm chứng IaC chặn 25% sự cố datastore về sau (bài 9/2025).", "zalando-2025-phan-tich-postmortem-bang-ai"),
+              (2023, "3. Quy mô lớn", "ZMS Budget Split: chia ngân sách chiến dịch theo biến thể để thí nghiệm quảng cáo không ăn ngân sách của nhau; 8 → hơn 60 thí nghiệm (2023–2025, bài 9/2026).", "zalando-2026-zms-budget-split")],
+  " Sớm hơn, năm 2016, hệ tích hợp đối tác Java/SOAP chỉ có backend được lên kế hoạch làm lại thành API REST trên AWS kèm giao diện cho đối tác tự quản lý [[zalando-2016-merchant-center-rebuild]]. Từ 2023, nhóm datastore đọc hàng nghìn postmortem bằng một pipeline LLM nhiều tầng và rút ra rằng sự cố chủ yếu đến từ cách dùng (cấu hình, capacity) [[zalando-2025-phan-tich-postmortem-bang-ai]]; cùng giai đoạn, mảng quảng cáo chia ngân sách theo biến thể để thí nghiệm trên thị trường hai phía đáng tin [[zalando-2026-zms-budget-split]]."),
+ ("wix", [(2015, "2. Tăng trưởng", "PETRI, hệ experiment thế hệ ba (A/B + feature toggle), mở mã nguồn; client cũ kẹt khi gặp loại filter mới, sửa bằng UnrecognizedFilter.", "wix-2015-petri-ab-testing")],
+  " Cũng năm 2015, hệ experiment PETRI (A/B test và feature toggle dùng chung cơ chế) được viết lại và mở mã nguồn; sự cố tương thích tiến với loại filter mới dẫn tới quy tắc \"loại lạ thì thí nghiệm vô hiệu\" [[wix-2015-petri-ab-testing]]."),
+ ("spotify", [(2026, "3. Quy mô lớn", "Talk Code with Claude: hơn 2,5 triệu PR bảo trì tự động, Honk làm phần sửa code khó, chuẩn hoá stack là hạ tầng cho agent; PR tăng 76% (bài 6/2026).", "spotify-2026-coding-khong-con-la-rang-buoc")],
+  " Tháng 6/2026, Chief Architect tổng kết rằng đầu tư nhiều năm vào Fleet Management, Backstage và chuẩn hoá là thứ làm coding agent dùng được ở quy mô lớn, còn nút thắt chuyển sang review [[spotify-2026-coding-khong-con-la-rang-buoc]]."),
+ ("salesforce", [(2026, "3. Quy mô lớn", "Agent Designer (Marketing Cloud): orchestrator + 7 agent dựng và kiểm đội agent; verifier PASS/WARN/FAIL, tự sửa tối đa 2 lần và 3 USD (bài 9/2026).", "salesforce-2026-multi-agent-build-test")],
+  " Tháng 9/2026, Marketing Cloud mô tả hệ agent dựng và kiểm các đội agent khác, với ranh giới quyền và trần chi phí cho vòng tự sửa [[salesforce-2026-multi-agent-build-test]]."),
+ ("meta", [(2026, "3. Quy mô lớn", "KernelEvolve: agent tìm kernel tối ưu cho GPU và MTIA bằng tree search + harness đánh giá; inference model quảng cáo tăng hơn 60% (bài 4/2026).", "meta-2026-kernelevolve"),
+           (2026, "3. Quy mô lớn", "Capacity Efficiency: một nền tảng MCP tools + skills cho cả tìm cơ hội tối ưu lẫn sửa tiến hồi quy hiệu năng (FBDetect); hàng trăm MW thu hồi (bài 4/2026).", "meta-2026-agent-capacity-efficiency")],
+  " Cũng năm 2026, agent được đưa vào hiệu năng hạ tầng: tạo PR sửa tiến cho hồi quy mà FBDetect bắt được và hiện thực cơ hội tối ưu [[meta-2026-agent-capacity-efficiency]], và tìm kernel tối ưu cho fleet phần cứng không đồng nhất [[meta-2026-kernelevolve]]."),
+ ("anthropic", [(2026, "3. Quy mô lớn", "(Nhà cung cấp) Nhiễu hạ tầng trong eval agent: request = limit gây OOM; không giới hạn tài nguyên làm điểm tăng 6 điểm (bài 2/2026).", "anthropic-2026-nhieu-ha-tang-trong-eval-agent")],
+  " Tháng 2/2026 họ đo rằng riêng cách ép tài nguyên container đã làm điểm benchmark agent lệch tới 6 điểm [[anthropic-2026-nhieu-ha-tang-trong-eval-agent]]."),
+ ("swiggy", [(2021, "3. Quy mô lớn", "Hơn 400 microservice: service level test thay cho chỉ unit test, thư viện Oh-My-Test-Helper (Go, Java); gần trăm service dùng trong 6 tháng.", "swiggy-2021-service-level-testing")],
+  " Năm 2021, với hơn 400 microservice, Swiggy đưa test ở mức API của từng service thành mặc định nhờ một thư viện dựng dependency và mock [[swiggy-2021-service-level-testing]]."),
+ ("trivago", [(2023, "3. Quy mô lớn", "Kết quả test e2e qua Kafka → ELK, report lưu GCS, Grafana báo khi một kịch bản hỏng trên nhiều nhánh.", "trivago-2023-bao-cao-test-automation")],
+  " Năm 2023, kết quả test e2e được đưa vào pipeline log sẵn có để phân biệt lỗi của một PR với lỗi chung [[trivago-2023-bao-cao-test-automation]]."),
+ ("riot-games", [(2016, "3. Quy mô lớn", "Test pipeline cho League client update: staging suite cho test không ổn định, ghép plugin mới với bản Last Known Good, test về repo của plugin.", "riotgames-2016-test-pipeline-league-client")],
+  " Năm 2016, client mới của League có pipeline test nhiều tầng với bước Last Known Good và quy tắc điều tra mọi test hỏng ngay [[riotgames-2016-test-pipeline-league-client]]."),
+ ("yelp", [(2026, "3. Quy mô lớn", "Konbini: định nghĩa component JSON sinh thư viện cho 4 nền tảng; spec + version của client, hàm migrate backport khi breaking change (bài 4/2026).", "yelp-2026-server-driven-ui-nhat-quan")],
+  " Tháng 4/2026, server-driven UI được nối với design system qua thư viện sinh từ một định nghĩa, có cơ chế version để app cũ vẫn hiển thị được [[yelp-2026-server-driven-ui-nhat-quan]]."),
+ ("dropbox", [(2023, "3. Quy mô lớn", "URL trong tài liệu gửi vendor kiểm malware bị lộ cho khách khác của vendor (lỗi tích hợp); dừng gửi, chuyển sang tín hiệu hành vi.", "dropbox-2023-vendor-kiem-link-doc")],
+  " Năm 2023, một tích hợp với vendor kiểm link độc làm lộ URL người dùng cho khách khác của vendor, khiến Dropbox chuyển sang phát hiện bằng tín hiệu hành vi [[dropbox-2023-vendor-kiem-link-doc]]."),
+ ("github", [(2024, "3. Quy mô lớn", "Chương trình Fundamentals: tier và chủ sở hữu trong YAML của service, scorecard tự áp yêu cầu theo tier và mở issue có SLA.", "github-2024-engineering-fundamentals")],
+  " Năm 2024, chuẩn availability/security được áp qua scorecard đọc metadata tier và ownership nằm trong repo mỗi service [[github-2024-engineering-fundamentals]]."),
+ ("nubank", [(2023, "3. Quy mô lớn", "NuSeguros: SLO từ lúc thiết kế, vi phạm SLO tự mở ticket, trực theo tuần, playbook do người trực viết, metric nguyên nhân gốc tạo mới/đã giải.", "nubank-2023-operational-excellence")],
+  " Năm 2023, đơn vị bảo hiểm NuSeguros mô tả vòng vận hành: vi phạm SLO tự sinh ticket, họp mỗi ca trực và theo dõi nguyên nhân gốc tạo mới so với đã giải [[nubank-2023-operational-excellence]]."),
+]:
+    name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
+
 for slug, (name, story, rows) in C.items():
     p = W / "companies" / f"{slug}.md"
     srcs = sorted({r[3] for r in rows}); assert all(s in src for s in srcs), slug

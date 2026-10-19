@@ -2,12 +2,12 @@
 type: "company"
 name: "Wix"
 years: "2015–2022"
-sources: 8
+sources: 9
 ---
 # Wix
 
 ## Mạch tiến hoá
-Năm 2015 Wix dùng MySQL như một kho key/value (blob, không join, không transaction, GUID do client sinh) cho bảng phân giải URL → site, active-active 3 DC, đọc khoảng 1 ms; theo Wix, "MySQL là NoSQL tốt hơn" [[wix-2015-mysql-thay-nosql]]. Năm 2021, Wix Inbox chuyển dữ liệu chat từ Cassandra tự quản (hot spot theo chatroom) sang DynamoDB bằng ba cách tuỳ thuộc tính dữ liệu [[wix-2021-3-cach-migrate-db]]. Năm 2022, sau khi bỏ cách dựng cache từ Kafka compact topic (khởi động pod quá chậm), họ làm thư viện cache chung trên DynamoDB Global Table với CDC phát qua Kafka [[wix-2022-cache-cross-region]]. Năm 2020, team data-streams tổng kết sáu mẫu event-driven trên Kafka cho hơn 1.400 microservice [[wix-2020-6-event-driven-patterns-phan-1]] [[wix-2020-6-event-driven-patterns-phan-2]]. Về CI/CD, cổng Lifecycle nối build, artifact, production và monitoring cho khoảng 1.000 developer (2020) [[wix-2020-sap-xep-ci-cd]]. Năm 2021, Wix kể cách đưa hàng triệu site lên cache nhiều tầng bằng việc tách dữ liệu riêng của khách khỏi HTML [[wix-2021-hieu-nang-website-ha-tang]], và cách chạy code backend của người dùng trên pool pod ấm [[wix-2021-velo-nhieu-container]].
+Năm 2015 Wix dùng MySQL như một kho key/value (blob, không join, không transaction, GUID do client sinh) cho bảng phân giải URL → site, active-active 3 DC, đọc khoảng 1 ms; theo Wix, "MySQL là NoSQL tốt hơn" [[wix-2015-mysql-thay-nosql]]. Năm 2021, Wix Inbox chuyển dữ liệu chat từ Cassandra tự quản (hot spot theo chatroom) sang DynamoDB bằng ba cách tuỳ thuộc tính dữ liệu [[wix-2021-3-cach-migrate-db]]. Năm 2022, sau khi bỏ cách dựng cache từ Kafka compact topic (khởi động pod quá chậm), họ làm thư viện cache chung trên DynamoDB Global Table với CDC phát qua Kafka [[wix-2022-cache-cross-region]]. Năm 2020, team data-streams tổng kết sáu mẫu event-driven trên Kafka cho hơn 1.400 microservice [[wix-2020-6-event-driven-patterns-phan-1]] [[wix-2020-6-event-driven-patterns-phan-2]]. Về CI/CD, cổng Lifecycle nối build, artifact, production và monitoring cho khoảng 1.000 developer (2020) [[wix-2020-sap-xep-ci-cd]]. Năm 2021, Wix kể cách đưa hàng triệu site lên cache nhiều tầng bằng việc tách dữ liệu riêng của khách khỏi HTML [[wix-2021-hieu-nang-website-ha-tang]], và cách chạy code backend của người dùng trên pool pod ấm [[wix-2021-velo-nhieu-container]]. Cũng năm 2015, hệ experiment PETRI (A/B test và feature toggle dùng chung cơ chế) được viết lại và mở mã nguồn; sự cố tương thích tiến với loại filter mới dẫn tới quy tắc "loại lạ thì thí nghiệm vô hiệu" [[wix-2015-petri-ab-testing]].
 
 ## Timeline
 Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
@@ -15,6 +15,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 | Năm | Giai đoạn | Thay đổi | Nguồn |
 |---|---|---|---|
 | 2015 | 2. Tăng trưởng | MySQL làm key/value cho routes/sites (khoảng 100 triệu bản ghi), active-active 3 DC, đọc khoảng 1 ms. | [[wix-2015-mysql-thay-nosql]] |
+| 2015 | 2. Tăng trưởng | PETRI, hệ experiment thế hệ ba (A/B + feature toggle), mở mã nguồn; client cũ kẹt khi gặp loại filter mới, sửa bằng UnrecognizedFilter. | [[wix-2015-petri-ab-testing]] |
 | 2019 | 3. Quy mô lớn | Hiệu năng site: SSR, cache HTML ở hơn 15 region (Varnish + Kafka), tách dữ liệu khách ra endpoint riêng, ETag, CDN, Brotli; CWV tốt tăng 10 lần (bài 2021). | [[wix-2021-hieu-nang-website-ha-tang]] |
 | 2020 | 3. Quy mô lớn | Phần 1 của sáu mẫu event-driven trên Kafka (hơn 1.400 microservice): consume and project, event-driven tới trình duyệt, KV trong RAM bằng compacted topic. | [[wix-2020-6-event-driven-patterns-phan-1]] |
 | 2020 | 3. Quy mô lớn | Phần 2: schedule and forget, events in transactions (exactly-once), atomic KV store đếm batch. | [[wix-2020-6-event-driven-patterns-phan-2]] |
@@ -37,3 +38,4 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[nen-tang-noi-bo-cho-service]]
 - [[scale-doc-truoc]]
 - [[sinh-id-phan-tan]]
+- [[thu-nghiem-ab-va-experimentation]]
