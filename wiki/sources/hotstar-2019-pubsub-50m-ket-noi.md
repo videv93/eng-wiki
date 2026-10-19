@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "2. Lõi dữ liệu & mở rộng"
 url: "https://blog.hotstar.com/building-pubsub-for-50m-concurrent-socket-connections-5506e3c3dabf"
 tags: "MQTT, EMQX, VerneMQ, Pub/sub, Fan-out, Persistent connection, Load testing, MZBench, ELB pre-warm, Erlang distribution, Mnesia, Autoscaling"
-concepts: ["realtime-va-fan-out"]
+concepts: ["realtime-va-fan-out", "load-test-va-capacity"]
 fulltext: false
 read_via: browser
 ---
@@ -44,5 +44,6 @@ read_via: browser
 - Load balancer cũng là một tầng có trần với kết nối bền: pre-warm, chia nhiều LB, hoặc cân tải phía client.
 
 ## Liên quan
+- [[load-test-va-capacity]]
 - [[hotstar-2019-traffic-song-than]] · [[postman-2020-trieu-ket-noi-dong-thoi]] · [[triggerdev-2025-realtime-20000-update]] · [[discord-2017-elixir-5m-users]]
 - [[realtime-va-fan-out]]

@@ -1,7 +1,7 @@
 ---
 type: concept
 name: Vector search và index ANN
-sources: [cockroach-2025-cspann-vector-index, memgraph-2026-single-store-vector-index, qdrant-2026-filtered-vector-search-acorn, elastic-2026-knn-filter-post-filtering]
+sources: [cockroach-2025-cspann-vector-index, memgraph-2026-single-store-vector-index, qdrant-2026-filtered-vector-search-acorn, elastic-2026-knn-filter-post-filtering, elastic-2026-gpu-vector-indexing-cuvs]
 ---
 # Vector search và index ANN
 
@@ -18,6 +18,7 @@ Trang này giữ phần hạ tầng của index vector. Search văn bản (inver
 - **2026 · Memgraph (nhà cung cấp):** vector index là một loại index trong cùng storage engine của graph DB trong bộ nhớ: chung snapshot/WAL, khôi phục cùng lượt, khoá index là con trỏ tới đỉnh, property store chỉ giữ tham chiếu nên vector chỉ có một bản; tìm vector chạy READ_UNCOMMITTED. Bản 3.8.0 giảm RAM 66% (f32) và 76% (f16) so với 3.7.2 cho 1 triệu node × 1024 chiều. [[memgraph-2026-single-store-vector-index]]
 - **2026 · Qdrant (nhà cung cấp):** filter làm đồ thị HNSW rời rạc (bỏ 96% điểm thì còn dưới 1 cạnh mỗi node). Hai cách vá cộng dồn: cạnh thêm theo từng trường payload lúc dựng (dựng chậm 4,4–5,6 lần; giá trị quá phổ biến bị bỏ qua mà không báo) và ACORN-1 lúc tìm (hàng xóm của hàng xóm, latency gấp vài lần); planner đưa filter rất hẹp sang payload index. Ở cấu hình mặc định một filter AND chỉ đạt recall 39,7%. [[qdrant-2026-filtered-vector-search-acorn]]
 - **2026 · Elastic (nhà cung cấp):** pre-filter phải dựng bitset trên mỗi segment, tỉ lệ với kích thước segment (filter phrase rộng: 2,3 ms → 395 ms trên segment 10M). Engine tự chọn post-filter khi độ chọn lọc ước tính ≥ 0,7: lấy dư ứng viên theo mô hình nhị thức, thử lại một lần, rồi lùi về pre-filter nếu thiếu, nên không bao giờ trả thiếu k. Nhanh hơn ở 104/120 cặp trên tập 10M, recall chênh không quá 0,01. [[elastic-2026-knn-filter-post-filtering]]
+- **2026 · Elastic (nhà cung cấp):** dựng đồ thị HNSW trên GPU (NVIDIA cuVS) để CPU dành cho query: 138 triệu vector dưới 10 phút thay vì khoảng 1 giờ, p90 search khi đang index thấp hơn 6 lần, force merge từ khoảng 4 giờ còn 5 phút, recall không đổi (95%). Chi phí dựng lại index là trục riêng khi catalog hay embedding model đổi thường xuyên. [[elastic-2026-gpu-vector-indexing-cuvs]]
 
 ## Các lựa chọn và đánh đổi
 | Lựa chọn | Được | Mất | Nguồn |

@@ -1,7 +1,7 @@
 ---
 type: concept
 name: Quản lý fleet và migrate code hàng loạt
-sources: [spotify-2022-doi-data-orchestration, ebay-2022-library-releases, spotify-2023-fleet-management-phan-1, spotify-2023-fleet-management-phan-2, spotify-2023-fleet-management-phan-3, allegro-2024-tu-dong-migrate-code, spotify-2026-honk-migrate-dataset, notion-2025-ratcheting-eslint, stripe-2022-migrate-typescript, yelp-2026-flow-sang-typescript, yelp-2026-graphql-codegen, etsy-2021-hanh-trinh-typescript]
+sources: [spotify-2022-doi-data-orchestration, ebay-2022-library-releases, spotify-2023-fleet-management-phan-1, spotify-2023-fleet-management-phan-2, spotify-2023-fleet-management-phan-3, allegro-2024-tu-dong-migrate-code, spotify-2026-honk-migrate-dataset, notion-2025-ratcheting-eslint, stripe-2022-migrate-typescript, yelp-2026-flow-sang-typescript, yelp-2026-graphql-codegen, etsy-2021-hanh-trinh-typescript, allegro-2026-agent-migrate-koin-hilt, doordash-2026-don-feature-flag-bang-agent]
 ---
 # Quản lý fleet và migrate code hàng loạt
 
@@ -21,6 +21,8 @@ Trang này nói về thay đổi code và cấu hình trên nhiều repo. Migrat
 - **2024 · Allegro:** hơn 2.000 service; breaking change của thư viện nội bộ được migrate bằng recipe OpenRewrite chạy vào chính PR của Dependabot; tự động 90% là đủ; migration có hạn chót thì force-merge PR đã build xanh. Theo Allegro, ai gây breaking change thì viết cách sửa; niềm tin mất nhanh khi PR khó hiểu hoặc chồng chất. [[allegro-2024-tu-dong-migrate-code]]
 - **2025 · Spotify (Honk):** dùng lineage trong Backstage, Fleetshift và coding agent chuyển khoảng 1.800 pipeline khỏi hai dataset bị khai tử: 240 PR; bảng ánh xạ trường tường minh; bỏ Scio vì mỗi team viết một kiểu; repo không có test thì phải kiểm tay. [[spotify-2026-honk-migrate-dataset]]
 - **2025 · Notion:** migrate code bằng ratchet: rule ESLint + baseline số lỗi theo file, CI cấm thêm, hạn mức chỉ đi xuống; lỗi đơn giản có autofixer chạy một lần trên toàn codebase, lỗi khó để người hiểu code sửa dần. Đã dùng cho class → function component, bỏ `any`, bỏ module cũ. [[notion-2025-ratcheting-eslint]]
+- **2025→2026 · Allegro:** đổi DI của app Android (gần 500 module) từ Koin (nối đồ thị lúc chạy, tới một phần ba cold start) sang Hilt (sinh lúc build): lõi trước, module đã chuyển vẫn có trong Koin dưới dạng proxy, keo tạm cho chiều ngược lại. Quy trình viết thành skill cho coding agent với ví dụ trước/sau và bước build kiểm chứng; thí nghiệm chéo: thời gian developer −76%, tổng −53%. Q2 2026 xong hơn 60 module lõi, còn hơn 400. [[allegro-2026-agent-migrate-koin-hilt]]
+- **2026 · DoorDash:** hơn 60.000 feature flag trên khoảng 623 repo, hơn nghìn flag chết, 2.300 flag mới mỗi tháng. Agent điều phối đọc trạng thái rollout thật qua MCP để đề xuất giá trị đích, người xác nhận, rồi mỗi flag một agent trong git worktree riêng, chỉ mở PR khi build, test, coverage ≥95% và lint qua. 45/50 PR dùng được, 4,79 USD và 13,8 phút mỗi flag, không hồi quy; chỗ hỏng là bỏ sót trong chuỗi gọi dài, không phải sửa sai. [[doordash-2026-don-feature-flag-bang-agent]]
 
 ## Các lựa chọn và đánh đổi
 | Lựa chọn | Được | Mất | Nguồn |

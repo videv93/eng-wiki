@@ -910,7 +910,8 @@
   "dream11-2021-scale-in-scale-out": [
    "chi-phi-ha-tang",
    "tu-dong-hoa-van-hanh",
-   "kiem-thu-do-tin-cay"
+   "kiem-thu-do-tin-cay",
+   "load-test-va-capacity"
   ],
   "achievers-2022-service-mesh-phan-1": [
    "nen-tang-noi-bo-cho-service",
@@ -1045,7 +1046,8 @@
    "xac-thuc-va-phan-quyen"
   ],
   "hotstar-2018-ec2-spot": [
-   "chi-phi-ha-tang"
+   "chi-phi-ha-tang",
+   "load-test-va-capacity"
   ],
   "uber-2026-hybrid-core-allocation": [
    "chi-phi-ha-tang",
@@ -1691,7 +1693,8 @@
    "chi-phi-ha-tang"
   ],
   "hotstar-2019-pubsub-50m-ket-noi": [
-   "realtime-va-fan-out"
+   "realtime-va-fan-out",
+   "load-test-va-capacity"
   ],
   "clickhouse-2026-linkedin-tracing-sang-metric": [
    "tracing-phan-tan",
@@ -2151,7 +2154,8 @@
    "scale-doc-truoc",
    "doi-ngon-ngu-va-runtime",
    "realtime-va-fan-out",
-   "kiem-thu-do-tin-cay"
+   "kiem-thu-do-tin-cay",
+   "load-test-va-capacity"
   ],
   "github-2024-merge-queue": [
    "ci-va-build-quy-mo-lon",
@@ -2309,6 +2313,65 @@
   ],
   "appian-2019-jepsen-chaos-testing-phan-1": [
    "kiem-thu-do-tin-cay"
+  ],
+  "miro-2020-load-test-dang-tin": [
+   "load-test-va-capacity"
+  ],
+  "riotgames-2020-load-test-valorant": [
+   "load-test-va-capacity",
+   "sharding-va-tach-database"
+  ],
+  "cloudflare-2026-vinext-nextjs-bang-ai": [
+   "kien-truc-frontend"
+  ],
+  "allegro-2026-agent-migrate-koin-hilt": [
+   "quan-ly-fleet-va-migrate-code"
+  ],
+  "achievers-2023-load-test-kubernetes-phan-1": [
+   "load-test-va-capacity"
+  ],
+  "tinder-2020-ultimate-load-test": [
+   "load-test-va-capacity",
+   "hot-partition-va-thundering-herd"
+  ],
+  "dream11-2021-torque-performance-testing": [
+   "load-test-va-capacity"
+  ],
+  "miro-2020-ha-tang-load-test": [
+   "load-test-va-capacity"
+  ],
+  "istio-2026-roi-gcp-sang-aws": [
+   "migration-khong-downtime"
+  ],
+  "cockroach-2025-stress-test-resilience": [
+   "kiem-thu-do-tin-cay",
+   "load-shedding-va-backpressure"
+  ],
+  "riotgames-2019-fault-injection-testing": [
+   "kiem-thu-do-tin-cay",
+   "failover-va-replica"
+  ],
+  "capitalone-2020-chaos-engineering-enterprise": [
+   "kiem-thu-do-tin-cay"
+  ],
+  "achievers-2023-load-test-kubernetes-phan-2": [
+   "load-test-va-capacity"
+  ],
+  "goldmansachs-2022-chaos-testing-aws": [
+   "kiem-thu-do-tin-cay"
+  ],
+  "v8-2021-sparkplug": [
+   "doi-ngon-ngu-va-runtime"
+  ],
+  "doordash-2026-don-feature-flag-bang-agent": [
+   "quan-ly-fleet-va-migrate-code",
+   "deploy-va-release-an-toan"
+  ],
+  "v8-2019-performance-cliff-react": [
+   "doi-ngon-ngu-va-runtime"
+  ],
+  "elastic-2026-gpu-vector-indexing-cuvs": [
+   "vector-search-va-index-ann"
   ]
  },
  "url_slug": {
@@ -2804,7 +2867,26 @@
   "https://qdrant.tech/articles/filtered-vector-search-acorn/": "qdrant-2026-filtered-vector-search-acorn",
   "https://memgraph.com/blog/single-store-vector-index": "memgraph-2026-single-store-vector-index",
   "https://www.etsy.com/codeascraft/etsys-journey-to-typescript": "etsy-2021-hanh-trinh-typescript",
-  "https://engineering.grab.com/iOS-CI-infrastructure-with-observability-tools": "grab-2023-ios-ci-observability"
+  "https://engineering.grab.com/iOS-CI-infrastructure-with-observability-tools": "grab-2023-ios-ci-observability",
+  "https://achievers.engineering/load-testing-kubernetes-building-a-framework-part-1-bdc0af4ae7e2": "achievers-2023-load-test-kubernetes-phan-1",
+  "https://achievers.engineering/load-testing-kubernetes-resolving-bottlenecks-and-improving-performance-part-2-c4f08102f105": "achievers-2023-load-test-kubernetes-phan-2",
+  "https://medium.com/miro-engineering/managing-hundreds-of-servers-for-load-testing-autoscaling-custom-monitoring-devops-culture-390fd1c7e699": "miro-2020-ha-tang-load-test",
+  "https://medium.com/miro-engineering/reliable-load-testing-with-regards-to-unexpected-nuances-6f38c82196a5": "miro-2020-load-test-dang-tin",
+  "https://technology.riotgames.com/news/scalability-and-load-testing-valorant": "riotgames-2020-load-test-valorant",
+  "https://medium.com/tinder-engineering/the-ultimate-load-test-c32b37adc11b": "tinder-2020-ultimate-load-test",
+  "https://medium.com/capital-one-tech/3-lessons-learned-from-implementing-chaos-engineering-at-enterprise-28eb3ffecc57": "capitalone-2020-chaos-engineering-enterprise",
+  "https://developer.gs.com/blog/posts/chaos-testing-an-application-on-aws": "goldmansachs-2022-chaos-testing-aws",
+  "https://www.cockroachlabs.com/blog/stress-testing-cockroachdb-resilience/": "cockroach-2025-stress-test-resilience",
+  "https://www.elastic.co/search-labs/blog/vector-indexing-gpu-elasticsearch-cuvs": "elastic-2026-gpu-vector-indexing-cuvs",
+  "https://v8.dev/blog/sparkplug": "v8-2021-sparkplug",
+  "https://v8.dev/blog/react-cliff": "v8-2019-performance-cliff-react",
+  "https://istio.io/latest/blog/2026/retirement-of-gcp/": "istio-2026-roi-gcp-sang-aws",
+  "https://blog.allegro.tech/2026/07/how-ai-agents-halved-effort-migrating-gradle-modules-koin-to-hilt.html": "allegro-2026-agent-migrate-koin-hilt",
+  "https://careersatdoordash.com/blog/automating-feature-flag-cleanup-at-scale-with-a-multi-agent-llm-system/": "doordash-2026-don-feature-flag-bang-agent",
+  "https://blog.cloudflare.com/vinext/": "cloudflare-2026-vinext-nextjs-bang-ai",
+  "https://blog.dream11engineering.com/finding-order-in-chaos-how-we-automated-performance-testing-with-torque-6eb63706fcea": "dream11-2021-torque-performance-testing",
+  "https://technology.riotgames.com/": "riotgames-2019-fault-injection-testing",
+  "https://technology.riotgames.com/news/controlled-chaos-fault-injection-testing": "riotgames-2019-fault-injection-testing"
  },
  "skipped": {
   "https://engineering.zalando.com/posts/2016/07/scaling-our-tech-organization-and-architecture.html": "chỉ là link video talk, không có nội dung",

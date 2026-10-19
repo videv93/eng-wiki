@@ -620,7 +620,7 @@ for k, add, story in [
 
 # Đợt 14 (2026-10-18)
 C.update({
-"cockroach-labs": ("Cockroach Labs", """Nguồn duy nhất của Cockroach Labs trong wiki nói về bên trong storage engine Pebble của CockroachDB: từ v25.4 (bật trong benchmark nightly cuối 6/2025), value lớn được tách khỏi key ra blob file để compaction chỉ chép handle; theo Cockroach Labs, workload value 4 KiB tăng khoảng 47% throughput trên cùng phần cứng. Đây là bài của nhà cung cấp và số liệu do họ tự đo [[cockroach-2026-pebble-value-separation]].""", [
+"cockroach-labs": ("Cockroach Labs", """Bài 2026 của Cockroach Labs nói về bên trong storage engine Pebble của CockroachDB: từ v25.4 (bật trong benchmark nightly cuối 6/2025), value lớn được tách khỏi key ra blob file để compaction chỉ chép handle; theo Cockroach Labs, workload value 4 KiB tăng khoảng 47% throughput trên cùng phần cứng. Đây là bài của nhà cung cấp và số liệu do họ tự đo [[cockroach-2026-pebble-value-separation]].""", [
  (2025, "4. Điều chỉnh", "Value separation trong Pebble (v25.4): blob file, value handle, giới hạn reference depth, blob file rewrite (bài nhà cung cấp, đăng 1/2026).", "cockroach-2026-pebble-value-separation")]),
 "spotify": ("Spotify", """Hiện mới có một nguồn, về tổ chức nền tảng: khi team hạ tầng giữ cluster Kubernetes ở nhiều region và team tính năng chỉ deploy lên, năm 2021 Spotify viết plugin Kubernetes cho Backstage (developer portal nội bộ, nay mã nguồn mở) để người sở hữu service xem trạng thái service của mình trên mọi cluster ở một chỗ [[spotify-2021-kubernetes-cho-developer]].""", [
  (2021, "3. Quy mô lớn", "Plugin Kubernetes cho Backstage: góc nhìn theo service, gom trạng thái từ nhiều cluster/region vào service catalog.", "spotify-2021-kubernetes-cho-developer")]),
@@ -1165,7 +1165,7 @@ for k, add, story in [
 
 # Đợt 31 (2026-10-19): phạm vi mở rộng (security, AI/vector, frontend, kiểm thử độ tin cậy)
 C.update({
-"doordash": ("DoorDash", """Nguồn duy nhất của DoorDash trong wiki là bài 2022 của một thực tập sinh nghiên cứu (CMU): chaos engineering ở production không hợp với DoorDash vì khách mất đơn, nên thử fault injection có hệ thống ở mức service (Filibuster): tiêm mọi lỗi có thể ở từng chỗ gọi RPC khi chạy test chức năng, buộc developer khai báo hành vi khi dependency lỗi; mới chạy được trên hai service ở môi trường dev [[doordash-2022-fault-injection]].""", [
+"doordash": ("DoorDash", """Nguồn đầu tiên của DoorDash trong wiki là bài 2022 của một thực tập sinh nghiên cứu (CMU): chaos engineering ở production không hợp với DoorDash vì khách mất đơn, nên thử fault injection có hệ thống ở mức service (Filibuster): tiêm mọi lỗi có thể ở từng chỗ gọi RPC khi chạy test chức năng, buộc developer khai báo hành vi khi dependency lỗi; mới chạy được trên hai service ở môi trường dev [[doordash-2022-fault-injection]].""", [
  (2021, "3. Quy mô lớn", "Filibuster: fault injection có hệ thống mức service cho Kotlin/gRPC, prototype trên hai service (bài 2022).", "doordash-2022-fault-injection")]),
 })
 for k, add, story in [
@@ -1225,7 +1225,7 @@ C.update({
  (2019, "3. Quy mô lớn", "Đưa Jepsen vào Jenkins: dịch vụ đi kèm ngoài tầm nemesis, credential qua biến môi trường, kết quả UNSTABLE/FAILURE.", "appian-2019-jepsen-chaos-testing-phan-2")]),
 "go": ("Go", """Nguồn duy nhất của dự án Go trong wiki (2023): thư viện chuẩn thêm log có cấu trúc `log/slog` sau hơn một năm thiết kế công khai, tách frontend Logger khỏi backend Handler để các thư viện log sẵn có (logrus, zap, logr) dùng chung một backend thay vì bị thay thế [[go-2023-structured-logging-slog]].""", [
  (2023, "3. Quy mô lớn", "log/slog trong Go 1.21: Logger/Handler, tối ưu theo khảo sát code thật (≤ 5 thuộc tính), proposal hơn 800 bình luận.", "go-2023-structured-logging-slog")]),
-"elastic": ("Elastic", """Nguồn duy nhất của Elastic (nhà cung cấp Elasticsearch) trong wiki: năm 2026, query vector có filter được engine tự chọn lọc trước hay lọc sau theo độ chọn lọc ước tính, có thử lại và lùi về lọc trước để không bao giờ trả thiếu kết quả [[elastic-2026-knn-filter-post-filtering]].""", [
+"elastic": ("Elastic", """Elastic (nhà cung cấp Elasticsearch) xuất hiện trong wiki qua các bài 2026 về vector search. Năm 2026, query vector có filter được engine tự chọn lọc trước hay lọc sau theo độ chọn lọc ước tính, có thử lại và lùi về lọc trước để không bao giờ trả thiếu kết quả [[elastic-2026-knn-filter-post-filtering]].""", [
  (2026, "3. Quy mô lớn", "(Nhà cung cấp) kNN filter tự động post-filter: ước tính độ chọn lọc, lấy dư theo mô hình nhị thức, retry, fallback; nhanh hơn 104/120 cặp trên 10M vector.", "elastic-2026-knn-filter-post-filtering")]),
 "qdrant": ("Qdrant", """Nguồn duy nhất của Qdrant (vector DB) trong wiki: năm 2026 họ đo hai cách giữ đồ thị HNSW dùng được khi có filter (cạnh thêm lúc dựng index và ACORN lúc tìm) cùng planner chọn đường theo độ chọn lọc, và chỉ ra chỗ cạnh thêm không phủ (giá trị quá phổ biến, tổ hợp AND) [[qdrant-2026-filtered-vector-search-acorn]].""", [
  (2026, "3. Quy mô lớn", "(Nhà cung cấp) Filterable HNSW + ACORN-1 + planner: benchmark recall/latency theo hình dạng filter; một filter AND chỉ 39,7% recall ở cấu hình mặc định.", "qdrant-2026-filtered-vector-search-acorn")]),
@@ -1248,6 +1248,45 @@ for k, add, story in [
   " Ở frontend, từ 2020 monorepo hơn 17.000 file JavaScript được chuyển dần sang TypeScript theo từng team kèm đào tạo [[etsy-2021-hanh-trinh-typescript]]."),
  ("grab", [(2022, "3. Quy mô lớn", "CI iOS: gắn công cụ quan sát vào UITest sau khi nâng Xcode 13.1; CPU −50%, mock trình duyệt −20% thời gian CI (bài 2023).", "grab-2023-ios-ci-observability")],
   " CI của app iOS được làm ổn định lại năm 2022 bằng cách quan sát CPU, mạng và tài nguyên trong UITest [[grab-2023-ios-ci-observability]]."),
+]:
+    name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
+
+# Đợt 34 (2026-10-19): load test và capacity, chaos/fault injection, V8, migrate code bằng agent
+C.update({
+"v8": ("V8 (Google)", """Hai nguồn về engine JavaScript V8 trong wiki đều là tối ưu chính runtime chứ không đổi ngôn ngữ của ứng dụng. Năm 2019, đội V8 giải thích một "vách hiệu năng" do React gặp: trường số đổi representation trên object đã chặn mở rộng làm V8 sinh một shape mồ côi cho mỗi `FiberNode`; V8 7.4 sửa gốc, React giảm nhẹ ở phía mình [[v8-2019-performance-cliff-react]]. Năm 2021, V8 thêm tầng compiler không tối ưu Sparkplug giữa interpreter và TurboFan, giữ khung stack giống hệt interpreter để mọi công cụ xung quanh chạy gần như không đổi [[v8-2021-sparkplug]].""", [
+ (2019, "3. Quy mô lớn", "Vách hiệu năng trong React: đổi representation Smi → Double trên object non-extensible sinh shape mồ côi; sửa ở V8 7.4.", "v8-2019-performance-cliff-react"),
+ (2021, "4. Điều chỉnh", "Sparkplug: compiler một lượt từ bytecode, không IR, gọi builtin, khung stack như interpreter; Speedometer +5–10%.", "v8-2021-sparkplug")]),
+"istio": ("Istio (CNCF)", """Nguồn duy nhất của dự án Istio trong wiki (2026): do mô hình tài trợ thay đổi, toàn bộ hạ tầng phát hành rời GCP sang AWS; địa chỉ mới chạy song song, khoá ký đổi theo phiên bản, và địa chỉ cũ bị tắt thử theo lịch công bố với thời lượng tăng dần (scream test) trước khi xoá hẳn [[istio-2026-roi-gcp-sang-aws]].""", [
+ (2026, "4. Điều chỉnh", "Rời GCP sang AWS: image chỉ còn ở Docker Hub, chart ở blob.istio.io/ghcr.io, khoá ký mới; scream test 1 → 3 → 6 → 24 giờ.", "istio-2026-roi-gcp-sang-aws")]),
+})
+for k, add, story in [
+ ("achievers", [(2023, "3. Quy mô lớn", "Framework load test k6 trên cụm Kubernetes riêng, ngưỡng theo SLO (phần 1, 6/2023).", "achievers-2023-load-test-kubernetes-phan-1"),
+                (2023, "3. Quy mô lớn", "Gỡ nút thắt: Istio LEAST_REQUEST cho gRPC, Cloud NAT của bộ sinh tải, lock trong connector DB, dải IP pod; throughput ×4 (phần 2, 11/2023).", "achievers-2023-load-test-kubernetes-phan-2")],
+  " Năm 2023, đội SRE dựng framework load test bằng k6 với ngưỡng suy ra từ SLO [[achievers-2023-load-test-kubernetes-phan-1]], và nhờ nó gỡ một loạt nút thắt nằm ở cấu hình nền tảng (cân tải gRPC, NAT, dải IP pod) để throughput tăng gấp 4, đủ cho một region gánh failover [[achievers-2023-load-test-kubernetes-phan-2]]."),
+ ("miro", [(2019, "2. Tăng trưởng", "Bản load test đầu tiên ở mốc 12.000 user đồng thời, đúng lúc production sập 2 giờ; chuyển sang hạ tầng load test thường trực (bài 2020).", "miro-2020-load-test-dang-tin"),
+           (2020, "2. Tăng trưởng", "Khoảng 100 máy sinh tải, 150 máy service mỗi lần test; Terraform/Ansible, autoscale và monitoring giống production.", "miro-2020-ha-tang-load-test")],
+  " Khi user đồng thời tăng từ 12.000 lên 100.000 (2019–2020), Miro dựng hạ tầng load test trên bản sao lớn hơn production, kịch bản lấy từ metric thật [[miro-2020-load-test-dang-tin]], dùng cùng công cụ hạ tầng và monitoring với production [[miro-2020-ha-tang-load-test]]."),
+ ("riot-games", [(2018, "3. Quy mô lớn", "Redis của rate limiter vào rCluster sập toàn bộ; fault injection tự động tìm lỗi IP tái dùng và bầu leader treo, rồi chạy 100 test/ngày ở production (bài 2019).", "riotgames-2019-fault-injection-testing"),
+                 (2020, "3. Quy mô lớn", "VALORANT: harness Go giả lập 2 triệu người chơi mỗi shard; dữ liệu chia theo service rồi 64 bảng theo hash.", "riotgames-2020-load-test-valorant")],
+  " Về độ tin cậy, khoảng 2018 fault injection tự động được dùng để cứu cụm Redis của Riot API rồi chạy thường trực ở production [[riotgames-2019-fault-injection-testing]]; trước khi VALORANT ra mắt (6/2020), nền tảng microservice được load test tới 2 triệu người chơi giả lập mỗi shard [[riotgames-2020-load-test-valorant]]."),
+ ("tinder", [(2019, "3. Quy mô lớn", "Load test cho Swipe Night: môi trường 1/30, traffic production có kill switch, diễn tập bằng push toàn quốc (bài 1/2020).", "tinder-2020-ultimate-load-test")],
+  " Trước Swipe Night (10/2019), một tính năng mở cho cả nước cùng lúc kèm push toàn quốc, Tinder load test tới 3 lần traffic thường và diễn tập bằng push thật [[tinder-2020-ultimate-load-test]]."),
+ ("dream11", [(2020, "3. Quy mô lớn", "Torque: framework performance test bằng Gatling, chạy qua Jenkins, tự chia dữ liệu cho các generator; 50+ service ở 5 lần tải (bài 2021).", "dream11-2021-torque-performance-testing")],
+  " Công cụ đứng sau các game day là Torque, framework test tải dạng code dựng cho IPL 2020 [[dream11-2021-torque-performance-testing]]."),
+ ("capitalone", [(2020, "3. Quy mô lớn", "(Bài quan điểm) Ba bài học chaos engineering: cân với SLO, phủ cả môi trường/bảo mật/người/quy trình, cần baseline observability.", "capitalone-2020-chaos-engineering-enterprise")],
+  " Một enterprise architect của CapitalOne (2020) tổng kết ba bài học khi đưa chaos engineering vào các team [[capitalone-2020-chaos-engineering-enterprise]]."),
+ ("goldman-sachs", [(2022, "3. Quy mô lớn", "Chaos trong pipeline GitLab (ChaosToolkit, k6) cho ứng dụng 7 microservice trên AWS; game day không báo trước.", "goldmansachs-2022-chaos-testing-aws")],
+  " Năm 2022, resilience test của một ứng dụng trên AWS được đưa vào pipeline CI/CD kèm game day, tìm ra health check quá thưa và runbook lỗi thời [[goldmansachs-2022-chaos-testing-aws]]."),
+ ("cockroach-labs", [(2025, "3. Quy mô lớn", "(Nhà cung cấp) Benchmark \"Performance under Adversity\": bảy giai đoạn lỗi trên tải TPC-C; admission control, WAL failover, leader lease.", "cockroach-2025-stress-test-resilience")],
+  " Cùng năm, họ đề xuất benchmark đo hiệu năng dưới lỗi (bảo trì, disk stall, phân vùng, mất zone/region) thay vì chỉ trong điều kiện lý tưởng [[cockroach-2025-stress-test-resilience]]."),
+ ("elastic", [(2026, "3. Quy mô lớn", "(Nhà cung cấp) Dựng HNSW trên GPU bằng cuVS: 138M vector dưới 10 phút, p90 search khi đang index thấp hơn 6 lần.", "elastic-2026-gpu-vector-indexing-cuvs")],
+  " Cũng năm 2026, việc dựng index HNSW được đẩy sang GPU để không tranh CPU với query [[elastic-2026-gpu-vector-indexing-cuvs]]."),
+ ("allegro", [(2025, "4. Điều chỉnh", "App Android: DI từ Koin sang Hilt trên gần 500 module, proxy hai chiều, coding agent theo skill; dev time −76% (bài 2026).", "allegro-2026-agent-migrate-koin-hilt")],
+  " Ở app Android, từ 2025 framework DI được đổi từ Koin sang Hilt để giảm cold start, theo từng module với proxy hai chiều và coding agent làm phần lặp lại [[allegro-2026-agent-migrate-koin-hilt]]."),
+ ("doordash", [(2026, "3. Quy mô lớn", "Dọn feature flag chết bằng multi-agent: trạng thái rollout qua MCP, git worktree, cổng coverage 95%; 45/50 PR dùng được.", "doordash-2026-don-feature-flag-bang-agent")],
+  " Năm 2026, DoorDash dọn hàng nghìn feature flag chết bằng hệ multi-agent đọc trạng thái rollout thật và chỉ mở PR khi qua build, test, coverage [[doordash-2026-don-feature-flag-bang-agent]]."),
+ ("cloudflare", [(2026, "4. Điều chỉnh", "(Thử nghiệm) vinext: cài lại API Next.js trên Vite bằng AI trong một tuần; pre-render theo traffic thật.", "cloudflare-2026-vinext-nextjs-bang-ai")],
+  " Đầu 2026, một engineering manager dùng AI viết lại bề mặt API của Next.js trên Vite trong một tuần, với test suite của Next.js làm đặc tả [[cloudflare-2026-vinext-nextjs-bang-ai]]."),
 ]:
     name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
 

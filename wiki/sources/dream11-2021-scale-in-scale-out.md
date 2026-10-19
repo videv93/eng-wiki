@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "2. Lõi dữ liệu & mở rộng"
 url: "https://blog.dream11engineering.com/to-scale-in-or-scale-out-heres-how-we-scale-at-dream11-f88ef5e71cbc"
 tags: "Predictive scaling, Spiky traffic, Game day, Spot, Load balancer shard"
-concepts: ["chi-phi-ha-tang", "tu-dong-hoa-van-hanh", "kiem-thu-do-tin-cay"]
+concepts: ["chi-phi-ha-tang", "tu-dong-hoa-van-hanh", "kiem-thu-do-tin-cay", "load-test-va-capacity"]
 fulltext: true
 ---
 # To Scale In Or Scale Out? Here's How We Scale at Dream11
@@ -37,3 +37,4 @@ fulltext: true
 - [[tu-dong-hoa-van-hanh]]
 - [[chi-phi-ha-tang]]
 - [[kiem-thu-do-tin-cay]]
+- [[load-test-va-capacity]]

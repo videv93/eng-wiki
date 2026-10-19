@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "1. Bức tranh tổng thể"
 url: "http://highscalability.com/blog/2014/2/26/the-whatsapp-architecture-facebook-bought-for-19-billion.html"
 tags: "Erlang, BEAM patch, FreeBSD, ejabberd, Custom XMPP, 2 triệu kết nối/máy, Lock contention, Message queue length, Hot code loading, Tee'd traffic, wsar, pmcstat, Mnesia, Overprovision"
-concepts: ["scale-doc-truoc", "doi-ngon-ngu-va-runtime", "realtime-va-fan-out", "kiem-thu-do-tin-cay"]
+concepts: ["scale-doc-truoc", "doi-ngon-ngu-va-runtime", "realtime-va-fan-out", "kiem-thu-do-tin-cay", "load-test-va-capacity"]
 fulltext: true
 ---
 # The WhatsApp Architecture Facebook Bought For $19 Billion
@@ -43,5 +43,6 @@ fulltext: true
 
 ## Liên quan
 - [[kiem-thu-do-tin-cay]]
+- [[load-test-va-capacity]]
 - [[whatsapp-2012-2-trieu-ket-noi]] (bài gốc ngắn về mốc 2 triệu kết nối) · [[discord-2017-elixir-5m-users]] (cùng BEAM, khác workload)
 - [[scale-doc-truoc]] · [[doi-ngon-ngu-va-runtime]] · [[realtime-va-fan-out]]

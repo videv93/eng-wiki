@@ -26,6 +26,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[ci-va-build-quy-mo-lon]]
 - [[deploy-va-release-an-toan]]
 - [[hot-partition-va-thundering-herd]]
+- [[load-test-va-capacity]]
 - [[migration-khong-downtime]]
 - [[nen-tang-noi-bo-cho-service]]
 - [[realtime-va-fan-out]]

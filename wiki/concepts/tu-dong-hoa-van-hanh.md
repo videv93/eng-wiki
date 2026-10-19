@@ -117,3 +117,4 @@ Khác với [[do-tin-cay-va-multi-region]] (kiến trúc dự phòng) và [[depl
 - Liên hệ: [[failover-va-replica]] (promote replica tự động: luật chọn bản, khi nào từ chối promote).
 - Liên hệ: [[xu-ly-su-co-va-on-call]] (ChatOps, tự khai báo sự cố, lịch trực sinh tự động).
 - Liên hệ: [[observability-va-monitoring]] (analyzer tự chạy khi alert bắn: Meta DrP).
+- Liên hệ: [[load-test-va-capacity]] (bậc scale chủ động lấy từ load test và game day).

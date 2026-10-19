@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "2. Lõi dữ liệu & mở rộng"
 url: "https://blog.hotstar.com/saving-millions-leveraging-ec2-spots-at-scale-dbcb573ff557"
 tags: "EC2 Spot, Chi phí, Stateless, EMR, Load test, AWS"
-concepts: ["chi-phi-ha-tang"]
+concepts: ["chi-phi-ha-tang", "load-test-va-capacity"]
 fulltext: true
 ---
 # Saving Millions : Leveraging EC2 Spots at scale
@@ -32,5 +32,6 @@ fulltext: true
 - Đa dạng loại máy và AZ là cách giảm khả năng bị thu hồi đồng loạt.
 
 ## Liên quan
+- [[load-test-va-capacity]]
 - [[hotstar-2019-traffic-song-than]] · [[hotstar-2020-ec2-sang-container]]
 - [[chi-phi-ha-tang]]

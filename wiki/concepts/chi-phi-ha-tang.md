@@ -124,3 +124,4 @@ Khi còn nhỏ, chi phí hạ tầng là chuyện phụ và cloud là lựa ch�
 - Ngưỡng quy mô để tự xây có lợi? Chỉ có Dropbox (~500 PB) làm mốc; các nguồn không đưa con số chi phí so sánh trực tiếp cloud và on-prem.
 - Chưa có nguồn về FinOps/phân bổ chi phí theo team ở quy mô lớn.
 - Liên hệ: [[chon-database-theo-workload]], [[doi-ngon-ngu-va-runtime]], [[pipeline-du-lieu-va-analytics]] (compute batch, lịch tính lại), [[tach-compute-va-storage]] (cấp phát theo đỉnh và phí giữa AZ).
+- Liên hệ: [[load-test-va-capacity]] (máy sinh tải chạy Spot; chi phí một lần load test lớn).
