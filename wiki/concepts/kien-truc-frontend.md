@@ -1,7 +1,7 @@
 ---
 type: concept
 name: Kiến trúc frontend
-sources: [meta-2020-facebook-com-tech-stack, wix-2021-hieu-nang-website-ha-tang, yelp-2026-webpack-sang-rspack, railway-2026-frontend-bo-nextjs, allegro-2026-micro-frontend-deploy-doc-lap]
+sources: [meta-2020-facebook-com-tech-stack, wix-2021-hieu-nang-website-ha-tang, yelp-2026-webpack-sang-rspack, railway-2026-frontend-bo-nextjs, allegro-2026-micro-frontend-deploy-doc-lap, inngest-2026-bo-nextjs-sang-tanstack-start]
 ---
 # Kiến trúc frontend
 
@@ -16,6 +16,7 @@ Trang này giữ phần kiến trúc và hạ tầng phía frontend. Công cụ 
 - **2021 · Wix:** từ render ở client (rẻ cho backend) sang SSR (tốt cho SEO, nhưng mỗi request sinh HTML riêng); tách dữ liệu riêng của khách khỏi HTML để cache được ở trình duyệt và CDN; Brotli, HTTP/2, CDN động. [[wix-2021-hieu-nang-website-ha-tang]]
 - **2026 · Railway:** app chủ yếu chạy phía client nên bỏ Next.js (build hơn 10 phút, layout chắp vá trên Pages Router) sang Vite + TanStack; hai PR: gỡ phụ thuộc framework trước rồi đổi framework; build dưới 2 phút; chunk băm theo nội dung, phần lớn traffic phục vụ từ edge. [[railway-2026-frontend-bo-nextjs]]
 - **2026 · Yelp:** đổi bundler Webpack → Rspack bằng cấu hình adapter, bật dần theo trang; build tích hợp −52%. [[yelp-2026-webpack-sang-rspack]]
+- **2026 · Inngest:** đội nhỏ kiêm nhiều việc thấy Next.js App Router/RSC quá nặng về nhận thức; lùi khỏi RSC, nâng cấp, thử Turbopack hai lần vẫn load trang dev 10–12 giây. Prototype ba framework, chọn TanStack Start, chuyển một lần (Dev Server khoảng một tuần, Dashboard vài tuần của một engineer có AI chép mẫu); load trang dev còn 2–3 giây; bù PR khổng lồ bằng UAT, một lần rollback. [[inngest-2026-bo-nextjs-sang-tanstack-start]]
 
 ## Các lựa chọn và đánh đổi
 | Lựa chọn | Được | Mất | Nguồn |
@@ -25,7 +26,8 @@ Trang này giữ phần kiến trúc và hạ tầng phía frontend. Công cụ 
 | HTML giống nhau cho mọi khách + endpoint dữ liệu riêng | Cache ở trình duyệt, CDN | Thêm một round-trip cho phần cá nhân | [[wix-2021-hieu-nang-website-ha-tang]] |
 | Một service render gom mọi component | Tập trung giám sát, hiệu năng | Deploy thành nút thắt chung | [[allegro-2026-micro-frontend-deploy-doc-lap]] |
 | Registry phiên bản, team tự bật | Deploy độc lập, lùi tức thì | Cần hệ phân phối phiên bản, alert theo chủ | [[allegro-2026-micro-frontend-deploy-doc-lap]] |
-| Framework server-first (Next.js App Router) | SSR, tối ưu sẵn | Không hợp app client-first; build chậm | [[railway-2026-frontend-bo-nextjs]] |
+| Framework server-first (Next.js App Router) | SSR, tối ưu sẵn | Không hợp app client-first; build chậm; directive và cache ngầm nặng với đội không chuyên frontend | [[railway-2026-frontend-bo-nextjs]], [[inngest-2026-bo-nextjs-sang-tanstack-start]] |
+| Đổi framework một lần (big-bang) | Nhanh, không phải hạ tầng chạy song song | PR không review được, phải bù bằng UAT | [[inngest-2026-bo-nextjs-sang-tanstack-start]], [[railway-2026-frontend-bo-nextjs]] |
 
 ## Quy tắc rút ra
 1. **Tài nguyên frontend chỉ tăng nếu không có ngân sách:** đo kích thước theo team và cảnh báo trên mỗi merge request. [[meta-2020-facebook-com-tech-stack]]
@@ -33,8 +35,11 @@ Trang này giữ phần kiến trúc và hạ tầng phía frontend. Công cụ 
 3. **Tách phần riêng của từng người khỏi phần dùng chung để cache được.** [[wix-2021-hieu-nang-website-ha-tang]]
 4. **Chọn kiến trúc render theo hình dạng sản phẩm,** không theo mặc định của hệ sinh thái. [[railway-2026-frontend-bo-nextjs]]
 5. **Tách "deploy code" khỏi "bật phiên bản"** khi nhiều team chia nhau một trang. [[allegro-2026-micro-frontend-deploy-doc-lap]] Xem [[deploy-va-release-an-toan]].
+6. **Thời gian phản hồi lúc dev là một chỉ số đáng đo như hiệu năng production;** khi nâng cấp và đổi bundler không cứu được thì vấn đề nằm ở mô hình của framework. [[inngest-2026-bo-nextjs-sang-tanstack-start]] [[railway-2026-frontend-bo-nextjs]]
+7. **Ước lượng chi phí migration bằng cách chuyển thử vài route:** cả Railway và Inngest đều thấy chuyển một lần rẻ hơn dựng hạ tầng chạy song song. [[inngest-2026-bo-nextjs-sang-tanstack-start]] [[railway-2026-frontend-bo-nextjs]]
 
 ## Câu hỏi mở
 - Chưa có nguồn đo chi phí server của SSR so với CSR theo quy mô.
+- Hai nguồn rời Next.js năm 2026 (Railway, Inngest) đều là app chủ yếu chạy phía client của đội nhỏ; chưa có nguồn kể trường hợp RSC/App Router thành công ở quy mô lớn để đối chiếu.
 - Micro-frontend kiểu Allegro (một service render, nhiều phiên bản trong bộ nhớ) và kiểu ghép ở trình duyệt (module federation): chưa có nguồn so sánh.
 - Liên hệ: [[ci-va-build-quy-mo-lon]] (bundler, cache build), [[cache-va-invalidation]] (cache HTML ở CDN), [[migration-khong-downtime]] (đổi framework).

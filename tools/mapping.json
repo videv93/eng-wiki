@@ -2215,7 +2215,8 @@
   ],
   "cockroach-2025-cspann-vector-index": [
    "ha-tang-tim-kiem",
-   "hot-partition-va-thundering-herd"
+   "hot-partition-va-thundering-herd",
+   "vector-search-va-index-ann"
   ],
   "cloudflare-2026-workflows-v2": [
    "hot-partition-va-thundering-herd",
@@ -2254,6 +2255,60 @@
   "uber-2023-abac-charter": [
    "xac-thuc-va-phan-quyen",
    "nen-tang-noi-bo-cho-service"
+  ],
+  "grab-2023-ios-ci-observability": [
+   "ci-va-build-quy-mo-lon"
+  ],
+  "appian-2019-jepsen-chaos-testing-phan-2": [
+   "kiem-thu-do-tin-cay",
+   "ci-va-build-quy-mo-lon"
+  ],
+  "memgraph-2026-single-store-vector-index": [
+   "vector-search-va-index-ann",
+   "chon-database-theo-workload"
+  ],
+  "riotgames-2017-evolution-of-security": [
+   "bao-mat-ha-tang-va-secret",
+   "tu-dong-hoa-van-hanh"
+  ],
+  "stripe-2026-test-microservice-bang-spark-phan-1": [
+   "kiem-thu-do-tin-cay",
+   "ci-va-build-quy-mo-lon"
+  ],
+  "elastic-2026-knn-filter-post-filtering": [
+   "vector-search-va-index-ann",
+   "query-planner-va-hieu-nang-truy-van",
+   "ha-tang-tim-kiem"
+  ],
+  "go-2023-structured-logging-slog": [
+   "observability-va-monitoring"
+  ],
+  "gitlab-2021-chan-ro-security-fix": [
+   "bao-mat-ha-tang-va-secret",
+   "deploy-va-release-an-toan"
+  ],
+  "twitter-2021-security-keys": [
+   "xac-thuc-va-phan-quyen",
+   "bao-mat-ha-tang-va-secret"
+  ],
+  "qdrant-2026-filtered-vector-search-acorn": [
+   "vector-search-va-index-ann",
+   "query-planner-va-hieu-nang-truy-van",
+   "ha-tang-tim-kiem"
+  ],
+  "etsy-2021-hanh-trinh-typescript": [
+   "quan-ly-fleet-va-migrate-code",
+   "doi-ngon-ngu-va-runtime"
+  ],
+  "stripe-2026-test-microservice-bang-spark-phan-2": [
+   "kiem-thu-do-tin-cay",
+   "migration-khong-downtime"
+  ],
+  "inngest-2026-bo-nextjs-sang-tanstack-start": [
+   "kien-truc-frontend"
+  ],
+  "appian-2019-jepsen-chaos-testing-phan-1": [
+   "kiem-thu-do-tin-cay"
   ]
  },
  "url_slug": {
@@ -2735,7 +2790,21 @@
   "https://engineering.linkedin.com/blog/2019/03/authorization-at-linkedins-scale": "linkedin-2019-authorization-quy-mo",
   "https://netflixtechblog.com/edge-authentication-and-token-agnostic-identity-propagation-514e47e0b602": "netflix-2021-edge-authentication-passport",
   "https://www.figma.com/blog/how-we-rolled-out-our-own-permissions-dsl-at-figma/": "figma-2024-permissions-dsl",
-  "https://www.uber.com/blog/attribute-based-access-control-at-uber/": "uber-2023-abac-charter"
+  "https://www.uber.com/blog/attribute-based-access-control-at-uber/": "uber-2023-abac-charter",
+  "https://careers.appian.com/blog/the-tech-corner/chaos-testing-a-distributed-system-with-jepsen/": "appian-2019-jepsen-chaos-testing-phan-1",
+  "https://careers.appian.com/blog/the-tech-corner/chaos-testing-a-distributed-system-with-jepsen-part-ii/": "appian-2019-jepsen-chaos-testing-phan-2",
+  "https://stripe.dev/blog/microservice-testing-with-apache-spark": "stripe-2026-test-microservice-bang-spark-phan-1",
+  "https://stripe.dev/blog/microservice-testing-with-apache-spark-part-2": "stripe-2026-test-microservice-bang-spark-phan-2",
+  "https://go.dev/blog/slog": "go-2023-structured-logging-slog",
+  "https://blog.x.com/engineering/en_us/topics/insights/2021/how-we-rolled-out-security-keys-at-twitter": "twitter-2021-security-keys",
+  "https://technology.riotgames.com/news/evolution-security-riot": "riotgames-2017-evolution-of-security",
+  "https://about.gitlab.com/blog/how-we-prevented-security-fixes-leaking-into-our-public-repositories/": "gitlab-2021-chan-ro-security-fix",
+  "https://www.inngest.com/blog/migrating-off-nextjs-tanstack-start": "inngest-2026-bo-nextjs-sang-tanstack-start",
+  "https://www.elastic.co/search-labs/blog/knn-filter-post-filtering": "elastic-2026-knn-filter-post-filtering",
+  "https://qdrant.tech/articles/filtered-vector-search-acorn/": "qdrant-2026-filtered-vector-search-acorn",
+  "https://memgraph.com/blog/single-store-vector-index": "memgraph-2026-single-store-vector-index",
+  "https://www.etsy.com/codeascraft/etsys-journey-to-typescript": "etsy-2021-hanh-trinh-typescript",
+  "https://engineering.grab.com/iOS-CI-infrastructure-with-observability-tools": "grab-2023-ios-ci-observability"
  },
  "skipped": {
   "https://engineering.zalando.com/posts/2016/07/scaling-our-tech-organization-and-architecture.html": "chỉ là link video talk, không có nội dung",

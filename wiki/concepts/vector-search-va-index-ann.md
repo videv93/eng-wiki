@@ -1,0 +1,45 @@
+---
+type: concept
+name: Vector search và index ANN
+sources: [cockroach-2025-cspann-vector-index, memgraph-2026-single-store-vector-index, qdrant-2026-filtered-vector-search-acorn, elastic-2026-knn-filter-post-filtering]
+---
+# Vector search và index ANN
+
+## Bài toán
+Search ngữ nghĩa, gợi ý và RAG quy về tìm các vector (embedding vài trăm tới vài nghìn chiều) gần một vector query. Vector không có thứ tự tự nhiên, nên B-tree hay inverted index không dùng được; ở quy mô lớn phải dùng index **xấp xỉ** (ANN: HNSW, IVF, cây K-means) và chấp nhận recall dưới 100%. Khi đưa vào production, các nguồn trong wiki gặp ba bài toán lặp lại:
+- **Đặt index ở đâu:** một vector DB riêng phải đồng bộ với DB chính; nhúng vào DB chính thì index giành RAM và phải khớp cơ chế bền vững, chia nhỏ, cô lập sẵn có.
+- **Bộ nhớ:** vector 1.536 chiều f32 khoảng 6 KB; hàng triệu vector làm RAM thành nút thắt, nên lượng tử hoá (f16, 1 bit) cộng rerank là chuẩn.
+- **Query có filter** (tenant, ngôn ngữ, quyền): filter cắt đồ thị thành đảo rời hoặc bắt dựng bitset trên mọi tài liệu; chọn lọc trước hay sau tìm vector là một quyết định của planner.
+
+Trang này giữ phần hạ tầng của index vector. Search văn bản (inverted index, cụm Elasticsearch) ở [[ha-tang-tim-kiem]]; chất lượng embedding và ranking bằng ML nằm ngoài phạm vi.
+
+## Diễn tiến theo thời gian
+- **2025 · Cockroach Labs (nhà cung cấp):** vector index trong DB phân tán, ràng buộc là không điều phối trung tâm, không cấu trúc lớn trong RAM, ít round-trip. C-SPANN: cây K-means rộng và nông (fanout khoảng 100; 10 tỉ vector chỉ 5 tầng), mỗi partition là một dải hàng trong range nên split/rebalance như dữ liệu thường; tự tách, gộp, dời vector khi dữ liệu đổi; RaBitQ nén 94% + rerank; cột tiền tố cho **mỗi tenant một cây**. Filter `WHERE` ngoài cột tiền tố chưa dùng được index (bản 25.2). [[cockroach-2025-cspann-vector-index]]
+- **2026 · Memgraph (nhà cung cấp):** vector index là một loại index trong cùng storage engine của graph DB trong bộ nhớ: chung snapshot/WAL, khôi phục cùng lượt, khoá index là con trỏ tới đỉnh, property store chỉ giữ tham chiếu nên vector chỉ có một bản; tìm vector chạy READ_UNCOMMITTED. Bản 3.8.0 giảm RAM 66% (f32) và 76% (f16) so với 3.7.2 cho 1 triệu node × 1024 chiều. [[memgraph-2026-single-store-vector-index]]
+- **2026 · Qdrant (nhà cung cấp):** filter làm đồ thị HNSW rời rạc (bỏ 96% điểm thì còn dưới 1 cạnh mỗi node). Hai cách vá cộng dồn: cạnh thêm theo từng trường payload lúc dựng (dựng chậm 4,4–5,6 lần; giá trị quá phổ biến bị bỏ qua mà không báo) và ACORN-1 lúc tìm (hàng xóm của hàng xóm, latency gấp vài lần); planner đưa filter rất hẹp sang payload index. Ở cấu hình mặc định một filter AND chỉ đạt recall 39,7%. [[qdrant-2026-filtered-vector-search-acorn]]
+- **2026 · Elastic (nhà cung cấp):** pre-filter phải dựng bitset trên mỗi segment, tỉ lệ với kích thước segment (filter phrase rộng: 2,3 ms → 395 ms trên segment 10M). Engine tự chọn post-filter khi độ chọn lọc ước tính ≥ 0,7: lấy dư ứng viên theo mô hình nhị thức, thử lại một lần, rồi lùi về pre-filter nếu thiếu, nên không bao giờ trả thiếu k. Nhanh hơn ở 104/120 cặp trên tập 10M, recall chênh không quá 0,01. [[elastic-2026-knn-filter-post-filtering]]
+
+## Các lựa chọn và đánh đổi
+| Lựa chọn | Được | Mất | Nguồn |
+|---|---|---|---|
+| Nhúng index vào DB chính | Không đồng bộ hai hệ; chung bền vững, giao dịch, HA | Giành RAM/IO với dữ liệu chính; bị ràng buộc bởi kiến trúc DB | [[memgraph-2026-single-store-vector-index]], [[cockroach-2025-cspann-vector-index]] |
+| Index khớp đơn vị chia nhỏ sẵn có (range, segment) | Thừa hưởng split, rebalance, merge | Chi phí cố định mỗi đơn vị (dựng filter theo từng segment) | [[cockroach-2025-cspann-vector-index]], [[elastic-2026-knn-filter-post-filtering]] |
+| Lượng tử hoá (f16, 1 bit) + rerank | RAM giảm 2–16 lần | Phải đọc lại vector đầy đủ để chấm chính xác | [[cockroach-2025-cspann-vector-index]], [[memgraph-2026-single-store-vector-index]] |
+| Pre-filter (dựng bitset) | Đúng ngữ nghĩa, luôn đủ k | Chi phí tỉ lệ kích thước segment, kể cả khi filter gần như không loại gì | [[elastic-2026-knn-filter-post-filtering]] |
+| Post-filter tự động có fallback | Chỉ kiểm filter trên ứng viên; không cần cache filter | Phụ thuộc ước tính độ chọn lọc; filter tương quan với vector làm tốn thêm một lượt | [[elastic-2026-knn-filter-post-filtering]] |
+| Cạnh thêm lúc dựng (filterable HNSW) | Recall cao, latency thấp cho từng trường | Dựng chậm vài lần; không phủ tổ hợp AND; giá trị phổ biến bị bỏ | [[qdrant-2026-filtered-vector-search-acorn]] |
+| Sửa lúc tìm (ACORN) | Phủ chỗ cạnh thêm không tới | Latency gấp nhiều lần; chững ở filter rất hẹp | [[qdrant-2026-filtered-vector-search-acorn]] |
+| Index theo tenant (cột tiền tố) | Chi phí theo kích thước tenant; ranh giới an toàn | Chỉ hợp khi query luôn giới hạn theo chủ sở hữu | [[cockroach-2025-cspann-vector-index]] |
+
+## Quy tắc rút ra
+1. **Query vector có filter là một bài toán planner:** ước tính độ chọn lọc từ thống kê rẻ, chọn đường (lọc trước, lọc sau, quét payload index), và có đường lùi đúng đắn khi ước tính sai. [[elastic-2026-knn-filter-post-filtering]] [[qdrant-2026-filtered-vector-search-acorn]] Xem [[query-planner-va-hieu-nang-truy-van]].
+2. **Đo recall theo từng hình dạng filter,** không bằng một con số tổng: lỗ hổng nằm ở giá trị phổ biến và tổ hợp AND. [[qdrant-2026-filtered-vector-search-acorn]]
+3. **Nhúng index vào DB thì thiết kế cho nó khớp đơn vị chia nhỏ và cơ chế bền vững sẵn có,** và trả giá bằng tài nguyên chung; tối ưu bộ nhớ là điều kiện chứ không phải tối ưu sau. [[cockroach-2025-cspann-vector-index]] [[memgraph-2026-single-store-vector-index]]
+4. **Khi phép so khoảng cách đã nhanh, nút thắt dời sang phần còn lại** (dựng filter, đọc vector để rerank). [[elastic-2026-knn-filter-post-filtering]] Xem mẫu 28 "đo từng phần trước khi tối ưu" trong overview.
+
+## Câu hỏi mở
+- Cả bốn nguồn đều là nhà cung cấp tự đo; chưa có bài của công ty dùng vector search ở production kể chi phí vận hành, recall thật hay sự cố.
+- Vector DB riêng (Qdrant) so với index nhúng (Memgraph, CockroachDB, Postgres): chưa có nguồn so sánh trên cùng workload, nhất là chi phí đồng bộ khi dữ liệu đổi.
+- Filter tương quan với vector (ngôn ngữ, tenant): Elastic chưa đo, Qdrant chỉ có một trường tương quan dễ.
+- Ứng viên trong sheet: Elastic 2026 dựng index vector bằng GPU (cuVS).
+- Liên hệ: [[ha-tang-tim-kiem]], [[query-planner-va-hieu-nang-truy-van]], [[chon-database-theo-workload]], [[hot-partition-va-thundering-herd]].

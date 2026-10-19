@@ -1,7 +1,7 @@
 ---
 type: concept
 name: Query planner và hiệu năng truy vấn
-sources: [gocardless-2019-postgres-query-planner, zerodha-2021-working-with-postgresql, render-2024-postgres-stats, neon-2026-cai-thien-do-tin-cay, render-2024-postgres-query-don-gian, tigerdata-2026-chi-phi-mot-insert, tigerdata-2026-composite-index-chi-phi-ghi, clickhouse-2026-clickstack-nhanh-5-lan, snowflake-2026-optima-planning, tigerdata-2026-sizing-bang-iiot]
+sources: [gocardless-2019-postgres-query-planner, zerodha-2021-working-with-postgresql, render-2024-postgres-stats, neon-2026-cai-thien-do-tin-cay, render-2024-postgres-query-don-gian, tigerdata-2026-chi-phi-mot-insert, tigerdata-2026-composite-index-chi-phi-ghi, clickhouse-2026-clickstack-nhanh-5-lan, snowflake-2026-optima-planning, tigerdata-2026-sizing-bang-iiot, elastic-2026-knn-filter-post-filtering, qdrant-2026-filtered-vector-search-acorn]
 ---
 # Query planner và hiệu năng truy vấn
 
@@ -28,6 +28,7 @@ Trang này nói về **plan, thống kê và chi phí của index** trong một 
 - **2026 · ClickHouse:** (nhà cung cấp) primary key `(ServiceName, Timestamp)` chặn tối ưu `read_in_order` (dừng sớm Top N); bucket 1 phút phân mảnh dữ liệu làm chậm search dài; chọn `toStartOfFiveMinutes(Timestamp)` đứng đầu. Text index cho `direct_read` nhưng làm chậm tra một dòng log, bù bằng `_block_number`/`_block_offset`. Mỗi thay đổi đo ingest trước rồi mới đo query, luôn chạy cả workload để bắt hồi quy. [[clickhouse-2026-clickstack-nhanh-5-lan]]
 - **2026 · Snowflake (nhà cung cấp):** Optima Planning băm từng plan fragment/operator trên kết quả của optimizer để truy vấn mới mượn số dòng thật từ truy vấn khác có cùng mảnh plan; có chặn khi ngữ cảnh khác. Truy vấn 19 join có predicate tương quan từ gần hai giờ xuống 30 giây ngay lần chạy đầu (theo Snowflake). [[snowflake-2026-optima-planning]]
 - **2026 · Tiger Data (nhà cung cấp):** sizing bảng IIoT trước khi deploy: 20 byte dữ liệu thành 52,2 byte heap và 95,6 byte với một index được lấp bởi ingest (page split, lá đầy khoảng 65%); đo trần ghi bằng pgbench trên bảng đã nạp (8.719/giây so với 10.000 cần). [[tigerdata-2026-sizing-bang-iiot]]
+- **2026 · Elastic, Qdrant (nhà cung cấp):** query vector có filter cũng là bài toán planner. Elastic ước tính độ chọn lọc từ `cost()` của filter, chọn lọc sau khi ≥ 0,7, lấy dư theo mô hình nhị thức, lùi về lọc trước nếu thiếu. Qdrant ước tính số điểm qua filter để chọn giữa đồ thị, ACORN và payload index. [[elastic-2026-knn-filter-post-filtering]] [[qdrant-2026-filtered-vector-search-acorn]]
 
 ## Các lựa chọn và đánh đổi
 | Câu hỏi | Lựa chọn | Ví dụ | Đánh đổi |
@@ -63,6 +64,7 @@ Trang này nói về **plan, thống kê và chi phí của index** trong một 
 13. Quyết định index theo **trần ingest so với đỉnh tải**, không theo mili giây tiết kiệm; với index đang có, `idx_scan` gần 0 qua đủ một chu kỳ là ứng viên xoá. [[tigerdata-2026-composite-index-chi-phi-ghi]]
 14. **Feedback thực thi khoá theo cấu trúc plan (không theo chữ SQL) dùng lại được giữa các truy vấn khác nhau**, giúp cả lần chạy đầu; cần cửa chặn khi ngữ cảnh khác (theo Snowflake 2026). [[snowflake-2026-optima-planning]]
 15. **Sizing trước khi deploy: đo byte mỗi dòng và trần ghi trên bảng đã nạp và có đủ index sẽ ship**; index lấp bởi ingest phân tán lớn hơn index dựng một lượt (theo Tiger Data 2026). [[tigerdata-2026-sizing-bang-iiot]]
+16. **Ước tính thô vẫn dùng được nếu kế hoạch dựa trên nó có đường lùi đúng đắn:** ước tính sai chỉ tốn latency, không làm sai kết quả (Elastic 2026 lùi về pre-filter); và ước tính toàn cục có thể sai cục bộ khi điều kiện tương quan với vùng dữ liệu được truy vấn. [[elastic-2026-knn-filter-post-filtering]] [[qdrant-2026-filtered-vector-search-acorn]]
 
 ## Câu hỏi mở
 - Chưa có nguồn kể cách **phát hiện sớm** plan thoái hoá ở production (theo dõi plan theo thời gian, `auto_explain`, `pg_stat_statements`, so sánh plan sau `ANALYZE`) hay cách ghim plan (plan hint, `pg_hint_plan`).
@@ -70,4 +72,4 @@ Trang này nói về **plan, thống kê và chi phí của index** trong một 
 - Hai bài Tiger Data 2026 là của nhà cung cấp, đo trên một máy 7 GB; chưa có nguồn production kể chi phí ghi của index ở quy mô lớn (replica lag, backup) trước/sau khi dọn index.
 - Các nguồn đều là Postgres (MySQL chỉ có một câu ở GitHub 2021); chưa có nguồn đối chiếu planner của MySQL, hay của DB phân tán (CockroachDB, Vitess) khi phải chọn plan xuyên shard.
 - GoCardless 2019 gợi ý partition để planner ít chọn sai nhưng không kể đã làm hay chưa.
-- Liên hệ: [[sharding-va-tach-database]] (tách DB như lựa chọn sau cùng), [[migration-khong-downtime]] (upgrade major và thống kê), [[su-co-va-postmortem]] (plan thoái hoá là nguyên nhân sự cố), [[chon-database-theo-workload]], [[failover-va-replica]] (lượng WAL do index sinh ra quyết định replica lag).
+- Liên hệ: [[vector-search-va-index-ann]] (planner cho query vector có filter), [[sharding-va-tach-database]] (tách DB như lựa chọn sau cùng), [[migration-khong-downtime]] (upgrade major và thống kê), [[su-co-va-postmortem]] (plan thoái hoá là nguyên nhân sự cố), [[chon-database-theo-workload]], [[failover-va-replica]] (lượng WAL do index sinh ra quyết định replica lag).

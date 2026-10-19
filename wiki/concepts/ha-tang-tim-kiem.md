@@ -1,7 +1,7 @@
 ---
 type: concept
 name: Hạ tầng tìm kiếm
-sources: [meta-2013-graph-search, linkedin-2014-galene, linkedin-2018-search-federation, gitlab-2019-elasticsearch-phan-1, gitlab-2019-elasticsearch-phan-2, grab-2022-search-revamp, zalando-2024-autoscale-elasticsearch, zalando-2025-query-tu-dos-search, atlassian-2026-opensearch-aosc, github-2026-search-ha-ghes, instagram-2015-search-unicorn, tinder-2019-elasticsearch-plugins-phan-1, tinder-2019-elasticsearch-plugins-phan-2, mozilla-2021-mdn-autocomplete-search, github-2023-docs-search, zillow-2018-event-logging-race-condition, grab-2019-logging-stack, planetscale-2026-postgres-search-engine, upstash-2026-redis-search, cockroach-2025-cspann-vector-index]
+sources: [meta-2013-graph-search, linkedin-2014-galene, linkedin-2018-search-federation, gitlab-2019-elasticsearch-phan-1, gitlab-2019-elasticsearch-phan-2, grab-2022-search-revamp, zalando-2024-autoscale-elasticsearch, zalando-2025-query-tu-dos-search, atlassian-2026-opensearch-aosc, github-2026-search-ha-ghes, instagram-2015-search-unicorn, tinder-2019-elasticsearch-plugins-phan-1, tinder-2019-elasticsearch-plugins-phan-2, mozilla-2021-mdn-autocomplete-search, github-2023-docs-search, zillow-2018-event-logging-race-condition, grab-2019-logging-stack, planetscale-2026-postgres-search-engine, upstash-2026-redis-search, cockroach-2025-cspann-vector-index, elastic-2026-knn-filter-post-filtering, qdrant-2026-filtered-vector-search-acorn]
 ---
 # Hạ tầng tìm kiếm
 
@@ -33,6 +33,7 @@ Trang này nói về **hạ tầng** (index, cập nhật, phân phối, HA, v�
 - **2026 · GitHub:** trong bản tự host, một cụm Elasticsearch trải cả primary lẫn replica tạo phụ thuộc vòng khi bảo trì; chuyển sang mỗi node một cụm một node và **Cross Cluster Replication** để khớp mô hình leader/follower của hệ chứa nó. [[github-2026-search-ha-ghes]]
 - **2026 · PlanetScale (nhà cung cấp):** giải phẫu inverted index (term dictionary, postings nén delta/bitmap, BM25, top-k bỏ khối, segment/merge/tombstone) và cái giá khi nhúng vào Postgres: index có WAL, tự giữ danh sách trang trống, merge ở worker nền, VACUUM đổi ctid, top-k vẫn phải trả đủ k dòng thấy được theo MVCC. [[planetscale-2026-postgres-search-engine]]
 - **2026 · Upstash (nhà cung cấp):** Redis Search index theo key prefix ngay trong DB: tài liệu ghi vào queue trên đĩa trước khi trả lời lệnh Redis, Tantivy (fork, writer foreground cho multi-tenant) ghi segment lên kho KV nhân bản toàn cầu (trang 8 KB mỗi key); crash thì phát lại queue từ lần commit cuối. [[upstash-2026-redis-search]]
+- **2026 · Elastic, Qdrant (nhà cung cấp):** vector search có filter trong engine search: Elastic tự chọn lọc trước/sau theo độ chọn lọc ước tính, Qdrant vá đồ thị HNSW bằng cạnh thêm lúc dựng và ACORN lúc tìm. Chi tiết ở [[vector-search-va-index-ann]]. [[elastic-2026-knn-filter-post-filtering]] [[qdrant-2026-filtered-vector-search-acorn]]
 
 ## Các lựa chọn và đánh đổi
 | Câu hỏi | Lựa chọn | Ví dụ | Đánh đổi |
@@ -78,7 +79,7 @@ Trang này nói về **hạ tầng** (index, cập nhật, phân phối, HA, v�
 
 ## Câu hỏi mở
 - Chưa có nguồn kể chi phí vận hành search theo thời gian (tỉ lệ hạ tầng search trên tổng) hay so sánh tự vận hành Elasticsearch/OpenSearch với dịch vụ managed.
-- Search vector (embedding) cho hạ tầng chỉ được nhắc lướt (Grab 2022, Zalando 2025); sheet có nhiều bài nhà cung cấp về vector search nhưng wiki chưa lấy vì nghiêng về sản phẩm.
+- Search vector (embedding) đã có trang riêng từ đợt 33: [[vector-search-va-index-ann]] (Cockroach 2025, Memgraph, Qdrant, Elastic 2026, đều là nhà cung cấp).
 - Ranh giới hạ tầng/relevance: GitHub Docs 2023 và Tinder 2019 cho thấy chỉnh xếp hạng (boost, script) chạm thẳng vào hạ tầng (số query, plugin); wiki chỉ giữ phần hạ tầng.
 - GitLab 2019 nói muốn quản lý thay đổi index "như migration database" nhưng chưa có bài tiếp kể kết quả.
-- Liên hệ: [[migration-khong-downtime]] (đổi hình index online), [[sharding-va-tach-database]] (shard index, tenant lớn), [[load-shedding-va-backpressure]] (cắt tải khi cụm nóng), [[failover-va-replica]] (replication của cụm search), [[chi-phi-ha-tang]] (kích thước index).
+- Liên hệ: [[vector-search-va-index-ann]] (index ANN, filter), [[migration-khong-downtime]] (đổi hình index online), [[sharding-va-tach-database]] (shard index, tenant lớn), [[load-shedding-va-backpressure]] (cắt tải khi cụm nóng), [[failover-va-replica]] (replication của cụm search), [[chi-phi-ha-tang]] (kích thước index).

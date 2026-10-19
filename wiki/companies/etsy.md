@@ -1,13 +1,13 @@
 ---
 type: "company"
 name: "Etsy"
-years: "2024–2026"
-sources: 2
+years: "2021–2026"
+sources: 3
 ---
 # Etsy
 
 ## Mạch tiến hoá
-Etsy shard MySQL từ khoảng 2010 bằng ORM tự viết: gán shard ngẫu nhiên, lưu ánh xạ trong một index DB, thành điểm hỏng chung. Từ 2018 họ chuyển sang Vitess mà không dời dữ liệu (vindex lai: SQLite cho ID cũ, hash cho ID mới); xong sau 5 năm [[etsy-2026-sharding-sang-vitess]]. Năm 2020 Etsy hoàn tất rời data center lên GCP; team lo migration trở thành team FinOps, dự báo chi phí theo mỗi visit [[etsy-2024-du-bao-chi-phi-cloud]].
+Etsy shard MySQL từ khoảng 2010 bằng ORM tự viết: gán shard ngẫu nhiên, lưu ánh xạ trong một index DB, thành điểm hỏng chung. Từ 2018 họ chuyển sang Vitess mà không dời dữ liệu (vindex lai: SQLite cho ID cũ, hash cho ID mới); xong sau 5 năm [[etsy-2026-sharding-sang-vitess]]. Năm 2020 Etsy hoàn tất rời data center lên GCP; team lo migration trở thành team FinOps, dự báo chi phí theo mỗi visit [[etsy-2024-du-bao-chi-phi-cloud]]. Ở frontend, từ 2020 monorepo hơn 17.000 file JavaScript được chuyển dần sang TypeScript theo từng team kèm đào tạo [[etsy-2021-hanh-trinh-typescript]].
 
 ## Timeline
 Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
@@ -17,10 +17,13 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 | 2010 | 2. Tăng trưởng | Shard MySQL qua ORM tự viết + index DB lưu ánh xạ. | [[etsy-2026-sharding-sang-vitess]] |
 | 2018 | 3. Quy mô lớn | Đưa Vitess vào giữa ORM và MySQL; shard các bảng payments bằng vindex. | [[etsy-2026-sharding-sang-vitess]] |
 | 2020 | 4. Điều chỉnh | Xong chuyển lên GCP; team FinOps dự báo theo chi phí mỗi visit, tối ưu GCS, CPU mới, nén mạng (2023–2024). | [[etsy-2024-du-bao-chi-phi-cloud]] |
+| 2020 | 3. Quy mô lớn | Chuyển frontend (hơn 17.000 file JS) sang TypeScript strict từng file, từng team; kiểu API sinh từ OpenAPI (bài 2021). | [[etsy-2021-hanh-trinh-typescript]] |
 | 2026 | 4. Điều chỉnh | Xong chuyển ~1.000 shard (425 TB, 1,7M req/s) sang vindex; bỏ được index DB. | [[etsy-2026-sharding-sang-vitess]] |
 
 ## Concept liên quan
 - [[chi-phi-ha-tang]]
+- [[doi-ngon-ngu-va-runtime]]
 - [[hot-partition-va-thundering-herd]]
 - [[migration-khong-downtime]]
+- [[quan-ly-fleet-va-migrate-code]]
 - [[sharding-va-tach-database]]

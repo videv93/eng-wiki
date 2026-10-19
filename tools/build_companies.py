@@ -921,7 +921,7 @@ C.update({
  (2019, "3. Quy mô lớn", "Lịch trực chung cho nhiều team: 5 ca/tuần, runbook bắt buộc, không alert chập chờn, lớp hai best-effort; dọn alert trước khi gộp.", "nubank-2019-on-call-dung-chung")]),
 "loveholidays": ("Loveholidays", """Nguồn duy nhất của Loveholidays trong wiki (2021): với văn hoá "you build it, you run it", team Platform cấp sẵn rule alert Prometheus chung, còn việc định tuyến tới đúng team dựa vào nhãn `team` gắn trên resource Kubernetes và được kéo vào alert bằng `kube_*_labels` [[loveholidays-2021-alert-routing-theo-team]].""", [
  (2021, "3. Quy mô lớn", "Định tuyến alert theo nhãn team trên resource (kube_*_labels + group_right); hơn 1 triệu time series, 10 TB Prometheus.", "loveholidays-2021-alert-routing-theo-team")]),
-"memgraph": ("Memgraph", """Nguồn duy nhất của Memgraph (công ty database) trong wiki: năm 2026 họ bỏ colocation tự giữ máy cho CI và benchmark sang thuê Hetzner, chi phí giảm khoảng một nửa; CI chạy trên vCPU dùng chung, benchmark trên bare metal để giảm nhiễu [[memgraph-2026-chuyen-sang-hetzner]].""", [
+"memgraph": ("Memgraph", """Memgraph là công ty graph database. Năm 2026 họ bỏ colocation tự giữ máy cho CI và benchmark sang thuê Hetzner, chi phí giảm khoảng một nửa; CI chạy trên vCPU dùng chung, benchmark trên bare metal để giảm nhiễu [[memgraph-2026-chuyen-sang-hetzner]].""", [
  (2026, "4. Điều chỉnh", "Colocation → Hetzner: chi phí −50%, build nhanh hơn 35%, benchmark trên bare metal (phương sai thấp hơn hơn 10 lần so với vCPU dùng chung).", "memgraph-2026-chuyen-sang-hetzner")]),
 })
 for k, add, story in [
@@ -1215,6 +1215,39 @@ for k, add, story in [
   " Cùng giai đoạn, logic phân quyền (khoảng 20% tải DB) được viết lại thành DSL policy dạng JSON để chạy chung ở HTTP backend và LiveGraph [[figma-2024-permissions-dsl]]."),
  ("uber", [(2023, "3. Quy mô lớn", "Charter + authfx: policy tập trung, thực thi tại chỗ; ABAC với attribute store và CEL, 70 service.", "uber-2023-abac-charter")],
   " Phân quyền giữa service đi qua Charter (policy tập trung, thực thi tại chỗ), mở rộng sang ABAC năm 2023 [[uber-2023-abac-charter]]."),
+]:
+    name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
+
+# Đợt 33 (2026-10-19): kiểm thử (Jepsen, replay), bảo mật, vector search có filter, frontend, TypeScript
+C.update({
+"appian": ("Appian", """Nguồn duy nhất của Appian (nền tảng low-code) trong wiki là series 2019 về kiểm data store cam kết linearizability ở cấu hình HA (leader ghi, replica đọc) bằng Jepsen: chạy trong Docker với Kafka/Zookeeper đứng ngoài tầm gây lỗi [[appian-2019-jepsen-chaos-testing-phan-1]], rồi đưa vào Jenkins trên mỗi thay đổi vào master, phân biệt "phát hiện vi phạm" với "test hỏng" [[appian-2019-jepsen-chaos-testing-phan-2]].""", [
+ (2019, "3. Quy mô lớn", "Jepsen trong Docker kiểm linearizability và read-your-own-writes của cấu hình HA; Knossos kiểm lịch sử thao tác.", "appian-2019-jepsen-chaos-testing-phan-1"),
+ (2019, "3. Quy mô lớn", "Đưa Jepsen vào Jenkins: dịch vụ đi kèm ngoài tầm nemesis, credential qua biến môi trường, kết quả UNSTABLE/FAILURE.", "appian-2019-jepsen-chaos-testing-phan-2")]),
+"go": ("Go", """Nguồn duy nhất của dự án Go trong wiki (2023): thư viện chuẩn thêm log có cấu trúc `log/slog` sau hơn một năm thiết kế công khai, tách frontend Logger khỏi backend Handler để các thư viện log sẵn có (logrus, zap, logr) dùng chung một backend thay vì bị thay thế [[go-2023-structured-logging-slog]].""", [
+ (2023, "3. Quy mô lớn", "log/slog trong Go 1.21: Logger/Handler, tối ưu theo khảo sát code thật (≤ 5 thuộc tính), proposal hơn 800 bình luận.", "go-2023-structured-logging-slog")]),
+"elastic": ("Elastic", """Nguồn duy nhất của Elastic (nhà cung cấp Elasticsearch) trong wiki: năm 2026, query vector có filter được engine tự chọn lọc trước hay lọc sau theo độ chọn lọc ước tính, có thử lại và lùi về lọc trước để không bao giờ trả thiếu kết quả [[elastic-2026-knn-filter-post-filtering]].""", [
+ (2026, "3. Quy mô lớn", "(Nhà cung cấp) kNN filter tự động post-filter: ước tính độ chọn lọc, lấy dư theo mô hình nhị thức, retry, fallback; nhanh hơn 104/120 cặp trên 10M vector.", "elastic-2026-knn-filter-post-filtering")]),
+"qdrant": ("Qdrant", """Nguồn duy nhất của Qdrant (vector DB) trong wiki: năm 2026 họ đo hai cách giữ đồ thị HNSW dùng được khi có filter (cạnh thêm lúc dựng index và ACORN lúc tìm) cùng planner chọn đường theo độ chọn lọc, và chỉ ra chỗ cạnh thêm không phủ (giá trị quá phổ biến, tổ hợp AND) [[qdrant-2026-filtered-vector-search-acorn]].""", [
+ (2026, "3. Quy mô lớn", "(Nhà cung cấp) Filterable HNSW + ACORN-1 + planner: benchmark recall/latency theo hình dạng filter; một filter AND chỉ 39,7% recall ở cấu hình mặc định.", "qdrant-2026-filtered-vector-search-acorn")]),
+})
+for k, add, story in [
+ ("stripe", [(2026, "3. Quy mô lớn", "Replay traffic lịch sử bằng Spark để kiểm service ước tính phí mạng thẻ: regression, what-if luật mới, golden dataset trên PR.", "stripe-2026-test-microservice-bang-spark-phan-1"),
+             (2026, "3. Quy mô lớn", "Harness replay: phụ thuộc thành dataset, lõi quyết định thành thư viện dùng chung, diff giải thích được; dựng lúc migrate.", "stripe-2026-test-microservice-bang-spark-phan-2")],
+  " Cũng năm 2026, Stripe mô tả cách kiểm service quyết định tiền bằng replay traffic lịch sử trên Spark: chạy bản cũ và bản mới trên cùng đầu vào, so kết quả [[stripe-2026-test-microservice-bang-spark-phan-1]], với điều kiện tách lõi quyết định khỏi điều phối và biến phụ thuộc thành dữ liệu [[stripe-2026-test-microservice-bang-spark-phan-2]]."),
+ ("twitter", [(2021, "3. Quy mô lớn", "Security key (WebAuthn) bắt buộc cho hệ nội bộ: hơn 5.500 người, dưới 3 tháng, 90% tới hạn, 100% sau một tháng.", "twitter-2021-security-keys")],
+  " Về bảo mật nội bộ, năm 2021 security key thành kiểu 2FA duy nhất cho nhân viên sau sự cố năm 2020 [[twitter-2021-security-keys]]."),
+ ("riot-games", [(2013, "4. Điều chỉnh", "Đội bảo mật từ gác cổng sang feedback-driven: RFC, security champion; công cụ ownership EC2 (Cloud Inquisitor) lần đầu gây sự cố cho League (bài 2017).", "riotgames-2017-evolution-of-security")],
+  " Về bảo mật, từ khoảng 2013 tới 2017 đội bảo mật bỏ vai người gác cổng, chuẩn hoá qua RFC và tự động hoá ownership trên AWS; bản đầu của công cụ tự tắt instance đã gây suy giảm production [[riotgames-2017-evolution-of-security]]."),
+ ("gitlab", [(2020, "3. Quy mô lớn", "Push mirror dùng fetch làm lộ commit vá bảo mật trong repo công khai; đổi sang ls-remote qua thí nghiệm song song và feature flag (bài 2021).", "gitlab-2021-chan-ro-security-fix")],
+  " Năm 2020, cơ chế push mirror sang fork bảo mật được sửa để commit vá lỗi không còn nằm trong repo công khai, theo các bước chạy song song, feature flag rồi xoá đường cũ [[gitlab-2021-chan-ro-security-fix]]."),
+ ("inngest", [(2026, "2. Tăng trưởng", "Frontend bỏ Next.js sang TanStack Start chuyển một lần; load trang dev từ 10–12 giây còn 2–3 giây.", "inngest-2026-bo-nextjs-sang-tanstack-start")],
+  " Ở frontend, đầu 2026 dashboard và dev server rời Next.js sang TanStack Start [[inngest-2026-bo-nextjs-sang-tanstack-start]]."),
+ ("memgraph", [(2026, "2. Tăng trưởng", "(Nhà cung cấp) Vector index trong cùng storage engine: khoá là con trỏ đỉnh, một bản vector; RAM giảm 66–76% ở 3.8.0.", "memgraph-2026-single-store-vector-index")],
+  " Vector index được đặt trong cùng storage engine với đồ thị thay vì một kho riêng, và bản 3.8.0 giảm khoảng hai phần ba RAM của nó [[memgraph-2026-single-store-vector-index]]."),
+ ("etsy", [(2020, "3. Quy mô lớn", "Chuyển frontend (hơn 17.000 file JS) sang TypeScript strict từng file, từng team; kiểu API sinh từ OpenAPI (bài 2021).", "etsy-2021-hanh-trinh-typescript")],
+  " Ở frontend, từ 2020 monorepo hơn 17.000 file JavaScript được chuyển dần sang TypeScript theo từng team kèm đào tạo [[etsy-2021-hanh-trinh-typescript]]."),
+ ("grab", [(2022, "3. Quy mô lớn", "CI iOS: gắn công cụ quan sát vào UITest sau khi nâng Xcode 13.1; CPU −50%, mock trình duyệt −20% thời gian CI (bài 2023).", "grab-2023-ios-ci-observability")],
+  " CI của app iOS được làm ổn định lại năm 2022 bằng cách quan sát CPU, mạng và tài nguyên trong UITest [[grab-2023-ios-ci-observability]]."),
 ]:
     name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
 
