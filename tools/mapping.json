@@ -2777,6 +2777,38 @@
   "uber-2026-quan-ly-tai-database": [
    "load-shedding-va-backpressure",
    "hot-partition-va-thundering-herd"
+  ],
+  "slalom-2019-test-automation-tren-pipeline": [
+   "kiem-thu-do-tin-cay",
+   "ci-va-build-quy-mo-lon"
+  ],
+  "tokio-2019-diagnostics-tracing": [
+   "tracing-phan-tan"
+  ],
+  "paypal-2021-graph-database-chong-gian-lan": [
+   "chon-database-theo-workload",
+   "nen-tang-ml"
+  ],
+  "bumble-2021-kiem-duyet-tin-nhan-phan-1": [
+   "nen-tang-ml"
+  ],
+  "spotify-2022-ha-tang-forecast": [
+   "nen-tang-ml",
+   "pipeline-du-lieu-va-analytics"
+  ],
+  "netflix-2023-gop-model-recommendation": [
+   "nen-tang-ml"
+  ],
+  "trendyol-2020-acceptance-test-tren-ci": [
+   "kiem-thu-do-tin-cay",
+   "ci-va-build-quy-mo-lon"
+  ],
+  "slalom-2017-kien-truc-quan-ly-secret": [
+   "bao-mat-ha-tang-va-secret"
+  ],
+  "instacart-2022-embeddings-search": [
+   "vector-search-va-index-ann",
+   "ha-tang-tim-kiem"
   ]
  },
  "url_slug": {
@@ -3396,7 +3428,16 @@
   "https://www.uber.com/us/en/blog/automated-dependency-analysis/": "uber-2026-phan-tich-phu-thuoc-service-mesh",
   "https://www.uber.com/us/en/blog/protecting-against-retry-storms/": "uber-2026-chong-retry-storm",
   "https://www.uber.com/us/en/blog/taming-ml-firehose/": "uber-2026-feature-consistency-ml",
-  "https://www.uber.com/us/en/blog/designing-mcp-gateway/": "uber-2026-mcp-gateway"
+  "https://www.uber.com/us/en/blog/designing-mcp-gateway/": "uber-2026-mcp-gateway",
+  "https://medium.com/trendyol-tech/acceptance-tests-on-ci-pipeline-e6272c418152": "trendyol-2020-acceptance-test-tren-ci",
+  "https://medium.com/slalom-build/secret-management-architectures-finding-the-balance-between-security-and-complexity-d857ceaa2300": "slalom-2017-kien-truc-quan-ly-secret",
+  "https://medium.com/slalom-build/why-isnt-all-test-automation-run-on-the-pipeline-b2c57afbdf5a": "slalom-2019-test-automation-tren-pipeline",
+  "https://medium.com/bumble-tech/multilingual-message-content-moderation-at-scale-ddd0da1e23ed": "bumble-2021-kiem-duyet-tin-nhan-phan-1",
+  "https://netflixtechblog.medium.com/lessons-learnt-from-consolidating-ml-models-in-a-large-scale-recommendation-system-870c5ea5eb4a": "netflix-2023-gop-model-recommendation",
+  "https://engineering.atspotify.com/2022/06/how-we-built-infrastructure-to-run-user-forecasts-at-spotify/": "spotify-2022-ha-tang-forecast",
+  "https://tech.instacart.com/how-instacart-uses-embeddings-to-improve-search-relevance-e569839c3c36": "instacart-2022-embeddings-search",
+  "https://medium.com/paypal-tech/how-paypal-uses-real-time-graph-database-and-graph-analysis-to-fight-fraud-96a2b918619a": "paypal-2021-graph-database-chong-gian-lan",
+  "https://tokio.rs/blog/2019-08-tracing": "tokio-2019-diagnostics-tracing"
  },
  "skipped": {
   "https://engineering.zalando.com/posts/2016/07/scaling-our-tech-organization-and-architecture.html": "chỉ là link video talk, không có nội dung",
@@ -3478,6 +3519,13 @@
   "https://about.gitlab.com/blog/2020/11/09/lessons-in-iteration-from-new-infrastructure-team/": "bài học quy trình (MVC) của team mới, không có chi tiết hệ thống",
   "https://medium.com/walmartlabs/cost-orchestration-at-walmart-f34918af67c4": "quá mỏng: mô tả chung luồng dữ liệu giá, một dòng số liệu",
   "https://hacks.mozilla.org/2022/08/merging-two-github-repositories-without-losing-commit-history/": "hướng dẫn lệnh git gộp repo",
-  "https://www.salesforce.com/video/1757880/": "trang video talk (redirect sang Salesforce+), không phải bài blog"
+  "https://www.salesforce.com/video/1757880/": "trang video talk (redirect sang Salesforce+), không phải bài blog",
+  "https://medium.com/trendyol-tech/couchbase-integration-testing-for-golang-via-testcontainers-25b906bc2c0d": "Hướng dẫn viết integration test Go + Testcontainers (singleton bằng sync.Once), không kể hệ thống thay đổi (đợt 41)",
+  "https://www.algolia.com/blog/engineering/cicday-2024-what-makes-a-good-ci-cd-platform/": "Tóm tắt hội thảo CI/CDay, lời khuyên chung, không kể hệ thống của Algolia (đợt 41)",
+  "https://medium.com/bumble-tech/multilingual-message-content-moderation-at-scale-7ea562e29e25": "Phần 2 chỉ phân tích không gian embedding của model (ML thuần); đã ingest phần 1 (đợt 41)",
+  "https://building.nubank.com.br/building-and-maintaining-internal-tools-for-ds-ml-teams-lessons-learned": "Lời khuyên chung về quản lý công cụ nội bộ như sản phẩm, không có hệ thống cụ thể (đợt 41)",
+  "https://www.gojek.io/blog/under-the-hood-of-gojeks-automated-forecasting-tool": "Chủ yếu benchmark mô hình XGBoost vs ARIMA/ETS (ML thuần), ít chi tiết hệ thống (đợt 41)",
+  "https://kubernetes.io/blog/2026/07/14/custom-metrics-exporter-kubernetes/": "Hướng dẫn từng bước viết exporter Prometheus, không kể hệ thống thay đổi (đợt 41)",
+  "https://go.dev/blog/cleanups-and-weak": "Hướng dẫn API runtime.AddCleanup/weak.Pointer của Go 1.24, không kể hệ thống thay đổi (đợt 41)"
  }
 }

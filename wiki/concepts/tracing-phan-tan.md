@@ -1,7 +1,7 @@
 ---
 type: concept
 name: Tracing phân tán và log theo request
-sources: [linkedin-2015-real-time-distributed-tracing, pinterest-2017-distributed-tracing, salesforce-2019-monitoring-microservices, stripe-2019-canonical-log-lines, clickhouse-2025-observability-100pb, discord-2026-tracing-elixir, clickhouse-2026-linkedin-tracing-sang-metric, netflix-2018-bai-hoc-cong-cu-observability, anthropic-2025-multi-agent-research, uber-2026-phan-tich-phu-thuoc-service-mesh]
+sources: [linkedin-2015-real-time-distributed-tracing, pinterest-2017-distributed-tracing, salesforce-2019-monitoring-microservices, stripe-2019-canonical-log-lines, clickhouse-2025-observability-100pb, discord-2026-tracing-elixir, clickhouse-2026-linkedin-tracing-sang-metric, netflix-2018-bai-hoc-cong-cu-observability, anthropic-2025-multi-agent-research, uber-2026-phan-tich-phu-thuoc-service-mesh, tokio-2019-diagnostics-tracing]
 ---
 # Tracing phân tán và log theo request
 
@@ -21,6 +21,7 @@ Một hướng rẻ hơn, bổ sung cho tracing: gom thông tin chính của req
 - **2018 · Netflix:** interceptor HTTP/gRPC đẩy trace qua Kafka; theo Netflix call graph chỉ có ích cơ bản, nên cho ứng dụng gắn **định danh nghiệp vụ** (playback session) để gom nhiều trace thành một phiên, kèm analyzer trả lời câu hỏi hay gặp (vì sao không được 4K). [[netflix-2018-bai-hoc-cong-cu-observability]]
 - **2019 · Salesforce:** trace theo request qua chuỗi service và theo bản ghi qua các pha ETL; cái giá là mọi team trong chuỗi phải chuyển tiếp trace ID, một chi phí phối hợp của microservice. [[salesforce-2019-monitoring-microservices]]
 - **2019 · Stripe:** **canonical log line**: cuối mỗi request phát một dòng gom user, rate limit, thời gian DB, số query...; viết trong `ensure` để luôn có, lỗi của nó không làm hỏng request. Schema chốt bằng protobuf, gửi bất đồng bộ vào Kafka → S3 → Redshift/Presto, nuôi cả Developer Dashboard cho khách. [[stripe-2019-canonical-log-lines]]
+- **2019 · Tokio (dự án mã nguồn mở):** trong runtime async một thread chạy xen nhiều task nên thứ tự log không còn chỉ ra ngữ cảnh; thư viện `tracing` mang ngữ cảnh bằng span (khoảng thời gian, lồng thành cây) và field có kiểu, tách API instrumentation khỏi Subscriber (bộ thu), đổi bộ lọc lúc chạy. Cùng ý tưởng distributed tracing nhưng bên trong một process [[tokio-2019-diagnostics-tracing]]
 - **2025 · ClickHouse:** bỏ tiền tổng hợp thành metric, lưu wide event đủ chiều và tổng hợp lúc truy vấn để trả lời "spike này là insert nào"; theo ClickHouse (nhà cung cấp kho dữ liệu). [[clickhouse-2025-observability-100pb]]
 - **2025 · Anthropic:** agent không tất định giữa các lần chạy nên lỗi kiểu "không tìm thấy thông tin hiển nhiên" không tái hiện được; thêm tracing production đầy đủ theo dõi mẫu quyết định và tương tác của agent (không xem nội dung hội thoại). [[anthropic-2025-multi-agent-research]]
 - **2026 · Discord:** Elixir không có header cho message, nên bọc message trong **Envelope** mang trace context; phía nhận chấp nhận cả message cũ lẫn mới để triển khai không downtime. Fan-out tới 1 triệu session làm nổ số span: lấy mẫu lớp hai theo số người nhận (1 người 100%, từ 10.000 người 0,1%). Overhead lớn nhất là giải context của 99% request không lấy mẫu: chỉ gửi context khi có lấy mẫu, đọc byte cờ trước khi giải, cấm session tạo root span sau fan-out (CPU 55% → 45%). [[discord-2026-tracing-elixir]]

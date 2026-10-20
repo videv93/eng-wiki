@@ -1,13 +1,13 @@
 ---
 type: "company"
 name: "Netflix"
-years: "2011–2022"
-sources: 12
+years: "2011–2023"
+sources: 13
 ---
 # Netflix
 
 ## Mạch tiến hoá
-Sự cố hỏng DB năm 2008 dẫn tới 7 năm lên AWS theo hướng cloud-native [[netflix-2016-cloud-migration]]. Bài kiểm tra lớn đầu tiên là sự cố AWS US-East năm 2011: kiến trúc stateless, nhiều zone, fallback chịu được, nhưng rút khỏi zone phải làm tay. Từ đây xuất hiện ý tưởng Chaos Gorilla và hướng đa region [[netflix-2011-bai-hoc-aws-outage]]. Đa region lại nhân ba dữ liệu cache, nên EVCache chuyển một phần từ RAM sang SSD [[netflix-2018-evcache-ram-sang-ssd]]. Về tổ chức vận hành, năm 2020 Netflix mô tả team CORE: các team tự vận hành service của mình, còn CORE canh KPI kinh doanh, chỉ huy sự cố liên team và phân tích sau sự cố [[netflix-2020-centralized-sre]]. Ở mảng Studio, năm 2020 một app mới đặt ranh giới repository để đổi nguồn dữ liệu từ monolith sang service mới mà không đụng logic [[netflix-2020-hexagonal]]. Năm 2021 một team sản phẩm của Studio chuyển workflow bất đồng bộ lên nền tảng nội bộ Cosmos để có observability sẵn [[netflix-2021-observability-async-workflow]]. Năm 2022 nền tảng Data Mesh mở rộng từ CDC thành đường mặc định để di chuyển và xử lý dữ liệu giữa các hệ [[netflix-2022-data-mesh-platform]]. Ở mảng dữ liệu, ngay từ 2014 data warehouse đã nằm trên S3 tách khỏi compute, nên thêm Presto cho truy vấn tương tác chỉ là dựng thêm một cụm đọc chung dữ liệu [[netflix-2014-presto-tren-aws]]. Năm 2018, công cụ observability của Netflix bỏ việc lưu hết log, chuyển sang lọc trên luồng, và gom trace theo phiên phát thay vì theo request [[netflix-2018-bai-hoc-cong-cu-observability]]. Sự cố ELB của AWS đêm Giáng sinh 2012 cho thấy thiết kế ba AZ không đỡ được lỗi cấp region [[netflix-2012-su-co-dem-giang-sinh]]; cuối 2013 Netflix chạy active-active giữa hai region ở Mỹ, diễn tập cả cắt mạng giữa region lẫn dồn toàn bộ traffic sang một region [[netflix-2013-active-active-multi-region]]. Năm 2021, xác thực user và thiết bị được dời ra edge, bên trong chỉ truyền identity có ký (Passport) [[netflix-2021-edge-authentication-passport]].
+Sự cố hỏng DB năm 2008 dẫn tới 7 năm lên AWS theo hướng cloud-native [[netflix-2016-cloud-migration]]. Bài kiểm tra lớn đầu tiên là sự cố AWS US-East năm 2011: kiến trúc stateless, nhiều zone, fallback chịu được, nhưng rút khỏi zone phải làm tay. Từ đây xuất hiện ý tưởng Chaos Gorilla và hướng đa region [[netflix-2011-bai-hoc-aws-outage]]. Đa region lại nhân ba dữ liệu cache, nên EVCache chuyển một phần từ RAM sang SSD [[netflix-2018-evcache-ram-sang-ssd]]. Về tổ chức vận hành, năm 2020 Netflix mô tả team CORE: các team tự vận hành service của mình, còn CORE canh KPI kinh doanh, chỉ huy sự cố liên team và phân tích sau sự cố [[netflix-2020-centralized-sre]]. Ở mảng Studio, năm 2020 một app mới đặt ranh giới repository để đổi nguồn dữ liệu từ monolith sang service mới mà không đụng logic [[netflix-2020-hexagonal]]. Năm 2021 một team sản phẩm của Studio chuyển workflow bất đồng bộ lên nền tảng nội bộ Cosmos để có observability sẵn [[netflix-2021-observability-async-workflow]]. Năm 2022 nền tảng Data Mesh mở rộng từ CDC thành đường mặc định để di chuyển và xử lý dữ liệu giữa các hệ [[netflix-2022-data-mesh-platform]]. Ở mảng dữ liệu, ngay từ 2014 data warehouse đã nằm trên S3 tách khỏi compute, nên thêm Presto cho truy vấn tương tác chỉ là dựng thêm một cụm đọc chung dữ liệu [[netflix-2014-presto-tren-aws]]. Năm 2018, công cụ observability của Netflix bỏ việc lưu hết log, chuyển sang lọc trên luồng, và gom trace theo phiên phát thay vì theo request [[netflix-2018-bai-hoc-cong-cu-observability]]. Sự cố ELB của AWS đêm Giáng sinh 2012 cho thấy thiết kế ba AZ không đỡ được lỗi cấp region [[netflix-2012-su-co-dem-giang-sinh]]; cuối 2013 Netflix chạy active-active giữa hai region ở Mỹ, diễn tập cả cắt mạng giữa region lẫn dồn toàn bộ traffic sang một region [[netflix-2013-active-active-multi-region]]. Năm 2021, xác thực user và thiết bị được dời ra edge, bên trong chỉ truyền identity có ký (Passport) [[netflix-2021-edge-authentication-passport]]. Năm 2023, nhiều model recommendation và search riêng cho từng use case được gộp thành một model multi-task với một pipeline offline và một API chung, mỗi use case vẫn có môi trường triển khai riêng [[netflix-2023-gop-model-recommendation]].
 
 ## Timeline
 Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
@@ -28,6 +28,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 | 2021 | 3. Quy mô lớn | Prodicle Distribution chuyển workflow bất đồng bộ (watermark) lên nền tảng Cosmos có cổng quan sát Nirvana (1–4/2021). | [[netflix-2021-observability-async-workflow]] |
 | 2021 | 3. Quy mô lớn | Xác thực dời ra edge (Zuul + EAS); bên trong truyền Passport có HMAC; CPU mỗi request của API −30%. | [[netflix-2021-edge-authentication-passport]] |
 | 2022 | 3. Quy mô lớn | Data Mesh: từ CDC cho Studio thành nền tảng di chuyển/xử lý dữ liệu chung (connector, Flink processor, Kafka, schema Avro bắt buộc). | [[netflix-2022-data-mesh-platform]] |
+| 2023 | 4. Điều chỉnh | Gộp nhiều model recommendation/search thành một model multi-task; cùng model triển khai ở nhiều môi trường theo use case sau một API chung. | [[netflix-2023-gop-model-recommendation]] |
 
 ## Concept liên quan
 - [[cache-va-invalidation]]
@@ -39,6 +40,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[migration-khong-downtime]]
 - [[mo-hinh-to-chuc-sre]]
 - [[monolith-va-microservices]]
+- [[nen-tang-ml]]
 - [[nen-tang-noi-bo-cho-service]]
 - [[observability-va-monitoring]]
 - [[pipeline-du-lieu-va-analytics]]

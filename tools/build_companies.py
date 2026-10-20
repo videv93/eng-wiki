@@ -1507,6 +1507,36 @@ for k, add, story in [
 ]:
     name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
 
+# Đợt 41 (2026-10-20): kiểm thử trên pipeline, secret, nền tảng ML (gộp model, forecast, kiểm duyệt, graph), embedding search, tracing async
+C.update({
+"tokio": ("Tokio", """Tokio là async runtime mã nguồn mở cho Rust, không phải một công ty; nguồn duy nhất trong wiki (8/2019) giới thiệu thư viện `tracing` (trước tên `tokio-trace`): trong runtime async một thread chạy xen kẽ nhiều task nên thứ tự log không còn chỉ ra ngữ cảnh, và ngữ cảnh được mang tường minh bằng span lồng nhau có field, với API instrumentation tách khỏi bộ thu (Subscriber) [[tokio-2019-diagnostics-tracing]].""", [
+ (2019, "2. Tăng trưởng", "Thư viện `tracing`: span + event + field có kiểu thay log tuần tự cho code async; Subscriber là điểm mở rộng; đổi bộ lọc lúc chạy.", "tokio-2019-diagnostics-tracing")]),
+})
+for k, old, new in [
+ ("trendyol", "nguồn duy nhất trong wiki (1/2021, blog trendyol-tech) kể", "bài 1/2021 trên blog trendyol-tech kể"),
+ ("slalom", "Nguồn duy nhất của Slalom Build (công ty tư vấn) trong wiki là bài đề xuất", "Nguồn đầu tiên của Slalom Build (công ty tư vấn) trong wiki là bài đề xuất"),
+]:
+    assert old in C[k][1], k
+    C[k] = (C[k][0], C[k][1].replace(old, new), C[k][2])
+for k, add, story in [
+ ("trendyol", [(2020, "2. Tăng trưởng", "Component test trong GitLab CI: Docker Compose dựng service + Couchbase + WireMock giả API ngoài, test hỏng thì dừng pipeline; mục tiêu giảm Lead Time.", "trendyol-2020-acceptance-test-tren-ci")],
+  " Trước đó (6/2020), một scrum team khác đưa component test vào pipeline: service chạy với Couchbase dựng sẵn và API ngoài giả bằng WireMock trong Docker Compose, để lỗi do môi trường chung không còn kéo dài Lead Time [[trendyol-2020-acceptance-test-tren-ci]]."),
+ ("slalom", [(2017, "2. Tăng trưởng", "Ba mức quản lý secret; hai kiến trúc cho khách: git-crypt + Jenkins + Chef Vault (làm mới quyền 5 phút/lần), rồi HashiCorp Vault với token lấy trước khi Chef chạy.", "slalom-2017-kien-truc-quan-ly-secret"),
+             (2019, "2. Tăng trưởng", "Bài quan điểm + bốn ca khách hàng: đưa test API/UI/tích hợp vào pipeline bằng runner gộp, Jenkins có Chrome, DB in-memory, refactor monolith desktop thành module.", "slalom-2019-test-automation-tren-pipeline")],
+  " Năm 2017 họ trình bày ba mức quản lý secret và hai kiến trúc đã dựng cho khách, từ git-crypt cộng Chef Vault lên HashiCorp Vault [[slalom-2017-kien-truc-quan-ly-secret]]; năm 2019, bốn ca đưa test tự động ngoài unit test vào pipeline, trong đó rào cản chủ yếu là khả thi kỹ thuật nhỏ và kiến trúc không có module [[slalom-2019-test-automation-tren-pipeline]]."),
+ ("bumble", [(2021, "3. Quy mô lớn", "Rude Message Detector: XLM-R đa ngôn ngữ trên hạ tầng serving TensorFlow, tokenizer thành layer trong graph, GPU hai zone + dynamic batching, cổng validation offline (bài 11/2021).", "bumble-2021-kiem-duyet-tin-nhan-phan-1")],
+  " Năm 2021, đội Data Science đưa một model kiểm duyệt tin nhắn đa ngôn ngữ lên hạ tầng serving sẵn có, với cổng phát hành là validation offline vì tin độc hại quá hiếm để đo trên traffic thật [[bumble-2021-kiem-duyet-tin-nhan-phan-1]]."),
+ ("netflix", [(2023, "4. Điều chỉnh", "Gộp nhiều model recommendation/search thành một model multi-task; cùng model triển khai ở nhiều môi trường theo use case sau một API chung.", "netflix-2023-gop-model-recommendation")],
+  " Năm 2023, nhiều model recommendation và search riêng cho từng use case được gộp thành một model multi-task với một pipeline offline và một API chung, mỗi use case vẫn có môi trường triển khai riêng [[netflix-2023-gop-model-recommendation]]."),
+ ("spotify", [(2020, "3. Quy mô lớn", "Hạ tầng forecast người dùng theo thị trường: tune song song trên Dataflow (vài tháng → vài giờ), chạy hằng tuần + theo yêu cầu, ba nhánh thị trường (bài 6/2022).", "spotify-2022-ha-tang-forecast")],
+  " Năm 2020, forecast người dùng theo thị trường được chuyển từ một máy sang pipeline song song chạy hằng tuần, với lõi model kiểm soát chặt và phần rìa cho thử nhanh [[spotify-2022-ha-tang-forecast]]."),
+ ("paypal", [(2021, "3. Quy mô lớn", "Graph DB real-time tự xây (Gremlin trên Aerospike, khoảng 1 triệu QPS, 2 bước nhảy ~10 ms), nạp bằng event + batch; ba tầng real-time/interactive/analytics (bài 12/2021).", "paypal-2021-graph-database-chong-gian-lan")],
+  " Feature cho các model đó phần lớn đến từ một graph database real-time tự xây, vì vendor không đạt yêu cầu scale và latency (12/2021) [[paypal-2021-graph-database-chong-gian-lan]]."),
+ ("instacart", [(2022, "3. Quy mô lớn", "Embedding-based retrieval: model hai tháp, FAISS/ANN rebuild hằng ngày, embedding query lấy từ feature store; bổ sung cho keyword và danh mục.", "instacart-2022-embeddings-search")],
+  " Năm 2022, search thêm nguồn ứng viên bằng embedding (model hai tháp, index ANN rebuild hằng ngày) cạnh retrieval theo từ khoá và danh mục [[instacart-2022-embeddings-search]]."),
+]:
+    name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
+
 for slug, (name, story, rows) in C.items():
     p = W / "companies" / f"{slug}.md"
     srcs = sorted({r[3] for r in rows}); assert all(s in src for s in srcs), slug

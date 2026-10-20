@@ -1,7 +1,7 @@
 ---
 type: concept
 name: Vector search và index ANN
-sources: [cockroach-2025-cspann-vector-index, memgraph-2026-single-store-vector-index, qdrant-2026-filtered-vector-search-acorn, elastic-2026-knn-filter-post-filtering, elastic-2026-gpu-vector-indexing-cuvs, ebay-2023-similarity-engine, uber-2026-delivery-search-platform]
+sources: [cockroach-2025-cspann-vector-index, memgraph-2026-single-store-vector-index, qdrant-2026-filtered-vector-search-acorn, elastic-2026-knn-filter-post-filtering, elastic-2026-gpu-vector-indexing-cuvs, ebay-2023-similarity-engine, uber-2026-delivery-search-platform, instacart-2022-embeddings-search]
 ---
 # Vector search và index ANN
 
@@ -14,6 +14,7 @@ Search ngữ nghĩa, gợi ý và RAG quy về tìm các vector (embedding vài 
 Trang này giữ phần hạ tầng của index vector. Search văn bản (inverted index, cụm Elasticsearch) ở [[ha-tang-tim-kiem]]; chất lượng embedding và ranking bằng ML nằm ngoài phạm vi.
 
 ## Diễn tiến theo thời gian
+- **2022 · Instacart (người dùng):** model hai tháp cho query và sản phẩm (hơn 1 tỉ sản phẩm); embedding sản phẩm tính offline hằng ngày, index FAISS trong service ANN rebuild hằng ngày; embedding query hơn 95% lấy từ feature store, phần đuôi tính lúc request, dưới 8 ms. Retrieval bằng vector chạy **bổ sung** cho keyword và danh mục, điểm vector còn là feature xếp hạng; theo Instacart, thêm vào giỏ mỗi lượt tìm +4,1% [[instacart-2022-embeddings-search]]
 - **2023 · eBay (người dùng, không phải nhà cung cấp):** Similarity Engine trên 1,7 tỉ listing: index HNSW hoặc ScaNN dựng phân tán theo shard, query node C++ nạp index mới rồi hot swap, cập nhật gần thời gian thực qua stream, control plane ngoài đường phục vụ (sập thì chạy tiếp với phân bổ cũ). Post-filter thiếu kết quả nên lọc ngay trong lúc duyệt đồ thị HNSW; filter chặt làm tìm gần vét cạn nên đặt trần 800 bước và rơi về brute-force. Theo eBay: 13 index ở production, top k=200 trong 12 ms ở p95. [[ebay-2023-similarity-engine]]
 - **2025 · Cockroach Labs (nhà cung cấp):** vector index trong DB phân tán, ràng buộc là không điều phối trung tâm, không cấu trúc lớn trong RAM, ít round-trip. C-SPANN: cây K-means rộng và nông (fanout khoảng 100; 10 tỉ vector chỉ 5 tầng), mỗi partition là một dải hàng trong range nên split/rebalance như dữ liệu thường; tự tách, gộp, dời vector khi dữ liệu đổi; RaBitQ nén 94% + rerank; cột tiền tố cho **mỗi tenant một cây**. Filter `WHERE` ngoài cột tiền tố chưa dùng được index (bản 25.2). [[cockroach-2025-cspann-vector-index]]
 - **2026 · Memgraph (nhà cung cấp):** vector index là một loại index trong cùng storage engine của graph DB trong bộ nhớ: chung snapshot/WAL, khôi phục cùng lượt, khoá index là con trỏ tới đỉnh, property store chỉ giữ tham chiếu nên vector chỉ có một bản; tìm vector chạy READ_UNCOMMITTED. Bản 3.8.0 giảm RAM 66% (f32) và 76% (f16) so với 3.7.2 cho 1 triệu node × 1024 chiều. [[memgraph-2026-single-store-vector-index]]
@@ -43,7 +44,7 @@ Trang này giữ phần hạ tầng của index vector. Search văn bản (inver
 6. **Dựng index ngoài, phát hành bằng hot swap, vá bằng luồng cập nhật gần thời gian thực;** control plane phân bổ shard đứng ngoài đường phục vụ để sập vẫn chạy được với phân bổ cũ. [[ebay-2023-similarity-engine]]
 
 ## Câu hỏi mở
-- Các nguồn nhà cung cấp đều tự đo. eBay 2023 là nguồn đầu tiên từ phía người dùng production (kiến trúc, latency, số index, doanh thu) [[ebay-2023-similarity-engine]], nhưng vẫn chưa nêu chi phí vận hành, recall thật trên traffic hay sự cố.
+- Các nguồn nhà cung cấp đều tự đo. eBay 2023 là nguồn đầu tiên từ phía người dùng production (kiến trúc, latency, số index, doanh thu) [[ebay-2023-similarity-engine]], và Instacart 2022 là nguồn thứ hai (ANN là nguồn ứng viên bổ sung cho keyword, index rebuild hằng ngày, kèm số A/B) [[instacart-2022-embeddings-search]]; cả hai vẫn chưa nêu chi phí vận hành, recall thật trên traffic hay sự cố.
 - Vector DB riêng (Qdrant) so với index nhúng (Memgraph, CockroachDB, Postgres): chưa có nguồn so sánh trên cùng workload, nhất là chi phí đồng bộ khi dữ liệu đổi.
 - Filter tương quan với vector (ngôn ngữ, tenant): Elastic chưa đo, Qdrant chỉ có một trường tương quan dễ.
 - Liên hệ: [[ha-tang-tim-kiem]], [[nen-tang-ml]], [[query-planner-va-hieu-nang-truy-van]], [[chon-database-theo-workload]], [[hot-partition-va-thundering-herd]].

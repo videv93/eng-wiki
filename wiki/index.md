@@ -60,7 +60,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - [[atlassian]]: Atlassian (2019–2026, 6 nguồn)
 - [[booking]]: Booking.com (2014–2019, 8 nguồn)
 - [[buildkite]]: Buildkite (2023–2023, 1 nguồn)
-- [[bumble]]: Bumble (2019–2020, 2 nguồn)
+- [[bumble]]: Bumble (2019–2021, 3 nguồn)
 - [[bytedance]]: ByteDance (2022–2024, 4 nguồn)
 - [[canva]]: Canva (2024–2026, 3 nguồn)
 - [[capitalone]]: CapitalOne (2017–2021, 5 nguồn)
@@ -97,7 +97,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - [[grab]]: Grab (2016–2026, 15 nguồn)
 - [[grammarly]]: Grammarly (2021–2023, 3 nguồn)
 - [[inngest]]: Inngest (2023–2026, 6 nguồn)
-- [[instacart]]: Instacart (2020–2023, 3 nguồn)
+- [[instacart]]: Instacart (2020–2023, 4 nguồn)
 - [[instagram]]: Instagram (2011–2019, 7 nguồn)
 - [[istio]]: Istio (CNCF) (2026–2026, 1 nguồn)
 - [[kubernetes]]: Kubernetes (2018–2026, 6 nguồn)
@@ -114,13 +114,13 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - [[monzo]]: Monzo (2019–2024, 9 nguồn)
 - [[mozilla]]: Mozilla (2018–2022, 4 nguồn)
 - [[neon]]: Neon (2024–2026, 5 nguồn)
-- [[netflix]]: Netflix (2011–2022, 12 nguồn)
+- [[netflix]]: Netflix (2011–2023, 13 nguồn)
 - [[notion]]: Notion (2021–2026, 7 nguồn)
 - [[nubank]]: Nubank (2019–2023, 3 nguồn)
 - [[nvidia]]: NVIDIA (2026–2026, 2 nguồn)
 - [[onehouse]]: Onehouse (2024–2024, 1 nguồn)
 - [[openai]]: OpenAI (2018–2026, 5 nguồn)
-- [[paypal]]: PayPal (2021–2021, 2 nguồn)
+- [[paypal]]: PayPal (2021–2021, 3 nguồn)
 - [[pinterest]]: Pinterest (2013–2021, 8 nguồn)
 - [[planetscale]]: PlanetScale (2025–2026, 7 nguồn)
 - [[postman]]: Postman (2019–2020, 2 nguồn)
@@ -140,10 +140,10 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - [[segment]]: Segment (2017–2018, 5 nguồn)
 - [[shopify]]: Shopify (2018–2026, 9 nguồn)
 - [[slack]]: Slack (2016–2026, 10 nguồn)
-- [[slalom]]: Slalom Build (2016–2018, 2 nguồn)
+- [[slalom]]: Slalom Build (2016–2019, 4 nguồn)
 - [[snowflake]]: Snowflake (2026–2026, 2 nguồn)
 - [[soundcloud]]: SoundCloud (2014–2021, 10 nguồn)
-- [[spotify]]: Spotify (2021–2026, 8 nguồn)
+- [[spotify]]: Spotify (2021–2026, 9 nguồn)
 - [[stack-overflow]]: Stack Overflow (2009–2026, 6 nguồn)
 - [[stripe]]: Stripe (2019–2026, 8 nguồn)
 - [[swiggy]]: Swiggy (2017–2021, 2 nguồn)
@@ -151,7 +151,8 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - [[tigerdata]]: Tiger Data (2026–2026, 3 nguồn)
 - [[tinder]]: Tinder (2019–2022, 10 nguồn)
 - [[together-ai]]: Together AI (2026–2026, 2 nguồn)
-- [[trendyol]]: Trendyol (2021–2021, 1 nguồn)
+- [[tokio]]: Tokio (2019–2019, 1 nguồn)
+- [[trendyol]]: Trendyol (2020–2021, 2 nguồn)
 - [[triggerdev]]: Trigger.dev (2024–2026, 6 nguồn)
 - [[trivago]]: trivago (2018–2026, 6 nguồn)
 - [[twilio]]: Twilio (2011–2017, 3 nguồn)
@@ -256,6 +257,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2017 · [[salesforce-2017-log-pipeline]]: Our Journey to a Near Perfect Log Pipeline
 - 2017 · [[segment-2017-dynamodb-trieu-do]]: The million dollar engineering problem
 - 2017 · [[segment-2017-ksuid]]: A Brief History of the UUID (KSUID)
+- 2017 · [[slalom-2017-kien-truc-quan-ly-secret]]: Secret Management Architectures: Finding the balance between security and complexity
 - 2017 · [[swiggy-2017-kabootar-communication-platform]]: Kabootar — Swiggy's Communication Platform
 - 2017 · [[twilio-2017-ratequeue]]: Ratequeue: Core Queueing-And-Rate-Limiting System (chaos engineering cho failover)
 - 2017 · [[walmart-2017-scale-cassandra]]: Avoid pitfalls in scaling your Cassandra cluster: lessons and remedies
@@ -324,6 +326,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2019 · [[riotgames-2019-fault-injection-testing]]: Controlled Chaos with Fault Injection Testing
 - 2019 · [[salesforce-2019-monitoring-microservices]]: Implementation of a monitoring strategy for products based on microservices
 - 2019 · [[shopify-2019-modular-monolith]]: Deconstructing the Monolith: Designing Software that Maximizes Developer Productivity
+- 2019 · [[slalom-2019-test-automation-tren-pipeline]]: Why isn't all test automation run on the pipeline?
 - 2019 · [[soundcloud-2019-alert-theo-slo]]: Alerting on Service-Level Objectives (SLOs)
 - 2019 · [[soundcloud-2019-gradle-cache-miss-phan-1]]: Gradle Remote Build Cache Misses
 - 2019 · [[soundcloud-2019-gradle-cache-miss-phan-2]]: Solving Remote Build Cache Misses by Annoying Your Colleagues
@@ -335,6 +338,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2019 · [[tinder-2019-geosharding-kien-truc]]: Geosharded Recommendations Part 2: Architecture
 - 2019 · [[tinder-2019-phoenix-experimentation-phan-1]]: Phoenix — Tinder's Testing Platform, Part I
 - 2019 · [[tinder-2019-phoenix-experimentation-phan-2]]: Phoenix — Tinder's Testing Platform, Part II (Levers)
+- 2019 · [[tokio-2019-diagnostics-tracing]]: Diagnostics with Tracing
 - 2019 · [[v8-2019-performance-cliff-react]]: The story of a V8 performance cliff in React
 - 2019 · [[walmart-2019-bcdr-microservices]]: Business Continuity & Disaster Recovery in the Microservices world
 - 2019 · [[walmart-2019-member-transaction-history]]: Member Transaction History: Data Store Selection Journey
@@ -387,6 +391,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2020 · [[slack-2020-vitess]]: Scaling Datastores at Slack with Vitess
 - 2020 · [[tinder-2020-phoenix-experimentation-phan-3]]: Phoenix — Tinder's Testing Platform, Part III (Metrics System)
 - 2020 · [[tinder-2020-ultimate-load-test]]: The Ultimate Load Test
+- 2020 · [[trendyol-2020-acceptance-test-tren-ci]]: Acceptance Tests On CI Pipeline
 - 2020 · [[uber-2020-doma]]: Introducing Domain-Oriented Microservice Architecture
 - 2020 · [[wix-2020-6-event-driven-patterns-phan-1]]: 6 Event-Driven Architecture Patterns — Part 1
 - 2020 · [[wix-2020-6-event-driven-patterns-phan-2]]: 6 Event-Driven Architecture Patterns — Part 2
@@ -399,6 +404,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2021 · [[alibaba-2021-multi-active-dr]]: The Enterprise Multi-Active Disaster Recovery System
 - 2021 · [[asos-2021-aks-hieu-nang-phan-1]]: An AKS Performance Journey: Part 1 — Sizing Everything Up
 - 2021 · [[asos-2021-aks-hieu-nang-phan-2]]: An AKS Performance Journey: Part 2 — Networking It Out
+- 2021 · [[bumble-2021-kiem-duyet-tin-nhan-phan-1]]: Multilingual message content moderation at scale (part 1)
 - 2021 · [[capitalone-2021-dynamodb-resiliency]]: Moving to DynamoDB to Increase Application Resiliency
 - 2021 · [[doordash-2021-giam-sat-model-drift]]: Maintaining Machine Learning Model Accuracy Through Monitoring
 - 2021 · [[dream11-2021-graphql-at-scale]]: Lessons learned from running GraphQL at scale
@@ -425,6 +431,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2021 · [[netflix-2021-observability-async-workflow]]: Achieving observability in async workflows
 - 2021 · [[notion-2021-shard-postgres]]: Herding elephants: Lessons learned from sharding Postgres at Notion
 - 2021 · [[openai-2021-kubernetes-7500-node]]: Scaling Kubernetes to 7,500 nodes
+- 2021 · [[paypal-2021-graph-database-chong-gian-lan]]: How PayPal Uses Real-time Graph Database and Graph Analysis to Fight Fraud
 - 2021 · [[paypal-2021-incident-process]]: Triggered: Incident #1234 (incident process needs fixing)
 - 2021 · [[paypal-2021-ml-model-ci-cd-shadow]]: Deploying Large-scale Fraud Detection Machine Learning Models at PayPal
 - 2021 · [[pinterest-2021-ads-streaming-ha]]: Ensuring High Availability of Ads Realtime Streaming Services
@@ -473,6 +480,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2022 · [[grab-2022-giam-ci-yaml]]: How we reduced our CI YAML files from 1800 lines to 50 lines
 - 2022 · [[grab-2022-orders-oltp-olap]]: How we store and process millions of orders daily
 - 2022 · [[grab-2022-search-revamp]]: Search architecture revamp
+- 2022 · [[instacart-2022-embeddings-search]]: How Instacart Uses Embeddings to Improve Search Relevance
 - 2022 · [[mercari-2022-embedded-sre]]: What it's like to work as an embedded microservices SRE
 - 2022 · [[mercari-2022-giam-sat-he-giam-sat]]: Who Watches the Watchmen? Keeping an Eye on Our Monitoring Systems
 - 2022 · [[mercari-2022-gioi-thieu-embedded-sre]]: Embedded SRE at Mercari
@@ -490,6 +498,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2022 · [[shopify-2022-cache-khong-marshal-phan-2]]: Caching Without Marshal Part 2: The Path to MessagePack
 - 2022 · [[spotify-2022-doi-data-orchestration]]: Why We Switched Our Data Orchestration Service
 - 2022 · [[spotify-2022-experimentation-search]]: Search Journey Towards Better Experimentation Practices
+- 2022 · [[spotify-2022-ha-tang-forecast]]: How We Built Infrastructure to Run User Forecasts at Spotify
 - 2022 · [[stripe-2022-migrate-typescript]]: Migrating millions of lines of code to TypeScript
 - 2022 · [[tinder-2022-api-gateway]]: How we built the Tinder API Gateway
 - 2022 · [[twitter-2022-do-tac-dong-latency-mang]]: Measuring the impact of Twitter network latency with CausalImpact
@@ -528,6 +537,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2023 · [[instacart-2023-item-availability-ml]]: How Instacart Modernized the Prediction of Real Time Availability for Hundreds of Millions of Items While Saving Costs
 - 2023 · [[miro-2023-contract-testing-tu-openapi]]: How the Miro Developer Platform leverages contract testing
 - 2023 · [[monzo-2023-giam-tai-khi-spike]]: Protecting our platform from spikes in usage by reducing load from the Monzo app
+- 2023 · [[netflix-2023-gop-model-recommendation]]: Lessons Learnt From Consolidating ML Models in a Large Scale Recommendation System
 - 2023 · [[notion-2023-great-re-shard]]: The Great Re-shard: adding Postgres capacity (again) with zero downtime
 - 2023 · [[nubank-2023-operational-excellence]]: Engineering operational excellence, a case of continuous improvement
 - 2023 · [[openai-2023-su-co-chatgpt-20-3]]: March 20 ChatGPT outage: Here's what happened
