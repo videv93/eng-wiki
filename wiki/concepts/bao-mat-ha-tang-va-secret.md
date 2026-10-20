@@ -1,7 +1,7 @@
 ---
 type: concept
 name: Bảo mật hạ tầng và quản lý secret
-sources: [slack-2023-migrate-imdsv2, stackoverflow-2021-su-co-bao-mat-2019, dropbox-2022-su-co-phishing, flyio-2024-macaroons, rust-2025-crates-io-session-cookie, uber-2025-quan-ly-secret-multi-cloud, rust-2026-miri-cache-lo-secret, riotgames-2017-evolution-of-security, gitlab-2021-chan-ro-security-fix, twitter-2021-security-keys, segment-2018-iam-100-tai-khoan-aws, coinbase-2018-odin-deployer, postman-2019-audit-aws-iam, monzo-2019-quan-ly-secret, monzo-2022-security-detection-sigma, warpstream-2024-byoc-secure-by-default, slalom-2018-aws-multi-account, hotstar-2020-infrastructure-security-as-a-product, loveholidays-2021-policy-as-code-atlantis, dropbox-2023-vendor-kiem-link-doc, mozilla-2018-firefox-sync-private-by-design]
+sources: [slack-2023-migrate-imdsv2, stackoverflow-2021-su-co-bao-mat-2019, dropbox-2022-su-co-phishing, flyio-2024-macaroons, rust-2025-crates-io-session-cookie, uber-2025-quan-ly-secret-multi-cloud, rust-2026-miri-cache-lo-secret, riotgames-2017-evolution-of-security, gitlab-2021-chan-ro-security-fix, twitter-2021-security-keys, segment-2018-iam-100-tai-khoan-aws, coinbase-2018-odin-deployer, postman-2019-audit-aws-iam, monzo-2019-quan-ly-secret, monzo-2022-security-detection-sigma, warpstream-2024-byoc-secure-by-default, slalom-2018-aws-multi-account, hotstar-2020-infrastructure-security-as-a-product, loveholidays-2021-policy-as-code-atlantis, dropbox-2023-vendor-kiem-link-doc, mozilla-2018-firefox-sync-private-by-design, uber-2026-superuser-gateway]
 ---
 # Bảo mật hạ tầng và quản lý secret
 
@@ -31,6 +31,7 @@ Trang này nói về phía hạ tầng và vận hành (secret, quyền, sự c�
 - **2024 · WarpStream (nhà cung cấp):** BYOC cho Kafka mà nhà cung cấp không cần quyền vào tài khoản khách: agent không trạng thái chỉ cần một bucket và kết nối outbound, chỉ metadata đi sang control plane; có được nhờ tách compute khỏi storage và dữ liệu khỏi metadata (theo WarpStream). [[warpstream-2024-byoc-secure-by-default]]
 - **2025 · Rust (crates.io):** cookie phiên (đủ để giả danh user) bị gửi kèm payload lỗi lên Sentry; header `Authorization` đã được che nhưng cookie thì không. Che mọi cookie, vô hiệu mọi phiên. [[rust-2025-crates-io-session-cookie]]
 - **2025 · Uber:** hơn 150.000 secret: pre-commit hook chặn secret, quét real-time và định kỳ; gom 25 kho của nhiều team thành 6 kho của một team; metadata (provider, nền tảng phân phối, mức ảnh hưởng); xoay vòng tự động 20.000 secret mỗi tháng; trao đổi secret với nhà cung cấp không qua tay người. Hướng tới không dùng secret (workload identity). [[uber-2025-quan-ly-secret-multi-cloud]]
+- **2025 · Uber:** credential superuser chuyển từ máy engineer về một dịch vụ thực thi; audit log ghi người khởi tạo thay vì chỉ principal chung (bài 2/2026). [[uber-2026-superuser-gateway]]
 - **2026 · Rust (Miri):** Miri ghi toàn bộ biến môi trường vào `target/`; nếu `target/` được cache trong GitHub Actions và job có secret, PR có thể đọc secret từ cache. Sửa Miri và khuyến nghị chỉ cấp secret theo step. [[rust-2026-miri-cache-lo-secret]]
 
 ## Các lựa chọn và đánh đổi

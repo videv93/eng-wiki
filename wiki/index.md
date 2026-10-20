@@ -156,7 +156,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - [[trivago]]: trivago (2018–2026, 6 nguồn)
 - [[twilio]]: Twilio (2011–2017, 3 nguồn)
 - [[twitter]]: Twitter (2010–2023, 10 nguồn)
-- [[uber]]: Uber (2015–2026, 14 nguồn)
+- [[uber]]: Uber (2015–2026, 40 nguồn)
 - [[upstash]]: Upstash (2026–2026, 4 nguồn)
 - [[v8]]: V8 (Google) (2019–2021, 2 nguồn)
 - [[vitess]]: Vitess (PlanetScale/CNCF) (2015–2026, 5 nguồn)
@@ -770,9 +770,35 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2026 · [[triggerdev-2026-su-co-vercel-env]]: Incident report: Vercel environment variables cleared during synchronization
 - 2026 · [[trivago-2026-kafka-consumer-chi-phi]]: How We Cut Kafka Consumer Deployment Costs by 83%
 - 2026 · [[trivago-2026-keda-kafka-sinks]]: From Always-On to On-Demand: Scaling Kafka Sinks with KEDA
+- 2026 · [[uber-2026-ansible-corporate-network]]: How Ansible Automation Powers the Uber Corporate Network at a Global Scale
+- 2026 · [[uber-2026-artifact-storage]]: Modernizing Artifact Storage at Uber
+- 2026 · [[uber-2026-chong-retry-storm]]: How Uber Protects Against Retry Storms
+- 2026 · [[uber-2026-count-distinct-chinh-xac]]: Scaling Exact COUNT(DISTINCT) for High-Cardinality Non-Rollup Metrics
+- 2026 · [[uber-2026-data-abstraction-layer]]: Simplifying Data and Product Integrations with a Data Abstraction Layer
+- 2026 · [[uber-2026-database-federation-hive]]: Database Federation: Decentralized and ACL-Compliant Hive Databases
+- 2026 · [[uber-2026-delivery-search-platform]]: Evolution and Scale of Uber's Delivery Search Platform
+- 2026 · [[uber-2026-export-workload-tiet-kiem]]: Running Cost-Efficient Export Workloads at Uber
+- 2026 · [[uber-2026-feature-consistency-ml]]: Taming the ML Firehose: Scaling Feature Consistency
+- 2026 · [[uber-2026-grpc-opensearch]]: Accelerating Search and Ingestion with High-Performance gRPC in OpenSearch
+- 2026 · [[uber-2026-he-thong-rate-limiting]]: Uber's Rate Limiting System
+- 2026 · [[uber-2026-hudi-data-lake-nghin-ty-ban-ghi]]: Apache Hudi at Uber: Engineering for Trillion-Record-Scale Data Lake Operations
 - 2026 · [[uber-2026-hybrid-core-allocation]]: Hybrid Core Allocation: From Overallocation to Reliable Sharing
 - 2026 · [[uber-2026-m3db-subcluster]]: From Chaos to Control: Addressing Shard Distribution Challenges in M3DB with Subclusters
+- 2026 · [[uber-2026-mcp-gateway]]: Designing MCP Gateway: Uber's MCP Management Platform
+- 2026 · [[uber-2026-migrate-junit]]: How Uber Executed A JUnit Migration at Massive Scale
 - 2026 · [[uber-2026-monitoring-sang-observability]]: From Monitoring to Observability: Our Ultra-Marathon to a Cloud-Native Platform
+- 2026 · [[uber-2026-nhan-ban-du-lieu-petabyte]]: How Uber Scaled Data Replication to Move Petabytes Every Day
+- 2026 · [[uber-2026-nhieu-horizontal-scaling-controller]]: From One Horizontal Scaling Controller to Many: Evolving Uber's Compute Platform
+- 2026 · [[uber-2026-payments-platform-10-nam]]: Zero Sum by Design: 10 Years of Uber's Payments Platform
+- 2026 · [[uber-2026-phan-tich-phu-thuoc-service-mesh]]: Large-Scale Automated Dependency Analysis Across Uber's Service Mesh
+- 2026 · [[uber-2026-quan-ly-tai-database]]: How Uber Conquered Database Overload: From Static Rate-Limiting to Intelligent Load Management
+- 2026 · [[uber-2026-software-factory]]: Running a Software Factory Efficiently at Uber Scale
+- 2026 · [[uber-2026-stack-allocation-go]]: Zero-Growth Stack, Real Gains: How Stack Allocation Can Save 10% CPU in Go
+- 2026 · [[uber-2026-superuser-gateway]]: Superuser Gateway: Guardrails for Privileged Command Execution
+- 2026 · [[uber-2026-uber-eats-search-pipeline]]: Halving the Time: How Uber Eats Rebuilt Its Search Pipeline
+- 2026 · [[uber-2026-uforwarder-kafka-consumer-proxy]]: Introducing uForwarder: The Consumer Proxy for Kafka Async Queuing
+- 2026 · [[uber-2026-verify-wallet-dinh-danh]]: Scaling Verify with Wallet for Identity Verification at Uber
+- 2026 · [[uber-2026-xu-ly-tai-khoan-thanh-toan]]: Building High Throughput Payment Account Processing
 - 2026 · [[upstash-2026-qstash-tin-cay]]: How We Made QStash And Upstash Workflow Reliable At Scale
 - 2026 · [[upstash-2026-redis-khi-mat-az]]: How Upstash Keeps Your Redis Up When an Availability Zone Isn't
 - 2026 · [[upstash-2026-redis-search]]: How Upstash Redis Search Works?

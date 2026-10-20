@@ -1,7 +1,7 @@
 ---
 type: concept
 name: Quản lý fleet và migrate code hàng loạt
-sources: [spotify-2022-doi-data-orchestration, ebay-2022-library-releases, spotify-2023-fleet-management-phan-1, spotify-2023-fleet-management-phan-2, spotify-2023-fleet-management-phan-3, allegro-2024-tu-dong-migrate-code, spotify-2026-honk-migrate-dataset, notion-2025-ratcheting-eslint, stripe-2022-migrate-typescript, yelp-2026-flow-sang-typescript, yelp-2026-graphql-codegen, etsy-2021-hanh-trinh-typescript, allegro-2026-agent-migrate-koin-hilt, doordash-2026-don-feature-flag-bang-agent, spotify-2026-coding-khong-con-la-rang-buoc, figma-2020-strict-null-checks]
+sources: [spotify-2022-doi-data-orchestration, ebay-2022-library-releases, spotify-2023-fleet-management-phan-1, spotify-2023-fleet-management-phan-2, spotify-2023-fleet-management-phan-3, allegro-2024-tu-dong-migrate-code, spotify-2026-honk-migrate-dataset, notion-2025-ratcheting-eslint, stripe-2022-migrate-typescript, yelp-2026-flow-sang-typescript, yelp-2026-graphql-codegen, etsy-2021-hanh-trinh-typescript, allegro-2026-agent-migrate-koin-hilt, doordash-2026-don-feature-flag-bang-agent, spotify-2026-coding-khong-con-la-rang-buoc, figma-2020-strict-null-checks, uber-2026-migrate-junit]
 ---
 # Quản lý fleet và migrate code hàng loạt
 
@@ -25,6 +25,7 @@ Trang này nói về thay đổi code và cấu hình trên nhiều repo. Migrat
 - **2025→2026 · Allegro:** đổi DI của app Android (gần 500 module) từ Koin (nối đồ thị lúc chạy, tới một phần ba cold start) sang Hilt (sinh lúc build): lõi trước, module đã chuyển vẫn có trong Koin dưới dạng proxy, keo tạm cho chiều ngược lại. Quy trình viết thành skill cho coding agent với ví dụ trước/sau và bước build kiểm chứng; thí nghiệm chéo: thời gian developer −76%, tổng −53%. Q2 2026 xong hơn 60 module lõi, còn hơn 400. [[allegro-2026-agent-migrate-koin-hilt]]
 - **2026 · DoorDash:** hơn 60.000 feature flag trên khoảng 623 repo, hơn nghìn flag chết, 2.300 flag mới mỗi tháng. Agent điều phối đọc trạng thái rollout thật qua MCP để đề xuất giá trị đích, người xác nhận, rồi mỗi flag một agent trong git worktree riêng, chỉ mở PR khi build, test, coverage ≥95% và lint qua. 45/50 PR dùng được, 4,79 USD và 13,8 phút mỗi flag, không hồi quy; chỗ hỏng là bỏ sót trong chuỗi gọi dài, không phải sửa sai. [[doordash-2026-don-feature-flag-bang-agent]]
 - **2026 · Spotify:** Fleet Management đã merge hơn 2,5 triệu PR bảo trì, đa số automerge; script tất định gãy với thay đổi phức tạp nên Honk (coding agent) làm phần sửa code giữa Fleetshift (chọn đích, theo dõi) và CI; một đợt migrate Java trên các backend mất 3 ngày. [[spotify-2026-coding-khong-con-la-rang-buoc]]
+- **2026 · Uber:** JUnit 4 → 5 trên monorepo Java (600.000 test): đưa mọi module lên JUnit Platform chạy cả hai, OpenRewrite qua một Bazel aspect, precondition bỏ file dùng tiện ích chưa hỗ trợ, mỗi target chỉ giữ thay đổi khi build và test qua, Shepherd sinh diff và lặp rollout theo lỗi; 75.000 class, 1,25 triệu dòng, hơn 5.000 diff trong 4 tháng. Thử generative AI cho migration nhưng không thành; theo Uber, cách tất định thực tế hơn. [[uber-2026-migrate-junit]]
 
 ## Các lựa chọn và đánh đổi
 | Lựa chọn | Được | Mất | Nguồn |

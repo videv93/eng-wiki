@@ -1,7 +1,7 @@
 ---
 type: concept
 name: Tracing phân tán và log theo request
-sources: [linkedin-2015-real-time-distributed-tracing, pinterest-2017-distributed-tracing, salesforce-2019-monitoring-microservices, stripe-2019-canonical-log-lines, clickhouse-2025-observability-100pb, discord-2026-tracing-elixir, clickhouse-2026-linkedin-tracing-sang-metric, netflix-2018-bai-hoc-cong-cu-observability, anthropic-2025-multi-agent-research]
+sources: [linkedin-2015-real-time-distributed-tracing, pinterest-2017-distributed-tracing, salesforce-2019-monitoring-microservices, stripe-2019-canonical-log-lines, clickhouse-2025-observability-100pb, discord-2026-tracing-elixir, clickhouse-2026-linkedin-tracing-sang-metric, netflix-2018-bai-hoc-cong-cu-observability, anthropic-2025-multi-agent-research, uber-2026-phan-tich-phu-thuoc-service-mesh]
 ---
 # Tracing phân tán và log theo request
 
@@ -25,6 +25,7 @@ Một hướng rẻ hơn, bổ sung cho tracing: gom thông tin chính của req
 - **2025 · Anthropic:** agent không tất định giữa các lần chạy nên lỗi kiểu "không tìm thấy thông tin hiển nhiên" không tái hiện được; thêm tracing production đầy đủ theo dõi mẫu quyết định và tương tác của agent (không xem nội dung hội thoại). [[anthropic-2025-multi-agent-research]]
 - **2026 · Discord:** Elixir không có header cho message, nên bọc message trong **Envelope** mang trace context; phía nhận chấp nhận cả message cũ lẫn mới để triển khai không downtime. Fan-out tới 1 triệu session làm nổ số span: lấy mẫu lớp hai theo số người nhận (1 người 100%, từ 10.000 người 0,1%). Overhead lớn nhất là giải context của 99% request không lấy mẫu: chỉ gửi context khi có lấy mẫu, đọc byte cờ trước khi giải, cấm session tạo root span sau fan-out (CPU 55% → 45%). [[discord-2026-tracing-elixir]]
 - **2026 · LinkedIn (qua ClickHouse):** tracing OpenTelemetry ở 1% mẫu vẫn khoảng 0,8 nghìn tỉ span, 200 TB/ngày; 3 DC × 22 shard ClickHouse, ghi hai cụm đọc một (red-black), ingest dưới 10 giây, lấy trace theo ID dưới 750 ms. Kinh nghiệm vận hành từ dự án tracing làm việc gom metadata của 13 tỉ metric vào cùng công nghệ rẻ hơn hẳn. [[clickhouse-2026-linkedin-tracing-sang-metric]]
+- **2026 · Uber:** tìm phụ thuộc fail-close của mọi API mà không dùng trace: lấy mẫu 0,01% với availability 99,9% thì cần khoảng 2 ngày 8 giờ mới có 10 mẫu lỗi của một phụ thuộc; tail sampling quá tốn. Thay bằng middleware yarpc gắn ID request vào context, nối mỗi lời gọi ra với request vào và đếm mọi lỗi bằng metric; cạnh có xác suất caller lỗi khi callee lỗi ≥ 0,8 là fail-close, ≤ 0,2 là fail-open. [[uber-2026-phan-tich-phu-thuoc-service-mesh]]
 
 ## Các lựa chọn và đánh đổi
 | Lựa chọn | Được | Mất | Nguồn |
@@ -44,9 +45,10 @@ Một hướng rẻ hơn, bổ sung cho tracing: gom thông tin chính của req
 5. **Trước khi có tracing, một dòng log tổng hợp mỗi request mỗi service** đã trả lời được phần lớn câu hỏi lúc sự cố; chốt schema của nó nếu dữ liệu dùng cho analytics ([[stripe-2019-canonical-log-lines]]).
 6. **Gắn ID của điểm khởi phát** (trang, tính năng) vào trace để biến dữ liệu hiệu năng thành chi phí và capacity theo sản phẩm ([[linkedin-2015-real-time-distributed-tracing]]).
 7. **Telemetry không được làm hỏng request**, nhưng lỗi của nó phải báo ngay ([[stripe-2019-canonical-log-lines]]).
+8. **Với sự kiện hiếm (lỗi), trace lấy mẫu quá thưa;** đếm toàn bộ bằng metric có ngữ cảnh request ở middleware cho câu trả lời trong vài phút thay vì vài ngày. [[uber-2026-phan-tich-phu-thuoc-service-mesh]]
 
 ## Câu hỏi mở
-- Tail sampling (quyết định sau khi request xong, giữ request chậm/lỗi) chưa có nguồn production nào trong wiki; các nguồn đều head sampling cộng lọc thêm.
+- Tail sampling (quyết định sau khi request xong, giữ request chậm/lỗi) chưa có nguồn production nào trong wiki; các nguồn đều head sampling cộng lọc thêm. Uber 2026 nói rõ vì sao không làm: theo họ không dễ và hạ tầng quá tốn, nên đếm mọi lỗi bằng metric có ngữ cảnh ở middleware thay cho trace ([[uber-2026-phan-tich-phu-thuoc-service-mesh]]).
 - Chưa có nguồn nào đưa tỉ lệ chi phí của tracing so với hạ tầng sản phẩm; Pinterest 2017 chỉ nói overhead CPU hai chữ số khi ghi span, LinkedIn 2026 nói khối lượng dữ liệu.
 - Canonical log line/wide event (Stripe, ClickHouse) và tracing (Pinterest, Discord, LinkedIn) là hai hướng; chưa có nguồn so sánh trực tiếp khả năng chẩn đoán của hai cách trên cùng hệ.
 - Liên hệ: [[observability-va-monitoring]] (hạ tầng metric/log, gauge, chi phí quan sát), [[realtime-va-fan-out]] (fan-out làm nổ số span), [[monolith-va-microservices]] (chi phí phối hợp trace ID), [[xu-ly-su-co-va-on-call]] (trace dùng lúc điều tra), [[chi-phi-ha-tang]] (chi phí theo trang).

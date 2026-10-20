@@ -1,7 +1,7 @@
 ---
 type: concept
 name: Sinh ID phân tán
-sources: [twitter-2010-snowflake, instagram-2011-sharding-ids, discord-2017-billions-messages, figma-2024-horizontal-sharding, segment-2017-ksuid, wix-2015-mysql-thay-nosql, twilio-2014-thay-data-pipeline, pinterest-2013-tu-0-den-hang-chuc-ty-pageview, buildkite-2023-uuidv7]
+sources: [twitter-2010-snowflake, instagram-2011-sharding-ids, discord-2017-billions-messages, figma-2024-horizontal-sharding, segment-2017-ksuid, wix-2015-mysql-thay-nosql, twilio-2014-thay-data-pipeline, pinterest-2013-tu-0-den-hang-chuc-ty-pageview, buildkite-2023-uuidv7, uber-2026-count-distinct-chinh-xac]
 ---
 # Sinh ID phân tán
 
@@ -23,6 +23,7 @@ Khi chỉ có một database, `AUTO_INCREMENT` là đủ. Khi dữ liệu nằm 
 - **~2017 · Segment:** UUIDv4 không sắp được nên không gom log theo khoảng ID trên S3. **KSUID** = 32 bit timestamp (theo giây) + 128 bit ngẫu nhiên, 160 bit, base62 27 ký tự, sắp theo thứ tự từ điển = sắp theo thời gian. Không host ID, không phối hợp. Bài cũng tóm lược lịch sử: Apollo UID 64 bit → UUIDv1 (MAC, làm lộ máy) → v4 ngẫu nhiên; Flake (128 bit). [[segment-2017-ksuid]]
 - **2022→2023 · Buildkite:** từ hai định danh (số nguyên làm khoá chính, UUID cho bên ngoài) sang UUID có thời gian: thử bản "v4 có timestamp" (đặt nhãn v7 làm hỏng hệ thống của vài khách hàng vốn kiểm version), WAL của primary giảm 50%; rồi **UUIDv7 làm khoá chính cho mọi bảng mới** vì sắp shard DB theo organization, số nguyên tăng dần cần phối hợp giữa DB. Đã cân nhắc ShardingID của Instagram, khoá phức hợp của Shopify. [[buildkite-2023-uuidv7]]
 - **2024 · Figma:** mặt trái. Khoá shard là auto-increment hoặc ID tiền tố timestamp kiểu Snowflake; chia theo khoảng thì dữ liệu mới dồn vào một shard. Họ **hash khoá trước khi route**. Sau khi shard ngang, họ vẫn phải giải lại bài toán **sinh ID duy nhất toàn cục cho khoá chính** (ghi trong danh sách việc còn lại). [[figma-2024-horizontal-sharding]]
+- **2026 · Uber:** bỏ từ điển toàn cục ánh xạ UUID → số thứ tự 32-bit (điểm hỏng chung, buộc các job chạy tuần tự vì cấp số trùng) bằng cách hash UUID thẳng ra 64-bit (xxHash64), rủi ro va chạm không đáng kể; các backfill chạy song song. [[uber-2026-count-distinct-chinh-xac]]
 
 ## Các lựa chọn và đánh đổi
 | | Twitter Snowflake | Instagram trong DB | UUID ngẫu nhiên | Ticket server (Flickr) | Segment KSUID |

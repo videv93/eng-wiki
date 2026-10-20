@@ -2667,6 +2667,116 @@
   ],
   "salesforce-2026-ca-nhan-hoa-mobile-realtime": [
    "kien-truc-frontend"
+  ],
+  "uber-2026-uforwarder-kafka-consumer-proxy": [
+   "event-driven-va-message-queue",
+   "do-tin-cay-va-multi-region"
+  ],
+  "uber-2026-delivery-search-platform": [
+   "vector-search-va-index-ann",
+   "ha-tang-tim-kiem",
+   "deploy-va-release-an-toan"
+  ],
+  "uber-2026-he-thong-rate-limiting": [
+   "load-shedding-va-backpressure",
+   "nen-tang-noi-bo-cho-service"
+  ],
+  "uber-2026-nhieu-horizontal-scaling-controller": [
+   "tu-dong-hoa-van-hanh",
+   "do-tin-cay-va-multi-region",
+   "nen-tang-noi-bo-cho-service"
+  ],
+  "uber-2026-count-distinct-chinh-xac": [
+   "pipeline-du-lieu-va-analytics",
+   "sinh-id-phan-tan"
+  ],
+  "uber-2026-migrate-junit": [
+   "quan-ly-fleet-va-migrate-code",
+   "ci-va-build-quy-mo-lon"
+  ],
+  "uber-2026-phan-tich-phu-thuoc-service-mesh": [
+   "tracing-phan-tan",
+   "do-tin-cay-va-multi-region"
+  ],
+  "uber-2026-artifact-storage": [
+   "ci-va-build-quy-mo-lon",
+   "cache-va-invalidation",
+   "chi-phi-ha-tang"
+  ],
+  "uber-2026-payments-platform-10-nam": [
+   "giao-dich-phan-tan",
+   "chon-database-theo-workload"
+  ],
+  "uber-2026-ansible-corporate-network": [
+   "tu-dong-hoa-van-hanh"
+  ],
+  "uber-2026-stack-allocation-go": [
+   "chi-phi-ha-tang",
+   "doi-ngon-ngu-va-runtime"
+  ],
+  "uber-2026-software-factory": [
+   "coding-agent-trong-engineering",
+   "chi-phi-ha-tang"
+  ],
+  "uber-2026-uber-eats-search-pipeline": [
+   "ha-tang-tim-kiem",
+   "batching-va-round-trip",
+   "coding-agent-trong-engineering"
+  ],
+  "uber-2026-feature-consistency-ml": [
+   "nen-tang-ml",
+   "pipeline-du-lieu-va-analytics"
+  ],
+  "uber-2026-chong-retry-storm": [
+   "hot-partition-va-thundering-herd",
+   "load-shedding-va-backpressure",
+   "su-co-va-postmortem"
+  ],
+  "uber-2026-xu-ly-tai-khoan-thanh-toan": [
+   "batching-va-round-trip",
+   "hot-partition-va-thundering-herd",
+   "giao-dich-phan-tan"
+  ],
+  "uber-2026-mcp-gateway": [
+   "nen-tang-noi-bo-cho-service",
+   "xac-thuc-va-phan-quyen",
+   "coding-agent-trong-engineering"
+  ],
+  "uber-2026-nhan-ban-du-lieu-petabyte": [
+   "do-tin-cay-va-multi-region",
+   "batching-va-round-trip"
+  ],
+  "uber-2026-superuser-gateway": [
+   "xac-thuc-va-phan-quyen",
+   "bao-mat-ha-tang-va-secret"
+  ],
+  "uber-2026-grpc-opensearch": [
+   "ha-tang-tim-kiem",
+   "batching-va-round-trip"
+  ],
+  "uber-2026-export-workload-tiet-kiem": [
+   "chi-phi-ha-tang",
+   "query-planner-va-hieu-nang-truy-van",
+   "tach-compute-va-storage"
+  ],
+  "uber-2026-data-abstraction-layer": [
+   "pipeline-du-lieu-va-analytics"
+  ],
+  "uber-2026-hudi-data-lake-nghin-ty-ban-ghi": [
+   "pipeline-du-lieu-va-analytics",
+   "do-tin-cay-va-multi-region"
+  ],
+  "uber-2026-database-federation-hive": [
+   "migration-khong-downtime",
+   "pipeline-du-lieu-va-analytics",
+   "xac-thuc-va-phan-quyen"
+  ],
+  "uber-2026-verify-wallet-dinh-danh": [
+   "xac-thuc-va-phan-quyen"
+  ],
+  "uber-2026-quan-ly-tai-database": [
+   "load-shedding-va-backpressure",
+   "hot-partition-va-thundering-herd"
   ]
  },
  "url_slug": {
@@ -3260,7 +3370,33 @@
   "https://medium.com/trendyol-tech/pit-mutation-testing-on-ci-cd-pipeline-1298f355bae5": "trendyol-2021-pit-mutation-testing",
   "https://engineering.salesforce.com/ai-agent-observability-making-silent-production-failures-visible-and-actionable/": "salesforce-2026-agent-observability",
   "https://engineering.salesforce.com/how-deterministic-controls-turn-ai-output-into-reliable-prompt-templates/": "salesforce-2026-prompt-template-tat-dinh",
-  "https://engineering.salesforce.com/engineering-real-time-mobile-personalization-across-ios-android-react-native-and-flutter/": "salesforce-2026-ca-nhan-hoa-mobile-realtime"
+  "https://engineering.salesforce.com/engineering-real-time-mobile-personalization-across-ios-android-react-native-and-flutter/": "salesforce-2026-ca-nhan-hoa-mobile-realtime",
+  "https://www.uber.com/us/en/blog/apache-hudi-at-uber/": "uber-2026-hudi-data-lake-nghin-ty-ban-ghi",
+  "https://www.uber.com/us/en/blog/scaled-data-replication/": "uber-2026-nhan-ban-du-lieu-petabyte",
+  "https://www.uber.com/us/en/blog/introducing-ufowarder/": "uber-2026-uforwarder-kafka-consumer-proxy",
+  "https://www.uber.com/us/en/blog/ubers-rate-limiting-system/": "uber-2026-he-thong-rate-limiting",
+  "https://www.uber.com/us/en/blog/database-federation/": "uber-2026-database-federation-hive",
+  "https://www.uber.com/us/en/blog/superuser-gateway-guardrails/": "uber-2026-superuser-gateway",
+  "https://www.uber.com/us/en/blog/high-throughput-processing/": "uber-2026-xu-ly-tai-khoan-thanh-toan",
+  "https://www.uber.com/us/en/blog/junit-migration/": "uber-2026-migrate-junit",
+  "https://www.uber.com/us/en/blog/evolution-and-scale-of-ubers-delivery-search-platform/": "uber-2026-delivery-search-platform",
+  "https://www.uber.com/us/en/blog/high-performance-grpc/": "uber-2026-grpc-opensearch",
+  "https://www.uber.com/us/en/blog/from-static-rate-limiting-to-intelligent-load-management/": "uber-2026-quan-ly-tai-database",
+  "https://www.uber.com/us/en/blog/ansible-automation-powers/": "uber-2026-ansible-corporate-network",
+  "https://www.uber.com/us/en/blog/zero-growth-stack/": "uber-2026-stack-allocation-go",
+  "https://www.uber.com/us/en/blog/modernizing-artifact-storage/": "uber-2026-artifact-storage",
+  "https://www.uber.com/us/en/blog/data-abstraction-layer/": "uber-2026-data-abstraction-layer",
+  "https://www.uber.com/us/en/blog/scaling-verify-wallet/": "uber-2026-verify-wallet-dinh-danh",
+  "https://www.uber.com/us/en/blog/scaling-exact-count/": "uber-2026-count-distinct-chinh-xac",
+  "https://www.uber.com/us/en/blog/ubers-payments-platform/": "uber-2026-payments-platform-10-nam",
+  "https://www.uber.com/us/en/blog/running-cost-efficient-export/": "uber-2026-export-workload-tiet-kiem",
+  "https://www.uber.com/us/en/blog/efficient-software-factory/": "uber-2026-software-factory",
+  "https://www.uber.com/us/en/blog/evolving-ubers-compute-platform/": "uber-2026-nhieu-horizontal-scaling-controller",
+  "https://www.uber.com/us/en/blog/uber-eats-search-pipeline/": "uber-2026-uber-eats-search-pipeline",
+  "https://www.uber.com/us/en/blog/automated-dependency-analysis/": "uber-2026-phan-tich-phu-thuoc-service-mesh",
+  "https://www.uber.com/us/en/blog/protecting-against-retry-storms/": "uber-2026-chong-retry-storm",
+  "https://www.uber.com/us/en/blog/taming-ml-firehose/": "uber-2026-feature-consistency-ml",
+  "https://www.uber.com/us/en/blog/designing-mcp-gateway/": "uber-2026-mcp-gateway"
  },
  "skipped": {
   "https://engineering.zalando.com/posts/2016/07/scaling-our-tech-organization-and-architecture.html": "chỉ là link video talk, không có nội dung",

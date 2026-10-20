@@ -1,7 +1,7 @@
 ---
 type: concept
 name: Nền tảng ML (feature, training, serving, giám sát model)
-sources: [lyft-2021-ml-feature-serving, lyft-2021-lyftlearn-training-kubernetes, doordash-2021-giam-sat-model-drift, reddit-2021-ml-model-serving, paypal-2021-ml-model-ci-cd-shadow, zillow-2022-ml-model-serving, nubank-2022-alert-ml-realtime, instacart-2023-item-availability-ml, instacart-2023-item-availability-kien-truc, dropbox-2025-feature-store-dash, yelp-2026-training-orchestrator]
+sources: [lyft-2021-ml-feature-serving, lyft-2021-lyftlearn-training-kubernetes, doordash-2021-giam-sat-model-drift, reddit-2021-ml-model-serving, paypal-2021-ml-model-ci-cd-shadow, zillow-2022-ml-model-serving, nubank-2022-alert-ml-realtime, instacart-2023-item-availability-ml, instacart-2023-item-availability-kien-truc, dropbox-2025-feature-store-dash, yelp-2026-training-orchestrator, uber-2026-feature-consistency-ml]
 ---
 # Nền tảng ML (feature, training, serving, giám sát model)
 
@@ -25,6 +25,7 @@ Trang này giữ phần **nền tảng** cho model cổ điển (ranking, gian l
 - **2023 · Instacart:** chấm điểm availability chuyển từ batch đồng loạt mỗi 2–4 giờ sang lịch phân tầng theo mức có tín hiệu (khoảng 1% item "đầu" chấm hằng giờ), chi phí tính toán khoảng −80%; dùng nền MLOps Griffin có feature store. [[instacart-2023-item-availability-ml]] Phần phục vụ: điểm nạp vào DB cạnh dữ liệu retrieval, làm mới lười khi item hiện trong kết quả search (tải ingest −2/3); mỗi phiên bản model một cột, cấu hình ánh xạ model → cột kèm feature flag, số thí nghiệm gấp 6. [[instacart-2023-item-availability-kien-truc]]
 - **2025 · Dropbox, 12/2025:** feature store cho ranking của Dash (một query thành hàng nghìn lượt tra feature, ngân sách < 100 ms): Feast làm lớp điều phối, Dynovault (kho tương thích DynamoDB tự làm) đặt cạnh inference, đường phục vụ viết lại từ Python sang Go vì GIL (p95 khoảng 25–35 ms); batch chỉ ghi bản ghi đã đổi vì chỉ 1–5% giá trị đổi mỗi 15 phút (ghi < 1 triệu thay vì hàng trăm triệu, < 5 phút thay vì > 1 giờ), cộng stream và ghi thẳng. [[dropbox-2025-feature-store-dash]]
 - **2026 · Yelp, 7/2026:** Training Orchestrator: thay script Spark nguyên khối của từng team bằng cấu hình Pydantic khai báo các step và phụ thuộc; orchestrator dựng DAG, kiểm schema input/output giữa step lúc khởi tạo, tiêm ngữ cảnh Spark + MLflow để cùng step chạy local hay production, ghi toàn bộ cấu hình vào MLflow để chạy lại được. [[yelp-2026-training-orchestrator]]
+- **2026 · Uber:** feature logging thay đường feature offline tách rời (lệch định dạng như `en`/`en-US`, ETL mong manh, trễ nhiều ngày): ghi feature đã dùng lúc inference rồi dựng bảng train từ đó. Ở 8 triệu QPS: allow list (payload −4–5 lần), tên feature thành enum, chỉ giữ ứng viên đã thành impression (Flink join vài phút); feature lệch từ trên 10% xuống 0%, độ tươi từ nhiều ngày xuống vài giờ. [[uber-2026-feature-consistency-ml]]
 
 ## Các lựa chọn và đánh đổi
 | Lựa chọn | Được | Mất | Nguồn |
@@ -53,6 +54,7 @@ Trang này giữ phần **nền tảng** cho model cổ điển (ranking, gian l
 8. **Tính lại theo mức thay đổi, không đồng loạt:** phần nóng tính thường, phần ít đổi tính thưa hoặc chỉ ghi phần đã đổi. [[instacart-2023-item-availability-ml]] [[dropbox-2025-feature-store-dash]]
 9. **Tách logic training khỏi môi trường chạy** để chạy local và test được; kiểm hợp đồng giữa các bước trước khi trả tiền cho cluster; ghi cấu hình của mỗi lần chạy để tái lập. [[yelp-2026-training-orchestrator]] [[lyft-2021-lyftlearn-training-kubernetes]]
 10. **Nền tảng ML thắng khi người làm model không phải học khái niệm hạ tầng:** mượn mô hình họ đã quen (SQL, flow batch, notebook), deploy bằng file cấu hình. [[lyft-2021-ml-feature-serving]] [[zillow-2022-ml-model-serving]] [[reddit-2021-ml-model-serving]] Xem [[nen-tang-noi-bo-cho-service]].
+11. **Ghi lại feature thật đã dùng lúc inference làm dữ liệu train,** thay vì tính lại ở một đường offline riêng; ở quy mô lớn chỉ ghi feature model dùng, ánh xạ tên sang ID, và chỉ giữ ứng viên đã thành impression. [[uber-2026-feature-consistency-ml]]
 
 ## Câu hỏi mở
 - Mọi số liệu đều do chính công ty tự đo; Zillow so với "vendor" không nêu tên, PayPal và Zillow nêu phần trăm cải thiện không kèm số tuyệt đối.
