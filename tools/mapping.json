@@ -2657,6 +2657,16 @@
   "dropbox-2025-feature-store-dash": [
    "nen-tang-ml",
    "doi-ngon-ngu-va-runtime"
+  ],
+  "salesforce-2026-agent-observability": [
+   "observability-va-monitoring",
+   "xu-ly-su-co-va-on-call"
+  ],
+  "salesforce-2026-prompt-template-tat-dinh": [
+   "xac-thuc-va-phan-quyen"
+  ],
+  "salesforce-2026-ca-nhan-hoa-mobile-realtime": [
+   "kien-truc-frontend"
   ]
  },
  "url_slug": {
@@ -3247,7 +3257,10 @@
   "https://blog.rust-lang.org/inside-rust/2025/05/29/redesigning-the-initial-bootstrap-sequence/": "rust-2025-bootstrap-compiler",
   "https://medium.com/bumble-tech/catching-bugs-on-a-client-48c793720b9b": "bumble-2020-error-tracking-client",
   "https://tech.ebayinc.com/engineering/ebays-blazingly-fast-billion-scale-vector-similarity-engine/": "ebay-2023-similarity-engine",
-  "https://medium.com/trendyol-tech/pit-mutation-testing-on-ci-cd-pipeline-1298f355bae5": "trendyol-2021-pit-mutation-testing"
+  "https://medium.com/trendyol-tech/pit-mutation-testing-on-ci-cd-pipeline-1298f355bae5": "trendyol-2021-pit-mutation-testing",
+  "https://engineering.salesforce.com/ai-agent-observability-making-silent-production-failures-visible-and-actionable/": "salesforce-2026-agent-observability",
+  "https://engineering.salesforce.com/how-deterministic-controls-turn-ai-output-into-reliable-prompt-templates/": "salesforce-2026-prompt-template-tat-dinh",
+  "https://engineering.salesforce.com/engineering-real-time-mobile-personalization-across-ios-android-react-native-and-flutter/": "salesforce-2026-ca-nhan-hoa-mobile-realtime"
  },
  "skipped": {
   "https://engineering.zalando.com/posts/2016/07/scaling-our-tech-organization-and-architecture.html": "chỉ là link video talk, không có nội dung",
@@ -3328,6 +3341,7 @@
   "https://www.algolia.com/blog/a-journey-into-sre/": "trải nghiệm cá nhân về văn hoá team SRE, ít chi tiết hệ thống",
   "https://about.gitlab.com/blog/2020/11/09/lessons-in-iteration-from-new-infrastructure-team/": "bài học quy trình (MVC) của team mới, không có chi tiết hệ thống",
   "https://medium.com/walmartlabs/cost-orchestration-at-walmart-f34918af67c4": "quá mỏng: mô tả chung luồng dữ liệu giá, một dòng số liệu",
-  "https://hacks.mozilla.org/2022/08/merging-two-github-repositories-without-losing-commit-history/": "hướng dẫn lệnh git gộp repo"
+  "https://hacks.mozilla.org/2022/08/merging-two-github-repositories-without-losing-commit-history/": "hướng dẫn lệnh git gộp repo",
+  "https://www.salesforce.com/video/1757880/": "trang video talk (redirect sang Salesforce+), không phải bài blog"
  }
 }

@@ -135,7 +135,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - [[render]]: Render (2024–2026, 6 nguồn)
 - [[riot-games]]: Riot Games (2015–2021, 7 nguồn)
 - [[rust]]: Rust (2020–2026, 4 nguồn)
-- [[salesforce]]: Salesforce (2017–2026, 5 nguồn)
+- [[salesforce]]: Salesforce (2017–2026, 8 nguồn)
 - [[scylladb]]: ScyllaDB (2026–2026, 7 nguồn)
 - [[segment]]: Segment (2017–2018, 5 nguồn)
 - [[shopify]]: Shopify (2018–2026, 9 nguồn)
@@ -729,8 +729,11 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2026 · [[render-2026-ha-tang-ung-dung-agent]]: Infrastructure patterns for agentic applications
 - 2026 · [[render-2026-workflows-data-pipeline]]: How Render Workflows powers our internal data pipeline
 - 2026 · [[rust-2026-miri-cache-lo-secret]]: GitHub Actions leaking secrets when Miri output is cached
+- 2026 · [[salesforce-2026-agent-observability]]: AI Agent Observability: Making Silent Production Failures Visible and Actionable
+- 2026 · [[salesforce-2026-ca-nhan-hoa-mobile-realtime]]: Engineering Real-Time Mobile Personalization Across iOS, Android, React Native, and Flutter
 - 2026 · [[salesforce-2026-load-shedding-tier-0]]: How Intelligent Load Shedding Prevents Cascading Failures in Tier-0 Systems
 - 2026 · [[salesforce-2026-multi-agent-build-test]]: Engineering Multi-Agent AI Teams That Build and Test Themselves
+- 2026 · [[salesforce-2026-prompt-template-tat-dinh]]: How Deterministic Controls Turn AI Output Into Reliable Prompt Templates
 - 2026 · [[salesforce-2026-toi-uu-spark-8-trieu-job]]: Apache Spark Resource Optimization: Lessons From Eight Million Jobs a Day
 - 2026 · [[scylladb-2026-async-ffi-rust-csharp]]: A Self-Baked Async FFI Framework for Rust <-> C# Interop
 - 2026 · [[scylladb-2026-bigger-instances-khong-scale]]: When Bigger Instances Don't Scale

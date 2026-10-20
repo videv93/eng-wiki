@@ -1,7 +1,7 @@
 ---
 type: concept
 name: Xử lý sự cố và on-call
-sources: [booking-2017-incidents-day-after, linkedin-2018-project-star-on-call, shopify-2018-chatops-incident, paypal-2021-incident-process, monzo-2022-scaling-on-call, dropbox-2021-incident-management, airbnb-2022-incident-management-slack, upstash-2026-uptime-monitoring, booking-2019-reliability-va-product-team, zalando-2023-incident-playbooks, netflix-2020-centralized-sre, mercari-2022-embedded-sre, meta-2025-drp-root-cause, grab-2026-data-mesh-dpi, monzo-2019-tien-hoa-on-call, soundcloud-2019-alert-theo-slo, nubank-2019-on-call-dung-chung, loveholidays-2021-alert-routing-theo-team, goldmansachs-2023-secdb-observability, airbnb-2017-alerting-framework, mercari-2025-bat-goi-tin-kubernetes, nubank-2023-operational-excellence, zalando-2025-phan-tich-postmortem-bang-ai, gitlab-2020-status-page, soundcloud-2021-on-call-lanh-manh, nubank-2022-alert-ml-realtime]
+sources: [booking-2017-incidents-day-after, linkedin-2018-project-star-on-call, shopify-2018-chatops-incident, paypal-2021-incident-process, monzo-2022-scaling-on-call, dropbox-2021-incident-management, airbnb-2022-incident-management-slack, upstash-2026-uptime-monitoring, booking-2019-reliability-va-product-team, zalando-2023-incident-playbooks, netflix-2020-centralized-sre, mercari-2022-embedded-sre, meta-2025-drp-root-cause, grab-2026-data-mesh-dpi, monzo-2019-tien-hoa-on-call, soundcloud-2019-alert-theo-slo, nubank-2019-on-call-dung-chung, loveholidays-2021-alert-routing-theo-team, goldmansachs-2023-secdb-observability, airbnb-2017-alerting-framework, mercari-2025-bat-goi-tin-kubernetes, nubank-2023-operational-excellence, zalando-2025-phan-tich-postmortem-bang-ai, gitlab-2020-status-page, soundcloud-2021-on-call-lanh-manh, nubank-2022-alert-ml-realtime, salesforce-2026-agent-observability]
 ---
 # Xử lý sự cố và on-call
 
@@ -41,6 +41,7 @@ Trang này nói về **quy trình, vai trò, công cụ và tổ chức trực**
 - **2025 · Mercari:** đội Network viết sẵn và thử quy trình bắt gói tin cho developer tự làm, vì quy trình không định sẵn thì vô dụng đúng lúc sự cố gấp. [[mercari-2025-bat-goi-tin-kubernetes]]
 - **2026 · Upstash:** mất một replica cũng page on-call dù khách không thấy; tách kênh cảnh báo "chậm" (không đánh thức ai) khỏi "chết"; **sự cố chỉ đóng khi check bên ngoài xanh từ mọi điểm** và latency về nền. [[upstash-2026-uptime-monitoring]]
 - **2026 · Grab:** sự cố dữ liệu (DPI) có vòng đời riêng: chỉ **vi phạm hợp đồng dữ liệu** mới thành sự cố (alert nền tảng chỉ là tín hiệu), khử trùng và gom theo nguyên nhân, phân loại lỗi thô (upstream, platform, job, data) để **tự giao chủ**; DPI hạ nguồn thừa kế chủ của DPI upstream. Hơn 95% DPI do hệ tự mở, MTTR của DPI tự động nhanh gấp 6 lần. [[grab-2026-data-mesh-dpi]]
+- **2026 · Salesforce, 9/2026:** alert cho agent dẫn thẳng tới các phiên bị ảnh hưởng và tới bước, trường liên quan (ngữ cảnh sai, bài kiến thức thiếu, tool lỗi, flow kém); vòng đời phát hiện–báo–chẩn đoán–sửa mới làm hai bước đầu, đang thử agent giải thích "vì sao alert bắn" và đề xuất sửa, tự sửa khi khách duyệt. [[salesforce-2026-agent-observability]]
 
 ## Các lựa chọn và đánh đổi
 | Câu hỏi | Lựa chọn | Ví dụ | Đánh đổi |

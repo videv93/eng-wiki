@@ -1491,6 +1491,15 @@ for k, add, story in [
 ]:
     name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
 
+# Đợt 39b (2026-10-20): ba bài Salesforce còn lại trong sheet
+for k, add, story in [
+ ("salesforce", [(2026, "3. Quy mô lớn", "Cá nhân hoá mobile real-time trên iOS/Android/React Native/Flutter: content zone gắn một lần, cấu hình qua CDN, định danh ở server (bài 9/2026).", "salesforce-2026-ca-nhan-hoa-mobile-realtime"),
+                 (2026, "3. Quy mô lớn", "Agentforce Health Monitoring: metric khả dụng đầu–cuối cho agent hỏng âm thầm, ghép telemetry từ 5–6 chỗ, alert từ khoảng 20 phút xuống vài phút (bài 9/2026).", "salesforce-2026-agent-observability"),
+                 (2026, "3. Quy mô lớn", "Assistive Authoring: LLM sinh prompt template trong ranh giới tất định (router + guard, server gắn ID, grounding theo quyền làm allowlist, output chỉ là nháp) (bài 9/2026).", "salesforce-2026-prompt-template-tat-dinh")],
+  " Cũng tháng 9/2026, ba bài về sản phẩm AI và client: cá nhân hoá trên bốn stack mobile mà không cần phát hành app [[salesforce-2026-ca-nhan-hoa-mobile-realtime]], giám sát agent bằng metric khả dụng đầu–cuối vì metric thành phần vẫn xanh khi agent không trả lời [[salesforce-2026-agent-observability]], và giữ định tuyến, định danh, quyền đọc dữ liệu ngoài tay LLM khi sinh prompt template [[salesforce-2026-prompt-template-tat-dinh]]."),
+]:
+    name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
+
 for slug, (name, story, rows) in C.items():
     p = W / "companies" / f"{slug}.md"
     srcs = sorted({r[3] for r in rows}); assert all(s in src for s in srcs), slug

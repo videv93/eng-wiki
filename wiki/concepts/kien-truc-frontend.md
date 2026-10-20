@@ -1,7 +1,7 @@
 ---
 type: concept
 name: Kiến trúc frontend
-sources: [meta-2020-facebook-com-tech-stack, wix-2021-hieu-nang-website-ha-tang, yelp-2026-webpack-sang-rspack, railway-2026-frontend-bo-nextjs, allegro-2026-micro-frontend-deploy-doc-lap, inngest-2026-bo-nextjs-sang-tanstack-start, cloudflare-2026-vinext-nextjs-bang-ai, tinder-2019-phoenix-experimentation-phan-2, shopify-2026-helix-native-migration, yelp-2026-server-driven-ui-nhat-quan, zerodha-2022-native-react-native-flutter, github-2020-javascript-sdk-48k-dong, etsy-2017-giam-kich-thuoc-anh, discord-2025-app-mobile-nhanh-hon, doximity-2026-newsfeed-ios-sang-swiftui, bumble-2020-error-tracking-client]
+sources: [meta-2020-facebook-com-tech-stack, wix-2021-hieu-nang-website-ha-tang, yelp-2026-webpack-sang-rspack, railway-2026-frontend-bo-nextjs, allegro-2026-micro-frontend-deploy-doc-lap, inngest-2026-bo-nextjs-sang-tanstack-start, cloudflare-2026-vinext-nextjs-bang-ai, tinder-2019-phoenix-experimentation-phan-2, shopify-2026-helix-native-migration, yelp-2026-server-driven-ui-nhat-quan, zerodha-2022-native-react-native-flutter, github-2020-javascript-sdk-48k-dong, etsy-2017-giam-kich-thuoc-anh, discord-2025-app-mobile-nhanh-hon, doximity-2026-newsfeed-ios-sang-swiftui, bumble-2020-error-tracking-client, salesforce-2026-ca-nhan-hoa-mobile-realtime]
 ---
 # Kiến trúc frontend
 
@@ -27,6 +27,7 @@ Trang này giữ phần kiến trúc và hạ tầng phía frontend. Công cụ 
 - **2026 · Shopify:** chuyển app Shopify (hơn 300 màn hình) từ React Native về native bằng công cụ agent Helix: checkpoint nhỏ với code cũ làm đặc tả, so ảnh bản mới với bản cũ ở cùng trạng thái bằng một model làm reviewer thiết kế (so pixel không dùng được giữa hai framework), review theo tài liệu kiến trúc. [[shopify-2026-helix-native-migration]]
 - **2026 · Yelp, 4/2026:** server-driven UI dùng chung design system: một định nghĩa JSON mỗi component sinh thư viện Python, Kotlin, Swift, TypeScript; client gửi spec + version (`android@23.0`), backend chọn version component gửi được và gọi hàm `migrate` để backport khi có breaking change. [[yelp-2026-server-driven-ui-nhat-quan]]
 - **2026 · Doximity, 9/2026:** newsfeed iOS từ UIKit sang SwiftUI không có ngày chuyển: section (lá) chuyển trước, nằm trong cell UIKit (`UIHostingConfiguration`); rồi đảo cầu nối để SwiftUI giữ phần cuộn, section UIKit còn lại được bọc; bật cho một phần nhỏ người dùng, gỡ giàn giáo khi ổn; benchmark cuộn p50/p95/p99 làm mốc. Làm được vì feed server-driven và logic nằm ngoài view. [[doximity-2026-newsfeed-ios-sang-swiftui]]
+- **2026 · Salesforce, 9/2026:** cá nhân hoá real-time trên iOS, Android, React Native, Flutter bằng một SDK (lõi native, hai framework chéo qua lớp cầu): developer gắn content zone và đăng ký thành phần native được phép một lần, marketer đổi trải nghiệm qua metadata version hoá phát qua CDN, không cần phát hành app; định danh và quyết định ở server, SDK không lưu profile thô; xem trước bằng QR với profile thật của một người. Theo Salesforce: một khách tích hợp trong hai tháng, hơn 150 triệu quyết định trong ba tuần. [[salesforce-2026-ca-nhan-hoa-mobile-realtime]]
 
 ## Các lựa chọn và đánh đổi
 | Lựa chọn | Được | Mất | Nguồn |
@@ -54,6 +55,7 @@ Trang này giữ phần kiến trúc và hạ tầng phía frontend. Công cụ 
 9. **Đổi framework UI không cần ngày chuyển nếu logic đã tách khỏi view:** chuyển lá trước trong khung cũ, rồi đảo cầu nối để khung mới chứa phần cũ còn lại. Đối chiếu với quy tắc 7: Railway và Inngest (web, đội nhỏ) thấy chuyển một lần rẻ hơn, Doximity (màn hình mobile dùng nhiều nhất) chọn tăng dần. [[doximity-2026-newsfeed-ios-sang-swiftui]] Xem [[migration-khong-downtime]].
 10. **Phần phải khớp với API thật thì sinh từ tài liệu theo lịch,** và tách thư viện client để người dùng trình duyệt chỉ kéo phần cần. [[github-2020-javascript-sdk-48k-dong]]
 11. **Khi tài nguyên tĩnh đã được cache, ảnh là phần lớn byte còn lại;** nén theo từng ảnh bằng thước đo gần mắt người thay vì một hằng số chung. [[etsy-2017-giam-kich-thuoc-anh]] Xem [[chi-phi-ha-tang]].
+12. **Phần hay đổi phải nằm ngoài binary của app:** gắn điểm mở rộng (content zone, thành phần được phép) một lần, phát nội dung và targeting qua cấu hình có version; định danh và quyết định giữ ở server. [[salesforce-2026-ca-nhan-hoa-mobile-realtime]] [[yelp-2026-server-driven-ui-nhat-quan]]
 
 ## Câu hỏi mở
 - Chưa có nguồn đo chi phí server của SSR so với CSR theo quy mô.
