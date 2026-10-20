@@ -1,7 +1,7 @@
 ---
 type: concept
 name: Thử nghiệm A/B và nền tảng experimentation
-sources: [linkedin-2020-t-rex-experimentation, airbnb-2021-experimentation-guardrails, tinder-2019-phoenix-experimentation-phan-1, tinder-2019-phoenix-experimentation-phan-2, tinder-2020-phoenix-experimentation-phan-3, spotify-2022-experimentation-search, twitter-2022-do-tac-dong-latency-mang, wix-2015-petri-ab-testing, zalando-2026-zms-budget-split]
+sources: [linkedin-2020-t-rex-experimentation, airbnb-2021-experimentation-guardrails, tinder-2019-phoenix-experimentation-phan-1, tinder-2019-phoenix-experimentation-phan-2, tinder-2020-phoenix-experimentation-phan-3, spotify-2022-experimentation-search, twitter-2022-do-tac-dong-latency-mang, wix-2015-petri-ab-testing, zalando-2026-zms-budget-split, etsy-2021-he-dau-gia-quang-cao]
 ---
 # Thử nghiệm A/B và nền tảng experimentation
 
@@ -18,6 +18,7 @@ Trang này giữ phần hạ tầng và quy trình của thí nghiệm. Canary v
 - **2019 · Tinder:** Levers: remote config cho app mobile với manifest kiểu phía client, giá trị dự phòng, chính sách khoá; Config Service không biết "thí nghiệm" là gì, mỗi lần đọc Lever tự ghi lại giá trị đã dùng nên metric phân bổ có sẵn. [[tinder-2019-phoenix-experimentation-phan-2]]
 - **2020 · Tinder:** pipeline metric: hơn 80 job Spark mỗi ngày trên EMR, khối gán thí nghiệm tăng từ 2 lên 25 job (pre-auth/post-auth, loại bot); hiệu chỉnh so sánh bội trong hệ thống, chỉ tô ý nghĩa thống kê sau 2 tuần để chống nhìn trộm. [[tinder-2020-phoenix-experimentation-phan-3]]
 - **2021 · Spotify:** nhóm Search đưa thực hành vào thói quen bằng template điền sẵn, điều phối thí nghiệm loại trừ nhau, quy tắc quyết định đặt trước, champion mỗi team, và **holdback theo quý** để đo tổng tác động của mọi thay đổi đã ship. [[spotify-2022-experimentation-search]]
+- **2021 · Etsy:** A/B test hệ giá thầu quảng cáo: đánh giá offline bằng PR AUC trước, rồi online (CTR +6,19%, ROAS +7,02% theo Etsy); theo Etsy không cô lập được hoàn toàn các biến thể vì chúng dùng chung một ngân sách quảng cáo, và tiền thật buộc chỉnh rất thận trọng. [[etsy-2021-he-dau-gia-quang-cao]]
 - **2022 · Twitter:** thay đổi hạ tầng mạng (vị trí edge) không A/B theo người dùng được; dựng phản thực bằng CausalImpact từ các nước không đổi, thiết kế trước (chốt metric, chạy đủ dài), xác nhận thay đổi kỹ thuật thật sự xảy ra rồi mới đo doanh thu. [[twitter-2022-do-tac-dong-latency-mang]]
 - **2023→2025 · Zalando:** quảng cáo retail media là thị trường hai phía có ngân sách dùng chung, treatment tiêu ngân sách của control (cannibalization bias, vi phạm SUTVA); Budget Split chia mỗi chiến dịch thành sub-campaign theo tỉ lệ traffic, Orthogonal Concurrency chia thành ô trực giao khi nhiều thí nghiệm chồng nhau; từ 8 thí nghiệm tuần tự (2023) lên hơn 60 (2025); vẫn liệt kê vòng phản hồi còn nối hai biến thể (auto-bidding, model huấn luyện lại, người vận hành). [[zalando-2026-zms-budget-split]]
 
@@ -48,7 +49,7 @@ Trang này giữ phần hạ tầng và quy trình của thí nghiệm. Canary v
 
 ## Câu hỏi mở
 - Chi phí hạ tầng của nền tảng thí nghiệm (pipeline metric, kho gán) so với hạ tầng sản phẩm: chưa nguồn nào nêu.
-- Thí nghiệm có hiệu ứng mạng: Zalando 2026 ([[zalando-2026-zms-budget-split]]) trả lời phần marketplace hai phía bằng cách chia ngân sách theo biến thể, nhưng không có số đo độ lệch trước/sau hay chi phí của việc chia; gán theo cụm hay theo thời gian (switchback) vẫn chưa có nguồn.
+- Thí nghiệm có hiệu ứng mạng: Zalando 2026 ([[zalando-2026-zms-budget-split]]) trả lời phần marketplace hai phía bằng cách chia ngân sách theo biến thể, nhưng không có số đo độ lệch trước/sau hay chi phí của việc chia; gán theo cụm hay theo thời gian (switchback) vẫn chưa có nguồn. Etsy 2021 là nguồn thứ hai gặp đúng bài toán (biến thể quảng cáo dùng chung ngân sách nên không cô lập được) nhưng chỉ nêu là khó, chưa nêu cách xử lý [[etsy-2021-he-dau-gia-quang-cao]].
 - Phần tiếp của series T-REX (engine nhanh 20 lần, pipeline phân tích offline) và nền tảng mới của Spotify (2020) chưa ingest.
 - Feature flag sinh từ thí nghiệm thành nợ code (DoorDash 2026 dọn bằng agent, [[doordash-2026-don-feature-flag-bang-agent]]): chưa nguồn nào nói nền tảng thí nghiệm nên tự dọn flag khi thí nghiệm kết thúc thế nào.
 - Liên hệ: [[deploy-va-release-an-toan]], [[pipeline-du-lieu-va-analytics]], [[kien-truc-frontend]], [[observability-va-monitoring]], [[nen-tang-ml]] (shadow model, mỗi phiên bản model một cột gắn feature flag ở Instacart 2023).

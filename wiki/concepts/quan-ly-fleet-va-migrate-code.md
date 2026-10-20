@@ -1,7 +1,7 @@
 ---
 type: concept
 name: Quản lý fleet và migrate code hàng loạt
-sources: [spotify-2022-doi-data-orchestration, ebay-2022-library-releases, spotify-2023-fleet-management-phan-1, spotify-2023-fleet-management-phan-2, spotify-2023-fleet-management-phan-3, allegro-2024-tu-dong-migrate-code, spotify-2026-honk-migrate-dataset, notion-2025-ratcheting-eslint, stripe-2022-migrate-typescript, yelp-2026-flow-sang-typescript, yelp-2026-graphql-codegen, etsy-2021-hanh-trinh-typescript, allegro-2026-agent-migrate-koin-hilt, doordash-2026-don-feature-flag-bang-agent, spotify-2026-coding-khong-con-la-rang-buoc, figma-2020-strict-null-checks, uber-2026-migrate-junit]
+sources: [spotify-2022-doi-data-orchestration, ebay-2022-library-releases, spotify-2023-fleet-management-phan-1, spotify-2023-fleet-management-phan-2, spotify-2023-fleet-management-phan-3, allegro-2024-tu-dong-migrate-code, spotify-2026-honk-migrate-dataset, notion-2025-ratcheting-eslint, stripe-2022-migrate-typescript, yelp-2026-flow-sang-typescript, yelp-2026-graphql-codegen, etsy-2021-hanh-trinh-typescript, allegro-2026-agent-migrate-koin-hilt, doordash-2026-don-feature-flag-bang-agent, spotify-2026-coding-khong-con-la-rang-buoc, figma-2020-strict-null-checks, uber-2026-migrate-junit, go-2024-math-rand-v2]
 ---
 # Quản lý fleet và migrate code hàng loạt
 
@@ -11,6 +11,7 @@ Khi số component (repo, service, pipeline, thư viện) tăng nhanh hơn số 
 Trang này nói về thay đổi code và cấu hình trên nhiều repo. Migration dữ liệu/hệ thống đang chạy nằm ở [[migration-khong-downtime]]; nền tảng nói chung nằm ở [[nen-tang-noi-bo-cho-service]].
 
 ## Diễn tiến theo thời gian
+- **2012→2024 · Go:** đổi một API thư viện chuẩn mà mọi chương trình dùng: sửa v1 tới đâu tương thích cho phép (interface mở rộng, tự seed có cờ `GODEBUG` quay lại, deprecate để editor gắn cờ), phần còn lại vào `math/rand/v2` với đường import riêng để v1 và v2 cùng tồn tại trong một chương trình và chuyển dần; lý tưởng v1 thành lớp bọc mỏng của v2. [[go-2024-math-rand-v2]]
 - **2019→2022 · Spotify:** điều phối 20.000 pipeline batch phát hành dưới dạng thư viện (Luigi, Flo) đóng trong image; user không nâng phiên bản nên nền tảng không đẩy được bản sửa tới hơn 1.000 repo. Chuyển sang dịch vụ Flyte với SDK mỏng: logic ở backend, nâng cấp tập trung. [[spotify-2022-doi-data-orchestration]]
 - **2020→2021 · Etsy:** monorepo hơn 17.000 file JS chuyển sang TypeScript strict **từng file, từng team**: công cụ và kiểu cho thư viện dùng chung trước; kiểu API sinh từ OpenAPI; lint cấm `!` và `as`; commit hook chặn người ngoài safelist viết TypeScript trước khi team học xong. Cố ý không dùng công cụ tự chuyển. Cuối 2021: mọi team onboard, khoảng 25% file có kiểu. [[etsy-2021-hanh-trinh-typescript]]
 - **2020 · Figma:** bật `strictNullChecks` cho khoảng 1.162 file (hơn 4.000 lỗi) trong lúc codebase tăng 376 → 464 nghìn dòng: allowlist theo thứ tự đồ thị phụ thuộc (file chỉ vào khi mọi phụ thuộc đã vào; ưu tiên file có nhiều thứ đứng sau), vòng phụ thuộc coi là một nút (vòng lớn nhất hơn 500 file phải phá trước), hai sprint ba ngày với 30 engineer, rồi đổi sang denylist để file mới mặc định strict. [[figma-2020-strict-null-checks]]

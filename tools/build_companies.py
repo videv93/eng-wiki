@@ -1537,6 +1537,41 @@ for k, add, story in [
 ]:
     name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
 
+# Đợt 42 (2026-10-20): service discovery Dubbo 3, search ảnh/vector, graph DB qua Kafka, feed realtime, cache bytecode, builtin V8, API v2 của Go, forecast/đấu giá
+C.update({
+"getstream": ("Stream (GetStream)", """Stream là nhà cung cấp API feed, chat và video; nguồn duy nhất trong wiki (9/2026) là bài tiếp thị cho app giao dịch nhưng có mô tả kiến trúc: feed fan-out on read có cache kết quả trong TiKV với cursor theo từng nguồn, nhiều lớp cache chống stampede, chat qua edge, video cascade SFU, kèm benchmark tự chạy [[getstream-2026-realtime-trading]].""", [
+ (2026, "3. Quy mô lớn", "Materialized feed (pull + cache trong TiKV, cursor theo nguồn), singleflight, cuckoo filter, edge cho chat, SFU cascade; benchmark 4,5 triệu user đồng thời, đọc p50 khoảng 15 ms (tự đo).", "getstream-2026-realtime-trading")]),
+"microsoft": ("Microsoft", """Nguồn duy nhất của Microsoft trong wiki (3/2021) là một job batch của đội Commercial Software Engineering làm cùng UCL: chấm độ giống TF-IDF cho tới 1,5 triệu bài báo, từ 16 giây mỗi bài xuống giảm 99,96% bằng cách gom mọi bài của mọi review vào một ma trận thưa và đo khoảng 20 cấu hình trước khi dùng Spark [[microsoft-2021-text-similarity]].""", [
+ (2021, "2. Tăng trưởng", "Text similarity: ma trận thưa toàn cục, một phép nhân mỗi bài; 16 s → giảm 99,96%; cộng Spark, 500.000 bài dưới hai giờ.", "microsoft-2021-text-similarity")]),
+})
+for k, old, new in [
+ ("amazon", "Hiện mới có một nguồn, về deploy: khi chuyển", "Nguồn đầu tiên là về deploy: khi chuyển"),
+]:
+    assert old in C[k][1], k
+    C[k] = (C[k][0], C[k][1].replace(old, new), C[k][2])
+for k, add, story in [
+ ("alibaba", [(2021, "4. Điều chỉnh", "Kế hoạch Dubbo 3.0 hợp nhất HSF: khám phá service theo ứng dụng (metadata center để client cũ/mới cùng chạy), Triple trên HTTP/2, Thin SDK và Proxyless Mesh (bài 10/2021).", "alibaba-2021-tien-hoa-dubbo-3")],
+  " Kế hoạch của cuộc chuyển đó (10/2021) giải thích vì sao: đăng ký theo interface làm mỗi lần release sinh hàng nghìn thay đổi trên registry, nên Dubbo 3.0 chuyển sang theo ứng dụng, với lớp metadata để client cũ và mới cùng chạy [[alibaba-2021-tien-hoa-dubbo-3]]."),
+ ("dropbox", [(2021, "3. Quy mô lớn", "Search ảnh theo nội dung: vector theo lớp của classifier + word vector, làm thưa (top 10/top 50) để chạy trên inverted index của Nautilus; index mỗi ảnh khoảng 500 byte.", "dropbox-2021-image-search")],
+  " Năm 2021, search ảnh theo nội dung được làm thưa để chạy trên chính search engine sẵn có thay vì dựng kho vector riêng [[dropbox-2021-image-search]]."),
+ ("doximity", [(2022, "2. Tăng trưởng", "Neo4j cạnh Rails: đọc trực tiếp, ghi qua Kafka với upsert idempotent, node stub cho thứ tự lệch, compacted topic (bài 8/2022).", "doximity-2022-tich-hop-neo4j")],
+  " Cùng năm 2022, graph DB Neo4j được đưa vào sau Kafka: ghi bất đồng bộ, idempotent, chịu được thứ tự lệch, để lỗi của kho phụ không rollback transaction web [[doximity-2022-tich-hop-neo4j]]."),
+ ("v8", [(2017, "4. Điều chỉnh", "CodeStubAssembler: builtin viết bằng C++ sinh IR máy của TurboFan thay cho assembly viết tay theo từng kiến trúc.", "v8-2017-codestubassembler"),
+         (2019, "3. Quy mô lớn", "Code cache hai tầng (Isolate cache theo nội dung, cache trên đĩa gắn HTTP cache theo URL) và các cách làm nguội cache.", "v8-2019-code-caching")],
+  " Hai nguồn sớm hơn kể phía còn lại của cùng bài toán khởi động: năm 2017 builtin chuyển từ assembly viết tay cho từng kiến trúc sang CodeStubAssembler sinh IR của TurboFan [[v8-2017-codestubassembler]]; năm 2019 code cache hai tầng bỏ qua compile ở lần tải thứ ba, đổi lại bị vô hiệu theo URL và theo cả script [[v8-2019-code-caching]]."),
+ ("etsy", [(2021, "3. Quy mô lớn", "Đấu giá quảng cáo theo ngữ cảnh: PC-CVR từ batch mỗi ngày sang dự đoán lúc request (tới 12.000/giây); A/B test khó cô lập vì chung ngân sách (bài 3/2021).", "etsy-2021-he-dau-gia-quang-cao")],
+  " Năm 2021, giá thầu quảng cáo chuyển từ điểm tính mỗi ngày sang dự đoán theo ngữ cảnh lúc request [[etsy-2021-he-dau-gia-quang-cao]]."),
+ ("amazon", [(2008, "4. Điều chỉnh", "Forecast nhu cầu: chuỗi thời gian vá theo ngoại lệ → random forest chung (SQRF) → mạng nơ-ron trên quantile loss → MQ-RNN/CNN → MQTransformer 2020 (bài 2021).", "amazon-2021-lich-su-forecast")],
+  " Nguồn thứ hai (2021) kể hệ forecast nhu cầu đi từ chuỗi thời gian vá bằng một thành phần cho mỗi ngoại lệ tới một model hợp nhất, mỗi bước chỉ được thay khi bản mới thắng bản đang chạy trên đúng metric quyết định [[amazon-2021-lich-su-forecast]]."),
+ ("doordash", [(2022, "3. Quy mô lớn", "Search mở sang nhiều ngành: indexing thế hệ mới (incremental cho cập nhật gấp), federate-then-blend, thử Lucene tự vận hành thay ES bản host; LTR đầu tiên mất hơn sáu tháng để deploy (bài 5/2022).", "doordash-2022-product-search")],
+  " Năm 2022, search viết cho đồ ăn được dựng lại để mở sang tạp hoá và các ngành khác: tìm từng ngành rồi trộn, index tăng dần cho cập nhật gấp, và thử rời Elasticsearch bản host [[doordash-2022-product-search]]."),
+ ("canva", [(2025, "3. Quy mô lớn", "Reverse image search thay ảnh hết bản quyền trong template: DINOv2 + vector DB bên ngoài trên hơn 150 triệu ảnh, người duyệt ở cuối.", "canva-2025-reverse-image-search")],
+  " Năm 2025, việc thay ảnh hết hạn bản quyền trong template được tự động hoá bằng image-to-image search trên vector DB bên ngoài, sau khi loại các hệ sẵn có [[canva-2025-reverse-image-search]]."),
+ ("go", [(2012, "4. Điều chỉnh", "math/rand bị khoá bởi tương thích (kể cả chuỗi số theo seed); Go 1.20 tự seed + bộ sinh theo thread; math/rand/v2 ở Go 1.22 chạy song song v1 (bài 5/2024).", "go-2024-math-rand-v2")],
+  " Năm 2024, bài về `math/rand/v2` đặt nguyên tắc đổi thư viện chuẩn khi bị ràng buộc tương thích: sửa v1 tới mức có thể, rồi mới ra v2 chạy song song với v1 [[go-2024-math-rand-v2]]."),
+]:
+    name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
+
 for slug, (name, story, rows) in C.items():
     p = W / "companies" / f"{slug}.md"
     srcs = sorted({r[3] for r in rows}); assert all(s in src for s in srcs), slug

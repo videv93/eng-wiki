@@ -2809,6 +2809,51 @@
   "instacart-2022-embeddings-search": [
    "vector-search-va-index-ann",
    "ha-tang-tim-kiem"
+  ],
+  "dropbox-2021-image-search": [
+   "vector-search-va-index-ann",
+   "ha-tang-tim-kiem"
+  ],
+  "v8-2017-codestubassembler": [
+   "doi-ngon-ngu-va-runtime"
+  ],
+  "v8-2019-code-caching": [
+   "cache-va-invalidation",
+   "kien-truc-frontend"
+  ],
+  "getstream-2026-realtime-trading": [
+   "realtime-va-fan-out",
+   "cache-va-invalidation",
+   "hot-partition-va-thundering-herd"
+  ],
+  "microsoft-2021-text-similarity": [
+   "batching-va-round-trip"
+  ],
+  "alibaba-2021-tien-hoa-dubbo-3": [
+   "nen-tang-noi-bo-cho-service",
+   "migration-khong-downtime"
+  ],
+  "etsy-2021-he-dau-gia-quang-cao": [
+   "nen-tang-ml",
+   "thu-nghiem-ab-va-experimentation"
+  ],
+  "doximity-2022-tich-hop-neo4j": [
+   "event-driven-va-message-queue",
+   "chon-database-theo-workload"
+  ],
+  "go-2024-math-rand-v2": [
+   "quan-ly-fleet-va-migrate-code",
+   "doi-ngon-ngu-va-runtime"
+  ],
+  "canva-2025-reverse-image-search": [
+   "vector-search-va-index-ann"
+  ],
+  "amazon-2021-lich-su-forecast": [
+   "nen-tang-ml"
+  ],
+  "doordash-2022-product-search": [
+   "ha-tang-tim-kiem",
+   "nen-tang-ml"
   ]
  },
  "url_slug": {
@@ -3437,7 +3482,19 @@
   "https://engineering.atspotify.com/2022/06/how-we-built-infrastructure-to-run-user-forecasts-at-spotify/": "spotify-2022-ha-tang-forecast",
   "https://tech.instacart.com/how-instacart-uses-embeddings-to-improve-search-relevance-e569839c3c36": "instacart-2022-embeddings-search",
   "https://medium.com/paypal-tech/how-paypal-uses-real-time-graph-database-and-graph-analysis-to-fight-fraud-96a2b918619a": "paypal-2021-graph-database-chong-gian-lan",
-  "https://tokio.rs/blog/2019-08-tracing": "tokio-2019-diagnostics-tracing"
+  "https://tokio.rs/blog/2019-08-tracing": "tokio-2019-diagnostics-tracing",
+  "https://www.alibabacloud.com/blog/business-driven-upgrade-of-alibaba-group-the-evolution-of-dubbo-3-0_598136": "alibaba-2021-tien-hoa-dubbo-3",
+  "https://dropbox.tech/machine-learning/how-image-search-works-at-dropbox": "dropbox-2021-image-search",
+  "https://technology.doximity.com/articles/integrating-neo4j-into-your-stack": "doximity-2022-tich-hop-neo4j",
+  "https://getstream.io/blog/real-time-trading-architecture/": "getstream-2026-realtime-trading",
+  "https://medium.com/data-science-at-microsoft/how-we-reduced-our-text-similarity-runtime-by-99-96-e8e4b4426b35": "microsoft-2021-text-similarity",
+  "https://v8.dev/blog/csa": "v8-2017-codestubassembler",
+  "https://v8.dev/blog/code-caching-for-devs": "v8-2019-code-caching",
+  "https://codeascraft.com/2021/03/23/how-we-built-a-context-specific-bidding-system-for-etsy-ads/": "etsy-2021-he-dau-gia-quang-cao",
+  "https://www.amazon.science/latest-news/the-history-of-amazons-forecasting-algorithm": "amazon-2021-lich-su-forecast",
+  "https://doordash.engineering/2022/05/10/3-changes-to-expand-doordashs-product-search/": "doordash-2022-product-search",
+  "https://www.canva.dev/blog/engineering/image-replacement-in-canva-designs-using-reverse-image-search/": "canva-2025-reverse-image-search",
+  "https://go.dev/blog/randv2": "go-2024-math-rand-v2"
  },
  "skipped": {
   "https://engineering.zalando.com/posts/2016/07/scaling-our-tech-organization-and-architecture.html": "chỉ là link video talk, không có nội dung",
@@ -3526,6 +3583,13 @@
   "https://building.nubank.com.br/building-and-maintaining-internal-tools-for-ds-ml-teams-lessons-learned": "Lời khuyên chung về quản lý công cụ nội bộ như sản phẩm, không có hệ thống cụ thể (đợt 41)",
   "https://www.gojek.io/blog/under-the-hood-of-gojeks-automated-forecasting-tool": "Chủ yếu benchmark mô hình XGBoost vs ARIMA/ETS (ML thuần), ít chi tiết hệ thống (đợt 41)",
   "https://kubernetes.io/blog/2026/07/14/custom-metrics-exporter-kubernetes/": "Hướng dẫn từng bước viết exporter Prometheus, không kể hệ thống thay đổi (đợt 41)",
-  "https://go.dev/blog/cleanups-and-weak": "Hướng dẫn API runtime.AddCleanup/weak.Pointer của Go 1.24, không kể hệ thống thay đổi (đợt 41)"
+  "https://go.dev/blog/cleanups-and-weak": "Hướng dẫn API runtime.AddCleanup/weak.Pointer của Go 1.24, không kể hệ thống thay đổi (đợt 41)",
+  "https://deno.com/blog/designing-jsr": "Bài thiết kế logo/bảng màu/UI của JSR, không kể hệ thống thay đổi (đợt 42)",
+  "https://medium.com/better-practices/monitor-your-inactive-aws-elasticache-clusters-using-a-postman-collection-fce96e8a4cd1": "Hướng dẫn dùng Postman collection để giám sát ElastiCache, kiểu demo DevRel; tải cũng lỗi (đợt 42)",
+  "https://getstream.io/blog/scaling-event-driven-systems/": "Lời khuyên chung về event-driven, trích nguồn bên ngoài, không kể hệ thống cụ thể (đợt 42)",
+  "https://hacks.mozilla.org/2020/05/building-functiontrace-a-graphical-python-profiler/": "Dự án cá nhân (bài khách trên Mozilla Hacks), không phải hệ thống của công ty (đợt 42)",
+  "https://tigerbeetle.com/blog/2023-07-11-we-put-a-distributed-database-in-the-browser": "Bài giới thiệu demo/game; VOPR đã có trong tigerbeetle-2026-protocol-aware-dst (đợt 42)",
+  "https://shopify.engineering/debugging-server-side-webassembly": "Hướng dẫn bốn cách debug WebAssembly, không kể hệ thống thay đổi (đợt 42)",
+  "https://medium.com/slalom-build/the-challenge-of-testing-data-pipelines-4450744a84f1": "Bài quan điểm chung về test data pipeline, không có hệ thống cụ thể (đợt 42)"
  }
 }
