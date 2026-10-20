@@ -1507,6 +1507,41 @@ for k, add, story in [
 ]:
     name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
 
+# Đợt 41 (2026-10-20): test và CI (Trendyol, Slalom, Algolia), secret, nền tảng ML, tracing async (Tokio), weak pointer Go
+C.update({
+"tokio": ("Tokio", """Tokio là runtime async mã nguồn mở của Rust. Nguồn duy nhất trong wiki (8/2019, blog tokio.rs) giới thiệu thư viện `tracing`: log theo dòng mất nghĩa khi hàng nghìn task chạy xen nhau trên vài thread, nên sự kiện được ghi trong span lồng nhau có field kiểu, API instrument (`tracing-core`) tách khỏi Subscriber thay được để thư viện và ứng dụng dùng chung một chuẩn, và bộ lọc dựa trên field của span được đổi lúc đang chạy [[tokio-2019-tracing-chan-doan-async]].""", [
+ (2019, "2. Tăng trưởng", "`tracing`: span lồng nhau + field có kiểu cho chương trình async, Subscriber thay được, lọc động theo span; Linkerd 2 và Vector dùng.", "tokio-2019-tracing-chan-doan-async")]),
+})
+for k, old, new in [
+ ("trendyol", "nguồn duy nhất trong wiki (1/2021, blog trendyol-tech) kể", "bài 1/2021 trên blog trendyol-tech kể"),
+ ("slalom", "Nguồn duy nhất của Slalom Build (công ty tư vấn) trong wiki là bài đề xuất kèm proof of concept năm 2016", "Slalom Build là công ty tư vấn; nguồn đầu tiên trong wiki là bài đề xuất kèm proof of concept năm 2016"),
+]:
+    assert old in C[k][1], k
+    C[k] = (C[k][0], C[k][1].replace(old, new), C[k][2])
+for k, add, story in [
+ ("trendyol", [(2020, "2. Tăng trưởng", "Component test trên GitLab CI: Docker Compose dựng service, Couchbase tự khởi tạo và WireMock mỗi lần push.", "trendyol-2020-acceptance-test-tren-ci"),
+               (2020, "2. Tăng trưởng", "Integration test Go bằng Testcontainers với image Couchbase cấu hình qua biến môi trường (mã nguồn mở).", "trendyol-2020-couchbase-testcontainers-go")],
+  " Trước đó, năm 2020, các team đã đưa test có dependency thật vào pipeline: component test dựng cả môi trường bằng Docker Compose cho mỗi lần push thay cho môi trường test dùng chung [[trendyol-2020-acceptance-test-tren-ci]], và integration test Go bằng Testcontainers với một image Couchbase tự làm [[trendyol-2020-couchbase-testcontainers-go]]."),
+ ("slalom", [(2017, "2. Tăng trưởng", "Ba mức quản lý secret; hai kiến trúc cho khách: git-crypt + Jenkins + Chef Vault, và thêm HashiCorp Vault với token làm mới bằng cron.", "slalom-2017-kien-truc-quan-ly-secret"),
+             (2019, "2. Tăng trưởng", "Bài quan điểm: vì sao test API/UI không vào pipeline (giá trị, kiến trúc, khả thi); module test trước merge, site test sau deploy; bốn ca khách.", "slalom-2019-test-automation-tren-pipeline")],
+  " Năm 2017 họ đặt ba mức quản lý secret và mô tả hai kiến trúc đã dựng cho khách, khác nhau ở chỗ instance được dựng lại hay vá tại chỗ [[slalom-2017-kien-truc-quan-ly-secret]]; năm 2019, một bài quan điểm phân loại lý do test API/UI không vào được pipeline và cách sửa từng loại [[slalom-2019-test-automation-tren-pipeline]]."),
+ ("algolia", [(2024, "3. Quy mô lớn", "Recap CI/CDay (nguồn thứ cấp): Failure vs Error, CI fatigue, đo $/PR, CI là platform cần team riêng.", "algolia-2024-cicday-nen-tang-ci-cd")],
+  " Năm 2024, một bài recap hội thảo trên blog của họ coi CI/CD là nền tảng: tách lỗi code khỏi lỗi hạ tầng CI, đo chi phí mỗi PR, và cảnh giác với thói chạy lại tới khi xanh [[algolia-2024-cicday-nen-tang-ci-cd]]."),
+ ("bumble", [(2021, "3. Quy mô lớn", "Kiểm duyệt tin nhắn đa ngôn ngữ: XLM-R qua bộ service TensorFlow sẵn có, tokenizer thành layer, GPU hai zone + dynamic batching, cổng kiểm định offline.", "bumble-2021-kiem-duyet-tin-nhan-da-ngon-ngu")],
+  " Năm 2021, model kiểm duyệt tin nhắn đa ngôn ngữ được đưa lên production qua chính bộ service TensorFlow sẵn có, với cổng kiểm định offline vì tin độc quá hiếm để đo trên traffic thật [[bumble-2021-kiem-duyet-tin-nhan-da-ngon-ngu]]."),
+ ("netflix", [(2023, "4. Điều chỉnh", "Gộp nhiều model recommendation/search thành một model multi-task (request context hợp nhất), một API, deploy nhiều môi trường.", "netflix-2023-gop-model-ml-recommendation")],
+  " Năm 2023, nhiều model recommendation và search riêng lẻ được gộp thành một model multi-task sau một API chung, theo Netflix để giảm code, deploy và on-call [[netflix-2023-gop-model-ml-recommendation]]."),
+ ("spotify", [(2020, "3. Quy mô lớn", "Hạ tầng dự báo người dùng theo thị trường: tune song song trên Dataflow (tháng → giờ), model thị trường tương tự cho cold start (bài 6/2022).", "spotify-2022-ha-tang-du-bao-nguoi-dung")],
+  " Từ Q1 2020, hạ tầng dự báo người dùng theo thị trường được làm lại để chạy tự động hằng tuần, tách logic lõi kiểm chặt khỏi phần ngoại vi làm thoáng [[spotify-2022-ha-tang-du-bao-nguoi-dung]]."),
+ ("nubank", [(2024, "3. Quy mô lớn", "Bài học làm công cụ nội bộ cho DS/ML: quản lý như sản phẩm, đo cách dùng bằng log, ví dụ chạy như test, semver và API công khai.", "nubank-2024-cong-cu-noi-bo-cho-ds-ml")],
+  " Năm 2024, team công cụ cho data scientist tổng kết cách làm công cụ nội bộ như một sản phẩm, thuyết phục người dùng bằng giá trị chứ không bằng mệnh lệnh [[nubank-2024-cong-cu-noi-bo-cho-ds-ml]]."),
+ ("paypal", [(2021, "3. Quy mô lớn", "Graph DB real-time tự xây (Gremlin trên Aerospike, 2 hop khoảng 10 ms) cấp feature đồ thị cho chống gian lận.", "paypal-2021-graph-database-chong-gian-lan")],
+  " Cùng năm, quan hệ giữa tài khoản, thiết bị và IP được đưa vào một graph database real-time tự xây, vì theo PayPal sản phẩm sẵn có không đạt quy mô [[paypal-2021-graph-database-chong-gian-lan]]."),
+ ("go", [(2025, "4. Điều chỉnh", "Go 1.24: `weak.Pointer` và `runtime.AddCleanup` thay finalizer; ví dụ cache tự dọn mục khi object không còn ai giữ.", "go-2025-cleanup-va-weak-pointer")],
+  " Năm 2025, Go 1.24 thêm weak pointer và cleanup để dựng cache tự dọn, thay finalizer vốn hồi sinh object và rò khi có vòng tham chiếu [[go-2025-cleanup-va-weak-pointer]]."),
+]:
+    name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
+
 for slug, (name, story, rows) in C.items():
     p = W / "companies" / f"{slug}.md"
     srcs = sorted({r[3] for r in rows}); assert all(s in src for s in srcs), slug

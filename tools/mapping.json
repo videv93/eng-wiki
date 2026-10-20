@@ -2777,6 +2777,49 @@
   "uber-2026-quan-ly-tai-database": [
    "load-shedding-va-backpressure",
    "hot-partition-va-thundering-herd"
+  ],
+  "algolia-2024-cicday-nen-tang-ci-cd": [
+   "ci-va-build-quy-mo-lon"
+  ],
+  "bumble-2021-kiem-duyet-tin-nhan-da-ngon-ngu": [
+   "nen-tang-ml"
+  ],
+  "go-2025-cleanup-va-weak-pointer": [
+   "cache-va-invalidation"
+  ],
+  "netflix-2023-gop-model-ml-recommendation": [
+   "nen-tang-ml"
+  ],
+  "nubank-2024-cong-cu-noi-bo-cho-ds-ml": [
+   "nen-tang-noi-bo-cho-service",
+   "nen-tang-ml"
+  ],
+  "paypal-2021-graph-database-chong-gian-lan": [
+   "chon-database-theo-workload",
+   "nen-tang-ml"
+  ],
+  "slalom-2017-kien-truc-quan-ly-secret": [
+   "bao-mat-ha-tang-va-secret"
+  ],
+  "slalom-2019-test-automation-tren-pipeline": [
+   "kiem-thu-do-tin-cay",
+   "ci-va-build-quy-mo-lon"
+  ],
+  "spotify-2022-ha-tang-du-bao-nguoi-dung": [
+   "nen-tang-ml",
+   "pipeline-du-lieu-va-analytics"
+  ],
+  "tokio-2019-tracing-chan-doan-async": [
+   "tracing-phan-tan",
+   "observability-va-monitoring"
+  ],
+  "trendyol-2020-acceptance-test-tren-ci": [
+   "kiem-thu-do-tin-cay",
+   "ci-va-build-quy-mo-lon"
+  ],
+  "trendyol-2020-couchbase-testcontainers-go": [
+   "kiem-thu-do-tin-cay",
+   "ci-va-build-quy-mo-lon"
   ]
  },
  "url_slug": {
@@ -3396,7 +3439,19 @@
   "https://www.uber.com/us/en/blog/automated-dependency-analysis/": "uber-2026-phan-tich-phu-thuoc-service-mesh",
   "https://www.uber.com/us/en/blog/protecting-against-retry-storms/": "uber-2026-chong-retry-storm",
   "https://www.uber.com/us/en/blog/taming-ml-firehose/": "uber-2026-feature-consistency-ml",
-  "https://www.uber.com/us/en/blog/designing-mcp-gateway/": "uber-2026-mcp-gateway"
+  "https://www.uber.com/us/en/blog/designing-mcp-gateway/": "uber-2026-mcp-gateway",
+  "https://engineering.atspotify.com/2022/06/how-we-built-infrastructure-to-run-user-forecasts-at-spotify/": "spotify-2022-ha-tang-du-bao-nguoi-dung",
+  "https://building.nubank.com.br/building-and-maintaining-internal-tools-for-ds-ml-teams-lessons-learned": "nubank-2024-cong-cu-noi-bo-cho-ds-ml",
+  "https://tokio.rs/blog/2019-08-tracing": "tokio-2019-tracing-chan-doan-async",
+  "https://go.dev/blog/cleanups-and-weak": "go-2025-cleanup-va-weak-pointer",
+  "https://medium.com/trendyol-tech/couchbase-integration-testing-for-golang-via-testcontainers-25b906bc2c0d": "trendyol-2020-couchbase-testcontainers-go",
+  "https://medium.com/trendyol-tech/acceptance-tests-on-ci-pipeline-e6272c418152": "trendyol-2020-acceptance-test-tren-ci",
+  "https://medium.com/slalom-build/secret-management-architectures-finding-the-balance-between-security-and-complexity-d857ceaa2300": "slalom-2017-kien-truc-quan-ly-secret",
+  "https://medium.com/slalom-build/why-isnt-all-test-automation-run-on-the-pipeline-b2c57afbdf5a": "slalom-2019-test-automation-tren-pipeline",
+  "https://www.algolia.com/blog/engineering/cicday-2024-what-makes-a-good-ci-cd-platform/": "algolia-2024-cicday-nen-tang-ci-cd",
+  "https://medium.com/bumble-tech/multilingual-message-content-moderation-at-scale-ddd0da1e23ed": "bumble-2021-kiem-duyet-tin-nhan-da-ngon-ngu",
+  "https://netflixtechblog.medium.com/lessons-learnt-from-consolidating-ml-models-in-a-large-scale-recommendation-system-870c5ea5eb4a": "netflix-2023-gop-model-ml-recommendation",
+  "https://medium.com/paypal-tech/how-paypal-uses-real-time-graph-database-and-graph-analysis-to-fight-fraud-96a2b918619a": "paypal-2021-graph-database-chong-gian-lan"
  },
  "skipped": {
   "https://engineering.zalando.com/posts/2016/07/scaling-our-tech-organization-and-architecture.html": "chỉ là link video talk, không có nội dung",
@@ -3478,6 +3533,9 @@
   "https://about.gitlab.com/blog/2020/11/09/lessons-in-iteration-from-new-infrastructure-team/": "bài học quy trình (MVC) của team mới, không có chi tiết hệ thống",
   "https://medium.com/walmartlabs/cost-orchestration-at-walmart-f34918af67c4": "quá mỏng: mô tả chung luồng dữ liệu giá, một dòng số liệu",
   "https://hacks.mozilla.org/2022/08/merging-two-github-repositories-without-losing-commit-history/": "hướng dẫn lệnh git gộp repo",
-  "https://www.salesforce.com/video/1757880/": "trang video talk (redirect sang Salesforce+), không phải bài blog"
+  "https://www.salesforce.com/video/1757880/": "trang video talk (redirect sang Salesforce+), không phải bài blog",
+  "https://medium.com/bumble-tech/multilingual-message-content-moderation-at-scale-7ea562e29e25": "phần 2 của series Bumble moderation: chỉ phân tích embedding của model (cross-lingual similarity, t-SNE), thuần ML, không kể hệ thống thay đổi; phần 1 đã ingest",
+  "https://www.gojek.io/blog/under-the-hood-of-gojeks-automated-forecasting-tool": "chủ yếu so sánh mô hình dự báo (XGBoost vs ARIMA/ETS) và cross-validation; phần công cụ quá mỏng, thuần ML",
+  "https://kubernetes.io/blog/2026/07/14/custom-metrics-exporter-kubernetes/": "bài hướng dẫn viết exporter Prometheus từng bước, không kể hệ thống của ai thay đổi"
  }
 }
