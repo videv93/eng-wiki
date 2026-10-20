@@ -2,12 +2,12 @@
 type: "company"
 name: "Dropbox"
 years: "2016–2025"
-sources: 10
+sources: 14
 ---
 # Dropbox
 
 ## Mạch tiến hoá
-Dropbox luôn là hybrid: metadata ở data center riêng, nội dung file trên S3. Ở ~500 PB họ tự xây Magic Pocket, theo Dropbox vì hiệu năng và unit economics [[dropbox-2016-magic-pocket]]. Cái giá kèm theo là phải tự dựng cả backbone và edge network [[dropbox-2017-backbone-network]]. Đổi lại là những tối ưu không có trên cloud: chuyển sang ổ SMR mật độ cao (90% fleet năm 2023, điện năng/TB giảm 5–6 lần) [[dropbox-2023-smr-storage]], và bỏ SSD cache khi chính nó thành nút thắt và điểm hỏng chung [[dropbox-2022-magic-pocket-bo-ssd-cache]]. Mạch chung: **mật độ tăng thì nút thắt dời chỗ**. Năm 2021 Dropbox mô tả quy trình xử lý sự cố để giữ mục tiêu 99,95%: tự khai báo SEV, chuẩn hoá on-call, và loại bỏ các kịch bản phục hồi lâu hơn 20 phút [[dropbox-2021-incident-management]]. Năm 2022 họ ra thế hệ phần cứng tự thiết kế thứ 6, giữ chỉ bốn loại máy đa dụng thay vì cấu hình riêng cho từng service [[dropbox-2022-phan-cung-the-he-6]]. Năm 2022, một đợt phishing lấy được quyền vào một GitHub organization và 130 repo, dẫn tới việc chuyển toàn bộ sang WebAuthn [[dropbox-2022-su-co-phishing]]. Năm 2023, một tích hợp với vendor kiểm link độc làm lộ URL người dùng cho khách khác của vendor, khiến Dropbox chuyển sang phát hiện bằng tín hiệu hành vi [[dropbox-2023-vendor-kiem-link-doc]]. Năm 2025, feature store cho ranking của Dash ghép Feast với kho tương thích DynamoDB tự làm, và viết lại đường phục vụ bằng Go vì GIL của Python [[dropbox-2025-feature-store-dash]]. Năm 2021, search ảnh theo nội dung được làm thưa để chạy trên chính search engine sẵn có thay vì dựng kho vector riêng [[dropbox-2021-image-search]].
+Dropbox luôn là hybrid: metadata ở data center riêng, nội dung file trên S3. Ở ~500 PB họ tự xây Magic Pocket, theo Dropbox vì hiệu năng và unit economics [[dropbox-2016-magic-pocket]]. Cái giá kèm theo là phải tự dựng cả backbone và edge network [[dropbox-2017-backbone-network]]. Đổi lại là những tối ưu không có trên cloud: chuyển sang ổ SMR mật độ cao (90% fleet năm 2023, điện năng/TB giảm 5–6 lần) [[dropbox-2023-smr-storage]], và bỏ SSD cache khi chính nó thành nút thắt và điểm hỏng chung [[dropbox-2022-magic-pocket-bo-ssd-cache]]. Mạch chung: **mật độ tăng thì nút thắt dời chỗ**. Năm 2021 Dropbox mô tả quy trình xử lý sự cố để giữ mục tiêu 99,95%: tự khai báo SEV, chuẩn hoá on-call, và loại bỏ các kịch bản phục hồi lâu hơn 20 phút [[dropbox-2021-incident-management]]. Năm 2022 họ ra thế hệ phần cứng tự thiết kế thứ 6, giữ chỉ bốn loại máy đa dụng thay vì cấu hình riêng cho từng service [[dropbox-2022-phan-cung-the-he-6]]. Năm 2022, một đợt phishing lấy được quyền vào một GitHub organization và 130 repo, dẫn tới việc chuyển toàn bộ sang WebAuthn [[dropbox-2022-su-co-phishing]]. Năm 2023, một tích hợp với vendor kiểm link độc làm lộ URL người dùng cho khách khác của vendor, khiến Dropbox chuyển sang phát hiện bằng tín hiệu hành vi [[dropbox-2023-vendor-kiem-link-doc]]. Năm 2025, feature store cho ranking của Dash ghép Feast với kho tương thích DynamoDB tự làm, và viết lại đường phục vụ bằng Go vì GIL của Python [[dropbox-2025-feature-store-dash]]. Năm 2021, search ảnh theo nội dung được làm thưa để chạy trên chính search engine sẵn có thay vì dựng kho vector riêng [[dropbox-2021-image-search]]. Ở tầng metadata, Edgestore thêm transaction chéo shard bằng 2PC (2018) [[dropbox-2018-cross-shard-transactions]] rồi cache nhất quán Chrono (2024) [[dropbox-2024-chrono-metadata-cache]]; ở tầng ứng dụng, monolith Python không bị tách thành service tự vận hành mà thành nền tảng managed Atlas [[dropbox-2021-atlas-python-monolith]], chạy trên edge đã chuyển sang Envoy [[dropbox-2020-nginx-sang-envoy]].
 
 ## Timeline
 Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
@@ -19,6 +19,9 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 | 2015 | 3. Quy mô lớn | Dark launch (8/2014) → phục vụ in-house (2/2015) → 90% dữ liệu in-house (10/2015), không mất dữ liệu. | [[dropbox-2016-magic-pocket]] |
 | 2017 | 3. Quy mô lớn | Backbone riêng: IS-IS, full mesh iBGP theo vùng, MPLS-TE, QoS 4 lớp, mạng 2 tầng, dark fiber; WAN lên 100G (6/2017, +~300% dung lượng). | [[dropbox-2017-backbone-network]] |
 | 2018 | 3. Quy mô lớn | Dùng ổ SMR mật độ cao (2019 ~25% fleet; 2023 ~90%). | [[dropbox-2023-smr-storage]] |
+| 2018 | 3. Quy mô lớn | Edgestore: transaction chéo shard bằng 2PC có transaction record ngoài, staging copy-on-write; kiểm bằng harness đồ thị thứ tự và chạy bóng trên production. | [[dropbox-2018-cross-shard-transactions]] |
+| 2020 | 4. Điều chỉnh | Edge proxy Nginx → Envoy: control plane xDS, cấu hình protobuf, giải phóng tới 60% server; chuyển dần bằng DNS. | [[dropbox-2020-nginx-sang-envoy]] |
+| 2020 | 4. Điều chỉnh | Atlas: monolith Python Metaserver thành nền tảng managed, mỗi Atlasservlet một cluster có canary/autoscale tự động; hơn 25% traffic năm 2021 (bài 3/2021). | [[dropbox-2021-atlas-python-monolith]] |
 | 2021 | 3. Quy mô lớn | Quy trình SEV: tự khai báo sự cố availability, kiểm tra on-call bắt buộc, luật 20 phút cho kịch bản phục hồi. | [[dropbox-2021-incident-management]] |
 | 2021 | 3. Quy mô lớn | Search ảnh theo nội dung: vector theo lớp của classifier + word vector, làm thưa (top 10/top 50) để chạy trên inverted index của Nautilus; index mỗi ảnh khoảng 500 byte. | [[dropbox-2021-image-search]] |
 | 2022 | 4. Điều chỉnh | Bỏ SSD write cache khỏi Magic Pocket (sau sự cố nhiều SSD hỏng cùng lúc đầu 2020); throughput ghi +15–20%. | [[dropbox-2022-magic-pocket-bo-ssd-cache]] |
@@ -26,6 +29,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 | 2022 | 3. Quy mô lớn | Phishing giả CircleCI lấy mật khẩu GitHub + OTP khoá phần cứng; mất 130 repo có API key; chuyển sang WebAuthn. | [[dropbox-2022-su-co-phishing]] |
 | 2023 | 3. Quy mô lớn | SMR: điện năng/TB giảm 5–6 lần; thế hệ 6 cần ít hơn 5 MW và chỉ 1/3 diện tích rack cho mỗi exabyte; chuẩn bị cho HAMR. | [[dropbox-2023-smr-storage]] |
 | 2023 | 3. Quy mô lớn | URL trong tài liệu gửi vendor kiểm malware bị lộ cho khách khác của vendor (lỗi tích hợp); dừng gửi, chuyển sang tín hiệu hành vi. | [[dropbox-2023-vendor-kiem-link-doc]] |
+| 2024 | 3. Quy mô lớn | Chrono: cache metadata nhất quán (read-after-write) dựa trên timestamp lần thử ghi, đọc linearizable từ follower; kiểm bằng TLA+. | [[dropbox-2024-chrono-metadata-cache]] |
 | 2025 | 4. Điều chỉnh | Feature store cho ranking của Dash: Feast + Dynovault, phục vụ viết lại Python → Go (p95 25–35 ms), batch chỉ ghi bản ghi đã đổi (> 1 giờ → < 5 phút). | [[dropbox-2025-feature-store-dash]] |
 
 ## Concept liên quan
@@ -33,12 +37,19 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[cache-va-invalidation]]
 - [[chi-phi-ha-tang]]
 - [[chon-database-theo-workload]]
+- [[deploy-va-release-an-toan]]
 - [[do-tin-cay-va-multi-region]]
 - [[doi-ngon-ngu-va-runtime]]
+- [[giao-dich-phan-tan]]
 - [[ha-tang-tim-kiem]]
+- [[kiem-thu-do-tin-cay]]
 - [[migration-khong-downtime]]
+- [[monolith-va-microservices]]
 - [[nen-tang-ml]]
+- [[nen-tang-noi-bo-cho-service]]
+- [[observability-va-monitoring]]
 - [[scale-doc-truoc]]
+- [[sharding-va-tach-database]]
 - [[su-co-va-postmortem]]
 - [[tu-dong-hoa-van-hanh]]
 - [[vector-search-va-index-ann]]

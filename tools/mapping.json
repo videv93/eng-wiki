@@ -2974,6 +2974,76 @@
   "mercari-2025-ios-monorepo": [
    "kien-truc-frontend",
    "ci-va-build-quy-mo-lon"
+  ],
+  "netflix-2022-timestone-priority-queue": [
+   "event-driven-va-message-queue",
+   "hot-partition-va-thundering-herd"
+  ],
+  "slack-2017-scale-job-queue": [
+   "event-driven-va-message-queue",
+   "load-shedding-va-backpressure",
+   "migration-khong-downtime"
+  ],
+  "dropbox-2020-nginx-sang-envoy": [
+   "doi-ngon-ngu-va-runtime",
+   "observability-va-monitoring",
+   "migration-khong-downtime"
+  ],
+  "slack-2021-su-co-4-1-2021": [
+   "su-co-va-postmortem",
+   "tu-dong-hoa-van-hanh",
+   "observability-va-monitoring"
+  ],
+  "slack-2023-cron-tin-cay": [
+   "tu-dong-hoa-van-hanh",
+   "event-driven-va-message-queue"
+  ],
+  "jepsen-2020-postgresql-12-3": [
+   "giao-dich-phan-tan",
+   "kiem-thu-do-tin-cay"
+  ],
+  "slack-2017-flannel-edge-cache": [
+   "cache-va-invalidation",
+   "realtime-va-fan-out",
+   "hot-partition-va-thundering-herd"
+  ],
+  "airbnb-2019-dynein-delayed-job-queue": [
+   "event-driven-va-message-queue",
+   "chon-database-theo-workload"
+  ],
+  "stripe-2017-rate-limiters": [
+   "load-shedding-va-backpressure"
+  ],
+  "dropbox-2024-chrono-metadata-cache": [
+   "cache-va-invalidation",
+   "scale-doc-truoc"
+  ],
+  "stripe-2024-migrate-document-db-khong-downtime": [
+   "sharding-va-tach-database",
+   "migration-khong-downtime"
+  ],
+  "slack-2023-kien-truc-cell": [
+   "do-tin-cay-va-multi-region",
+   "xu-ly-su-co-va-on-call"
+  ],
+  "airbnb-2015-tach-database-chinh": [
+   "sharding-va-tach-database",
+   "migration-khong-downtime"
+  ],
+  "discord-2023-su-co-xac-thuc": [
+   "su-co-va-postmortem",
+   "hot-partition-va-thundering-herd",
+   "tu-dong-hoa-van-hanh"
+  ],
+  "dropbox-2018-cross-shard-transactions": [
+   "giao-dich-phan-tan",
+   "sharding-va-tach-database",
+   "kiem-thu-do-tin-cay"
+  ],
+  "dropbox-2021-atlas-python-monolith": [
+   "monolith-va-microservices",
+   "nen-tang-noi-bo-cho-service",
+   "deploy-va-release-an-toan"
   ]
  },
  "url_slug": {
@@ -3646,7 +3716,23 @@
   "https://engineering.mercari.com/en/blog/entry/20251028-the-ai-lied-to-me-and-thats-when-i-learned-how-to-use-it/": "mercari-2025-migrate-don-hang-voi-claude-code",
   "https://engineering.mercari.com/en/blog/entry/20251030-taming-agents-in-the-mercari-web-monorepo/": "mercari-2025-agent-trong-web-monorepo",
   "https://engineering.mercari.com/en/blog/entry/20251120-behind-the-global-launch-decoding-the-android-engineering-strategy-for-our-new-app/": "mercari-2025-chien-luoc-android-global",
-  "https://engineering.mercari.com/en/blog/entry/20251120-data-fetching-strategy-for-mercari-global-marketplace-web-app/": "mercari-2025-data-fetching-web"
+  "https://engineering.mercari.com/en/blog/entry/20251120-data-fetching-strategy-for-mercari-global-marketplace-web-app/": "mercari-2025-data-fetching-web",
+  "https://medium.com/airbnb-engineering/how-we-partitioned-airbnb-s-main-database-in-two-weeks-55f7e006ff21": "airbnb-2015-tach-database-chinh",
+  "https://medium.com/airbnb-engineering/dynein-building-a-distributed-delayed-job-queueing-system-93ab10f05f99": "airbnb-2019-dynein-delayed-job-queue",
+  "https://discord.com/blog/authentication-outage": "discord-2023-su-co-xac-thuc",
+  "https://dropbox.tech/infrastructure/cross-shard-transactions-at-10-million-requests-per-second": "dropbox-2018-cross-shard-transactions",
+  "https://dropbox.tech/infrastructure/how-we-migrated-dropbox-from-nginx-to-envoy": "dropbox-2020-nginx-sang-envoy",
+  "https://dropbox.tech/infrastructure/meet-chrono-our-scalable-consistent-metadata-caching-solution": "dropbox-2024-chrono-metadata-cache",
+  "https://dropbox.tech/infrastructure/atlas--our-journey-from-a-python-monolith-to-a-managed-platform": "dropbox-2021-atlas-python-monolith",
+  "https://jepsen.io/analyses/postgresql-12.3": "jepsen-2020-postgresql-12-3",
+  "https://netflixtechblog.com/timestone-netflixs-high-throughput-low-latency-priority-queueing-system-with-built-in-support-1abf249ba95f": "netflix-2022-timestone-priority-queue",
+  "https://slack.engineering/flannel-an-application-level-edge-cache-to-make-slack-scale/": "slack-2017-flannel-edge-cache",
+  "https://slack.engineering/scaling-slacks-job-queue/": "slack-2017-scale-job-queue",
+  "https://slack.engineering/slacks-outage-on-january-4th-2021/": "slack-2021-su-co-4-1-2021",
+  "https://slack.engineering/executing-cron-scripts-reliably-at-scale/": "slack-2023-cron-tin-cay",
+  "https://slack.engineering/slacks-migration-to-a-cellular-architecture/": "slack-2023-kien-truc-cell",
+  "https://stripe.dev/blog/how-stripes-document-databases-supported-99.999-uptime-with-zero-downtime-data-migrations": "stripe-2024-migrate-document-db-khong-downtime",
+  "https://stripe.com/blog/rate-limiters": "stripe-2017-rate-limiters"
  },
  "skipped": {
   "https://engineering.zalando.com/posts/2016/07/scaling-our-tech-organization-and-architecture.html": "chỉ là link video talk, không có nội dung",

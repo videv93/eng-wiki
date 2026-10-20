@@ -1637,6 +1637,36 @@ for k, add, story in [
 ]:
     name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
 
+# Đợt 45 (2026-10-20): bài kinh điển ngoài Roadmap (sheet "Tất cả bài"): tách DB, hàng đợi job, 2PC, cache nhất quán, cell, rate limit, sự cố
+C.update({
+"jepsen": ("Jepsen", """Jepsen là dự án kiểm thử độc lập về tính an toàn của database và hệ phân tán, không phải một công ty kể về hệ của mình; nguồn duy nhất trong wiki (6/2020) áp công cụ Elle lên PostgreSQL một node và tìm ra chế độ "serializable" không serializable vì một bug có từ 2011, điều mà bộ test chọn tay lâu năm bỏ sót [[jepsen-2020-postgresql-12-3]].""",
+ [(2020, "3. Quy mô lớn", "PostgreSQL 12.3: repeatable read là snapshot isolation; serializable có G2-item do bug phát hiện xung đột (có từ 2011), vá trong bản phụ 8/2020.", "jepsen-2020-postgresql-12-3")]),
+})
+for k, add, story in [
+ ("airbnb", [(2015, "2. Tăng trưởng", "Tách hộp thư tin nhắn khỏi DB MySQL chính bằng promote read replica của RDS: hai tuần, dưới 7,5 phút downtime, ghi trên DB chính giảm 33% (bài 10/2015).", "airbnb-2015-tach-database-chinh"),
+             (2019, "3. Quy mô lớn", "Dynein: thay Resque trên một Redis bằng SQS mỗi service một queue + scheduler DynamoDB tự viết (thay Quartz/MySQL), 1.000 QPS với dưới 1/3 chi phí.", "airbnb-2019-dynein-delayed-job-queue")],
+  " Từ monolith Rails, DB chính được tách dọc theo chức năng bằng chính replication của MySQL (2015) [[airbnb-2015-tach-database-chinh]], và hàng đợi job trung tâm trên một Redis được thay bằng hàng đợi riêng cho từng service khi chuyển sang SOA [[airbnb-2019-dynein-delayed-job-queue]]."),
+ ("discord", [(2023, "3. Quy mô lớn", "Sự cố xác thực 6/11/2023: nâng OS cụm Scylla theo zone + disk suy giảm + cache nguội + retry storm, khoảng 50 phút; nhân đôi cụm, đưa nâng cấp vào control plane.", "discord-2023-su-co-xac-thuc")],
+  " Cũng năm 2023, một cụm Scylla nhỏ cho xác thực sập khi thao tác nâng cấp theo zone gặp disk suy giảm ở zone khác, cho thấy cụm nhỏ mà tối quan trọng cần vận hành khác cụm lớn [[discord-2023-su-co-xac-thuc]]."),
+ ("dropbox", [(2018, "3. Quy mô lớn", "Edgestore: transaction chéo shard bằng 2PC có transaction record ngoài, staging copy-on-write; kiểm bằng harness đồ thị thứ tự và chạy bóng trên production.", "dropbox-2018-cross-shard-transactions"),
+              (2020, "4. Điều chỉnh", "Edge proxy Nginx → Envoy: control plane xDS, cấu hình protobuf, giải phóng tới 60% server; chuyển dần bằng DNS.", "dropbox-2020-nginx-sang-envoy"),
+              (2020, "4. Điều chỉnh", "Atlas: monolith Python Metaserver thành nền tảng managed, mỗi Atlasservlet một cluster có canary/autoscale tự động; hơn 25% traffic năm 2021 (bài 3/2021).", "dropbox-2021-atlas-python-monolith"),
+              (2024, "3. Quy mô lớn", "Chrono: cache metadata nhất quán (read-after-write) dựa trên timestamp lần thử ghi, đọc linearizable từ follower; kiểm bằng TLA+.", "dropbox-2024-chrono-metadata-cache")],
+  " Ở tầng metadata, Edgestore thêm transaction chéo shard bằng 2PC (2018) [[dropbox-2018-cross-shard-transactions]] rồi cache nhất quán Chrono (2024) [[dropbox-2024-chrono-metadata-cache]]; ở tầng ứng dụng, monolith Python không bị tách thành service tự vận hành mà thành nền tảng managed Atlas [[dropbox-2021-atlas-python-monolith]], chạy trên edge đã chuyển sang Envoy [[dropbox-2020-nginx-sang-envoy]]."),
+ ("netflix", [(2018, "3. Quy mô lớn", "Timestone: hàng đợi ưu tiên linearizable trên Redis bền, exclusive queue cho việc không song song; 30.000 dequeue/giây năm 2022 (bài 9/2022).", "netflix-2022-timestone-priority-queue")],
+  " Với nền tảng encode Cosmos (thiết kế từ 2018), Netflix tự xây hàng đợi ưu tiên Timestone vì cần đảm bảo một việc một worker và khoá theo project ngay trong hàng đợi [[netflix-2022-timestone-priority-queue]]."),
+ ("slack", [(2016, "2. Tăng trưởng", "Sự cố Redis đầy bộ nhớ làm kẹt job queue → đặt Kafka (Kafkagate, JQRelay) trước Redis, ghi kép và chạy bóng; 1,4 tỉ job/ngày (bài 2017).", "slack-2017-scale-job-queue"),
+            (2017, "2. Tăng trưởng", "Flannel: cache ứng dụng ở edge, tải lười thay snapshot rtm.start; payload khởi động giảm tới 44 lần, 4 triệu kết nối đồng thời.", "slack-2017-flannel-edge-cache"),
+            (2021, "3. Quy mô lớn", "Sự cố 4/1/2021: Transit Gateway quá tải sau kỳ nghỉ, autoscale và provision-service làm tệ thêm, dashboard phụ thuộc TGW.", "slack-2021-su-co-4-1-2021"),
+            (2021, "3. Quy mô lớn", "Kiến trúc cell: sau gray failure một AZ (6/2021), silo service theo AZ và rút traffic khỏi AZ bằng trọng số Envoy trong vài giây (bài 2023).", "slack-2023-kien-truc-cell"),
+            (2023, "3. Quy mô lớn", "Cron một máy → Scheduled Job Conductor (một leader trên Kubernetes) + Job Queue + bảng Vitess chống chạy chồng.", "slack-2023-cron-tin-cay")],
+  " Các bài từ 2017 tới 2023 kể phần hạ tầng quanh lõi đó: Kafka đặt trước hàng đợi Redis sau một sự cố cạn bộ nhớ [[slack-2017-scale-job-queue]], cache ở edge thay snapshot khởi động cho team lớn [[slack-2017-flannel-edge-cache]], sự cố đầu năm 2021 do Transit Gateway [[slack-2021-su-co-4-1-2021]], và kiến trúc cell cho phép rút cả một AZ [[slack-2023-kien-truc-cell]]."),
+ ("stripe", [(2017, "2. Tăng trưởng", "Bốn lớp: rate limit theo request và theo đồng thời, load shedder giữ fleet cho request quan trọng và theo mức bận worker; fail open, dark launch.", "stripe-2017-rate-limiters"),
+             (2023, "3. Quy mô lớn", "DocDB trên MongoDB: Data Movement Platform migrate chunk không downtime (chuyển traffic dưới 2 giây), bin-pack 1,5 PB, giảm khoảng 3/4 số shard (bài 2024).", "stripe-2024-migrate-document-db-khong-downtime")],
+  " Về tầng dữ liệu và bảo vệ API: bốn lớp rate limit và load shedding từ 2017 [[stripe-2017-rate-limiters]], và nền tảng di chuyển dữ liệu của DocDB biến tách, gộp, nâng cấp shard thành thao tác thường ngày [[stripe-2024-migrate-document-db-khong-downtime]]."),
+]:
+    name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
+
 for slug, (name, story, rows) in C.items():
     p = W / "companies" / f"{slug}.md"
     srcs = sorted({r[3] for r in rows}); assert all(s in src for s in srcs), slug

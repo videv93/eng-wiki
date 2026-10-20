@@ -2,12 +2,12 @@
 type: "company"
 name: "Slack"
 years: "2016–2026"
-sources: 10
+sources: 15
 ---
 # Slack
 
 ## Mạch tiến hoá
-Slack bắt đầu bằng LAMP và giữ PHP vì *môi trường* của nó (mỗi request trạng thái sạch, vòng lặp sửa–tải lại). Họ cải tiến dần bằng HHVM và Hack thay vì viết lại [[slack-2016-php]]. Tầng dữ liệu đi từ MySQL active-active shard theo workspace sang Vitess. Lý do: khoá shard theo workspace vỡ vì khách doanh nghiệp lớn, Slack Connect và hot spot. Họ chọn giữ MySQL thay vì sang NoSQL/NewSQL [[slack-2020-vitess]]. Theo Slack, công ty bảo thủ với công nghệ mới ở phần sống còn. Một ví dụ nhỏ hơn cùng mạch: JSON blob tuỳ chọn workspace phình lên 55 KB+ được tách sang bảng EAV bằng ghi kép, đọc kép so sánh, bật dần [[slack-2018-workspace-preferences-eav]]. Ở tầng hạ tầng, năm 2023 Slack chuyển khoảng 60.000 instance EC2 sang IMDSv2 bằng module Terraform chung, danh sách ngoại lệ co dần, chặn ở tầng tổ chức và tự khắc phục [[slack-2023-migrate-imdsv2]]. Ở data platform, lối tắt SSH vào master EMR từ khoảng 2017 lan tới hơn 700 job; năm 2024 Slack chuyển hết sang nộp job qua REST, mở đường cho Spark on Kubernetes [[slack-2026-emr-ssh-sang-rest]]. Năm 2026, khi xây lại thông báo, họ đổi nghĩa preference của hàng triệu user bằng trường mới và diễn giải lúc đọc để giữ đường rollback [[slack-2026-xay-lai-notifications]]. Ở tầng EC2, chuỗi ba bài kể đường đi từ một stack Chef cập nhật mọi nơi cùng lúc, qua shard và phiên bản hoá cookbook [[slack-2024-chef-infrastructure]], tách prod theo AZ với canary và release train [[slack-2025-chef-an-toan]], tới nền tảng EC2 bất biến Shipyard [[slack-2026-shipyard-ec2]]. Ở data platform, một dự án một năm (bài 2024) chuyển hơn 60 cụm EMR sang Spark 3 bằng cách chạy hai thế hệ song song trên cùng Hive Metastore và so khớp chính xác dữ liệu billing [[slack-2024-nang-cap-spark-3-emr-6]].
+Slack bắt đầu bằng LAMP và giữ PHP vì *môi trường* của nó (mỗi request trạng thái sạch, vòng lặp sửa–tải lại). Họ cải tiến dần bằng HHVM và Hack thay vì viết lại [[slack-2016-php]]. Tầng dữ liệu đi từ MySQL active-active shard theo workspace sang Vitess. Lý do: khoá shard theo workspace vỡ vì khách doanh nghiệp lớn, Slack Connect và hot spot. Họ chọn giữ MySQL thay vì sang NoSQL/NewSQL [[slack-2020-vitess]]. Theo Slack, công ty bảo thủ với công nghệ mới ở phần sống còn. Một ví dụ nhỏ hơn cùng mạch: JSON blob tuỳ chọn workspace phình lên 55 KB+ được tách sang bảng EAV bằng ghi kép, đọc kép so sánh, bật dần [[slack-2018-workspace-preferences-eav]]. Ở tầng hạ tầng, năm 2023 Slack chuyển khoảng 60.000 instance EC2 sang IMDSv2 bằng module Terraform chung, danh sách ngoại lệ co dần, chặn ở tầng tổ chức và tự khắc phục [[slack-2023-migrate-imdsv2]]. Ở data platform, lối tắt SSH vào master EMR từ khoảng 2017 lan tới hơn 700 job; năm 2024 Slack chuyển hết sang nộp job qua REST, mở đường cho Spark on Kubernetes [[slack-2026-emr-ssh-sang-rest]]. Năm 2026, khi xây lại thông báo, họ đổi nghĩa preference của hàng triệu user bằng trường mới và diễn giải lúc đọc để giữ đường rollback [[slack-2026-xay-lai-notifications]]. Ở tầng EC2, chuỗi ba bài kể đường đi từ một stack Chef cập nhật mọi nơi cùng lúc, qua shard và phiên bản hoá cookbook [[slack-2024-chef-infrastructure]], tách prod theo AZ với canary và release train [[slack-2025-chef-an-toan]], tới nền tảng EC2 bất biến Shipyard [[slack-2026-shipyard-ec2]]. Ở data platform, một dự án một năm (bài 2024) chuyển hơn 60 cụm EMR sang Spark 3 bằng cách chạy hai thế hệ song song trên cùng Hive Metastore và so khớp chính xác dữ liệu billing [[slack-2024-nang-cap-spark-3-emr-6]]. Các bài từ 2017 tới 2023 kể phần hạ tầng quanh lõi đó: Kafka đặt trước hàng đợi Redis sau một sự cố cạn bộ nhớ [[slack-2017-scale-job-queue]], cache ở edge thay snapshot khởi động cho team lớn [[slack-2017-flannel-edge-cache]], sự cố đầu năm 2021 do Transit Gateway [[slack-2021-su-co-4-1-2021]], và kiến trúc cell cho phép rút cả một AZ [[slack-2023-kien-truc-cell]].
 
 ## Timeline
 Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
@@ -16,10 +16,15 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 |---|---|---|---|
 | (đầu, năm không nêu) | 1. Khởi đầu | LAMP; MySQL shard theo workspace, mỗi shard 2 host active-active ở 2 data center. | [[slack-2020-vitess]] |
 | 2016 | 2. Tăng trưởng | Web chuyển sang HHVM (latency giảm), bắt đầu chuyển sang Hack (gradual typing). | [[slack-2016-php]] |
+| 2016 | 2. Tăng trưởng | Sự cố Redis đầy bộ nhớ làm kẹt job queue → đặt Kafka (Kafkagate, JQRelay) trước Redis, ghi kép và chạy bóng; 1,4 tỉ job/ngày (bài 2017). | [[slack-2017-scale-job-queue]] |
 | 2017 | 3. Quy mô lớn | Bắt đầu chuyển sang Vitess, prototype trên một tính năng nhỏ (RSS) với ghi kép + đọc kép có diff. | [[slack-2020-vitess]] |
+| 2017 | 2. Tăng trưởng | Flannel: cache ứng dụng ở edge, tải lười thay snapshot rtm.start; payload khởi động giảm tới 44 lần, 4 triệu kết nối đồng thời. | [[slack-2017-flannel-edge-cache]] |
 | 2018 | 3. Quy mô lớn | Tuỳ chọn workspace từ JSON blob (55 KB+) sang bảng EAV trên Vitess: ghi kép, backfill, dark/light mode. | [[slack-2018-workspace-preferences-eav]] |
 | 2020 | 3. Quy mô lớn | Vitess phục vụ 99% traffic MySQL, đỉnh 2,3M QPS, p99 11ms; COVID tăng 50% query/tuần thì tách keyspace ngay. | [[slack-2020-vitess]] |
+| 2021 | 3. Quy mô lớn | Sự cố 4/1/2021: Transit Gateway quá tải sau kỳ nghỉ, autoscale và provision-service làm tệ thêm, dashboard phụ thuộc TGW. | [[slack-2021-su-co-4-1-2021]] |
+| 2021 | 3. Quy mô lớn | Kiến trúc cell: sau gray failure một AZ (6/2021), silo service theo AZ và rút traffic khỏi AZ bằng trọng số Envoy trong vài giây (bài 2023). | [[slack-2023-kien-truc-cell]] |
 | 2023 | 3. Quy mô lớn | Chuyển khoảng 60.000 EC2 sang IMDSv2: đo theo instance, module Terraform chung với danh sách ngoại lệ, SCP, EventBridge và tự khắc phục. | [[slack-2023-migrate-imdsv2]] |
+| 2023 | 3. Quy mô lớn | Cron một máy → Scheduled Job Conductor (một leader trên Kubernetes) + Job Queue + bảng Vitess chống chạy chồng. | [[slack-2023-cron-tin-cay]] |
 | 2017→2024 | 4. Điều chỉnh | Bỏ SSH khỏi hơn 700 job Airflow trên EMR (8 region, 3 quý): nộp job qua gateway Quarry → YARN, lệnh shell qua YARN Distributed Shell. | [[slack-2026-emr-ssh-sang-rest]] |
 | 2024 | 3. Quy mô lớn | Chef cho hàng chục nghìn EC2: một stack → nhiều stack, Chef Librarian phiên bản hoá cookbook, promote có công tắc chặn. | [[slack-2024-chef-infrastructure]] |
 | 2024 | 4. Điều chỉnh | Migrate hơn 60 cụm EMR từ Spark 2/Hive 2 sang Spark 3/EMR 6 trong một năm: catalog chung, cờ định tuyến, so khớp dữ liệu chính xác; task nhanh hơn 30–60%. | [[slack-2024-nang-cap-spark-3-emr-6]] |
@@ -32,10 +37,17 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[cache-va-invalidation]]
 - [[chon-database-theo-workload]]
 - [[deploy-va-release-an-toan]]
+- [[do-tin-cay-va-multi-region]]
 - [[doi-ngon-ngu-va-runtime]]
+- [[event-driven-va-message-queue]]
 - [[hot-partition-va-thundering-herd]]
+- [[load-shedding-va-backpressure]]
 - [[migration-khong-downtime]]
 - [[nen-tang-noi-bo-cho-service]]
+- [[observability-va-monitoring]]
 - [[pipeline-du-lieu-va-analytics]]
+- [[realtime-va-fan-out]]
 - [[sharding-va-tach-database]]
+- [[su-co-va-postmortem]]
 - [[tu-dong-hoa-van-hanh]]
+- [[xu-ly-su-co-va-on-call]]
