@@ -2550,6 +2550,54 @@
   ],
   "riotgames-2016-test-pipeline-league-client": [
    "ci-va-build-quy-mo-lon"
+  ],
+  "go-2025-testing-synctest": [
+   "kiem-thu-do-tin-cay"
+  ],
+  "booking-2017-troubleshooting-dlb": [
+   "su-co-va-postmortem",
+   "observability-va-monitoring"
+  ],
+  "capitalone-2020-terraform-poka-yoke": [
+   "nen-tang-noi-bo-cho-service"
+  ],
+  "soundcloud-2021-on-call-lanh-manh": [
+   "xu-ly-su-co-va-on-call"
+  ],
+  "mozilla-2018-firefox-sync-private-by-design": [
+   "xac-thuc-va-phan-quyen",
+   "bao-mat-ha-tang-va-secret"
+  ],
+  "discord-2025-app-mobile-nhanh-hon": [
+   "kien-truc-frontend"
+  ],
+  "github-2020-javascript-sdk-48k-dong": [
+   "kien-truc-frontend"
+  ],
+  "bumble-2019-test-cho-hang-tram-phien-ban-client": [
+   "kiem-thu-do-tin-cay",
+   "ci-va-build-quy-mo-lon"
+  ],
+  "zerodha-2020-monitoring-prometheus": [
+   "observability-va-monitoring"
+  ],
+  "zerodha-2022-native-react-native-flutter": [
+   "kien-truc-frontend",
+   "doi-ngon-ngu-va-runtime"
+  ],
+  "doximity-2026-newsfeed-ios-sang-swiftui": [
+   "kien-truc-frontend",
+   "migration-khong-downtime"
+  ],
+  "gitlab-2020-status-page": [
+   "xu-ly-su-co-va-on-call"
+  ],
+  "figma-2020-strict-null-checks": [
+   "quan-ly-fleet-va-migrate-code"
+  ],
+  "etsy-2017-giam-kich-thuoc-anh": [
+   "chi-phi-ha-tang",
+   "kien-truc-frontend"
   ]
  },
  "url_slug": {
@@ -3111,7 +3159,21 @@
   "https://engineeringblog.yelp.com/2026/04/keeping-server-driven-ui-consistent-across-platforms.html": "yelp-2026-server-driven-ui-nhat-quan",
   "https://dropbox.tech/security/changing-how-we-identify-malicious-urls-in-shared-documents": "dropbox-2023-vendor-kiem-link-doc",
   "https://github.blog/engineering/engineering-principles/githubs-engineering-fundamentals-program-how-we-deliver-on-availability-security-and-accessibility/": "github-2024-engineering-fundamentals",
-  "https://building.nubank.com.br/engineering-operational-excellence-case-continuous-improvement/": "nubank-2023-operational-excellence"
+  "https://building.nubank.com.br/engineering-operational-excellence-case-continuous-improvement/": "nubank-2023-operational-excellence",
+  "https://hacks.mozilla.org/2018/11/firefox-sync-privacy/": "mozilla-2018-firefox-sync-private-by-design",
+  "https://github.blog/engineering/architecture-optimization/from-48k-lines-of-code-to-10-the-story-of-githubs-javascript-sdk/": "github-2020-javascript-sdk-48k-dong",
+  "https://www.figma.com/blog/inside-figma-a-case-study-on-strict-null-checks/": "figma-2020-strict-null-checks",
+  "https://discord.com/blog/supercharging-discord-mobile-our-journey-to-a-faster-app": "discord-2025-app-mobile-nhanh-hon",
+  "https://technology.doximity.com/articles/migrating-doximity-s-ios-newsfeed-to-swiftui-without-disrupting-users-or-development": "doximity-2026-newsfeed-ios-sang-swiftui",
+  "https://zerodha.tech/blog/from-native-to-react-native-to-flutter/": "zerodha-2022-native-react-native-flutter",
+  "https://medium.com/booking-com-infrastructure/troubleshooting-a-journey-into-the-unknown-e31b524fa86": "booking-2017-troubleshooting-dlb",
+  "https://developers.soundcloud.com/blog/building-a-healthy-on-call-culture": "soundcloud-2021-on-call-lanh-manh",
+  "https://about.gitlab.com/blog/how-we-built-status-page-mvc/": "gitlab-2020-status-page",
+  "https://codeascraft.com/2017/05/30/reducing-image-file-size-at-etsy/": "etsy-2017-giam-kich-thuoc-anh",
+  "https://go.dev/blog/synctest": "go-2025-testing-synctest",
+  "https://medium.com/capital-one-tech/terraform-poka-yokes-writing-effective-scalable-dynamic-and-error-resistant-terraform-dcbd6a0ada6a": "capitalone-2020-terraform-poka-yoke",
+  "https://zerodha.tech/blog/infra-monitoring-at-zerodha/": "zerodha-2020-monitoring-prometheus",
+  "https://medium.com/bumble-tech/a-monolithic-architecture-for-our-clients-hundreds-of-versions-how-we-write-and-support-tests-php-e8fe0b79c0bc": "bumble-2019-test-cho-hang-tram-phien-ban-client"
  },
  "skipped": {
   "https://engineering.zalando.com/posts/2016/07/scaling-our-tech-organization-and-architecture.html": "chỉ là link video talk, không có nội dung",
@@ -3184,6 +3246,14 @@
   "https://dagger.io/blog/agent-container-use": "thông báo công cụ Container Use (nhà cung cấp), không có số liệu vận hành; cơ chế worktree/container riêng đã có ở coinbase-2026-mux-concurrency",
   "https://neon.com/blog/docker-compose-neon-branches-testing": "bài hướng dẫn/quảng bá so sánh Docker Compose với Neon branch, không có hệ thống thật",
   "https://vitess.io/blog/2020-01-14-vitess-graduation-retrospective/": "bài cộng đồng về tốt nghiệp CNCF, số liệu GitHub, không có thay đổi kỹ thuật",
-  "https://www.inngest.com/blog/have-lots-of-saas-integrations-you-dont-need-lots-of-reliability-models": "bài hướng dẫn của nhà cung cấp (concurrency theo tenant), không kể hệ thống thật nào"
+  "https://www.inngest.com/blog/have-lots-of-saas-integrations-you-dont-need-lots-of-reliability-models": "bài hướng dẫn của nhà cung cấp (concurrency theo tenant), không kể hệ thống thật nào",
+  "https://github.blog/2023-09-21-the-github-security-labs-journey-to-disclosing-500-cves-in-open-source-projects/": "điểm lại các CVE nổi bật của Security Lab, không kể hệ thống thay đổi",
+  "https://www.redpanda.com/blog/oxla-fixing-a-2-year-old-bug-a-journey-with-debugging-ssl-handshake": "gỡ một bug TLS của pgbouncer (thiếu danh sách CA), không có thay đổi hệ thống",
+  "https://tech.trivago.com/post/2025-01-27-frontend-at-trivago-behind-the-scenes": "phỏng vấn về cấu trúc team frontend, chi tiết kỹ thuật mỏng",
+  "https://www.algolia.com/blog/engineering/reducing-infrastructure-cost/": "mẹo giảm chi phí cloud chung chung, bảng giá máy",
+  "https://www.algolia.com/blog/a-journey-into-sre/": "trải nghiệm cá nhân về văn hoá team SRE, ít chi tiết hệ thống",
+  "https://about.gitlab.com/blog/2020/11/09/lessons-in-iteration-from-new-infrastructure-team/": "bài học quy trình (MVC) của team mới, không có chi tiết hệ thống",
+  "https://medium.com/walmartlabs/cost-orchestration-at-walmart-f34918af67c4": "quá mỏng: mô tả chung luồng dữ liệu giá, một dòng số liệu",
+  "https://hacks.mozilla.org/2022/08/merging-two-github-repositories-without-losing-commit-history/": "hướng dẫn lệnh git gộp repo"
  }
 }

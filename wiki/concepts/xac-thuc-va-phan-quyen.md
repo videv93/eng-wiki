@@ -1,7 +1,7 @@
 ---
 type: concept
 name: Xác thực và phân quyền (authn/authz)
-sources: [soundcloud-2021-value-added-services, soundcloud-2021-domain-gateway, linkedin-2019-authorization-quy-mo, airbnb-2021-himeji-authorization, netflix-2021-edge-authentication-passport, figma-2024-permissions-dsl, flyio-2024-macaroons, clickhouse-2023-internal-data-warehouse, uber-2023-abac-charter, kubernetes-2024-cozystack-api-server, cloudflare-2025-outage-dashboard-api, canva-2026-session-revocations, coinbase-2026-temporal-cloud, twitter-2021-security-keys, segment-2018-iam-100-tai-khoan-aws, postman-2019-audit-aws-iam, coinbase-2026-control-center-van-hanh-noi-bo, expedia-2018-api-gateway-authn-authz, anthropic-2026-claude-code-auto-mode]
+sources: [soundcloud-2021-value-added-services, soundcloud-2021-domain-gateway, linkedin-2019-authorization-quy-mo, airbnb-2021-himeji-authorization, netflix-2021-edge-authentication-passport, figma-2024-permissions-dsl, flyio-2024-macaroons, clickhouse-2023-internal-data-warehouse, uber-2023-abac-charter, kubernetes-2024-cozystack-api-server, cloudflare-2025-outage-dashboard-api, canva-2026-session-revocations, coinbase-2026-temporal-cloud, twitter-2021-security-keys, segment-2018-iam-100-tai-khoan-aws, postman-2019-audit-aws-iam, coinbase-2026-control-center-van-hanh-noi-bo, expedia-2018-api-gateway-authn-authz, anthropic-2026-claude-code-auto-mode, mozilla-2018-firefox-sync-private-by-design]
 ---
 # Xác thực và phân quyền (authn/authz)
 
@@ -13,6 +13,7 @@ sources: [soundcloud-2021-value-added-services, soundcloud-2021-domain-gateway, 
 Trang này nói về **thiết kế và vận hành** hệ xác thực, phân quyền ở production: đặt quyết định ở đâu, mô hình dữ liệu quyền (ACL, RBAC, ReBAC kiểu Zanzibar, ABAC, policy), làm sao giữ nhanh và đúng. Quản lý secret, credential hạ tầng và sự cố bảo mật nằm ở [[bao-mat-ha-tang-va-secret]].
 
 ## Diễn tiến theo thời gian
+- **2014→2018 · Mozilla:** Firefox Sync: passphrase được dẫn xuất ngay trên máy thành hai giá trị không suy ra được nhau: token xác thực gửi server (server băm thêm bằng scrypt) và khoá giải mã không rời máy (PBKDF2 1.000 vòng, tách miền bằng HKDF). Tháng 4/2014 bỏ cách ghép khoá thủ công giữa thiết bị vì người mất máy là mất luôn dữ liệu; giữ danh sách thiết bị để người dùng thu hồi máy lạ. [[mozilla-2018-firefox-sync-private-by-design]]
 - **2018 · Segment:** quyền vào hàng chục tài khoản AWS theo mô hình hub-and-spoke: nhóm Okta → role theo team ở tài khoản hub → assume role sang spoke; hai module Terraform chỉ khác trust relationship; FP&A chỉ xem billing, đội trực on-call có ReadOnly và Administrator ở mọi tài khoản. [[segment-2018-iam-100-tai-khoan-aws]]
 - **2018 · Expedia:** một team chọn API Gateway (SigV4) thay vì Passport hay tự viết; khi API Gateway chưa tới được tài nguyên trong VPC thì hoãn, nhưng chốt rằng xác thực phải nằm ở một lớp đứng trước ứng dụng, không nhúng vào code, để đổi công cụ sau; NLB + VPC Link (cuối 2017) mở đường. [[expedia-2018-api-gateway-authn-authz]]
 - **2019 · LinkedIn:** ACL giữa các service (hơn 700 microservice, hàng chục triệu call/giây, hàng trăm nghìn resource). Client phân quyền nằm sẵn trong khung service, **giữ ACL trong bộ nhớ** và làm mới định kỳ từ ACL server (Espresso + Couchbase, CDC Brooklin để xoá cache). Log mọi lần check qua Kafka để audit. Quyền khẩn cấp lúc sự cố phải qua duyệt và tự hết hạn. [[linkedin-2019-authorization-quy-mo]]
@@ -60,6 +61,7 @@ Trang này nói về **thiết kế và vận hành** hệ xác thực, phân qu
 10. **Kiểm soát không được thoái lui (authz, audit, rate limit) nên là bước bắt buộc trên đường đi của request, không phải thứ handler tự nhớ;** authz kiểm theo đúng tài nguyên và thiếu ngữ cảnh là từ chối; rate limit chỉ là throttle, ranh giới bảo mật là authz. [[coinbase-2026-control-center-van-hanh-noi-bo]]
 11. **Gắn quyền với việc đang làm và để nó tự hết hạn,** thay cho danh sách quyền thường trực; thay đổi nhạy cảm tách đề xuất khỏi thực thi để có phê duyệt nhiều người và bước thực thi idempotent. [[coinbase-2026-control-center-van-hanh-noi-bo]]
 12. **Cấu trúc quyền bám cấu trúc tổ chức (team, mức quyền, chủ service) thì audit được bằng máy;** quyền không dùng trong N ngày là tín hiệu thu hồi khách quan. [[postman-2019-audit-aws-iam]] [[segment-2018-iam-100-tai-khoan-aws]]
+13. **Muốn nhà cung cấp không đọc được dữ liệu thì thiết kế đường đi của khoá trước:** một bí mật của người dùng sinh hai giá trị tách miền, thứ để xác thực lên server, thứ để giải mã ở lại máy; mặc định quyết định bao nhiêu người được bảo vệ. [[mozilla-2018-firefox-sync-private-by-design]]
 
 ## Câu hỏi mở
 - **Zanzibar hay policy engine?** Airbnb chọn ReBAC tập trung kiểu Zanzibar; Figma xét Zanzibar, OPA, Oso rồi tự viết DSL policy; Uber chọn policy + CEL. Chưa có nguồn so sánh trực tiếp hai hướng trên cùng một workload, cũng chưa có nguồn kể chi phí vận hành nhiều năm sau khi chọn.

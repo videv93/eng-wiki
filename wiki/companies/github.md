@@ -1,13 +1,13 @@
 ---
 type: "company"
 name: "GitHub"
-years: "2021–2026"
-sources: 8
+years: "2020–2026"
+sources: 9
 ---
 # GitHub
 
 ## Mạch tiến hoá
-Rails + một MySQL; sau đó tách vài tính năng, thêm replica, ProxySQL; nhưng lõi vẫn là cluster `mysql1` được scale dọc liên tục. Từ 2019 họ **tách ảo** bằng schema domain + linter rồi dời vật lý bằng Vitess hoặc write-cutover tự viết; tải mỗi host giảm một nửa [[github-2021-partitioning-mysql]]. Song song, số developer gấp đôi làm quy trình deploy qua chatops vỡ, nên họ chuyển sang deploy tự động nhiều tầng canary [[github-2021-cai-thien-deploy]]. Hai bài cho thấy hai trục scale: dữ liệu và tổ chức. Năm 2026, bản tự host GitHub Enterprise Server bỏ cụm Elasticsearch trải qua primary và replica (gây khoá khi bảo trì) để dùng Cross Cluster Replication [[github-2026-search-ha-ghes]]. Cuối 2026, GitHub bắt đầu làm lại chính hạ tầng Git (Spokes) vì tải từ agent: tách lớp bền khỏi lớp phục vụ đọc để ghi và đọc scale độc lập [[github-2026-git-cho-agent]]. Ở quy mô nhỏ hơn, năm 2023 search của GitHub Docs rời index trong bộ nhớ tiến trình sang Elasticsearch khi nhân 8 ngôn ngữ × 5 phiên bản [[github-2023-docs-search]]. Năm 2024, data residency được làm như một target deploy thêm của cùng code, chỉ merge khi mọi target thành công [[github-2024-data-residency]]. Ở khâu ship, cách gom PR thành "train" từ 2016 được thay bằng merge queue trong 2021–2023, tính năng sau đó bán cho khách [[github-2024-merge-queue]]. Năm 2024, chuẩn availability/security được áp qua scorecard đọc metadata tier và ownership nằm trong repo mỗi service [[github-2024-engineering-fundamentals]].
+Rails + một MySQL; sau đó tách vài tính năng, thêm replica, ProxySQL; nhưng lõi vẫn là cluster `mysql1` được scale dọc liên tục. Từ 2019 họ **tách ảo** bằng schema domain + linter rồi dời vật lý bằng Vitess hoặc write-cutover tự viết; tải mỗi host giảm một nửa [[github-2021-partitioning-mysql]]. Song song, số developer gấp đôi làm quy trình deploy qua chatops vỡ, nên họ chuyển sang deploy tự động nhiều tầng canary [[github-2021-cai-thien-deploy]]. Hai bài cho thấy hai trục scale: dữ liệu và tổ chức. Năm 2026, bản tự host GitHub Enterprise Server bỏ cụm Elasticsearch trải qua primary và replica (gây khoá khi bảo trì) để dùng Cross Cluster Replication [[github-2026-search-ha-ghes]]. Cuối 2026, GitHub bắt đầu làm lại chính hạ tầng Git (Spokes) vì tải từ agent: tách lớp bền khỏi lớp phục vụ đọc để ghi và đọc scale độc lập [[github-2026-git-cho-agent]]. Ở quy mô nhỏ hơn, năm 2023 search của GitHub Docs rời index trong bộ nhớ tiến trình sang Elasticsearch khi nhân 8 ngôn ngữ × 5 phiên bản [[github-2023-docs-search]]. Năm 2024, data residency được làm như một target deploy thêm của cùng code, chỉ merge khi mọi target thành công [[github-2024-data-residency]]. Ở khâu ship, cách gom PR thành "train" từ 2016 được thay bằng merge queue trong 2021–2023, tính năng sau đó bán cho khách [[github-2024-merge-queue]]. Năm 2024, chuẩn availability/security được áp qua scorecard đọc metadata tier và ownership nằm trong repo mỗi service [[github-2024-engineering-fundamentals]]. Phía client, SDK JavaScript chính thức được tách từ một package cộng đồng nguyên khối thành core + plugin, định nghĩa endpoint sinh tự động từ tài liệu API (2017–2020) [[github-2020-javascript-sdk-48k-dong]].
 
 ## Timeline
 Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
@@ -16,6 +16,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 |---|---|---|---|
 | trước 2011 ("hơn 10 năm trước") | 1. Khởi đầu | Ruby on Rails + một MySQL chứa phần lớn dữ liệu. | [[github-2021-partitioning-mysql]] |
 | 2016 | 3. Quy mô lớn | Deploy trước merge bằng "train" gom tới 15 PR, hay trật bánh, có lần chờ hơn 8 giờ (bài 2024). | [[github-2024-merge-queue]] |
+| 2017 | 4. Điều chỉnh | SDK @octokit/rest: định nghĩa endpoint sinh từ tài liệu mỗi đêm, tách core + plugin, v17 còn 10 dòng (2017–2020, bài 4/2020). | [[github-2020-javascript-sdk-48k-dong]] |
 | 2019 | 3. Quy mô lớn | `mysql1` 950K query/giây; bắt đầu schema domain, query/transaction linter. | [[github-2021-partitioning-mysql]] |
 | 2020 | 3. Quy mô lớn | Developer gấp đôi làm chatops vỡ; deploy dạng máy trạng thái: canary 2% → 20% → 100%, gate 5 phút. | [[github-2021-cai-thien-deploy]] |
 | 2021 | 3. Quy mô lớn | Dời 130 bảng bận nhất sang cluster riêng (write-cutover vài chục ms); tải mỗi host giảm 50%. | [[github-2021-partitioning-mysql]] |
@@ -34,6 +35,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[failover-va-replica]]
 - [[ha-tang-tim-kiem]]
 - [[hot-partition-va-thundering-herd]]
+- [[kien-truc-frontend]]
 - [[migration-khong-downtime]]
 - [[mo-hinh-to-chuc-sre]]
 - [[nen-tang-noi-bo-cho-service]]

@@ -1409,6 +1409,45 @@ for k, add, story in [
 ]:
     name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
 
+# Đợt 38 (2026-10-20): client/frontend, on-call, kiểm thử, observability hạ tầng lai
+C.update({
+"bumble": ("Bumble", """Bumble là tập đoàn hẹn hò sở hữu Badoo; nguồn duy nhất trong wiki (5/2019, blog bumble-tech) kể cách backend PHP nguyên khối của Badoo được test khi tính năng lên server trước mọi client hàng tháng: SoftMocks cho code cũ đi kèm quy tắc giới hạn chỗ dùng, bảng tạm trên tmpfs để test DB song song, API test chạy cả trên pre-production với test user cô lập bằng cờ cố định, và cloud chạy test chia chunk theo thời gian đo được đưa cả bộ từ khoảng 12 giờ xuống dưới 22 phút [[bumble-2019-test-cho-hang-tram-phien-ban-client]].""", [
+ (2019, "3. Quy mô lớn", "Badoo: SoftMocks, DBMocks, mutation testing, pool test user + QA API, test trên pre-production; 120.000 test từ khoảng 12 giờ xuống dưới 22 phút, chọn test theo coverage.", "bumble-2019-test-cho-hang-tram-phien-ban-client")]),
+})
+for k, old, new in [
+ ("go", "Nguồn duy nhất của dự án Go trong wiki (2023): ", "Năm 2023, "),
+]:
+    assert old in C[k][1], k
+    C[k] = (C[k][0], C[k][1].replace(old, new), C[k][2])
+for k, add, story in [
+ ("mozilla", [(2014, "3. Quy mô lớn", "Firefox Sync: token xác thực và khoá giải mã dẫn xuất từ passphrase trên máy, khoá không lên server; 4/2014 bỏ ghép khoá thủ công (bài 11/2018).", "mozilla-2018-firefox-sync-private-by-design")],
+  " Về thiết kế, Firefox Sync mã hoá dữ liệu đồng bộ mà Mozilla không giữ khoá: từ 2014, mật khẩu sinh trên máy cả token xác thực lẫn khoá giải mã, chỉ token lên server [[mozilla-2018-firefox-sync-private-by-design]]."),
+ ("github", [(2017, "4. Điều chỉnh", "SDK @octokit/rest: định nghĩa endpoint sinh từ tài liệu mỗi đêm, tách core + plugin, v17 còn 10 dòng (2017–2020, bài 4/2020).", "github-2020-javascript-sdk-48k-dong")],
+  " Phía client, SDK JavaScript chính thức được tách từ một package cộng đồng nguyên khối thành core + plugin, định nghĩa endpoint sinh tự động từ tài liệu API (2017–2020) [[github-2020-javascript-sdk-48k-dong]]."),
+ ("figma", [(2020, "3. Quy mô lớn", "Bật strictNullChecks cho khoảng 1.162 file: allowlist theo đồ thị phụ thuộc, phá vòng hơn 500 file, rồi denylist.", "figma-2020-strict-null-checks")],
+  " Năm 2020, frontend TypeScript được chuyển dần sang strict null checks theo thứ tự đồ thị phụ thuộc, phải phá một vòng phụ thuộc chiếm gần nửa codebase trước [[figma-2020-strict-null-checks]]."),
+ ("discord", [(2022, "4. Điều chỉnh", "App Android sang React Native (2022), rồi tối ưu cho power user: ảo hoá danh sách, emoji picker Android viết lại native, FastestList (bài 3/2025).", "discord-2025-app-mobile-nhanh-hon")],
+  " Ở phía client, Android chuyển sang React Native năm 2022 rồi được tối ưu theo người dùng nặng nhất trên máy yếu, có màn hình phải quay lại native [[discord-2025-app-mobile-nhanh-hon]]."),
+ ("doximity", [(2026, "4. Điều chỉnh", "Newsfeed iOS UIKit → SwiftUI tăng dần: section trước trong cell UIKit, rồi đảo cầu nối; rollout theo phần trăm người dùng (bài 9/2026).", "doximity-2026-newsfeed-ios-sang-swiftui")],
+  " Tháng 9/2026, newsfeed iOS được chuyển sang SwiftUI không có ngày chuyển nhờ feed server-driven và logic tách khỏi view [[doximity-2026-newsfeed-ios-sang-swiftui]]."),
+ ("zerodha", [(2015, "4. Điều chỉnh", "App Kite: Android native (2015) → React Native cho iOS (2017) → viết lại bằng Flutter (2018–2019), đội mobile hai người (bài 1/2022).", "zerodha-2022-native-react-native-flutter"),
+              (2020, "3. Quy mô lớn", "Giám sát hạ tầng lai (2 DC + AWS): Prometheus mỗi cụm remote write về VictoriaMetrics, Alertmanager tập trung, rule qua CI.", "zerodha-2020-monitoring-prometheus")],
+  " Cùng tinh thần ít phụ thuộc, app Kite đi từ Android native qua React Native tới Flutter để còn một codebase cho hai người bảo trì [[zerodha-2022-native-react-native-flutter]], và giám sát hạ tầng lai dùng VictoriaMetrics một binary thay vì Thanos nhiều thành phần [[zerodha-2020-monitoring-prometheus]]."),
+ ("booking", [(2017, "3. Quy mô lớn", "Load balancer mất traffic 50 giây: BFD lỡ hello vì kernel thu hồi page cache dồn dập; gốc là curl trong health check làm phình dentry cache.", "booking-2017-troubleshooting-dlb")],
+  " Năm 2017, một lần truy vết lỗi trên load balancer cho thấy chính health check (gọi curl) làm phình cache của kernel tới mức khoá mọi CPU vài giây [[booking-2017-troubleshooting-dlb]]."),
+ ("soundcloud", [(2021, "3. Quy mô lớn", "On-call tự nguyện có trả phí, rotation nhiều team 8–12 người (khoảng 3 ngày trực/tháng), bàn giao sau khoảng 4 giờ.", "soundcloud-2021-on-call-lanh-manh")],
+  " Năm 2021, cách tổ chức on-call được tổng kết: tự nguyện, trả phí, rotation nhiều team cỡ khoảng mười người [[soundcloud-2021-on-call-lanh-manh]]."),
+ ("gitlab", [(2020, "3. Quy mô lớn", "Status Page: issue sự cố → JSON tĩnh trên S3 (ngoài Google Cloud nơi GitLab.com chạy), chọn bình luận công khai.", "gitlab-2020-status-page")],
+  " Năm 2020, trang trạng thái sự cố được sinh tự động từ issue sự cố và đặt ở cloud khác để sống được khi GitLab.com sập [[gitlab-2020-status-page]]."),
+ ("go", [(2025, "3. Quy mô lớn", "testing/synctest (thử nghiệm, Go 1.24): bubble với đồng hồ giả, Wait chờ mọi goroutine bị chặn bền; test đồng thời nhanh và không flaky.", "go-2025-testing-synctest")],
+  " Năm 2025, Go 1.24 thêm thử nghiệm `testing/synctest`: goroutine trong một bubble chạy trên đồng hồ giả, để test code đồng thời vừa nhanh vừa tất định [[go-2025-testing-synctest]]."),
+ ("capitalone", [(2020, "3. Quy mô lớn", "Terraform theo Infrastructure-Application pattern cho sáu team, hơn 75 microservice: module có chủ kiến, data source, state locking.", "capitalone-2020-terraform-poka-yoke")],
+  " Cũng năm 2020, một đội DevOps/SRE hỗ trợ sáu team bằng module Terraform có chủ kiến mang sẵn mặc định an toàn [[capitalone-2020-terraform-poka-yoke]]."),
+ ("etsy", [(2017, "3. Quy mô lớn", "Chất lượng JPEG theo từng ảnh (tìm nhị phân theo SSIM lúc upload): ảnh −25–30%, đỡ chi phí CDN.", "etsy-2017-giam-kich-thuoc-anh")],
+  " Sớm hơn, năm 2017, hạ tầng ảnh bỏ chất lượng JPEG cố định để chọn theo từng ảnh, giảm 25–30% dung lượng và chi phí CDN [[etsy-2017-giam-kich-thuoc-anh]]."),
+]:
+    name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
+
 for slug, (name, story, rows) in C.items():
     p = W / "companies" / f"{slug}.md"
     srcs = sorted({r[3] for r in rows}); assert all(s in src for s in srcs), slug

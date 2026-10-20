@@ -57,11 +57,12 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - [[appian]]: Appian (2019–2019, 2 nguồn)
 - [[asos]]: ASOS (2021–2021, 2 nguồn)
 - [[atlassian]]: Atlassian (2019–2026, 6 nguồn)
-- [[booking]]: Booking.com (2014–2019, 7 nguồn)
+- [[booking]]: Booking.com (2014–2019, 8 nguồn)
 - [[buildkite]]: Buildkite (2023–2023, 1 nguồn)
+- [[bumble]]: Bumble (2019–2019, 1 nguồn)
 - [[bytedance]]: ByteDance (2022–2024, 4 nguồn)
 - [[canva]]: Canva (2024–2026, 3 nguồn)
-- [[capitalone]]: CapitalOne (2017–2021, 4 nguồn)
+- [[capitalone]]: CapitalOne (2017–2021, 5 nguồn)
 - [[clearstreet]]: Clear Street (2020–2020, 1 nguồn)
 - [[clickhouse]]: ClickHouse (2023–2026, 9 nguồn)
 - [[cloudflare]]: Cloudflare (2024–2026, 8 nguồn)
@@ -69,10 +70,10 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - [[coinbase]]: Coinbase (2018–2026, 6 nguồn)
 - [[dagger]]: Dagger (2024–2024, 1 nguồn)
 - [[deno]]: Deno (2023–2024, 4 nguồn)
-- [[discord]]: Discord (2017–2026, 7 nguồn)
+- [[discord]]: Discord (2017–2026, 8 nguồn)
 - [[disney-hotstar]]: Disney Hotstar (2018–2020, 6 nguồn)
 - [[doordash]]: DoorDash (2022–2026, 3 nguồn)
-- [[doximity]]: Doximity (2022–2026, 3 nguồn)
+- [[doximity]]: Doximity (2022–2026, 4 nguồn)
 - [[dream11]]: Dream11 (2019–2022, 5 nguồn)
 - [[dropbox]]: Dropbox (2016–2023, 8 nguồn)
 - [[duckdb]]: DuckDB Labs (2021–2026, 6 nguồn)
@@ -80,14 +81,14 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - [[elastic]]: Elastic (2026–2026, 2 nguồn)
 - [[eleme]]: Ele.me (2020–2020, 6 nguồn)
 - [[etcd]]: etcd (2017–2025, 3 nguồn)
-- [[etsy]]: Etsy (2021–2026, 3 nguồn)
+- [[etsy]]: Etsy (2017–2026, 4 nguồn)
 - [[expedia]]: Expedia (2016–2020, 4 nguồn)
 - [[fastly]]: Fastly (2026–2026, 1 nguồn)
-- [[figma]]: Figma (2017–2024, 5 nguồn)
+- [[figma]]: Figma (2017–2024, 6 nguồn)
 - [[flyio]]: Fly.io (2020–2025, 7 nguồn)
-- [[github]]: GitHub (2021–2026, 8 nguồn)
-- [[gitlab]]: GitLab (2017–2021, 8 nguồn)
-- [[go]]: Go (2023–2023, 1 nguồn)
+- [[github]]: GitHub (2020–2026, 9 nguồn)
+- [[gitlab]]: GitLab (2017–2021, 9 nguồn)
+- [[go]]: Go (2023–2025, 2 nguồn)
 - [[gocardless]]: GoCardless (2015–2020, 5 nguồn)
 - [[gojek]]: Gojek (2020–2022, 3 nguồn)
 - [[goldman-sachs]]: Goldman Sachs (2021–2023, 3 nguồn)
@@ -110,7 +111,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - [[meta]]: Meta (2013–2026, 11 nguồn)
 - [[miro]]: Miro (2020–2023, 4 nguồn)
 - [[monzo]]: Monzo (2019–2024, 9 nguồn)
-- [[mozilla]]: Mozilla (2019–2022, 3 nguồn)
+- [[mozilla]]: Mozilla (2018–2022, 4 nguồn)
 - [[neon]]: Neon (2024–2026, 5 nguồn)
 - [[netflix]]: Netflix (2011–2022, 12 nguồn)
 - [[notion]]: Notion (2021–2026, 7 nguồn)
@@ -140,7 +141,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - [[slack]]: Slack (2016–2026, 10 nguồn)
 - [[slalom]]: Slalom Build (2016–2018, 2 nguồn)
 - [[snowflake]]: Snowflake (2026–2026, 2 nguồn)
-- [[soundcloud]]: SoundCloud (2014–2021, 9 nguồn)
+- [[soundcloud]]: SoundCloud (2014–2021, 10 nguồn)
 - [[spotify]]: Spotify (2021–2026, 8 nguồn)
 - [[stack-overflow]]: Stack Overflow (2009–2026, 6 nguồn)
 - [[stripe]]: Stripe (2019–2026, 8 nguồn)
@@ -164,7 +165,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - [[yahoo]]: Yahoo (2015–2017, 3 nguồn)
 - [[yelp]]: Yelp (2020–2026, 8 nguồn)
 - [[zalando]]: Zalando (2016–2026, 9 nguồn)
-- [[zerodha]]: Zerodha (2020–2021, 3 nguồn)
+- [[zerodha]]: Zerodha (2020–2022, 5 nguồn)
 - [[zig]]: Zig Software Foundation (2024–2025, 3 nguồn)
 - [[zillow]]: Zillow (2016–2018, 2 nguồn)
 - [[zomato]]: Zomato (2016–2016, 1 nguồn)
@@ -235,11 +236,13 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2016 · [[zomato-2016-feed-redis-sang-cassandra]]: How we moved our Food Feed from Redis to Cassandra
 - 2017 · [[airbnb-2017-alerting-framework]]: Alerting Framework at Airbnb
 - 2017 · [[booking-2017-incidents-day-after]]: Incidents, fixes, and the day after
+- 2017 · [[booking-2017-troubleshooting-dlb]]: Troubleshooting: A journey into the unknown
 - 2017 · [[capitalone-2017-serverless-transactions]]: Serverless Transactions Serve Customers
 - 2017 · [[discord-2017-billions-messages]]: How Discord Stores Billions of Messages
 - 2017 · [[discord-2017-elixir-5m-users]]: How Discord Scaled Elixir to 5,000,000 Concurrent Users
 - 2017 · [[dropbox-2017-backbone-network]]: Infrastructure update: evolution of the Dropbox backbone network
 - 2017 · [[etcd-2017-trien-khai-tren-aws]]: Deployment of etcd on AWS EC2
+- 2017 · [[etsy-2017-giam-kich-thuoc-anh]]: Reducing Image File Size in the Photos Infrastructure
 - 2017 · [[figma-2017-rate-limiting]]: An alternative approach to rate limiting
 - 2017 · [[gitlab-2017-postmortem-mat-du-lieu-db]]: Postmortem of database outage of January 31
 - 2017 · [[gocardless-2017-incident-postgres]]: Incident review: API and Dashboard outage on 10 October 2017
@@ -266,6 +269,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2018 · [[linkedin-2018-search-federation]]: Search Federation Architecture at LinkedIn
 - 2018 · [[medium-2018-microservice-architecture]]: Microservice Architecture at Medium
 - 2018 · [[meta-2018-predictive-test-selection]]: Predictive test selection
+- 2018 · [[mozilla-2018-firefox-sync-private-by-design]]: Private by Design: How we built Firefox Sync
 - 2018 · [[netflix-2018-bai-hoc-cong-cu-observability]]: Lessons from Building Observability Tools at Netflix
 - 2018 · [[netflix-2018-evcache-ram-sang-ssd]]: Evolution of Application Data Caching: From RAM to SSD
 - 2018 · [[openai-2018-kubernetes-2500-node]]: Scaling Kubernetes to 2,500 nodes
@@ -289,6 +293,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2019 · [[atlassian-2019-jira-event-driven]]: Using an event-driven architecture to improve Jira Software responsiveness
 - 2019 · [[atlassian-2019-multi-region-latency-thap]]: Our not-so-magic journey scaling low latency, multi-region services on AWS
 - 2019 · [[booking-2019-reliability-va-product-team]]: How Reliability and Product Teams Collaborate at Booking.com
+- 2019 · [[bumble-2019-test-cho-hang-tram-phien-ban-client]]: A monolithic architecture for our clients' hundreds of versions: how we write and support tests
 - 2019 · [[dream11-2019-realtime-analytics-alerting]]: Building Scalable Real Time Analytics, Alerting and Anomaly Detection Architecture at Dream11
 - 2019 · [[ebay-2019-cal-logging-tap-trung]]: Centralized Application Logging at eBay (CAL Ingress)
 - 2019 · [[ebay-2019-grit-giao-dich-phan-tan]]: GRIT: a Protocol for Distributed Transactions across Microservices
@@ -335,6 +340,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2020 · [[atlassian-2020-test-infrastructure-as-code]]: Automated testing: 5 lessons from Atlassian's Kubernetes team on testing infrastructure as code
 - 2020 · [[capitalone-2020-active-active-shared-nothing]]: Active-Active Shared-Nothing Database Architecture
 - 2020 · [[capitalone-2020-chaos-engineering-enterprise]]: 3 Lessons Learned From Implementing Chaos Engineering at Enterprise
+- 2020 · [[capitalone-2020-terraform-poka-yoke]]: Terraform Poka-Yokes: Writing Effective, Scalable, Dynamic, and Error-Resistant Terraform
 - 2020 · [[clearstreet-2020-transactional-outbox]]: Designing Clear Street's First Transactional Outbox Pattern
 - 2020 · [[discord-2020-go-sang-rust]]: Why Discord is switching from Go to Rust
 - 2020 · [[ebay-2020-kafka-dr]]: Resiliency and Disaster Recovery with Kafka
@@ -346,7 +352,10 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2020 · [[eleme-2020-giao-dich-phan-6]]: 5-year Evolution of Ele.me's Transaction System - Part 6
 - 2020 · [[eleme-2020-tien-hoa-he-thong-giao-dich]]: 5-year Evolution of Ele.me's Transaction System - Part 1
 - 2020 · [[expedia-2020-hpa]]: Autoscaling in Kubernetes: Why doesn't the Horizontal Pod Autoscaler work for me?
+- 2020 · [[figma-2020-strict-null-checks]]: Inside Figma: a case study on strict null checks
 - 2020 · [[flyio-2020-logging]]: Fly Behind The Scenes: Fresh Logging
+- 2020 · [[github-2020-javascript-sdk-48k-dong]]: From 48k lines of code to 10: the story of GitHub's JavaScript SDK
+- 2020 · [[gitlab-2020-status-page]]: How we built Status Page
 - 2020 · [[gitlab-2020-toi-uu-chi-phi-ha-tang]]: How we optimized infrastructure spend at GitLab
 - 2020 · [[gocardless-2020-postgres-migration-rails]]: Fear-free PostgreSQL migrations for Rails
 - 2020 · [[gocardless-2020-su-co-vault-tls]]: Incident review: Service outage on 25 October 2020
@@ -381,6 +390,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2020 · [[wix-2020-sap-xep-ci-cd]]: Making Order in CI/CD Mess
 - 2020 · [[yelp-2020-cassandra-kubernetes-operator]]: Orchestrating Cassandra on Kubernetes with Operators
 - 2020 · [[zerodha-2020-business-dsl]]: A lesson in creating and using niche business DSLs at scale
+- 2020 · [[zerodha-2020-monitoring-prometheus]]: Infrastructure monitoring with Prometheus
 - 2021 · [[airbnb-2021-experimentation-guardrails]]: Designing Experimentation Guardrails
 - 2021 · [[airbnb-2021-himeji-authorization]]: Himeji: A Scalable Centralized System for Authorization at Airbnb
 - 2021 · [[alibaba-2021-multi-active-dr]]: The Enterprise Multi-Active Disaster Recovery System
@@ -417,6 +427,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2021 · [[riotgames-2021-runeterra-cicd]]: The Legends of Runeterra CI/CD Pipeline
 - 2021 · [[soundcloud-2021-bff]]: Service Architecture at SoundCloud — Part 1: Backends for Frontends
 - 2021 · [[soundcloud-2021-domain-gateway]]: Service Architecture at SoundCloud — Part 3: Domain Gateways
+- 2021 · [[soundcloud-2021-on-call-lanh-manh]]: Building a Healthy On-Call Culture
 - 2021 · [[soundcloud-2021-value-added-services]]: Service Architecture at SoundCloud — Part 2: Value-Added Services
 - 2021 · [[spotify-2021-kubernetes-cho-developer]]: Designing a Better Kubernetes Experience for Developers
 - 2021 · [[stackoverflow-2021-ci-cd]]: Fulfilling the promise of CI/CD
@@ -478,6 +489,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2022 · [[vitess-2022-vtorc]]: VTOrc: Vitess-native Orchestrator
 - 2022 · [[wix-2022-cache-cross-region]]: How We Built a Cross-Region Caching Library
 - 2022 · [[yelp-2022-kafka-on-paasta-phan-2]]: Kafka on PaaSTA: Running Kafka on Kubernetes at Yelp (Part 2 - Migration)
+- 2022 · [[zerodha-2022-native-react-native-flutter]]: From Native to React Native to Flutter
 - 2023 · [[achievers-2023-load-test-kubernetes-phan-1]]: Load Testing Kubernetes: Building a Framework (Part 1)
 - 2023 · [[achievers-2023-load-test-kubernetes-phan-2]]: Load Testing Kubernetes: Resolving bottlenecks and improving performance (Part 2)
 - 2023 · [[alibaba-2023-dubbo3-thay-hsf2]]: Alibaba Upgrades Dubbo3 to Fully Replace HSF2
@@ -572,10 +584,12 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2025 · [[cloudflare-2025-workers-kv-thiet-ke-lai]]: Redesigning Workers KV for increased availability and faster performance
 - 2025 · [[cockroach-2025-cspann-vector-index]]: Real-Time Indexing for Billions of Vectors: How we built fast, fresh vector indexing at scale in CockroachDB
 - 2025 · [[cockroach-2025-stress-test-resilience]]: Ideal isn't real: Stress testing CockroachDB's resilience
+- 2025 · [[discord-2025-app-mobile-nhanh-hon]]: Supercharging Discord Mobile: Our Journey to a Faster App
 - 2025 · [[doximity-2025-deploy-data-pipeline]]: A Smarter Way to Deploy Data Pipelines
 - 2025 · [[duckdb-2025-sort-lan-hai]]: Redesigning DuckDB's Sort, Again
 - 2025 · [[etcd-2025-loi-nang-cap-3-5-len-3-6]]: Follow Up - Preventing Upgrade Failures from etcd v3.5 to v3.6
 - 2025 · [[flyio-2025-litestream-revamped]]: Litestream Revamped: SQLite Replication
+- 2025 · [[go-2025-testing-synctest]]: Testing concurrent code with testing/synctest
 - 2025 · [[grab-2025-counter-service-rust]]: Counter Service: How we rewrote it in Rust
 - 2025 · [[grab-2025-data-mesh-signals-marketplace]]: Data Mesh at Grab Part I: Building trust through certification
 - 2025 · [[mercari-2025-bat-goi-tin-kubernetes]]: Capturing Network Packets in Kubernetes
@@ -642,6 +656,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2026 · [[discord-2026-voice-outage]]: You've Got (Too Much) Mail: Behind the Scenes of the 3/25/26 Voice Outage
 - 2026 · [[doordash-2026-don-feature-flag-bang-agent]]: Automating Feature-Flag Cleanup at Scale with a Multi-Agent LLM System
 - 2026 · [[doximity-2026-batch-sang-near-real-time]]: From Batch Snapshots to Near-Real-Time Data
+- 2026 · [[doximity-2026-newsfeed-ios-sang-swiftui]]: Migrating Doximity's iOS Newsfeed to SwiftUI Without Disrupting Users or Development
 - 2026 · [[duckdb-2026-ben-trong-bang-iceberg]]: What Is Inside an Iceberg Table?
 - 2026 · [[duckdb-2026-ducklake-1-0]]: DuckLake v1.0: The Lakehouse Format Built on SQL Reaches Production-Readiness
 - 2026 · [[duckdb-2026-ducklake-data-inlining]]: Data Inlining in DuckLake: Unlocking Streaming for Data Lakes
