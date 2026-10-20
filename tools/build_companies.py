@@ -1618,6 +1618,25 @@ for k, add, story in [
 ]:
     name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
 
+# Đợt 44 (2026-10-20): phần còn lại của series Mercari Global App (search, sync B2C, dịch bằng LLM, web/iOS/Android, E2E, readability, agent)
+for k, add, story in [
+ ("mercari", [(2025, "3. Quy mô lớn", "Search Global App: VAIS:C managed để ra nhanh, chuyển Elasticsearch khi traffic lớn; backend có plugin, tách trừu tượng engine; lớp tính năng dùng lại trên EaaS.", "mercari-2025-search-backend-global-app"),
+              (2025, "3. Quy mô lớn", "Đồng bộ sản phẩm B2C từ Shops: live sync qua Pub/Sub + backfill từ BigQuery, Sync Tracker chống trùng/sai thứ tự, phát hành từ một shop.", "mercari-2025-tich-hop-san-pham-b2c"),
+              (2023, "3. Quy mô lớn", "Dịch nội dung người dùng: DeepL → GPT-3.5 → GPT-4o mini → Gemini, chi phí ÷100 trong hai năm; đổi model không A/B làm tăng latency (bài 10/2025).", "mercari-2025-dich-noi-dung-nguoi-dung"),
+              (2024, "4. Điều chỉnh", "Web: dùng lại web Nhật cho Đài Loan/Hồng Kông (2024) → app mới Next.js App Router/RSC, BFF chung ConnectRPC, subdomain theo vùng (bài 10/2025).", "mercari-2025-global-web-app"),
+              (2025, "3. Quy mô lớn", "Web monorepo pnpm + Turborepo, tầng app/feature/domain/core, i18n theo module qua import context và bundler alias.", "mercari-2025-i18n-web-monorepo"),
+              (2025, "3. Quy mô lớn", "Web: Data Access Layer duy nhất gọi BFF, interceptor cho request id/auth/locale, một lời gọi mỗi màn hình (bài 11/2025).", "mercari-2025-data-fetching-web"),
+              (2025, "3. Quy mô lớn", "iOS: repo app Nhật thành monorepo nhiều sản phẩm trên Bazel (hơn 900 module), không dùng lại module tính năng.", "mercari-2025-ios-monorepo"),
+              (2025, "3. Quy mô lớn", "Android: native thay cross-platform vì dùng lại nền móng, monorepo kiểm phụ thuộc trên CI, một build toàn cầu + remote config (bài 11/2025).", "mercari-2025-chien-luoc-android-global"),
+              (2025, "3. Quy mô lớn", "Mobile release train hằng tuần: trunk-based + feature flag, nộp Apple review song song với kiểm chứng, phased release.", "mercari-2025-cap-nhat-mobile-nhanh"),
+              (2025, "3. Quy mô lớn", "E2E test bằng go test: pool server, mỗi test một logical DB trên AlloyDB Omni, coverage server, chạy trong Pod bằng go test -c.", "mercari-2025-e2e-test-bang-go-test"),
+              (2025, "3. Quy mô lớn", "Đội readability cho modular monolith: review sau, phân loại PR bằng Claude; feature flag lấy một lần ở BFF, truyền qua gRPC metadata.", "mercari-2025-readability-modular-monolith"),
+              (2025, "3. Quy mô lớn", "Migrate đơn hàng từ hệ cũ bằng Claude Code: hỏi có cấu trúc, escape hatch chống bịa; một luồng upsert idempotent cho live sync và backfill.", "mercari-2025-migrate-don-hang-voi-claude-code"),
+              (2025, "3. Quy mô lớn", "AGENTS.md làm nguồn ngữ cảnh chung cho mọi công cụ agent trong web monorepo, tài liệu tự cập nhật theo PR.", "mercari-2025-agent-trong-web-monorepo")],
+  " Phần còn lại của series cho thấy cùng một mẫu ở mọi lớp: dùng lại nền móng chứ không dùng lại tính năng. Client web, iOS, Android gộp vào repo của app Nhật thành monorepo có ranh giới module [[mercari-2025-ios-monorepo]] [[mercari-2025-chien-luoc-android-global]] [[mercari-2025-i18n-web-monorepo]], nói chuyện qua một BFF chung thay cho hơn 20 fetch mỗi trang của web Nhật [[mercari-2025-global-web-app]] [[mercari-2025-data-fetching-web]]; search chọn dịch vụ managed để ra nhanh kèm kế hoạch quay về Elasticsearch [[mercari-2025-search-backend-global-app]]; dịch bằng LLM giảm chi phí 100 lần qua bốn lần đổi model, mỗi lần một A/B test [[mercari-2025-dich-noi-dung-nguoi-dung]]. Với modular monolith, tính nhất quán giữa module được giữ bằng một đội readability đứng ngoài đường merge [[mercari-2025-readability-modular-monolith]]."),
+]:
+    name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
+
 for slug, (name, story, rows) in C.items():
     p = W / "companies" / f"{slug}.md"
     srcs = sorted({r[3] for r in rows}); assert all(s in src for s in srcs), slug

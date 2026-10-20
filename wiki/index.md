@@ -109,7 +109,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - [[medium]]: Medium (2015–2020, 5 nguồn)
 - [[memgraph]]: Memgraph (2026–2026, 3 nguồn)
 - [[memsql]]: MemSQL (SingleStore) (2012–2012, 1 nguồn)
-- [[mercari]]: Mercari (2019–2026, 12 nguồn)
+- [[mercari]]: Mercari (2019–2026, 25 nguồn)
 - [[meta]]: Meta (2013–2026, 11 nguồn)
 - [[microsoft]]: Microsoft (2021–2021, 1 nguồn)
 - [[miro]]: Miro (2020–2023, 4 nguồn)
@@ -640,12 +640,25 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2025 · [[go-2025-testing-synctest]]: Testing concurrent code with testing/synctest
 - 2025 · [[grab-2025-counter-service-rust]]: Counter Service: How we rewrote it in Rust
 - 2025 · [[grab-2025-data-mesh-signals-marketplace]]: Data Mesh at Grab Part I: Building trust through certification
+- 2025 · [[mercari-2025-agent-trong-web-monorepo]]: Taming agents in the Mercari web monorepo
 - 2025 · [[mercari-2025-bat-goi-tin-kubernetes]]: Capturing Network Packets in Kubernetes
 - 2025 · [[mercari-2025-benchmark-database-global-app]]: Benchmarking databases for Global App
+- 2025 · [[mercari-2025-cap-nhat-mobile-nhanh]]: How we deliver mobile app updates faster
+- 2025 · [[mercari-2025-chien-luoc-android-global]]: Behind the Global Launch: Decoding the Android Engineering Strategy for Our New App
+- 2025 · [[mercari-2025-data-fetching-web]]: Data fetching strategy for Mercari Global Marketplace web app
+- 2025 · [[mercari-2025-dich-noi-dung-nguoi-dung]]: The Journey of User-Generated Content Translation
+- 2025 · [[mercari-2025-e2e-test-bang-go-test]]: 開発者全員が書けるE2Eテスト ─ 普通のgo testで実現するテスト基盤 (E2E tests every developer can write, with plain go test)
 - 2025 · [[mercari-2025-global-identity-platform]]: Toward a Global Identity Platform
+- 2025 · [[mercari-2025-global-web-app]]: Building a region‑aware, SEO‑friendly global web app
 - 2025 · [[mercari-2025-ha-tang-global-app]]: グローバル展開を支える基盤の裏側 (Behind the Infrastructure Powering Global Expansion)
+- 2025 · [[mercari-2025-i18n-web-monorepo]]: Internationalization in web monorepo
+- 2025 · [[mercari-2025-ios-monorepo]]: Evolving Mercari's iOS codebase into a multi-product monorepo
+- 2025 · [[mercari-2025-migrate-don-hang-voi-claude-code]]: The AI Lied to Me — And That's When I Learned How to Use It
 - 2025 · [[mercari-2025-nen-tang-cho-global-app]]: グローバル展開にむけた基盤の再構築 (Rebuilding Foundation for Global Expansion)
 - 2025 · [[mercari-2025-order-management-global]]: Order management in Mercari Global Marketplace
+- 2025 · [[mercari-2025-readability-modular-monolith]]: モジュラモノリスの品質を支えるリーダビリティチーム ― AI時代のスケーラブルなコード管理 (Readability team for a modular monolith in the AI era)
+- 2025 · [[mercari-2025-search-backend-global-app]]: グローバルなメルカリの検索バックエンド設計と検索基盤拡充 (Search backend for the Global App and extending the search platform)
+- 2025 · [[mercari-2025-tich-hop-san-pham-b2c]]: From Local to Global: Building Seamless B2C Product Integration at Mercari
 - 2025 · [[meta-2025-drp-root-cause]]: DrP: Meta's Root Cause Analysis Platform at Scale
 - 2025 · [[meta-2025-tien-hoa-ha-tang]]: Meta's Infrastructure Evolution and the Advent of AI
 - 2025 · [[neon-2025-aws-cni-outage]]: AWS CNI lessons from a Production Outage

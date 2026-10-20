@@ -1,7 +1,7 @@
 ---
 type: concept
 name: Hạ tầng phục vụ LLM inference
-sources: [anthropic-2025-postmortem-ba-su-co, nvidia-2026-dynamo-snapshot-khoi-dong-nhanh, togetherai-2026-autoscaling-llm-inference, nvidia-2026-dynamo-shadow-engine, togetherai-2026-canary-rollout-model]
+sources: [anthropic-2025-postmortem-ba-su-co, nvidia-2026-dynamo-snapshot-khoi-dong-nhanh, togetherai-2026-autoscaling-llm-inference, nvidia-2026-dynamo-shadow-engine, togetherai-2026-canary-rollout-model, mercari-2025-dich-noi-dung-nguoi-dung]
 ---
 # Hạ tầng phục vụ LLM inference
 
@@ -14,6 +14,7 @@ Phục vụ LLM giống một dịch vụ web ở chỗ cần scale theo tải, 
 Trang này giữ phần **hạ tầng phục vụ** (scale, rollout, phục hồi, kiểm chất lượng ở production). Training, tối ưu model và kiến trúc agent nằm ngoài phạm vi; index vector cho RAG ở [[vector-search-va-index-ann]]; cluster Kubernetes cho job training lớn ở [[openai-2021-kubernetes-7500-node]] và [[nen-tang-noi-bo-cho-service]].
 
 ## Diễn tiến theo thời gian
+- **2023→2025 · Mercari (phía dùng API):** dịch listing bằng LLM của nhà cung cấp: Azure PTU (capacity trả trước, bội số 50) với tràn sang pay-as-you-go khi PTU báo rate limit, hai endpoint làm code phức tạp; chuyển Gemini trên GCP vì rate limit pay-as-you-go cao, bỏ được capacity đặt trước. Model bị cho nghỉ khoảng một năm sau khi ra; đổi sang bản vá "giống hệt" không A/B làm latency tăng vì nhiều khách cùng chuyển. Lỗi đã biết từ nút báo cáo của người dùng thành bộ eval offline. [[mercari-2025-dich-noi-dung-nguoi-dung]]
 - **2025 · Anthropic:** ba lỗi hạ tầng chồng lên nhau trên ba loại phần cứng (Trainium, GPU, TPU): định tuyến sai sang pool context 1M (một thay đổi load balancing thường lệ đẩy từ 0,8% lên 16% request ở giờ tệ nhất, định tuyến sticky làm người đã dính thì dính tiếp), cấu hình runtime TPU sinh token hiếm, lỗi approximate top-k của XLA lộ ra khi gỡ một workaround cũ. Benchmark, eval và canary đều không bắt được; khắc phục bằng eval chất lượng chạy liên tục trên production và coi phản hồi người dùng là tín hiệu giám sát. [[anthropic-2025-postmortem-ba-su-co]]
 - **2026 · NVIDIA (nhà cung cấp), 5/2026:** rút ngắn cold start bằng checkpoint/restore (CRIU + `cuda-checkpoint`) trên Kubernetes: worker dừng ở trạng thái đã nạp engine nhưng chưa kết nối control plane; bỏ KV cache khỏi checkpoint (190 GiB → 6 GiB cho model nhỏ), restore CRIU song song và bằng AIO (gpt-oss-120b 119 → 15 giây), tách weight sang GPU Memory Service để đi kênh nhanh riêng; start nhanh hơn 21 lần trong thử nghiệm. [[nvidia-2026-dynamo-snapshot-khoi-dong-nhanh]]
 - **2026 · Together AI (nhà cung cấp), 7/2026:** autoscaling theo metric của engine. Thí nghiệm trên cùng tải: chỉ policy theo `inflight_requests` scale được; policy theo TTFT p95 và theo GPU utilization không scale trong khi p95 phía client 3–5 giây. Cửa sổ scale lên ngắn, xuống dài (mặc định 5 phút) vì scale nhầm xuống phải trả cold start; khi đỉnh nhanh hơn cold start thì chỉ còn dự trữ `min_replicas`. [[togetherai-2026-autoscaling-llm-inference]]
@@ -39,10 +40,12 @@ Trang này giữ phần **hạ tầng phục vụ** (scale, rollout, phục hồ
 4. **Trong mỗi bậc rollout, capacity đi trước traffic khi lên và traffic đi trước capacity khi xuống;** gate chỉ đọc traffic của bậc hiện tại và cần đủ mẫu. [[togetherai-2026-canary-rollout-model]]
 5. **Canary trên latency và lỗi không bắt được lỗi chất lượng:** cần eval chạy liên tục trên production và kênh phản hồi của người dùng như một tín hiệu giám sát. [[anthropic-2025-postmortem-ba-su-co]] Xem [[deploy-va-release-an-toan]] quy tắc 18.
 6. **Phân loại lỗi theo phạm vi (process, node, phần cứng) rồi chọn cơ chế phục hồi cho từng loại;** cơ chế nhanh nhất thường chỉ phủ loại lỗi phổ biến nhất. [[nvidia-2026-dynamo-shadow-engine]] Xem [[failover-va-replica]].
+7. **Model qua API là phụ thuộc có hạn dùng:** nhà cung cấp cho nghỉ model theo lịch, nên migrate là việc định kỳ; mọi lần đổi model, kể cả bản vá được coi là giống hệt, phải qua cùng cổng (A/B, eval offline từ lỗi người dùng báo). Capacity đặt trước + tràn sang theo nhu cầu là bài sizing như reserved instance. [[mercari-2025-dich-noi-dung-nguoi-dung]]
 
 ## Câu hỏi mở
 - Bốn trong năm nguồn là nhà cung cấp mô tả tính năng của mình với số liệu tự đo; chưa có bài của một công ty vận hành inference ở production kể chi phí GPU, tỉ lệ dùng thật hay sự cố của autoscaling.
 - Dừng chờ người khi gate hỏng (Together AI) hay tự revert theo tín hiệu (Uber 2025, [[uber-2025-arm-multi-architecture]]): chưa có nguồn so sánh cho workload GPU, nơi rollback cũng tốn cold start.
 - KV cache đi theo khi promote shadow hay khi restore: cả hai bài NVIDIA đều nói đang làm, chưa có kết quả.
 - Eval chất lượng chạy liên tục ở production đo những gì và tốn bao nhiêu: Anthropic 2025 mới nêu hướng.
+- Phía dùng LLM qua API ở production đã có Mercari 2023–2025 (PTU + tràn, model bị cho nghỉ, latency tăng khi đổi bản vá) ([[mercari-2025-dich-noi-dung-nguoi-dung]]); phía tự host model vẫn chỉ có nhà cung cấp kể.
 - Liên hệ: [[tu-dong-hoa-van-hanh]] (autoscaling), [[deploy-va-release-an-toan]], [[failover-va-replica]], [[load-test-va-capacity]], [[chi-phi-ha-tang]], [[nen-tang-ml]] (serving cho model cổ điển; Zillow 2022 cũng thấy autoscale theo CPU báo nhầm và chuyển sang concurrency).

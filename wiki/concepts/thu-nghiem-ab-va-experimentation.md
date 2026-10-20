@@ -1,7 +1,7 @@
 ---
 type: concept
 name: Thử nghiệm A/B và nền tảng experimentation
-sources: [linkedin-2020-t-rex-experimentation, airbnb-2021-experimentation-guardrails, tinder-2019-phoenix-experimentation-phan-1, tinder-2019-phoenix-experimentation-phan-2, tinder-2020-phoenix-experimentation-phan-3, spotify-2022-experimentation-search, twitter-2022-do-tac-dong-latency-mang, wix-2015-petri-ab-testing, zalando-2026-zms-budget-split, etsy-2021-he-dau-gia-quang-cao]
+sources: [linkedin-2020-t-rex-experimentation, airbnb-2021-experimentation-guardrails, tinder-2019-phoenix-experimentation-phan-1, tinder-2019-phoenix-experimentation-phan-2, tinder-2020-phoenix-experimentation-phan-3, spotify-2022-experimentation-search, twitter-2022-do-tac-dong-latency-mang, wix-2015-petri-ab-testing, zalando-2026-zms-budget-split, etsy-2021-he-dau-gia-quang-cao, mercari-2025-dich-noi-dung-nguoi-dung, mercari-2025-readability-modular-monolith]
 ---
 # Thử nghiệm A/B và nền tảng experimentation
 
@@ -21,6 +21,8 @@ Trang này giữ phần hạ tầng và quy trình của thí nghiệm. Canary v
 - **2021 · Etsy:** A/B test hệ giá thầu quảng cáo: đánh giá offline bằng PR AUC trước, rồi online (CTR +6,19%, ROAS +7,02% theo Etsy); theo Etsy không cô lập được hoàn toàn các biến thể vì chúng dùng chung một ngân sách quảng cáo, và tiền thật buộc chỉnh rất thận trọng. [[etsy-2021-he-dau-gia-quang-cao]]
 - **2022 · Twitter:** thay đổi hạ tầng mạng (vị trí edge) không A/B theo người dùng được; dựng phản thực bằng CausalImpact từ các nước không đổi, thiết kế trước (chốt metric, chạy đủ dài), xác nhận thay đổi kỹ thuật thật sự xảy ra rồi mới đo doanh thu. [[twitter-2022-do-tac-dong-latency-mang]]
 - **2023→2025 · Zalando:** quảng cáo retail media là thị trường hai phía có ngân sách dùng chung, treatment tiêu ngân sách của control (cannibalization bias, vi phạm SUTVA); Budget Split chia mỗi chiến dịch thành sub-campaign theo tỉ lệ traffic, Orthogonal Concurrency chia thành ô trực giao khi nhiều thí nghiệm chồng nhau; từ 8 thí nghiệm tuần tự (2023) lên hơn 60 (2025); vẫn liệt kê vòng phản hồi còn nối hai biến thể (auto-bidding, model huấn luyện lại, người vận hành). [[zalando-2026-zms-budget-split]]
+- **2023→2025 · Mercari:** dịch listing bằng LLM: mỗi lần đổi model (DeepL → GPT-3.5 → GPT-4o mini → Gemini 1.5 Flash) là một A/B test trên metric kinh doanh, metric đi ngang nên chọn theo giá (chi phí ÷100 sau hai năm). Hai lần đổi model do nhà cung cấp cho nghỉ mà bỏ A/B vì gấp: latency tăng, output thêm câu thừa. [[mercari-2025-dich-noi-dung-nguoi-dung]]
+- **2025 · Mercari:** assignment của Experiment Platform trong modular monolith: client mobile/web lấy một lần rồi cache, backend mỗi request một khách nên chỉ BFF gọi, rồi truyền xuống module dưới qua gRPC metadata và `context.Context`; định nghĩa bằng Protobuf với `optional bool` để phân biệt "chưa gán" với `false` và để header không phình theo tên tham số. [[mercari-2025-readability-modular-monolith]]
 
 ## Các lựa chọn và đánh đổi
 | Lựa chọn | Được | Mất | Nguồn |

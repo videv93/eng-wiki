@@ -2923,6 +2923,57 @@
   "yelp-2019-du-doan-thoi-gian-cho": [
    "nen-tang-ml",
    "deploy-va-release-an-toan"
+  ],
+  "mercari-2025-data-fetching-web": [
+   "kien-truc-frontend",
+   "batching-va-round-trip"
+  ],
+  "mercari-2025-search-backend-global-app": [
+   "ha-tang-tim-kiem",
+   "nen-tang-noi-bo-cho-service"
+  ],
+  "mercari-2025-tich-hop-san-pham-b2c": [
+   "event-driven-va-message-queue",
+   "migration-khong-downtime"
+  ],
+  "mercari-2025-e2e-test-bang-go-test": [
+   "kiem-thu-do-tin-cay",
+   "ci-va-build-quy-mo-lon"
+  ],
+  "mercari-2025-readability-modular-monolith": [
+   "monolith-va-microservices",
+   "thu-nghiem-ab-va-experimentation",
+   "coding-agent-trong-engineering"
+  ],
+  "mercari-2025-dich-noi-dung-nguoi-dung": [
+   "ha-tang-llm-inference",
+   "chi-phi-ha-tang",
+   "thu-nghiem-ab-va-experimentation"
+  ],
+  "mercari-2025-agent-trong-web-monorepo": [
+   "coding-agent-trong-engineering"
+  ],
+  "mercari-2025-chien-luoc-android-global": [
+   "kien-truc-frontend",
+   "deploy-va-release-an-toan"
+  ],
+  "mercari-2025-i18n-web-monorepo": [
+   "kien-truc-frontend"
+  ],
+  "mercari-2025-global-web-app": [
+   "kien-truc-frontend"
+  ],
+  "mercari-2025-migrate-don-hang-voi-claude-code": [
+   "coding-agent-trong-engineering",
+   "migration-khong-downtime"
+  ],
+  "mercari-2025-cap-nhat-mobile-nhanh": [
+   "deploy-va-release-an-toan",
+   "kien-truc-frontend"
+  ],
+  "mercari-2025-ios-monorepo": [
+   "kien-truc-frontend",
+   "ci-va-build-quy-mo-lon"
   ]
  },
  "url_slug": {
@@ -3582,7 +3633,20 @@
   "https://engineering.mercari.com/blog/entry/20251007-behind-the-infrastructure-powering-global-expansion/": "mercari-2025-ha-tang-global-app",
   "https://engineering.mercari.com/en/blog/entry/20251010-order-management-in-mercari-global-marketplace/": "mercari-2025-order-management-global",
   "https://engineering.mercari.com/en/blog/entry/20251117-benchmarking-databases-for-global-app/": "mercari-2025-benchmark-database-global-app",
-  "https://engineering.mercari.com/en/blog/entry/20251014-toward-a-global-identity-platform/": "mercari-2025-global-identity-platform"
+  "https://engineering.mercari.com/en/blog/entry/20251014-toward-a-global-identity-platform/": "mercari-2025-global-identity-platform",
+  "https://engineering.mercari.com/en/blog/entry/20251009-from-local-to-global-building-seamless-b2c-product-integration-at-mercari/": "mercari-2025-tich-hop-san-pham-b2c",
+  "https://engineering.mercari.com/en/blog/entry/20251012-the-journey-of-user-generated-content-translation/": "mercari-2025-dich-noi-dung-nguoi-dung",
+  "https://engineering.mercari.com/blog/entry/20251016-50fb7b8c1a/": "mercari-2025-search-backend-global-app",
+  "https://engineering.mercari.com/blog/entry/20251016-e2e-tests/": "mercari-2025-e2e-test-bang-go-test",
+  "https://engineering.mercari.com/en/blog/entry/20251018-global-web-app/": "mercari-2025-global-web-app",
+  "https://engineering.mercari.com/blog/entry/20251021-scaling-code-quality-modular-monolith-readability-team-ai-era/": "mercari-2025-readability-modular-monolith",
+  "https://engineering.mercari.com/en/blog/entry/20251022-how-we-deliver-mobile-app-updates-faster/": "mercari-2025-cap-nhat-mobile-nhanh",
+  "https://engineering.mercari.com/en/blog/entry/20251024-evolving-mercaris-ios-codebase-into-a-multi-product-monorepo/": "mercari-2025-ios-monorepo",
+  "https://engineering.mercari.com/en/blog/entry/20251025-internationalization-in-web-monorepo/": "mercari-2025-i18n-web-monorepo",
+  "https://engineering.mercari.com/en/blog/entry/20251028-the-ai-lied-to-me-and-thats-when-i-learned-how-to-use-it/": "mercari-2025-migrate-don-hang-voi-claude-code",
+  "https://engineering.mercari.com/en/blog/entry/20251030-taming-agents-in-the-mercari-web-monorepo/": "mercari-2025-agent-trong-web-monorepo",
+  "https://engineering.mercari.com/en/blog/entry/20251120-behind-the-global-launch-decoding-the-android-engineering-strategy-for-our-new-app/": "mercari-2025-chien-luoc-android-global",
+  "https://engineering.mercari.com/en/blog/entry/20251120-data-fetching-strategy-for-mercari-global-marketplace-web-app/": "mercari-2025-data-fetching-web"
  },
  "skipped": {
   "https://engineering.zalando.com/posts/2016/07/scaling-our-tech-organization-and-architecture.html": "chỉ là link video talk, không có nội dung",
@@ -3685,6 +3749,7 @@
   "https://engineering.mercari.com/en/blog/entry/20251003-mercari-crossborder/": "Trang mục lục series Global App; đã ingest 5 bài trong series thay thế (đợt 43)",
   "https://www.pulumi.com/blog/component-state-migrations/": "Thông báo tính năng thử nghiệm của Pulumi (đợt 43)",
   "https://pytorch.org/blog/modernizing-table-batched-embeddings-with-fbtriton/": "Tối ưu kernel GPU (Triton) chi tiết, không kể hệ thống thay đổi (đợt 43)",
-  "https://eng.lyft.com/how-lyft-creates-hyper-accurate-maps-from-open-source-maps-and-real-time-data-8dcf9abdd46a": "Thuật toán phát hiện lỗi bản đồ (map-matching), không kể hệ thống thay đổi (đợt 43)"
+  "https://eng.lyft.com/how-lyft-creates-hyper-accurate-maps-from-open-source-maps-and-real-time-data-8dcf9abdd46a": "Thuật toán phát hiện lỗi bản đồ (map-matching), không kể hệ thống thay đổi (đợt 43)",
+  "https://engineering.mercari.com/blog/entry/20251013-behind-the-scenes-of-sre-supporting-the-global-web/": "Kinh nghiệm cá nhân của SRE Enabling khi vào đội mới, chủ yếu cách dùng công cụ AI; không kể hệ thống thay đổi (đợt 44, series Mercari Global App, ngoài sheet)"
  }
 }
