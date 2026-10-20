@@ -2,12 +2,12 @@
 type: "company"
 name: "Notion"
 years: "2021–2026"
-sources: 7
+sources: 8
 ---
 # Notion
 
 ## Mạch tiến hoá
-Một Postgres monolith chạy 5 năm tới khi vacuum kẹt và TXID wraparound đe doạ; năm 2021 Notion shard ở tầng ứng dụng theo workspace ID thành 480 shard logic trên 32 DB, migrate bằng audit log, chuyển trong 5 phút bảo trì [[notion-2021-shard-postgres]]. Chính khoá workspace ID và kiến trúc nhiều mạng cô lập sau đó giúp họ làm data residency EU theo region [[notion-2026-multi-region-data]]. Với job queue nền, họ dựng DLQ Explorer để xem và replay task chết mà không cần quyền S3 trực tiếp (2026) [[notion-2026-dlq-explorer]]. Cũng năm 2026, Notion kể cách giảm 60–90% chi phí Spark bằng một nền Kubernetes chung và Spot Balancer giữ tỉ lệ spot/on-demand theo từng job [[notion-2026-spark-kubernetes-chi-phi]]. Về dữ liệu và code, năm 2024 catalog được chữa ở nguồn bằng schema event viết trong TypeScript [[notion-2024-lich-su-data-catalog]], và năm 2025 Notion mô tả cơ chế ratchet để siết chuẩn code dần mà không cần đợt migrate lớn [[notion-2025-ratcheting-eslint]]. Hai năm sau lần shard đầu, đầu 2023 Notion reshard từ 32 lên 96 máy không downtime bằng cách dời logical schema có sẵn sang máy mới [[notion-2023-great-re-shard]].
+Một Postgres monolith chạy 5 năm tới khi vacuum kẹt và TXID wraparound đe doạ; năm 2021 Notion shard ở tầng ứng dụng theo workspace ID thành 480 shard logic trên 32 DB, migrate bằng audit log, chuyển trong 5 phút bảo trì [[notion-2021-shard-postgres]]. Chính khoá workspace ID và kiến trúc nhiều mạng cô lập sau đó giúp họ làm data residency EU theo region [[notion-2026-multi-region-data]]. Với job queue nền, họ dựng DLQ Explorer để xem và replay task chết mà không cần quyền S3 trực tiếp (2026) [[notion-2026-dlq-explorer]]. Cũng năm 2026, Notion kể cách giảm 60–90% chi phí Spark bằng một nền Kubernetes chung và Spot Balancer giữ tỉ lệ spot/on-demand theo từng job [[notion-2026-spark-kubernetes-chi-phi]]. Về dữ liệu và code, năm 2024 catalog được chữa ở nguồn bằng schema event viết trong TypeScript [[notion-2024-lich-su-data-catalog]], và năm 2025 Notion mô tả cơ chế ratchet để siết chuẩn code dần mà không cần đợt migrate lớn [[notion-2025-ratcheting-eslint]]. Hai năm sau lần shard đầu, đầu 2023 Notion reshard từ 32 lên 96 máy không downtime bằng cách dời logical schema có sẵn sang máy mới [[notion-2023-great-re-shard]]. Một tính năng nhỏ (1/2025) cho thấy cách chọn đơn giản kèm giới hạn cứng: custom emoji tải hết lúc khởi động, giới hạn 500 mỗi workspace [[notion-2025-custom-emoji]].
 
 ## Timeline
 Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
@@ -18,6 +18,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 | 2021 | 3. Quy mô lớn | 480 shard logic / 32 DB theo workspace ID; audit log + backfill + dark read; 5 phút bảo trì. | [[notion-2021-shard-postgres]] |
 | 2023 | 3. Quy mô lớn | Reshard 32 → 96 shard Postgres: dời logical schema, logical replication (3 ngày → 12 giờ), shard PgBouncer, dark read, failover có replication ngược; không downtime. | [[notion-2023-great-re-shard]] |
 | 2024 | 3. Quy mô lớn | Data catalog: DataHub ít dùng → schema event bằng kiểu TypeScript sinh JSON Schema, mô tả bảng sinh bằng LLM theo lineage có người duyệt. | [[notion-2024-lich-su-data-catalog]] |
+| 2024 | 3. Quy mô lớn | Custom emoji theo mẫu mention, tải lúc khởi động với giới hạn 500 mỗi workspace thay vì dựng edge cache (bài 1/2025). | [[notion-2025-custom-emoji]] |
 | 2025 | 3. Quy mô lớn | Data residency EU: data lake, search, AI, logging theo region; điều phối tập trung, lọc dữ liệu trước khi rời region. | [[notion-2026-multi-region-data]] |
 | 2025 | 3. Quy mô lớn | Ratchet cho ESLint: baseline vi phạm theo file trong TSV, CI cấm thêm, pre-commit tự hạ hạn mức; codemod dần. | [[notion-2025-ratcheting-eslint]] |
 | 2026 | 3. Quy mô lớn | DLQ Explorer: query dead task bằng Athena trên S3 theo cell, re-enqueue có lý do và lịch sử. | [[notion-2026-dlq-explorer]] |
@@ -29,6 +30,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[do-tin-cay-va-multi-region]]
 - [[event-driven-va-message-queue]]
 - [[giao-dich-phan-tan]]
+- [[kien-truc-frontend]]
 - [[migration-khong-downtime]]
 - [[nen-tang-noi-bo-cho-service]]
 - [[pipeline-du-lieu-va-analytics]]

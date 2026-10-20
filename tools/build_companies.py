@@ -1572,6 +1572,52 @@ for k, add, story in [
 ]:
     name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
 
+# Đợt 43 (2026-10-20): Mercari Global App (modular monolith), stack Medium, ML thế hệ đầu (Lyft, Instacart, Yelp), runtime/thư viện (Go Playground, Tokio, Rust, Vitess, PyTorch)
+C.update({
+"pytorch": ("PyTorch", """PyTorch là dự án mã nguồn mở (Meta/Linux Foundation); nguồn duy nhất trong wiki (10/2026) kể việc gộp giải mã/mã hoá media trùng lặp ở TorchVision và TorchAudio vào TorchCodec, thu hẹp hai thư viện về transform và dùng ABI ổn định để tách lịch phát hành khỏi PyTorch [[pytorch-2026-media-processing]].""", [
+ (2024, "4. Điều chỉnh", "Gộp media I/O vào TorchCodec (bài 10/2026, quá trình khoảng hai năm), deprecate API cũ, ABI ổn định tách lịch phát hành.", "pytorch-2026-media-processing")]),
+})
+for k, old, new in [
+ ("tokio", "nguồn duy nhất trong wiki (8/2019) giới thiệu", "bài 8/2019 giới thiệu"),
+]:
+    assert old in C[k][1], k
+    C[k] = (C[k][0], C[k][1].replace(old, new), C[k][2])
+for k, add, story in [
+ ("mercari", [(2017, "3. Quy mô lớn", "Monolith → microservices theo strangler pattern, hơn 100 service lên cloud; lõi giao dịch, vận chuyển vẫn ở monolith vì không chuyển dữ liệu (tự đánh giá năm 2025).", "mercari-2025-nen-tang-cho-global-app"),
+              (2025, "4. Điều chỉnh", "Global App: nền tảng toàn cầu lai mở rộng/xây lại; modular monolith một binary, module bật/tắt để deploy tách, tầng phụ thuộc một chiều, 18 module; AlloyDB dùng chung cụm.", "mercari-2025-ha-tang-global-app"),
+              (2025, "3. Quy mô lớn", "Đơn hàng: lifecycle theo mặt hàng, saga có điều phối (Magician của Merpay) với giao dịch bù.", "mercari-2025-order-management-global"),
+              (2025, "3. Quy mô lớn", "Chọn DB: ma trận 11 tiêu chí + YCSB; AlloyDB làm DB chính, Spanner cho phần cần nhất quán toàn cầu.", "mercari-2025-benchmark-database-global-app"),
+              (2024, "3. Quy mô lớn", "ID toàn cầu: tài khoản mới ngoài monolith PHP + reconciler, kiểm soát theo vùng ở hai lớp, step-up AAL/IAL (bài 10/2025).", "mercari-2025-global-identity-platform")],
+  " Năm 2025, series Global App kể lại cả chặng đường: monolith được tách theo strangler pattern nhưng lõi giao dịch và vận chuyển ở lại vì dữ liệu không được chuyển, microservices nhiều và khác nhau làm chi phí vận hành cao [[mercari-2025-nen-tang-cho-global-app]]; nền tảng toàn cầu mới vì thế là modular monolith tách deploy được [[mercari-2025-ha-tang-global-app]], với đơn hàng chạy bằng saga [[mercari-2025-order-management-global]], AlloyDB chọn qua benchmark [[mercari-2025-benchmark-database-global-app]] và nền tảng ID được mở rộng thay vì xây lại [[mercari-2025-global-identity-platform]]."),
+ ("medium", [(2012, "2. Tăng trưởng", "Stack lúc ra mắt (Node, DynamoDB, SQS) → khoảng 2016: khoảng một chục service, Redis trước Dynamo vì khoá nóng, Aurora, Neo4j, Redshift + Conduit, CDN nhiều nhà cung cấp giữ cache nóng (năm ước lượng).", "medium-2016-tech-stack")],
+  " Bài tổng quan stack khoảng 2016 cho thấy hệ lớn lên theo từng vấn đề: Redis trước DynamoDB vì khoá nóng, Aurora và Neo4j cho kiểu truy vấn khác, và khoảng một chục service tách theo tần suất thay đổi chung [[medium-2016-tech-stack]]."),
+ ("walmart", [(2020, "3. Quy mô lớn", "Retail Graph: trích/liên kết thực thể batch trên Hadoop, nạp vào Cosmos DB (LPG), làm từng danh mục.", "walmart-2020-retail-graph")],
+  " Năm 2020, một knowledge graph sản phẩm được dựng theo kiến trúc tiến hoá được: thư viện dùng cả qua API lẫn Hive UDF, kết quả nạp vào kho đồ thị [[walmart-2020-retail-graph]]."),
+ ("trivago", [(2021, "3. Quy mô lớn", "Pipeline gallery ảnh AWS → GCP: Dataflow điều phối bằng Cloud Function, CDC bằng so snapshot, kiểm bất biến trước khi stream.", "trivago-2021-image-gallery-pipeline")],
+  " Năm 2021, pipeline gallery ảnh được thiết kế lại khi chuyển sang GCP, chỉ stream phần đổi bằng so snapshot [[trivago-2021-image-gallery-pipeline]]."),
+ ("yelp", [(2019, "2. Tăng trưởng", "Dự đoán thời gian chờ: Spark train, Python + model server Java phục vụ, feature blueprint, dark launch rồi rollout chậm.", "yelp-2019-du-doan-thoi-gian-cho")],
+  " Năm 2019, hệ dự đoán thời gian chờ nhà hàng đưa model qua dark launch trước khi rollout, vì dự đoán làm đổi chính hành vi khách [[yelp-2019-du-doan-thoi-gian-cho]]."),
+ ("instacart", [(2018, "2. Tăng trưởng", "Thế hệ đầu dự đoán còn hàng: 200 triệu món mỗi 60 phút, XGBoost, tối ưu pipeline chấm điểm (bài 12/2018).", "instacart-2018-du-doan-availability")],
+  " Trước kiến trúc 2023, thế hệ đầu (12/2018) chấm 200 triệu món mỗi giờ bằng một job batch mà nút thắt là pipeline chấm điểm [[instacart-2018-du-doan-availability]]."),
+ ("lyft", [(2018, "3. Quy mô lớn", "Chống gian lận: hệ số chép tay → GBDT serialize → TensorFlow; tách decision service nguyên khối (bài 7/2018).", "lyft-2018-fraud-shallow-sang-deep")],
+  " Trước các nền tảng ML 2021, đội Fraud (2018) đã thấy hạ tầng giới hạn model: hệ số logistic regression chép tay vào code, rồi phải serialize GBDT và tách decision service nguyên khối [[lyft-2018-fraud-shallow-sang-deep]]."),
+ ("go", [(2010, "2. Tăng trưởng", "Playground: code người dùng trong Native Client, đồng hồ giả trong scheduler, file system và mạng giả, output phát lại theo nhịp (bài 12/2013).", "go-2013-go-playground")],
+  " Sớm hơn cả (12/2013), Playground chạy code không tin cậy trong sandbox và giả lập thời gian, file, mạng ngay trong runtime [[go-2013-go-playground]]."),
+ ("vitess", [(2021, "4. Điều chỉnh", "vtprotobuf: plugin cạnh trình sinh Protobuf APIv2 thay fork Gogo không còn bảo trì, thêm memory pool; CPU unmarshal 7,17 s → 0,63 s trên VReplication.", "vitess-2021-protobuf-generator-go")],
+  " Năm 2021, nâng Protobuf APIv2 làm CPU tăng tới 19%, nên Vitess viết trình sinh code tối ưu dạng plugin chạy cạnh upstream thay vì giữ fork bị bỏ rơi [[vitess-2021-protobuf-generator-go]]."),
+ ("tokio", [(2018, "2. Tăng trưởng", "Tokio reform: tách reactor khỏi executor, event loop mặc định; facade + crate con có mức ổn định, phát hành ít làm vỡ hệ sinh thái.", "tokio-2018-tokio-reform")],
+  " Trước đó (2/2018), cải tổ tách reactor khỏi executor và biến `tokio` thành facade với các crate con khai báo mức ổn định [[tokio-2018-tokio-reform]]."),
+ ("rust", [(2026, "4. Điều chỉnh", "Trait solver thế hệ mới (khoảng 4 năm) bật mặc định trên nightly, đo trên 20.000 crate, có cờ tắt.", "rust-2026-trait-solver-moi")],
+  " Năm 2026, trait solver viết lại được đưa vào bằng cách bật mặc định trên nightly và đo trên 20.000 crate trước khi ổn định [[rust-2026-trait-solver-moi]]."),
+ ("grammarly", [(2022, "3. Quy mô lớn", "Editor: gợi ý là Delta OT, rebase ở client; áp nhiều gợi ý bằng compose một Delta.", "grammarly-2022-editor-suggestions")],
+  " Ở phía client (2022), gợi ý được biểu diễn cùng định dạng Delta với chỉnh sửa, nên giao thức không phải đổi khi gợi ý lớn dần [[grammarly-2022-editor-suggestions]]."),
+ ("notion", [(2024, "3. Quy mô lớn", "Custom emoji theo mẫu mention, tải lúc khởi động với giới hạn 500 mỗi workspace thay vì dựng edge cache (bài 1/2025).", "notion-2025-custom-emoji")],
+  " Một tính năng nhỏ (1/2025) cho thấy cách chọn đơn giản kèm giới hạn cứng: custom emoji tải hết lúc khởi động, giới hạn 500 mỗi workspace [[notion-2025-custom-emoji]]."),
+ ("stack-overflow", [(2020, "3. Quy mô lớn", "Articles cho Teams: một loại Post, loại article là tag đặc biệt để không phải đổi index search (reindex mọi site).", "stackoverflow-2020-tinh-nang-articles")],
+  " Năm 2020, tính năng Articles được ánh xạ vào Posts và tag sẵn có để tránh rebuild index search trên mọi site [[stackoverflow-2020-tinh-nang-articles]]."),
+]:
+    name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
+
 for slug, (name, story, rows) in C.items():
     p = W / "companies" / f"{slug}.md"
     srcs = sorted({r[3] for r in rows}); assert all(s in src for s in srcs), slug

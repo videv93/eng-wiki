@@ -2854,6 +2854,75 @@
   "doordash-2022-product-search": [
    "ha-tang-tim-kiem",
    "nen-tang-ml"
+  ],
+  "medium-2016-tech-stack": [
+   "chon-database-theo-workload",
+   "monolith-va-microservices",
+   "pipeline-du-lieu-va-analytics"
+  ],
+  "mercari-2025-order-management-global": [
+   "giao-dich-phan-tan"
+  ],
+  "mercari-2025-benchmark-database-global-app": [
+   "chon-database-theo-workload"
+  ],
+  "tokio-2018-tokio-reform": [
+   "quan-ly-fleet-va-migrate-code",
+   "doi-ngon-ngu-va-runtime"
+  ],
+  "mercari-2025-nen-tang-cho-global-app": [
+   "monolith-va-microservices",
+   "nen-tang-noi-bo-cho-service"
+  ],
+  "go-2013-go-playground": [
+   "bao-mat-ha-tang-va-secret",
+   "doi-ngon-ngu-va-runtime"
+  ],
+  "instacart-2018-du-doan-availability": [
+   "nen-tang-ml"
+  ],
+  "trivago-2021-image-gallery-pipeline": [
+   "pipeline-du-lieu-va-analytics"
+  ],
+  "grammarly-2022-editor-suggestions": [
+   "kien-truc-frontend",
+   "batching-va-round-trip"
+  ],
+  "stackoverflow-2020-tinh-nang-articles": [
+   "ha-tang-tim-kiem"
+  ],
+  "rust-2026-trait-solver-moi": [
+   "doi-ngon-ngu-va-runtime",
+   "deploy-va-release-an-toan"
+  ],
+  "mercari-2025-global-identity-platform": [
+   "xac-thuc-va-phan-quyen",
+   "migration-khong-downtime"
+  ],
+  "walmart-2020-retail-graph": [
+   "chon-database-theo-workload",
+   "pipeline-du-lieu-va-analytics"
+  ],
+  "notion-2025-custom-emoji": [
+   "kien-truc-frontend"
+  ],
+  "vitess-2021-protobuf-generator-go": [
+   "doi-ngon-ngu-va-runtime",
+   "quan-ly-fleet-va-migrate-code"
+  ],
+  "lyft-2018-fraud-shallow-sang-deep": [
+   "nen-tang-ml"
+  ],
+  "mercari-2025-ha-tang-global-app": [
+   "monolith-va-microservices",
+   "chi-phi-ha-tang"
+  ],
+  "pytorch-2026-media-processing": [
+   "quan-ly-fleet-va-migrate-code"
+  ],
+  "yelp-2019-du-doan-thoi-gian-cho": [
+   "nen-tang-ml",
+   "deploy-va-release-an-toan"
   ]
  },
  "url_slug": {
@@ -3494,7 +3563,26 @@
   "https://www.amazon.science/latest-news/the-history-of-amazons-forecasting-algorithm": "amazon-2021-lich-su-forecast",
   "https://doordash.engineering/2022/05/10/3-changes-to-expand-doordashs-product-search/": "doordash-2022-product-search",
   "https://www.canva.dev/blog/engineering/image-replacement-in-canva-designs-using-reverse-image-search/": "canva-2025-reverse-image-search",
-  "https://go.dev/blog/randv2": "go-2024-math-rand-v2"
+  "https://go.dev/blog/randv2": "go-2024-math-rand-v2",
+  "https://go.dev/blog/playground": "go-2013-go-playground",
+  "https://www.grammarly.com/blog/engineering/how-suggestions-work-grammarly-editor/": "grammarly-2022-editor-suggestions",
+  "https://tech.instacart.com/predicting-real-time-availability-of-200-million-grocery-items-in-us-canada-stores-61f43a16eafe": "instacart-2018-du-doan-availability",
+  "https://eng.lyft.com/from-shallow-to-deep-learning-in-fraud-9dafcbcef743?gi=6e6a315e3f92": "lyft-2018-fraud-shallow-sang-deep",
+  "https://medium.engineering/the-stack-that-helped-medium-drive-2-6-millennia-of-reading-time-e56801f7c492": "medium-2016-tech-stack",
+  "https://www.notion.com/blog/how-we-built-custom-emoji": "notion-2025-custom-emoji",
+  "https://pytorch.org/blog/evolution-of-the-pytorch-media-processing-landscape/": "pytorch-2026-media-processing",
+  "https://blog.rust-lang.org/2026/08/21/enabling-next-solver-on-nightly/": "rust-2026-trait-solver-moi",
+  "https://stackoverflow.blog/2020/08/12/how-we-built-it-articles-feature-stack-overflow-teams/": "stackoverflow-2020-tinh-nang-articles",
+  "https://tokio.rs/blog/2018-02-tokio-reform-shipped": "tokio-2018-tokio-reform",
+  "https://tech.trivago.com/post/2021-07-07-image-gallery-pipeline": "trivago-2021-image-gallery-pipeline",
+  "https://vitess.io/blog/2021-06-03-a-new-protobuf-generator-for-go/": "vitess-2021-protobuf-generator-go",
+  "https://medium.com/walmartlabs/retail-graph-walmarts-product-knowledge-graph-6ef7357963bc": "walmart-2020-retail-graph",
+  "https://engineeringblog.yelp.com/2019/12/architecting-wait-time-estimations.html": "yelp-2019-du-doan-thoi-gian-cho",
+  "https://engineering.mercari.com/blog/entry/20251007-a09afcd49b/": "mercari-2025-nen-tang-cho-global-app",
+  "https://engineering.mercari.com/blog/entry/20251007-behind-the-infrastructure-powering-global-expansion/": "mercari-2025-ha-tang-global-app",
+  "https://engineering.mercari.com/en/blog/entry/20251010-order-management-in-mercari-global-marketplace/": "mercari-2025-order-management-global",
+  "https://engineering.mercari.com/en/blog/entry/20251117-benchmarking-databases-for-global-app/": "mercari-2025-benchmark-database-global-app",
+  "https://engineering.mercari.com/en/blog/entry/20251014-toward-a-global-identity-platform/": "mercari-2025-global-identity-platform"
  },
  "skipped": {
   "https://engineering.zalando.com/posts/2016/07/scaling-our-tech-organization-and-architecture.html": "chỉ là link video talk, không có nội dung",
@@ -3590,6 +3678,13 @@
   "https://hacks.mozilla.org/2020/05/building-functiontrace-a-graphical-python-profiler/": "Dự án cá nhân (bài khách trên Mozilla Hacks), không phải hệ thống của công ty (đợt 42)",
   "https://tigerbeetle.com/blog/2023-07-11-we-put-a-distributed-database-in-the-browser": "Bài giới thiệu demo/game; VOPR đã có trong tigerbeetle-2026-protocol-aware-dst (đợt 42)",
   "https://shopify.engineering/debugging-server-side-webassembly": "Hướng dẫn bốn cách debug WebAssembly, không kể hệ thống thay đổi (đợt 42)",
-  "https://medium.com/slalom-build/the-challenge-of-testing-data-pipelines-4450744a84f1": "Bài quan điểm chung về test data pipeline, không có hệ thống cụ thể (đợt 42)"
+  "https://medium.com/slalom-build/the-challenge-of-testing-data-pipelines-4450744a84f1": "Bài quan điểm chung về test data pipeline, không có hệ thống cụ thể (đợt 42)",
+  "https://medium.com/expedia-group-tech/increasing-travelers-engagement-through-relevant-price-alerts-at-expedia-group-75aa6a377864": "Chủ yếu ML (luật tĩnh → random forest cho push notification), ít chi tiết hệ thống (đợt 43)",
+  "https://istio.io/latest/blog/2023/traffic-for-ambient-and-sidecar/": "Giải thích đường đi gói tin khi ambient và sidecar cùng chạy, không kể hệ thống thay đổi (đợt 43)",
+  "https://kubernetes.io/blog/2026/06/01/dashboard-to-headlamp/": "Hướng dẫn chuyển công cụ UI Dashboard → Headlamp (đợt 43)",
+  "https://engineering.mercari.com/en/blog/entry/20251003-mercari-crossborder/": "Trang mục lục series Global App; đã ingest 5 bài trong series thay thế (đợt 43)",
+  "https://www.pulumi.com/blog/component-state-migrations/": "Thông báo tính năng thử nghiệm của Pulumi (đợt 43)",
+  "https://pytorch.org/blog/modernizing-table-batched-embeddings-with-fbtriton/": "Tối ưu kernel GPU (Triton) chi tiết, không kể hệ thống thay đổi (đợt 43)",
+  "https://eng.lyft.com/how-lyft-creates-hyper-accurate-maps-from-open-source-maps-and-real-time-data-8dcf9abdd46a": "Thuật toán phát hiện lỗi bản đồ (map-matching), không kể hệ thống thay đổi (đợt 43)"
  }
 }

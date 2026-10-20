@@ -1,19 +1,20 @@
 ---
 type: "company"
 name: "Yelp"
-years: "2020–2026"
-sources: 9
+years: "2019–2026"
+sources: 10
 ---
 # Yelp
 
 ## Mạch tiến hoá
-Kafka của Yelp (hàng chục tỷ message/ngày) chuyển từ EC2 + Puppet lên PaaS nội bộ PaaSTA trên Kubernetes với operator tự viết và Cruise Control (2021) [[yelp-2021-kafka-on-paasta-phan-1]]; migration không downtime bằng cách gấp đôi broker rồi dời partition qua Cruise Control, darklaunch trước (2022) [[yelp-2022-kafka-on-paasta-phan-2]]. Trước Kafka, Cassandra đã lên Kubernetes bằng operator (2020) [[yelp-2020-cassandra-kubernetes-operator]]; failover giữa hai region dựa trên năng lực dư nằm sẵn trong mọi container và tài nguyên tự chỉnh (2021) [[yelp-2021-failover-strategy]]. Về front-end, monorepo JavaScript chuyển từ Flow sang TypeScript từng package trong hơn ba năm mà không lúc nào mất type checking [[yelp-2026-flow-sang-typescript]], và đổi bundler sang Rspack bằng cấu hình adapter [[yelp-2026-webpack-sang-rspack]]. Cũng trong monorepo đó, công cụ sinh kiểu GraphQL đã bị khai tử được thay bằng GraphQL Codegen theo cách trong suốt với developer, phần sửa công cụ được đẩy lên upstream [[yelp-2026-graphql-codegen]]. Tháng 4/2026, server-driven UI được nối với design system qua thư viện sinh từ một định nghĩa, có cơ chế version để app cũ vẫn hiển thị được [[yelp-2026-server-driven-ui-nhat-quan]]. Tháng 7/2026, việc train model được chuẩn hoá bằng một orchestrator khai báo thay cho script Spark riêng của từng team [[yelp-2026-training-orchestrator]].
+Kafka của Yelp (hàng chục tỷ message/ngày) chuyển từ EC2 + Puppet lên PaaS nội bộ PaaSTA trên Kubernetes với operator tự viết và Cruise Control (2021) [[yelp-2021-kafka-on-paasta-phan-1]]; migration không downtime bằng cách gấp đôi broker rồi dời partition qua Cruise Control, darklaunch trước (2022) [[yelp-2022-kafka-on-paasta-phan-2]]. Trước Kafka, Cassandra đã lên Kubernetes bằng operator (2020) [[yelp-2020-cassandra-kubernetes-operator]]; failover giữa hai region dựa trên năng lực dư nằm sẵn trong mọi container và tài nguyên tự chỉnh (2021) [[yelp-2021-failover-strategy]]. Về front-end, monorepo JavaScript chuyển từ Flow sang TypeScript từng package trong hơn ba năm mà không lúc nào mất type checking [[yelp-2026-flow-sang-typescript]], và đổi bundler sang Rspack bằng cấu hình adapter [[yelp-2026-webpack-sang-rspack]]. Cũng trong monorepo đó, công cụ sinh kiểu GraphQL đã bị khai tử được thay bằng GraphQL Codegen theo cách trong suốt với developer, phần sửa công cụ được đẩy lên upstream [[yelp-2026-graphql-codegen]]. Tháng 4/2026, server-driven UI được nối với design system qua thư viện sinh từ một định nghĩa, có cơ chế version để app cũ vẫn hiển thị được [[yelp-2026-server-driven-ui-nhat-quan]]. Tháng 7/2026, việc train model được chuẩn hoá bằng một orchestrator khai báo thay cho script Spark riêng của từng team [[yelp-2026-training-orchestrator]]. Năm 2019, hệ dự đoán thời gian chờ nhà hàng đưa model qua dark launch trước khi rollout, vì dự đoán làm đổi chính hành vi khách [[yelp-2019-du-doan-thoi-gian-cho]].
 
 ## Timeline
 Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 
 | Năm | Giai đoạn | Thay đổi | Nguồn |
 |---|---|---|---|
+| 2019 | 2. Tăng trưởng | Dự đoán thời gian chờ: Spark train, Python + model server Java phục vụ, feature blueprint, dark launch rồi rollout chậm. | [[yelp-2019-du-doan-thoi-gian-cho]] |
 | 2020 | 3. Quy mô lớn | Operator Cassandra trên Kubernetes: reconcile, scale từng pod, khoá etcd giữa region. | [[yelp-2020-cassandra-kubernetes-operator]] |
 | 2021 | 3. Quy mô lớn | Kafka on PaaSTA: broker thành pod với EBS gắn lại được, operator + Cruise Control; dựng cụm nhanh gấp đôi. | [[yelp-2021-kafka-on-paasta-phan-1]] |
 | 2021 | 3. Quy mô lớn | Failover hai region: mỗi service luôn đủ container cho 2x traffic, autotuned defaults. | [[yelp-2021-failover-strategy]] |
@@ -27,6 +28,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 ## Concept liên quan
 - [[chi-phi-ha-tang]]
 - [[ci-va-build-quy-mo-lon]]
+- [[deploy-va-release-an-toan]]
 - [[do-tin-cay-va-multi-region]]
 - [[doi-ngon-ngu-va-runtime]]
 - [[event-driven-va-message-queue]]
