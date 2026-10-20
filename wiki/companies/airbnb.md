@@ -2,12 +2,12 @@
 type: "company"
 name: "Airbnb"
 years: "2015–2026"
-sources: 11
+sources: 15
 ---
 # Airbnb
 
 ## Mạch tiến hoá
-Airbnb chuyển từ một ứng dụng Rails khổng lồ sang SOA, và lộ ra chi phí test: deep integration test cho mọi service không scale, nên họ chuyển sang tháp test + CD có canary analysis [[airbnb-2020-test-pipeline-soa]]. Năm 2025 với ba trụ sản phẩm, data warehouse chọn tách hoặc gộp mô hình tuỳ domain [[airbnb-2025-du-lieu-da-san-pham]]. Ở tầng dữ liệu, kho key-value Mussel đi từ quota QPS tĩnh sang quản lý traffic thích ứng: tính phí theo chi phí thật, cắt tải theo mức quan trọng, chặn hot key [[airbnb-2026-adaptive-traffic-kv-store]]. Với hơn một nghìn microservice do hàng trăm team giữ, năm 2022 Airbnb gom quy trình sự cố vào một bot Slack; khi có Log4j, bot gọi hơn 300 team trong vài phút [[airbnb-2022-incident-management-slack]]. Năm 2026 team Observability gỡ phụ thuộc vòng giữa metrics platform và chính hạ tầng nó quan sát (Kubernetes, Istio) [[airbnb-2026-monitoring-reliably]]. Về observability, năm 2017 khi chưa có đội vận hành, alert được viết như code và sinh theo inventory để định tuyến tới chủ của từng role [[airbnb-2017-alerting-framework]]; khoảng 2021–2026 họ rời nhà cung cấp tính tiền theo lượng nạp, dựng lại cả hệ metric trên Prometheus, và rút ra bài học là phải sở hữu lớp tương tác [[airbnb-2026-tu-vendor-den-tu-van-hanh-observability]]. Khi tách Rails sang SOA, kiểm tra quyền bị nhân bản ở các presentation service; từ 2020 nó được dời xuống data service và gom về Himeji, một hệ phân quyền tập trung kiểu Zanzibar [[airbnb-2021-himeji-authorization]]. Về thí nghiệm sản phẩm, từ 2019 mọi thí nghiệm phải qua ba guardrail trên metric quan trọng của công ty, trượt thì đưa các bên thảo luận trước khi launch [[airbnb-2021-experimentation-guardrails]]. Từ monolith Rails, DB chính được tách dọc theo chức năng bằng chính replication của MySQL (2015) [[airbnb-2015-tach-database-chinh]], và hàng đợi job trung tâm trên một Redis được thay bằng hàng đợi riêng cho từng service khi chuyển sang SOA [[airbnb-2019-dynein-delayed-job-queue]].
+Airbnb chuyển từ một ứng dụng Rails khổng lồ sang SOA, và lộ ra chi phí test: deep integration test cho mọi service không scale, nên họ chuyển sang tháp test + CD có canary analysis [[airbnb-2020-test-pipeline-soa]]. Năm 2025 với ba trụ sản phẩm, data warehouse chọn tách hoặc gộp mô hình tuỳ domain [[airbnb-2025-du-lieu-da-san-pham]]. Ở tầng dữ liệu, kho key-value Mussel đi từ quota QPS tĩnh sang quản lý traffic thích ứng: tính phí theo chi phí thật, cắt tải theo mức quan trọng, chặn hot key [[airbnb-2026-adaptive-traffic-kv-store]]. Với hơn một nghìn microservice do hàng trăm team giữ, năm 2022 Airbnb gom quy trình sự cố vào một bot Slack; khi có Log4j, bot gọi hơn 300 team trong vài phút [[airbnb-2022-incident-management-slack]]. Năm 2026 team Observability gỡ phụ thuộc vòng giữa metrics platform và chính hạ tầng nó quan sát (Kubernetes, Istio) [[airbnb-2026-monitoring-reliably]]. Về observability, năm 2017 khi chưa có đội vận hành, alert được viết như code và sinh theo inventory để định tuyến tới chủ của từng role [[airbnb-2017-alerting-framework]]; khoảng 2021–2026 họ rời nhà cung cấp tính tiền theo lượng nạp, dựng lại cả hệ metric trên Prometheus, và rút ra bài học là phải sở hữu lớp tương tác [[airbnb-2026-tu-vendor-den-tu-van-hanh-observability]]. Khi tách Rails sang SOA, kiểm tra quyền bị nhân bản ở các presentation service; từ 2020 nó được dời xuống data service và gom về Himeji, một hệ phân quyền tập trung kiểu Zanzibar [[airbnb-2021-himeji-authorization]]. Về thí nghiệm sản phẩm, từ 2019 mọi thí nghiệm phải qua ba guardrail trên metric quan trọng của công ty, trượt thì đưa các bên thảo luận trước khi launch [[airbnb-2021-experimentation-guardrails]]. Từ monolith Rails, DB chính được tách dọc theo chức năng bằng chính replication của MySQL (2015) [[airbnb-2015-tach-database-chinh]], và hàng đợi job trung tâm trên một Redis được thay bằng hàng đợi riêng cho từng service khi chuyển sang SOA [[airbnb-2019-dynein-delayed-job-queue]]. Các bài 2026 kể phần nền tảng: replay traffic DB thật để nâng MySQL cả fleet [[airbnb-2026-replay-database-workload]], kho metrics tự vận hành với shuffle sharding [[airbnb-2026-metrics-storage-chiu-loi]], và nền tảng dynamic config Sitar coi config như code [[airbnb-2026-dynamic-config-an-toan]] [[airbnb-2026-sitar-agent-sidecar-config]].
 
 ## Timeline
 Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
@@ -25,6 +25,10 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 | 2026 | 4. Điều chỉnh | Mussel (KV store): rate limit theo request unit, load shedding theo mức quan trọng, phát hiện hot key + cache 3 giây + gộp request. | [[airbnb-2026-adaptive-traffic-kv-store]] |
 | 2026 | 3. Quy mô lớn | Gỡ phụ thuộc vòng của metrics platform: cluster riêng, ingress Envoy ngoài service mesh, meta-monitoring, dead man's switch. | [[airbnb-2026-monitoring-reliably]] |
 | 2026 | 4. Điều chỉnh | Rời nhà cung cấp observability sang Prometheus tự vận hành: 1.000 service, 300 triệu timeseries, hơn 300.000 alert; dịch ý định query, thay khung alert. | [[airbnb-2026-tu-vendor-den-tu-van-hanh-observability]] |
+| 2026 | 3. Quy mô lớn | Capture ở ProxySQL và replay traffic DB thật cho load test và nâng MySQL 5.7 → 8.0 (replay-and-compare hai đích). | [[airbnb-2026-replay-database-workload]] |
+| 2026 | 3. Quy mô lớn | Metrics storage tự vận hành: 1,3 tỷ series, 50 triệu sample/giây; tenant theo service, shuffle sharding, một cụm chắc rồi nhiều cụm. | [[airbnb-2026-metrics-storage-chiu-loi]] |
+| 2026 | 3. Quy mô lớn | Sitar: dynamic config như code (Git, rollout theo bậc, control plane tách data plane, cache local). | [[airbnb-2026-dynamic-config-an-toan]] |
+| 2026 | 3. Quy mô lớn | Sitar-agent: sidecar preload snapshot S3, poll 10 giây với cache phía server, kho local Sparkey → SQLite (viết lại sang Java 2024). | [[airbnb-2026-sitar-agent-sidecar-config]] |
 
 ## Concept liên quan
 - [[cache-va-invalidation]]
@@ -36,6 +40,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[event-driven-va-message-queue]]
 - [[hot-partition-va-thundering-herd]]
 - [[load-shedding-va-backpressure]]
+- [[load-test-va-capacity]]
 - [[migration-khong-downtime]]
 - [[monolith-va-microservices]]
 - [[nen-tang-noi-bo-cho-service]]

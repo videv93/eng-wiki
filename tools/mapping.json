@@ -3044,6 +3044,88 @@
    "monolith-va-microservices",
    "nen-tang-noi-bo-cho-service",
    "deploy-va-release-an-toan"
+  ],
+  "netflix-2013-scryer-predictive-autoscaling": [
+   "load-test-va-capacity",
+   "hot-partition-va-thundering-herd",
+   "chi-phi-ha-tang"
+  ],
+  "airbnb-2026-metrics-storage-chiu-loi": [
+   "observability-va-monitoring",
+   "do-tin-cay-va-multi-region"
+  ],
+  "dropbox-2018-migrate-python-3": [
+   "doi-ngon-ngu-va-runtime",
+   "deploy-va-release-an-toan"
+  ],
+  "gitlab-2019-consul-outage": [
+   "su-co-va-postmortem",
+   "bao-mat-ha-tang-va-secret",
+   "xu-ly-su-co-va-on-call"
+  ],
+  "airbnb-2026-replay-database-workload": [
+   "load-test-va-capacity",
+   "migration-khong-downtime"
+  ],
+  "dropbox-2019-magic-pocket-cold-storage": [
+   "chi-phi-ha-tang",
+   "do-tin-cay-va-multi-region"
+  ],
+  "slack-2021-websocket-sang-envoy": [
+   "migration-khong-downtime",
+   "realtime-va-fan-out",
+   "deploy-va-release-an-toan"
+  ],
+  "netflix-2016-billing-migration-phan-3": [
+   "migration-khong-downtime",
+   "failover-va-replica",
+   "chon-database-theo-workload"
+  ],
+  "airbnb-2026-sitar-agent-sidecar-config": [
+   "deploy-va-release-an-toan",
+   "nen-tang-noi-bo-cho-service"
+  ],
+  "jepsen-2023-mysql-8-0-34": [
+   "giao-dich-phan-tan",
+   "kiem-thu-do-tin-cay",
+   "failover-va-replica"
+  ],
+  "airbnb-2026-dynamic-config-an-toan": [
+   "deploy-va-release-an-toan"
+  ],
+  "netflix-2016-conductor-orchestrator": [
+   "event-driven-va-message-queue",
+   "monolith-va-microservices"
+  ],
+  "slack-2017-migration-enterprise-grid": [
+   "sharding-va-tach-database",
+   "migration-khong-downtime"
+  ],
+  "netflix-2016-billing-migration-phan-2": [
+   "migration-khong-downtime",
+   "chon-database-theo-workload"
+  ],
+  "slack-2022-su-co-2-22-22": [
+   "su-co-va-postmortem",
+   "cache-va-invalidation",
+   "hot-partition-va-thundering-herd",
+   "load-shedding-va-backpressure",
+   "sharding-va-tach-database"
+  ],
+  "netflix-2016-billing-migration-phan-1": [
+   "migration-khong-downtime",
+   "chon-database-theo-workload",
+   "monolith-va-microservices"
+  ],
+  "dropbox-2019-courier-grpc": [
+   "nen-tang-noi-bo-cho-service",
+   "load-shedding-va-backpressure",
+   "migration-khong-downtime"
+  ],
+  "slack-2022-self-driving-kafka": [
+   "event-driven-va-message-queue",
+   "tu-dong-hoa-van-hanh",
+   "hot-partition-va-thundering-herd"
   ]
  },
  "url_slug": {
@@ -3732,7 +3814,25 @@
   "https://slack.engineering/executing-cron-scripts-reliably-at-scale/": "slack-2023-cron-tin-cay",
   "https://slack.engineering/slacks-migration-to-a-cellular-architecture/": "slack-2023-kien-truc-cell",
   "https://stripe.dev/blog/how-stripes-document-databases-supported-99.999-uptime-with-zero-downtime-data-migrations": "stripe-2024-migrate-document-db-khong-downtime",
-  "https://stripe.com/blog/rate-limiters": "stripe-2017-rate-limiters"
+  "https://stripe.com/blog/rate-limiters": "stripe-2017-rate-limiters",
+  "https://netflixtechblog.com/netflix-billing-migration-to-aws-451fba085a4": "netflix-2016-billing-migration-phan-1",
+  "https://netflixtechblog.com/netflix-billing-migration-to-aws-part-ii-834f6358126": "netflix-2016-billing-migration-phan-2",
+  "https://netflixtechblog.com/netflix-billing-migration-to-aws-part-iii-7d94ab9d1f59": "netflix-2016-billing-migration-phan-3",
+  "https://netflixtechblog.com/scryer-netflixs-predictive-auto-scaling-engine-a3f8fc922270": "netflix-2013-scryer-predictive-autoscaling",
+  "https://netflixtechblog.com/netflix-conductor-a-microservices-orchestrator-2e8d4771bf40": "netflix-2016-conductor-orchestrator",
+  "https://dropbox.tech/infrastructure/courier-dropbox-migration-to-grpc": "dropbox-2019-courier-grpc",
+  "https://dropbox.tech/application/how-we-rolled-out-one-of-the-largest-python-3-migrations-ever": "dropbox-2018-migrate-python-3",
+  "https://dropbox.tech/infrastructure/how-we-optimized-magic-pocket-for-cold-storage": "dropbox-2019-magic-pocket-cold-storage",
+  "https://slack.engineering/migrating-millions-of-concurrent-websockets-to-envoy/": "slack-2021-websocket-sang-envoy",
+  "https://slack.engineering/slacks-incident-on-2-22-22/": "slack-2022-su-co-2-22-22",
+  "https://slack.engineering/building-self-driving-kafka-clusters-using-open-source-components/": "slack-2022-self-driving-kafka",
+  "https://slack.engineering/maximum-warp-building-migrations-for-slack-enterprise-grid/": "slack-2017-migration-enterprise-grid",
+  "https://airbnb.tech/infrastructure/beyond-synthetic-testing-capturing-and-replaying-real-database-workloads-at-airbnb/": "airbnb-2026-replay-database-workload",
+  "https://airbnb.tech/infrastructure/building-a-fault-tolerant-metrics-storage-system-at-airbnb/": "airbnb-2026-metrics-storage-chiu-loi",
+  "https://airbnb.tech/infrastructure/safeguarding-dynamic-configuration-changes-at-scale/": "airbnb-2026-dynamic-config-an-toan",
+  "https://about.gitlab.com/blog/the-consul-outage-that-never-happened/": "gitlab-2019-consul-outage",
+  "https://jepsen.io/analyses/mysql-8.0.34": "jepsen-2023-mysql-8-0-34",
+  "https://airbnb.tech/infrastructure/sitar-agent-building-a-reliable-dynamic-configuration-sidecar-at-scale/": "airbnb-2026-sitar-agent-sidecar-config"
  },
  "skipped": {
   "https://engineering.zalando.com/posts/2016/07/scaling-our-tech-organization-and-architecture.html": "chỉ là link video talk, không có nội dung",

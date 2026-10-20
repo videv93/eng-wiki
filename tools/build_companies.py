@@ -1667,6 +1667,40 @@ for k, add, story in [
 ]:
     name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
 
+# Đợt 46 (2026-10-20): tiếp sheet "Tất cả bài": billing Netflix rời DC, Courier gRPC, cold tier, Envoy websocket, sự cố 2-22-22, Kafka, dynamic config, Consul cert, Jepsen MySQL
+for k, old, new in [
+ ("jepsen", """nguồn duy nhất trong wiki (6/2020) áp công cụ Elle lên PostgreSQL một node và tìm ra chế độ "serializable" không serializable vì một bug có từ 2011, điều mà bộ test chọn tay lâu năm bỏ sót [[jepsen-2020-postgresql-12-3]].""",
+  """báo cáo 6/2020 áp công cụ Elle lên PostgreSQL một node và tìm ra chế độ "serializable" không serializable vì một bug có từ 2011, điều mà bộ test chọn tay lâu năm bỏ sót [[jepsen-2020-postgresql-12-3]]. Báo cáo 12/2023 về MySQL 8.0.34 cho thấy "Repeatable Read" mặc định của InnoDB yếu hơn tên gọi (lost update, đọc không lặp lại được) và "Serializable" của RDS vi phạm serializability khi đọc từ replica [[jepsen-2023-mysql-8-0-34]]: cùng một tên mức isolation, mỗi hệ một ngữ nghĩa."""),
+]:
+    assert old in C[k][1], k
+    C[k] = (C[k][0], C[k][1].replace(old, new), C[k][2])
+for k, add, story in [
+ ("jepsen", [(2023, "3. Quy mô lớn", "MySQL 8.0.34: Repeatable Read cho G2-item, G-single, lost update, lỗi nhất quán nội bộ trên một node khoẻ; RDS Serializable vi phạm khi replica không giữ thứ tự commit.", "jepsen-2023-mysql-8-0-34")], ""),
+ ("netflix", [(2013, "3. Quy mô lớn", "Scryer: autoscale dự đoán theo mẫu traffic ngày/tuần (instance lên mất 10–45 phút), Amazon Auto Scaling phản ứng làm lưới an toàn.", "netflix-2013-scryer-predictive-autoscaling"),
+              (2016, "4. Điều chỉnh", "Billing rời data center (xong 4/1/2016) theo ba hồi: nước mới trên cloud, chuyển ứng dụng, cuối cùng Oracle → Cassandra + MySQL trên EC2.", "netflix-2016-billing-migration-phan-1"),
+              (2016, "4. Điều chỉnh", "Billing phần 2: Cassandra một column family theo khách, migrate từng nước bằng tắt API ghi + comparator, Mỹ cuối cùng.", "netflix-2016-billing-migration-phan-2"),
+              (2016, "4. Điều chỉnh", "Billing phần 3: Oracle 10 TB → MySQL trên EC2 (DRBD đồng bộ, replica đa region) bằng GoldenGate hai chiều để rollback được.", "netflix-2016-billing-migration-phan-3"),
+              (2016, "3. Quy mô lớn", "Conductor: orchestrator workflow (JSON DSL, Decider, worker tự poll) thay choreography pub/sub; 2,6 triệu flow năm đầu.", "netflix-2016-conductor-orchestrator")],
+  " Trước khi xong migration, Netflix đã thêm autoscale dự đoán Scryer (2013) vì instance khởi động quá chậm cho autoscale phản ứng [[netflix-2013-scryer-predictive-autoscaling]]. Mảnh cuối rời data center là billing (xong 4/1/2016), chuyển theo ba hồi với Oracle bị tách thành Cassandra và MySQL [[netflix-2016-billing-migration-phan-1]] [[netflix-2016-billing-migration-phan-2]] [[netflix-2016-billing-migration-phan-3]]. Cùng năm, quy trình nội dung nhiều ngày chuyển từ choreography pub/sub sang orchestrator Conductor [[netflix-2016-conductor-orchestrator]]."),
+ ("dropbox", [(2018, "4. Điều chỉnh", "App desktop Python 2 → 3: bỏ freezer, nhúng runtime, ship hai runtime song song chọn bằng feature gate; 7 tháng mở dần tới mọi bản cài.", "dropbox-2018-migrate-python-3"),
+              (2019, "3. Quy mô lớn", "Courier: RPC framework trên gRPC với mTLS, deadline bắt buộc, hàng đợi LIFO giới hạn thời gian; migrate bằng đóng băng RPC cũ + interface chung.", "dropbox-2019-courier-grpc"),
+              (2019, "3. Quy mô lớn", "Cold tier của Magic Pocket: fragment + XOR trải 3 region thay bản đầy đủ ở 2 region, giảm 25% đĩa; huỷ thiết kế erasure code toàn cục sau 9 tháng.", "dropbox-2019-magic-pocket-cold-storage")],
+  " Khoảng 2018–2019, khi monolith được tách, mọi service nói chuyện qua Courier, framework gRPC đặt sẵn deadline và chống quá tải [[dropbox-2019-courier-grpc]]; Magic Pocket thêm tier lạnh giảm 25% đĩa mà vẫn giữ các region độc lập [[dropbox-2019-magic-pocket-cold-storage]]; còn app desktop đổi sang Python 3 bằng cách chạy hai runtime song song [[dropbox-2018-migrate-python-3]]."),
+ ("slack", [(2016, "2. Tăng trưởng", "Enterprise Grid: organization có shard riêng ngoài mô hình shard theo team; migrate từng khách bằng handler idempotent trên job queue riêng, tốc độ do rate limiter (bài 2017).", "slack-2017-migration-enterprise-grid"),
+            (2019, "3. Quy mô lớn", "Websocket HAProxy → Envoy: stack song song, weighted DNS theo bậc, 6 tháng không ảnh hưởng khách (bài 2021).", "slack-2021-websocket-sang-envoy"),
+            (2018, "3. Quy mô lớn", "Kafka self-driving: gom cụm về một team, partition bội số broker, Cruise Control; 2021 tách cụm 90 broker chạm trần 40.000 pps (bài 2022).", "slack-2022-self-driving-kafka"),
+            (2022, "3. Quy mô lớn", "Sự cố 2-22-22: restart Consul agent làm cache churn, query scatter qua mọi shard Vitess, cascading failure; throttle boot rồi nới dần.", "slack-2022-su-co-2-22-22")],
+  " Mô hình shard theo team phải mở rộng cho Enterprise Grid bằng shard riêng của organization [[slack-2017-migration-enterprise-grid]]; lớp websocket chuyển sang Envoy [[slack-2021-websocket-sang-envoy]]; Kafka được gom về một team và tự động hoá [[slack-2022-self-driving-kafka]]. Sự cố 2-22-22 cho thấy một query scatter được cache che đi có thể kéo cả hệ vào cascading failure [[slack-2022-su-co-2-22-22]]."),
+ ("airbnb", [(2026, "3. Quy mô lớn", "Capture ở ProxySQL và replay traffic DB thật cho load test và nâng MySQL 5.7 → 8.0 (replay-and-compare hai đích).", "airbnb-2026-replay-database-workload"),
+             (2026, "3. Quy mô lớn", "Metrics storage tự vận hành: 1,3 tỷ series, 50 triệu sample/giây; tenant theo service, shuffle sharding, một cụm chắc rồi nhiều cụm.", "airbnb-2026-metrics-storage-chiu-loi"),
+             (2026, "3. Quy mô lớn", "Sitar: dynamic config như code (Git, rollout theo bậc, control plane tách data plane, cache local).", "airbnb-2026-dynamic-config-an-toan"),
+             (2026, "3. Quy mô lớn", "Sitar-agent: sidecar preload snapshot S3, poll 10 giây với cache phía server, kho local Sparkey → SQLite (viết lại sang Java 2024).", "airbnb-2026-sitar-agent-sidecar-config")],
+  " Các bài 2026 kể phần nền tảng: replay traffic DB thật để nâng MySQL cả fleet [[airbnb-2026-replay-database-workload]], kho metrics tự vận hành với shuffle sharding [[airbnb-2026-metrics-storage-chiu-loi]], và nền tảng dynamic config Sitar coi config như code [[airbnb-2026-dynamic-config-an-toan]] [[airbnb-2026-sitar-agent-sidecar-config]]."),
+ ("gitlab", [(2019, "2. Tăng trưởng", "Cert TLS của Consul (từ proof-of-concept, mất CA key) hết hạn: restart đồng loạt 255 server bằng lệnh at đã đẩy trước, không có lỗi cho khách.", "gitlab-2019-consul-outage")],
+  " Cũng năm 2019, một cert Consul hết hạn buộc đội hạ tầng restart gần cả fleet trong cùng một giây, bằng một mẹo sysadmin cũ thay cho công cụ rollout dần [[gitlab-2019-consul-outage]]."),
+]:
+    name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
+
 for slug, (name, story, rows) in C.items():
     p = W / "companies" / f"{slug}.md"
     srcs = sorted({r[3] for r in rows}); assert all(s in src for s in srcs), slug

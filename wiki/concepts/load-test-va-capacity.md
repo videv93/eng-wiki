@@ -1,7 +1,7 @@
 ---
 type: concept
 name: Load test và kiểm chứng capacity
-sources: [whatsapp-2014-kien-truc-erlang, hotstar-2018-ec2-spot, hotstar-2019-pubsub-50m-ket-noi, miro-2020-load-test-dang-tin, miro-2020-ha-tang-load-test, tinder-2020-ultimate-load-test, riotgames-2020-load-test-valorant, dream11-2021-scale-in-scale-out, dream11-2021-torque-performance-testing, achievers-2023-load-test-kubernetes-phan-1, achievers-2023-load-test-kubernetes-phan-2]
+sources: [whatsapp-2014-kien-truc-erlang, hotstar-2018-ec2-spot, hotstar-2019-pubsub-50m-ket-noi, miro-2020-load-test-dang-tin, miro-2020-ha-tang-load-test, tinder-2020-ultimate-load-test, riotgames-2020-load-test-valorant, dream11-2021-scale-in-scale-out, dream11-2021-torque-performance-testing, achievers-2023-load-test-kubernetes-phan-1, achievers-2023-load-test-kubernetes-phan-2, netflix-2013-scryer-predictive-autoscaling, airbnb-2026-replay-database-workload]
 ---
 # Load test và kiểm chứng capacity
 
@@ -12,6 +12,7 @@ Trang này nói về **tải và capacity**. Gây lỗi có chủ đích (chaos,
 
 ## Diễn tiến theo thời gian
 - **2011→2014 · WhatsApp (qua HighScalability):** tải tổng hợp gần như vô dụng ở quy mô hàng triệu kết nối mỗi máy (không tái tạo được hành vi theo nước, thiết bị, sự kiện); thay bằng rẽ traffic production sang hệ riêng và dồn DNS để một máy nhận gấp đôi, gấp ba tải. [[whatsapp-2014-kien-truc-erlang]]
+- **2013 · Netflix (Scryer):** capacity dự đoán thay cho chỉ phản ứng: traffic streaming có chu kỳ ngày/tuần rõ và instance khởi động mất 10–45 phút, nên đặt lịch scale theo dự đoán, giữ autoscale phản ứng cho đột biến. Theo Netflix: hiệu năng, availability tốt hơn và giảm chi phí EC2. [[netflix-2013-scryer-predictive-autoscaling]]
 - **2018 · Hotstar:** load test cỡ IPL dùng hơn 500 máy CPU lớn chạy 4 giờ; máy sinh tải không giữ trạng thái nên chạy Spot, tiết kiệm 75–80%. [[hotstar-2018-ec2-spot]]
 - **2019 · Hotstar:** chọn broker pub/sub cho 50 triệu kết nối bằng tiêu chí đặt trước (đủ kết nối, latency trung bình dưới 1 giây và không tăng dần, số tin nhận đủ), tìm trần một node rồi mới lên cụm; load test lộ ra trần của chính load balancer (ELB rớt kết nối từ khoảng 500.000, phải pre-warm). [[hotstar-2019-pubsub-50m-ket-noi]]
 - **2019 · Tinder:** Swipe Night (6/10/2019) mở cho cả nước cùng lúc, kèm push toàn quốc; autoscaler phản ứng không kịp đỉnh nhọn. Mục tiêu 3 lần traffic thường: môi trường 1/30 production tắt autoscaler Dynamo để lộ điểm yếu, test từng service rồi test riêng downstream dùng chung; đường dữ liệu mới thử bằng traffic production có kill switch, tăng 1% → 100%; diễn tập cuối bằng push thật trong 5 phút lộ ra autoscaler Dynamo mất 10 phút để phản ứng. [[tinder-2020-ultimate-load-test]]
@@ -20,6 +21,7 @@ Trang này nói về **tải và capacity**. Gây lỗi có chủ đích (chaos,
 - **2020 · Riot Games:** VALORANT cần 2 triệu người đồng thời mỗi shard khi mới thử với khoảng 100. Harness Go giả lập người chơi (vòng polling nền + scenario + pool theo tốc độ đăng nhập), game server giả hơn 500 trận mỗi core; bắt đầu 1.000 người, sửa hết rồi gấp đôi; lần 2 triệu đầu tiên đạt khi còn chưa tới hai tuần trước ra mắt. Load test đòi hỏi chia dữ liệu theo service rồi 64 bảng theo hash người chơi, chia việc nền thành 256 phần trong Redis. [[riotgames-2020-load-test-valorant]]
 - **2020→2021 · Dream11:** IPL 2020 hơn 5,5 triệu user đồng thời. Torque gom test tải thành code (Gatling), chạy qua Jenkins, tự dựng máy sinh tải và chia dữ liệu duy nhất cho từng generator (khoá Redis, S3, Lambda/Spark); hơn 50 service quan trọng benchmark ở 5 lần tải thường. Game day theo mức concurrency dự báo cho ra các "bậc" scale đã kiểm chứng. [[dream11-2021-torque-performance-testing]] [[dream11-2021-scale-in-scale-out]]
 - **2023 · Achievers:** framework k6 trên cụm Kubernetes riêng nằm ngoài mạng ứng dụng; ngưỡng qua/không qua suy ra từ SLO (SLO 99% thì lỗi trong test không quá 1%). Nút thắt tìm được: gRPC không cân tải theo request, Cloud NAT của chính bộ sinh tải, lock trong connector DB dùng chung, Redis OOM, dải IP pod giới hạn số node. Throughput gấp 4, đủ để một region gánh failover. [[achievers-2023-load-test-kubernetes-phan-1]] [[achievers-2023-load-test-kubernetes-phan-2]]
+- **2026 · Airbnb:** load test DB bằng **replay traffic production đã capture** ở 2× hay theo QPS mục tiêu thay cho sysbench; worker hàng nghìn instance cùng một giờ xuất phát cho mỗi batch để giữ độ đồng thời gốc. Một cụm lớn khi tăng 80% traffic ghi thì commit latency từ khoảng 6 lên 34 ms. Có công cụ tự phục vụ, dùng cả để tìm cụm dư. [[airbnb-2026-replay-database-workload]]
 
 ## Các lựa chọn và đánh đổi
 | Lựa chọn | Được | Mất | Nguồn |
