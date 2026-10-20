@@ -51,4 +51,4 @@ Trang này giữ phần hạ tầng và quy trình của thí nghiệm. Canary v
 - Thí nghiệm có hiệu ứng mạng: Zalando 2026 ([[zalando-2026-zms-budget-split]]) trả lời phần marketplace hai phía bằng cách chia ngân sách theo biến thể, nhưng không có số đo độ lệch trước/sau hay chi phí của việc chia; gán theo cụm hay theo thời gian (switchback) vẫn chưa có nguồn.
 - Phần tiếp của series T-REX (engine nhanh 20 lần, pipeline phân tích offline) và nền tảng mới của Spotify (2020) chưa ingest.
 - Feature flag sinh từ thí nghiệm thành nợ code (DoorDash 2026 dọn bằng agent, [[doordash-2026-don-feature-flag-bang-agent]]): chưa nguồn nào nói nền tảng thí nghiệm nên tự dọn flag khi thí nghiệm kết thúc thế nào.
-- Liên hệ: [[deploy-va-release-an-toan]], [[pipeline-du-lieu-va-analytics]], [[kien-truc-frontend]], [[observability-va-monitoring]].
+- Liên hệ: [[deploy-va-release-an-toan]], [[pipeline-du-lieu-va-analytics]], [[kien-truc-frontend]], [[observability-va-monitoring]], [[nen-tang-ml]] (shadow model, mỗi phiên bản model một cột gắn feature flag ở Instacart 2023).

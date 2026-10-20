@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "4. Hành trình tiến hoá"
 url: "https://tech.instacart.com/how-instacart-modernized-the-prediction-of-real-time-availability-for-hundreds-of-millions-of-items-59b2a82c89fe"
 tags: "Batch scoring, Real-time scoring, Snowflake, Feature store, Streaming, Tiered scheduling, Cost, Model versioning"
-concepts: ["pipeline-du-lieu-va-analytics", "chi-phi-ha-tang"]
+concepts: ["pipeline-du-lieu-va-analytics", "chi-phi-ha-tang", "nen-tang-ml"]
 fulltext: false
 read_via: browser
 ---
@@ -37,5 +37,6 @@ read_via: browser
 - Một đại lượng có thể cần nhiều "phiên bản theo ngữ cảnh"; phơi phiên bản ra ở API thay vì ép một con số cho mọi người dùng.
 
 ## Liên quan
+- [[nen-tang-ml]]
 - Cùng công ty: [[instacart-2020-logical-replica-tu-snapshot]] · [[instacart-2023-item-availability-kien-truc]]
 - [[pipeline-du-lieu-va-analytics]] · [[chi-phi-ha-tang]]

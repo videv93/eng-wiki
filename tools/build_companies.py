@@ -1448,6 +1448,49 @@ for k, add, story in [
 ]:
     name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
 
+# Đợt 39 (2026-10-20): nền tảng ML (feature, training, serving, giám sát), agent, build, lỗi client
+C.update({
+"trendyol": ("Trendyol", """Trendyol là sàn thương mại điện tử Thổ Nhĩ Kỳ; nguồn duy nhất trong wiki (1/2021, blog trendyol-tech) kể team Search đưa mutation testing (PIT) vào pipeline GitLab: chỉ đột biến class đã đổi trong nhánh để vừa vòng CI, kết quả đẩy vào SonarQube để quality gate sẵn có chặn merge, bản đầy đủ chỉ chạy theo yêu cầu [[trendyol-2021-pit-mutation-testing]].""", [
+ (2021, "2. Tăng trưởng", "PIT mutation testing trên code đã đổi của mỗi nhánh, gate qua SonarQube; 15 giây đến 2 phút 44 giây mỗi lần.", "trendyol-2021-pit-mutation-testing")]),
+})
+for k, old, new in [
+ ("bumble", "nguồn duy nhất trong wiki (5/2019, blog bumble-tech) kể", "bài 5/2019 trên blog bumble-tech kể"),
+ ("paypal", "Nguồn duy nhất của PayPal trong wiki là về tổ chức chứ không về kiến trúc: ", "Nguồn đầu tiên của PayPal trong wiki là về tổ chức: "),
+ ("lyft", "Nguồn duy nhất của Lyft trong wiki (2019): ", "Năm 2019, "),
+]:
+    assert old in C[k][1], k
+    C[k] = (C[k][0], C[k][1].replace(old, new), C[k][2])
+for k, add, story in [
+ ("reddit", [(2021, "4. Điều chỉnh", "Inference ML tách khỏi service Python Minsky thành Gazette Inference Service (Go, Kubernetes), mỗi model một pool riêng, deploy bằng file cấu hình.", "reddit-2021-ml-model-serving")],
+  " Năm 2021, inference ML được tách khỏi một service Python dùng chung thành service riêng trên Kubernetes, mỗi model một pool để lỗi, tài nguyên và dependency không còn chung [[reddit-2021-ml-model-serving]]."),
+ ("zillow", [(2022, "3. Quy mô lớn", "Nền tảng serving ML: online flow cùng cú pháp Metaflow, backend Knative + KServe (autoscale theo concurrency, activator, queue-proxy); latency −20–40% theo Zillow.", "zillow-2022-ml-model-serving")],
+  " Năm 2022, nền tảng AI cho phép người làm model tự deploy model thành service bằng một flow Python, trên Knative/KServe chọn vì ML serving là CPU-bound và tải mỗi request chênh nhau nhiều [[zillow-2022-ml-model-serving]]."),
+ ("lyft", [(2017, "3. Quy mô lớn", "Feature Service (Q4 2017): feature định nghĩa bằng SQL, nạp batch (Flyte) và stream (Flink), DynamoDB + Redis cho tra cứu, nhân bản sang Hive cho training (bài 3/2021).", "lyft-2021-ml-feature-serving"),
+           (2021, "3. Quy mô lớn", "LyftLearn trên Kubernetes: notebook lên trong vài giây, container model có version, train song song theo tham số, chi phí mỗi lần train hiện cho người dùng.", "lyft-2021-lyftlearn-training-kubernetes")],
+  " Nền tảng ML gồm Feature Service từ cuối 2017, một định nghĩa feature cho cả training lẫn serving [[lyft-2021-ml-feature-serving]], và LyftLearn trên Kubernetes cho training và batch prediction, không giới hạn thư viện mỗi team [[lyft-2021-lyftlearn-training-kubernetes]]."),
+ ("dropbox", [(2025, "4. Điều chỉnh", "Feature store cho ranking của Dash: Feast + Dynovault, phục vụ viết lại Python → Go (p95 25–35 ms), batch chỉ ghi bản ghi đã đổi (> 1 giờ → < 5 phút).", "dropbox-2025-feature-store-dash")],
+  " Năm 2025, feature store cho ranking của Dash ghép Feast với kho tương thích DynamoDB tự làm, và viết lại đường phục vụ bằng Go vì GIL của Python [[dropbox-2025-feature-store-dash]]."),
+ ("paypal", [(2021, "3. Quy mô lớn", "Quokka: CI/CD cho model chống gian lận + audit pool shadow trên traffic production lấy mẫu; không còn rollback do model lỗi (theo PayPal).", "paypal-2021-ml-model-ci-cd-shadow")],
+  " Về kiến trúc, model chống gian lận được tách khỏi lịch phát hành của code và qua một pool shadow nhận traffic thật trước khi tham gia quyết định (2021) [[paypal-2021-ml-model-ci-cd-shadow]]."),
+ ("yelp", [(2026, "4. Điều chỉnh", "Training Orchestrator: cấu hình Pydantic khai báo step và phụ thuộc, kiểm schema giữa step, chạy local, ghi cấu hình vào MLflow để tái lập.", "yelp-2026-training-orchestrator")],
+  " Tháng 7/2026, việc train model được chuẩn hoá bằng một orchestrator khai báo thay cho script Spark riêng của từng team [[yelp-2026-training-orchestrator]]."),
+ ("doordash", [(2021, "3. Quy mô lớn", "Giám sát model drift: template SQL trên prediction log → metric Prometheus, Grafana, alert trong Terraform; phủ mọi model không cần đăng ký.", "doordash-2021-giam-sat-model-drift")],
+  " Năm 2021, model drift được giám sát mặc định cho mọi model bằng chính hạ tầng Prometheus/Grafana của đội observability [[doordash-2021-giam-sat-model-drift]]."),
+ ("nubank", [(2022, "3. Quy mô lớn", "Thực hành alert cho model real-time: giá trị kỳ vọng + khung thời gian, link hành động, chỉnh/ack tại alert, heartbeat, ngưỡng cỡ mẫu.", "nubank-2022-alert-ml-realtime")],
+  " Năm 2022, kinh nghiệm alert cho model real-time (sai mà không lỗi) được tổng hợp thành quy tắc viết alert [[nubank-2022-alert-ml-realtime]]."),
+ ("openai", [(2026, "4. Điều chỉnh", "Symphony: board Linear làm control plane cho Codex, mỗi issue mở luôn có một agent chạy; mở mã nguồn dạng SPEC.md (năm theo Wayback).", "openai-2026-symphony")],
+  " Năm 2026, một team để Codex viết toàn bộ code rồi dựng Symphony để điều phối agent theo issue thay vì theo phiên tương tác [[openai-2026-symphony]]."),
+ ("render", [(2026, "3. Quy mô lớn", "Bài khái niệm: ứng dụng agent cần queue, idempotency, saga, workflow engine tất định; giới thiệu Render Workflows.", "render-2026-ha-tang-ung-dung-agent")],
+  " Tháng 7/2026, một bài khái niệm trình bày ứng dụng agent như hệ phân tán: tách run khỏi request, idempotency và saga, workflow engine tất định [[render-2026-ha-tang-ung-dung-agent]]."),
+ ("rust", [(2025, "4. Điều chỉnh", "Đổi trình tự bootstrap: tải cả rustc lẫn std beta dựng sẵn, std chỉ cần dựng bằng một compiler, rebase không dựng lại tất cả.", "rust-2025-bootstrap-compiler")],
+  " Năm 2025, trình tự bootstrap của compiler được đổi để std chỉ phải dựng bằng một compiler, bỏ phần lớn `cfg(bootstrap)` và cho cache dùng lại khi rebase [[rust-2025-bootstrap-compiler]]."),
+ ("bumble", [(2018, "3. Quy mô lớn", "Gelato: hệ thu lỗi client tự host thay HockeyApp và hệ JS trên MySQL; LSD queue, Elasticsearch, ReTrace/Symbolic, so lỗi giữa hai phiên bản (bài 12/2020).", "bumble-2020-error-tracking-client")],
+  " Từ 2018, lỗi client của web và app được gom về Gelato, hệ tự host thay HockeyApp sau khi Microsoft đổi luật, với bản tổng hợp lỗi theo phiên bản là một bước của phát hành [[bumble-2020-error-tracking-client]]."),
+ ("ebay", [(2023, "3. Quy mô lớn", "Similarity Engine: ANN (HNSW/ScaNN) trên 1,7 tỉ listing, shard + hot swap + cập nhật gần thời gian thực, filter trong đồ thị có trần bước; p95 12 ms.", "ebay-2023-similarity-engine")],
+  " Năm 2023, một engine vector similarity tìm listing giống nhau trên toàn bộ 1,7 tỉ listing, lọc thuộc tính ngay trong lúc duyệt đồ thị HNSW [[ebay-2023-similarity-engine]]."),
+]:
+    name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
+
 for slug, (name, story, rows) in C.items():
     p = W / "companies" / f"{slug}.md"
     srcs = sorted({r[3] for r in rows}); assert all(s in src for s in srcs), slug

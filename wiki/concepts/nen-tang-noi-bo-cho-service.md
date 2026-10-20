@@ -152,3 +152,4 @@ Tách hệ thống thành nhiều phần (service, hoặc component trong một 
 - Liên hệ: [[xu-ly-su-co-va-on-call]] (nền tảng monitoring và định tuyến alert để mỗi team tự trực, Monzo 2021).
 - Liên hệ: [[quan-ly-fleet-va-migrate-code]] (thay đổi code và cấu hình trên hàng nghìn repo: BOM, Fleetshift, automerge, recipe OpenRewrite).
 - Liên hệ: [[ci-va-build-quy-mo-lon]] (CI như nền tảng nội bộ: runner co giãn, cache, chọn test).
+- Liên hệ: [[nen-tang-ml]] (nền tảng cho người làm model: feature store, training, serving, giám sát; deploy bằng file cấu hình).

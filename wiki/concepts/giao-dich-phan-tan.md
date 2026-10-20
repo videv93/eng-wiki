@@ -1,7 +1,7 @@
 ---
 type: concept
 name: Giao dịch phân tán và nhất quán xuyên service
-sources: [wix-2015-mysql-thay-nosql, eleme-2020-giao-dich-phan-6, ebay-2019-grit-giao-dich-phan-tan, mercari-2019-giao-dich-thanh-toan, notion-2021-shard-postgres, figma-2024-horizontal-sharding, triggerdev-2024-xmin-horizon-vacuum, shopify-2026-redis-sang-mysql, riotgames-2015-chat-phan-3-persistence, wix-2020-6-event-driven-patterns-phan-2, deno-2023-deno-kv-internals, walmart-2019-bcdr-microservices, grammarly-2023-billing-platform, stripe-2026-stripe-credits, clearstreet-2020-transactional-outbox]
+sources: [wix-2015-mysql-thay-nosql, eleme-2020-giao-dich-phan-6, ebay-2019-grit-giao-dich-phan-tan, mercari-2019-giao-dich-thanh-toan, notion-2021-shard-postgres, figma-2024-horizontal-sharding, triggerdev-2024-xmin-horizon-vacuum, shopify-2026-redis-sang-mysql, riotgames-2015-chat-phan-3-persistence, wix-2020-6-event-driven-patterns-phan-2, deno-2023-deno-kv-internals, walmart-2019-bcdr-microservices, grammarly-2023-billing-platform, stripe-2026-stripe-credits, clearstreet-2020-transactional-outbox, render-2026-ha-tang-ung-dung-agent]
 ---
 # Giao dịch phân tán và nhất quán xuyên service
 
@@ -40,6 +40,7 @@ Với một DB quan hệ, `BEGIN … COMMIT` lo hết. Khi dữ liệu bị chia
 - **2024 · Trigger.dev:** queue trên Redis, trạng thái trên Postgres. Khi Postgres quá tải, hai bên lệch nhau và một số queue kẹt, phải can thiệp tay. Họ cần bảo đảm giao dịch mạnh hơn giữa hai kho. [[triggerdev-2024-xmin-horizon-vacuum]]
 - **2025→2026 · Shopify:** chiều ngược lại: reservation trên Redis và sổ tồn kho trên MySQL là hai hệ, nên bước claim không nguyên tử. Họ **đưa reservation về MySQL** (mỗi đơn vị hàng một dòng + `SKIP LOCKED`) để có ACID cho cả reserve lẫn claim, bỏ hẳn một lớp bug. [[shopify-2026-redis-sang-mysql]]
 - **2026 · Stripe:** mọi dịch chuyển giá trị của credit đi qua Originated Money Transfer, vòng đời ba pha `submitted → prepared → disbursed` trong sổ cái; vòng đời credit là máy trạng thái có papertrail và duyệt hai người. Kết hợp nguy hiểm (tài khoản logic với tài khoản tiền thật) bị chặn ở tầng nền tảng chứ không trông vào caller. [[stripe-2026-stripe-credits]]
+- **2026 · Render (nhà cung cấp, bài khái niệm):** agent gọi tool có tác dụng phụ trên queue at-least-once cần cả idempotency (một bước chạy hai lần) lẫn saga (một lần chạy dừng giữa chừng: mỗi hành động có hành động bù, chạy ngược thứ tự). Hành động bù cũng phải idempotent, cũng có thể lỗi nên cần retry có trần, dead-letter và lối thoát bằng tay; bù không phải mặc định khi thành công một phần là chấp nhận được. Workflow engine là chỗ tự nhiên cho saga vì đã ghi bước nào xong. [[render-2026-ha-tang-ung-dung-agent]]
 
 ## Các lựa chọn và đánh đổi
 | Hướng | Ví dụ | Được | Mất |
@@ -56,6 +57,7 @@ Với một DB quan hệ, `BEGIN … COMMIT` lo hết. Khi dữ liệu bị chia
 3. **Nhất quán cuối cùng phải được kiểm chứng**, bằng đối soát và fault injection, không chỉ bằng thiết kế (Mercari).
 4. **Tách trạng thái khỏi sự kiện** để ranh giới giữa các hệ rõ ràng (Ele.me).
 5. Hai kho cho cùng một trạng thái (cache/queue cộng DB) là một giao dịch phân tán trá hình; hoặc gom về một chỗ (Shopify), hoặc chuẩn bị cơ chế phát hiện lệch (Trigger.dev). Xem [[chon-database-theo-workload]].
+6. **Idempotency và bù là hai việc khác nhau:** một cho bước chạy hai lần, một cho lần chạy dừng giữa chừng; hành động bù cũng cần idempotent, retry có trần và lối thoát bằng tay. [[render-2026-ha-tang-ung-dung-agent]] (nhà cung cấp, bài khái niệm)
 
 ## Câu hỏi mở
 - Chưa có nguồn nào kể dùng **2PC/XA trong production** ở quy mô lớn và kết quả thế nào; GRIT chỉ có bài giới thiệu protocol.

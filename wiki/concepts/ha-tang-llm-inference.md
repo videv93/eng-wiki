@@ -45,4 +45,4 @@ Trang này giữ phần **hạ tầng phục vụ** (scale, rollout, phục hồ
 - Dừng chờ người khi gate hỏng (Together AI) hay tự revert theo tín hiệu (Uber 2025, [[uber-2025-arm-multi-architecture]]): chưa có nguồn so sánh cho workload GPU, nơi rollback cũng tốn cold start.
 - KV cache đi theo khi promote shadow hay khi restore: cả hai bài NVIDIA đều nói đang làm, chưa có kết quả.
 - Eval chất lượng chạy liên tục ở production đo những gì và tốn bao nhiêu: Anthropic 2025 mới nêu hướng.
-- Liên hệ: [[tu-dong-hoa-van-hanh]] (autoscaling), [[deploy-va-release-an-toan]], [[failover-va-replica]], [[load-test-va-capacity]], [[chi-phi-ha-tang]].
+- Liên hệ: [[tu-dong-hoa-van-hanh]] (autoscaling), [[deploy-va-release-an-toan]], [[failover-va-replica]], [[load-test-va-capacity]], [[chi-phi-ha-tang]], [[nen-tang-ml]] (serving cho model cổ điển; Zillow 2022 cũng thấy autoscale theo CPU báo nhầm và chuyển sang concurrency).

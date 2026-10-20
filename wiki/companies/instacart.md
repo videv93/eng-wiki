@@ -22,4 +22,5 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[cache-va-invalidation]]
 - [[chi-phi-ha-tang]]
 - [[migration-khong-downtime]]
+- [[nen-tang-ml]]
 - [[pipeline-du-lieu-va-analytics]]

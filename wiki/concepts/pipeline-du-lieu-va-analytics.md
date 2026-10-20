@@ -113,3 +113,4 @@ Trang này nói về pipeline dữ liệu cho analytics, data warehouse/lake và
 - Liên hệ: [[event-driven-va-message-queue]] (CDC, outbox, Kafka), [[migration-khong-downtime]] (shadow, reverse shadow cho pipeline), [[chi-phi-ha-tang]] (compute batch, spot), [[observability-va-monitoring]] (pipeline log/metric), [[tu-dong-hoa-van-hanh]] (auto-remediation cho pipeline).
 - Liên hệ: [[batching-va-round-trip]] (micro-batch, gom file khi ghi lake).
 - Liên hệ: [[thu-nghiem-ab-va-experimentation]] (pipeline metric của thí nghiệm, holdback).
+- Liên hệ: [[nen-tang-ml]] (feature store: cùng định nghĩa cho training và serving, nạp batch/stream, chỉ ghi phần đã đổi).

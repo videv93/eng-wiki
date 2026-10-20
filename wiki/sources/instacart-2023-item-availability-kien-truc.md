@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "4. Hành trình tiến hoá"
 url: "https://tech.instacart.com/instacarts-item-availability-architecture-solving-for-scale-and-consistency-f5661acb20a6"
 tags: "Lazy refresh, Full sync, Snowflake, Kinesis, Upsert, SQL join, Experimentation, Feature flag, Thresholds, Config"
-concepts: ["cache-va-invalidation", "pipeline-du-lieu-va-analytics"]
+concepts: ["cache-va-invalidation", "pipeline-du-lieu-va-analytics", "nen-tang-ml"]
 fulltext: false
 read_via: browser
 ---
@@ -39,5 +39,6 @@ read_via: browser
 - Điểm do pipeline ML sinh ra là dữ liệu dẫn xuất như mọi bảng analytics: cần đường nạp, hạn tuổi và cách thử phiên bản mới ([[pipeline-du-lieu-va-analytics]]).
 
 ## Liên quan
+- [[nen-tang-ml]]
 - Cùng công ty: [[instacart-2020-logical-replica-tu-snapshot]] · [[instacart-2023-item-availability-ml]]
 - [[cache-va-invalidation]] · [[pipeline-du-lieu-va-analytics]]

@@ -1,7 +1,7 @@
 ---
 type: concept
 name: Coding agent trong engineering (migrate, viết lại, chạy song song, quyền hạn)
-sources: [cloudflare-2026-vinext-nextjs-bang-ai, anthropic-2026-claude-code-auto-mode, spotify-2026-honk-migrate-dataset, coinbase-2026-mux-concurrency, allegro-2026-agent-migrate-koin-hilt, doordash-2026-don-feature-flag-bang-agent, shopify-2026-helix-native-migration, anthropic-2026-nhieu-ha-tang-trong-eval-agent, meta-2026-kernelevolve, meta-2026-agent-capacity-efficiency, spotify-2026-coding-khong-con-la-rang-buoc, salesforce-2026-multi-agent-build-test]
+sources: [cloudflare-2026-vinext-nextjs-bang-ai, anthropic-2026-claude-code-auto-mode, spotify-2026-honk-migrate-dataset, coinbase-2026-mux-concurrency, allegro-2026-agent-migrate-koin-hilt, doordash-2026-don-feature-flag-bang-agent, shopify-2026-helix-native-migration, anthropic-2026-nhieu-ha-tang-trong-eval-agent, meta-2026-kernelevolve, meta-2026-agent-capacity-efficiency, spotify-2026-coding-khong-con-la-rang-buoc, salesforce-2026-multi-agent-build-test, openai-2026-symphony]
 ---
 # Coding agent trong engineering
 
@@ -23,6 +23,7 @@ Trang này giữ phần **agent làm việc engineering trên code và hạ tầ
 - **2026 · Meta, 4/2026:** Capacity Efficiency: một nền tảng MCP tools (profiling, lịch sử cấu hình, tìm code) + skills mã hoá kinh nghiệm cho cả tìm cơ hội tối ưu lẫn xử lý hồi quy; AI Regression Solver tạo PR sửa tiến gửi tác giả PR gây hồi quy thay vì revert; chẩn đoán từ khoảng 10 giờ xuống khoảng 30 phút. [[meta-2026-agent-capacity-efficiency]]
 - **2026 · Spotify, 6/2026:** sau hơn 2,5 triệu PR bảo trì tự động của Fleet Management, Honk (Claude qua Agent SDK, mỗi phiên một pod) làm phần sửa code khó; theo Spotify, agent làm kém đi đo được ở codebase phân mảnh, nên chuẩn hoá stack, golden state và lint là hạ tầng cho agent; PR tăng 76% và review thành nút thắt mới. [[spotify-2026-coding-khong-con-la-rang-buoc]]
 - **2026 · Salesforce, 9/2026:** Agent Designer dựng đội agent: orchestrator không được viết file agent, chờ người duyệt thiết kế, ngân sách tính theo topology, verifier trả PASS/WARN/FAIL và được kiểm chéo, tự sửa tối đa 2 lần và 3 USD rồi chuyển người; dựng một đội từ 2–4 giờ xuống 15–30 phút. [[salesforce-2026-multi-agent-build-test]]
+- **2026 · OpenAI:** Symphony biến board Linear thành control plane cho Codex: mỗi issue mở luôn có một agent chạy trong workspace riêng, agent sập thì khởi động lại; agent viết kế hoạch, sinh cây task có phụ thuộc, chỉ làm task không bị chặn, tự tạo issue cho việc ngoài phạm vi; Symphony theo PR qua CI (rebase, chạy lại check flaky). Nút thắt trước đó là sự chú ý của người (quá 3–5 phiên tương tác là năng suất tụt). Theo OpenAI: PR được merge ở vài team +500% trong ba tuần; giao theo ticket thì mất khả năng chỉnh giữa chừng, nên sửa bằng guardrail và skill chứ không sửa tay kết quả. [[openai-2026-symphony]]
 
 ## Các lựa chọn và đánh đổi
 | Lựa chọn | Được | Mất | Nguồn |
@@ -50,6 +51,7 @@ Trang này giữ phần **agent làm việc engineering trên code và hạ tầ
 8. **Mọi vòng tự động cần trần và đường chuyển cho người:** trần lượt, trần tiền, số lần sửa; bên điều phối không tự làm, bên làm không tự duyệt. [[salesforce-2026-multi-agent-build-test]]
 9. **Đo agent là đo cả hạ tầng chạy nó:** tài nguyên container, giới hạn thời gian, giờ chạy đều đổi kết quả; ghi cấu hình như biến thí nghiệm. [[anthropic-2026-nhieu-ha-tang-trong-eval-agent]]
 10. **Đo bằng thiết kế chống chệch:** so chéo trên cùng người (Allegro) đáng tin hơn so người dùng tự nguyện với phần còn lại (Coinbase). [[allegro-2026-agent-migrate-koin-hilt]] [[coinbase-2026-mux-concurrency]]
+11. **Khi agent đã nhanh, nút thắt là sự chú ý của người:** điều phối theo đầu việc (issue) thay vì theo phiên, với vòng điều khiển "mỗi việc mở luôn có một agent đang chạy"; kết quả lệch thì sửa harness (guardrail, skill, tài liệu) chứ không sửa tay. [[openai-2026-symphony]]
 
 ## Câu hỏi mở
 - Mọi nguồn đều từ 2026 và đều do chính công ty kể về công cụ của mình; chưa có bài về bảo trì code do agent viết sau một năm, hay sự cố production do thay đổi của agent.

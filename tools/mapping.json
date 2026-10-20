@@ -1387,7 +1387,8 @@
   ],
   "instacart-2023-item-availability-kien-truc": [
    "cache-va-invalidation",
-   "pipeline-du-lieu-va-analytics"
+   "pipeline-du-lieu-va-analytics",
+   "nen-tang-ml"
   ],
   "allegro-2024-db-sang-data-warehouse": [
    "pipeline-du-lieu-va-analytics",
@@ -1418,7 +1419,8 @@
   ],
   "instacart-2023-item-availability-ml": [
    "pipeline-du-lieu-va-analytics",
-   "chi-phi-ha-tang"
+   "chi-phi-ha-tang",
+   "nen-tang-ml"
   ],
   "grab-2026-data-mesh-dpi": [
    "pipeline-du-lieu-va-analytics",
@@ -2598,6 +2600,63 @@
   "etsy-2017-giam-kich-thuoc-anh": [
    "chi-phi-ha-tang",
    "kien-truc-frontend"
+  ],
+  "trendyol-2021-pit-mutation-testing": [
+   "kiem-thu-do-tin-cay",
+   "ci-va-build-quy-mo-lon"
+  ],
+  "paypal-2021-ml-model-ci-cd-shadow": [
+   "nen-tang-ml",
+   "deploy-va-release-an-toan"
+  ],
+  "openai-2026-symphony": [
+   "coding-agent-trong-engineering"
+  ],
+  "ebay-2023-similarity-engine": [
+   "vector-search-va-index-ann",
+   "ha-tang-tim-kiem"
+  ],
+  "bumble-2020-error-tracking-client": [
+   "observability-va-monitoring",
+   "kien-truc-frontend",
+   "chon-database-theo-workload"
+  ],
+  "zillow-2022-ml-model-serving": [
+   "nen-tang-ml",
+   "load-shedding-va-backpressure"
+  ],
+  "lyft-2021-lyftlearn-training-kubernetes": [
+   "nen-tang-ml",
+   "chi-phi-ha-tang"
+  ],
+  "render-2026-ha-tang-ung-dung-agent": [
+   "giao-dich-phan-tan",
+   "event-driven-va-message-queue"
+  ],
+  "yelp-2026-training-orchestrator": [
+   "nen-tang-ml"
+  ],
+  "rust-2025-bootstrap-compiler": [
+   "ci-va-build-quy-mo-lon"
+  ],
+  "doordash-2021-giam-sat-model-drift": [
+   "nen-tang-ml",
+   "observability-va-monitoring"
+  ],
+  "reddit-2021-ml-model-serving": [
+   "nen-tang-ml",
+   "monolith-va-microservices"
+  ],
+  "lyft-2021-ml-feature-serving": [
+   "nen-tang-ml"
+  ],
+  "nubank-2022-alert-ml-realtime": [
+   "nen-tang-ml",
+   "xu-ly-su-co-va-on-call"
+  ],
+  "dropbox-2025-feature-store-dash": [
+   "nen-tang-ml",
+   "doi-ngon-ngu-va-runtime"
   ]
  },
  "url_slug": {
@@ -3173,7 +3232,22 @@
   "https://go.dev/blog/synctest": "go-2025-testing-synctest",
   "https://medium.com/capital-one-tech/terraform-poka-yokes-writing-effective-scalable-dynamic-and-error-resistant-terraform-dcbd6a0ada6a": "capitalone-2020-terraform-poka-yoke",
   "https://zerodha.tech/blog/infra-monitoring-at-zerodha/": "zerodha-2020-monitoring-prometheus",
-  "https://medium.com/bumble-tech/a-monolithic-architecture-for-our-clients-hundreds-of-versions-how-we-write-and-support-tests-php-e8fe0b79c0bc": "bumble-2019-test-cho-hang-tram-phien-ban-client"
+  "https://medium.com/bumble-tech/a-monolithic-architecture-for-our-clients-hundreds-of-versions-how-we-write-and-support-tests-php-e8fe0b79c0bc": "bumble-2019-test-cho-hang-tram-phien-ban-client",
+  "https://www.reddit.com/r/RedditEng/comments/q14tsw/evolving_reddits_ml_model_deployment_and_serving/": "reddit-2021-ml-model-serving",
+  "https://www.zillow.com/tech/serving-machine-learning-models-efficiently-at-scale-at-zillow/": "zillow-2022-ml-model-serving",
+  "https://eng.lyft.com/ml-feature-serving-infrastructure-at-lyft-d30bf2d3c32a": "lyft-2021-ml-feature-serving",
+  "https://eng.lyft.com/lyftlearn-ml-model-training-infrastructure-built-on-kubernetes-aef8218842bb": "lyft-2021-lyftlearn-training-kubernetes",
+  "https://dropbox.tech/machine-learning/feature-store-powering-realtime-ai-in-dropbox-dash": "dropbox-2025-feature-store-dash",
+  "https://medium.com/paypal-tech/machine-learning-model-ci-cd-and-shadow-platform-8c4f44998c78": "paypal-2021-ml-model-ci-cd-shadow",
+  "https://engineeringblog.yelp.com/2026/07/training-orchestrator-unifying-model-training-at-yelp.html": "yelp-2026-training-orchestrator",
+  "https://doordash.engineering/2021/05/20/monitor-machine-learning-model-drift/": "doordash-2021-giam-sat-model-drift",
+  "https://building.nubank.com.br/best-practices-for-real-time-machine-learning-alerting/": "nubank-2022-alert-ml-realtime",
+  "https://openai.com/index/open-source-codex-orchestration-symphony/": "openai-2026-symphony",
+  "https://render.com/blog/infrastructure-patterns-for-agentic-applications": "render-2026-ha-tang-ung-dung-agent",
+  "https://blog.rust-lang.org/inside-rust/2025/05/29/redesigning-the-initial-bootstrap-sequence/": "rust-2025-bootstrap-compiler",
+  "https://medium.com/bumble-tech/catching-bugs-on-a-client-48c793720b9b": "bumble-2020-error-tracking-client",
+  "https://tech.ebayinc.com/engineering/ebays-blazingly-fast-billion-scale-vector-similarity-engine/": "ebay-2023-similarity-engine",
+  "https://medium.com/trendyol-tech/pit-mutation-testing-on-ci-cd-pipeline-1298f355bae5": "trendyol-2021-pit-mutation-testing"
  },
  "skipped": {
   "https://engineering.zalando.com/posts/2016/07/scaling-our-tech-organization-and-architecture.html": "chỉ là link video talk, không có nội dung",
