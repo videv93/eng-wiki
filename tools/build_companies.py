@@ -1923,6 +1923,62 @@ for k, add, story in [
 ]:
     name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
 
+# Đợt 53 (2026-10-21): danh sách ứng viên đợt 48 trong sheet 'Tất cả bài' (24 bài); 6 công ty mới: square, box, basecamp, heroku, youtube, plentyoffish
+C.update({
+"square": ("Square", """Công ty thanh toán; nguồn duy nhất trong wiki là bài 11/2018 về Cash App. Cash App bắt đầu từ một thử nghiệm Hack Week trên một MySQL; cuối 2016 đã dùng hết cache, chuyển dữ liệu cũ, replica đọc và phần cứng đắt, nên shard bằng Vitess. Vì giữ tiền của khách, họ không chấp nhận transaction xuyên shard trong đường xử lý tiền và đổi domain model quanh entity group (khách hàng); split đầu tiên khoảng 11/2017 là vertical split dưới một giây downtime [[square-2018-sharding-cash]].""", [
+ (2016, "2. Tăng trưởng", "Một MySQL hết cách scale (cache, chuyển dữ liệu lịch sử, replica, phần cứng); chọn Vitess thay vì tự làm.", "square-2018-sharding-cash"),
+ (2017, "2. Tăng trưởng", "Shard split đầu tiên: vertical split bằng replay binlog + `MigrateServedFrom`, dưới 1 giây downtime; entity group theo khách hàng, không transaction xuyên shard cho tiền.", "square-2018-sharding-cash"),
+]),
+"box": ("Box", """Dịch vụ lưu trữ và chia sẻ file cho doanh nghiệp; nguồn duy nhất trong wiki là bài 11/2018 về hạ tầng analytics. Box coi S3 là nguồn sự thật cho dữ liệu analytics, nên tính nhất quán cuối của `list()` (lúc đó) biến thành nguy cơ mất dữ liệu ở bước dedupe và ETL; họ viết Snitch, một filesystem kế thừa S3A với metastore DynamoDB, và phải ép mọi thành phần dùng nó qua cấu hình Hadoop chung [[box-2018-snitch-s3-consistency]].""", [
+ (2017, "3. Quy mô lớn", "Snitch: S3A + metastore DynamoDB phát hiện và chờ list nhất quán, salt khoá chống hot partition, ép qua core-site.xml; chạy hơn một năm (bài 11/2018).", "box-2018-snitch-s3-consistency"),
+]),
+"basecamp": ("Basecamp", """Phần mềm quản lý dự án (37signals); hai nguồn trong wiki đều là báo cáo sự cố gửi khách. Tháng 3/2019 sự cố mạng phía nhà cung cấp cloud làm Basecamp 2 và search của Basecamp 3 offline khoảng 8,5 giờ, vì đường chính, đường dự phòng và đường tạm cùng đi qua nhà cung cấp đó [[basecamp-2019-search-outage]]. Cuối 8/2020, ba sự cố trong năm ngày ở hai data center on-prem: hai đường mạng "độc lập" chung một điểm ở nhà mạng, Redis liên DC rơi vào vòng resync, hardware load balancer crash và router không theo kịp failover; họ tính chuyển sang software load balancer [[basecamp-2020-ba-su-co-mot-tuan]].""", [
+ (2019, "3. Quy mô lớn", "Sự cố mạng nhà cung cấp cloud: Basecamp 2 và search Basecamp 3 offline khoảng 8,5 giờ; mọi đường dự phòng cùng nhà cung cấp.", "basecamp-2019-search-outage"),
+ (2020, "3. Quy mô lớn", "Ba sự cố trong 5 ngày: phụ thuộc ẩn giữa hai nhà mạng, Redis vượt replication buffer, hardware LB crash + router không đồng bộ; kế hoạch thay LB phần cứng bằng phần mềm.", "basecamp-2020-ba-su-co-mot-tuan"),
+]),
+"heroku": ("Heroku", """Nền tảng PaaS, quản lý hàng triệu database cho khách. Nguồn duy nhất trong wiki là bài 6/2018: vá một lỗ hổng Redis bị cấm công bố trên toàn fleet trong năm tuần nhờ image bất biến, thay standby trước rồi failover trong cửa sổ maintenance của từng khách, và lên lịch thay máy theo giờ làm việc của người trực [[heroku-2018-rolling-redis-fleet]].""", [
+ (2018, "3. Quy mô lớn", "Fleet roll Redis (CVE-2018-11218): image mới, thay standby, failover theo cửa sổ maintenance, giới hạn song song, chỉ chạy trong giờ làm việc của on-call; xong trong 5 tuần.", "heroku-2018-rolling-redis-fleet"),
+]),
+"youtube": ("YouTube", """Nguồn duy nhất trong wiki là bản tóm tắt của HighScalability (2007) cho một talk của YouTube, nguồn thứ cấp với số liệu 2006–2007: 100 triệu lượt xem/ngày với một nhóm rất nhỏ, vòng lặp tìm và sửa nút thắt nhiều lần mỗi ngày. Video phổ biến lên CDN, video long tail phục vụ từ colo nơi cache ít tác dụng; thumbnail nhiều file nhỏ khó hơn video và được chuyển sang BigTable; database đi từ master + read slave sang shard theo user, giảm 30% phần cứng [[youtube-2007-highscalability-kien-truc]].""", [
+ (2006, "2. Tăng trưởng", "(Qua HighScalability) 100 triệu lượt xem/ngày (7/2006); Python + MySQL + lighttpd; CDN cho video phổ biến, BigTable cho thumbnail; master + read slave → shard theo user.", "youtube-2007-highscalability-kien-truc"),
+]),
+"plentyoffish": ("PlentyOfFish", """Site hẹn hò do nhà sáng lập Markus Frind vận hành một mình. Nguồn duy nhất trong wiki là bản tóm tắt của HighScalability (2007, cập nhật tới 2009), nguồn thứ cấp: 1,2 tỉ page view/tháng trên 2 web server và 3 DB server Windows/SQL Server, sticky session ở load balancer phần cứng, CDN cho ảnh, tách đọc/ghi và denormalize; tới 2009 vẫn scale up lên máy DB 512 GB RAM [[plentyoffish-2007-highscalability-kien-truc]].""", [
+ (2007, "1. Khởi đầu", "(Qua HighScalability) Một người, 2 web + 3 DB server, ServerIron sticky session, Akamai, gzip mọi output, tách đọc/ghi; 2009 máy DB 512 GB RAM, RamSan.", "plentyoffish-2007-highscalability-kien-truc"),
+]),
+})
+for k, add, story in [
+ ("zalando", [(2022, "3. Quy mô lớn", "Transactional outbox trên AWS: DynamoDB Streams làm outbox, Lambda phát lên Nakadi, SQS DLQ + CronJob gửi lại; không giữ thứ tự event.", "zalando-2022-transactional-outbox-dynamodb")],
+  " Năm 2022, Zalando Payments tách việc phát event khỏi request đồng bộ bằng transactional outbox dựa trên DynamoDB Streams và Lambda, chấp nhận event lệch thứ tự để request chỉ còn phụ thuộc DynamoDB [[zalando-2022-transactional-outbox-dynamodb]]."),
+ ("dropbox", [(2014, "3. Quy mô lớn", "Script nâng OS cài lại cả cặp master-replica đang chạy; khôi phục từ backup mất gần hai ngày; thêm kiểm trạng thái tại máy và replay binlog song song.", "dropbox-2014-outage-post-mortem"),
+              (2018, "3. Quy mô lớn", "Bandaid (Go): service proxy với hàng đợi LIFO user-space, worker pool cố định, canary theo trọng số, nhiều thuật toán LB, retry loại host đã thử.", "dropbox-2018-bandaid-service-proxy"),
+              (2019, "3. Quy mô lớn", "Kafka: test tự động tìm biên throughput bằng binary search, khoảng 60 MB/s/broker, cấp 50 MB/s để chịu 20% broker offline.", "dropbox-2019-kafka-throughput-limit"),
+              (2015, "4. Điều chỉnh", "Python 2 → 3 cho app desktop: Hack Week 2015/2016, CI chế độ Python 3, bật dần test và mypy, code chạy cả hai, giai đoạn lai khoảng 7 tháng (bài 2/2019).", "dropbox-2019-python-3-tang-dan"),
+              (2019, "3. Quy mô lớn", "Bandaid LB dùng utilization do backend gắn vào response + lỗi gần đây + decay; tải giữa backend đều hơn.", "dropbox-2019-bandaid-load-balancing")],
+  " Các bài cũ hơn kể nền móng: tháng 1/2014 một script nâng OS cài lại cả cặp master-replica đang chạy và việc khôi phục từ backup kéo dài gần hai ngày, dẫn tới kiểm trạng thái ngay trên máy đích [[dropbox-2014-outage-post-mortem]]. Bandaid, service proxy tự viết bằng Go, dùng hàng đợi LIFO trong user-space và canary theo trọng số (2018) [[dropbox-2018-bandaid-service-proxy]], rồi cân bằng tải theo utilization do backend tự báo (2019) [[dropbox-2019-bandaid-load-balancing]]. Năm 2019 đội Jetstream tự động tìm biên throughput của Kafka [[dropbox-2019-kafka-throughput-limit]], và đội desktop kể cách chuyển hơn 1 triệu dòng Python sang Python 3 mà vẫn phát bản Python 2 [[dropbox-2019-python-3-tang-dan]]."),
+ ("slack", [(2025, "3. Quy mô lớn", "Anomaly Event Response: phát hiện bất thường theo ngưỡng từng tổ chức, tự cắt session trong vài phút, audit log nối về session gốc.", "slack-2025-anomaly-event-response")],
+  " Về bảo mật, năm 2025 Slack thêm phản ứng tự động: phát hiện hành vi bất thường theo baseline của từng tổ chức và tự cắt session của user trong vài phút [[slack-2025-anomaly-event-response]]."),
+ ("airbnb", [(2011, "2. Tăng trưởng", "Sự cố EBS us-east 4/2011: khoảng 30 phút downtime nhờ RDS Multi-AZ; job nền và search phụ thuộc slave, deploy giữa sự cố làm hết RAM.", "airbnb-2011-aws-outage"),
+             (2015, "3. Quy mô lớn", "Nebula: delta DynamoDB + snapshot HFile sau một API versioned, pipeline Spark merge; làm lại search indexing build offline, deploy như binary (bài 12/2016).", "airbnb-2016-nebula")],
+  " Ngược về đầu: sự cố AWS tháng 4/2011 chỉ gây khoảng 30 phút downtime nhờ RDS Multi-AZ, nhưng lộ ra phụ thuộc ngầm của job nền và search vào slave [[airbnb-2011-aws-outage]]. Năm 2015–2016, Nebula ghép delta store trên DynamoDB với snapshot tĩnh để vừa phục vụ ms vừa thao tác hàng loạt, và search indexing được làm lại theo kiểu build offline rồi deploy như binary [[airbnb-2016-nebula]]."),
+ ("pinterest", [(2011, "2. Tăng trưởng", "Sharding MySQL: 4.096 shard ảo, ID 64 bit chứa shard/type/local, object JSON + bảng mapping, chỉ đọc/ghi master; chạy từ đầu 2012 (bài 8/2015).", "pinterest-2015-sharding-mysql")],
+  " Chi tiết lớp lưu trữ được kể năm 2015: 4.096 shard ảo trên MySQL, ID 64 bit tự chỉ shard, object dạng JSON để không phải ALTER, và nguyên tắc không đọc slave trong production [[pinterest-2015-sharding-mysql]]."),
+ ("quora", [(2020, "3. Quy mô lớn", "Từ vertical sharding (chuyển bảng giữa partition) sang horizontal sharding theo bảng, range-based; migrate qua dark read/write, cutover bằng rename, replay ngược.", "quora-2020-mysql-sharding")],
+  " Năm 2020, Quora kể việc tự làm sharding MySQL: từ chuyển cả bảng giữa các partition sang shard theo dải cho vài bảng lớn, migrate qua dark read/write và replay ngược để có đường lùi [[quora-2020-mysql-sharding]]."),
+ ("twitter", [(2014, "3. Quy mô lớn", "(Qua HighScalability, talk Yao Yue) Redis 105 TB RAM, 39 triệu QPS: fork 2.4 thêm Hybrid List và BTree, cluster qua proxy, log tổng hợp tại máy.", "twitter-2014-redis-105tb")],
+  " Ở tầng cache, theo talk của Yao Yue năm 2014 (qua HighScalability), Redis giữ timeline trên hơn 10.000 instance với kiểu dữ liệu tự thêm để latency ghi khi fan-out dự đoán được [[twitter-2014-redis-105tb]]."),
+ ("jepsen", [(2013, "3. Quy mô lớn", "Kafka 0.8 (thiết kế replication): ISR co về một node rồi bầu leader mới, mất 520/987 ghi đã ack.", "jepsen-2013-kafka-0-8"),
+             (2013, "3. Quy mô lớn", "Cassandra 2.0.0: last-write-wins mất 28% ghi khi sửa cell, row isolation theo xác suất, lightweight transaction mất 1–5% ghi.", "jepsen-2013-cassandra-2-0"),
+             (2022, "3. Quy mô lớn", "Redpanda 21.10.1: 10 vấn đề (ghi trùng mặc định, aborted read, mất ghi transaction); transaction Kafka không cô lập ghi.", "jepsen-2022-redpanda-21-10-1"),
+             (2025, "3. Quy mô lớn", "RDS for PostgreSQL Multi-AZ: Long Fork khi đọc từ replica do thứ tự visibility của primary và WAL khác nhau.", "jepsen-2025-rds-postgresql-17-4"),
+             (2025, "3. Quy mô lớn", "NATS 2.12.1: fsync mỗi 2 phút + crash OS hoặc file hỏng gây mất message đã ack và split-brain.", "jepsen-2025-nats-2-12-1")],
+  " Các báo cáo khác cho thấy cùng một mẫu qua hơn một thập kỷ: năm 2013, thiết kế replication của Kafka 0.8 mất một nửa số ghi đã ack khi ISR co về một node [[jepsen-2013-kafka-0-8]], và Cassandra mất ghi khi sửa cell do last-write-wins [[jepsen-2013-cassandra-2-0]]; năm 2022 Redpanda ghi trùng với cấu hình mặc định [[jepsen-2022-redpanda-21-10-1]]; năm 2025 RDS for PostgreSQL vi phạm Snapshot Isolation khi đọc từ replica [[jepsen-2025-rds-postgresql-17-4]] và NATS mất dữ liệu khi crash cấp OS vì fsync lười [[jepsen-2025-nats-2-12-1]]."),
+]:
+    name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
+LABEL[("dropbox", 2015, "dropbox-2019-python-3-tang-dan")] = "2015→2019"
+LABEL[("airbnb", 2015, "airbnb-2016-nebula")] = "2015→2016"
+LABEL[("pinterest", 2011, "pinterest-2015-sharding-mysql")] = "2011→2012"
+LABEL[("box", 2017, "box-2018-snitch-s3-consistency")] = "~2017"
+
 for slug, (name, story, rows) in C.items():
     p = W / "companies" / f"{slug}.md"
     srcs = sorted({r[3] for r in rows}); assert all(s in src for s in srcs), slug

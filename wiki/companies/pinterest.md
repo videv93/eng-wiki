@@ -2,12 +2,12 @@
 type: "company"
 name: "Pinterest"
 years: "2013–2021"
-sources: 8
+sources: 9
 ---
 # Pinterest
 
 ## Mạch tiến hoá
-Năm 2015 Pinterest sinh sẵn nội dung cho mọi user và lưu trong HBase, cách đã đưa họ tới 100 triệu MAU nhưng tốn lưu trữ và khó thử nghiệm. Họ xây 9 hệ thống C++/RocksDB để sinh feed lúc đọc [[pinterest-2018-kien-truc-feed]]. Phía dưới là tầng cache memcached + mcrouter sidecar, hơn 150 triệu req/s [[pinterest-2020-scale-cache]]. Mảng quảng cáo chạy hai pipeline Kafka Streams hot-hot cho ngân sách và pacing, tự chuyển theo health (2021) [[pinterest-2021-ads-streaming-ha]]. Mốc sớm nhất trong wiki là năm 2014: pipeline analytics batch hằng ngày trên Hadoop ghi vào HBase đã gộp sẵn [[pinterest-2014-analytics-pipeline]]. Trước đó, theo talk được HighScalability tóm tắt (2013), họ đi từ một MySQL (2010) qua giai đoạn năm công nghệ DB cùng hỏng tới MySQL shard thủ công với ID nhúng shard (2012) [[pinterest-2013-tu-0-den-hang-chuc-ty-pageview]]; năm 2017 họ dựng tracing phân tán Pintrace [[pinterest-2017-distributed-tracing]]. Năm 2020, CI của monorepo Java dùng đồ thị Bazel để chỉ chạy target bị ảnh hưởng, P50 nhanh gấp 2,7 lần [[pinterest-2021-ci-nhanh-hon-50]]. Đầu 2020, bật HTTP/2 cho vài endpoint làm lộ lỗi rò bộ nhớ ở app iOS, mất vài tháng truy và gần một năm mới bật lại [[pinterest-2021-su-co-oom-ios]].
+Năm 2015 Pinterest sinh sẵn nội dung cho mọi user và lưu trong HBase, cách đã đưa họ tới 100 triệu MAU nhưng tốn lưu trữ và khó thử nghiệm. Họ xây 9 hệ thống C++/RocksDB để sinh feed lúc đọc [[pinterest-2018-kien-truc-feed]]. Phía dưới là tầng cache memcached + mcrouter sidecar, hơn 150 triệu req/s [[pinterest-2020-scale-cache]]. Mảng quảng cáo chạy hai pipeline Kafka Streams hot-hot cho ngân sách và pacing, tự chuyển theo health (2021) [[pinterest-2021-ads-streaming-ha]]. Mốc sớm nhất trong wiki là năm 2014: pipeline analytics batch hằng ngày trên Hadoop ghi vào HBase đã gộp sẵn [[pinterest-2014-analytics-pipeline]]. Trước đó, theo talk được HighScalability tóm tắt (2013), họ đi từ một MySQL (2010) qua giai đoạn năm công nghệ DB cùng hỏng tới MySQL shard thủ công với ID nhúng shard (2012) [[pinterest-2013-tu-0-den-hang-chuc-ty-pageview]]; năm 2017 họ dựng tracing phân tán Pintrace [[pinterest-2017-distributed-tracing]]. Năm 2020, CI của monorepo Java dùng đồ thị Bazel để chỉ chạy target bị ảnh hưởng, P50 nhanh gấp 2,7 lần [[pinterest-2021-ci-nhanh-hon-50]]. Đầu 2020, bật HTTP/2 cho vài endpoint làm lộ lỗi rò bộ nhớ ở app iOS, mất vài tháng truy và gần một năm mới bật lại [[pinterest-2021-su-co-oom-ios]]. Chi tiết lớp lưu trữ được kể năm 2015: 4.096 shard ảo trên MySQL, ID 64 bit tự chỉ shard, object dạng JSON để không phải ALTER, và nguyên tắc không đọc slave trong production [[pinterest-2015-sharding-mysql]].
 
 ## Timeline
 Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
@@ -16,6 +16,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 |---|---|---|---|
 | 2010 | 1. Khởi đầu | 1 MySQL nhỏ trên Rackspace (3/2010) → EC2, MySQL + slave, MongoDB cho counter (1/2011). | [[pinterest-2013-tu-0-den-hang-chuc-ty-pageview]] |
 | 2011 | 2. Tăng trưởng | Gấp đôi mỗi 1,5 tháng: 5 công nghệ DB (Cassandra, Membase, Mongo...) hỏng đủ kiểu; kiến trúc lại về MySQL shard + Redis + Memcache + Solr (1/2012). | [[pinterest-2013-tu-0-den-hang-chuc-ty-pageview]] |
+| 2011→2012 | 2. Tăng trưởng | Sharding MySQL: 4.096 shard ảo, ID 64 bit chứa shard/type/local, object JSON + bảng mapping, chỉ đọc/ghi master; chạy từ đầu 2012 (bài 8/2015). | [[pinterest-2015-sharding-mysql]] |
 | 2012 | 3. Quy mô lớn | Preshard 8 máy × 512 DB, ID 64 bit nhúng shard ID; chuyển dữ liệu 4–5 tháng có feature freeze; 88 MySQL, 200 Memcache, 40 kỹ sư (10/2012). | [[pinterest-2013-tu-0-den-hang-chuc-ty-pageview]] |
 | 2014 | 2. Tăng trưởng | Analytics cho doanh nghiệp: pipeline Hadoop MapReduce hằng ngày (khoảng 100 job, từng mất 19 giờ) ghi vào HBase gộp sẵn. | [[pinterest-2014-analytics-pipeline]] |
 | 2015 | 3. Quy mô lớn | 100 triệu MAU; feed sinh sẵn (fan-out lúc ghi) lưu trong HBase. | [[pinterest-2018-kien-truc-feed]] |

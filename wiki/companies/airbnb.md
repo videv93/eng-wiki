@@ -1,20 +1,22 @@
 ---
 type: "company"
 name: "Airbnb"
-years: "2015–2026"
-sources: 15
+years: "2011–2026"
+sources: 17
 ---
 # Airbnb
 
 ## Mạch tiến hoá
-Airbnb chuyển từ một ứng dụng Rails khổng lồ sang SOA, và lộ ra chi phí test: deep integration test cho mọi service không scale, nên họ chuyển sang tháp test + CD có canary analysis [[airbnb-2020-test-pipeline-soa]]. Năm 2025 với ba trụ sản phẩm, data warehouse chọn tách hoặc gộp mô hình tuỳ domain [[airbnb-2025-du-lieu-da-san-pham]]. Ở tầng dữ liệu, kho key-value Mussel đi từ quota QPS tĩnh sang quản lý traffic thích ứng: tính phí theo chi phí thật, cắt tải theo mức quan trọng, chặn hot key [[airbnb-2026-adaptive-traffic-kv-store]]. Với hơn một nghìn microservice do hàng trăm team giữ, năm 2022 Airbnb gom quy trình sự cố vào một bot Slack; khi có Log4j, bot gọi hơn 300 team trong vài phút [[airbnb-2022-incident-management-slack]]. Năm 2026 team Observability gỡ phụ thuộc vòng giữa metrics platform và chính hạ tầng nó quan sát (Kubernetes, Istio) [[airbnb-2026-monitoring-reliably]]. Về observability, năm 2017 khi chưa có đội vận hành, alert được viết như code và sinh theo inventory để định tuyến tới chủ của từng role [[airbnb-2017-alerting-framework]]; khoảng 2021–2026 họ rời nhà cung cấp tính tiền theo lượng nạp, dựng lại cả hệ metric trên Prometheus, và rút ra bài học là phải sở hữu lớp tương tác [[airbnb-2026-tu-vendor-den-tu-van-hanh-observability]]. Khi tách Rails sang SOA, kiểm tra quyền bị nhân bản ở các presentation service; từ 2020 nó được dời xuống data service và gom về Himeji, một hệ phân quyền tập trung kiểu Zanzibar [[airbnb-2021-himeji-authorization]]. Về thí nghiệm sản phẩm, từ 2019 mọi thí nghiệm phải qua ba guardrail trên metric quan trọng của công ty, trượt thì đưa các bên thảo luận trước khi launch [[airbnb-2021-experimentation-guardrails]]. Từ monolith Rails, DB chính được tách dọc theo chức năng bằng chính replication của MySQL (2015) [[airbnb-2015-tach-database-chinh]], và hàng đợi job trung tâm trên một Redis được thay bằng hàng đợi riêng cho từng service khi chuyển sang SOA [[airbnb-2019-dynein-delayed-job-queue]]. Các bài 2026 kể phần nền tảng: replay traffic DB thật để nâng MySQL cả fleet [[airbnb-2026-replay-database-workload]], kho metrics tự vận hành với shuffle sharding [[airbnb-2026-metrics-storage-chiu-loi]], và nền tảng dynamic config Sitar coi config như code [[airbnb-2026-dynamic-config-an-toan]] [[airbnb-2026-sitar-agent-sidecar-config]].
+Airbnb chuyển từ một ứng dụng Rails khổng lồ sang SOA, và lộ ra chi phí test: deep integration test cho mọi service không scale, nên họ chuyển sang tháp test + CD có canary analysis [[airbnb-2020-test-pipeline-soa]]. Năm 2025 với ba trụ sản phẩm, data warehouse chọn tách hoặc gộp mô hình tuỳ domain [[airbnb-2025-du-lieu-da-san-pham]]. Ở tầng dữ liệu, kho key-value Mussel đi từ quota QPS tĩnh sang quản lý traffic thích ứng: tính phí theo chi phí thật, cắt tải theo mức quan trọng, chặn hot key [[airbnb-2026-adaptive-traffic-kv-store]]. Với hơn một nghìn microservice do hàng trăm team giữ, năm 2022 Airbnb gom quy trình sự cố vào một bot Slack; khi có Log4j, bot gọi hơn 300 team trong vài phút [[airbnb-2022-incident-management-slack]]. Năm 2026 team Observability gỡ phụ thuộc vòng giữa metrics platform và chính hạ tầng nó quan sát (Kubernetes, Istio) [[airbnb-2026-monitoring-reliably]]. Về observability, năm 2017 khi chưa có đội vận hành, alert được viết như code và sinh theo inventory để định tuyến tới chủ của từng role [[airbnb-2017-alerting-framework]]; khoảng 2021–2026 họ rời nhà cung cấp tính tiền theo lượng nạp, dựng lại cả hệ metric trên Prometheus, và rút ra bài học là phải sở hữu lớp tương tác [[airbnb-2026-tu-vendor-den-tu-van-hanh-observability]]. Khi tách Rails sang SOA, kiểm tra quyền bị nhân bản ở các presentation service; từ 2020 nó được dời xuống data service và gom về Himeji, một hệ phân quyền tập trung kiểu Zanzibar [[airbnb-2021-himeji-authorization]]. Về thí nghiệm sản phẩm, từ 2019 mọi thí nghiệm phải qua ba guardrail trên metric quan trọng của công ty, trượt thì đưa các bên thảo luận trước khi launch [[airbnb-2021-experimentation-guardrails]]. Từ monolith Rails, DB chính được tách dọc theo chức năng bằng chính replication của MySQL (2015) [[airbnb-2015-tach-database-chinh]], và hàng đợi job trung tâm trên một Redis được thay bằng hàng đợi riêng cho từng service khi chuyển sang SOA [[airbnb-2019-dynein-delayed-job-queue]]. Các bài 2026 kể phần nền tảng: replay traffic DB thật để nâng MySQL cả fleet [[airbnb-2026-replay-database-workload]], kho metrics tự vận hành với shuffle sharding [[airbnb-2026-metrics-storage-chiu-loi]], và nền tảng dynamic config Sitar coi config như code [[airbnb-2026-dynamic-config-an-toan]] [[airbnb-2026-sitar-agent-sidecar-config]]. Ngược về đầu: sự cố AWS tháng 4/2011 chỉ gây khoảng 30 phút downtime nhờ RDS Multi-AZ, nhưng lộ ra phụ thuộc ngầm của job nền và search vào slave [[airbnb-2011-aws-outage]]. Năm 2015–2016, Nebula ghép delta store trên DynamoDB với snapshot tĩnh để vừa phục vụ ms vừa thao tác hàng loạt, và search indexing được làm lại theo kiểu build offline rồi deploy như binary [[airbnb-2016-nebula]].
 
 ## Timeline
 Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 
 | Năm | Giai đoạn | Thay đổi | Nguồn |
 |---|---|---|---|
+| 2011 | 2. Tăng trưởng | Sự cố EBS us-east 4/2011: khoảng 30 phút downtime nhờ RDS Multi-AZ; job nền và search phụ thuộc slave, deploy giữa sự cố làm hết RAM. | [[airbnb-2011-aws-outage]] |
 | 2015 | 2. Tăng trưởng | Tách hộp thư tin nhắn khỏi DB MySQL chính bằng promote read replica của RDS: hai tuần, dưới 7,5 phút downtime, ghi trên DB chính giảm 33% (bài 10/2015). | [[airbnb-2015-tach-database-chinh]] |
+| 2015→2016 | 3. Quy mô lớn | Nebula: delta DynamoDB + snapshot HFile sau một API versioned, pipeline Spark merge; làm lại search indexing build offline, deploy như binary (bài 12/2016). | [[airbnb-2016-nebula]] |
 | 2017 | 2. Tăng trưởng | Alert as code với Interferon: Ruby DSL, sinh alert theo inventory host + metadata sở hữu, review, dry-run, đồng bộ Datadog mỗi giờ (dùng từ cuối 2014). | [[airbnb-2017-alerting-framework]] |
 | 2019 | 3. Quy mô lớn | Dynein: thay Resque trên một Redis bằng SQS mỗi service một queue + scheduler DynamoDB tự viết (thay Quartz/MySQL), 1.000 QPS với dưới 1/3 chi phí. | [[airbnb-2019-dynein-delayed-job-queue]] |
 | 2020 | 3. Quy mô lớn | Rails → SOA; pipeline test mới: shallow test ở CI, deep test + canary analysis ở CD. | [[airbnb-2020-test-pipeline-soa]] |
@@ -38,6 +40,8 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[deploy-va-release-an-toan]]
 - [[do-tin-cay-va-multi-region]]
 - [[event-driven-va-message-queue]]
+- [[failover-va-replica]]
+- [[ha-tang-tim-kiem]]
 - [[hot-partition-va-thundering-herd]]
 - [[load-shedding-va-backpressure]]
 - [[load-test-va-capacity]]
@@ -46,7 +50,9 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[multi-tenancy-va-co-lap-tenant]]
 - [[nen-tang-noi-bo-cho-service]]
 - [[observability-va-monitoring]]
+- [[pipeline-du-lieu-va-analytics]]
 - [[sharding-va-tach-database]]
+- [[su-co-va-postmortem]]
 - [[thu-nghiem-ab-va-experimentation]]
 - [[tu-dong-hoa-van-hanh]]
 - [[xac-thuc-va-phan-quyen]]

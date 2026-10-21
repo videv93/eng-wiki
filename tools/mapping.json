@@ -3768,6 +3768,121 @@
   "hrt-2026-systemverilog-language-server": [
    "ci-va-build-quy-mo-lon",
    "he-thong-do-tre-thap"
+  ],
+  "basecamp-2019-search-outage": [
+   "su-co-va-postmortem",
+   "do-tin-cay-va-multi-region"
+  ],
+  "box-2018-snitch-s3-consistency": [
+   "pipeline-du-lieu-va-analytics",
+   "hot-partition-va-thundering-herd"
+  ],
+  "dropbox-2014-outage-post-mortem": [
+   "su-co-va-postmortem",
+   "failover-va-replica",
+   "tu-dong-hoa-van-hanh"
+  ],
+  "dropbox-2019-bandaid-load-balancing": [
+   "load-shedding-va-backpressure",
+   "nen-tang-noi-bo-cho-service",
+   "hot-partition-va-thundering-herd"
+  ],
+  "slack-2025-anomaly-event-response": [
+   "bao-mat-ha-tang-va-secret",
+   "xac-thuc-va-phan-quyen",
+   "tu-dong-hoa-van-hanh"
+  ],
+  "heroku-2018-rolling-redis-fleet": [
+   "tu-dong-hoa-van-hanh",
+   "failover-va-replica",
+   "bao-mat-ha-tang-va-secret",
+   "xu-ly-su-co-va-on-call"
+  ],
+  "square-2018-sharding-cash": [
+   "sharding-va-tach-database",
+   "giao-dich-phan-tan",
+   "migration-khong-downtime"
+  ],
+  "dropbox-2019-python-3-tang-dan": [
+   "doi-ngon-ngu-va-runtime",
+   "deploy-va-release-an-toan"
+  ],
+  "jepsen-2013-cassandra-2-0": [
+   "kiem-thu-do-tin-cay",
+   "chon-database-theo-workload",
+   "giao-dich-phan-tan"
+  ],
+  "quora-2020-mysql-sharding": [
+   "sharding-va-tach-database",
+   "migration-khong-downtime",
+   "chi-phi-ha-tang"
+  ],
+  "jepsen-2013-kafka-0-8": [
+   "kiem-thu-do-tin-cay",
+   "event-driven-va-message-queue",
+   "failover-va-replica"
+  ],
+  "zalando-2022-transactional-outbox-dynamodb": [
+   "giao-dich-phan-tan",
+   "event-driven-va-message-queue"
+  ],
+  "airbnb-2011-aws-outage": [
+   "su-co-va-postmortem",
+   "failover-va-replica",
+   "do-tin-cay-va-multi-region"
+  ],
+  "jepsen-2025-rds-postgresql-17-4": [
+   "kiem-thu-do-tin-cay",
+   "giao-dich-phan-tan",
+   "failover-va-replica"
+  ],
+  "dropbox-2018-bandaid-service-proxy": [
+   "load-shedding-va-backpressure",
+   "nen-tang-noi-bo-cho-service",
+   "deploy-va-release-an-toan"
+  ],
+  "basecamp-2020-ba-su-co-mot-tuan": [
+   "su-co-va-postmortem",
+   "do-tin-cay-va-multi-region",
+   "failover-va-replica"
+  ],
+  "plentyoffish-2007-highscalability-kien-truc": [
+   "scale-doc-truoc",
+   "chi-phi-ha-tang"
+  ],
+  "youtube-2007-highscalability-kien-truc": [
+   "sharding-va-tach-database",
+   "cache-va-invalidation",
+   "chi-phi-ha-tang"
+  ],
+  "dropbox-2019-kafka-throughput-limit": [
+   "load-test-va-capacity",
+   "event-driven-va-message-queue"
+  ],
+  "twitter-2014-redis-105tb": [
+   "cache-va-invalidation",
+   "realtime-va-fan-out",
+   "observability-va-monitoring"
+  ],
+  "jepsen-2022-redpanda-21-10-1": [
+   "kiem-thu-do-tin-cay",
+   "event-driven-va-message-queue",
+   "giao-dich-phan-tan"
+  ],
+  "jepsen-2025-nats-2-12-1": [
+   "kiem-thu-do-tin-cay",
+   "event-driven-va-message-queue",
+   "failover-va-replica"
+  ],
+  "airbnb-2016-nebula": [
+   "chon-database-theo-workload",
+   "pipeline-du-lieu-va-analytics",
+   "ha-tang-tim-kiem"
+  ],
+  "pinterest-2015-sharding-mysql": [
+   "sharding-va-tach-database",
+   "sinh-id-phan-tan",
+   "chon-database-theo-workload"
   ]
  },
  "url_slug": {
@@ -4613,7 +4728,31 @@
   "https://www.hudsonrivertrading.com/hrtbeat/verify-custom-hardware/": "hrt-2021-verify-custom-hardware",
   "https://www.hudsonrivertrading.com/hrtbeat/building-robust-codebases-with-pythons-type-annotations/": "hrt-2024-python-type-annotations",
   "https://www.hudsonrivertrading.com/hrtbeat/designing-a-systemverilog-language-server/": "hrt-2026-systemverilog-language-server",
-  "https://www.hudsonrivertrading.com/hrtbeat/hrtworker-a-sharedworker-framework/": "hrt-2025-hrtworker-sharedworker"
+  "https://www.hudsonrivertrading.com/hrtbeat/hrtworker-a-sharedworker-framework/": "hrt-2025-hrtworker-sharedworker",
+  "https://engineering.zalando.com/posts/2022/02/transactional-outbox-with-aws-lambda-and-dynamodb.html": "zalando-2022-transactional-outbox-dynamodb",
+  "https://dropbox.tech/infrastructure/outage-post-mortem": "dropbox-2014-outage-post-mortem",
+  "https://dropbox.tech/infrastructure/meet-bandaid-the-dropbox-service-proxy": "dropbox-2018-bandaid-service-proxy",
+  "https://dropbox.tech/infrastructure/enhancing-bandaid-load-balancing-at-dropbox-by-leveraging-real-time-backend-server-load-information": "dropbox-2019-bandaid-load-balancing",
+  "https://dropbox.tech/infrastructure/finding-kafkas-throughput-limit-in-dropbox-infrastructure": "dropbox-2019-kafka-throughput-limit",
+  "https://dropbox.tech/application/incrementally-migrating-over-one-million-lines-of-code-from-python-2-to-python-3": "dropbox-2019-python-3-tang-dan",
+  "https://slack.engineering/building-slacks-anomaly-event-response/": "slack-2025-anomaly-event-response",
+  "https://medium.com/airbnb-engineering/when-the-cloud-gets-dark-how-amazons-outage-affected-airbnb-66eaf8c0f162": "airbnb-2011-aws-outage",
+  "https://medium.com/airbnb-engineering/nebula-as-a-storage-platform-to-build-airbnbs-search-backends-ecc577b05f06": "airbnb-2016-nebula",
+  "https://medium.com/@Pinterest_Engineering/sharding-pinterest-how-we-scaled-our-mysql-fleet-3f341e96ca6f": "pinterest-2015-sharding-mysql",
+  "https://medium.com/square-corner-blog/sharding-cash-10280fa3ef3b": "square-2018-sharding-cash",
+  "https://www.quora.com/q/quoraengineering/MySQL-sharding-at-Quora": "quora-2020-mysql-sharding",
+  "https://medium.com/box-tech-blog/snitch-putting-consistency-back-into-s3-f1db2b21a07a": "box-2018-snitch-s3-consistency",
+  "https://m.signalvnoise.com/three-basecamp-outages-one-week-what-happened/": "basecamp-2020-ba-su-co-mot-tuan",
+  "https://m.signalvnoise.com/basecamp-2-and-basecamp-3-search-outage-report/": "basecamp-2019-search-outage",
+  "https://blog.heroku.com/rolling-redis-fleet": "heroku-2018-rolling-redis-fleet",
+  "http://highscalability.com/blog/2014/9/8/how-twitter-uses-redis-to-scale-105tb-ram-39mm-qps-10000-ins.html": "twitter-2014-redis-105tb",
+  "https://jepsen.io/analyses/redpanda-21.10.1": "jepsen-2022-redpanda-21-10-1",
+  "https://jepsen.io/analyses/amazon-rds-for-postgresql-17.4": "jepsen-2025-rds-postgresql-17-4",
+  "https://jepsen.io/analyses/nats-2.12.1": "jepsen-2025-nats-2-12-1",
+  "https://aphyr.com/posts/293-call-me-maybe-kafka": "jepsen-2013-kafka-0-8",
+  "https://aphyr.com/posts/294-call-me-maybe-cassandra": "jepsen-2013-cassandra-2-0",
+  "http://highscalability.com/youtube-architecture": "youtube-2007-highscalability-kien-truc",
+  "http://highscalability.com/plentyoffish-architecture": "plentyoffish-2007-highscalability-kien-truc"
  },
  "skipped": {
   "https://engineering.zalando.com/posts/2016/07/scaling-our-tech-organization-and-architecture.html": "chỉ là link video talk, không có nội dung",
