@@ -1,7 +1,7 @@
 ---
 type: concept
 name: Load test và kiểm chứng capacity
-sources: [whatsapp-2014-kien-truc-erlang, hotstar-2018-ec2-spot, hotstar-2019-pubsub-50m-ket-noi, miro-2020-load-test-dang-tin, miro-2020-ha-tang-load-test, tinder-2020-ultimate-load-test, riotgames-2020-load-test-valorant, dream11-2021-scale-in-scale-out, dream11-2021-torque-performance-testing, achievers-2023-load-test-kubernetes-phan-1, achievers-2023-load-test-kubernetes-phan-2, netflix-2013-scryer-predictive-autoscaling, airbnb-2026-replay-database-workload]
+sources: [whatsapp-2014-kien-truc-erlang, hotstar-2018-ec2-spot, hotstar-2019-pubsub-50m-ket-noi, miro-2020-load-test-dang-tin, miro-2020-ha-tang-load-test, tinder-2020-ultimate-load-test, riotgames-2020-load-test-valorant, dream11-2021-scale-in-scale-out, dream11-2021-torque-performance-testing, achievers-2023-load-test-kubernetes-phan-1, achievers-2023-load-test-kubernetes-phan-2, netflix-2013-scryer-predictive-autoscaling, airbnb-2026-replay-database-workload, stackoverflow-2025-site-public-len-cloud]
 ---
 # Load test và kiểm chứng capacity
 
@@ -21,6 +21,7 @@ Trang này nói về **tải và capacity**. Gây lỗi có chủ đích (chaos,
 - **2020 · Riot Games:** VALORANT cần 2 triệu người đồng thời mỗi shard khi mới thử với khoảng 100. Harness Go giả lập người chơi (vòng polling nền + scenario + pool theo tốc độ đăng nhập), game server giả hơn 500 trận mỗi core; bắt đầu 1.000 người, sửa hết rồi gấp đôi; lần 2 triệu đầu tiên đạt khi còn chưa tới hai tuần trước ra mắt. Load test đòi hỏi chia dữ liệu theo service rồi 64 bảng theo hash người chơi, chia việc nền thành 256 phần trong Redis. [[riotgames-2020-load-test-valorant]]
 - **2020→2021 · Dream11:** IPL 2020 hơn 5,5 triệu user đồng thời. Torque gom test tải thành code (Gatling), chạy qua Jenkins, tự dựng máy sinh tải và chia dữ liệu duy nhất cho từng generator (khoá Redis, S3, Lambda/Spark); hơn 50 service quan trọng benchmark ở 5 lần tải thường. Game day theo mức concurrency dự báo cho ra các "bậc" scale đã kiểm chứng. [[dream11-2021-torque-performance-testing]] [[dream11-2021-scale-in-scale-out]]
 - **2023 · Achievers:** framework k6 trên cụm Kubernetes riêng nằm ngoài mạng ứng dụng; ngưỡng qua/không qua suy ra từ SLO (SLO 99% thì lỗi trong test không quá 1%). Nút thắt tìm được: gRPC không cân tải theo request, Cloud NAT của chính bộ sinh tải, lock trong connector DB dùng chung, Redis OOM, dải IP pod giới hạn số node. Throughput gấp 4, đủ để một region gánh failover. [[achievers-2023-load-test-kubernetes-phan-1]] [[achievers-2023-load-test-kubernetes-phan-2]]
+- **2025 · Stack Overflow:** lần đầu load test site public trước khi lên cloud, vì app giả định phản hồi dưới 30 ms; môi trường giống production dựng bằng Terraform, mỗi vòng sửa chỗ chậm mà data center che đi, tới khi request/giây vượt xa mức ở data center. [[stackoverflow-2025-site-public-len-cloud]]
 - **2026 · Airbnb:** load test DB bằng **replay traffic production đã capture** ở 2× hay theo QPS mục tiêu thay cho sysbench; worker hàng nghìn instance cùng một giờ xuất phát cho mỗi batch để giữ độ đồng thời gốc. Một cụm lớn khi tăng 80% traffic ghi thì commit latency từ khoảng 6 lên 34 ms. Có công cụ tự phục vụ, dùng cả để tìm cụm dư. [[airbnb-2026-replay-database-workload]]
 
 ## Các lựa chọn và đánh đổi

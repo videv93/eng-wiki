@@ -148,7 +148,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - [[snowflake]]: Snowflake (2026–2026, 2 nguồn)
 - [[soundcloud]]: SoundCloud (2014–2021, 10 nguồn)
 - [[spotify]]: Spotify (2021–2026, 9 nguồn)
-- [[stack-overflow]]: Stack Overflow (2009–2026, 7 nguồn)
+- [[stack-overflow]]: Stack Overflow (2009–2026, 19 nguồn)
 - [[stripe]]: Stripe (2017–2026, 10 nguồn)
 - [[swiggy]]: Swiggy (2017–2021, 2 nguồn)
 - [[tigerbeetle]]: TigerBeetle (2024–2026, 3 nguồn)
@@ -195,6 +195,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2013 · [[netflix-2013-scryer-predictive-autoscaling]]: Scryer: Netflix's Predictive Auto Scaling Engine
 - 2013 · [[pinterest-2013-tu-0-den-hang-chuc-ty-pageview]]: Scaling Pinterest - From 0 To 10s Of Billions Of Page Views A Month In Two Years
 - 2013 · [[quora-2013-distributed-cron]]: Quora's Distributed Cron Architecture
+- 2013 · [[stackoverflow-2013-what-it-takes-to-run]]: What it takes to run Stack Overflow
 - 2013 · [[twitter-2013-timeline-fan-out]]: The Architecture Twitter Uses to Deal with 150M Active Users, 300K QPS, a 22 MB/S Firehose, and Send Tweets in Under 5 Seconds
 - 2013 · [[twitter-2013-tweets-per-second]]: New Tweets per second record, and how!
 - 2014 · [[amazon-2014-apollo-deployment]]: The Story of Apollo – Amazon's Deployment Engine
@@ -244,6 +245,8 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2016 · [[slalom-2016-lego-monolith]]: The Lego Monolith — A Monolith Microservice Proof of Concept
 - 2016 · [[soundcloud-2016-lessons-in-resilience]]: Lessons in resilience at SoundCloud
 - 2016 · [[stackoverflow-2016-architecture]]: Stack Overflow: The Architecture - 2016 Edition
+- 2016 · [[stackoverflow-2016-deployment]]: Stack Overflow: How We Do Deployment - 2016 Edition
+- 2016 · [[stackoverflow-2016-hardware]]: Stack Overflow: The Hardware - 2016 Edition
 - 2016 · [[uber-2016-bai-hoc-2000-ky-su]]: Lessons Learned From Scaling Uber To 2000 Engineers, 1000 Services, And 8000 Git Repositories
 - 2016 · [[uber-2016-postgres-sang-mysql]]: Why Uber Engineering Switched from Postgres to MySQL
 - 2016 · [[zalando-2016-merchant-center-rebuild]]: Integrated Commerce and our Merchant Center rebuild
@@ -273,6 +276,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2017 · [[slack-2017-migration-enterprise-grid]]: Maximum Warp: Building Migrations for Slack Enterprise Grid
 - 2017 · [[slack-2017-scale-job-queue]]: Scaling Slack's Job Queue
 - 2017 · [[slalom-2017-kien-truc-quan-ly-secret]]: Secret Management Architectures: Finding the balance between security and complexity
+- 2017 · [[stackoverflow-2017-https]]: HTTPS on Stack Overflow: The End of a Long Road
 - 2017 · [[stripe-2017-rate-limiters]]: Scaling your API with rate limiters
 - 2017 · [[swiggy-2017-kabootar-communication-platform]]: Kabootar — Swiggy's Communication Platform
 - 2017 · [[twilio-2017-ratequeue]]: Ratequeue: Core Queueing-And-Rate-Limiting System (chaos engineering cho failover)
@@ -308,6 +312,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2018 · [[slack-2018-workspace-preferences-eav]]: Re-architecting Slack's Workspace Preferences: Moving to an EAV Model
 - 2018 · [[slalom-2018-aws-multi-account]]: AWS Multi-Account Architecture with Terraform, Yeoman, and Jenkins
 - 2018 · [[soundcloud-2018-keeping-counts-in-sync]]: Keeping Counts In Sync
+- 2018 · [[stackoverflow-2018-monitoring]]: Stack Overflow: How We Do Monitoring - 2018 Edition
 - 2018 · [[tokio-2018-tokio-reform]]: Tokio Reform is Shipped and the Road to 0.2
 - 2018 · [[trivago-2018-tach-monitoring-monolith]]: Splitting a Monitoring Monolith into Separate Components
 - 2018 · [[walmart-2018-item-availability-analytics]]: How we build a robust analytics platform using Spark, Kafka and Cassandra
@@ -356,6 +361,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2019 · [[soundcloud-2019-alert-theo-slo]]: Alerting on Service-Level Objectives (SLOs)
 - 2019 · [[soundcloud-2019-gradle-cache-miss-phan-1]]: Gradle Remote Build Cache Misses
 - 2019 · [[soundcloud-2019-gradle-cache-miss-phan-2]]: Solving Remote Build Cache Misses by Annoying Your Colleagues
+- 2019 · [[stackoverflow-2019-app-caching]]: Stack Overflow: How We Do App Caching - 2019 Edition
 - 2019 · [[stripe-2019-canonical-log-lines]]: Fast and flexible observability with canonical log lines
 - 2019 · [[tinder-2019-elasticsearch-plugins-phan-1]]: How We Improved Our Performance Using ElasticSearch Plugins: Part 1
 - 2019 · [[tinder-2019-elasticsearch-plugins-phan-2]]: How We Improved Our Performance Using ElasticSearch Plugins: Part 2
@@ -419,6 +425,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2020 · [[rust-2020-ci-sang-github-actions]]: Rust's CI is moving to GitHub Actions
 - 2020 · [[shopify-2020-monolith-state]]: Under Deconstruction: The State of Shopify's Monolith
 - 2020 · [[slack-2020-vitess]]: Scaling Datastores at Slack with Vitess
+- 2020 · [[stackoverflow-2020-chong-spam]]: How Does Spam Protection Work on Stack Exchange?
 - 2020 · [[stackoverflow-2020-tinh-nang-articles]]: How we built it: our new Articles feature for Stack Overflow for Teams
 - 2020 · [[tinder-2020-phoenix-experimentation-phan-3]]: Phoenix — Tinder's Testing Platform, Part III (Metrics System)
 - 2020 · [[tinder-2020-ultimate-load-test]]: The Ultimate Load Test
@@ -485,6 +492,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2021 · [[soundcloud-2021-on-call-lanh-manh]]: Building a Healthy On-Call Culture
 - 2021 · [[soundcloud-2021-value-added-services]]: Service Architecture at SoundCloud — Part 2: Value-Added Services
 - 2021 · [[spotify-2021-kubernetes-cho-developer]]: Designing a Better Kubernetes Experience for Developers
+- 2021 · [[stackoverflow-2021-best-practices-cham]]: Best practices can slow your application down
 - 2021 · [[stackoverflow-2021-ci-cd]]: Fulfilling the promise of CI/CD
 - 2021 · [[stackoverflow-2021-su-co-bao-mat-2019]]: A deeper dive into our May 2019 security incident
 - 2021 · [[swiggy-2021-service-level-testing]]: Service Level Testing for Microservices in Swiggy
@@ -547,6 +555,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2022 · [[spotify-2022-doi-data-orchestration]]: Why We Switched Our Data Orchestration Service
 - 2022 · [[spotify-2022-experimentation-search]]: Search Journey Towards Better Experimentation Practices
 - 2022 · [[spotify-2022-ha-tang-forecast]]: How We Built Infrastructure to Run User Forecasts at Spotify
+- 2022 · [[stackoverflow-2022-ddos]]: Stack under attack: what we learned about handling DDoS attacks
 - 2022 · [[stripe-2022-migrate-typescript]]: Migrating millions of lines of code to TypeScript
 - 2022 · [[tinder-2022-api-gateway]]: How we built the Tinder API Gateway
 - 2022 · [[twitter-2022-do-tac-dong-latency-mang]]: Measuring the impact of Twitter network latency with CausalImpact
@@ -600,6 +609,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2023 · [[spotify-2023-fleet-management-phan-2]]: Fleet Management at Spotify (Part 2): The Path to Declarative Infrastructure
 - 2023 · [[spotify-2023-fleet-management-phan-3]]: Fleet Management at Spotify (Part 3): Fleet-wide Refactoring
 - 2023 · [[stackoverflow-2023-teams-len-azure]]: Journey to the cloud part I: Migrating Stack Overflow Teams to Azure
+- 2023 · [[stackoverflow-2023-teams-len-azure-phan-2]]: Journey to the cloud part II: Migrating Stack Overflow for Teams to Azure
 - 2023 · [[trivago-2023-bao-cao-test-automation]]: How we improved reporting and monitoring of test automation results
 - 2023 · [[twitter-2023-blobstore-vong-doi-phan-cung]]: Twitter's Blobstore Hardware Lifecycle Monitoring and Reporting Service
 - 2023 · [[twitter-2023-cluster-operator-hadoop]]: The data platform cluster operator service for Hadoop cluster management
@@ -704,6 +714,8 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2025 · [[rust-2025-bootstrap-compiler]]: Redesigning the Initial Bootstrap Sequence
 - 2025 · [[rust-2025-crates-io-session-cookie]]: crates.io security incident: improperly stored session cookies
 - 2025 · [[slack-2025-chef-an-toan]]: Advancing Our Chef Infrastructure: Safety Without Disruption
+- 2025 · [[stackoverflow-2025-great-unracking]]: The Great Unracking: Saying goodbye to the servers at our physical datacenter
+- 2025 · [[stackoverflow-2025-site-public-len-cloud]]: Moving the public Stack Overflow sites to the cloud: Part 1
 - 2025 · [[stripe-2025-realtime-analytics-billing]]: How we built it: Real-time analytics for Stripe Billing
 - 2025 · [[triggerdev-2025-realtime-20000-update]]: How we built a real-time service that handles 20,000 updates per second
 - 2025 · [[uber-2025-arm-bootstrapping]]: Adopting Arm at Scale: Bootstrapping Infrastructure

@@ -15,6 +15,8 @@ fulltext: true
 
 **[[stack-overflow]] · 2023 · 4. Điều chỉnh · Độ khó: Trung bình** — [bài gốc](https://stackoverflow.blog/2023/08/30/journey-to-the-cloud-part-i-migrating-stack-overflow-teams-to-azure/)
 
+> Phần 1 của series; phần 2 (pha 2–5, lift-and-shift lên Azure): [[stackoverflow-2023-teams-len-azure-phan-2]].
+
 ## Bối cảnh
 - stackoverflow.com **vẫn chạy on-premises** (2023). Sản phẩm **Stack Overflow for Teams** (SaaS riêng tư cho doanh nghiệp) lúc đầu dùng chung hạ tầng và phần cứng với site public, vốn được thiết kế để chạy trên số máy ít nhất có thể ([[stackoverflow-2016-architecture]]).
 - **Lý do rời phần cứng riêng (theo Stack Overflow):**

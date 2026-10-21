@@ -13,6 +13,8 @@ fulltext: true
 
 **[[stack-overflow]] · 2016 · 3. Quy mô lớn · Độ khó: Dễ** — [bài gốc](https://nickcraver.com/blog/2016/02/17/stack-overflow-the-architecture-2016-edition/)
 
+> Bài 1 trong series của Nick Craver. Tiền thân: [[stackoverflow-2013-what-it-takes-to-run]]; các bài sau: [[stackoverflow-2016-hardware]], [[stackoverflow-2016-deployment]], [[stackoverflow-2018-monitoring]], [[stackoverflow-2019-app-caching]].
+
 ## Bối cảnh
 Số liệu một ngày (9/2/2016):
 - 209 triệu HTTP request, trong đó 66 triệu page load;

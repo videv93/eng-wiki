@@ -3126,6 +3126,62 @@
    "event-driven-va-message-queue",
    "tu-dong-hoa-van-hanh",
    "hot-partition-va-thundering-herd"
+  ],
+  "stackoverflow-2019-app-caching": [
+   "cache-va-invalidation",
+   "hot-partition-va-thundering-herd",
+   "scale-doc-truoc"
+  ],
+  "stackoverflow-2013-what-it-takes-to-run": [
+   "scale-doc-truoc",
+   "chi-phi-ha-tang",
+   "observability-va-monitoring"
+  ],
+  "stackoverflow-2023-teams-len-azure-phan-2": [
+   "migration-khong-downtime",
+   "failover-va-replica",
+   "deploy-va-release-an-toan"
+  ],
+  "stackoverflow-2022-ddos": [
+   "load-shedding-va-backpressure",
+   "su-co-va-postmortem",
+   "xu-ly-su-co-va-on-call"
+  ],
+  "stackoverflow-2025-site-public-len-cloud": [
+   "migration-khong-downtime",
+   "load-test-va-capacity",
+   "chi-phi-ha-tang"
+  ],
+  "stackoverflow-2020-chong-spam": [
+   "load-shedding-va-backpressure",
+   "bao-mat-ha-tang-va-secret"
+  ],
+  "stackoverflow-2025-great-unracking": [
+   "do-tin-cay-va-multi-region",
+   "migration-khong-downtime"
+  ],
+  "stackoverflow-2018-monitoring": [
+   "observability-va-monitoring",
+   "xu-ly-su-co-va-on-call"
+  ],
+  "stackoverflow-2016-deployment": [
+   "deploy-va-release-an-toan",
+   "migration-khong-downtime",
+   "ci-va-build-quy-mo-lon"
+  ],
+  "stackoverflow-2021-best-practices-cham": [
+   "monolith-va-microservices",
+   "scale-doc-truoc"
+  ],
+  "stackoverflow-2016-hardware": [
+   "scale-doc-truoc",
+   "chi-phi-ha-tang",
+   "do-tin-cay-va-multi-region"
+  ],
+  "stackoverflow-2017-https": [
+   "migration-khong-downtime",
+   "bao-mat-ha-tang-va-secret",
+   "observability-va-monitoring"
   ]
  },
  "url_slug": {
@@ -3832,7 +3888,19 @@
   "https://airbnb.tech/infrastructure/safeguarding-dynamic-configuration-changes-at-scale/": "airbnb-2026-dynamic-config-an-toan",
   "https://about.gitlab.com/blog/the-consul-outage-that-never-happened/": "gitlab-2019-consul-outage",
   "https://jepsen.io/analyses/mysql-8.0.34": "jepsen-2023-mysql-8-0-34",
-  "https://airbnb.tech/infrastructure/sitar-agent-building-a-reliable-dynamic-configuration-sidecar-at-scale/": "airbnb-2026-sitar-agent-sidecar-config"
+  "https://airbnb.tech/infrastructure/sitar-agent-building-a-reliable-dynamic-configuration-sidecar-at-scale/": "airbnb-2026-sitar-agent-sidecar-config",
+  "https://nickcraver.com/blog/2013/11/22/what-it-takes-to-run-stack-overflow/": "stackoverflow-2013-what-it-takes-to-run",
+  "https://nickcraver.com/blog/2016/03/29/stack-overflow-the-hardware-2016-edition/": "stackoverflow-2016-hardware",
+  "https://nickcraver.com/blog/2016/05/03/stack-overflow-how-we-do-deployment-2016-edition/": "stackoverflow-2016-deployment",
+  "https://nickcraver.com/blog/2017/05/22/https-on-stack-overflow/": "stackoverflow-2017-https",
+  "https://nickcraver.com/blog/2018/11/29/stack-overflow-how-we-do-monitoring/": "stackoverflow-2018-monitoring",
+  "https://nickcraver.com/blog/2019/08/06/stack-overflow-how-we-do-app-caching/": "stackoverflow-2019-app-caching",
+  "https://stackoverflow.blog/2020/06/25/how-does-spam-protection-work-on-stack-exchange/": "stackoverflow-2020-chong-spam",
+  "https://stackoverflow.blog/2021/12/22/best-practices-can-slow-your-application-down/": "stackoverflow-2021-best-practices-cham",
+  "https://stackoverflow.blog/2022/05/16/stack-under-attack-what-we-learned-about-handling-ddos-attacks/": "stackoverflow-2022-ddos",
+  "https://stackoverflow.blog/2023/09/05/journey-to-the-cloud-part-ii-migrating-stack-overflow-for-teams-to-azure/": "stackoverflow-2023-teams-len-azure-phan-2",
+  "https://stackoverflow.blog/2025/08/28/moving-the-public-stack-overflow-sites-to-the-cloud-part-1/": "stackoverflow-2025-site-public-len-cloud",
+  "https://stackoverflow.blog/2025/12/24/the-great-unracking-saying-goodbye-to-the-servers-at-our-physical-datacenter/": "stackoverflow-2025-great-unracking"
  },
  "skipped": {
   "https://engineering.zalando.com/posts/2016/07/scaling-our-tech-organization-and-architecture.html": "chỉ là link video talk, không có nội dung",
