@@ -20,6 +20,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - [[giao-dich-phan-tan]]: Giao dịch phân tán và nhất quán xuyên service
 - [[ha-tang-llm-inference]]: Hạ tầng phục vụ LLM inference
 - [[ha-tang-tim-kiem]]: Hạ tầng tìm kiếm
+- [[he-thong-do-tre-thap]]: Hệ thống độ trễ thấp (low latency)
 - [[hot-partition-va-thundering-herd]]: Hot partition và thundering herd
 - [[kiem-thu-do-tin-cay]]: Kiểm thử độ tin cậy (chaos, fault injection, mô phỏng tất định)
 - [[kien-truc-frontend]]: Kiến trúc frontend
@@ -31,6 +32,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - [[multi-tenancy-va-co-lap-tenant]]: Multi-tenancy và cô lập tenant
 - [[nen-tang-ml]]: Nền tảng ML (feature, training, serving, giám sát model)
 - [[nen-tang-noi-bo-cho-service]]: Nền tảng nội bộ cho service (đường ray chung)
+- [[nghien-cuu-dinh-luong-va-backtest]]: Hạ tầng nghiên cứu định lượng (dữ liệu thị trường, feature, backtest)
 - [[observability-va-monitoring]]: Observability và monitoring
 - [[pipeline-du-lieu-va-analytics]]: Pipeline dữ liệu và analytics
 - [[quan-ly-fleet-va-migrate-code]]: Quản lý fleet và migrate code hàng loạt
@@ -99,16 +101,20 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - [[google]]: Google (2006–2021, 3 nguồn)
 - [[grab]]: Grab (2016–2026, 15 nguồn)
 - [[grammarly]]: Grammarly (2021–2023, 4 nguồn)
+- [[hudson-river-trading]]: Hudson River Trading (2021–2026, 10 nguồn)
 - [[inngest]]: Inngest (2023–2026, 6 nguồn)
 - [[instacart]]: Instacart (2018–2023, 5 nguồn)
 - [[instagram]]: Instagram (2011–2019, 7 nguồn)
 - [[istio]]: Istio (CNCF) (2026–2026, 1 nguồn)
+- [[jane-street]]: Jane Street (2014–2026, 10 nguồn)
 - [[jepsen]]: Jepsen (2020–2023, 2 nguồn)
 - [[kubernetes]]: Kubernetes (2018–2026, 6 nguồn)
 - [[line]]: LINE (LY Corp) (2026–2026, 2 nguồn)
 - [[linkedin]]: LinkedIn (2013–2022, 38 nguồn)
+- [[lmax]]: LMAX (2011–2011, 1 nguồn)
 - [[loveholidays]]: Loveholidays (2021–2021, 3 nguồn)
 - [[lyft]]: Lyft (2018–2021, 4 nguồn)
+- [[man-group]]: Man Group (2025–2026, 2 nguồn)
 - [[medium]]: Medium (2015–2020, 5 nguồn)
 - [[memgraph]]: Memgraph (2026–2026, 3 nguồn)
 - [[memsql]]: MemSQL (SingleStore) (2012–2012, 1 nguồn)
@@ -125,6 +131,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - [[nvidia]]: NVIDIA (2026–2026, 2 nguồn)
 - [[onehouse]]: Onehouse (2024–2024, 1 nguồn)
 - [[openai]]: OpenAI (2018–2026, 5 nguồn)
+- [[optiver]]: Optiver (2025–2026, 4 nguồn)
 - [[paypal]]: PayPal (2021–2021, 3 nguồn)
 - [[pinterest]]: Pinterest (2013–2021, 8 nguồn)
 - [[planetscale]]: PlanetScale (2025–2026, 7 nguồn)
@@ -163,6 +170,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - [[trivago]]: trivago (2018–2026, 7 nguồn)
 - [[twilio]]: Twilio (2011–2017, 3 nguồn)
 - [[twitter]]: Twitter (2010–2023, 10 nguồn)
+- [[two-sigma]]: Two Sigma (2016–2025, 5 nguồn)
 - [[uber]]: Uber (2015–2026, 40 nguồn)
 - [[upstash]]: Upstash (2026–2026, 4 nguồn)
 - [[v8]]: V8 (Google) (2017–2021, 4 nguồn)
@@ -185,6 +193,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2010 · [[twitter-2010-snowflake]]: Announcing Snowflake
 - 2011 · [[instagram-2011-sharding-ids]]: Sharding & IDs at Instagram
 - 2011 · [[instagram-2011-what-powers-instagram]]: What Powers Instagram: Hundreds of Instances, Dozens of Technologies
+- 2011 · [[lmax-2011-lmax-architecture]]: The LMAX Architecture
 - 2011 · [[netflix-2011-bai-hoc-aws-outage]]: Lessons Netflix Learned from the AWS Outage
 - 2011 · [[twilio-2011-ha-cloud]]: Scaling High-Availability Infrastructure in the Cloud
 - 2012 · [[memsql-2012-kien-truc]]: MemSQL Architecture - The Fast (MVCC, InMem, LockFree, CodeGen) And Familiar (SQL)
@@ -205,6 +214,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2013 · [[twitter-2013-tweets-per-second]]: New Tweets per second record, and how!
 - 2014 · [[amazon-2014-apollo-deployment]]: The Story of Apollo – Amazon's Deployment Engine
 - 2014 · [[booking-2014-crash-safe-replication]]: Better Crash-safe replication for MySQL
+- 2014 · [[janestreet-2014-never-break-the-build]]: Making "never break the build" scale
 - 2014 · [[linkedin-2014-galene]]: Did you mean "Galene"?
 - 2014 · [[linkedin-2014-gc-optimization]]: Garbage Collection Optimization for High-Throughput and Low-Latency Java Applications
 - 2014 · [[linkedin-2014-questioning-lambda]]: Questioning the Lambda Architecture
@@ -223,6 +233,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2015 · [[gocardless-2015-postgres-migration-khong-downtime]]: Zero-downtime Postgres migrations - the hard parts
 - 2015 · [[instagram-2015-multi-datacenter]]: Instagration Pt. 2: Scaling our infrastructure to multiple data centers
 - 2015 · [[instagram-2015-search-unicorn]]: Search Architecture
+- 2015 · [[janestreet-2015-lower-latency-gc]]: Building a lower-latency GC
 - 2015 · [[linkedin-2015-brief-history-scaling]]: A Brief History of Scaling LinkedIn
 - 2015 · [[linkedin-2015-espresso]]: Introducing Espresso - LinkedIn's hot new distributed document store
 - 2015 · [[linkedin-2015-kafka-at-scale]]: Running Kafka At Scale
@@ -260,6 +271,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2016 · [[stackoverflow-2016-architecture]]: Stack Overflow: The Architecture - 2016 Edition
 - 2016 · [[stackoverflow-2016-deployment]]: Stack Overflow: How We Do Deployment - 2016 Edition
 - 2016 · [[stackoverflow-2016-hardware]]: Stack Overflow: The Hardware - 2016 Edition
+- 2016 · [[twosigma-2016-cook-scheduler]]: Cook: A Fair Preemptive Resource Scheduler for Compute Clusters
 - 2016 · [[uber-2016-bai-hoc-2000-ky-su]]: Lessons Learned From Scaling Uber To 2000 Engineers, 1000 Services, And 8000 Git Repositories
 - 2016 · [[uber-2016-postgres-sang-mysql]]: Why Uber Engineering Switched from Postgres to MySQL
 - 2016 · [[zalando-2016-merchant-center-rebuild]]: Integrated Commerce and our Merchant Center rebuild
@@ -343,6 +355,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2018 · [[stackoverflow-2018-monitoring]]: Stack Overflow: How We Do Monitoring - 2018 Edition
 - 2018 · [[tokio-2018-tokio-reform]]: Tokio Reform is Shipped and the Road to 0.2
 - 2018 · [[trivago-2018-tach-monitoring-monolith]]: Splitting a Monitoring Monolith into Separate Components
+- 2018 · [[twosigma-2018-flint]]: Introducing Flint: A Time-Series Library for Apache Spark
 - 2018 · [[walmart-2018-item-availability-analytics]]: How we build a robust analytics platform using Spark, Kafka and Cassandra
 - 2018 · [[zillow-2018-clickstream-pipeline]]: Building a Pipeline to Process Clickstream Data
 - 2018 · [[zillow-2018-event-logging-race-condition]]: Debugging Production with Event Logging
@@ -405,6 +418,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2019 · [[tinder-2019-phoenix-experimentation-phan-1]]: Phoenix — Tinder's Testing Platform, Part I
 - 2019 · [[tinder-2019-phoenix-experimentation-phan-2]]: Phoenix — Tinder's Testing Platform, Part II (Levers)
 - 2019 · [[tokio-2019-diagnostics-tracing]]: Diagnostics with Tracing
+- 2019 · [[twosigma-2019-metrics-system]]: Building a High-Throughput Metrics System Using Open Source Software
 - 2019 · [[v8-2019-code-caching]]: Code caching for JavaScript developers
 - 2019 · [[v8-2019-performance-cliff-react]]: The story of a V8 performance cliff in React
 - 2019 · [[walmart-2019-bcdr-microservices]]: Business Continuity & Disaster Recovery in the Microservices world
@@ -510,6 +524,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2021 · [[google-2021-microservice-dependency]]: Pitfalls and Patterns in Microservice Dependency Management
 - 2021 · [[grammarly-2021-aws-nhieu-region]]: Scaling AWS Infrastructure to Support Multiple Regions
 - 2021 · [[grammarly-2021-macos-build-len-aws]]: Moving on-premise macOS build to AWS
+- 2021 · [[hrt-2021-scaling-prometheus]]: Scaling Prometheus to billions of samples a second
 - 2021 · [[linkedin-2021-capacity-analyzer]]: Rethinking site capacity projections with Capacity Analyzer
 - 2021 · [[linkedin-2021-hdfs-exabyte]]: The exabyte club: LinkedIn's journey of scaling the Hadoop Distributed File System
 - 2021 · [[linkedin-2021-yarn-10k-nodes]]: Scaling LinkedIn's Hadoop YARN cluster beyond 10,000 nodes
@@ -549,6 +564,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2021 · [[trivago-2021-image-gallery-pipeline]]: How we build the Image Gallery on trivago
 - 2021 · [[trivago-2021-postmortem-xoa-user-github]]: Postmortem: Removing all users from github.com/trivago
 - 2021 · [[twitter-2021-security-keys]]: How we rolled out security keys at Twitter
+- 2021 · [[twosigma-2021-admire-migrations]]: ADMIRE: A Product-Driven Approach to Automating Migrations
 - 2021 · [[v8-2021-sparkplug]]: Sparkplug — a non-optimizing JavaScript compiler
 - 2021 · [[vitess-2021-protobuf-generator-go]]: A new Protocol Buffers generator for Go
 - 2021 · [[wix-2021-3-cach-migrate-db]]: Wix Inbox Journey: 3 Approaches for Zero Downtime Database Migration
@@ -583,7 +599,12 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2022 · [[grab-2022-orders-oltp-olap]]: How we store and process millions of orders daily
 - 2022 · [[grab-2022-search-revamp]]: Search architecture revamp
 - 2022 · [[grammarly-2022-editor-suggestions]]: Under the Hood of the Grammarly Editor, Part Two: How Suggestions Work
+- 2022 · [[hrt-2022-how-hrt-thinks-about-data]]: How HRT Thinks About Data
+- 2022 · [[hrt-2022-huge-pages-phan-1]]: Low Latency Optimization: Understanding Huge Pages (Part 1)
+- 2022 · [[hrt-2022-huge-pages-phan-2]]: Low Latency Optimization: Using Huge Pages on Linux (Part 2)
+- 2022 · [[hrt-2022-ml-benchmarks-trading]]: In Trading, Machine Learning Benchmarks Don't Track What You Care About
 - 2022 · [[instacart-2022-embeddings-search]]: How Instacart Uses Embeddings to Improve Search Relevance
+- 2022 · [[janestreet-2022-magic-trace]]: Magic-trace: Diagnosing tricky performance issues easily with Intel Processor Trace
 - 2022 · [[linkedin-2022-near-realtime-features]]: Near real-time features for near real-time personalization
 - 2022 · [[mercari-2022-embedded-sre]]: What it's like to work as an embedded microservices SRE
 - 2022 · [[mercari-2022-giam-sat-he-giam-sat]]: Who Watches the Watchmen? Keeping an Eye on Our Monitoring Systems
@@ -642,9 +663,11 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2023 · [[goldmansachs-2023-secdb-observability]]: SecDb Observability Journey
 - 2023 · [[grab-2023-ios-ci-observability]]: How we improved our iOS CI infrastructure with observability tools
 - 2023 · [[grammarly-2023-billing-platform]]: Billing and Payment Platform
+- 2023 · [[hrt-2023-modeling-equities-returns]]: Modeling Equities Returns: The Linear Case
 - 2023 · [[inngest-2023-durable-workflow-khong-can-queue]]: How a durable workflow engine works: you might not need a queue
 - 2023 · [[instacart-2023-item-availability-kien-truc]]: Instacart's Item Availability Architecture: Solving for scale and consistency
 - 2023 · [[instacart-2023-item-availability-ml]]: How Instacart Modernized the Prediction of Real Time Availability for Hundreds of Millions of Items While Saving Costs
+- 2023 · [[janestreet-2023-python-xar]]: Building reproducible Python environments with XARs
 - 2023 · [[jepsen-2023-mysql-8-0-34]]: Jepsen: MySQL 8.0.34
 - 2023 · [[miro-2023-contract-testing-tu-openapi]]: How the Miro Developer Platform leverages contract testing
 - 2023 · [[monzo-2023-giam-tai-khi-spike]]: Protecting our platform from spikes in usage by reducing load from the Monzo app
@@ -741,6 +764,11 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2025 · [[go-2025-testing-synctest]]: Testing concurrent code with testing/synctest
 - 2025 · [[grab-2025-counter-service-rust]]: Counter Service: How we rewrote it in Rust
 - 2025 · [[grab-2025-data-mesh-signals-marketplace]]: Data Mesh at Grab Part I: Building trust through certification
+- 2025 · [[hrt-2025-distributed-filesystem-research]]: Building a Distributed Filesystem for Scalable Research
+- 2025 · [[hrt-2025-heraclesql-alerts]]: HeraclesQL: A Python DSL for Writing Alerts
+- 2025 · [[hrt-2025-python-fork-lazy-imports]]: Inside HRT's Python Fork: Leveraging PEP 690 for Faster Imports
+- 2025 · [[janestreet-2025-build-system-ocaml]]: How we accidentally built a better build system for OCaml
+- 2025 · [[mangroup-2025-pip-install-nhanh-gap-doi]]: Improving Python: How we made pip install twice as fast
 - 2025 · [[mercari-2025-agent-trong-web-monorepo]]: Taming agents in the Mercari web monorepo
 - 2025 · [[mercari-2025-bat-goi-tin-kubernetes]]: Capturing Network Packets in Kubernetes
 - 2025 · [[mercari-2025-benchmark-database-global-app]]: Benchmarking databases for Global App
@@ -766,6 +794,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2025 · [[neon-2025-postgres-as-platform]]: Postgres as Your Platform: Building Event-Driven Systems with Schema Changes
 - 2025 · [[notion-2025-custom-emoji]]: How we built custom emoji
 - 2025 · [[notion-2025-ratcheting-eslint]]: How we evolved our code: Notion's ratcheting system using custom ESLint rules
+- 2025 · [[optiver-2025-research-at-scale]]: Research at scale: Orchestrating ML for systematic trading
 - 2025 · [[planetscale-2025-postgres-ha-cdc]]: Postgres High Availability with CDC
 - 2025 · [[planetscale-2025-su-co-aws-us-east-1]]: Report on our investigation of the 2025-10-20 incident in AWS us-east-1
 - 2025 · [[railway-2025-railpack-bo-nix]]: Why We're Moving on From Nix (Introducing Railpack)
@@ -778,6 +807,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2025 · [[stackoverflow-2025-site-public-len-cloud]]: Moving the public Stack Overflow sites to the cloud: Part 1
 - 2025 · [[stripe-2025-realtime-analytics-billing]]: How we built it: Real-time analytics for Stripe Billing
 - 2025 · [[triggerdev-2025-realtime-20000-update]]: How we built a real-time service that handles 20,000 updates per second
+- 2025 · [[twosigma-2025-data-as-code]]: Treating Data as Code at Two Sigma
 - 2025 · [[uber-2025-arm-bootstrapping]]: Adopting Arm at Scale: Bootstrapping Infrastructure
 - 2025 · [[uber-2025-arm-multi-architecture]]: Adopting Arm at Scale: Transitioning to a Multi-Architecture Environment
 - 2025 · [[uber-2025-compute-len-kubernetes]]: Migrating Large-Scale Interactive Compute Workloads to Kubernetes Without Disruption
@@ -848,16 +878,23 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2026 · [[grab-2026-data-lake-iceberg]]: Scaling Grab's Data Lake: Our journey to Apache Iceberg adoption
 - 2026 · [[grab-2026-data-mesh-certification]]: Data Mesh at Grab (Part II): The foundational tools behind certification
 - 2026 · [[grab-2026-data-mesh-dpi]]: Data Mesh at Grab (Part III): Operationalizing data reliability with automated DPIs
+- 2026 · [[hrt-2026-research-bandwidth]]: Long on Research, Short on Bandwidth
 - 2026 · [[inngest-2026-bo-nextjs-sang-tanstack-start]]: Reducing local dev time by 83%: Why we migrated off Next.js
 - 2026 · [[inngest-2026-foundationdb-phan-1]]: Our Migration to FoundationDB, Part 1
 - 2026 · [[inngest-2026-migrate-foundationdb]]: Attack of the Shards: Our Migration to FoundationDB, Part 2
 - 2026 · [[inngest-2026-su-co-thang-9]]: Incident report for September 18, 2026: When Deletion Cascades Exhausted Our Database Connections
 - 2026 · [[istio-2026-roi-gcp-sang-aws]]: ACTION REQUIRED FOR GOOGLE CONTAINER REGISTRY USERS, scream tests, and our move to AWS
+- 2026 · [[janestreet-2026-diffusion-market-data]]: Can you use autoregressive diffusion to generate market data?
+- 2026 · [[janestreet-2026-flex-model-feature-engineering]]: Flex Model: an event-driven feature engineering system
+- 2026 · [[janestreet-2026-fuse-storage-backend]]: A FUSE server for our in-house storage backend
+- 2026 · [[janestreet-2026-message-bus-indexing]]: Scaling and benchmarking a critical message bus using a new indexing strategy
+- 2026 · [[janestreet-2026-network-maintenance-6-bugs]]: How recurring network maintenance exposed 6 bugs
 - 2026 · [[kubernetes-2026-controller-runtime-cache]]: How the controller-runtime Cache Actually Works, and Why Your Controller Does Not Crash the API Server
 - 2026 · [[kubernetes-2026-storage-version-migration]]: Kubernetes v1.37: Storage Version Migration Enabled by Default
 - 2026 · [[kubernetes-2026-viet-lai-image-promoter]]: The Invisible Rewrite: Modernizing the Kubernetes Image Promoter
 - 2026 · [[line-2026-e2ee-kafka]]: 1M messages per second: Applying E2EE to Apache Kafka in the LINE app
 - 2026 · [[line-2026-flava-dbaas]]: Flava DBaaS deep dive: From architecture to migration and beyond
+- 2026 · [[mangroup-2026-faster-python-3-14]]: Faster Python 3.14: faster compression and fixing 28-year-old bugs
 - 2026 · [[memgraph-2026-chuyen-sang-hetzner]]: Why Memgraph Infrastructure Was Moved to Hetzner
 - 2026 · [[memgraph-2026-single-store-vector-index]]: Single-Store Vector Index: Architecture and Memory Efficiency
 - 2026 · [[memgraph-2026-telemetry-stack]]: From Events to Insights: Memgraph Production Telemetry Stack with AWS, ClickHouse, and Grafana
@@ -874,6 +911,9 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2026 · [[nvidia-2026-dynamo-shadow-engine]]: Shadow Engine Recovery in NVIDIA Dynamo
 - 2026 · [[nvidia-2026-dynamo-snapshot-khoi-dong-nhanh]]: NVIDIA Dynamo Snapshot: Fast Startup for Inference Workloads on Kubernetes
 - 2026 · [[openai-2026-symphony]]: An open-source spec for Codex orchestration: Symphony
+- 2026 · [[optiver-2026-ci-visibility]]: Building visibility into a CI platform
+- 2026 · [[optiver-2026-market-data-deep-learning]]: Why market data is a deep learning challenge
+- 2026 · [[optiver-2026-postgres-beyond-storage]]: Pushing Postgres beyond storage: scaling performance at Optiver
 - 2026 · [[planetscale-2026-k8s-feedback-loops]]: The feedback loops behind Kubernetes
 - 2026 · [[planetscale-2026-lich-su-shard-postgres]]: The history of Postgres sharding
 - 2026 · [[planetscale-2026-postgres-backups]]: Postgres backups under the hood

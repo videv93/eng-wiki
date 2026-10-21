@@ -3482,6 +3482,136 @@
    "event-driven-va-message-queue",
    "load-shedding-va-backpressure",
    "cache-va-invalidation"
+  ],
+  "twosigma-2016-cook-scheduler": [
+   "nghien-cuu-dinh-luong-va-backtest",
+   "multi-tenancy-va-co-lap-tenant"
+  ],
+  "janestreet-2025-build-system-ocaml": [
+   "ci-va-build-quy-mo-lon",
+   "quan-ly-fleet-va-migrate-code"
+  ],
+  "hrt-2025-python-fork-lazy-imports": [
+   "doi-ngon-ngu-va-runtime",
+   "quan-ly-fleet-va-migrate-code",
+   "nghien-cuu-dinh-luong-va-backtest"
+  ],
+  "twosigma-2019-metrics-system": [
+   "observability-va-monitoring",
+   "event-driven-va-message-queue"
+  ],
+  "janestreet-2015-lower-latency-gc": [
+   "he-thong-do-tre-thap",
+   "doi-ngon-ngu-va-runtime"
+  ],
+  "hrt-2022-huge-pages-phan-1": [
+   "he-thong-do-tre-thap"
+  ],
+  "janestreet-2026-diffusion-market-data": [
+   "nghien-cuu-dinh-luong-va-backtest"
+  ],
+  "hrt-2022-ml-benchmarks-trading": [
+   "nghien-cuu-dinh-luong-va-backtest"
+  ],
+  "hrt-2021-scaling-prometheus": [
+   "observability-va-monitoring"
+  ],
+  "janestreet-2026-fuse-storage-backend": [
+   "nghien-cuu-dinh-luong-va-backtest",
+   "tach-compute-va-storage"
+  ],
+  "janestreet-2026-network-maintenance-6-bugs": [
+   "su-co-va-postmortem",
+   "hot-partition-va-thundering-herd",
+   "event-driven-va-message-queue"
+  ],
+  "janestreet-2026-flex-model-feature-engineering": [
+   "nghien-cuu-dinh-luong-va-backtest",
+   "he-thong-do-tre-thap",
+   "nen-tang-ml"
+  ],
+  "optiver-2025-research-at-scale": [
+   "nghien-cuu-dinh-luong-va-backtest",
+   "nen-tang-ml",
+   "chi-phi-ha-tang"
+  ],
+  "twosigma-2025-data-as-code": [
+   "nghien-cuu-dinh-luong-va-backtest",
+   "pipeline-du-lieu-va-analytics"
+  ],
+  "janestreet-2022-magic-trace": [
+   "he-thong-do-tre-thap",
+   "observability-va-monitoring"
+  ],
+  "janestreet-2014-never-break-the-build": [
+   "ci-va-build-quy-mo-lon"
+  ],
+  "twosigma-2021-admire-migrations": [
+   "quan-ly-fleet-va-migrate-code",
+   "nen-tang-noi-bo-cho-service"
+  ],
+  "hrt-2023-modeling-equities-returns": [
+   "nghien-cuu-dinh-luong-va-backtest"
+  ],
+  "hrt-2025-distributed-filesystem-research": [
+   "nghien-cuu-dinh-luong-va-backtest",
+   "tach-compute-va-storage",
+   "multi-tenancy-va-co-lap-tenant",
+   "chi-phi-ha-tang"
+  ],
+  "mangroup-2025-pip-install-nhanh-gap-doi": [
+   "ci-va-build-quy-mo-lon",
+   "doi-ngon-ngu-va-runtime"
+  ],
+  "optiver-2026-ci-visibility": [
+   "ci-va-build-quy-mo-lon",
+   "observability-va-monitoring",
+   "load-test-va-capacity"
+  ],
+  "janestreet-2026-message-bus-indexing": [
+   "event-driven-va-message-queue",
+   "he-thong-do-tre-thap"
+  ],
+  "twosigma-2018-flint": [
+   "nghien-cuu-dinh-luong-va-backtest",
+   "pipeline-du-lieu-va-analytics"
+  ],
+  "optiver-2026-market-data-deep-learning": [
+   "nghien-cuu-dinh-luong-va-backtest",
+   "he-thong-do-tre-thap"
+  ],
+  "lmax-2011-lmax-architecture": [
+   "he-thong-do-tre-thap",
+   "event-driven-va-message-queue",
+   "failover-va-replica"
+  ],
+  "hrt-2022-how-hrt-thinks-about-data": [
+   "nghien-cuu-dinh-luong-va-backtest"
+  ],
+  "hrt-2022-huge-pages-phan-2": [
+   "he-thong-do-tre-thap"
+  ],
+  "hrt-2026-research-bandwidth": [
+   "observability-va-monitoring",
+   "nghien-cuu-dinh-luong-va-backtest",
+   "multi-tenancy-va-co-lap-tenant"
+  ],
+  "janestreet-2023-python-xar": [
+   "nghien-cuu-dinh-luong-va-backtest",
+   "ci-va-build-quy-mo-lon",
+   "deploy-va-release-an-toan"
+  ],
+  "optiver-2026-postgres-beyond-storage": [
+   "realtime-va-fan-out",
+   "event-driven-va-message-queue",
+   "giao-dich-phan-tan"
+  ],
+  "mangroup-2026-faster-python-3-14": [
+   "doi-ngon-ngu-va-runtime",
+   "chi-phi-ha-tang"
+  ],
+  "hrt-2025-heraclesql-alerts": [
+   "observability-va-monitoring"
   ]
  },
  "url_slug": {
@@ -4262,7 +4392,39 @@
   "https://www.zillow.com/news/zkafka-by-zillow-go-library-for-simplifying-kafka-consumption/": "zillow-2024-zkafka",
   "https://www.zillow.com/news/skytour-ai-engine-drone-footage-immersive-3d/": "zillow-2026-skytour-reconstruction",
   "https://www.zillow.com/news/learning-the-language-of-home-buying-event-based-foundational-user-behavior-model/": "zillow-2026-foundation-user-behavior-model",
-  "https://www.zillow.com/tech/building-the-neural-zestimate/": "zillow-2023-neural-zestimate"
+  "https://www.zillow.com/tech/building-the-neural-zestimate/": "zillow-2023-neural-zestimate",
+  "https://blog.janestreet.com/building-a-lower-latency-gc/": "janestreet-2015-lower-latency-gc",
+  "https://blog.janestreet.com/making-never-break-the-build-scale/": "janestreet-2014-never-break-the-build",
+  "https://blog.janestreet.com/magic-trace/": "janestreet-2022-magic-trace",
+  "https://blog.janestreet.com/scaling-and-benchmarking-a-critical-message-bus/": "janestreet-2026-message-bus-indexing",
+  "https://blog.janestreet.com/flex-model-an-event-driven-feature-engineering-system/": "janestreet-2026-flex-model-feature-engineering",
+  "https://blog.janestreet.com/how-recurring-network-maintenance-exposed-6-bugs/": "janestreet-2026-network-maintenance-6-bugs",
+  "https://blog.janestreet.com/how-we-accidentally-built-a-better-build-system-for-ocaml-index/": "janestreet-2025-build-system-ocaml",
+  "https://blog.janestreet.com/building-reproducible-python-environments-with-xars/": "janestreet-2023-python-xar",
+  "https://blog.janestreet.com/linux-engineering-depot-fuse-index/": "janestreet-2026-fuse-storage-backend",
+  "https://blog.janestreet.com/can-you-use-autoregressive-diffusion-to-generate-market-data/": "janestreet-2026-diffusion-market-data",
+  "https://www.hudsonrivertrading.com/hrtbeat/scaling-prometheus-to-billions-of-samples-a-second/": "hrt-2021-scaling-prometheus",
+  "https://www.hudsonrivertrading.com/hrtbeat/low-latency-optimization-part-1/": "hrt-2022-huge-pages-phan-1",
+  "https://www.hudsonrivertrading.com/hrtbeat/low-latency-optimization-part-2/": "hrt-2022-huge-pages-phan-2",
+  "https://www.hudsonrivertrading.com/hrtbeat/inside-hrts-python-fork/": "hrt-2025-python-fork-lazy-imports",
+  "https://www.hudsonrivertrading.com/hrtbeat/distributed-filesystem-for-scalable-research/": "hrt-2025-distributed-filesystem-research",
+  "https://www.hudsonrivertrading.com/hrtbeat/how-hrt-thinks-about-data/": "hrt-2022-how-hrt-thinks-about-data",
+  "https://www.hudsonrivertrading.com/hrtbeat/trading-machine-learning/": "hrt-2022-ml-benchmarks-trading",
+  "https://www.hudsonrivertrading.com/hrtbeat/modeling-equities-returns/": "hrt-2023-modeling-equities-returns",
+  "https://www.hudsonrivertrading.com/hrtbeat/heraclesql-a-python-dsl-for-writing-alerts/": "hrt-2025-heraclesql-alerts",
+  "https://www.hudsonrivertrading.com/hrtbeat/long-on-research-short-on-bandwidth/": "hrt-2026-research-bandwidth",
+  "https://www.twosigma.com/articles/cook-a-fair-preemptive-resource-scheduler-for-compute-clusters/": "twosigma-2016-cook-scheduler",
+  "https://www.twosigma.com/articles/building-a-high-throughput-metrics-system-using-open-source-software/": "twosigma-2019-metrics-system",
+  "https://www.twosigma.com/articles/treating-data-as-code-at-two-sigma/": "twosigma-2025-data-as-code",
+  "https://www.twosigma.com/articles/introducing-flint-a-time-series-library-for-apache-spark/": "twosigma-2018-flint",
+  "https://www.twosigma.com/articles/admire-a-product-driven-approach-to-automating-migrations/": "twosigma-2021-admire-migrations",
+  "https://optiver.com/insights/technology-blog/research-at-scale/": "optiver-2025-research-at-scale",
+  "https://optiver.com/insights/technology-blog/pushing-postgres-beyond-storage/": "optiver-2026-postgres-beyond-storage",
+  "https://optiver.com/insights/technology-blog/building-visibility-into-a-ci-platform/": "optiver-2026-ci-visibility",
+  "https://optiver.com/insights/technology-blog/why-market-data-is-a-deep-learning-challenge/": "optiver-2026-market-data-deep-learning",
+  "https://www.man.com/technology/faster-python": "mangroup-2026-faster-python-3-14",
+  "https://www.man.com/technology/improving-python": "mangroup-2025-pip-install-nhanh-gap-doi",
+  "https://martinfowler.com/articles/lmax.html": "lmax-2011-lmax-architecture"
  },
  "skipped": {
   "https://engineering.zalando.com/posts/2016/07/scaling-our-tech-organization-and-architecture.html": "chỉ là link video talk, không có nội dung",
@@ -4366,6 +4528,15 @@
   "https://www.pulumi.com/blog/component-state-migrations/": "Thông báo tính năng thử nghiệm của Pulumi (đợt 43)",
   "https://pytorch.org/blog/modernizing-table-batched-embeddings-with-fbtriton/": "Tối ưu kernel GPU (Triton) chi tiết, không kể hệ thống thay đổi (đợt 43)",
   "https://eng.lyft.com/how-lyft-creates-hyper-accurate-maps-from-open-source-maps-and-real-time-data-8dcf9abdd46a": "Thuật toán phát hiện lỗi bản đồ (map-matching), không kể hệ thống thay đổi (đợt 43)",
-  "https://engineering.mercari.com/blog/entry/20251013-behind-the-scenes-of-sre-supporting-the-global-web/": "Kinh nghiệm cá nhân của SRE Enabling khi vào đội mới, chủ yếu cách dùng công cụ AI; không kể hệ thống thay đổi (đợt 44, series Mercari Global App, ngoài sheet)"
+  "https://engineering.mercari.com/blog/entry/20251013-behind-the-scenes-of-sre-supporting-the-global-web/": "Kinh nghiệm cá nhân của SRE Enabling khi vào đội mới, chủ yếu cách dùng công cụ AI; không kể hệ thống thay đổi (đợt 44, series Mercari Global App, ngoài sheet)",
+  "https://www.twosigma.com/articles/smooth-storage-a-distributed-storage-system-for-managing-structured-time-series-data-at-two-sigma/": "chỉ là abstract của talk, không có nội dung bài",
+  "https://www.twosigma.com/articles/archival-storage-at-two-sigma/": "chỉ là abstract của talk, không có nội dung bài",
+  "https://blog.janestreet.com/how-to-build-an-exchange/": "trang thông báo tech talk (video), không có nội dung bài",
+  "https://blog.janestreet.com/caveat-configurator-how-to-replace-configs-with-code-and-why-you-might-not-want-to/": "trang thông báo tech talk (video), không có nội dung bài",
+  "https://optiver.com/insights/technology-blog/designing-low-latency-cpp-systems/": "chỉ là link video talk CppCon, không có nội dung",
+  "https://optiver.com/insights/technology-blog/infrastructure-as-code-for-latency-critical-bare-metal-systems/": "chỉ là link video talk PyLadies, không có nội dung",
+  "https://www.hudsonrivertrading.com/hrtbeat/how-our-engineers-hot-patched-a-third-party-binary-library/": "bài kỹ thuật sửa ELF/soname thuần, không kể hệ thống thay đổi",
+  "https://optiver.com/insights/technology-blog/fpga-hardware-at-optiver-making-impact-at-speed-and-scale/": "bài giới thiệu văn hoá/nghề nghiệp, không có chi tiết hệ thống",
+  "https://optiver.com/insights/technology-blog/when-speed-and-scale-collide/": "bài luận chung, không kể một hệ thống cụ thể"
  }
 }
