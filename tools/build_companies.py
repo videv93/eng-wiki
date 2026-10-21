@@ -1979,6 +1979,60 @@ LABEL[("airbnb", 2015, "airbnb-2016-nebula")] = "2015→2016"
 LABEL[("pinterest", 2011, "pinterest-2015-sharding-mysql")] = "2011→2012"
 LABEL[("box", 2017, "box-2018-snitch-s3-consistency")] = "~2017"
 
+# Đợt 54 (2026-10-21): lọc lại sheet 'Tất cả bài' (24 bài + 2 phần ngoài sheet của series Etsy Vitess); 1 công ty mới: asana
+C.update({
+"asana": ("Asana", """Phần mềm quản lý công việc; hai nguồn trong wiki đều về lớp dữ liệu. Asana shard theo domain (tenant) từ 2015, nhưng một phần dữ liệu dùng chung cho mọi workspace vẫn nằm trong một MySQL trên RDS. Mùa hè 2019, ba lần downtime vì database đó: failover thành công nhưng máy mới cũng quá tải do vòng phản hồi dương, nên họ thêm admission control ở cả InnoDB lẫn ứng dụng và load test tới khi hỏng [[asana-2019-phan-tich-downtime]]. Cuối 2019, vùng EU cho data residency buộc đổi giả định "đọc được mọi DB" thành "mỗi session chỉ chạm master shard và một domain shard" [[asana-2020-data-center-eu]].""", [
+ (2019, "3. Quy mô lớn", "Ba lần downtime (92/51/34 phút) vì DB dùng chung: vòng phản hồi dương sau failover; admission control (innodb_thread_concurrency + ứng dụng), khoá Redis, load test tới khi hỏng.", "asana-2019-phan-tich-downtime"),
+ (2019, "3. Quy mô lớn", "Vùng EU: domain DB không mở qua ranh giới vùng, master shard ở Mỹ qua mesh xuyên vùng, mỗi session một domain shard (bài 3/2020).", "asana-2020-data-center-eu"),
+]),
+})
+for k, add, story in [
+ ("discord", [(2019, "3. Quy mô lớn", "Sorted set cho member list bằng Rust NIF trong Elixir: 0,6–3,7 µs tới 1 triệu phần tử (bản Elixir thuần 640 µs ở 250.000).", "discord-2019-rust-scale-elixir"),
+              (2022, "3. Quy mô lớn", "Super-disk cho ScyllaDB trên GCP: md RAID0 Local SSD + RAID1 write-mostly với Persistent Disk; đọc local, bền nhờ đĩa mạng.", "discord-2022-super-disk"),
+              (2023, "3. Quy mô lớn", "Guild hơn 1 triệu người online: passive session (−90% fan-out), relay, ETS + worker, sửa GC virtual binary heap.", "discord-2023-maxjourney"),
+              (2024, "3. Quy mô lớn", "Gateway zlib → zstandard streaming qua dark launch, passive update delta; −40% băng thông.", "discord-2024-giam-websocket-40"),
+              (2026, "4. Điều chỉnh", "Scylla Control Plane (Rust): task có precondition, idempotent, workflow YAML theo zone, resume bằng SQLite; dựng cụm 36 giờ → dưới 2 giờ.", "discord-2026-tu-dong-hoa-scylladb")],
+  " Quanh tầng realtime, Discord hạ cấu trúc dữ liệu nóng xuống Rust qua NIF (2019) [[discord-2019-rust-scale-elixir]], rồi đẩy một guild lên hơn 1 triệu người online bằng passive session, relay và ETS, kèm một lần sửa GC của BEAM (2023) [[discord-2023-maxjourney]], và giảm 40% băng thông gateway bằng zstandard streaming (2024) [[discord-2024-giam-websocket-40]]. Ở tầng lưu trữ, họ ghép Local SSD với đĩa mạng bằng software RAID để ScyllaDB đọc nhanh mà vẫn bền (2022) [[discord-2022-super-disk]], và năm 2026 thay script vận hành bằng một control plane có precondition và resume cho hàng trăm node ScyllaDB [[discord-2026-tu-dong-hoa-scylladb]]."),
+ ("airbnb", [(2016, "2. Tăng trưởng", "Fork MaxScale làm proxy pool kết nối MySQL: N:M kết nối, throttle khi pool cạn, blocklist query nguy hiểm; hơn 15 service proxy.", "airbnb-2016-maxscale-proxy"),
+             (2012, "3. Quy mô lớn", "Báo cáo tài chính: ETL MySQL bằng trigger (2012–2016, cuối đời hơn 24 giờ) → Spark/Scala theo event handler, subledger kế toán kép, 4–5 giờ (bài 3/2017).", "airbnb-2017-financial-reporting"),
+             (2019, "3. Quy mô lớn", "Orpheus: thư viện idempotency cho thanh toán SOA, Pre-RPC/RPC/Post-RPC, lease, chỉ đọc master; nhất quán five nines.", "airbnb-2019-tranh-thanh-toan-kep")],
+  " Ở lớp dữ liệu và thanh toán: năm 2016 một proxy MaxScale tự fork gỡ trần số kết nối MySQL để scale tầng web ngang [[airbnb-2016-maxscale-proxy]]; báo cáo tài chính chuyển từ ETL SQL bằng trigger sang Spark theo event và kế toán kép [[airbnb-2017-financial-reporting]]; năm 2019 thư viện idempotency Orpheus chống trả tiền hai lần giữa các service, với luật không gọi mạng trong transaction và không đọc replica [[airbnb-2019-tranh-thanh-toan-kep]]."),
+ ("etsy", [(2017, "3. Quy mô lớn", "memcached/Varnish: consistent hashing Ketama; cache smearing cho key nóng làm bão hoà card mạng.", "etsy-2017-consistent-hashing-cache-smearing"),
+           (2020, "3. Quy mô lớn", "Mùa lễ 2020: Slush, báo GCP cận trên, scale day 15+ đội ở 3x traffic; Cyber Monday 1,5 triệu QPS MySQL, deploy giờ cao điểm (bài 2/2021).", "etsy-2021-chuan-bi-mua-le-2020"),
+           (2020, "4. Điều chỉnh", "Thanh toán lên Vitess (12/2020–5/2022): 23 bảng, 40 tỉ dòng, 40 shard; shard theo shop_id cho ledger, khoá sẵn có cho payments; giảm 60% tải.", "etsy-2023-payments-vitess-phan-1"),
+           (2020, "4. Điều chỉnh", "Cutover bằng MoveTables: staging từ snapshot production, scatter query làm query x40, sửa bằng lookup vindex; không downtime.", "etsy-2023-payments-vitess-phan-2"),
+           (2020, "4. Điều chỉnh", "Giảm rủi ro cutover: transaction_mode=single, giữ reverse VReplication, --no_scatter, test mọi query.", "etsy-2023-payments-vitess-phan-3")],
+  " Các bài khác lấp những năm ở giữa: năm 2017 Etsy kể cách giữ cache hàng terabyte bằng consistent hashing và trải key nóng bằng cache smearing [[etsy-2017-consistent-hashing-cache-smearing]]; mùa lễ 2020 họ chuẩn bị capacity bằng quota GCP xin sớm và một scale day nhiều đội [[etsy-2021-chuan-bi-mua-le-2020]]; từ cuối 2020 tới 5/2022 các database thanh toán được shard bằng Vitess, kể thành ba phần: mô hình dữ liệu [[etsy-2023-payments-vitess-phan-1]], cutover [[etsy-2023-payments-vitess-phan-2]] và các loại lỗi chỉ hiện sau cutover [[etsy-2023-payments-vitess-phan-3]]."),
+ ("netflix", [(2012, "3. Quy mô lớn", "Lịch sử xem trên Cassandra: wide row + EVCache → LiveVH/CompressedVH + chunk; dữ liệu −6x, latency đọc −5x (bài 1/2018).", "netflix-2018-time-series-storage-phan-1"),
+              (2016, "3. Quy mô lớn", "Preview và mở 130 nước: shard cụm theo loại dữ liệu rồi theo tuổi (Recent/Past/Historical), TTL, chỉ lưu thay đổi (bài 11/2018).", "netflix-2018-time-series-storage-phan-2"),
+              (2018, "3. Quy mô lớn", "Load balancer edge Zuul: choice-of-2 + utilization server báo qua header, probation, warmup; lỗi giảm nhiều bậc.", "netflix-2018-edge-load-balancing"),
+              (2018, "3. Quy mô lớn", "DBLog: CDC + dump theo chunk xen kẽ log bằng watermark, không khoá bảng; nền của Delta từ 2018 (bài 12/2019).", "netflix-2019-dblog-cdc"),
+              (2019, "3. Quy mô lớn", "Studio Edge: GraphQL Federation, Domain Graph Service, schema registry, gateway query plan; 70 DGS (bài 11/2020).", "netflix-2020-graphql-federation")],
+  " Ở tầng dữ liệu và edge sau khi lên cloud: kho lịch sử xem trên Cassandra đi từ wide row + cache tới tách dữ liệu sống/nén rồi shard theo loại và tuổi (2012–2018) [[netflix-2018-time-series-storage-phan-1]] [[netflix-2018-time-series-storage-phan-2]]; load balancer của Zuul chuyển sang choice-of-2 với utilization do server tự báo (2018) [[netflix-2018-edge-load-balancing]]; DBLog đưa CDC kèm dump không khoá bảng vào nền tảng đồng bộ Delta [[netflix-2019-dblog-cdc]]; và mảng Studio chuyển API gộp tập trung sang GraphQL Federation để đội domain tự sở hữu phần graph của mình [[netflix-2020-graphql-federation]]."),
+ ("gitlab", [(2019, "3. Quy mô lớn", "Sidekiq: mỗi job một role, mọi thread chạy mọi job, phân loại urgency/resource trong code + queue selector; fleet 49 → 26 node (bài 6/2020).", "gitlab-2020-scale-sidekiq")],
+  " Hàng đợi nền Sidekiq được sắp lại sau các sự cố giữa 2019: developer khai báo urgency và loại tài nguyên của job để định tuyến tự động, SLA chờ và SLA chạy chia cho hai đội khác nhau [[gitlab-2020-scale-sidekiq]]."),
+ ("stripe", [(2026, "4. Điều chỉnh", "mesh-proxy (Go) thay Envoy: mỗi host một kết nối thay vì mỗi core, nối thẳng registry; CPU −50%, latency −50%.", "stripe-2026-data-plane-proxy")],
+  " Năm 2026 Stripe thay Envoy sau gần 10 năm bằng proxy service mesh tự viết bằng Go, chủ yếu vì số kết nối tăng theo core của cả fleet và nâng cấp ngày càng rủi ro [[stripe-2026-data-plane-proxy]]."),
+ ("doordash", [(2018, "2. Tăng trưởng", "statement_timeout PostgreSQL 30 giây → 2 giây; timeout con không vượt cha.", "doordash-2018-enforce-timeout"),
+               (2020, "3. Quy mô lớn", "Iguazu: Kafka Rest Proxy + Flink (DataStream/SQL) + S3 Parquet → Snowpipe; hàng trăm tỉ event/ngày, onboard tự động (bài 8/2022).", "doordash-2022-iguazu-kafka-flink")],
+  " Sớm hơn, năm 2018 DoorDash hạ timeout query PostgreSQL xuống 2 giây như một phương pháp reliability [[doordash-2018-enforce-timeout]]; từ khoảng 2020 họ thay các pipeline event riêng lẻ bằng nền tảng Iguazu trên Kafka và Flink [[doordash-2022-iguazu-kafka-flink]]."),
+ ("twitter", [(2020, "3. Quy mô lớn", "Sparrow: pipeline log batch (vài giờ) → streaming trên GCP (Beam/Dataflow → BigQuery), còn phút/giây (bài 6/2022).", "twitter-2022-sparrow")],
+  " Cùng đợt lên GCP, pipeline nạp log chuyển từ batch sang streaming, độ trễ từ vài giờ xuống vài phút [[twitter-2022-sparrow]]."),
+ ("pinterest", [(2015, "2. Tăng trưởng", "Bài quan điểm: sau khi chạy bảy kho dữ liệu, quay về MySQL; độ trưởng thành là tiêu chí chính.", "pinterest-2015-yeu-mysql")],
+  " Cùng năm, một bài quan điểm của Marty Weiner giải thích lý do: Pinterest từng chạy cùng lúc bảy kho dữ liệu và, theo tác giả, chỉ MySQL chưa từng làm mất dữ liệu [[pinterest-2015-yeu-mysql]]."),
+]:
+    name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
+LABEL[("airbnb", 2012, "airbnb-2017-financial-reporting")] = "2012→2017"
+LABEL[("netflix", 2012, "netflix-2018-time-series-storage-phan-1")] = "2012→2018"
+LABEL[("netflix", 2016, "netflix-2018-time-series-storage-phan-2")] = "2016→2018"
+LABEL[("netflix", 2019, "netflix-2020-graphql-federation")] = "2019→2020"
+LABEL[("etsy", 2020, "etsy-2023-payments-vitess-phan-1")] = "2020→2022"
+LABEL[("etsy", 2020, "etsy-2023-payments-vitess-phan-2")] = "2020→2022"
+LABEL[("etsy", 2020, "etsy-2023-payments-vitess-phan-3")] = "2020→2022"
+LABEL[("gitlab", 2019, "gitlab-2020-scale-sidekiq")] = "2019→2020"
+LABEL[("doordash", 2020, "doordash-2022-iguazu-kafka-flink")] = "2020→2022"
+LABEL[("twitter", 2020, "twitter-2022-sparrow")] = "2020→2022"
+
 for slug, (name, story, rows) in C.items():
     p = W / "companies" / f"{slug}.md"
     srcs = sorted({r[3] for r in rows}); assert all(s in src for s in srcs), slug

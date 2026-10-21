@@ -1,7 +1,7 @@
 ---
 type: concept
 name: Stream processing
-sources: [linkedin-2014-questioning-lambda, linkedin-2015-real-time-distributed-tracing, yahoo-2015-streaming-benchmark, zillow-2016-streaming-data, walmart-2018-item-availability-analytics, dream11-2019-realtime-analytics-alerting, pinterest-2021-ads-streaming-ha, netflix-2022-data-mesh-platform, onehouse-2024-ha-tang-du-lieu-uber, grab-2024-migrate-streaming, stripe-2025-realtime-analytics-billing, doximity-2026-batch-sang-near-real-time, zalando-2026-chuyen-sang-flink, uber-2026-feature-consistency-ml, alibaba-2026-kafka-sang-iceberg, linkedin-2013-the-log, linkedin-2017-venice-helix, linkedin-2018-concourse-notifications, linkedin-2018-samza-aeon, linkedin-2022-near-realtime-features, zillow-2025-user-memory]
+sources: [linkedin-2014-questioning-lambda, linkedin-2015-real-time-distributed-tracing, yahoo-2015-streaming-benchmark, zillow-2016-streaming-data, walmart-2018-item-availability-analytics, dream11-2019-realtime-analytics-alerting, pinterest-2021-ads-streaming-ha, netflix-2022-data-mesh-platform, onehouse-2024-ha-tang-du-lieu-uber, grab-2024-migrate-streaming, stripe-2025-realtime-analytics-billing, doximity-2026-batch-sang-near-real-time, zalando-2026-chuyen-sang-flink, uber-2026-feature-consistency-ml, alibaba-2026-kafka-sang-iceberg, linkedin-2013-the-log, linkedin-2017-venice-helix, linkedin-2018-concourse-notifications, linkedin-2018-samza-aeon, linkedin-2022-near-realtime-features, zillow-2025-user-memory, doordash-2022-iguazu-kafka-flink, twitter-2022-sparrow]
 ---
 # Stream processing
 
@@ -26,6 +26,8 @@ Trang này nói về **tầng tính toán** (Storm, Samza, Flink, Spark Streamin
 - **2018 · LinkedIn (Concourse):** thông báo nội dung từ workflow Hadoop (trễ 6–10 giờ) sang Samza: partition theo actor để gắn feature người tạo, fanout, rồi đổi khoá theo người nhận; feature người nhận vài TB nằm trong RocksDB local (co-partition bằng một job đổi khoá); chấm điểm khoảng 500K QPS. [[linkedin-2018-concourse-notifications]]
 - **2018 · LinkedIn (Aeon):** latency luồng bất đồng bộ một chiều = stream-stream join theo khoá chung (`pushId`) giữa tracking event bắt đầu và kết thúc: job Partitioner đổi khoá, Joiner giữ cache có TTL. [[linkedin-2018-samza-aeon]]
 - **2019 · Dream11:** CDC (Debezium) → Kafka → **KSQL** để join, lọc, tổng hợp → Elasticsearch → ElastAlert; khoảng 40.000 event/giây, trễ đầu-cuối dưới 50 giây. Theo Dream11, KSQL khi đó còn non: có lần mất dữ liệu, chế độ CLI sinh bản ghi trùng. [[dream11-2019-realtime-analytics-alerting]]
+- **2020→2022 · DoorDash:** Flink ở hai mức trừu tượng: DataStream API (mỗi job một cụm standalone trên Kubernetes) và SQL khai báo trong YAML cho người phân tích; job riêng kiểm schema JSON từ mobile/web. [[doordash-2022-iguazu-kafka-flink]]
+- **2020→2022 · Twitter:** Streaming Event Processor chạy Apache Beam trên Dataflow ở quy mô hàng nghìn tỉ event/ngày; theo Twitter, quy mô này đẩy dịch vụ managed của cloud tới giới hạn. [[twitter-2022-sparrow]]
 - **2021 · Pinterest:** chuỗi quảng cáo realtime: Flink gộp chi tiêu → ba service **Kafka Streams** (Budget Enforcer, Pacer, Bidder). Không cố failover bên trong pipeline mà chạy **hai pipeline hot-hot** trên hai cụm Kafka, deploy so le, Health Monitor đo QPS vào và độ trễ event, phía đọc chọn pipeline khoẻ, có grace period chống lật. Một bug ghi kết quả vào chính state store đầu vào tạo vòng lặp, chỉ lộ ra qua độ trễ. [[pinterest-2021-ads-streaming-ha]]
 - **2022 · Netflix:** Data Mesh: mỗi processor là một **job Flink** tái sử dụng được, Kafka giữa các bước, schema Avro bắt buộc để kiểm tương thích và tự nâng cấp pipeline phía sau; control plane tách khỏi data plane. Hướng tiếp: gộp nhiều processor đơn giản vào một job Flink vì mỗi processor một job tốn tài nguyên. [[netflix-2022-data-mesh-platform]]
 - **2022 · LinkedIn:** feature gần realtime: Samza SQL (chỉ lọc, join stream-table với Venice, projection) ghi hành động theo schema chuẩn vào Pinot giữ 96 giờ, recommender tính feature lúc cần (dưới 50 ms, hơn 20.000 QPS) bổ sung cho pipeline batch. [[linkedin-2022-near-realtime-features]]
@@ -40,22 +42,22 @@ Trang này nói về **tầng tính toán** (Storm, Samza, Flink, Spark Streamin
 
 ## Các lựa chọn và đánh đổi
 
-| Trục | Lựa chọn | Ví dụ | Đánh đổi |
-|---|---|---|---|
-| Kiến trúc | Lambda (batch + stream song song) | Walmart 2018, Uber 2023 | Mỗi nhánh làm điều nó giỏi; hai đường code phải ra cùng kết quả |
-| | Kappa (chỉ stream, xử lý lại bằng phát lại log) | LinkedIn 2014 | Một framework; cần log giữ lâu, output có phiên bản, DB chịu ghi khối lớn khi tính lại |
-| | Stream + batch làm mốc/tính lại | Stripe 2025, Doximity 2026 | Batch đổi vai thành công cụ khởi tạo và đối chiếu; phải ghép hai bên không lộ ra cho người dùng |
-| Mô hình thực thi | Từng event (Storm, Flink) | Yahoo 2015 | Latency dưới giây; tốn hơn khi thông lượng rất cao |
-| | Micro-batch (Spark Streaming) | Yahoo 2015, Walmart 2018 | Thông lượng cao, chung engine với batch; latency bậc thang, phải dò độ dài batch |
-| Mức trừu tượng | SQL trên stream (KSQL, Flink SQL) | Dream11 2019, Uber 2023 | Nhanh để bắt đầu; engine non có thể mất/trùng dữ liệu |
-| | Toán tử có sẵn của framework | Zalando 2026 (interval join) | Ít code; có thể sai thuật toán cho workload cụ thể |
-| | API cấp thấp, tự quản state | Zalando 2026, Uber 2026 | Kiểm soát được CPU và kích thước state; tự gánh đúng đắn |
-| State | Cache trong bộ nhớ, không checkpoint | Zalando trước 2026 | Đơn giản; mất state khi deploy/rescale nên không dám autoscale |
-| | State backend + checkpoint (RocksDB) | Zalando 2026, Stripe 2025 | Phục hồi và autoscale được; phải tuning native memory, compaction, kích thước checkpoint |
-| Độ sẵn sàng | Failover bên trong một pipeline | (mặc định của framework) | Ít tài nguyên; hồi phục của framework có thể chập chờn |
-| | Hai pipeline hot-hot, chọn ở phía đọc | Pinterest 2021 | Chịu được bug và sự cố cụm; gấp đôi chi phí, cần health theo tín hiệu nghiệp vụ |
-| Có cần engine không | Engine stream riêng | Netflix 2022, Stripe 2025 | Làm được cửa sổ, join, state lớn; thêm một hệ để vận hành |
-| | Đẩy việc chép đơn giản vào broker/sink | Alibaba 2026 | Bớt một tầng; chỉ hợp với biến đổi không state |
+| Trục                | Lựa chọn                                        | Ví dụ                        | Đánh đổi                                                                                        |
+| ------------------- | ----------------------------------------------- | ---------------------------- | ----------------------------------------------------------------------------------------------- |
+| Kiến trúc           | Lambda (batch + stream song song)               | Walmart 2018, Uber 2023      | Mỗi nhánh làm điều nó giỏi; hai đường code phải ra cùng kết quả                                 |
+|                     | Kappa (chỉ stream, xử lý lại bằng phát lại log) | LinkedIn 2014                | Một framework; cần log giữ lâu, output có phiên bản, DB chịu ghi khối lớn khi tính lại          |
+|                     | Stream + batch làm mốc/tính lại                 | Stripe 2025, Doximity 2026   | Batch đổi vai thành công cụ khởi tạo và đối chiếu; phải ghép hai bên không lộ ra cho người dùng |
+| Mô hình thực thi    | Từng event (Storm, Flink)                       | Yahoo 2015                   | Latency dưới giây; tốn hơn khi thông lượng rất cao                                              |
+|                     | Micro-batch (Spark Streaming)                   | Yahoo 2015, Walmart 2018     | Thông lượng cao, chung engine với batch; latency bậc thang, phải dò độ dài batch                |
+| Mức trừu tượng      | SQL trên stream (KSQL, Flink SQL)               | Dream11 2019, Uber 2023      | Nhanh để bắt đầu; engine non có thể mất/trùng dữ liệu                                           |
+|                     | Toán tử có sẵn của framework                    | Zalando 2026 (interval join) | Ít code; có thể sai thuật toán cho workload cụ thể                                              |
+|                     | API cấp thấp, tự quản state                     | Zalando 2026, Uber 2026      | Kiểm soát được CPU và kích thước state; tự gánh đúng đắn                                        |
+| State               | Cache trong bộ nhớ, không checkpoint            | Zalando trước 2026           | Đơn giản; mất state khi deploy/rescale nên không dám autoscale                                  |
+|                     | State backend + checkpoint (RocksDB)            | Zalando 2026, Stripe 2025    | Phục hồi và autoscale được; phải tuning native memory, compaction, kích thước checkpoint        |
+| Độ sẵn sàng         | Failover bên trong một pipeline                 | (mặc định của framework)     | Ít tài nguyên; hồi phục của framework có thể chập chờn                                          |
+|                     | Hai pipeline hot-hot, chọn ở phía đọc           | Pinterest 2021               | Chịu được bug và sự cố cụm; gấp đôi chi phí, cần health theo tín hiệu nghiệp vụ                 |
+| Có cần engine không | Engine stream riêng                             | Netflix 2022, Stripe 2025    | Làm được cửa sổ, join, state lớn; thêm một hệ để vận hành                                       |
+|                     | Đẩy việc chép đơn giản vào broker/sink          | Alibaba 2026                 | Bớt một tầng; chỉ hợp với biến đổi không state                                                  |
 
 ## Quy tắc rút ra
 1. **Không cần latency thấp thì đừng stream; cần thì tránh giữ hai đường code** cho cùng một kết quả. Theo Kreps, lambda chỉ là trạng thái tạm do giới hạn công cụ. [[linkedin-2014-questioning-lambda]]

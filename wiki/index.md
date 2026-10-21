@@ -54,13 +54,14 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 
 ## Companies
 - [[achievers]]: Achievers (2022–2023, 4 nguồn)
-- [[airbnb]]: Airbnb (2011–2026, 17 nguồn)
+- [[airbnb]]: Airbnb (2011–2026, 20 nguồn)
 - [[algolia]]: Algolia (2015–2015, 1 nguồn)
 - [[alibaba]]: Alibaba (2018–2026, 10 nguồn)
 - [[allegro]]: Allegro (2015–2026, 8 nguồn)
 - [[amazon]]: Amazon (2014–2021, 2 nguồn)
 - [[anthropic]]: Anthropic (2025–2026, 5 nguồn)
 - [[appian]]: Appian (2019–2019, 2 nguồn)
+- [[asana]]: Asana (2019–2020, 2 nguồn)
 - [[asos]]: ASOS (2021–2021, 2 nguồn)
 - [[atlassian]]: Atlassian (2019–2026, 6 nguồn)
 - [[basecamp]]: Basecamp (2019–2020, 2 nguồn)
@@ -78,9 +79,9 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - [[coinbase]]: Coinbase (2018–2026, 6 nguồn)
 - [[dagger]]: Dagger (2024–2024, 1 nguồn)
 - [[deno]]: Deno (2023–2024, 4 nguồn)
-- [[discord]]: Discord (2017–2026, 9 nguồn)
+- [[discord]]: Discord (2017–2026, 14 nguồn)
 - [[disney-hotstar]]: Disney Hotstar (2018–2020, 6 nguồn)
-- [[doordash]]: DoorDash (2021–2026, 5 nguồn)
+- [[doordash]]: DoorDash (2018–2026, 7 nguồn)
 - [[doximity]]: Doximity (2022–2026, 5 nguồn)
 - [[dream11]]: Dream11 (2019–2022, 5 nguồn)
 - [[dropbox]]: Dropbox (2014–2025, 22 nguồn)
@@ -89,14 +90,14 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - [[elastic]]: Elastic (2026–2026, 2 nguồn)
 - [[eleme]]: Ele.me (2020–2020, 6 nguồn)
 - [[etcd]]: etcd (2017–2025, 3 nguồn)
-- [[etsy]]: Etsy (2017–2026, 5 nguồn)
+- [[etsy]]: Etsy (2017–2026, 10 nguồn)
 - [[expedia]]: Expedia (2016–2020, 4 nguồn)
 - [[fastly]]: Fastly (2026–2026, 1 nguồn)
 - [[figma]]: Figma (2017–2024, 6 nguồn)
 - [[flyio]]: Fly.io (2020–2025, 7 nguồn)
 - [[getstream]]: Stream (GetStream) (2026–2026, 1 nguồn)
 - [[github]]: GitHub (2020–2026, 9 nguồn)
-- [[gitlab]]: GitLab (2017–2021, 10 nguồn)
+- [[gitlab]]: GitLab (2017–2021, 11 nguồn)
 - [[go]]: Go (2013–2025, 4 nguồn)
 - [[gocardless]]: GoCardless (2015–2020, 5 nguồn)
 - [[gojek]]: Gojek (2020–2022, 3 nguồn)
@@ -129,7 +130,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - [[monzo]]: Monzo (2019–2024, 9 nguồn)
 - [[mozilla]]: Mozilla (2018–2022, 4 nguồn)
 - [[neon]]: Neon (2024–2026, 5 nguồn)
-- [[netflix]]: Netflix (2011–2023, 19 nguồn)
+- [[netflix]]: Netflix (2011–2023, 24 nguồn)
 - [[notion]]: Notion (2021–2026, 8 nguồn)
 - [[nubank]]: Nubank (2019–2023, 3 nguồn)
 - [[nvidia]]: NVIDIA (2026–2026, 2 nguồn)
@@ -137,7 +138,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - [[openai]]: OpenAI (2018–2026, 5 nguồn)
 - [[optiver]]: Optiver (2025–2026, 6 nguồn)
 - [[paypal]]: PayPal (2021–2021, 3 nguồn)
-- [[pinterest]]: Pinterest (2013–2021, 9 nguồn)
+- [[pinterest]]: Pinterest (2013–2021, 10 nguồn)
 - [[planetscale]]: PlanetScale (2025–2026, 7 nguồn)
 - [[plentyoffish]]: PlentyOfFish (2007–2007, 1 nguồn)
 - [[postman]]: Postman (2019–2020, 2 nguồn)
@@ -164,7 +165,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - [[spotify]]: Spotify (2021–2026, 9 nguồn)
 - [[square]]: Square (2018–2018, 1 nguồn)
 - [[stack-overflow]]: Stack Overflow (2009–2026, 19 nguồn)
-- [[stripe]]: Stripe (2017–2026, 10 nguồn)
+- [[stripe]]: Stripe (2017–2026, 11 nguồn)
 - [[swiggy]]: Swiggy (2017–2021, 2 nguồn)
 - [[tigerbeetle]]: TigerBeetle (2024–2026, 3 nguồn)
 - [[tigerdata]]: Tiger Data (2026–2026, 3 nguồn)
@@ -175,7 +176,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - [[triggerdev]]: Trigger.dev (2024–2026, 6 nguồn)
 - [[trivago]]: trivago (2018–2026, 7 nguồn)
 - [[twilio]]: Twilio (2011–2017, 3 nguồn)
-- [[twitter]]: Twitter (2010–2023, 11 nguồn)
+- [[twitter]]: Twitter (2010–2023, 12 nguồn)
 - [[two-sigma]]: Two Sigma (2016–2025, 5 nguồn)
 - [[uber]]: Uber (2015–2026, 40 nguồn)
 - [[upstash]]: Upstash (2026–2026, 4 nguồn)
@@ -256,6 +257,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2015 · [[linkedin-2015-real-time-distributed-tracing]]: Real-time Distributed Tracing for Website Performance and Efficiency Optimizations
 - 2015 · [[medium-2015-hotspot-dynamodb]]: How Medium Detects Hotspots in DynamoDB using ElasticSearch, Logstash and Kibana
 - 2015 · [[pinterest-2015-sharding-mysql]]: Sharding Pinterest: How we scaled our MySQL fleet
+- 2015 · [[pinterest-2015-yeu-mysql]]: Learn to stop using shiny new things and love MySQL
 - 2015 · [[riotgames-2015-chat-phan-2-servers]]: Chat Service Architecture: Servers
 - 2015 · [[riotgames-2015-chat-phan-3-persistence]]: Chat Service Architecture: Persistence
 - 2015 · [[uber-2015-soa]]: Service-Oriented Architecture: Scaling the Uber Engineering Codebase As We Grow
@@ -268,6 +270,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2015 · [[zillow-2015-image-processing-aws]]: Image Processing at Zillow: Out with the Old and In with the AWS
 - 2015 · [[zillow-2015-performance-budget]]: Bigger, Faster, and More Engaging while on a Budget
 - 2015 · [[zillow-2015-splunk-xep-hang-loi]]: Splunk at Zillow
+- 2016 · [[airbnb-2016-maxscale-proxy]]: Unlocking Horizontal Scalability in Our Web Serving Tier
 - 2016 · [[airbnb-2016-nebula]]: Nebula as a Storage Platform to Build Airbnb's Search Backends
 - 2016 · [[allegro-2016-chuyen-data-center-dc5]]: The great adventure of migrating Allegro infrastructure to new Data Center - DC5
 - 2016 · [[booking-2016-optimistic-parallel-replication]]: Evaluating MySQL Parallel Replication Part 4: More Benchmarks in Production
@@ -298,6 +301,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2016 · [[zillow-2016-streaming-data]]: Zillow Transitions to Streaming Data Architecture
 - 2016 · [[zomato-2016-feed-redis-sang-cassandra]]: How we moved our Food Feed from Redis to Cassandra
 - 2017 · [[airbnb-2017-alerting-framework]]: Alerting Framework at Airbnb
+- 2017 · [[airbnb-2017-financial-reporting]]: Tracking the Money — Scaling Financial Reporting at Airbnb
 - 2017 · [[booking-2017-incidents-day-after]]: Incidents, fixes, and the day after
 - 2017 · [[booking-2017-troubleshooting-dlb]]: Troubleshooting: A journey into the unknown
 - 2017 · [[capitalone-2017-serverless-transactions]]: Serverless Transactions Serve Customers
@@ -305,6 +309,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2017 · [[discord-2017-elixir-5m-users]]: How Discord Scaled Elixir to 5,000,000 Concurrent Users
 - 2017 · [[dropbox-2017-backbone-network]]: Infrastructure update: evolution of the Dropbox backbone network
 - 2017 · [[etcd-2017-trien-khai-tren-aws]]: Deployment of etcd on AWS EC2
+- 2017 · [[etsy-2017-consistent-hashing-cache-smearing]]: How Etsy caches: hashing, Ketama, and cache smearing
 - 2017 · [[etsy-2017-giam-kich-thuoc-anh]]: Reducing Image File Size in the Photos Infrastructure
 - 2017 · [[figma-2017-rate-limiting]]: An alternative approach to rate limiting
 - 2017 · [[gitlab-2017-postmortem-mat-du-lieu-db]]: Postmortem of database outage of January 31
@@ -339,6 +344,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2018 · [[alibaba-2018-polardb-tien-hoa]]: The Evolution of Alibaba Cloud's Relational Database Services Architecture - PolarDB
 - 2018 · [[box-2018-snitch-s3-consistency]]: Snitch: Putting consistency back into S3
 - 2018 · [[coinbase-2018-odin-deployer]]: Open Sourcing Coinbase's Secure Deployment Pipeline (Odin)
+- 2018 · [[doordash-2018-enforce-timeout]]: Enforce Timeout: A DoorDash Reliability Methodology
 - 2018 · [[dropbox-2018-bandaid-service-proxy]]: Meet Bandaid, the Dropbox service proxy
 - 2018 · [[dropbox-2018-cross-shard-transactions]]: Cross Shard Transactions at 10 Million Requests Per Second
 - 2018 · [[dropbox-2018-migrate-python-3]]: How we rolled out one of the largest Python 3 migrations ever
@@ -363,7 +369,10 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2018 · [[meta-2018-predictive-test-selection]]: Predictive test selection
 - 2018 · [[mozilla-2018-firefox-sync-private-by-design]]: Private by Design: How we built Firefox Sync
 - 2018 · [[netflix-2018-bai-hoc-cong-cu-observability]]: Lessons from Building Observability Tools at Netflix
+- 2018 · [[netflix-2018-edge-load-balancing]]: Rethinking Netflix's Edge Load Balancing
 - 2018 · [[netflix-2018-evcache-ram-sang-ssd]]: Evolution of Application Data Caching: From RAM to SSD
+- 2018 · [[netflix-2018-time-series-storage-phan-1]]: Scaling Time Series Data Storage — Part I
+- 2018 · [[netflix-2018-time-series-storage-phan-2]]: Scaling Time Series Data Storage — Part II
 - 2018 · [[openai-2018-kubernetes-2500-node]]: Scaling Kubernetes to 2,500 nodes
 - 2018 · [[pinterest-2018-kien-truc-feed]]: Building a dynamic and responsive Pinterest
 - 2018 · [[quora-2018-ec2-reserved-instances]]: Automated Infrastructure Cost Optimization at Scale with AWS EC2 Reserved Instances
@@ -384,15 +393,18 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2018 · [[zillow-2018-clickstream-pipeline]]: Building a Pipeline to Process Clickstream Data
 - 2018 · [[zillow-2018-event-logging-race-condition]]: Debugging Production with Event Logging
 - 2019 · [[airbnb-2019-dynein-delayed-job-queue]]: Dynein: Building a Distributed Delayed Job Queueing System
+- 2019 · [[airbnb-2019-tranh-thanh-toan-kep]]: Avoiding Double Payments in a Distributed Payments System
 - 2019 · [[alibaba-2019-thap-ky-database-phan-2]]: A Decade of Evolution of Alibaba's Databases - Part 2
 - 2019 · [[alibaba-2019-thap-ky-tien-hoa-database]]: A Decade of Evolution of Alibaba's Databases - Part 1
 - 2019 · [[appian-2019-jepsen-chaos-testing-phan-1]]: Chaos Testing a Distributed System with Jepsen
 - 2019 · [[appian-2019-jepsen-chaos-testing-phan-2]]: Chaos Testing a Distributed System with Jepsen — Part II
+- 2019 · [[asana-2019-phan-tich-downtime]]: Analysis of recent downtime & what we're doing to prevent future incidents
 - 2019 · [[atlassian-2019-jira-event-driven]]: Using an event-driven architecture to improve Jira Software responsiveness
 - 2019 · [[atlassian-2019-multi-region-latency-thap]]: Our not-so-magic journey scaling low latency, multi-region services on AWS
 - 2019 · [[basecamp-2019-search-outage]]: Basecamp 2 and Basecamp 3 search outage report
 - 2019 · [[booking-2019-reliability-va-product-team]]: How Reliability and Product Teams Collaborate at Booking.com
 - 2019 · [[bumble-2019-test-cho-hang-tram-phien-ban-client]]: A monolithic architecture for our clients' hundreds of versions: how we write and support tests
+- 2019 · [[discord-2019-rust-scale-elixir]]: Using Rust to Scale Elixir for 11 Million Concurrent Users
 - 2019 · [[dream11-2019-realtime-analytics-alerting]]: Building Scalable Real Time Analytics, Alerting and Anomaly Detection Architecture at Dream11
 - 2019 · [[dropbox-2019-bandaid-load-balancing]]: Enhancing Bandaid load balancing with real-time backend server load information
 - 2019 · [[dropbox-2019-courier-grpc]]: Courier: Dropbox migration to gRPC
@@ -426,6 +438,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2019 · [[monzo-2019-quan-ly-secret]]: How our security team handle secrets
 - 2019 · [[monzo-2019-tien-hoa-on-call]]: How we've evolved on-call
 - 2019 · [[mozilla-2019-su-co-add-ons-chung-chi]]: Add-Ons Outage Post-Mortem Result
+- 2019 · [[netflix-2019-dblog-cdc]]: DBLog: A Generic Change-Data-Capture Framework
 - 2019 · [[nubank-2019-on-call-dung-chung]]: How we do On-Call Rotations
 - 2019 · [[postman-2019-audit-aws-iam]]: Auditing AWS IAM for better security practices
 - 2019 · [[prometheus-2019-remote-read-streaming]]: Remote Read Meets Streaming
@@ -455,6 +468,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2019 · [[zillow-2019-cookie-checker]]: Preventing Rogue Cookies with the Zillow Cookie Checker
 - 2019 · [[zillow-2019-federated-graphql]]: Federated GraphQL Server at Scale: Zillow Rental Manager Real-time Chat Application
 - 2020 · [[airbnb-2020-test-pipeline-soa]]: Building an Effective Test Pipeline in a Service Oriented World
+- 2020 · [[asana-2020-data-center-eu]]: How we modified our infrastructure to deploy an EU data center
 - 2020 · [[atlassian-2020-test-infrastructure-as-code]]: Automated testing: 5 lessons from Atlassian's Kubernetes team on testing infrastructure as code
 - 2020 · [[basecamp-2020-ba-su-co-mot-tuan]]: Three Basecamp outages. One week. What happened?
 - 2020 · [[bumble-2020-error-tracking-client]]: Catching bugs on the client-side: how we developed our error tracking system
@@ -476,6 +490,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2020 · [[figma-2020-strict-null-checks]]: Inside Figma: a case study on strict null checks
 - 2020 · [[flyio-2020-logging]]: Fly Behind The Scenes: Fresh Logging
 - 2020 · [[github-2020-javascript-sdk-48k-dong]]: From 48k lines of code to 10: the story of GitHub's JavaScript SDK
+- 2020 · [[gitlab-2020-scale-sidekiq]]: How we scaled async workload processing at GitLab.com using Sidekiq
 - 2020 · [[gitlab-2020-status-page]]: How we built Status Page
 - 2020 · [[gitlab-2020-toi-uu-chi-phi-ha-tang]]: How we optimized infrastructure spend at GitLab
 - 2020 · [[gocardless-2020-postgres-migration-rails]]: Fear-free PostgreSQL migrations for Rails
@@ -503,6 +518,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2020 · [[miro-2020-prometheus-ha]]: Prometheus High Availability and Fault Tolerance Strategy, Long Term Storage with VictoriaMetrics
 - 2020 · [[monzo-2020-autoscaling]]: Autoscaling Monzo: How we optimise our platform to be just the right size
 - 2020 · [[netflix-2020-centralized-sre]]: Keeping Customers Streaming — The Centralized Site Reliability Practice at Netflix
+- 2020 · [[netflix-2020-graphql-federation]]: How Netflix Scales its API with GraphQL Federation (Part 1)
 - 2020 · [[netflix-2020-hexagonal]]: Ready for changes with Hexagonal Architecture
 - 2020 · [[pinterest-2020-scale-cache]]: Scaling Cache Infrastructure at Pinterest
 - 2020 · [[postman-2020-trieu-ket-noi-dong-thoi]]: How Postman Engineering handles a million concurrent connections
@@ -547,6 +563,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2021 · [[dropbox-2021-image-search]]: How image search works at Dropbox
 - 2021 · [[dropbox-2021-incident-management]]: Lessons learned in incident management
 - 2021 · [[duckdb-2021-sort-ngoai]]: Fastest Table Sort in the West – Redesigning DuckDB's Sort
+- 2021 · [[etsy-2021-chuan-bi-mua-le-2020]]: How Etsy Prepared for Historic Volumes of Holiday Traffic in 2020
 - 2021 · [[etsy-2021-hanh-trinh-typescript]]: Etsy's Journey to TypeScript
 - 2021 · [[etsy-2021-he-dau-gia-quang-cao]]: How We Built A Context-Specific Bidding System for Etsy Ads
 - 2021 · [[github-2021-cai-thien-deploy]]: Improving how we deploy GitHub
@@ -618,8 +635,10 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2022 · [[bytedance-2022-cloudwego-middleware]]: An Article to Learn About ByteDance Microservices Middleware CloudWeGo
 - 2022 · [[bytedance-2022-hertz-http-framework]]: Hertz, an Ultra Large Scale Enterprise-Level Microservice HTTP Framework, is Now Officially Open Source
 - 2022 · [[bytedance-2022-kitex-thong-nhat-open-source]]: Kitex: Unifying Open Source Practice for a High-Performance RPC Framework
+- 2022 · [[discord-2022-super-disk]]: How Discord Supercharges Network Disks for Extreme Low Latency
 - 2022 · [[doordash-2022-e2e-test-trong-production]]: Moving e2e testing into production with multi-tenancy for increased speed and reliability
 - 2022 · [[doordash-2022-fault-injection]]: Using Fault Injection Testing to Improve DoorDash Reliability
+- 2022 · [[doordash-2022-iguazu-kafka-flink]]: Building Scalable Real Time Event Processing with Kafka and Flink
 - 2022 · [[doordash-2022-product-search]]: 3 Changes to Expand DoorDash's Product Search Beyond Delivery
 - 2022 · [[doximity-2022-ruby-kafka]]: Taking our Ruby & Kafka stack to the next level
 - 2022 · [[doximity-2022-tich-hop-neo4j]]: Integrating Neo4j Into Your Stack
@@ -670,6 +689,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2022 · [[tinder-2022-api-gateway]]: How we built the Tinder API Gateway
 - 2022 · [[twitter-2022-do-tac-dong-latency-mang]]: Measuring the impact of Twitter network latency with CausalImpact
 - 2022 · [[twitter-2022-exabyte-len-gcp]]: Scaling data access by moving an exabyte of data to Google Cloud
+- 2022 · [[twitter-2022-sparrow]]: Twitter Sparrow tackles data storage challenges of scale
 - 2022 · [[uber-2022-giam-nua-ci-go-monorepo]]: How We Halved Go Monorepo CI Build Time
 - 2022 · [[vitess-2022-cut-over-online-ddl]]: Cut-over logic in vitess schema migrations
 - 2022 · [[vitess-2022-vtorc]]: VTOrc: Vitess-native Orchestrator
@@ -689,12 +709,16 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2023 · [[deno-2023-deno-kv-internals]]: Deno KV internals: building a database for the modern web
 - 2023 · [[deno-2023-deno-queues]]: Announcing Deno Queues
 - 2023 · [[deno-2023-deploy-postmortem]]: August 22nd, 2023 Deno Deploy Post-mortem
+- 2023 · [[discord-2023-maxjourney]]: Maxjourney: Pushing Discord's Limits with a Million+ Online Users in a Single Server
 - 2023 · [[discord-2023-su-co-xac-thuc]]: 25% or 6 to 4: The 11/6/23 Authentication Outage
 - 2023 · [[discord-2023-trillions-messages]]: How Discord Stores Trillions of Messages
 - 2023 · [[dropbox-2023-smr-storage]]: After four years of SMR storage, here's what we love and what comes next
 - 2023 · [[dropbox-2023-vendor-kiem-link-doc]]: Lessons learned: Using a cybersecurity vendor to check for malicious links
 - 2023 · [[ebay-2023-similarity-engine]]: Similarity Engine at eBay
 - 2023 · [[etcd-2023-debug-db-qua-lon]]: How to debug large db size issue?
+- 2023 · [[etsy-2023-payments-vitess-phan-1]]: Scaling Etsy Payments with Vitess: Part 1 – The Data Model
+- 2023 · [[etsy-2023-payments-vitess-phan-2]]: Scaling Etsy Payments with Vitess: Part 2 – The "Seamless" Migration
+- 2023 · [[etsy-2023-payments-vitess-phan-3]]: Scaling Etsy Payments with Vitess: Part 3 – Reducing Cutover Risk
 - 2023 · [[figma-2023-db-growing-pains]]: The growing pains of database architecture
 - 2023 · [[flyio-2023-fly-kubernetes]]: Introducing Fly Kubernetes
 - 2023 · [[flyio-2023-tach-scheduler-khoi-orchestrator]]: Carving The Scheduler Out Of Our Orchestrator
@@ -749,6 +773,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2024 · [[cloudflare-2024-migrate-dns-db]]: Migrating billions of records: moving our active DNS database while it's in use
 - 2024 · [[dagger-2024-engine-eks-karpenter]]: On-Demand Dagger Engines with Argo CD, EKS, and Karpenter
 - 2024 · [[deno-2024-nen-tang-multi-tenant]]: How we built a secure, performant, multi-tenant cloud platform to run untrusted code
+- 2024 · [[discord-2024-giam-websocket-40]]: How Discord Reduced Websocket Traffic by 40%
 - 2024 · [[dropbox-2024-chrono-metadata-cache]]: Meet Chrono, our scalable, consistent, metadata caching solution
 - 2024 · [[etsy-2024-du-bao-chi-phi-cloud]]: Enhancing Cloud Usage Forecasting, Monitoring & Optimizing
 - 2024 · [[figma-2024-horizontal-sharding]]: How Figma's databases team lived to tell the scale
@@ -915,6 +940,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2026 · [[coinbase-2026-temporal-cloud]]: Migrating 300+ namespaces from self-hosted Temporal to Temporal Cloud
 - 2026 · [[discord-2026-osprey-rule-engine]]: Osprey: Open Sourcing our Rule Engine
 - 2026 · [[discord-2026-tracing-elixir]]: Tracing Discord's Elixir Systems (Without Melting Everything)
+- 2026 · [[discord-2026-tu-dong-hoa-scylladb]]: How Discord Automates ScyllaDB Clusters at Scale
 - 2026 · [[discord-2026-voice-outage]]: You've Got (Too Much) Mail: Behind the Scenes of the 3/25/26 Voice Outage
 - 2026 · [[doordash-2026-don-feature-flag-bang-agent]]: Automating Feature-Flag Cleanup at Scale with a Multi-Agent LLM System
 - 2026 · [[doximity-2026-batch-sang-near-real-time]]: From Batch Snapshots to Near-Real-Time Data
@@ -1018,6 +1044,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2026 · [[spotify-2026-coding-khong-con-la-rang-buoc]]: Coding Is No Longer the Constraint: Scaling Developer Experience to Teams and Agents
 - 2026 · [[spotify-2026-honk-migrate-dataset]]: Background Coding Agents: Downstream Consumer Dataset Migrations (Honk, Part 4)
 - 2026 · [[stackoverflow-2026-thay-ingress-nginx]]: How we replaced Ingress-NGINX at Stack Overflow
+- 2026 · [[stripe-2026-data-plane-proxy]]: Building a data plane from scratch: Stripe's own high-performance distributed proxy
 - 2026 · [[stripe-2026-selective-test-execution]]: Selective Test Execution at Stripe: Fast CI for a 50M-line Ruby monorepo
 - 2026 · [[stripe-2026-stripe-credits]]: How we built Stripe Credits: A programmable, auditable way to pay your Stripe fees
 - 2026 · [[stripe-2026-test-microservice-bang-spark-phan-1]]: Scaling up your microservice testing with Apache Spark

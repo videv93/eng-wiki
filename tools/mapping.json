@@ -3883,6 +3883,112 @@
    "sharding-va-tach-database",
    "sinh-id-phan-tan",
    "chon-database-theo-workload"
+  ],
+  "doordash-2022-iguazu-kafka-flink": [
+   "event-driven-va-message-queue",
+   "stream-processing",
+   "pipeline-du-lieu-va-analytics"
+  ],
+  "netflix-2018-time-series-storage-phan-1": [
+   "chon-database-theo-workload",
+   "cache-va-invalidation"
+  ],
+  "netflix-2018-edge-load-balancing": [
+   "load-shedding-va-backpressure",
+   "hot-partition-va-thundering-herd"
+  ],
+  "twitter-2022-sparrow": [
+   "pipeline-du-lieu-va-analytics",
+   "stream-processing"
+  ],
+  "discord-2026-tu-dong-hoa-scylladb": [
+   "tu-dong-hoa-van-hanh",
+   "deploy-va-release-an-toan"
+  ],
+  "etsy-2023-payments-vitess-phan-2": [
+   "sharding-va-tach-database",
+   "migration-khong-downtime"
+  ],
+  "etsy-2017-consistent-hashing-cache-smearing": [
+   "cache-va-invalidation",
+   "hot-partition-va-thundering-herd"
+  ],
+  "netflix-2019-dblog-cdc": [
+   "pipeline-du-lieu-va-analytics",
+   "giao-dich-phan-tan",
+   "event-driven-va-message-queue"
+  ],
+  "asana-2020-data-center-eu": [
+   "do-tin-cay-va-multi-region",
+   "sharding-va-tach-database"
+  ],
+  "etsy-2023-payments-vitess-phan-3": [
+   "sharding-va-tach-database",
+   "migration-khong-downtime",
+   "giao-dich-phan-tan"
+  ],
+  "asana-2019-phan-tich-downtime": [
+   "su-co-va-postmortem",
+   "load-shedding-va-backpressure"
+  ],
+  "discord-2022-super-disk": [
+   "tach-compute-va-storage",
+   "chon-database-theo-workload"
+  ],
+  "airbnb-2019-tranh-thanh-toan-kep": [
+   "giao-dich-phan-tan",
+   "failover-va-replica"
+  ],
+  "stripe-2026-data-plane-proxy": [
+   "nen-tang-noi-bo-cho-service",
+   "doi-ngon-ngu-va-runtime"
+  ],
+  "netflix-2020-graphql-federation": [
+   "monolith-va-microservices",
+   "nen-tang-noi-bo-cho-service"
+  ],
+  "pinterest-2015-yeu-mysql": [
+   "chon-database-theo-workload"
+  ],
+  "discord-2019-rust-scale-elixir": [
+   "doi-ngon-ngu-va-runtime",
+   "realtime-va-fan-out"
+  ],
+  "discord-2024-giam-websocket-40": [
+   "realtime-va-fan-out",
+   "deploy-va-release-an-toan"
+  ],
+  "etsy-2021-chuan-bi-mua-le-2020": [
+   "load-test-va-capacity",
+   "deploy-va-release-an-toan"
+  ],
+  "airbnb-2016-maxscale-proxy": [
+   "load-shedding-va-backpressure",
+   "sharding-va-tach-database"
+  ],
+  "airbnb-2017-financial-reporting": [
+   "pipeline-du-lieu-va-analytics",
+   "event-driven-va-message-queue"
+  ],
+  "discord-2023-maxjourney": [
+   "realtime-va-fan-out",
+   "doi-ngon-ngu-va-runtime"
+  ],
+  "gitlab-2020-scale-sidekiq": [
+   "event-driven-va-message-queue",
+   "load-shedding-va-backpressure"
+  ],
+  "netflix-2018-time-series-storage-phan-2": [
+   "chon-database-theo-workload",
+   "sharding-va-tach-database",
+   "cache-va-invalidation"
+  ],
+  "etsy-2023-payments-vitess-phan-1": [
+   "sharding-va-tach-database"
+  ],
+  "doordash-2018-enforce-timeout": [
+   "load-shedding-va-backpressure",
+   "query-planner-va-hieu-nang-truy-van"
   ]
  },
  "url_slug": {
@@ -4752,7 +4858,34 @@
   "https://aphyr.com/posts/293-call-me-maybe-kafka": "jepsen-2013-kafka-0-8",
   "https://aphyr.com/posts/294-call-me-maybe-cassandra": "jepsen-2013-cassandra-2-0",
   "http://highscalability.com/youtube-architecture": "youtube-2007-highscalability-kien-truc",
-  "http://highscalability.com/plentyoffish-architecture": "plentyoffish-2007-highscalability-kien-truc"
+  "http://highscalability.com/plentyoffish-architecture": "plentyoffish-2007-highscalability-kien-truc",
+  "https://discord.com/blog/using-rust-to-scale-elixir-for-11-million-concurrent-users": "discord-2019-rust-scale-elixir",
+  "https://discord.com/blog/how-discord-supercharges-network-disks-for-extreme-low-latency": "discord-2022-super-disk",
+  "https://discord.com/blog/maxjourney-pushing-discords-limits-with-a-million-plus-online-users-in-a-single-server": "discord-2023-maxjourney",
+  "https://discord.com/blog/how-discord-reduced-websocket-traffic-by-40-percent": "discord-2024-giam-websocket-40",
+  "https://discord.com/blog/how-discord-automates-scylladb-clusters-at-scale": "discord-2026-tu-dong-hoa-scylladb",
+  "https://medium.com/airbnb-engineering/unlocking-horizontal-scalability-in-our-web-serving-tier-d907449cdbcf": "airbnb-2016-maxscale-proxy",
+  "https://medium.com/airbnb-engineering/tracking-the-money-scaling-financial-reporting-at-airbnb-6d742b80f040": "airbnb-2017-financial-reporting",
+  "https://medium.com/airbnb-engineering/avoiding-double-payments-in-a-distributed-payments-system-2981f6b070bb": "airbnb-2019-tranh-thanh-toan-kep",
+  "https://codeascraft.com/2017/11/30/how-etsy-caches/": "etsy-2017-consistent-hashing-cache-smearing",
+  "https://codeascraft.com/2021/02/25/how-etsy-prepared-for-historic-volumes-of-holiday-traffic-in-2020/": "etsy-2021-chuan-bi-mua-le-2020",
+  "https://www.etsy.com/codeascraft/scaling-etsy-payments-with-vitess-part-3--reducing-cutover-risk": "etsy-2023-payments-vitess-phan-3",
+  "https://netflixtechblog.com/scaling-time-series-data-storage-part-i-ec2b6d44ba39": "netflix-2018-time-series-storage-phan-1",
+  "https://netflixtechblog.com/scaling-time-series-data-storage-part-ii-d67939655586": "netflix-2018-time-series-storage-phan-2",
+  "https://netflixtechblog.com/dblog-a-generic-change-data-capture-framework-69351fb9099b": "netflix-2019-dblog-cdc",
+  "https://netflixtechblog.com/how-netflix-scales-its-api-with-graphql-federation-part-1-ae3557c187e2": "netflix-2020-graphql-federation",
+  "https://netflixtechblog.com/netflix-edge-load-balancing-695308b5548c": "netflix-2018-edge-load-balancing",
+  "https://about.gitlab.com/blog/2020/06/24/scaling-our-use-of-sidekiq/": "gitlab-2020-scale-sidekiq",
+  "https://blog.asana.com/2019/09/downtime-what-were-doing-to-prevent-future-downtime/": "asana-2019-phan-tich-downtime",
+  "https://blog.asana.com/2020/03/infrastructure-engineering-deploy-eu-data-center/": "asana-2020-data-center-eu",
+  "https://stripe.dev/blog/building-a-data-plane-from-scratch-stripes-own-high-performance-distributed-proxy": "stripe-2026-data-plane-proxy",
+  "https://doordash.engineering/2022/08/02/building-scalable-real-time-event-processing-with-kafka-and-flink/": "doordash-2022-iguazu-kafka-flink",
+  "https://doordash.engineering/2018/12/21/enforce-timeout-a-doordash-reliability-methodology/": "doordash-2018-enforce-timeout",
+  "https://blog.x.com/engineering/en_us/topics/infrastructure/2022/twitter-sparrow-tackles-data-storage-challenges-of-scale": "twitter-2022-sparrow",
+  "https://medium.com/@Pinterest_Engineering/learn-to-stop-using-shiny-new-things-and-love-mysql-3e1613c2ce14": "pinterest-2015-yeu-mysql",
+  "https://www.etsy.com/codeascraft/how-etsy-caches": "etsy-2017-consistent-hashing-cache-smearing",
+  "https://www.etsy.com/codeascraft/scaling-etsy-payments-with-vitess-part-1--the-data-model": "etsy-2023-payments-vitess-phan-1",
+  "https://www.etsy.com/codeascraft/scaling-etsy-payments-with-vitess-part-2--the-seamless-migration": "etsy-2023-payments-vitess-phan-2"
  },
  "skipped": {
   "https://engineering.zalando.com/posts/2016/07/scaling-our-tech-organization-and-architecture.html": "chỉ là link video talk, không có nội dung",
