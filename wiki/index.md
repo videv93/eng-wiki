@@ -176,7 +176,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - [[zalando]]: Zalando (2016–2026, 9 nguồn)
 - [[zerodha]]: Zerodha (2020–2022, 5 nguồn)
 - [[zig]]: Zig Software Foundation (2024–2025, 3 nguồn)
-- [[zillow]]: Zillow (2016–2022, 3 nguồn)
+- [[zillow]]: Zillow (2012–2026, 35 nguồn)
 - [[zomato]]: Zomato (2016–2016, 1 nguồn)
 
 ## Sources (theo năm)
@@ -190,6 +190,8 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2012 · [[memsql-2012-kien-truc]]: MemSQL Architecture - The Fast (MVCC, InMem, LockFree, CodeGen) And Familiar (SQL)
 - 2012 · [[netflix-2012-su-co-dem-giang-sinh]]: A Closer Look at the Christmas Eve Outage
 - 2012 · [[whatsapp-2012-2-trieu-ket-noi]]: 1 million is so 2011
+- 2012 · [[zillow-2012-paparazzi-charts]]: Paparazzi Charts
+- 2012 · [[zillow-2012-wordpress-scaling]]: On WordPress Scaling and Performance, The Zillow Way
 - 2013 · [[go-2013-go-playground]]: Inside the Go Playground
 - 2013 · [[instagram-2013-postgres-5-meo]]: Handling Growth with Postgres: 5 Tips From Instagram
 - 2013 · [[linkedin-2013-the-log]]: The Log: What every software engineer should know about real-time data's unifying abstraction
@@ -234,6 +236,10 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2015 · [[wix-2015-petri-ab-testing]]: Building and Open-Sourcing Wix's A/B Testing System
 - 2015 · [[yahoo-2015-bookkeeper]]: BookKeeper: Yahoo's Distributed Log Storage
 - 2015 · [[yahoo-2015-streaming-benchmark]]: Benchmarking Streaming Computation Engines at Yahoo!
+- 2015 · [[zillow-2015-homepage-performance]]: Improving Homepage Performance
+- 2015 · [[zillow-2015-image-processing-aws]]: Image Processing at Zillow: Out with the Old and In with the AWS
+- 2015 · [[zillow-2015-performance-budget]]: Bigger, Faster, and More Engaging while on a Budget
+- 2015 · [[zillow-2015-splunk-xep-hang-loi]]: Splunk at Zillow
 - 2016 · [[allegro-2016-chuyen-data-center-dc5]]: The great adventure of migrating Allegro infrastructure to new Data Center - DC5
 - 2016 · [[booking-2016-optimistic-parallel-replication]]: Evaluating MySQL Parallel Replication Part 4: More Benchmarks in Production
 - 2016 · [[dropbox-2016-magic-pocket]]: Scaling to exabytes and beyond (Magic Pocket)
@@ -257,6 +263,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2016 · [[uber-2016-bai-hoc-2000-ky-su]]: Lessons Learned From Scaling Uber To 2000 Engineers, 1000 Services, And 8000 Git Repositories
 - 2016 · [[uber-2016-postgres-sang-mysql]]: Why Uber Engineering Switched from Postgres to MySQL
 - 2016 · [[zalando-2016-merchant-center-rebuild]]: Integrated Commerce and our Merchant Center rebuild
+- 2016 · [[zillow-2016-hotpads-isomorphic-react]]: Migrating HotPads to an Isomorphic Stack with React
 - 2016 · [[zillow-2016-streaming-data]]: Zillow Transitions to Streaming Data Architecture
 - 2016 · [[zomato-2016-feed-redis-sang-cassandra]]: How we moved our Food Feed from Redis to Cassandra
 - 2017 · [[airbnb-2017-alerting-framework]]: Alerting Framework at Airbnb
@@ -294,6 +301,10 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2017 · [[v8-2017-codestubassembler]]: Taming architecture complexity in V8 — the CodeStubAssembler
 - 2017 · [[walmart-2017-scale-cassandra]]: Avoid pitfalls in scaling your Cassandra cluster: lessons and remedies
 - 2017 · [[yahoo-2017-screwdriver]]: Open Sourcing Screwdriver, Yahoo's Continuous Delivery Build System for Dynamic Infrastructure
+- 2017 · [[zillow-2017-airflow]]: Airflow at Zillow
+- 2017 · [[zillow-2017-emr-autoscaling-spot]]: Save Money with EMR Auto Scaling and Spot Instances
+- 2017 · [[zillow-2017-tach-repo-static-all]]: The static-all Split - Dividing Zillow's JavaScript Monolith Repository
+- 2017 · [[zillow-2017-webpack-bundle-size]]: Avoid webpack bloat: Optimize your dependencies
 - 2018 · [[alibaba-2018-polardb-tien-hoa]]: The Evolution of Alibaba Cloud's Relational Database Services Architecture - PolarDB
 - 2018 · [[coinbase-2018-odin-deployer]]: Open Sourcing Coinbase's Secure Deployment Pipeline (Odin)
 - 2018 · [[dropbox-2018-cross-shard-transactions]]: Cross Shard Transactions at 10 Million Requests Per Second
@@ -333,6 +344,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2018 · [[tokio-2018-tokio-reform]]: Tokio Reform is Shipped and the Road to 0.2
 - 2018 · [[trivago-2018-tach-monitoring-monolith]]: Splitting a Monitoring Monolith into Separate Components
 - 2018 · [[walmart-2018-item-availability-analytics]]: How we build a robust analytics platform using Spark, Kafka and Cassandra
+- 2018 · [[zillow-2018-clickstream-pipeline]]: Building a Pipeline to Process Clickstream Data
 - 2018 · [[zillow-2018-event-logging-race-condition]]: Debugging Production with Event Logging
 - 2019 · [[airbnb-2019-dynein-delayed-job-queue]]: Dynein: Building a Distributed Delayed Job Queueing System
 - 2019 · [[alibaba-2019-thap-ky-database-phan-2]]: A Decade of Evolution of Alibaba's Databases - Part 2
@@ -398,6 +410,8 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2019 · [[walmart-2019-bcdr-microservices]]: Business Continuity & Disaster Recovery in the Microservices world
 - 2019 · [[walmart-2019-member-transaction-history]]: Member Transaction History: Data Store Selection Journey
 - 2019 · [[yelp-2019-du-doan-thoi-gian-cho]]: Architecting Restaurant Wait Time Predictions
+- 2019 · [[zillow-2019-cookie-checker]]: Preventing Rogue Cookies with the Zillow Cookie Checker
+- 2019 · [[zillow-2019-federated-graphql]]: Federated GraphQL Server at Scale: Zillow Rental Manager Real-time Chat Application
 - 2020 · [[airbnb-2020-test-pipeline-soa]]: Building an Effective Test Pipeline in a Service Oriented World
 - 2020 · [[atlassian-2020-test-infrastructure-as-code]]: Automated testing: 5 lessons from Atlassian's Kubernetes team on testing infrastructure as code
 - 2020 · [[bumble-2020-error-tracking-client]]: Catching bugs on the client-side: how we developed our error tracking system
@@ -465,6 +479,11 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2020 · [[yelp-2020-cassandra-kubernetes-operator]]: Orchestrating Cassandra on Kubernetes with Operators
 - 2020 · [[zerodha-2020-business-dsl]]: A lesson in creating and using niche business DSLs at scale
 - 2020 · [[zerodha-2020-monitoring-prometheus]]: Infrastructure monitoring with Prometheus
+- 2020 · [[zillow-2020-data-streaming-platform]]: Building a Data Streaming Platform
+- 2020 · [[zillow-2020-on-device-stitching]]: On-Device Stitching with Zillow 3D Home
+- 2020 · [[zillow-2020-pitch-kafka]]: How to Pitch Apache Kafka
+- 2020 · [[zillow-2020-sagemaker-floor-plan]]: ML Model Deployment for Zillow Floor Plans with SageMaker
+- 2020 · [[zillow-2020-test-clickstream-analytics]]: How Zillow Tests Clickstream Analytics
 - 2021 · [[airbnb-2021-experimentation-guardrails]]: Designing Experimentation Guardrails
 - 2021 · [[airbnb-2021-himeji-authorization]]: Himeji: A Scalable Centralized System for Authorization at Airbnb
 - 2021 · [[alibaba-2021-multi-active-dr]]: The Enterprise Multi-Active Disaster Recovery System
@@ -540,6 +559,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2021 · [[zalando-2021-parallel-run]]: Parallel Run Pattern - A Migration Technique in Microservices Architecture
 - 2021 · [[zerodha-2021-scale-bang-le-thuong]]: Scaling with common sense #2: Being future ready
 - 2021 · [[zerodha-2021-working-with-postgresql]]: Working with PostgreSQL
+- 2021 · [[zillow-2021-luminaire]]: Anomaly Detection at Zillow Using Luminaire
 - 2022 · [[achievers-2022-observability-phan-2]]: Scaling Production Globally: Solving observability problems for developers (Part-2)
 - 2022 · [[achievers-2022-service-mesh-phan-1]]: Scaling Production Globally — The service mesh facelift (Part-1)
 - 2022 · [[airbnb-2022-incident-management-slack]]: Automated Incident Management Through Slack
@@ -597,6 +617,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2022 · [[wix-2022-cache-cross-region]]: How We Built a Cross-Region Caching Library
 - 2022 · [[yelp-2022-kafka-on-paasta-phan-2]]: Kafka on PaaSTA: Running Kafka on Kubernetes at Yelp (Part 2 - Migration)
 - 2022 · [[zerodha-2022-native-react-native-flutter]]: From Native to React Native to Flutter
+- 2022 · [[zillow-2022-elasticsearch-real-time-recs]]: Optimizing Elasticsearch for Low Latency, Real-Time Recommendations
 - 2022 · [[zillow-2022-ml-model-serving]]: Serving Machine Learning Models Efficiently at Scale at Zillow
 - 2023 · [[achievers-2023-load-test-kubernetes-phan-1]]: Load Testing Kubernetes: Building a Framework (Part 1)
 - 2023 · [[achievers-2023-load-test-kubernetes-phan-2]]: Load Testing Kubernetes: Resolving bottlenecks and improving performance (Part 2)
@@ -648,6 +669,9 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2023 · [[twitter-2023-scale-doc-users-db]]: How we scaled reads on the Twitter Users Database
 - 2023 · [[uber-2023-abac-charter]]: Attribute-Based Access Control at Uber
 - 2023 · [[zalando-2023-incident-playbooks]]: How we manage our 1200 incident playbooks
+- 2023 · [[zillow-2023-ha-tang-experimentation]]: The Data Infra Behind Zillow's 3x Growth in Experiment Volume
+- 2023 · [[zillow-2023-kmm-graphql]]: Sharing Mobile Application Code Across Platforms with Kotlin Multiplatform Mobile for GraphQL Queries
+- 2023 · [[zillow-2023-neural-zestimate]]: Building the Neural Zestimate
 - 2024 · [[allegro-2024-circuit-breaker]]: Circuit Breaker not only for HTTP calls! (based on resilience4j)
 - 2024 · [[allegro-2024-db-sang-data-warehouse]]: Automating Periodic Data Transfer from an Operational Database to a Data Warehouse
 - 2024 · [[allegro-2024-tu-dong-migrate-code]]: Automating Code Migrations at Scale
@@ -691,6 +715,11 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2024 · [[warpstream-2024-byoc-secure-by-default]]: Secure by default: WarpStream's BYOC deployment model
 - 2024 · [[zalando-2024-autoscale-elasticsearch]]: Failing to Auto Scale Elasticsearch in Kubernetes
 - 2024 · [[zig-2024-aws-sang-tu-host]]: Migrating from AWS to Self-Hosting
+- 2024 · [[zillow-2024-fair-housing-guardrail-llm]]: Navigating Fair Housing Guardrails in LLMs
+- 2024 · [[zillow-2024-koios-server-driven-ui]]: Koios: A lightweight workflow service combined with server-driven UI for a better customer experience
+- 2024 · [[zillow-2024-next-best-action]]: Next Best Action platform: democratizing personalization with contextual bandits
+- 2024 · [[zillow-2024-streeteasy-certified-datasets]]: Building a strong foundation to accelerate StreetEasy's data science efforts
+- 2024 · [[zillow-2024-zkafka]]: Zkafka by Zillow: Go Library for Simplifying Kafka Consumption
 - 2025 · [[airbnb-2025-du-lieu-da-san-pham]]: Scaling beyond one: How Airbnb evolved its data architecture for a multi-product world
 - 2025 · [[alibaba-2025-polardb-smooth-switchover]]: Technical Secrets of PolarDB: High Availability - Smooth Switchover
 - 2025 · [[anthropic-2025-multi-agent-research]]: How we built our multi-agent research system
@@ -763,6 +792,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2025 · [[zalando-2025-query-tu-dos-search]]: The Day Our Own Queries DoS'ed Us: Inside Zalando Search
 - 2025 · [[zig-2025-first-outage]]: The First ziglang.org Outage
 - 2025 · [[zig-2025-github-sang-codeberg]]: Migrating from GitHub to Codeberg
+- 2025 · [[zillow-2025-user-memory]]: Designing AI-Driven User Memory for Personalization
 - 2026 · [[airbnb-2026-adaptive-traffic-kv-store]]: From Static Rate Limiting to Adaptive Traffic Management in Airbnb's Key-Value Store
 - 2026 · [[airbnb-2026-dynamic-config-an-toan]]: Safeguarding Dynamic Configuration Changes at Scale
 - 2026 · [[airbnb-2026-metrics-storage-chiu-loi]]: Building a fault-tolerant metrics storage system at Airbnb
@@ -948,3 +978,5 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2026 · [[yelp-2026-webpack-sang-rspack]]: Optimizing Our Build Times by Migrating from Webpack to Rspack
 - 2026 · [[zalando-2026-chuyen-sang-flink]]: From Homegrown to Flink: Migrating a Stateful Ad Event Join at Scale
 - 2026 · [[zalando-2026-zms-budget-split]]: Scaling Reliable Experimentation in a Two-Sided AdTech Marketplace: ZMS Budget Split
+- 2026 · [[zillow-2026-foundation-user-behavior-model]]: Learning the language of home buying: Zillow's event-based foundational user behavior model
+- 2026 · [[zillow-2026-skytour-reconstruction]]: Inside SkyTour's AI engine: From drone footage to immersive 3D

@@ -3353,6 +3353,135 @@
    "sharding-va-tach-database",
    "failover-va-replica",
    "do-tin-cay-va-multi-region"
+  ],
+  "zillow-2026-skytour-reconstruction": [
+   "nen-tang-ml"
+  ],
+  "zillow-2012-wordpress-scaling": [
+   "cache-va-invalidation",
+   "sharding-va-tach-database",
+   "multi-tenancy-va-co-lap-tenant"
+  ],
+  "zillow-2021-luminaire": [
+   "observability-va-monitoring",
+   "pipeline-du-lieu-va-analytics",
+   "nen-tang-ml"
+  ],
+  "zillow-2023-ha-tang-experimentation": [
+   "thu-nghiem-ab-va-experimentation",
+   "nen-tang-noi-bo-cho-service",
+   "pipeline-du-lieu-va-analytics",
+   "multi-tenancy-va-co-lap-tenant"
+  ],
+  "zillow-2024-zkafka": [
+   "event-driven-va-message-queue",
+   "nen-tang-noi-bo-cho-service"
+  ],
+  "zillow-2023-kmm-graphql": [
+   "kien-truc-frontend"
+  ],
+  "zillow-2024-streeteasy-certified-datasets": [
+   "pipeline-du-lieu-va-analytics",
+   "thu-nghiem-ab-va-experimentation"
+  ],
+  "zillow-2017-tach-repo-static-all": [
+   "kien-truc-frontend",
+   "ci-va-build-quy-mo-lon",
+   "monolith-va-microservices"
+  ],
+  "zillow-2015-splunk-xep-hang-loi": [
+   "observability-va-monitoring"
+  ],
+  "zillow-2015-performance-budget": [
+   "kien-truc-frontend",
+   "observability-va-monitoring"
+  ],
+  "zillow-2022-elasticsearch-real-time-recs": [
+   "ha-tang-tim-kiem",
+   "cache-va-invalidation",
+   "batching-va-round-trip"
+  ],
+  "zillow-2020-pitch-kafka": [
+   "event-driven-va-message-queue",
+   "nen-tang-noi-bo-cho-service"
+  ],
+  "zillow-2024-next-best-action": [
+   "thu-nghiem-ab-va-experimentation",
+   "nen-tang-ml"
+  ],
+  "zillow-2024-fair-housing-guardrail-llm": [
+   "ha-tang-llm-inference"
+  ],
+  "zillow-2026-foundation-user-behavior-model": [
+   "nen-tang-ml",
+   "ha-tang-llm-inference"
+  ],
+  "zillow-2020-test-clickstream-analytics": [
+   "pipeline-du-lieu-va-analytics",
+   "observability-va-monitoring"
+  ],
+  "zillow-2012-paparazzi-charts": [
+   "kien-truc-frontend"
+  ],
+  "zillow-2016-hotpads-isomorphic-react": [
+   "kien-truc-frontend",
+   "monolith-va-microservices"
+  ],
+  "zillow-2025-user-memory": [
+   "nen-tang-ml",
+   "stream-processing"
+  ],
+  "zillow-2017-webpack-bundle-size": [
+   "ci-va-build-quy-mo-lon",
+   "kien-truc-frontend"
+  ],
+  "zillow-2020-data-streaming-platform": [
+   "pipeline-du-lieu-va-analytics",
+   "event-driven-va-message-queue",
+   "nen-tang-noi-bo-cho-service"
+  ],
+  "zillow-2017-emr-autoscaling-spot": [
+   "chi-phi-ha-tang",
+   "tach-compute-va-storage",
+   "pipeline-du-lieu-va-analytics"
+  ],
+  "zillow-2018-clickstream-pipeline": [
+   "pipeline-du-lieu-va-analytics",
+   "tach-compute-va-storage",
+   "migration-khong-downtime"
+  ],
+  "zillow-2019-federated-graphql": [
+   "kien-truc-frontend",
+   "realtime-va-fan-out"
+  ],
+  "zillow-2017-airflow": [
+   "pipeline-du-lieu-va-analytics"
+  ],
+  "zillow-2019-cookie-checker": [
+   "bao-mat-ha-tang-va-secret"
+  ],
+  "zillow-2020-on-device-stitching": [
+   "kien-truc-frontend",
+   "chi-phi-ha-tang"
+  ],
+  "zillow-2020-sagemaker-floor-plan": [
+   "nen-tang-ml",
+   "chi-phi-ha-tang"
+  ],
+  "zillow-2023-neural-zestimate": [
+   "nen-tang-ml"
+  ],
+  "zillow-2015-homepage-performance": [
+   "kien-truc-frontend"
+  ],
+  "zillow-2024-koios-server-driven-ui": [
+   "kien-truc-frontend",
+   "event-driven-va-message-queue"
+  ],
+  "zillow-2015-image-processing-aws": [
+   "event-driven-va-message-queue",
+   "load-shedding-va-backpressure",
+   "cache-va-invalidation"
   ]
  },
  "url_slug": {
@@ -4100,7 +4229,40 @@
   "https://engineering.linkedin.com/blog/2021/scaling-linkedin-s-hadoop-yarn-cluster-beyond-10-000-nodes": "linkedin-2021-yarn-10k-nodes",
   "https://engineering.linkedin.com/blog/2021/the-exabyte-club--linkedin-s-journey-of-scaling-the-hadoop-distr": "linkedin-2021-hdfs-exabyte",
   "https://engineering.linkedin.com/blog/2022/near-real-time-features-for-near-real-time-personalization": "linkedin-2022-near-realtime-features",
-  "https://engineering.linkedin.com/blog/2020/datahub-popular-metadata-architectures-explained": "linkedin-2020-metadata-architectures"
+  "https://engineering.linkedin.com/blog/2020/datahub-popular-metadata-architectures-explained": "linkedin-2020-metadata-architectures",
+  "https://www.zillow.com/engineering/wordpress-scaling/": "zillow-2012-wordpress-scaling",
+  "https://www.zillow.com/tech/paparazzi-charts/": "zillow-2012-paparazzi-charts",
+  "https://www.zillow.com/engineering/image-processing-in-aws/": "zillow-2015-image-processing-aws",
+  "https://www.zillow.com/engineering/splunk-at-zillow/": "zillow-2015-splunk-xep-hang-loi",
+  "https://www.zillow.com/engineering/bigger-faster-more-engaging-budget/": "zillow-2015-performance-budget",
+  "https://www.zillow.com/engineering/improving-homepage-performance/": "zillow-2015-homepage-performance",
+  "https://www.zillow.com/tech/migrating-hotpads-isomorphic-stack-react/": "zillow-2016-hotpads-isomorphic-react",
+  "https://www.zillow.com/engineering/dividing-zillows-js-repo/": "zillow-2017-tach-repo-static-all",
+  "https://www.zillow.com/engineering/webpack-optimize-dependencies/": "zillow-2017-webpack-bundle-size",
+  "https://www.zillow.com/tech/airflow-at-zillow/": "zillow-2017-airflow",
+  "https://www.zillow.com/tech/save-money-emr-autoscaling-spot/": "zillow-2017-emr-autoscaling-spot",
+  "https://www.zillow.com/tech/pipeline-to-process-clickstream-data/": "zillow-2018-clickstream-pipeline",
+  "https://www.zillow.com/tech/federated-graphql-server-at-scale/": "zillow-2019-federated-graphql",
+  "https://www.zillow.com/tech/cookie-checker/": "zillow-2019-cookie-checker",
+  "https://www.zillow.com/tech/building-a-data-streaming-platform/": "zillow-2020-data-streaming-platform",
+  "https://www.zillow.com/tech/on-device-stitching-with-zillow-3d-homes/": "zillow-2020-on-device-stitching",
+  "https://www.zillow.com/tech/how-to-pitch-apache-kafka/": "zillow-2020-pitch-kafka",
+  "https://www.zillow.com/tech/sagemaker-ml-model-deployment-floor-plans/": "zillow-2020-sagemaker-floor-plan",
+  "https://www.zillow.com/tech/how-zillow-tests-clickstream-analytics/": "zillow-2020-test-clickstream-analytics",
+  "https://www.zillow.com/tech/anomaly-detection-at-zillow-using-luminaire/": "zillow-2021-luminaire",
+  "https://www.zillow.com/tech/navigating-fair-housing-guardrails-in-llms/": "zillow-2024-fair-housing-guardrail-llm",
+  "https://www.zillow.com/tech/designing-ai-driven-user-memory-for-personalization/": "zillow-2025-user-memory",
+  "https://www.zillow.com/news/optimizing-elasticsearch/": "zillow-2022-elasticsearch-real-time-recs",
+  "https://www.zillow.com/news/building-the-neural-zestimate/": "zillow-2023-neural-zestimate",
+  "https://www.zillow.com/news/the-data-infra-behind-zillows-3x-growth-in-experiment-volume/": "zillow-2023-ha-tang-experimentation",
+  "https://www.zillow.com/news/sharing-mobile-application-code-across-platforms-with-kotlin-multiplatform-mobile-for-graphql-queries/": "zillow-2023-kmm-graphql",
+  "https://www.zillow.com/news/koios-a-lightweight-workflow-service-combined-with-server-driven-ui-for-a-better-customer-experience/": "zillow-2024-koios-server-driven-ui",
+  "https://www.zillow.com/news/building-a-strong-foundation-to-accelerate-streeteasys-data-science-efforts/": "zillow-2024-streeteasy-certified-datasets",
+  "https://www.zillow.com/news/next-best-action-platform-democratizing-personalization-with-contextual-bandits/": "zillow-2024-next-best-action",
+  "https://www.zillow.com/news/zkafka-by-zillow-go-library-for-simplifying-kafka-consumption/": "zillow-2024-zkafka",
+  "https://www.zillow.com/news/skytour-ai-engine-drone-footage-immersive-3d/": "zillow-2026-skytour-reconstruction",
+  "https://www.zillow.com/news/learning-the-language-of-home-buying-event-based-foundational-user-behavior-model/": "zillow-2026-foundation-user-behavior-model",
+  "https://www.zillow.com/tech/building-the-neural-zestimate/": "zillow-2023-neural-zestimate"
  },
  "skipped": {
   "https://engineering.zalando.com/posts/2016/07/scaling-our-tech-organization-and-architecture.html": "chỉ là link video talk, không có nội dung",

@@ -1,7 +1,7 @@
 ---
 type: concept
 name: Hạ tầng phục vụ LLM inference
-sources: [anthropic-2025-postmortem-ba-su-co, nvidia-2026-dynamo-snapshot-khoi-dong-nhanh, togetherai-2026-autoscaling-llm-inference, nvidia-2026-dynamo-shadow-engine, togetherai-2026-canary-rollout-model, mercari-2025-dich-noi-dung-nguoi-dung]
+sources: [anthropic-2025-postmortem-ba-su-co, nvidia-2026-dynamo-snapshot-khoi-dong-nhanh, togetherai-2026-autoscaling-llm-inference, nvidia-2026-dynamo-shadow-engine, togetherai-2026-canary-rollout-model, mercari-2025-dich-noi-dung-nguoi-dung, zillow-2024-fair-housing-guardrail-llm, zillow-2026-foundation-user-behavior-model]
 ---
 # Hạ tầng phục vụ LLM inference
 
@@ -15,11 +15,13 @@ Trang này giữ phần **hạ tầng phục vụ** (scale, rollout, phục hồ
 
 ## Diễn tiến theo thời gian
 - **2023→2025 · Mercari (phía dùng API):** dịch listing bằng LLM của nhà cung cấp: Azure PTU (capacity trả trước, bội số 50) với tràn sang pay-as-you-go khi PTU báo rate limit, hai endpoint làm code phức tạp; chuyển Gemini trên GCP vì rate limit pay-as-you-go cao, bỏ được capacity đặt trước. Model bị cho nghỉ khoảng một năm sau khi ra; đổi sang bản vá "giống hệt" không A/B làm latency tăng vì nhiều khách cùng chuyển. Lỗi đã biết từ nút báo cáo của người dùng thành bộ eval offline. [[mercari-2025-dich-noi-dung-nguoi-dung]]
+- **2024 · Zillow:** guardrail Fair Housing cho trợ lý LLM: service riêng gồm stop list và classifier BERT chạy cả trước và sau LLM, cộng chỉ dẫn trong prompt; prompt một mình từ chối cả câu hợp lệ, stop list không hiểu ngữ cảnh. [[zillow-2024-fair-housing-guardrail-llm]]
 - **2025 · Anthropic:** ba lỗi hạ tầng chồng lên nhau trên ba loại phần cứng (Trainium, GPU, TPU): định tuyến sai sang pool context 1M (một thay đổi load balancing thường lệ đẩy từ 0,8% lên 16% request ở giờ tệ nhất, định tuyến sticky làm người đã dính thì dính tiếp), cấu hình runtime TPU sinh token hiếm, lỗi approximate top-k của XLA lộ ra khi gỡ một workaround cũ. Benchmark, eval và canary đều không bắt được; khắc phục bằng eval chất lượng chạy liên tục trên production và coi phản hồi người dùng là tín hiệu giám sát. [[anthropic-2025-postmortem-ba-su-co]]
 - **2026 · NVIDIA (nhà cung cấp), 5/2026:** rút ngắn cold start bằng checkpoint/restore (CRIU + `cuda-checkpoint`) trên Kubernetes: worker dừng ở trạng thái đã nạp engine nhưng chưa kết nối control plane; bỏ KV cache khỏi checkpoint (190 GiB → 6 GiB cho model nhỏ), restore CRIU song song và bằng AIO (gpt-oss-120b 119 → 15 giây), tách weight sang GPU Memory Service để đi kênh nhanh riêng; start nhanh hơn 21 lần trong thử nghiệm. [[nvidia-2026-dynamo-snapshot-khoi-dong-nhanh]]
 - **2026 · Together AI (nhà cung cấp), 7/2026:** autoscaling theo metric của engine. Thí nghiệm trên cùng tải: chỉ policy theo `inflight_requests` scale được; policy theo TTFT p95 và theo GPU utilization không scale trong khi p95 phía client 3–5 giây. Cửa sổ scale lên ngắn, xuống dài (mặc định 5 phút) vì scale nhầm xuống phải trả cold start; khi đỉnh nhanh hơn cold start thì chỉ còn dự trữ `min_replicas`. [[togetherai-2026-autoscaling-llm-inference]]
 - **2026 · NVIDIA (nhà cung cấp), 8/2026:** shadow engine: engine thứ hai khởi tạo sẵn trên cùng GPU, dùng chung weight qua GPU Memory Service, không giữ KV cache; bầu active bằng `flock` mà kernel tự nhả khi process chết. Hai worker GLM-5.2, giết một worker: 283 giây (cold restart) so với 7,3 giây; chỉ áp dụng cho lỗi process, không cho lỗi node hay phần cứng. [[nvidia-2026-dynamo-shadow-engine]]
 - **2026 · Together AI (nhà cung cấp), 9/2026:** rollout model theo canary với thứ tự cố định trong mỗi bậc (scale target → health gate → dời traffic → chờ routing hội tụ → drain source → metric gate), gate so sánh p95 router của target với source, cửa sổ chờ ≥ window + 90 giây trễ ingest; gate hỏng thì dừng chờ người, không tự abort. Lần chạy thật bắt hồi quy p95 137% ở 10% traffic (model mới dài lời hơn), huỷ và chạy ngược với 0 request lỗi trên 6.800. [[togetherai-2026-canary-rollout-model]]
+- **2026 · Zillow:** phục vụ mô hình hành vi dạng transformer trên CPU: bản đầu gần 8 s/request vì nhiều worker tranh lõi; một luồng mỗi worker, chỉ tính trên token hợp lệ và KV cache đưa xuống khoảng 300 ms. [[zillow-2026-foundation-user-behavior-model]]
 
 ## Các lựa chọn và đánh đổi
 | Lựa chọn | Được | Mất | Nguồn |
