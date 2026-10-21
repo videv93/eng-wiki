@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "1. Bức tranh tổng thể"
 url: "https://hacks.mozilla.org/2018/11/firefox-sync-privacy/"
 tags: "Firefox Sync, Firefox Accounts, mã hoá đầu cuối, PBKDF2, HKDF, scrypt, dẫn xuất khoá, quản lý khoá"
-concepts: ["xac-thuc-va-phan-quyen", "bao-mat-ha-tang-va-secret"]
+concepts: ["xac-thuc-va-phan-quyen", "bao-mat-ha-tang-va-secret", "ma-hoa-dau-cuoi-va-quyen-rieng-tu"]
 fulltext: true
 ---
 # Private by Design: How we built Firefox Sync
@@ -37,5 +37,6 @@ fulltext: true
 - Ghi rõ hằng số nào là nợ (số vòng, chế độ mã hoá) để nâng sau, như một phần của thiết kế.
 
 ## Liên quan
+- [[ma-hoa-dau-cuoi-va-quyen-rieng-tu]]
 - [[xac-thuc-va-phan-quyen]] · [[bao-mat-ha-tang-va-secret]]
 - [[flyio-2024-macaroons]] (token tự thu hẹp) · [[monzo-2019-quan-ly-secret]] · [[mozilla-2019-su-co-add-ons-chung-chi]]

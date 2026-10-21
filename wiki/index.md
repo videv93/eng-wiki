@@ -26,6 +26,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - [[kien-truc-frontend]]: Kiến trúc frontend
 - [[load-shedding-va-backpressure]]: Load shedding, rate limit và backpressure
 - [[load-test-va-capacity]]: Load test và kiểm chứng capacity
+- [[ma-hoa-dau-cuoi-va-quyen-rieng-tu]]: Mã hoá đầu cuối và hệ thống mà server không được đọc
 - [[migration-khong-downtime]]: Migration không downtime
 - [[mo-hinh-to-chuc-sre]]: Mô hình tổ chức SRE
 - [[monolith-va-microservices]]: Monolith và microservices: đi và quay lại
@@ -119,7 +120,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - [[memgraph]]: Memgraph (2026–2026, 3 nguồn)
 - [[memsql]]: MemSQL (SingleStore) (2012–2012, 1 nguồn)
 - [[mercari]]: Mercari (2019–2026, 25 nguồn)
-- [[meta]]: Meta (2013–2026, 11 nguồn)
+- [[meta]]: Meta (2013–2026, 13 nguồn)
 - [[microsoft]]: Microsoft (2021–2021, 1 nguồn)
 - [[miro]]: Miro (2020–2023, 4 nguồn)
 - [[monzo]]: Monzo (2019–2024, 9 nguồn)
@@ -177,7 +178,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - [[vitess]]: Vitess (PlanetScale/CNCF) (2015–2026, 6 nguồn)
 - [[walmart]]: Walmart (2017–2020, 5 nguồn)
 - [[warpstream]]: WarpStream (2024–2026, 8 nguồn)
-- [[whatsapp]]: WhatsApp (2012–2014, 2 nguồn)
+- [[whatsapp]]: WhatsApp (2012–2026, 21 nguồn)
 - [[wix]]: Wix (2015–2022, 9 nguồn)
 - [[yahoo]]: Yahoo (2015–2017, 3 nguồn)
 - [[yelp]]: Yelp (2019–2026, 10 nguồn)
@@ -223,7 +224,9 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2014 · [[pinterest-2014-analytics-pipeline]]: Behind the Pins: Building Analytics
 - 2014 · [[soundcloud-2014-roshi]]: Roshi: a CRDT system for timestamped events
 - 2014 · [[twilio-2014-thay-data-pipeline]]: How We Replaced Our Data Pipeline With Zero Downtime
+- 2014 · [[whatsapp-2014-hop-tac-signal-protocol]]: Open Whisper Systems partners with WhatsApp to provide end-to-end encryption
 - 2014 · [[whatsapp-2014-kien-truc-erlang]]: The WhatsApp Architecture Facebook Bought For $19 Billion
+- 2014 · [[whatsapp-2014-rick-reed-11000-core]]: How WhatsApp Grew to Nearly 500 Million Users, 11,000 cores, and 70 Million Messages a Second
 - 2015 · [[airbnb-2015-tach-database-chinh]]: How We Partitioned Airbnb's Main Database in Two Weeks
 - 2015 · [[algolia-2015-dns-fallback]]: DNS fallback for better resilience
 - 2015 · [[allegro-2015-tien-hoa-kien-truc]]: Evolution of our platform architecture
@@ -274,6 +277,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2016 · [[twosigma-2016-cook-scheduler]]: Cook: A Fair Preemptive Resource Scheduler for Compute Clusters
 - 2016 · [[uber-2016-bai-hoc-2000-ky-su]]: Lessons Learned From Scaling Uber To 2000 Engineers, 1000 Services, And 8000 Git Repositories
 - 2016 · [[uber-2016-postgres-sang-mysql]]: Why Uber Engineering Switched from Postgres to MySQL
+- 2016 · [[whatsapp-2016-e2ee-hoan-tat]]: WhatsApp's Signal Protocol integration is now complete
 - 2016 · [[zalando-2016-merchant-center-rebuild]]: Integrated Commerce and our Merchant Center rebuild
 - 2016 · [[zillow-2016-hotpads-isomorphic-react]]: Migrating HotPads to an Isomorphic Stack with React
 - 2016 · [[zillow-2016-streaming-data]]: Zillow Transitions to Streaming Data Architecture
@@ -567,6 +571,9 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2021 · [[twosigma-2021-admire-migrations]]: ADMIRE: A Product-Driven Approach to Automating Migrations
 - 2021 · [[v8-2021-sparkplug]]: Sparkplug — a non-optimizing JavaScript compiler
 - 2021 · [[vitess-2021-protobuf-generator-go]]: A new Protocol Buffers generator for Go
+- 2021 · [[whatsapp-2021-de-identified-telemetry]]: How WhatsApp enables de-identified authenticated telemetry (DIT)
+- 2021 · [[whatsapp-2021-e2ee-backup]]: How WhatsApp is enabling end-to-end encrypted backups
+- 2021 · [[whatsapp-2021-multi-device]]: How WhatsApp enables multi-device capability
 - 2021 · [[wix-2021-3-cach-migrate-db]]: Wix Inbox Journey: 3 Approaches for Zero Downtime Database Migration
 - 2021 · [[wix-2021-hieu-nang-website-ha-tang]]: How We Improved Website Performance by Evolving Our Infrastructure
 - 2021 · [[wix-2021-velo-nhieu-container]]: Moving Velo to Multiple Container Sites: The Why, The How and The Lessons Learned
@@ -609,6 +616,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2022 · [[mercari-2022-embedded-sre]]: What it's like to work as an embedded microservices SRE
 - 2022 · [[mercari-2022-giam-sat-he-giam-sat]]: Who Watches the Watchmen? Keeping an Eye on Our Monitoring Systems
 - 2022 · [[mercari-2022-gioi-thieu-embedded-sre]]: Embedded SRE at Mercari
+- 2022 · [[meta-2022-anonymous-credential-service]]: De-identified authentication at scale (Anonymous Credential Service)
 - 2022 · [[meta-2022-cache-made-consistent]]: Cache made consistent: Meta's cache invalidation solution
 - 2022 · [[monzo-2022-argo-rollouts]]: Argo Rollouts at scale: Bringing Automated Rollbacks to 2,100+ services at Monzo
 - 2022 · [[monzo-2022-deploy-100-lan-ngay]]: How we deploy to production over 100 times a day
@@ -635,6 +643,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2022 · [[uber-2022-giam-nua-ci-go-monorepo]]: How We Halved Go Monorepo CI Build Time
 - 2022 · [[vitess-2022-cut-over-online-ddl]]: Cut-over logic in vitess schema migrations
 - 2022 · [[vitess-2022-vtorc]]: VTOrc: Vitess-native Orchestrator
+- 2022 · [[whatsapp-2022-code-verify]]: Code Verify: verifying code authenticity on WhatsApp Web
 - 2022 · [[wix-2022-cache-cross-region]]: How We Built a Cross-Region Caching Library
 - 2022 · [[yelp-2022-kafka-on-paasta-phan-2]]: Kafka on PaaSTA: Running Kafka on Kubernetes at Yelp (Part 2 - Migration)
 - 2022 · [[zerodha-2022-native-react-native-flutter]]: From Native to React Native to Flutter
@@ -691,6 +700,9 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2023 · [[twitter-2023-constraint-management]]: Constraint Management for cluster operation safety and reliability at Twitter
 - 2023 · [[twitter-2023-scale-doc-users-db]]: How we scaled reads on the Twitter Users Database
 - 2023 · [[uber-2023-abac-charter]]: Attribute-Based Access Control at Uber
+- 2023 · [[whatsapp-2023-cuoc-goi-qua-relay]]: WhatsApp calls: Enhancing security and privacy
+- 2023 · [[whatsapp-2023-device-verification]]: How WhatsApp's device verification protects your account
+- 2023 · [[whatsapp-2023-key-transparency]]: Deploying key transparency at WhatsApp
 - 2023 · [[zalando-2023-incident-playbooks]]: How we manage our 1200 incident playbooks
 - 2023 · [[zillow-2023-ha-tang-experimentation]]: The Data Infra Behind Zillow's 3x Growth in Experiment Volume
 - 2023 · [[zillow-2023-kmm-graphql]]: Sharing Mobile Application Code Across Platforms with Kotlin Multiplatform Mobile for GraphQL Queries
@@ -736,6 +748,9 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2024 · [[trivago-2024-image-migration-gcp]]: Image Migration to Google Cloud Platform
 - 2024 · [[warpstream-2024-billing-theo-usage]]: Anatomy of a serverless usage-based billing system
 - 2024 · [[warpstream-2024-byoc-secure-by-default]]: Secure by default: WarpStream's BYOC deployment model
+- 2024 · [[whatsapp-2024-interoperability-eu]]: Making messaging interoperability with third parties safe for users in Europe
+- 2024 · [[whatsapp-2024-ipls-danh-ba]]: IPLS: Privacy-preserving storage for your WhatsApp contacts
+- 2024 · [[whatsapp-2024-mlow-codec]]: MLow: Meta's low bitrate audio codec
 - 2024 · [[zalando-2024-autoscale-elasticsearch]]: Failing to Auto Scale Elasticsearch in Kubernetes
 - 2024 · [[zig-2024-aws-sang-tu-host]]: Migrating from AWS to Self-Hosting
 - 2024 · [[zillow-2024-fair-housing-guardrail-llm]]: Navigating Fair Housing Guardrails in LLMs
@@ -817,6 +832,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2025 · [[warpstream-2025-grafana-labs-kien-truc]]: How WarpStream Powers Grafana Labs' Redesigned Architecture
 - 2025 · [[warpstream-2025-robinhood-logging]]: Robinhood Swaps Kafka for WarpStream to Tame Logging Workloads and Costs
 - 2025 · [[warpstream-2025-schema-linking]]: Zero Ops Schema Migration: WarpStream Schema Linking
+- 2025 · [[whatsapp-2025-private-processing]]: Building Private Processing for AI tools on WhatsApp
 - 2025 · [[zalando-2025-event-driven-sang-api]]: From Event-Driven Chaos to a Blazingly Fast Serving API
 - 2025 · [[zalando-2025-phan-tich-postmortem-bang-ai]]: Investment Insights from Two Years of AI-Powered Postmortem Analysis
 - 2025 · [[zalando-2025-query-tu-dos-search]]: The Day Our Own Queries DoS'ed Us: Inside Zalando Search
@@ -903,6 +919,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2026 · [[meta-2026-agent-capacity-efficiency]]: Capacity Efficiency at Meta: How Unified AI Agents Optimize Performance at Hyperscale
 - 2026 · [[meta-2026-kernelevolve]]: KernelEvolve: How Meta's Ranking Engineer Agent Optimizes AI Infrastructure
 - 2026 · [[meta-2026-migrate-data-ingestion]]: Migrating Data Ingestion Systems at Meta Scale
+- 2026 · [[meta-2026-world-cup-ky-luc-traffic]]: 2026 World Cup: record traffic, reliability at scale
 - 2026 · [[neon-2026-cai-thien-do-tin-cay]]: How we systematically improved our reliability
 - 2026 · [[neon-2026-restore-theo-branch]]: Inside branch-based restores in Lakebase Postgres
 - 2026 · [[notion-2026-dlq-explorer]]: Building observability into Notion's dead-letter queue
@@ -1011,6 +1028,9 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2026 · [[vitess-2026-emergency-reparent]]: Hardening EmergencyReparentShard in v25
 - 2026 · [[warpstream-2026-delayed-sequencing]]: The Art of Being Lazy(log): Lower Latency and Higher Availability With Delayed Sequencing
 - 2026 · [[warpstream-2026-orbit-kafka-migration]]: Automatic Apache Kafka Migrations With Orbit
+- 2026 · [[whatsapp-2026-canh-bao-lua-dao]]: How we're building Scam Alert on WhatsApp
+- 2026 · [[whatsapp-2026-e2ee-backup-hsm]]: Strengthening end-to-end encrypted backups
+- 2026 · [[whatsapp-2026-rust-wamedia]]: Rust at scale: An added layer of security for WhatsApp
 - 2026 · [[yelp-2026-flow-sang-typescript]]: Migrating a Large Flow Monorepo to TypeScript
 - 2026 · [[yelp-2026-graphql-codegen]]: Migrating from Apollo Tooling to GraphQL Codegen at Yelp
 - 2026 · [[yelp-2026-server-driven-ui-nhat-quan]]: How Yelp Keeps Server-Driven UI Consistent Across Four Platforms

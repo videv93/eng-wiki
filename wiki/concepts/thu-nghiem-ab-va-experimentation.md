@@ -1,7 +1,7 @@
 ---
 type: concept
 name: Thử nghiệm A/B và nền tảng experimentation
-sources: [linkedin-2020-t-rex-experimentation, airbnb-2021-experimentation-guardrails, tinder-2019-phoenix-experimentation-phan-1, tinder-2019-phoenix-experimentation-phan-2, tinder-2020-phoenix-experimentation-phan-3, spotify-2022-experimentation-search, twitter-2022-do-tac-dong-latency-mang, wix-2015-petri-ab-testing, zalando-2026-zms-budget-split, etsy-2021-he-dau-gia-quang-cao, mercari-2025-dich-noi-dung-nguoi-dung, mercari-2025-readability-modular-monolith, linkedin-2020-experimentation-engine-20x, zillow-2023-ha-tang-experimentation, zillow-2024-streeteasy-certified-datasets, zillow-2024-next-best-action]
+sources: [linkedin-2020-t-rex-experimentation, airbnb-2021-experimentation-guardrails, tinder-2019-phoenix-experimentation-phan-1, tinder-2019-phoenix-experimentation-phan-2, tinder-2020-phoenix-experimentation-phan-3, spotify-2022-experimentation-search, twitter-2022-do-tac-dong-latency-mang, wix-2015-petri-ab-testing, zalando-2026-zms-budget-split, etsy-2021-he-dau-gia-quang-cao, mercari-2025-dich-noi-dung-nguoi-dung, mercari-2025-readability-modular-monolith, linkedin-2020-experimentation-engine-20x, zillow-2023-ha-tang-experimentation, zillow-2024-streeteasy-certified-datasets, zillow-2024-next-best-action, whatsapp-2026-canh-bao-lua-dao]
 ---
 # Thử nghiệm A/B và nền tảng experimentation
 
@@ -27,6 +27,7 @@ Trang này giữ phần hạ tầng và quy trình của thí nghiệm. Canary v
 - **2024 · Zillow:** StreetEasy gắn thí nghiệm và nhánh vào bảng session đã chuẩn hoá, nên đọc kết quả A/B chỉ là group by và có dashboard tự kiểm định ý nghĩa. [[zillow-2024-streeteasy-certified-datasets]]
 - **2024 · Zillow:** Next Best Action thay A/B tuần tự "người thắng lấy hết" bằng contextual bandit (GBT + epsilon-greedy, train lại hằng ngày); cold start ngang warm start sau 5 ngày; đổi trọng số phần thưởng lúc chạy, hội tụ trong 3 ngày. [[zillow-2024-next-best-action]]
 - **2025 · Mercari:** assignment của Experiment Platform trong modular monolith: client mobile/web lấy một lần rồi cache, backend mỗi request một khách nên chỉ BFF gọi, rồi truyền xuống module dưới qua gRPC metadata và `context.Context`; định nghĩa bằng Protobuf với `optional bool` để phân biệt "chưa gán" với `false` và để header không phình theo tên tham số. [[mercari-2025-readability-modular-monolith]]
+- **2026 · WhatsApp:** thử model Scam Alert mà không cho server nhắm một user: **client tự chia nhóm** bằng số ngẫu nhiên cục bộ, cấu hình thí nghiệm chỉ được mở rộng, nhóm có kích thước tối thiểu, metric nhóm đi qua pipeline TEE và nhóm quá nhỏ bị chặn. [[whatsapp-2026-canh-bao-lua-dao]]
 
 ## Các lựa chọn và đánh đổi
 | Lựa chọn | Được | Mất | Nguồn |

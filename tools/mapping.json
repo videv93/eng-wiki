@@ -2605,7 +2605,8 @@
   ],
   "mozilla-2018-firefox-sync-private-by-design": [
    "xac-thuc-va-phan-quyen",
-   "bao-mat-ha-tang-va-secret"
+   "bao-mat-ha-tang-va-secret",
+   "ma-hoa-dau-cuoi-va-quyen-rieng-tu"
   ],
   "discord-2025-app-mobile-nhanh-hon": [
    "kien-truc-frontend"
@@ -3612,6 +3613,104 @@
   ],
   "hrt-2025-heraclesql-alerts": [
    "observability-va-monitoring"
+  ],
+  "whatsapp-2024-interoperability-eu": [
+   "ma-hoa-dau-cuoi-va-quyen-rieng-tu",
+   "xac-thuc-va-phan-quyen"
+  ],
+  "whatsapp-2022-code-verify": [
+   "ma-hoa-dau-cuoi-va-quyen-rieng-tu",
+   "kien-truc-frontend"
+  ],
+  "whatsapp-2024-mlow-codec": [
+   "realtime-va-fan-out",
+   "chi-phi-ha-tang"
+  ],
+  "whatsapp-2025-private-processing": [
+   "ma-hoa-dau-cuoi-va-quyen-rieng-tu",
+   "ha-tang-llm-inference",
+   "bao-mat-ha-tang-va-secret"
+  ],
+  "whatsapp-2021-e2ee-backup": [
+   "ma-hoa-dau-cuoi-va-quyen-rieng-tu",
+   "bao-mat-ha-tang-va-secret",
+   "do-tin-cay-va-multi-region"
+  ],
+  "whatsapp-2026-e2ee-backup-hsm": [
+   "ma-hoa-dau-cuoi-va-quyen-rieng-tu",
+   "bao-mat-ha-tang-va-secret",
+   "failover-va-replica"
+  ],
+  "whatsapp-2026-canh-bao-lua-dao": [
+   "ma-hoa-dau-cuoi-va-quyen-rieng-tu",
+   "nen-tang-ml",
+   "thu-nghiem-ab-va-experimentation",
+   "observability-va-monitoring"
+  ],
+  "whatsapp-2023-cuoc-goi-qua-relay": [
+   "ma-hoa-dau-cuoi-va-quyen-rieng-tu",
+   "realtime-va-fan-out"
+  ],
+  "whatsapp-2021-de-identified-telemetry": [
+   "ma-hoa-dau-cuoi-va-quyen-rieng-tu",
+   "observability-va-monitoring",
+   "xac-thuc-va-phan-quyen"
+  ],
+  "whatsapp-2023-device-verification": [
+   "xac-thuc-va-phan-quyen",
+   "ma-hoa-dau-cuoi-va-quyen-rieng-tu"
+  ],
+  "whatsapp-2014-hop-tac-signal-protocol": [
+   "ma-hoa-dau-cuoi-va-quyen-rieng-tu",
+   "migration-khong-downtime"
+  ],
+  "whatsapp-2024-ipls-danh-ba": [
+   "ma-hoa-dau-cuoi-va-quyen-rieng-tu",
+   "xac-thuc-va-phan-quyen"
+  ],
+  "whatsapp-2021-multi-device": [
+   "ma-hoa-dau-cuoi-va-quyen-rieng-tu",
+   "realtime-va-fan-out",
+   "xac-thuc-va-phan-quyen"
+  ],
+  "whatsapp-2023-key-transparency": [
+   "ma-hoa-dau-cuoi-va-quyen-rieng-tu",
+   "batching-va-round-trip",
+   "xac-thuc-va-phan-quyen"
+  ],
+  "whatsapp-2026-rust-wamedia": [
+   "doi-ngon-ngu-va-runtime",
+   "kiem-thu-do-tin-cay",
+   "migration-khong-downtime",
+   "ma-hoa-dau-cuoi-va-quyen-rieng-tu"
+  ],
+  "whatsapp-2014-rick-reed-11000-core": [
+   "realtime-va-fan-out",
+   "sharding-va-tach-database",
+   "load-shedding-va-backpressure",
+   "doi-ngon-ngu-va-runtime",
+   "su-co-va-postmortem",
+   "cache-va-invalidation",
+   "hot-partition-va-thundering-herd",
+   "deploy-va-release-an-toan"
+  ],
+  "whatsapp-2016-e2ee-hoan-tat": [
+   "ma-hoa-dau-cuoi-va-quyen-rieng-tu",
+   "migration-khong-downtime"
+  ],
+  "meta-2026-world-cup-ky-luc-traffic": [
+   "load-test-va-capacity",
+   "load-shedding-va-backpressure",
+   "deploy-va-release-an-toan",
+   "do-tin-cay-va-multi-region"
+  ],
+  "meta-2022-anonymous-credential-service": [
+   "ma-hoa-dau-cuoi-va-quyen-rieng-tu",
+   "multi-tenancy-va-co-lap-tenant",
+   "hot-partition-va-thundering-herd",
+   "load-shedding-va-backpressure",
+   "nen-tang-noi-bo-cho-service",
+   "xac-thuc-va-phan-quyen"
   ]
  },
  "url_slug": {
@@ -4424,7 +4523,26 @@
   "https://optiver.com/insights/technology-blog/why-market-data-is-a-deep-learning-challenge/": "optiver-2026-market-data-deep-learning",
   "https://www.man.com/technology/faster-python": "mangroup-2026-faster-python-3-14",
   "https://www.man.com/technology/improving-python": "mangroup-2025-pip-install-nhanh-gap-doi",
-  "https://martinfowler.com/articles/lmax.html": "lmax-2011-lmax-architecture"
+  "https://martinfowler.com/articles/lmax.html": "lmax-2011-lmax-architecture",
+  "https://highscalability.com/how-whatsapp-grew-to-nearly-500-million-users-11000-cores-an/": "whatsapp-2014-rick-reed-11000-core",
+  "https://signal.org/blog/whatsapp/": "whatsapp-2014-hop-tac-signal-protocol",
+  "https://signal.org/blog/whatsapp-complete/": "whatsapp-2016-e2ee-hoan-tat",
+  "https://engineering.fb.com/2021/04/16/security/dit/": "whatsapp-2021-de-identified-telemetry",
+  "https://engineering.fb.com/2021/07/14/security/whatsapp-multi-device/": "whatsapp-2021-multi-device",
+  "https://engineering.fb.com/2021/09/10/security/whatsapp-e2ee-backups/": "whatsapp-2021-e2ee-backup",
+  "https://engineering.fb.com/2022/03/30/security/de-identified-authentication-at-scale/": "meta-2022-anonymous-credential-service",
+  "https://engineering.fb.com/2022/03/10/security/code-verify/": "whatsapp-2022-code-verify",
+  "https://engineering.fb.com/2023/04/13/security/whatsapp-device-verification-protects-your-account/": "whatsapp-2023-device-verification",
+  "https://engineering.fb.com/2023/04/13/security/whatsapp-key-transparency/": "whatsapp-2023-key-transparency",
+  "https://engineering.fb.com/2023/11/08/security/whatsapp-calls-enhancing-security/": "whatsapp-2023-cuoc-goi-qua-relay",
+  "https://engineering.fb.com/2024/03/06/security/whatsapp-messenger-messaging-interoperability-eu/": "whatsapp-2024-interoperability-eu",
+  "https://engineering.fb.com/2024/06/13/web/mlow-metas-low-bitrate-audio-codec/": "whatsapp-2024-mlow-codec",
+  "https://engineering.fb.com/2024/10/22/security/ipls-privacy-preserving-storage-for-your-whatsapp-contacts/": "whatsapp-2024-ipls-danh-ba",
+  "https://engineering.fb.com/2025/04/29/security/whatsapp-private-processing-ai-tools/": "whatsapp-2025-private-processing",
+  "https://engineering.fb.com/2026/01/27/security/rust-at-scale-security-whatsapp/": "whatsapp-2026-rust-wamedia",
+  "https://engineering.fb.com/2026/05/01/security/meta-strengthening-end-to-end-encrypted-backups/": "whatsapp-2026-e2ee-backup-hsm",
+  "https://engineering.fb.com/2026/08/12/security/how-were-building-scam-alert-whatsapp/": "whatsapp-2026-canh-bao-lua-dao",
+  "https://engineering.fb.com/2026/10/15/production-engineering/2026-world-cup-record-traffic-reliability-at-scale/": "meta-2026-world-cup-ky-luc-traffic"
  },
  "skipped": {
   "https://engineering.zalando.com/posts/2016/07/scaling-our-tech-organization-and-architecture.html": "chỉ là link video talk, không có nội dung",

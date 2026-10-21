@@ -16,7 +16,7 @@ fulltext: true
 
 **[[whatsapp]] · 2014 · 2. Tăng trưởng · Độ khó: Khó** — [bài gốc](http://highscalability.com/blog/2014/2/26/the-whatsapp-architecture-facebook-bought-for-19-billion.html)
 
-> Nguồn thứ cấp: Todd Hoff (HighScalability) gom từ talk của Rick Reed (2012), phỏng vấn và tài liệu rời rạc; chính tác giả cảnh báo "không biết nhiều về kiến trúc tổng thể". Nhận định ghi "theo WhatsApp qua lời kể của HighScalability". Bỏ qua phần bàn về giá trị thương vụ. Bài ngoài sheet, lấy để bổ sung kiến trúc cho [[whatsapp-2012-2-trieu-ket-noi]].
+> Nguồn thứ cấp: Todd Hoff (HighScalability) gom từ talk của Rick Reed (2012), phỏng vấn và tài liệu rời rạc; chính tác giả cảnh báo "không biết nhiều về kiến trúc tổng thể". Nhận định ghi "theo WhatsApp qua lời kể của HighScalability". Bỏ qua phần bàn về giá trị thương vụ. Bài ngoài sheet, lấy để bổ sung kiến trúc cho [[whatsapp-2012-2-trieu-ket-noi]]. Phần tiếp (talk 2014 của Rick Reed, cùng HighScalability): [[whatsapp-2014-rick-reed-11000-core]].
 
 ## Bối cảnh (đầu 2014)
 - 450 triệu user hoạt động, hơn 1 triệu đăng ký mỗi ngày, **50 tỉ tin nhắn/ngày** (vào + ra), với **32 kỹ sư** (một kỹ sư trên 14 triệu user). Hàng trăm node, hơn 8.000 core, hàng trăm TB RAM, hơn 70 triệu message Erlang mỗi giây.

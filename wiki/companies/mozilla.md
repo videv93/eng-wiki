@@ -23,5 +23,6 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[bao-mat-ha-tang-va-secret]]
 - [[deploy-va-release-an-toan]]
 - [[ha-tang-tim-kiem]]
+- [[ma-hoa-dau-cuoi-va-quyen-rieng-tu]]
 - [[su-co-va-postmortem]]
 - [[xac-thuc-va-phan-quyen]]

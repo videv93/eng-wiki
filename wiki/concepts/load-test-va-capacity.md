@@ -1,7 +1,7 @@
 ---
 type: concept
 name: Load test và kiểm chứng capacity
-sources: [whatsapp-2014-kien-truc-erlang, hotstar-2018-ec2-spot, hotstar-2019-pubsub-50m-ket-noi, miro-2020-load-test-dang-tin, miro-2020-ha-tang-load-test, tinder-2020-ultimate-load-test, riotgames-2020-load-test-valorant, dream11-2021-scale-in-scale-out, dream11-2021-torque-performance-testing, achievers-2023-load-test-kubernetes-phan-1, achievers-2023-load-test-kubernetes-phan-2, netflix-2013-scryer-predictive-autoscaling, airbnb-2026-replay-database-workload, stackoverflow-2025-site-public-len-cloud, linkedin-2018-dynamometer-hdfs, linkedin-2019-automated-load-testing, linkedin-2021-yarn-10k-nodes, linkedin-2021-capacity-analyzer, optiver-2026-ci-visibility]
+sources: [whatsapp-2014-kien-truc-erlang, hotstar-2018-ec2-spot, hotstar-2019-pubsub-50m-ket-noi, miro-2020-load-test-dang-tin, miro-2020-ha-tang-load-test, tinder-2020-ultimate-load-test, riotgames-2020-load-test-valorant, dream11-2021-scale-in-scale-out, dream11-2021-torque-performance-testing, achievers-2023-load-test-kubernetes-phan-1, achievers-2023-load-test-kubernetes-phan-2, netflix-2013-scryer-predictive-autoscaling, airbnb-2026-replay-database-workload, stackoverflow-2025-site-public-len-cloud, linkedin-2018-dynamometer-hdfs, linkedin-2019-automated-load-testing, linkedin-2021-yarn-10k-nodes, linkedin-2021-capacity-analyzer, optiver-2026-ci-visibility, meta-2026-world-cup-ky-luc-traffic]
 ---
 # Load test và kiểm chứng capacity
 
@@ -28,6 +28,7 @@ Trang này nói về **tải và capacity**. Gây lỗi có chủ đích (chaos,
 - **2025 · Stack Overflow:** lần đầu load test site public trước khi lên cloud, vì app giả định phản hồi dưới 30 ms; môi trường giống production dựng bằng Terraform, mỗi vòng sửa chỗ chậm mà data center che đi, tới khi request/giây vượt xa mức ở data center. [[stackoverflow-2025-site-public-len-cloud]]
 - **2026 · Airbnb:** load test DB bằng **replay traffic production đã capture** ở 2× hay theo QPS mục tiêu thay cho sysbench; worker hàng nghìn instance cùng một giờ xuất phát cho mỗi batch để giữ độ đồng thời gốc. Một cụm lớn khi tăng 80% traffic ghi thì commit latency từ khoảng 6 lên 34 ms. Có công cụ tự phục vụ, dùng cả để tìm cụm dư. [[airbnb-2026-replay-database-workload]]
 - **2026 · Optiver:** runner CI gắn phần cứng (FPGA, bare metal) không thể thêm nhanh; lập kế hoạch capacity bằng dữ liệu queue time (p90), utilisation theo lớp phần cứng và mẫu tải trong ngày (đỉnh giờ trưa, đêm là job theo lịch). [[optiver-2026-ci-visibility]]
+- **2026 · Meta/WhatsApp:** World Cup: WhatsApp đạt hơn 30 triệu tin/giây ở chung kết, 8,4 tỉ tin trong 5 phút; hơn 100 service được load test và chỉnh kích thước trước giải, test lại khi nhánh đấu thu hẹp. Đỉnh theo giờ nghỉ của trận; đệm capacity cấp trước là đòn bẩy hiệu quả nhất (theo Meta). [[meta-2026-world-cup-ky-luc-traffic]]
 
 ## Các lựa chọn và đánh đổi
 | Lựa chọn | Được | Mất | Nguồn |
