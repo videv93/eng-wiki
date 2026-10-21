@@ -3711,6 +3711,63 @@
    "load-shedding-va-backpressure",
    "nen-tang-noi-bo-cho-service",
    "xac-thuc-va-phan-quyen"
+  ],
+  "janestreet-2020-memory-allocator-showdown": [
+   "doi-ngon-ngu-va-runtime"
+  ],
+  "hrt-2025-hrtworker-sharedworker": [
+   "kien-truc-frontend",
+   "realtime-va-fan-out"
+  ],
+  "janestreet-2025-higgs-bugson-linux-kernel": [
+   "su-co-va-postmortem",
+   "xac-thuc-va-phan-quyen"
+  ],
+  "janestreet-2020-memtrace": [
+   "observability-va-monitoring",
+   "doi-ngon-ngu-va-runtime"
+  ],
+  "janestreet-2025-introducing-oxcaml": [
+   "doi-ngon-ngu-va-runtime",
+   "he-thong-do-tre-thap"
+  ],
+  "janestreet-2026-oxcaml-refcount-python": [
+   "doi-ngon-ngu-va-runtime",
+   "nghien-cuu-dinh-luong-va-backtest"
+  ],
+  "optiver-2026-latency-and-iteration": [
+   "he-thong-do-tre-thap",
+   "nghien-cuu-dinh-luong-va-backtest"
+  ],
+  "hrt-2021-verify-custom-hardware": [
+   "he-thong-do-tre-thap",
+   "ci-va-build-quy-mo-lon",
+   "kiem-thu-do-tin-cay"
+  ],
+  "optiver-2026-agentic-sdlc": [
+   "coding-agent-trong-engineering"
+  ],
+  "hrt-2024-python-type-annotations": [
+   "doi-ngon-ngu-va-runtime",
+   "quan-ly-fleet-va-migrate-code"
+  ],
+  "hrt-2023-dependency-graph-python": [
+   "quan-ly-fleet-va-migrate-code",
+   "ci-va-build-quy-mo-lon",
+   "nghien-cuu-dinh-luong-va-backtest"
+  ],
+  "janestreet-2018-shuffle-big-dataset": [
+   "nghien-cuu-dinh-luong-va-backtest",
+   "nen-tang-ml",
+   "pipeline-du-lieu-va-analytics"
+  ],
+  "janestreet-2025-tested-to-battle-tested": [
+   "kiem-thu-do-tin-cay",
+   "event-driven-va-message-queue"
+  ],
+  "hrt-2026-systemverilog-language-server": [
+   "ci-va-build-quy-mo-lon",
+   "he-thong-do-tre-thap"
   ]
  },
  "url_slug": {
@@ -4542,7 +4599,21 @@
   "https://engineering.fb.com/2026/01/27/security/rust-at-scale-security-whatsapp/": "whatsapp-2026-rust-wamedia",
   "https://engineering.fb.com/2026/05/01/security/meta-strengthening-end-to-end-encrypted-backups/": "whatsapp-2026-e2ee-backup-hsm",
   "https://engineering.fb.com/2026/08/12/security/how-were-building-scam-alert-whatsapp/": "whatsapp-2026-canh-bao-lua-dao",
-  "https://engineering.fb.com/2026/10/15/production-engineering/2026-world-cup-record-traffic-reliability-at-scale/": "meta-2026-world-cup-ky-luc-traffic"
+  "https://engineering.fb.com/2026/10/15/production-engineering/2026-world-cup-record-traffic-reliability-at-scale/": "meta-2026-world-cup-ky-luc-traffic",
+  "https://blog.janestreet.com/introducing-oxcaml/": "janestreet-2025-introducing-oxcaml",
+  "https://blog.janestreet.com/getting-from-tested-to-battle-tested/": "janestreet-2025-tested-to-battle-tested",
+  "https://blog.janestreet.com/a-higgs-bugson-in-the-linux-kernel/": "janestreet-2025-higgs-bugson-linux-kernel",
+  "https://blog.janestreet.com/finding-memory-leaks-with-memtrace/": "janestreet-2020-memtrace",
+  "https://blog.janestreet.com/memory-allocator-showdown/": "janestreet-2020-memory-allocator-showdown",
+  "https://blog.janestreet.com/how-to-shuffle-a-big-dataset/": "janestreet-2018-shuffle-big-dataset",
+  "https://blog.janestreet.com/oxcaml-typesafe-reference-counting-python/": "janestreet-2026-oxcaml-refcount-python",
+  "https://optiver.com/insights/technology-blog/designing-for-latency-and-iteration/": "optiver-2026-latency-and-iteration",
+  "https://optiver.com/insights/technology-blog/engineering-the-agentic-sdlc/": "optiver-2026-agentic-sdlc",
+  "https://www.hudsonrivertrading.com/hrtbeat/dependency-graph-python-codebase/": "hrt-2023-dependency-graph-python",
+  "https://www.hudsonrivertrading.com/hrtbeat/verify-custom-hardware/": "hrt-2021-verify-custom-hardware",
+  "https://www.hudsonrivertrading.com/hrtbeat/building-robust-codebases-with-pythons-type-annotations/": "hrt-2024-python-type-annotations",
+  "https://www.hudsonrivertrading.com/hrtbeat/designing-a-systemverilog-language-server/": "hrt-2026-systemverilog-language-server",
+  "https://www.hudsonrivertrading.com/hrtbeat/hrtworker-a-sharedworker-framework/": "hrt-2025-hrtworker-sharedworker"
  },
  "skipped": {
   "https://engineering.zalando.com/posts/2016/07/scaling-our-tech-organization-and-architecture.html": "chỉ là link video talk, không có nội dung",
@@ -4655,6 +4726,15 @@
   "https://optiver.com/insights/technology-blog/infrastructure-as-code-for-latency-critical-bare-metal-systems/": "chỉ là link video talk PyLadies, không có nội dung",
   "https://www.hudsonrivertrading.com/hrtbeat/how-our-engineers-hot-patched-a-third-party-binary-library/": "bài kỹ thuật sửa ELF/soname thuần, không kể hệ thống thay đổi",
   "https://optiver.com/insights/technology-blog/fpga-hardware-at-optiver-making-impact-at-speed-and-scale/": "bài giới thiệu văn hoá/nghề nghiệp, không có chi tiết hệ thống",
-  "https://optiver.com/insights/technology-blog/when-speed-and-scale-collide/": "bài luận chung, không kể một hệ thống cụ thể"
+  "https://optiver.com/insights/technology-blog/when-speed-and-scale-collide/": "bài luận chung, không kể một hệ thống cụ thể",
+  "https://blog.janestreet.com/seven-implementations-of-incremental/": "trang thông báo bản ghi talk (video), không có nội dung bài",
+  "https://optiver.com/insights/technology-blog/real-time-trading-dashboards-with-databricks-apps-and-dash/": "tóm tắt ngắn một session hội thảo Databricks (video), không có chi tiết hệ thống",
+  "https://optiver.com/insights/technology-blog/why-devex-matters/": "giới thiệu ngắn kèm video, không có nội dung bài",
+  "https://www.twosigma.com/articles/waiter-an-open-source-distributed-auto-scaler/": "chỉ là abstract của talk, không có nội dung bài",
+  "https://www.twosigma.com/articles/linuxboot-a-fast-reliable-open-source-firmware-for-linux-servers/": "thông báo ngắn (khoảng 1.600 ký tự) về việc tham gia dự án, không kể hệ thống thay đổi",
+  "https://optiver.com/insights/technology-blog/platform-engineering-end-to-end/": "phỏng vấn hỏi–đáp chung về platform engineering và AI, không có chi tiết hệ thống",
+  "https://optiver.com/insights/technology-blog/choosing-between-free-threading-and-async-in-python/": "viết lại talk giải thích chung sync/async/free-threading, không kể hệ thống của Optiver",
+  "https://optiver.com/insights/technology-blog/nvidia-accelerated-computing-in-trading/": "trích đoạn fireside chat với NVIDIA, quá mỏng",
+  "https://optiver.com/insights/technology-blog/ui-as-a-systems-problem/": "bài luận chung về UI và data layer, không kể một hệ thống cụ thể"
  }
 }

@@ -1,7 +1,7 @@
 ---
 type: concept
 name: Coding agent trong engineering (migrate, viết lại, chạy song song, quyền hạn)
-sources: [cloudflare-2026-vinext-nextjs-bang-ai, anthropic-2026-claude-code-auto-mode, spotify-2026-honk-migrate-dataset, coinbase-2026-mux-concurrency, allegro-2026-agent-migrate-koin-hilt, doordash-2026-don-feature-flag-bang-agent, shopify-2026-helix-native-migration, anthropic-2026-nhieu-ha-tang-trong-eval-agent, meta-2026-kernelevolve, meta-2026-agent-capacity-efficiency, spotify-2026-coding-khong-con-la-rang-buoc, salesforce-2026-multi-agent-build-test, openai-2026-symphony, uber-2026-software-factory, uber-2026-uber-eats-search-pipeline, uber-2026-mcp-gateway, mercari-2025-readability-modular-monolith, mercari-2025-agent-trong-web-monorepo, mercari-2025-migrate-don-hang-voi-claude-code]
+sources: [cloudflare-2026-vinext-nextjs-bang-ai, anthropic-2026-claude-code-auto-mode, spotify-2026-honk-migrate-dataset, coinbase-2026-mux-concurrency, allegro-2026-agent-migrate-koin-hilt, doordash-2026-don-feature-flag-bang-agent, shopify-2026-helix-native-migration, anthropic-2026-nhieu-ha-tang-trong-eval-agent, meta-2026-kernelevolve, meta-2026-agent-capacity-efficiency, spotify-2026-coding-khong-con-la-rang-buoc, salesforce-2026-multi-agent-build-test, openai-2026-symphony, uber-2026-software-factory, uber-2026-uber-eats-search-pipeline, uber-2026-mcp-gateway, mercari-2025-readability-modular-monolith, mercari-2025-agent-trong-web-monorepo, mercari-2025-migrate-don-hang-voi-claude-code, optiver-2026-agentic-sdlc]
 ---
 # Coding agent trong engineering
 
@@ -28,6 +28,7 @@ Trang này giữ phần **agent làm việc engineering trên code và hạ tầ
 - **2026 · Uber:** Software Factory: hơn 70% PR được ghi cho agent, hơn 3.600 skill, managed agent tự khởi tạo phiên (review, sửa CI, triage alert); người dùng agent ×7 và request ×9,4 từ tháng 2 tới 8/2026 trong khi tổng chi AI ổn định từ tháng 4. Chi phí tách thành thừa số đo riêng; chọn model theo benchmark từ việc thật (uReview: F1 tăng, chi phí mỗi PR giảm mạnh); subagent mặc định model rẻ; nén ngữ cảnh ở 400K, reasoning Medium; MCP qua CLI và tool search thay nạp schema; code-mode tiết kiệm 55–100% token; bộ đếm chi phí trên status line thay trần cứng. [[uber-2026-software-factory]]
 - **2026 · Uber:** agent tối ưu latency search: được giao mục tiêu tiết kiệm và công cụ (kéo profile production, tìm span nghẽn, viết sửa, mở PR, chạy benchmark latency), lặp tới khi đạt mục tiêu hoặc lợi ích biên dưới ngưỡng; điều kiện là khung đánh giá nhanh để chắc chất lượng search không giảm; hiệu quả nhất với việc nhỏ lẻ cộng dồn (việc thừa trên đường găng, metric chặn, cấp phát gây GC). [[uber-2026-uber-eats-search-pipeline]]
 - **2026 · Uber:** tool cho agent lấy từ API sẵn có qua một gateway chung thay vì mỗi team tự tích hợp MCP; nạp sẵn hàng trăm server làm tràn ngữ cảnh nên khám phá dần (discover_server/discover_tools/get_tool_schema/invoke_tool) và code mode ghi output ra file để grep. [[uber-2026-mcp-gateway]]
+- **2026 · Optiver:** agent viết component quản lý phiên cho sàn mới. Agent chung chỉ đi nửa đường; phải sửa component bỏ mặc định ngầm, siết spec, framework chạy agent theo pha có cổng kiểm chứng bằng code, context về hệ/miền (traffic sàn đã bắt)/cách làm, công cụ nội bộ làm lại thành lệnh không tương tác. Theo Optiver: thời gian ra thị trường giảm 75%, công giảm 85%, khoảng 90% output sẵn sàng review. [[optiver-2026-agentic-sdlc]]
 
 ## Các lựa chọn và đánh đổi
 | Lựa chọn | Được | Mất | Nguồn |
@@ -60,6 +61,7 @@ Trang này giữ phần **agent làm việc engineering trên code và hạ tầ
 13. **Tool cho agent nên đi qua một gateway chung sinh từ API sẵn có,** tắt mặc định cho tới khi chủ service duyệt, khám phá dần thay vì nạp sẵn. [[uber-2026-mcp-gateway]]
 14. **Cho agent một lối ra "không có" và giữ việc trong tầm ngữ cảnh:** định dạng output không có chỗ cho "không tìm thấy" thì agent bịa; việc vượt ngữ cảnh thì agent âm thầm đổi sang cách dễ hơn (heuristic thay phân tích tĩnh) mà vẫn báo xong. Người phải hiểu lời giải tới mức tự viết được trước khi giao. [[mercari-2025-migrate-don-hang-voi-claude-code]]
 15. **Ngữ cảnh cho agent là một nguồn tài liệu kiến trúc, không là cấu hình của từng công cụ:** một `AGENTS.md` trỏ tới tài liệu theo chủ đề, tên của công cụ khác là symlink; rule kiểm được bằng máy để linter ép. [[mercari-2025-agent-trong-web-monorepo]]
+16. **Context về miền lấy từ hệ thật, không từ tài liệu:** tài liệu sàn chỉ nói có message nào, không nói sàn phản ứng ra sao; cho agent công cụ dò hệ thật và test dựng từ traffic đã bắt. [[optiver-2026-agentic-sdlc]]
 
 ## Câu hỏi mở
 - Mọi nguồn đều từ 2026 và đều do chính công ty kể về công cụ của mình; chưa có bài về bảo trì code do agent viết sau một năm, hay sự cố production do thay đổi của agent.

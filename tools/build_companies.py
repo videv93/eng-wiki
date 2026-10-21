@@ -1901,6 +1901,28 @@ for k, add, story in [
 ]:
     name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
 
+# Đợt 52 (2026-10-21): phần còn lại của ứng viên quant/trading (Jane Street ×7, HRT ×5, Optiver ×2); không có công ty hay concept mới
+for k, add, story in [
+ ("jane-street", [(2018, "3. Quy mô lớn", "Xáo trộn tập huấn luyện lớn hơn RAM (220 triệu mẫu) bằng hai lượt tuần tự gộp vào tiền xử lý: khoảng một ngày thay vì khoảng 2,75 năm nếu đọc ngẫu nhiên.", "janestreet-2018-shuffle-big-dataset"),
+                  (2020, "3. Quy mô lớn", "Chuyển allocator OCaml next-fit → best-fit; so bằng đường cong không gian–thời gian khi quét `space_overhead`, đo bằng RSS.", "janestreet-2020-memory-allocator-showdown"),
+                  (2020, "3. Quy mô lớn", "Memtrace: profile bộ nhớ lấy mẫu (OCaml 4.11) chạy được trong production, thay Spacetime ghi mọi lần cấp phát.", "janestreet-2020-memtrace"),
+                  (2025, "4. Điều chỉnh", "Đặt tên OxCaml cho nhánh compiler production: tập cha của OCaml, phần mở rộng hiệu năng không hứa ổn định, hướng về upstream.", "janestreet-2025-introducing-oxcaml"),
+                  (2025, "3. Quy mô lớn", "Bug kernel NFS/Kerberos làm hệ dữ liệu giao dịch Gord thỉnh thoảng nhận `-EACCES`; tái hiện bằng FUSE + bpftrace, hai bản vá vào Linux 6.16.", "janestreet-2025-higgs-bugson-linux-kernel"),
+                  (2025, "3. Quy mô lớn", "Thêm Antithesis cho Aria bên cạnh mạng mô phỏng, fuzz, chaos; bắt bug trả dữ liệu hỏng khi phục vụ client vùng khác sau restart từ snapshot.", "janestreet-2025-tested-to-battle-tested"),
+                  (2026, "4. Điều chỉnh", "Mode `local`/`unique` của OxCaml cho cầu nối PyOCaml: object Python lớn được giải phóng ngay thay vì chờ GC của OCaml.", "janestreet-2026-oxcaml-refcount-python")],
+  " Các bài cũ hơn cho thấy cùng một thói quen đo kỹ trước khi đổi: năm 2018 một researcher kể cách xáo trộn tập huấn luyện lớn hơn RAM bằng hai lượt tuần tự [[janestreet-2018-shuffle-big-dataset]]; năm 2020 họ chuyển allocator sang best-fit sau khi so cả đường cong không gian–thời gian [[janestreet-2020-memory-allocator-showdown]] và đưa profile bộ nhớ lấy mẫu Memtrace vào production [[janestreet-2020-memtrace]]. Năm 2025 nhánh compiler production được đặt tên OxCaml [[janestreet-2025-introducing-oxcaml]], và tới 2026 mode của nó được dùng để cầu nối Python giải phóng data frame đúng lúc [[janestreet-2026-oxcaml-refcount-python]]. Cũng năm 2025, một bug giao thức trong kernel làm hệ dữ liệu giao dịch Gord thỉnh thoảng nhận lỗi quyền trên NFS [[janestreet-2025-higgs-bugson-linux-kernel]], và Aria thêm Antithesis vào bộ test vốn đã dày [[janestreet-2025-tested-to-battle-tested]]."),
+ ("hudson-river-trading", [(2021, "3. Quy mô lớn", "Kiểm chứng FPGA bằng co-simulation cocotb + Verilator: dùng lại code C++/Python, hàng nghìn mô phỏng mỗi developer, cùng test chạy trong lab.", "hrt-2021-verify-custom-hardware"),
+                           (2023, "4. Điều chỉnh", "Codebase Python nghiên cứu bị tangle (import trên 30 s): Tangle Tools dựng đồ thị phụ thuộc, max-flow chỉ chỗ cắt, refactor bằng libcst, luật phụ thuộc trong CI.", "hrt-2023-dependency-graph-python"),
+                           (2024, "4. Điều chỉnh", "Type annotation + mypy cho logic nghiệp vụ dùng chung (lịch thị trường): đổi API thì type checker chỉ ra chỗ gọi bị ảnh hưởng.", "hrt-2024-python-type-annotations"),
+                           (2025, "3. Quy mô lớn", "HRTWorker bọc SharedWorker để nhiều tab GUI vận hành dùng chung một lần nạp dữ liệu realtime.", "hrt-2025-hrtworker-sharedworker"),
+                           (2026, "4. Điều chỉnh", "slang-server: language server SystemVerilog mã nguồn mở, indexer nhanh khoảng 10 lần; cùng test chạy trên Verilator và simulator thương mại.", "hrt-2026-systemverilog-language-server")],
+  " Ở phía phần cứng, năm 2021 họ kiểm chứng FPGA bằng cocotb và Verilator để test viết bằng Python và không bị license giới hạn [[hrt-2021-verify-custom-hardware]]; năm 2026 thêm language server SystemVerilog mã nguồn mở [[hrt-2026-systemverilog-language-server]]. Codebase Python được gỡ tangle bằng đồ thị phụ thuộc và luật trong CI năm 2023 [[hrt-2023-dependency-graph-python]], rồi dựa vào type annotation để đổi logic dùng chung an toàn [[hrt-2024-python-type-annotations]]. Năm 2025, GUI vận hành dùng SharedWorker để nhiều tab chia nhau một lần nạp dữ liệu [[hrt-2025-hrtworker-sharedworker]]."),
+ ("optiver", [(2026, "4. Điều chỉnh", "Stack HFT châu Á qua ba thế hệ: đồ thị trực quan → DSL biên dịch → native end-to-end (năm từng thế hệ không nêu).", "optiver-2026-latency-and-iteration"),
+              (2026, "4. Điều chỉnh", "Agent viết component quản lý phiên cho sàn mới, chạy theo pha có cổng kiểm chứng; theo Optiver thời gian ra thị trường giảm 75%.", "optiver-2026-agentic-sdlc")],
+  " Cũng năm 2026, một trưởng nhóm ở Thượng Hải kể stack HFT qua ba thế hệ, từ đồ thị trực quan qua DSL biên dịch tới native end-to-end, với chi phí lặp được coi ngang latency [[optiver-2026-latency-and-iteration]], và đội platform cho agent viết component kết nối sàn mới qua một quy trình nhiều pha có cổng kiểm chứng [[optiver-2026-agentic-sdlc]]."),
+]:
+    name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
+
 for slug, (name, story, rows) in C.items():
     p = W / "companies" / f"{slug}.md"
     srcs = sorted({r[3] for r in rows}); assert all(s in src for s in srcs), slug

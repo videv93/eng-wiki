@@ -1,7 +1,7 @@
 ---
 type: concept
 name: Hệ thống độ trễ thấp (low latency)
-sources: [lmax-2011-lmax-architecture, janestreet-2015-lower-latency-gc, janestreet-2026-flex-model-feature-engineering, janestreet-2022-magic-trace, hrt-2022-huge-pages-phan-1, hrt-2022-huge-pages-phan-2, janestreet-2026-message-bus-indexing, optiver-2026-market-data-deep-learning]
+sources: [lmax-2011-lmax-architecture, janestreet-2015-lower-latency-gc, janestreet-2026-flex-model-feature-engineering, janestreet-2022-magic-trace, hrt-2022-huge-pages-phan-1, hrt-2022-huge-pages-phan-2, janestreet-2026-message-bus-indexing, optiver-2026-market-data-deep-learning, hrt-2021-verify-custom-hardware, hrt-2026-systemverilog-language-server, janestreet-2025-introducing-oxcaml, optiver-2026-latency-and-iteration]
 ---
 # Hệ thống độ trễ thấp (low latency)
 
@@ -19,9 +19,12 @@ Trang này gom cách các công ty giao dịch thiết kế và đo đường n�
 - **2015 · Jane Street:** thay vì pool mọi object, sửa GC của OCaml cùng tác giả của nó: aging, incremental hơn, tách major slice khỏi minor GC, kế toán công việc làm mượt, để **ứng dụng tự lên lịch GC vào lúc rảnh**. Tail latency giảm 3 lần trên một ứng dụng production gần như chưa tune. [[janestreet-2015-lower-latency-gc]]
 - **2019→2026 · Jane Street:** engine feature Flex Model tạo mọi cấu trúc dữ liệu lúc khởi động, đường nóng chỉ đọc/ghi bộ nhớ cấp sẵn, `[@zero_alloc]` do compiler kiểm và test fail nếu cấp phát; bỏ cutoff vì nhánh phụ thuộc dữ liệu thị trường đoán kém; float unboxed nhờ OxCaml giảm tail latency khoảng 25% trong một lần replay. [[janestreet-2026-flex-model-feature-engineering]]
 - **2021 · Jane Street:** sampling profiler vô dụng với hệ phản hồi dưới 250 µs; magic-trace dùng Intel Processor Trace chụp 10 ms trước một hàm được chọn, attach bằng hardware breakpoint, xem từng lần gọi hàm ở thang nanosecond. Tìm ra regression 100 ns do một hàm thôi được inline. [[janestreet-2022-magic-trace]]
+- **2021 · HRT:** kiểm chứng FPGA bằng co-simulation: cocotb (Python) + Verilator thay testbench Verilog/UVM, dùng lại code C++/Python vốn nói chuyện với sàn; không vướng license nên mỗi developer chạy hàng nghìn mô phỏng; cùng test chạy được trên FPGA thật trong lab [[hrt-2021-verify-custom-hardware]]. Năm 2026 thêm slang-server (language server SystemVerilog, indexer nhanh khoảng 10 lần nhờ bỏ lock dùng chung và intern đường dẫn) và cùng test chạy trên Verilator lẫn simulator thương mại [[hrt-2026-systemverilog-language-server]].
 - **2022 · HRT:** với trang 4 KiB, TLB khoảng 2.000 entry chỉ phủ khoảng 8 MiB; trang 2 MiB phủ khoảng 4 GiB. Benchmark truy cập ngẫu nhiên nhanh 4,5 lần [[hrt-2022-huge-pages-phan-1]]. Nhưng THP gây spike khi OS dồn hay tách trang; hugetlbfs hết pool thì process nhận SIGBUS (nguy hiểm với `fork()`); L1 dTLB có ít entry cho trang 2 MiB hơn trang 4 KiB nên có khi giữ vài trang nóng ở 4 KiB. Phải benchmark từng workload. [[hrt-2022-huge-pages-phan-2]]
+- **2025 · Jane Street:** OxCaml, nhánh compiler production, đưa layout bộ nhớ, SIMD và kiểm soát cấp phát vào type system, chỉ tốn phức tạp ở chỗ dùng. [[janestreet-2025-introducing-oxcaml]]
 - **2026 · Jane Street:** message bus Aria (state machine replication, nhiều TB/ngày): lọc tip bằng quét tuyến tính thân thiện cache từng đủ, tới khi server lên 100% CPU vì nhiều client recovery cùng lúc. Index theo topic partition + block pool dùng chung giảm 30% CPU; server chưa có index vẫn có tail latency vài giây. [[janestreet-2026-message-bus-indexing]]
 - **2026 · Optiver:** model deep learning cho HFT vẫn phải nằm trong ngân sách latency production; có thể cần phần cứng inference riêng thiết kế cùng kỹ sư FPGA. [[optiver-2026-market-data-deep-learning]]
+- **2026 · Optiver (năm từng thế hệ không nêu):** stack HFT ở châu Á qua ba thế hệ: đồ thị trực quan (dễ đọc, latency không cạnh tranh) → định giá bằng ngôn ngữ cấp cao biên dịch thành code nhanh (mở đường cho ML, nhưng compiler thành nút thắt và ranh giới tổ chức) → native end-to-end với abstraction gần như không tốn runtime. Theo Optiver, chi phí lặp là đầu vào thiết kế ngang latency, và mô phỏng phải trung thực với production. [[optiver-2026-latency-and-iteration]]
 
 ## Các lựa chọn và đánh đổi
 
@@ -45,9 +48,13 @@ Trang này gom cách các công ty giao dịch thiết kế và đo đường n�
 4. **Nhánh phụ thuộc dữ liệu thị trường đắt;** đôi khi chạy hết kế hoạch không cutoff lại nhanh hơn và dễ suy luận hơn. [[janestreet-2026-flex-model-feature-engineering]]
 5. **Công cụ đo phải cùng thang với vấn đề:** latency dưới micro giây cần trace đầy đủ một cửa sổ ngắn, không cần thống kê lấy mẫu. [[janestreet-2022-magic-trace]]
 6. **Tối ưu ở tầng OS đổi nguồn latency này lấy nguồn khác;** đo phân phối đuôi, không chỉ trung bình. [[hrt-2022-huge-pages-phan-2]]
+7. **Chi phí lặp là đầu vào thiết kế ngang latency:** stack dễ thử nghiệm mọc tầng, stack tối giản làm chậm nghiên cứu; tầng biên dịch/DSL tách người viết logic khỏi runtime nhưng chính nó thành sản phẩm phải nuôi. [[optiver-2026-latency-and-iteration]]
+8. **Kiểm soát hiệu năng phải an toàn và chỉ tốn ở chỗ dùng:** đưa layout, cấp phát vào type system thay vì bắt cả codebase viết kiểu hệ thống. [[janestreet-2025-introducing-oxcaml]]
+9. **Đường nóng bằng phần cứng cần công cụ như phần mềm:** test bằng ngôn ngữ chung, simulator mở để CI song song, cùng test chạy trên mô phỏng lẫn thiết bị thật. [[hrt-2021-verify-custom-hardware]] [[hrt-2026-systemverilog-language-server]]
 
 ## Câu hỏi mở
-- **FPGA và kernel bypass:** các blog chỉ nhắc (Optiver nói inference có thể cần FPGA, Jane Street có Hardcaml) mà không kể kiến trúc; chưa có nguồn mô tả đường đi một gói tin từ NIC tới lệnh gửi sàn.
+- **FPGA và kernel bypass:** các blog chỉ nhắc (Optiver nói inference có thể cần FPGA, Jane Street có Hardcaml) mà không kể kiến trúc; chưa có nguồn mô tả đường đi một gói tin từ NIC tới lệnh gửi sàn. HRT 2021/2026 kể cách *kiểm chứng* và *công cụ* cho FPGA/ASIC ([[hrt-2021-verify-custom-hardware]], [[hrt-2026-systemverilog-language-server]]), không kể thiết kế.
+- **Ba thế hệ stack của Optiver** ([[optiver-2026-latency-and-iteration]]) không có năm, số latency hay số kết quả; chưa có nguồn thứ hai kể việc viết lại stack giao dịch từ DSL biên dịch sang native.
 - **Một thread hay nhiều:** LMAX 2011 chọn một thread cho logic nghiệp vụ; các nguồn 2020s (Jane Street, HRT) không nói rõ mô hình thread của hệ giao dịch live, nên chưa biết kết luận của LMAX còn đúng tới đâu.
 - **Huge page cho code:** HRT 2022 liệt kê cách chạy code từ huge page nhưng cảnh báo hỏng công cụ debug và mất chia sẻ trang; chưa có số liệu production.
 - Liên hệ: [[nghien-cuu-dinh-luong-va-backtest]] (phía nghiên cứu), [[doi-ngon-ngu-va-runtime]] (GC, runtime), [[event-driven-va-message-queue]] (log, state machine replication), [[failover-va-replica]] (bản sao chạy song song), [[observability-va-monitoring]].
