@@ -1,7 +1,7 @@
 ---
 type: concept
 name: Thử nghiệm A/B và nền tảng experimentation
-sources: [linkedin-2020-t-rex-experimentation, airbnb-2021-experimentation-guardrails, tinder-2019-phoenix-experimentation-phan-1, tinder-2019-phoenix-experimentation-phan-2, tinder-2020-phoenix-experimentation-phan-3, spotify-2022-experimentation-search, twitter-2022-do-tac-dong-latency-mang, wix-2015-petri-ab-testing, zalando-2026-zms-budget-split, etsy-2021-he-dau-gia-quang-cao, mercari-2025-dich-noi-dung-nguoi-dung, mercari-2025-readability-modular-monolith]
+sources: [linkedin-2020-t-rex-experimentation, airbnb-2021-experimentation-guardrails, tinder-2019-phoenix-experimentation-phan-1, tinder-2019-phoenix-experimentation-phan-2, tinder-2020-phoenix-experimentation-phan-3, spotify-2022-experimentation-search, twitter-2022-do-tac-dong-latency-mang, wix-2015-petri-ab-testing, zalando-2026-zms-budget-split, etsy-2021-he-dau-gia-quang-cao, mercari-2025-dich-noi-dung-nguoi-dung, mercari-2025-readability-modular-monolith, linkedin-2020-experimentation-engine-20x]
 ---
 # Thử nghiệm A/B và nền tảng experimentation
 
@@ -12,6 +12,7 @@ Trang này giữ phần hạ tầng và quy trình của thí nghiệm. Canary v
 
 ## Diễn tiến theo thời gian
 - **2009→2013 · LinkedIn:** từ `member_id mod 1000` và xin dải bucket qua email (chi phí phối hợp O(số test²), định nghĩa test rải trong code, bật một test mất hàng giờ vì phải deploy config, báo cáo tính tay) sang nền tảng tập trung khoảng 2010: tách *test* (interface với ứng dụng) khỏi *experiment* (một bậc ramp bất biến), deploy experiment dưới 5 phút, targeting và Lix DSL thuộc về nền tảng; tới 2013 evaluate cục bộ với cache nhiều tầng (dưới 2% lần gọi qua mạng). Năm 2020: tới 41.000 test cùng lúc trên hơn 700 triệu thành viên. [[linkedin-2020-t-rex-experimentation]]
+- **2012→2020 · LinkedIn (Lix Engine):** DSL thí nghiệm kiểu Lisp tất định, cố ý hạn chế, giao tới service độc lập với deploy (nên cũng làm feature flag). Năm 2020: 35.000 thí nghiệm, 23 nghìn tỷ evaluate/ngày. Viết lại Clojure → Java nhanh 20 lần; tránh remote call bằng thử nhánh cục bộ của `and`/`or` trước; rollout engine mới bằng chính một A/B test (37 vòng, 8 tháng). [[linkedin-2020-experimentation-engine-20x]]
 - **2015 · Wix:** PETRI, hệ experiment thế hệ ba: A/B test và feature toggle cùng là một `Experiment` với eligibility filter, server lưu, thư viện Laboratory trong mỗi app tự tung đồng xu theo ngữ cảnh request; loại filter mới làm mọi service chưa deploy lỗi deserialize và kẹt ở danh sách cũ, sửa bằng `UnrecognizedFilter` (experiment không hợp lệ, trả giá trị dự phòng). [[wix-2015-petri-ab-testing]]
 - **2019 · Airbnb:** guardrails toàn công ty: ba điều kiện (Impact theo ngưỡng, Power theo sai số chuẩn, Stat Sig Negative cho metric quan trọng nhất), ngưỡng co giãn theo độ phủ, trượt thì escalation cho người quyết. Năm 2021: khoảng 25 thí nghiệm/tháng bị escalate, 20% trong đó bị dừng. [[airbnb-2021-experimentation-guardrails]]
 - **2019 · Tinder:** Phoenix: experiment family (trong một family, user chỉ vào một thí nghiệm), gán bằng hash có salt là experiment ID (để không cùng một nhóm luôn gánh control), shuffle ID để xáo lại; tách feature gating (kiểm soát) khỏi thí nghiệm (so sánh). [[tinder-2019-phoenix-experimentation-phan-1]]

@@ -29,4 +29,5 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[load-test-va-capacity]]
 - [[monolith-va-microservices]]
 - [[observability-va-monitoring]]
+- [[stream-processing]]
 - [[tu-dong-hoa-van-hanh]]

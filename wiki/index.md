@@ -106,7 +106,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - [[jepsen]]: Jepsen (2020–2023, 2 nguồn)
 - [[kubernetes]]: Kubernetes (2018–2026, 6 nguồn)
 - [[line]]: LINE (LY Corp) (2026–2026, 2 nguồn)
-- [[linkedin]]: LinkedIn (2014–2020, 9 nguồn)
+- [[linkedin]]: LinkedIn (2013–2022, 38 nguồn)
 - [[loveholidays]]: Loveholidays (2021–2021, 3 nguồn)
 - [[lyft]]: Lyft (2018–2021, 4 nguồn)
 - [[medium]]: Medium (2015–2020, 5 nguồn)
@@ -192,6 +192,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2012 · [[whatsapp-2012-2-trieu-ket-noi]]: 1 million is so 2011
 - 2013 · [[go-2013-go-playground]]: Inside the Go Playground
 - 2013 · [[instagram-2013-postgres-5-meo]]: Handling Growth with Postgres: 5 Tips From Instagram
+- 2013 · [[linkedin-2013-the-log]]: The Log: What every software engineer should know about real-time data's unifying abstraction
 - 2013 · [[meta-2013-graph-search]]: Under the Hood: Building out the infrastructure for Graph Search
 - 2013 · [[netflix-2013-active-active-multi-region]]: Active-Active for Multi-Regional Resiliency
 - 2013 · [[netflix-2013-scryer-predictive-autoscaling]]: Scryer: Netflix's Predictive Auto Scaling Engine
@@ -203,6 +204,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2014 · [[amazon-2014-apollo-deployment]]: The Story of Apollo – Amazon's Deployment Engine
 - 2014 · [[booking-2014-crash-safe-replication]]: Better Crash-safe replication for MySQL
 - 2014 · [[linkedin-2014-galene]]: Did you mean "Galene"?
+- 2014 · [[linkedin-2014-gc-optimization]]: Garbage Collection Optimization for High-Throughput and Low-Latency Java Applications
 - 2014 · [[linkedin-2014-questioning-lambda]]: Questioning the Lambda Architecture
 - 2014 · [[meta-2014-mysql-gtid]]: Lessons from Deploying MySQL GTID at Scale
 - 2014 · [[netflix-2014-presto-tren-aws]]: Using Presto in our Big Data Platform on AWS
@@ -219,6 +221,9 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2015 · [[gocardless-2015-postgres-migration-khong-downtime]]: Zero-downtime Postgres migrations - the hard parts
 - 2015 · [[instagram-2015-multi-datacenter]]: Instagration Pt. 2: Scaling our infrastructure to multiple data centers
 - 2015 · [[instagram-2015-search-unicorn]]: Search Architecture
+- 2015 · [[linkedin-2015-brief-history-scaling]]: A Brief History of Scaling LinkedIn
+- 2015 · [[linkedin-2015-espresso]]: Introducing Espresso - LinkedIn's hot new distributed document store
+- 2015 · [[linkedin-2015-kafka-at-scale]]: Running Kafka At Scale
 - 2015 · [[linkedin-2015-real-time-distributed-tracing]]: Real-time Distributed Tracing for Website Performance and Efficiency Optimizations
 - 2015 · [[medium-2015-hotspot-dynamodb]]: How Medium Detects Hotspots in DynamoDB using ElasticSearch, Logstash and Kibana
 - 2015 · [[riotgames-2015-chat-phan-2-servers]]: Chat Service Architecture: Servers
@@ -268,7 +273,11 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2017 · [[gocardless-2017-incident-postgres]]: Incident review: API and Dashboard outage on 10 October 2017
 - 2017 · [[grab-2017-aws]]: Driving Southeast Asia Forward with AWS
 - 2017 · [[instagram-2017-tat-python-gc]]: Dismissing Python Garbage Collection at Instagram
+- 2017 · [[linkedin-2017-couchbase-ecosystem]]: Couchbase Ecosystem at LinkedIn
+- 2017 · [[linkedin-2017-iris-oncall]]: Open Sourcing Iris and Oncall
 - 2017 · [[linkedin-2017-multi-cluster-monolith]]: Improving Resiliency and Stability of a Large-scale Monolithic API Service
+- 2017 · [[linkedin-2017-project-waterbear]]: Resilience Engineering at LinkedIn with Project Waterbear
+- 2017 · [[linkedin-2017-venice-helix]]: Building Venice with Apache Helix
 - 2017 · [[pinterest-2017-distributed-tracing]]: Distributed tracing at Pinterest with new open source tools
 - 2017 · [[riotgames-2017-evolution-of-security]]: The Evolution of Security at Riot
 - 2017 · [[salesforce-2017-log-pipeline]]: Our Journey to a Near Perfect Log Pipeline
@@ -295,8 +304,14 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2018 · [[hotstar-2018-ec2-spot]]: Saving Millions : Leveraging EC2 Spots at scale
 - 2018 · [[instacart-2018-du-doan-availability]]: Predicting the real-time availability of 200 million grocery items
 - 2018 · [[kubernetes-2018-ipvs-load-balancing]]: IPVS-Based In-Cluster Load Balancing Deep Dive
+- 2018 · [[linkedin-2018-concourse-notifications]]: Concourse: Generating Personalized Content Notifications in Near-Real-Time
+- 2018 · [[linkedin-2018-dynamometer-hdfs]]: Dynamometer: Scale Testing HDFS on Minimal Hardware with Maximum Fidelity
+- 2018 · [[linkedin-2018-linkedout-failure-injection]]: LinkedOut: A Request-Level Failure Injection Framework
 - 2018 · [[linkedin-2018-project-star-on-call]]: Project STAR*: Streamlining Our On-Call Process
+- 2018 · [[linkedin-2018-realtime-presence]]: Now You See Me, Now You Don't: LinkedIn's Real-Time Presence Platform
+- 2018 · [[linkedin-2018-samza-aeon]]: Samza Aeon: Latency Insights for Asynchronous One-Way Flows
 - 2018 · [[linkedin-2018-search-federation]]: Search Federation Architecture at LinkedIn
+- 2018 · [[linkedin-2018-software-dependency]]: Managing Software Dependency at Scale
 - 2018 · [[lyft-2018-fraud-shallow-sang-deep]]: From shallow to deep learning in fraud
 - 2018 · [[medium-2018-microservice-architecture]]: Microservice Architecture at Medium
 - 2018 · [[meta-2018-predictive-test-selection]]: Predictive test selection
@@ -347,7 +362,12 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2019 · [[hotstar-2019-traffic-song-than]]: Scaling for Tsunami traffic
 - 2019 · [[instagram-2019-python-strict-modules]]: Python at Scale: Strict Modules
 - 2019 · [[linkedin-2019-authorization-quy-mo]]: Authorization at LinkedIn's Scale
+- 2019 · [[linkedin-2019-automated-load-testing]]: Eliminating toil with fully automated load testing
+- 2019 · [[linkedin-2019-brooklin]]: Open sourcing Brooklin: Near real-time data streaming at scale
 - 2019 · [[linkedin-2019-data-pipeline-monitoring]]: An inside look at LinkedIn's data pipeline monitoring system
+- 2019 · [[linkedin-2019-datahub]]: DataHub: A generalized metadata search & discovery tool
+- 2019 · [[linkedin-2019-nuage]]: Solving manageability challenges at scale with Nuage
+- 2019 · [[linkedin-2019-thirdeye-smart-alerts]]: Smart alerts in ThirdEye, LinkedIn's real-time monitoring platform
 - 2019 · [[lyft-2019-amundsen]]: Amundsen — Lyft's data discovery & metadata engine
 - 2019 · [[mercari-2019-giao-dich-thanh-toan]]: Payment Transaction Management in Microservices
 - 2019 · [[monzo-2019-quan-ly-secret]]: How our security team handle secrets
@@ -411,6 +431,11 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2020 · [[hotstar-2020-infrastructure-security-as-a-product]]: Infrastructure Security as a product for Hotstar
 - 2020 · [[instacart-2020-logical-replica-tu-snapshot]]: Creating a Logical Replica from a Snapshot in RDS Postgres
 - 2020 · [[jepsen-2020-postgresql-12-3]]: Jepsen: PostgreSQL 12.3
+- 2020 · [[linkedin-2020-dark-canaries]]: Production testing with dark canaries
+- 2020 · [[linkedin-2020-experimentation-engine-20x]]: Making the LinkedIn experimentation engine 20x faster
+- 2020 · [[linkedin-2020-linux-filesystem-regressions]]: Fixing Linux filesystem performance regressions
+- 2020 · [[linkedin-2020-merging-code-ci]]: How LinkedIn handles merging code in high-velocity repositories
+- 2020 · [[linkedin-2020-metadata-architectures]]: DataHub: Popular metadata architectures explained
 - 2020 · [[linkedin-2020-t-rex-experimentation]]: Our Evolution Towards T-REX: The Prehistory of Experimentation Infrastructure at LinkedIn
 - 2020 · [[medium-2020-email-digest]]: Scaling Email Infrastructure for Medium Digest
 - 2020 · [[meta-2020-facebook-com-tech-stack]]: Rebuilding our tech stack for the new Facebook.com
@@ -466,6 +491,9 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2021 · [[google-2021-microservice-dependency]]: Pitfalls and Patterns in Microservice Dependency Management
 - 2021 · [[grammarly-2021-aws-nhieu-region]]: Scaling AWS Infrastructure to Support Multiple Regions
 - 2021 · [[grammarly-2021-macos-build-len-aws]]: Moving on-premise macOS build to AWS
+- 2021 · [[linkedin-2021-capacity-analyzer]]: Rethinking site capacity projections with Capacity Analyzer
+- 2021 · [[linkedin-2021-hdfs-exabyte]]: The exabyte club: LinkedIn's journey of scaling the Hadoop Distributed File System
+- 2021 · [[linkedin-2021-yarn-10k-nodes]]: Scaling LinkedIn's Hadoop YARN cluster beyond 10,000 nodes
 - 2021 · [[loveholidays-2021-alert-routing-theo-team]]: Dynamic alert routing with Prometheus and Alertmanager
 - 2021 · [[loveholidays-2021-log-fastly-loki]]: Realtime Fastly logs with Grafana Loki for under $1 a day
 - 2021 · [[loveholidays-2021-policy-as-code-atlantis]]: Enforcing best practice on self-serve infrastructure with Terraform, Atlantis and Policy As Code
@@ -536,6 +564,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2022 · [[grab-2022-search-revamp]]: Search architecture revamp
 - 2022 · [[grammarly-2022-editor-suggestions]]: Under the Hood of the Grammarly Editor, Part Two: How Suggestions Work
 - 2022 · [[instacart-2022-embeddings-search]]: How Instacart Uses Embeddings to Improve Search Relevance
+- 2022 · [[linkedin-2022-near-realtime-features]]: Near real-time features for near real-time personalization
 - 2022 · [[mercari-2022-embedded-sre]]: What it's like to work as an embedded microservices SRE
 - 2022 · [[mercari-2022-giam-sat-he-giam-sat]]: Who Watches the Watchmen? Keeping an Eye on Our Monitoring Systems
 - 2022 · [[mercari-2022-gioi-thieu-embedded-sre]]: Embedded SRE at Mercari

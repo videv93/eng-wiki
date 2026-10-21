@@ -42,6 +42,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[realtime-va-fan-out]]
 - [[sharding-va-tach-database]]
 - [[sinh-id-phan-tan]]
+- [[stream-processing]]
 - [[su-co-va-postmortem]]
 - [[tracing-phan-tan]]
 - [[tu-dong-hoa-van-hanh]]

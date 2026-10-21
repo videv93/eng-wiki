@@ -54,6 +54,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[nen-tang-noi-bo-cho-service]]
 - [[observability-va-monitoring]]
 - [[pipeline-du-lieu-va-analytics]]
+- [[stream-processing]]
 - [[su-co-va-postmortem]]
 - [[tach-compute-va-storage]]
 - [[tracing-phan-tan]]

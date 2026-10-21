@@ -19,3 +19,4 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 ## Concept liên quan
 - [[do-tin-cay-va-multi-region]]
 - [[pipeline-du-lieu-va-analytics]]
+- [[stream-processing]]

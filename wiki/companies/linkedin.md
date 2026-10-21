@@ -1,40 +1,94 @@
 ---
 type: "company"
 name: "LinkedIn"
-years: "2014–2020"
-sources: 9
+years: "2013–2022"
+sources: 38
 ---
 # LinkedIn
 
 ## Mạch tiến hoá
-Voyager-API là monolith API cho web và mobile (400+ kỹ sư, gần 300 service phía dưới). Thay vì tách microservice, LinkedIn chạy cùng một codebase thành nhiều cụm theo product vertical để cô lập lỗi [[linkedin-2017-multi-cluster-monolith]]. Ở mảng search, họ đi chiều gộp: ba mid-tier federation (2012–2014) được gộp thành một trong 2015–2018, migrate có parity check; đổi lại service gộp thành monolith mới [[linkedin-2018-search-federation]]. Ở phía vận hành, từ đầu 2017 LinkedIn tự động hoá lịch trực cho app flagship hơn 600 engineer và gắn on-call vào đánh giá năng lực [[linkedin-2018-project-star-on-call]]. Ở phía dữ liệu, năm 2019 LinkedIn chuyển giám sát pipeline ingest vào Hadoop từ trạng thái pass/fail của job sang lag, độ đầy đủ và độ sẵn sàng theo dataset, kèm tự khắc phục [[linkedin-2019-data-pipeline-monitoring]]. Trước đó, năm 2014 LinkedIn đã thay hẳn stack search đắp dần trên Lucene bằng Galene, một framework thống nhất với index dựng offline trên Hadoop [[linkedin-2014-galene]]; bài 2018 về federation là bước gộp tiếp ở tầng giữa. Ở mảng quan sát, năm 2015 họ dựng call graph realtime từ tracing phân tán, gắn trang khởi phát vào trace để tìm nguyên nhân gốc và tính chi phí theo trang [[linkedin-2015-real-time-distributed-tracing]]. Năm 2014, Jay Kreps (khi đó ở LinkedIn) đặt tên kiến trúc kappa: thay vì giữ cả Hadoop lẫn Storm cho cùng kết quả, xử lý lại bằng cách chạy lại job stream từ đầu log Kafka [[linkedin-2014-questioning-lambda]]. Phân quyền giữa các service (2019) dùng ACL tập trung nhưng thực thi trong bộ nhớ từng service để không thêm network call [[linkedin-2019-authorization-quy-mo]]. Nền tảng thí nghiệm cũng đi từ thủ công tới tập trung: năm 2009 bucket người dùng được chia bằng email giữa các chủ test, khoảng 2010 thiết kế lại thành T-REX với ramp không cần đổi code, tới 2020 chạy 41.000 test cùng lúc [[linkedin-2020-t-rex-experimentation]].
+Bài khung là bài nhìn lại năm 2015 [[linkedin-2015-brief-history-scaling]]. LinkedIn bắt đầu năm 2003 là một monolith tên Leo. Service đầu tiên tách ra là member graph, vì đồ thị kết nối có profile tải khác hẳn; DB profile được đỡ bằng scale dọc rồi replica chỉ đọc đồng bộ qua Databus; khẩu hiệu "Kill Leo" kéo dài nhiều năm, tới 150 service năm 2010 và hơn 750 năm 2015. Cache mid-tier được thêm vào rồi gỡ bớt vì invalidation; fan-out của SOA được gom bằng super block; Java RPC được thay bằng Rest.li; cuối 2011 có đợt Inversion dừng tính năng để sửa hạ tầng; từ khoảng 2013 site chạy nhiều data center với member được ghim vào DC gần.
+
+Trục dữ liệu là log. Theo Jay Kreps, khoảng 2008 việc đưa dữ liệu vào Hadoop chiếm gần hết công sức, và nối từng cặp hệ sẽ thành O(N²) pipeline, nên Kafka ra đời làm log trung tâm [[linkedin-2013-the-log]]; năm 2014 ông đề xuất kiến trúc kappa [[linkedin-2014-questioning-lambda]]. Năm 2015 Kafka đã nhận 800 tỷ message/ngày, chia cụm theo loại, local/aggregate theo DC, kiểm độ đầy đủ bằng số đếm audit [[linkedin-2015-kafka-at-scale]]. Kho chính chuyển từ Oracle và Voldemort sang Espresso (yêu cầu chốt năm 2011): document store trên MySQL, partition key quyết định transaction, Helix quản cụm, Databus làm change stream [[linkedin-2015-espresso]]. Helix được dùng lại cho Venice (2017), kho dữ liệu dẫn xuất nhận cả batch lẫn stream qua Kafka thay Voldemort Read-Only [[linkedin-2017-venice-helix]]; Couchbase (từ 2012) thành nền tảng cache 10 triệu QPS nhờ tooling [[linkedin-2017-couchbase-ecosystem]]. Brooklin (production 10/2016) thay cả Kafka MirrorMaker lẫn Databus [[linkedin-2019-brooklin]]. Ở search, Galene thay các lớp đắp trên Lucene (2013–2014) [[linkedin-2014-galene]] và ba mid-tier federation được gộp về một trong 2015–2018 [[linkedin-2018-search-federation]].
+
+Monolith API mới Voyager-API (2017) không bị tách mà chạy thành nhiều cụm theo vertical [[linkedin-2017-multi-cluster-monolith]]. Cùng năm, SRE mở Waterbear: chaos ở client Rest.li nhắm bằng hệ A/B, graceful degradation theo core flow, sửa mặc định degrader [[linkedin-2017-project-waterbear]] [[linkedin-2018-linkedout-failure-injection]]. Dark canary có từ 2013 và được đưa vào service discovery D2 năm 2020 [[linkedin-2020-dark-canaries]]. Escalation tay của NOC được thay bằng Iris và Oncall từ 2015 [[linkedin-2017-iris-oncall]], lịch trực sinh tự động từ 2017 [[linkedin-2018-project-star-on-call]]. Quan sát: call graph realtime từ tracing (2015) [[linkedin-2015-real-time-distributed-tracing]], latency luồng bất đồng bộ bằng stream join (2018) [[linkedin-2018-samza-aeon]], alert nhiều chiều trong ThirdEye (2019) [[linkedin-2019-thirdeye-smart-alerts]].
+
+Capacity được đo bằng traffic thật: load test hằng ngày dồn traffic sang một DC, tự động hoá năm 2019 [[linkedin-2019-automated-load-testing]], và khi traffic tăng đột biến làm load test trượt thì Capacity Analyzer chỉ ra service sẽ vỡ trước [[linkedin-2021-capacity-analyzer]]. Hadoop gần gấp đôi mỗi năm. Sự cố NameNode 3/2015 sinh ra công cụ giả lập Dynamometer [[linkedin-2018-dynamometer-hdfs]]; HDFS lên 1 exabyte nhờ non-fair lock, cụm vệ tinh cho file nhỏ và đọc nhất quán từ Standby [[linkedin-2021-hdfs-exabyte]]; YARN chạm trần scheduler khoảng 11.000 node nên được chia sub-cluster sau bộ định tuyến Robin [[linkedin-2021-yarn-10k-nodes]]. Pipeline ingest được giám sát theo dataset từ 2019 [[linkedin-2019-data-pipeline-monitoring]], còn metadata đi từ WhereHows (crawler, 2016) sang DataHub (2019, changelog) [[linkedin-2019-datahub]] [[linkedin-2020-metadata-architectures]].
+
+Nền tảng cho dev: phụ thuộc giữa hơn 10.000 multiproduct chuyển từ graph DB sang Espresso (2018) [[linkedin-2018-software-dependency]]; CI dùng `git submit` với pre/post-merge tuỳ repo [[linkedin-2020-merging-code-ci]]; Nuage là cổng self-service cho hơn 15 hệ hạ tầng [[linkedin-2019-nuage]]; ACL giữa hơn 700 service thực thi trong bộ nhớ [[linkedin-2019-authorization-quy-mo]]. Thí nghiệm A/B đi từ bucket xin qua email (2009) tới T-REX [[linkedin-2020-t-rex-experimentation]], và engine Lix viết bằng Clojure (2012) được viết lại bằng Java, nhanh 20 lần [[linkedin-2020-experimentation-engine-20x]]. Tối ưu runtime và nền tảng: tune GC cho feed (2014) [[linkedin-2014-gc-optimization]], hồi quy ext4 khi reimage fleet (2020) [[linkedin-2020-linux-filesystem-regressions]]. Hướng gần realtime: thông báo từ Hadoop sang Samza (Concourse, 2018) [[linkedin-2018-concourse-notifications]], presence bằng heartbeat và actor [[linkedin-2018-realtime-presence]], feature 96 giờ trong Pinot (2022) [[linkedin-2022-near-realtime-features]].
 
 ## Timeline
 Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 
 | Năm | Giai đoạn | Thay đổi | Nguồn |
 |---|---|---|---|
+| 2003–2015 | 1. Khởi đầu | Monolith Leo → member graph tách đầu tiên, replica đọc qua Databus, "Kill Leo": 150 service (2010) → 750 (2015); gỡ cache mid-tier, super block, Rest.li, Inversion (cuối 2011), multi-DC. | [[linkedin-2015-brief-history-scaling]] |
+| 2008–2013 | 2. Tăng trưởng | Kreps: đưa dữ liệu vào Hadoop là phần việc chính, nối từng cặp hệ là O(N²) → Kafka làm log trung tâm; 60 tỷ message/ngày (2013). | [[linkedin-2013-the-log]] |
 | 2009 | 2. Tăng trưởng | Thí nghiệm A/B: từ bucket `member_id mod 1000` xin qua email sang nền tảng T-REX tập trung (khoảng 2010), evaluate cục bộ có cache (2013); 41.000 test cùng lúc năm 2020. | [[linkedin-2020-t-rex-experimentation]] |
+| 2011–2015 | 3. Quy mô lớn | Espresso thay Oracle/Voldemort cho dữ liệu chính: document trên MySQL, partition key = phạm vi transaction, Helix, Databus, replicate xuyên DC; 30 ứng dụng (2015). | [[linkedin-2015-espresso]] |
+| 2012 | 3. Quy mô lớn | Couchbase làm nền tảng cache: 200 cụm, 10 triệu QPS (2017), client/monitoring/dashboard dựng sẵn. | [[linkedin-2017-couchbase-ecosystem]] |
+| 2012–2020 | 4. Điều chỉnh | Lix Engine (Clojure, 2012) viết lại bằng Java: nhanh 20 lần, giải phóng 4 TB RAM; kiểm tương đương bằng 8 tỷ test case, rollout bằng A/B test (bài 2020). | [[linkedin-2020-experimentation-engine-20x]] |
 | 2013–2014 | 3. Quy mô lớn | Galene: bỏ các lớp đắp trên Lucene (Sensei, Zoie...), index dựng offline trên Hadoop + live update theo field, static rank; typeahead nhanh gấp đôi với một phần ba phần cứng. | [[linkedin-2014-galene]] |
+| 2013–2020 | 3. Quy mô lớn | Dark canary host-host (2013) → dark canary cluster trong D2 (2020), fork theo tỉ lệ số instance. | [[linkedin-2020-dark-canaries]] |
+| 2013 | 3. Quy mô lớn | Multi-DC và TrafficShift (2013) → load test hằng ngày bằng traffic thật, tự động hoá ba giai đoạn (bài 2019). | [[linkedin-2019-automated-load-testing]] |
 | 2014 | 3. Quy mô lớn | Jay Kreps (O'Reilly): phản biện lambda, đề xuất kappa (một hệ stream, xử lý lại bằng job thứ hai từ đầu log Kafka); LinkedIn giữ hơn 1 PB Kafka online. | [[linkedin-2014-questioning-lambda]] |
+| 2014 | 3. Quy mô lớn | Tune GC cho feed data platform: ParNew/CMS thắng G1, p99.9 60 ms. | [[linkedin-2014-gc-optimization]] |
 | 2015 | 4. Điều chỉnh | Gộp ba mid-tier search/typeahead về một, workflow theo vertical; parity check; QPS 16K → 8K. | [[linkedin-2018-search-federation]] |
 | 2015 | 3. Quy mô lớn | inCapacity: call graph realtime từ trace (Samza/Kafka), pagekey, self-latency, tìm nguyên nhân gốc tự động, chi phí và capacity theo trang. | [[linkedin-2015-real-time-distributed-tracing]] |
+| 2015 | 3. Quy mô lớn | Kafka 800 tỷ message/ngày, 1.100 broker: cụm theo loại, local + aggregate theo DC, Kafka Audit đếm độ đầy đủ. | [[linkedin-2015-kafka-at-scale]] |
+| 2015 | 3. Quy mô lớn | Iris (hè 2015) + Oncall thay escalation tay của NOC; bão alert phải sửa ở nguồn (bài 2017). | [[linkedin-2017-iris-oncall]] |
+| 2015 | 3. Quy mô lớn | Sự cố 3/2015 sau khi thêm 500 máy HDFS → Dynamometer giả lập NameNode bằng FsImage + audit log, dưới 5% phần cứng (bài 2018). | [[linkedin-2018-dynamometer-hdfs]] |
+| 2015–2020 | 3. Quy mô lớn | HDFS 20 PB → 500 PB (2015–2020), 1 exabyte tổng: non-fair lock, cụm vệ tinh file nhỏ, Observer đọc nhất quán (throughput gấp 3), Wormhole (bài 2021). | [[linkedin-2021-hdfs-exabyte]] |
+| 2016 | 3. Quy mô lớn | Brooklin (10/2016): thay MirrorMaker (hàng trăm cụm → khoảng một chục) và Databus; 2 nghìn tỷ message/ngày (bài 2019). | [[linkedin-2019-brooklin]] |
+| 2016 | 4. Điều chỉnh | WhereHows (2016, crawler) → DataHub: push, aspect, Metadata Change/Audit Event, index dựng từ log (bài 2019). | [[linkedin-2019-datahub]] |
 | 2017 | 3. Quy mô lớn | Multi-clustering Voyager-API theo vertical; fan-out tới service phía dưới giảm còn 35%. | [[linkedin-2017-multi-cluster-monolith]] |
 | 2017 | 3. Quy mô lớn | Project STAR*: lịch trực app flagship (600+ engineer) sinh tự động từ commit, on-call tính vào đánh giá. | [[linkedin-2018-project-star-on-call]] |
+| 2017 | 3. Quy mô lớn | Venice thay Voldemort Read-Only: batch + stream qua Kafka, Helix state model, 100 TB/ngày. | [[linkedin-2017-venice-helix]] |
+| 2017 | 3. Quy mô lớn | Waterbear: LinkedOut, FireDrill, graceful degradation theo core flow, D2Tuner sửa mặc định degrader. | [[linkedin-2017-project-waterbear]] |
+| 2018 | 3. Quy mô lớn | LinkedOut: lỗi theo request trong Rest.li, nhắm bằng LiX hoặc invocation context, test tự động bằng Selenium. | [[linkedin-2018-linkedout-failure-injection]] |
+| 2018 | 3. Quy mô lớn | Presence: heartbeat + TTL, một Akka actor mỗi member online làm trigger offline, p99 dưới 200 ms. | [[linkedin-2018-realtime-presence]] |
+| 2018 | 3. Quy mô lớn | Concourse: thông báo nội dung từ Hadoop (trễ 6–10 giờ) sang Samza, partition theo người nhận, feature trong RocksDB local. | [[linkedin-2018-concourse-notifications]] |
+| 2018 | 3. Quy mô lớn | Samza Aeon: latency luồng bất đồng bộ bằng join tracking event đầu-cuối. | [[linkedin-2018-samza-aeon]] |
+| 2018 | 3. Quy mô lớn | Service phụ thuộc cho 10.000 multiproduct: graph DB → Espresso, đồ thị đã giải ở mức module. | [[linkedin-2018-software-dependency]] |
 | 2019 | 3. Quy mô lớn | Giám sát pipeline ingest Hadoop: sự kiện Gobblin, lag/loss/availability theo dataset, tương quan alert và auto-remediation bằng Nurse. | [[linkedin-2019-data-pipeline-monitoring]] |
 | 2019 | 3. Quy mô lớn | ACL giữa hơn 700 microservice: client giữ ACL trong bộ nhớ, làm mới định kỳ, CDC xoá cache, log mọi lần check qua Kafka. | [[linkedin-2019-authorization-quy-mo]] |
+| 2019 | 3. Quy mô lớn | Nuage: cổng self-service cho 15 hệ hạ tầng, tập trung → phân tán, bị động → dự đoán, quota và ACL chung. | [[linkedin-2019-nuage]] |
+| 2019 | 3. Quy mô lớn | ThirdEye Smart Alert: detection flow tách notification flow, dimension exploration, preview. | [[linkedin-2019-thirdeye-smart-alerts]] |
+| 2019 | 3. Quy mô lớn | YARN gộp cụm (2019) làm job chờ hàng giờ → sửa scheduler, DynoYARN dự báo trần 11.000 node, Robin chia sub-cluster (bài 2021). | [[linkedin-2021-yarn-10k-nodes]] |
+| 2020 | 3. Quy mô lớn | CI: `git submit` rebase và push hộ, pre/post-merge tuỳ repo, không FIFO. | [[linkedin-2020-merging-code-ci]] |
+| 2020 | 3. Quy mô lớn | Reimage private cloud Rain: hồi quy ext4 trên HDD, bisect kernel, lỗi config vendor. | [[linkedin-2020-linux-filesystem-regressions]] |
+| 2020 | 4. Điều chỉnh | Ba thế hệ kiến trúc catalog metadata (crawler, push API, event-sourced); DataHub 10 triệu event/ngày. | [[linkedin-2020-metadata-architectures]] |
+| 2021 | 3. Quy mô lớn | Capacity Analyzer: chấm hồi quy service theo Site QPS và call graph; qua load test trên 95%, sự cố capacity giảm 73%. | [[linkedin-2021-capacity-analyzer]] |
+| 2022 | 3. Quy mô lớn | Feature gần realtime: Samza SQL → Pinot 96 giờ, tính lúc cần dưới 50 ms. | [[linkedin-2022-near-realtime-features]] |
 
 ## Concept liên quan
 - [[cache-va-invalidation]]
 - [[chi-phi-ha-tang]]
+- [[chon-database-theo-workload]]
+- [[ci-va-build-quy-mo-lon]]
+- [[deploy-va-release-an-toan]]
 - [[do-tin-cay-va-multi-region]]
+- [[doi-ngon-ngu-va-runtime]]
 - [[event-driven-va-message-queue]]
+- [[failover-va-replica]]
 - [[ha-tang-tim-kiem]]
 - [[hot-partition-va-thundering-herd]]
+- [[kiem-thu-do-tin-cay]]
+- [[load-shedding-va-backpressure]]
+- [[load-test-va-capacity]]
 - [[migration-khong-downtime]]
 - [[monolith-va-microservices]]
+- [[multi-tenancy-va-co-lap-tenant]]
+- [[nen-tang-ml]]
+- [[nen-tang-noi-bo-cho-service]]
 - [[observability-va-monitoring]]
 - [[pipeline-du-lieu-va-analytics]]
+- [[quan-ly-fleet-va-migrate-code]]
+- [[realtime-va-fan-out]]
+- [[scale-doc-truoc]]
+- [[sharding-va-tach-database]]
+- [[stream-processing]]
+- [[su-co-va-postmortem]]
 - [[thu-nghiem-ab-va-experimentation]]
 - [[tracing-phan-tan]]
 - [[tu-dong-hoa-van-hanh]]

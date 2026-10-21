@@ -25,3 +25,4 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[nen-tang-ml]]
 - [[observability-va-monitoring]]
 - [[pipeline-du-lieu-va-analytics]]
+- [[stream-processing]]

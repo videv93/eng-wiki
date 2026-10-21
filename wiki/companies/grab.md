@@ -48,5 +48,6 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[nen-tang-noi-bo-cho-service]]
 - [[observability-va-monitoring]]
 - [[pipeline-du-lieu-va-analytics]]
+- [[stream-processing]]
 - [[tu-dong-hoa-van-hanh]]
 - [[xu-ly-su-co-va-on-call]]

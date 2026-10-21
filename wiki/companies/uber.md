@@ -84,6 +84,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[query-planner-va-hieu-nang-truy-van]]
 - [[sharding-va-tach-database]]
 - [[sinh-id-phan-tan]]
+- [[stream-processing]]
 - [[su-co-va-postmortem]]
 - [[tach-compute-va-storage]]
 - [[tracing-phan-tan]]

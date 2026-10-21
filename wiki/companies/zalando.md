@@ -36,6 +36,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[monolith-va-microservices]]
 - [[pipeline-du-lieu-va-analytics]]
 - [[realtime-va-fan-out]]
+- [[stream-processing]]
 - [[su-co-va-postmortem]]
 - [[thu-nghiem-ab-va-experimentation]]
 - [[tu-dong-hoa-van-hanh]]

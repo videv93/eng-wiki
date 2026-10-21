@@ -3225,6 +3225,134 @@
    "migration-khong-downtime",
    "bao-mat-ha-tang-va-secret",
    "observability-va-monitoring"
+  ],
+  "linkedin-2019-automated-load-testing": [
+   "load-test-va-capacity",
+   "do-tin-cay-va-multi-region",
+   "tu-dong-hoa-van-hanh"
+  ],
+  "linkedin-2020-experimentation-engine-20x": [
+   "thu-nghiem-ab-va-experimentation",
+   "doi-ngon-ngu-va-runtime",
+   "migration-khong-downtime"
+  ],
+  "linkedin-2020-linux-filesystem-regressions": [
+   "quan-ly-fleet-va-migrate-code",
+   "su-co-va-postmortem",
+   "multi-tenancy-va-co-lap-tenant"
+  ],
+  "linkedin-2021-hdfs-exabyte": [
+   "scale-doc-truoc",
+   "failover-va-replica",
+   "pipeline-du-lieu-va-analytics"
+  ],
+  "linkedin-2018-linkedout-failure-injection": [
+   "kiem-thu-do-tin-cay"
+  ],
+  "linkedin-2015-kafka-at-scale": [
+   "event-driven-va-message-queue",
+   "pipeline-du-lieu-va-analytics",
+   "do-tin-cay-va-multi-region"
+  ],
+  "linkedin-2020-merging-code-ci": [
+   "ci-va-build-quy-mo-lon"
+  ],
+  "linkedin-2019-datahub": [
+   "pipeline-du-lieu-va-analytics",
+   "event-driven-va-message-queue"
+  ],
+  "linkedin-2019-brooklin": [
+   "event-driven-va-message-queue",
+   "multi-tenancy-va-co-lap-tenant",
+   "pipeline-du-lieu-va-analytics"
+  ],
+  "linkedin-2018-software-dependency": [
+   "ci-va-build-quy-mo-lon",
+   "chon-database-theo-workload"
+  ],
+  "linkedin-2019-nuage": [
+   "nen-tang-noi-bo-cho-service",
+   "multi-tenancy-va-co-lap-tenant",
+   "tu-dong-hoa-van-hanh"
+  ],
+  "linkedin-2020-dark-canaries": [
+   "deploy-va-release-an-toan",
+   "kiem-thu-do-tin-cay"
+  ],
+  "linkedin-2018-realtime-presence": [
+   "realtime-va-fan-out"
+  ],
+  "linkedin-2021-yarn-10k-nodes": [
+   "load-test-va-capacity",
+   "multi-tenancy-va-co-lap-tenant"
+  ],
+  "linkedin-2017-iris-oncall": [
+   "xu-ly-su-co-va-on-call",
+   "observability-va-monitoring"
+  ],
+  "linkedin-2014-gc-optimization": [
+   "doi-ngon-ngu-va-runtime"
+  ],
+  "linkedin-2017-project-waterbear": [
+   "kiem-thu-do-tin-cay",
+   "do-tin-cay-va-multi-region",
+   "load-shedding-va-backpressure"
+  ],
+  "linkedin-2019-thirdeye-smart-alerts": [
+   "observability-va-monitoring"
+  ],
+  "linkedin-2013-the-log": [
+   "event-driven-va-message-queue",
+   "pipeline-du-lieu-va-analytics",
+   "stream-processing"
+  ],
+  "linkedin-2020-metadata-architectures": [
+   "pipeline-du-lieu-va-analytics",
+   "event-driven-va-message-queue"
+  ],
+  "linkedin-2022-near-realtime-features": [
+   "nen-tang-ml",
+   "stream-processing"
+  ],
+  "linkedin-2018-dynamometer-hdfs": [
+   "load-test-va-capacity",
+   "su-co-va-postmortem"
+  ],
+  "linkedin-2018-samza-aeon": [
+   "tracing-phan-tan",
+   "stream-processing",
+   "observability-va-monitoring"
+  ],
+  "linkedin-2018-concourse-notifications": [
+   "realtime-va-fan-out",
+   "stream-processing",
+   "hot-partition-va-thundering-herd"
+  ],
+  "linkedin-2015-brief-history-scaling": [
+   "monolith-va-microservices",
+   "scale-doc-truoc",
+   "cache-va-invalidation",
+   "event-driven-va-message-queue",
+   "do-tin-cay-va-multi-region"
+  ],
+  "linkedin-2017-venice-helix": [
+   "chon-database-theo-workload",
+   "stream-processing",
+   "failover-va-replica"
+  ],
+  "linkedin-2017-couchbase-ecosystem": [
+   "cache-va-invalidation",
+   "nen-tang-noi-bo-cho-service"
+  ],
+  "linkedin-2021-capacity-analyzer": [
+   "load-test-va-capacity",
+   "observability-va-monitoring"
+  ],
+  "linkedin-2015-espresso": [
+   "chon-database-theo-workload",
+   "sharding-va-tach-database",
+   "failover-va-replica",
+   "do-tin-cay-va-multi-region"
   ]
  },
  "url_slug": {
@@ -3943,7 +4071,36 @@
   "https://stackoverflow.blog/2022/05/16/stack-under-attack-what-we-learned-about-handling-ddos-attacks/": "stackoverflow-2022-ddos",
   "https://stackoverflow.blog/2023/09/05/journey-to-the-cloud-part-ii-migrating-stack-overflow-for-teams-to-azure/": "stackoverflow-2023-teams-len-azure-phan-2",
   "https://stackoverflow.blog/2025/08/28/moving-the-public-stack-overflow-sites-to-the-cloud-part-1/": "stackoverflow-2025-site-public-len-cloud",
-  "https://stackoverflow.blog/2025/12/24/the-great-unracking-saying-goodbye-to-the-servers-at-our-physical-datacenter/": "stackoverflow-2025-great-unracking"
+  "https://stackoverflow.blog/2025/12/24/the-great-unracking-saying-goodbye-to-the-servers-at-our-physical-datacenter/": "stackoverflow-2025-great-unracking",
+  "https://engineering.linkedin.com/architecture/brief-history-scaling-linkedin": "linkedin-2015-brief-history-scaling",
+  "http://engineering.linkedin.com/distributed-systems/log-what-every-software-engineer-should-know-about-real-time-datas-unifying": "linkedin-2013-the-log",
+  "https://engineering.linkedin.com/espresso/introducing-espresso-linkedins-hot-new-distributed-document-store": "linkedin-2015-espresso",
+  "https://engineering.linkedin.com/kafka/running-kafka-scale": "linkedin-2015-kafka-at-scale",
+  "https://engineering.linkedin.com/garbage-collection/garbage-collection-optimization-high-throughput-and-low-latency-java-applications": "linkedin-2014-gc-optimization",
+  "https://engineering.linkedin.com/blog/2017/02/building-venice-with-apache-helix": "linkedin-2017-venice-helix",
+  "https://engineering.linkedin.com/blog/2017/12/couchbase-ecosystem-at-linkedin": "linkedin-2017-couchbase-ecosystem",
+  "https://engineering.linkedin.com/blog/2017/11/resilience-engineering-at-linkedin-with-project-waterbear": "linkedin-2017-project-waterbear",
+  "https://engineering.linkedin.com/blog/2017/06/open-sourcing-iris-and-oncall": "linkedin-2017-iris-oncall",
+  "https://engineering.linkedin.com/blog/2018/01/now-you-see-me--now-you-dont--linkedins-real-time-presence-platf": "linkedin-2018-realtime-presence",
+  "https://engineering.linkedin.com/blog/2018/05/concourse--generating-personalized-content-notifications-in-near": "linkedin-2018-concourse-notifications",
+  "https://engineering.linkedin.com/blog/2018/05/linkedout--a-request-level-failure-injection-framework": "linkedin-2018-linkedout-failure-injection",
+  "https://engineering.linkedin.com/blog/2018/04/samza-aeon--latency-insights-for-asynchronous-one-way-flows": "linkedin-2018-samza-aeon",
+  "https://engineering.linkedin.com/blog/2018/02/dynamometer--scale-testing-hdfs-on-minimal-hardware-with-maximum": "linkedin-2018-dynamometer-hdfs",
+  "https://engineering.linkedin.com/blog/2018/09/managing-software-dependency-at-scale": "linkedin-2018-software-dependency",
+  "https://engineering.linkedin.com/blog/2019/brooklin-open-source": "linkedin-2019-brooklin",
+  "https://engineering.linkedin.com/blog/2019/data-hub": "linkedin-2019-datahub",
+  "https://engineering.linkedin.com/blog/2019/eliminating-toil-with-fully-automated-load-testing": "linkedin-2019-automated-load-testing",
+  "https://engineering.linkedin.com/blog/2019/solving-manageability-challenges-with-nuage": "linkedin-2019-nuage",
+  "https://engineering.linkedin.com/blog/2019/06/smart-alerts-in-thirdeye--linkedins-real-time-monitoring-platfor": "linkedin-2019-thirdeye-smart-alerts",
+  "https://engineering.linkedin.com/blog/2020/production-testing-with-dark-canaries": "linkedin-2020-dark-canaries",
+  "https://engineering.linkedin.com/blog/2020/continuous-integration": "linkedin-2020-merging-code-ci",
+  "https://engineering.linkedin.com/blog/2020/making-the-linkedin-experimentation-engine-20x-faster": "linkedin-2020-experimentation-engine-20x",
+  "https://engineering.linkedin.com/blog/2020/fixing-linux-filesystem-performance-regressions": "linkedin-2020-linux-filesystem-regressions",
+  "https://engineering.linkedin.com/blog/2021/rethinking-site-capacity-projections-with-capacity-analyzer": "linkedin-2021-capacity-analyzer",
+  "https://engineering.linkedin.com/blog/2021/scaling-linkedin-s-hadoop-yarn-cluster-beyond-10-000-nodes": "linkedin-2021-yarn-10k-nodes",
+  "https://engineering.linkedin.com/blog/2021/the-exabyte-club--linkedin-s-journey-of-scaling-the-hadoop-distr": "linkedin-2021-hdfs-exabyte",
+  "https://engineering.linkedin.com/blog/2022/near-real-time-features-for-near-real-time-personalization": "linkedin-2022-near-realtime-features",
+  "https://engineering.linkedin.com/blog/2020/datahub-popular-metadata-architectures-explained": "linkedin-2020-metadata-architectures"
  },
  "skipped": {
   "https://engineering.zalando.com/posts/2016/07/scaling-our-tech-organization-and-architecture.html": "chỉ là link video talk, không có nội dung",

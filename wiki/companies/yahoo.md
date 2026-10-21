@@ -28,3 +28,4 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[multi-tenancy-va-co-lap-tenant]]
 - [[nen-tang-noi-bo-cho-service]]
 - [[pipeline-du-lieu-va-analytics]]
+- [[stream-processing]]

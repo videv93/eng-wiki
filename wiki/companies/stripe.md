@@ -39,5 +39,6 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[pipeline-du-lieu-va-analytics]]
 - [[quan-ly-fleet-va-migrate-code]]
 - [[sharding-va-tach-database]]
+- [[stream-processing]]
 - [[tracing-phan-tan]]
 - [[tu-dong-hoa-van-hanh]]
