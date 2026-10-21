@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "1. Bức tranh tổng thể"
 url: "https://engineering.salesforce.com/how-intelligent-load-shedding-prevents-cascading-failures-in-tier-0-systems/"
 tags: "Load shedding, Global quota, Noisy neighbor, Tier-0, Identity"
-concepts: ["load-shedding-va-backpressure", "hot-partition-va-thundering-herd"]
+concepts: ["load-shedding-va-backpressure", "hot-partition-va-thundering-herd", "multi-tenancy-va-co-lap-tenant"]
 fulltext: true
 ---
 # How Intelligent Load Shedding Prevents Cascading Failures in Tier-0 Systems
@@ -45,3 +45,4 @@ fulltext: true
 ## Liên quan
 - [[load-shedding-va-backpressure]]
 - [[hot-partition-va-thundering-herd]]
+- [[multi-tenancy-va-co-lap-tenant]]

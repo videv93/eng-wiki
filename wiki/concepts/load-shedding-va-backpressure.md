@@ -98,3 +98,4 @@ Khác với [[hot-partition-va-thundering-herd]] (vì sao tải lệch và dồn
 - Liên hệ: [[hot-partition-va-thundering-herd]] (nguồn gốc của tải dồn), [[su-co-va-postmortem]] (phần lớn cơ chế ở đây sinh ra sau sự cố), [[do-tin-cay-va-multi-region]] (cô lập theo vùng là một dạng bulkhead), [[event-driven-va-message-queue]] (queue, dead letter, quota của Kafka).
 - Liên hệ: [[ha-tang-tim-kiem]] (query nặng làm nóng cụm search).
 - Liên hệ: [[batching-va-round-trip]] (kích thước lô và số việc đang bay; micro-batch và backpressure).
+- Liên hệ: [[multi-tenancy-va-co-lap-tenant]] (giới hạn và quota theo tenant, tách công bằng khi khoẻ khỏi cắt tải khi quá tải).

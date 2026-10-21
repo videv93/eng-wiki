@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "Thu thập thủ công (ngoài Roadmap đọc)"
 url: "https://www.uber.com/us/en/blog/taming-ml-firehose/"
 tags: "Feature logging, training-serving skew, online/offline feature mismatch, ETL lineage, freshness, 8M QPS, feature allow list, feature name enum aliasing, impression filtering, Flink stream join, RocksDB state, checkpoint size, Kafka sharding, transformer sequence features"
-concepts: ["nen-tang-ml", "pipeline-du-lieu-va-analytics"]
+concepts: ["nen-tang-ml", "pipeline-du-lieu-va-analytics", "stream-processing"]
 fulltext: true
 ---
 # Taming the ML Firehose: Scaling Feature Consistency
@@ -40,6 +40,7 @@ fulltext: true
 - State của stream join phải được thiết kế (xoá sớm, chỉ giữ metadata), không để mặc định phình.
 
 ## Liên quan
+- [[stream-processing]]
 - [[nen-tang-ml]] · [[pipeline-du-lieu-va-analytics]]
 - Cùng công ty: [[uber-2026-delivery-search-platform]] · [[uber-2026-uber-eats-search-pipeline]]
 - Cùng bài toán: [[lyft-2021-ml-feature-serving]] (một định nghĩa feature cho cả hai đường) · [[doordash-2021-giam-sat-model-drift]] (log dự đoán)

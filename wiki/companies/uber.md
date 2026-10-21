@@ -75,6 +75,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[load-shedding-va-backpressure]]
 - [[migration-khong-downtime]]
 - [[monolith-va-microservices]]
+- [[multi-tenancy-va-co-lap-tenant]]
 - [[nen-tang-ml]]
 - [[nen-tang-noi-bo-cho-service]]
 - [[observability-va-monitoring]]

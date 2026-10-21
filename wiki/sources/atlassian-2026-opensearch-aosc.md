@@ -8,7 +8,7 @@ assessed_by: wiki
 roadmap: "2. Lõi dữ liệu & mở rộng"
 url: "https://www.atlassian.com/blog/how-we-build/opensearch-aosc-plugin"
 tags: "OpenSearch, Online migration, Resharding, CDC, Index alias, Throttling"
-concepts: ["migration-khong-downtime", "sharding-va-tach-database", "load-shedding-va-backpressure", "ha-tang-tim-kiem"]
+concepts: ["migration-khong-downtime", "sharding-va-tach-database", "load-shedding-va-backpressure", "ha-tang-tim-kiem", "multi-tenancy-va-co-lap-tenant"]
 fulltext: true
 ---
 # Online index migration and shard-scaling in OpenSearch with AOSC
@@ -56,4 +56,5 @@ Với một team nhỏ, mỗi lần đổi hình index bằng tay (dạy indexer
 - [[sharding-va-tach-database]]
 - [[load-shedding-va-backpressure]]
 - [[ha-tang-tim-kiem]]
+- [[multi-tenancy-va-co-lap-tenant]]
 - Cùng công ty: [[atlassian-2026-events-rail-webhook]], [[atlassian-2026-streamhub-kinesis-sang-kafka]]

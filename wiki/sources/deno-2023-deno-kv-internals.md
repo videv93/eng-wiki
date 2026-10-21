@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "1. Bức tranh tổng thể"
 url: "https://deno.com/blog/building-deno-kv"
 tags: "FoundationDB, Key-value, Transaction layer, Speculative execution, Multi-tenant"
-concepts: ["chon-database-theo-workload", "giao-dich-phan-tan", "batching-va-round-trip"]
+concepts: ["chon-database-theo-workload", "giao-dich-phan-tan", "batching-va-round-trip", "multi-tenancy-va-co-lap-tenant"]
 fulltext: true
 ---
 # Deno KV internals: building a database for the modern web
@@ -40,5 +40,6 @@ fulltext: true
 
 ## Liên quan
 - [[batching-va-round-trip]]
+- [[multi-tenancy-va-co-lap-tenant]]
 - [[deno-2023-deploy-postmortem]] · [[inngest-2026-foundationdb-phan-1]]
 - [[chon-database-theo-workload]] · [[giao-dich-phan-tan]]

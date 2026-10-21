@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "2. Lõi dữ liệu & mở rộng"
 url: "https://technology.doximity.com/articles/from-batch-snapshots-to-near-real-time-data"
 tags: "CDC, Debezium, MySQL binlog, GTID, Kafka, Snowflake, Aurora point-in-time restore, Zero-copy clone, Base + delta view, Deferred merge, Cascading delete, Self-healing check"
-concepts: ["pipeline-du-lieu-va-analytics", "event-driven-va-message-queue"]
+concepts: ["pipeline-du-lieu-va-analytics", "event-driven-va-message-queue", "stream-processing"]
 fulltext: true
 ---
 # From Batch Snapshots to Near-Real-Time Data
@@ -41,5 +41,6 @@ fulltext: true
 - Nói rõ bảo đảm nhất quán: bảng tươi hơn không có nghĩa là một nhóm bảng nhất quán.
 
 ## Liên quan
+- [[stream-processing]]
 - [[netflix-2022-data-mesh-platform]] · [[meta-2026-migrate-data-ingestion]] · [[clickhouse-2025-cdc-timescale]] · [[allegro-2024-db-sang-data-warehouse]]
 - [[pipeline-du-lieu-va-analytics]] · [[event-driven-va-message-queue]]

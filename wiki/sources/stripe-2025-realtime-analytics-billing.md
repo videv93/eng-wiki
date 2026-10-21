@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "2. Lõi dữ liệu & mở rộng"
 url: "https://stripe.dev/blog/how-we-built-it-real-time-analytics-for-stripe-billing"
 tags: "Streaming analytics, Apache Flink, Stateful stream, Apache Pinot, Multi-stage engine, Window aggregation, MRR, Backfill, Metric definition change"
-concepts: ["pipeline-du-lieu-va-analytics"]
+concepts: ["pipeline-du-lieu-va-analytics", "stream-processing"]
 fulltext: true
 ---
 # How we built it: Real-time analytics for Stripe Billing
@@ -42,5 +42,6 @@ fulltext: true
 - Tiền tổng hợp làm nhanh query nhưng làm chậm độ tươi; engine query mạnh hơn cho phép bỏ bước đó.
 
 ## Liên quan
+- [[stream-processing]]
 - [[stripe-2019-canonical-log-lines]] · [[doximity-2026-batch-sang-near-real-time]] · [[zalando-2026-chuyen-sang-flink]]
 - [[pipeline-du-lieu-va-analytics]]

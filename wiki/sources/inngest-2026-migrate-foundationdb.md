@@ -8,7 +8,7 @@ assessed_by: wiki   # sheet "Roadmap đọc" không có stage/difficulty
 roadmap: "2. Lõi dữ liệu & mở rộng"
 url: "https://www.inngest.com/blog/migration-to-foundationdb-part-2"
 tags: "Queue, FoundationDB, Valkey, Sharding, Fairness"
-concepts: ["sharding-va-tach-database", "chon-database-theo-workload", "hot-partition-va-thundering-herd"]
+concepts: ["sharding-va-tach-database", "chon-database-theo-workload", "hot-partition-va-thundering-herd", "multi-tenancy-va-co-lap-tenant"]
 fulltext: true
 ---
 # Attack of the Shards: Our Migration to FoundationDB, Part 2
@@ -50,3 +50,4 @@ Rollout phải theo dõi và tinh chỉnh nhiều. Đổi lại, backlog nằm t
 - [[sharding-va-tach-database]]
 - [[chon-database-theo-workload]]
 - [[hot-partition-va-thundering-herd]]
+- [[multi-tenancy-va-co-lap-tenant]]

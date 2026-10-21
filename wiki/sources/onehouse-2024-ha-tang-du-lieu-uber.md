@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "3. Vận hành & độ tin cậy"
 url: "https://www.onehouse.ai/blog/diving-into-ubers-cutting-edge-data-infrastructure"
 tags: "Uber, Lambda architecture, Apache Hudi, Kafka, Flink, Pinot, Presto, Spark, HDFS, Alluxio, Hive Sync, Query routing, Google Cloud Storage"
-concepts: ["pipeline-du-lieu-va-analytics", "do-tin-cay-va-multi-region"]
+concepts: ["pipeline-du-lieu-va-analytics", "do-tin-cay-va-multi-region", "stream-processing"]
 fulltext: true
 ---
 # Diving into Uber's cutting-edge data infrastructure
@@ -39,5 +39,6 @@ fulltext: true
 - Cache cục bộ chỉ có ích khi scheduler gửi việc về đúng nơi đã cache.
 
 ## Liên quan
+- [[stream-processing]]
 - [[netflix-2014-presto-tren-aws]] · [[stripe-2025-realtime-analytics-billing]] (Pinot cho analytics thời gian thực) · [[uber-2025-compute-len-kubernetes]] · [[grab-2026-data-lake-iceberg]]
 - [[pipeline-du-lieu-va-analytics]] · [[do-tin-cay-va-multi-region]]

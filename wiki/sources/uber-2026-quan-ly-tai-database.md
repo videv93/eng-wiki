@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "Thu thập thủ công (ngoài Roadmap đọc)"
 url: "https://www.uber.com/us/en/blog/from-static-rate-limiting-to-intelligent-load-management/"
 tags: "Docstore, Schemaless, MySQL, Raft, load shedding, quota in query engine, Redis, capacity unit, concurrency, Little's Law, CoDel, adaptive LIFO, Scorecard, regulators, Cinnamon, priority tiers, PID controller, auto tuner, commit index lag, bring your own signal"
-concepts: ["load-shedding-va-backpressure", "hot-partition-va-thundering-herd"]
+concepts: ["load-shedding-va-backpressure", "hot-partition-va-thundering-herd", "multi-tenancy-va-co-lap-tenant"]
 fulltext: true
 ---
 # How Uber Conquered Database Overload: From Static Rate-Limiting to Intelligent Load Management
@@ -44,6 +44,7 @@ fulltext: true
 - Thiết kế bộ shed như một khung nhận tín hiệu mới, vì sẽ luôn có loại quá tải mới (follower lag).
 
 ## Liên quan
+- [[multi-tenancy-va-co-lap-tenant]]
 - [[load-shedding-va-backpressure]] · [[hot-partition-va-thundering-herd]]
 - Cùng công ty: [[uber-2026-he-thong-rate-limiting]] · [[uber-2026-chong-retry-storm]]
 - Cùng bài toán: [[salesforce-2026-load-shedding-tier-0]] (shed theo queue time, ưu tiên đăng nhập)

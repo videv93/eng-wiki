@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "4. Hành trình tiến hoá"
 url: "https://doordash.engineering/2022/03/03/moving-e2e-testing-into-production-with-multi-tenancy-for-increased-speed-and-reliability/"
 tags: "E2E testing, Testing in production, Staging, Multi-tenancy, OpenTelemetry baggage, Tenant isolation, CDN, Guardrail, PII"
-concepts: ["kiem-thu-do-tin-cay", "monolith-va-microservices"]
+concepts: ["kiem-thu-do-tin-cay", "monolith-va-microservices", "multi-tenancy-va-co-lap-tenant"]
 fulltext: true
 ---
 # Moving e2e testing into production with multi-tenancy for increased speed and reliability
@@ -37,5 +37,6 @@ fulltext: true
 - Khi thấy nhiều team tự chế cùng một mẹo, đó là tín hiệu cần một cơ chế chuẩn của nền tảng.
 
 ## Liên quan
+- [[multi-tenancy-va-co-lap-tenant]]
 - [[doordash-2022-fault-injection]] · [[miro-2023-contract-testing-tu-openapi]] · [[stripe-2026-test-microservice-bang-spark-phan-1]] · [[atlassian-2020-test-infrastructure-as-code]] · [[tinder-2020-ultimate-load-test]]
 - [[kiem-thu-do-tin-cay]] · [[monolith-va-microservices]]

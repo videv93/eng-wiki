@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "2. Lõi dữ liệu & mở rộng"
 url: "https://stripe.dev/blog/how-stripes-document-databases-supported-99.999-uptime-with-zero-downtime-data-migrations"
 tags: "DocDB, MongoDB, database proxy, chunk metadata service, Data Movement Platform, bulk import sorted by index, CDC oplog Kafka S3, bidirectional replication, versioned gating, traffic switch under 2s, shard split, bin packing, fork-lift upgrade"
-concepts: ["sharding-va-tach-database", "migration-khong-downtime"]
+concepts: ["sharding-va-tach-database", "migration-khong-downtime", "multi-tenancy-va-co-lap-tenant"]
 fulltext: true
 ---
 # How Stripe's document databases supported 99.999% uptime with zero-downtime data migrations
@@ -41,6 +41,7 @@ fulltext: true
 - Replication hai chiều trong lúc migrate giữ đường lùi; cổng version ở chính shard ngăn ghi lạc khi định tuyến đổi.
 
 ## Liên quan
+- [[multi-tenancy-va-co-lap-tenant]]
 - [[sharding-va-tach-database]] · [[migration-khong-downtime]]
 - Cùng công ty: [[stripe-2026-tu-sua-fleet-database]]
 - Reshard khác: [[notion-2023-great-re-shard]] · [[figma-2024-horizontal-sharding]]

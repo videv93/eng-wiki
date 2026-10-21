@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "1. Bức tranh tổng thể"
 url: "https://blog.dream11engineering.com/building-scalable-real-time-analytics-alerting-and-anomaly-detection-architecture-at-dream11-e20edec91d33"
 tags: "Real-time analytics, CDC, Debezium, Kafka Connect, KSQL, Elasticsearch, ElastAlert, Aurora, Redshift, Business alerting"
-concepts: ["event-driven-va-message-queue", "observability-va-monitoring"]
+concepts: ["event-driven-va-message-queue", "observability-va-monitoring", "stream-processing"]
 fulltext: false
 read_via: browser
 ---
@@ -43,5 +43,6 @@ read_via: browser
 - So với Grab tách OLTP/OLAP cho đơn hàng ([[grab-2022-orders-oltp-olap]]).
 
 ## Liên quan
+- [[stream-processing]]
 - Cùng công ty: [[dream11-2021-graphql-at-scale]] · [[dream11-2021-scale-in-scale-out]] · [[dream11-2022-oneclick-blue-green]]
 - [[event-driven-va-message-queue]] · [[observability-va-monitoring]]

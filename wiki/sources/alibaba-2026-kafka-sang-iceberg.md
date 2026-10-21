@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "1. Bức tranh tổng thể"
 url: "https://www.alibabacloud.com/blog/in-the-ai-era-real-time-data-lake-ingestion-is-saying-goodbye-to-etl-architectural-subtraction-from-kafka-to-iceberg_603582"
 tags: "Kafka, Iceberg, Zero-ETL, Data lake, Object storage, Table bucket, CDC, Debezium, Schema evolution, Small files, Flink"
-concepts: ["pipeline-du-lieu-va-analytics", "tach-compute-va-storage", "batching-va-round-trip"]
+concepts: ["pipeline-du-lieu-va-analytics", "tach-compute-va-storage", "batching-va-round-trip", "stream-processing"]
 fulltext: true
 ---
 # Real-Time Data Lake Ingestion Is Saying Goodbye to ETL: Architectural Subtraction from Kafka to Iceberg
@@ -42,5 +42,6 @@ fulltext: true
 
 ## Liên quan
 - [[batching-va-round-trip]]
+- [[stream-processing]]
 - [[grab-2026-data-lake-iceberg]] · [[clickhouse-2025-cdc-timescale]] · [[alibaba-2026-rocketmq-ha]] · [[alibaba-2018-polardb-tien-hoa]]
 - [[pipeline-du-lieu-va-analytics]] · [[tach-compute-va-storage]] · [[event-driven-va-message-queue]]

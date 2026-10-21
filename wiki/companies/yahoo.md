@@ -25,5 +25,6 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[deploy-va-release-an-toan]]
 - [[event-driven-va-message-queue]]
 - [[load-shedding-va-backpressure]]
+- [[multi-tenancy-va-co-lap-tenant]]
 - [[nen-tang-noi-bo-cho-service]]
 - [[pipeline-du-lieu-va-analytics]]

@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "2. Lõi dữ liệu & mở rộng"
 url: "https://yahooeng.tumblr.com/post/109908973316/bookkeeper-yahoos-distributed-log-storage-is"
 tags: "BookKeeper, Distributed log, Quorum, Messaging, ZooKeeper"
-concepts: ["event-driven-va-message-queue", "nen-tang-noi-bo-cho-service"]
+concepts: ["event-driven-va-message-queue", "nen-tang-noi-bo-cho-service", "multi-tenancy-va-co-lap-tenant"]
 fulltext: true
 ---
 # BookKeeper: Yahoo's Distributed Log Storage
@@ -40,3 +40,4 @@ fulltext: true
 ## Liên quan
 - [[event-driven-va-message-queue]]
 - [[nen-tang-noi-bo-cho-service]]
+- [[multi-tenancy-va-co-lap-tenant]]

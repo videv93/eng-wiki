@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "4. Hành trình tiến hoá"
 url: "https://stackoverflow.blog/2023/09/05/journey-to-the-cloud-part-ii-migrating-stack-overflow-for-teams-to-azure/"
 tags: "Lift and shift, Azure, VMSS, Packer, Immutable image, Octopus Deploy, Application Gateway, Fastly mTLS, SQL Server AG, Azure Cache for Redis, Elasticsearch on AKS, Ephemeral environment"
-concepts: ["migration-khong-downtime", "failover-va-replica", "deploy-va-release-an-toan"]
+concepts: ["migration-khong-downtime", "failover-va-replica", "deploy-va-release-an-toan", "multi-tenancy-va-co-lap-tenant"]
 fulltext: true
 ---
 # Journey to the cloud part II: Migrating Stack Overflow for Teams to Azure
@@ -54,3 +54,4 @@ Theo bài: lift-and-shift để giảm rủi ro, hiện đại hoá sau khi đã
 - [[migration-khong-downtime]]
 - [[failover-va-replica]]
 - [[deploy-va-release-an-toan]]
+- [[multi-tenancy-va-co-lap-tenant]]

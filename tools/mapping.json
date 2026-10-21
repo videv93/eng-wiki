@@ -82,7 +82,8 @@
   ],
   "grab-2024-migrate-streaming": [
    "migration-khong-downtime",
-   "event-driven-va-message-queue"
+   "event-driven-va-message-queue",
+   "stream-processing"
   ],
   "segment-2018-goodbye-microservices": [
    "monolith-va-microservices",
@@ -107,7 +108,8 @@
    "do-tin-cay-va-multi-region",
    "su-co-va-postmortem",
    "load-shedding-va-backpressure",
-   "xac-thuc-va-phan-quyen"
+   "xac-thuc-va-phan-quyen",
+   "multi-tenancy-va-co-lap-tenant"
   ],
   "slack-2018-workspace-preferences-eav": [
    "migration-khong-downtime",
@@ -246,7 +248,8 @@
    "nen-tang-noi-bo-cho-service",
    "hot-partition-va-thundering-herd",
    "sharding-va-tach-database",
-   "cache-va-invalidation"
+   "cache-va-invalidation",
+   "multi-tenancy-va-co-lap-tenant"
   ],
   "hotstar-2019-traffic-song-than": [
    "chi-phi-ha-tang",
@@ -289,7 +292,8 @@
   "slack-2020-vitess": [
    "sharding-va-tach-database",
    "migration-khong-downtime",
-   "hot-partition-va-thundering-herd"
+   "hot-partition-va-thundering-herd",
+   "multi-tenancy-va-co-lap-tenant"
   ],
   "github-2021-cai-thien-deploy": [
    "deploy-va-release-an-toan",
@@ -352,7 +356,8 @@
   "shopify-2018-pods": [
    "sharding-va-tach-database",
    "do-tin-cay-va-multi-region",
-   "scale-doc-truoc"
+   "scale-doc-truoc",
+   "multi-tenancy-va-co-lap-tenant"
   ],
   "netflix-2016-cloud-migration": [
    "do-tin-cay-va-multi-region",
@@ -488,7 +493,8 @@
   "inngest-2026-migrate-foundationdb": [
    "sharding-va-tach-database",
    "chon-database-theo-workload",
-   "hot-partition-va-thundering-herd"
+   "hot-partition-va-thundering-herd",
+   "multi-tenancy-va-co-lap-tenant"
   ],
   "reddit-2020-chuyen-sang-kubernetes": [
    "nen-tang-noi-bo-cho-service",
@@ -512,7 +518,8 @@
   "notion-2026-multi-region-data": [
    "do-tin-cay-va-multi-region",
    "sharding-va-tach-database",
-   "event-driven-va-message-queue"
+   "event-driven-va-message-queue",
+   "multi-tenancy-va-co-lap-tenant"
   ],
   "eleme-2020-tien-hoa-he-thong-giao-dich": [
    "monolith-va-microservices",
@@ -551,7 +558,8 @@
    "chi-phi-ha-tang",
    "event-driven-va-message-queue",
    "tu-dong-hoa-van-hanh",
-   "pipeline-du-lieu-va-analytics"
+   "pipeline-du-lieu-va-analytics",
+   "stream-processing"
   ],
   "gocardless-2020-su-co-vault-tls": [
    "su-co-va-postmortem",
@@ -587,7 +595,8 @@
   ],
   "inngest-2026-foundationdb-phan-1": [
    "chon-database-theo-workload",
-   "hot-partition-va-thundering-herd"
+   "hot-partition-va-thundering-herd",
+   "multi-tenancy-va-co-lap-tenant"
   ],
   "eleme-2020-giao-dich-phan-6": [
    "monolith-va-microservices",
@@ -783,7 +792,8 @@
   "inngest-2024-queue-retrospective-thang-10": [
    "su-co-va-postmortem",
    "event-driven-va-message-queue",
-   "sharding-va-tach-database"
+   "sharding-va-tach-database",
+   "multi-tenancy-va-co-lap-tenant"
   ],
   "wix-2020-6-event-driven-patterns-phan-2": [
    "event-driven-va-message-queue",
@@ -795,7 +805,8 @@
   ],
   "zillow-2016-streaming-data": [
    "event-driven-va-message-queue",
-   "pipeline-du-lieu-va-analytics"
+   "pipeline-du-lieu-va-analytics",
+   "stream-processing"
   ],
   "upstash-2026-redis-khi-mat-az": [
    "failover-va-replica",
@@ -817,7 +828,8 @@
   ],
   "atlassian-2026-events-rail-webhook": [
    "event-driven-va-message-queue",
-   "load-shedding-va-backpressure"
+   "load-shedding-va-backpressure",
+   "multi-tenancy-va-co-lap-tenant"
   ],
   "trivago-2026-kafka-consumer-chi-phi": [
    "event-driven-va-message-queue",
@@ -829,7 +841,8 @@
   ],
   "salesforce-2026-load-shedding-tier-0": [
    "load-shedding-va-backpressure",
-   "hot-partition-va-thundering-herd"
+   "hot-partition-va-thundering-herd",
+   "multi-tenancy-va-co-lap-tenant"
   ],
   "cloudflare-2025-workers-kv-thiet-ke-lai": [
    "failover-va-replica",
@@ -873,7 +886,8 @@
    "migration-khong-downtime",
    "sharding-va-tach-database",
    "load-shedding-va-backpressure",
-   "ha-tang-tim-kiem"
+   "ha-tang-tim-kiem",
+   "multi-tenancy-va-co-lap-tenant"
   ],
   "github-2026-search-ha-ghes": [
    "failover-va-replica",
@@ -901,7 +915,8 @@
   "pinterest-2021-ads-streaming-ha": [
    "tu-dong-hoa-van-hanh",
    "failover-va-replica",
-   "event-driven-va-message-queue"
+   "event-driven-va-message-queue",
+   "stream-processing"
   ],
   "allegro-2024-circuit-breaker": [
    "load-shedding-va-backpressure",
@@ -923,7 +938,8 @@
   ],
   "neon-2024-database-per-user": [
    "sharding-va-tach-database",
-   "migration-khong-downtime"
+   "migration-khong-downtime",
+   "multi-tenancy-va-co-lap-tenant"
   ],
   "zalando-2024-autoscale-elasticsearch": [
    "tu-dong-hoa-van-hanh",
@@ -940,7 +956,8 @@
   ],
   "yahoo-2015-bookkeeper": [
    "event-driven-va-message-queue",
-   "nen-tang-noi-bo-cho-service"
+   "nen-tang-noi-bo-cho-service",
+   "multi-tenancy-va-co-lap-tenant"
   ],
   "medium-2015-hotspot-dynamodb": [
    "hot-partition-va-thundering-herd"
@@ -960,7 +977,8 @@
   "deno-2023-deno-kv-internals": [
    "chon-database-theo-workload",
    "giao-dich-phan-tan",
-   "batching-va-round-trip"
+   "batching-va-round-trip",
+   "multi-tenancy-va-co-lap-tenant"
   ],
   "triggerdev-2026-su-co-runs-list": [
    "su-co-va-postmortem",
@@ -969,7 +987,8 @@
   ],
   "deno-2023-deploy-postmortem": [
    "su-co-va-postmortem",
-   "do-tin-cay-va-multi-region"
+   "do-tin-cay-va-multi-region",
+   "multi-tenancy-va-co-lap-tenant"
   ],
   "capitalone-2021-dynamodb-resiliency": [
    "failover-va-replica",
@@ -1336,7 +1355,8 @@
   ],
   "dream11-2019-realtime-analytics-alerting": [
    "event-driven-va-message-queue",
-   "observability-va-monitoring"
+   "observability-va-monitoring",
+   "stream-processing"
   ],
   "vitess-2015-cloud-native-sharding": [
    "sharding-va-tach-database",
@@ -1436,7 +1456,8 @@
   ],
   "walmart-2018-item-availability-analytics": [
    "pipeline-du-lieu-va-analytics",
-   "chon-database-theo-workload"
+   "chon-database-theo-workload",
+   "stream-processing"
   ],
   "kubernetes-2018-ipvs-load-balancing": [
    "nen-tang-noi-bo-cho-service"
@@ -1528,7 +1549,8 @@
   "alibaba-2026-kafka-sang-iceberg": [
    "pipeline-du-lieu-va-analytics",
    "tach-compute-va-storage",
-   "batching-va-round-trip"
+   "batching-va-round-trip",
+   "stream-processing"
   ],
   "tigerdata-2026-chi-phi-mot-insert": [
    "query-planner-va-hieu-nang-truy-van"
@@ -1620,7 +1642,8 @@
   "yahoo-2015-streaming-benchmark": [
    "pipeline-du-lieu-va-analytics",
    "batching-va-round-trip",
-   "load-shedding-va-backpressure"
+   "load-shedding-va-backpressure",
+   "stream-processing"
   ],
   "scylladb-2026-ghi-xuong-dia-xfs": [
    "load-shedding-va-backpressure",
@@ -1694,7 +1717,8 @@
   ],
   "linkedin-2015-real-time-distributed-tracing": [
    "tracing-phan-tan",
-   "chi-phi-ha-tang"
+   "chi-phi-ha-tang",
+   "stream-processing"
   ],
   "hotstar-2019-pubsub-50m-ket-noi": [
    "realtime-va-fan-out",
@@ -1762,11 +1786,13 @@
   ],
   "netflix-2022-data-mesh-platform": [
    "pipeline-du-lieu-va-analytics",
-   "nen-tang-noi-bo-cho-service"
+   "nen-tang-noi-bo-cho-service",
+   "stream-processing"
   ],
   "doximity-2026-batch-sang-near-real-time": [
    "pipeline-du-lieu-va-analytics",
-   "event-driven-va-message-queue"
+   "event-driven-va-message-queue",
+   "stream-processing"
   ],
   "salesforce-2026-toi-uu-spark-8-trieu-job": [
    "chi-phi-ha-tang",
@@ -1835,7 +1861,8 @@
    "observability-va-monitoring"
   ],
   "stripe-2025-realtime-analytics-billing": [
-   "pipeline-du-lieu-va-analytics"
+   "pipeline-du-lieu-va-analytics",
+   "stream-processing"
   ],
   "gitlab-2020-toi-uu-chi-phi-ha-tang": [
    "chi-phi-ha-tang"
@@ -1871,7 +1898,8 @@
   ],
   "deno-2024-nen-tang-multi-tenant": [
    "do-tin-cay-va-multi-region",
-   "deploy-va-release-an-toan"
+   "deploy-va-release-an-toan",
+   "multi-tenancy-va-co-lap-tenant"
   ],
   "slack-2024-nang-cap-spark-3-emr-6": [
    "migration-khong-downtime",
@@ -1954,7 +1982,8 @@
   ],
   "warpstream-2024-billing-theo-usage": [
    "batching-va-round-trip",
-   "chi-phi-ha-tang"
+   "chi-phi-ha-tang",
+   "multi-tenancy-va-co-lap-tenant"
   ],
   "airbnb-2017-alerting-framework": [
    "xu-ly-su-co-va-on-call",
@@ -1978,7 +2007,8 @@
   ],
   "wix-2021-velo-nhieu-container": [
    "nen-tang-noi-bo-cho-service",
-   "hot-partition-va-thundering-herd"
+   "hot-partition-va-thundering-herd",
+   "multi-tenancy-va-co-lap-tenant"
   ],
   "clickhouse-2024-tien-hoa-observability-sql": [
    "observability-va-monitoring"
@@ -2024,7 +2054,8 @@
   ],
   "onehouse-2024-ha-tang-du-lieu-uber": [
    "pipeline-du-lieu-va-analytics",
-   "do-tin-cay-va-multi-region"
+   "do-tin-cay-va-multi-region",
+   "stream-processing"
   ],
   "soundcloud-2019-gradle-cache-miss-phan-1": [
    "ci-va-build-quy-mo-lon",
@@ -2046,7 +2077,8 @@
   "upstash-2026-redis-search": [
    "ha-tang-tim-kiem",
    "tach-compute-va-storage",
-   "batching-va-round-trip"
+   "batching-va-round-trip",
+   "multi-tenancy-va-co-lap-tenant"
   ],
   "mercari-2025-bat-goi-tin-kubernetes": [
    "observability-va-monitoring",
@@ -2119,11 +2151,13 @@
   ],
   "notion-2023-great-re-shard": [
    "sharding-va-tach-database",
-   "migration-khong-downtime"
+   "migration-khong-downtime",
+   "multi-tenancy-va-co-lap-tenant"
   ],
   "linkedin-2014-questioning-lambda": [
    "pipeline-du-lieu-va-analytics",
-   "event-driven-va-message-queue"
+   "event-driven-va-message-queue",
+   "stream-processing"
   ],
   "netflix-2012-su-co-dem-giang-sinh": [
    "su-co-va-postmortem",
@@ -2139,7 +2173,8 @@
   "segment-2018-centrifuge": [
    "event-driven-va-message-queue",
    "hot-partition-va-thundering-herd",
-   "monolith-va-microservices"
+   "monolith-va-microservices",
+   "multi-tenancy-va-co-lap-tenant"
   ],
   "netflix-2013-active-active-multi-region": [
    "do-tin-cay-va-multi-region",
@@ -2225,7 +2260,8 @@
   "cockroach-2025-cspann-vector-index": [
    "ha-tang-tim-kiem",
    "hot-partition-va-thundering-herd",
-   "vector-search-va-index-ann"
+   "vector-search-va-index-ann",
+   "multi-tenancy-va-co-lap-tenant"
   ],
   "cloudflare-2026-workflows-v2": [
    "hot-partition-va-thundering-herd",
@@ -2489,7 +2525,8 @@
   ],
   "doordash-2022-e2e-test-trong-production": [
    "kiem-thu-do-tin-cay",
-   "monolith-va-microservices"
+   "monolith-va-microservices",
+   "multi-tenancy-va-co-lap-tenant"
   ],
   "salesforce-2026-multi-agent-build-test": [
    "coding-agent-trong-engineering"
@@ -2725,7 +2762,8 @@
   ],
   "uber-2026-feature-consistency-ml": [
    "nen-tang-ml",
-   "pipeline-du-lieu-va-analytics"
+   "pipeline-du-lieu-va-analytics",
+   "stream-processing"
   ],
   "uber-2026-chong-retry-storm": [
    "hot-partition-va-thundering-herd",
@@ -2776,7 +2814,8 @@
   ],
   "uber-2026-quan-ly-tai-database": [
    "load-shedding-va-backpressure",
-   "hot-partition-va-thundering-herd"
+   "hot-partition-va-thundering-herd",
+   "multi-tenancy-va-co-lap-tenant"
   ],
   "slalom-2019-test-automation-tren-pipeline": [
    "kiem-thu-do-tin-cay",
@@ -3020,7 +3059,8 @@
   ],
   "stripe-2024-migrate-document-db-khong-downtime": [
    "sharding-va-tach-database",
-   "migration-khong-downtime"
+   "migration-khong-downtime",
+   "multi-tenancy-va-co-lap-tenant"
   ],
   "slack-2023-kien-truc-cell": [
    "do-tin-cay-va-multi-region",
@@ -3052,7 +3092,8 @@
   ],
   "airbnb-2026-metrics-storage-chiu-loi": [
    "observability-va-monitoring",
-   "do-tin-cay-va-multi-region"
+   "do-tin-cay-va-multi-region",
+   "multi-tenancy-va-co-lap-tenant"
   ],
   "dropbox-2018-migrate-python-3": [
    "doi-ngon-ngu-va-runtime",
@@ -3099,7 +3140,8 @@
   ],
   "slack-2017-migration-enterprise-grid": [
    "sharding-va-tach-database",
-   "migration-khong-downtime"
+   "migration-khong-downtime",
+   "multi-tenancy-va-co-lap-tenant"
   ],
   "netflix-2016-billing-migration-phan-2": [
    "migration-khong-downtime",
@@ -3140,7 +3182,8 @@
   "stackoverflow-2023-teams-len-azure-phan-2": [
    "migration-khong-downtime",
    "failover-va-replica",
-   "deploy-va-release-an-toan"
+   "deploy-va-release-an-toan",
+   "multi-tenancy-va-co-lap-tenant"
   ],
   "stackoverflow-2022-ddos": [
    "load-shedding-va-backpressure",

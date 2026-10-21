@@ -125,3 +125,4 @@ Trang này nói về **luồng event giữa các service** (backend). Đẩy d�
 - Monzo đang làm khoá theo partition key để lấy lại thứ tự trong từng key mà vẫn song song giữa key: chưa có kết quả.
 - Liên hệ: [[realtime-va-fan-out]] (đẩy event tới client), [[load-shedding-va-backpressure]] (consumer tự lùi, quota), [[nen-tang-noi-bo-cho-service]] (Kafka như nền tảng chung), [[giao-dich-phan-tan]] (event thay giao dịch xuyên service), [[do-tin-cay-va-multi-region]] (Kafka đa region), [[pipeline-du-lieu-va-analytics]] (đưa dữ liệu sang warehouse/lake, batch hay stream), [[tach-compute-va-storage]] (Kafka diskless trên object storage).
 - Liên hệ: [[batching-va-round-trip]] (consumer và producer theo lô).
+- Liên hệ: [[stream-processing]] (tính toán có state trên luồng event: Flink, Kafka Streams, Samza).

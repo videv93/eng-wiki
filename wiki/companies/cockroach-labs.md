@@ -25,4 +25,5 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[hot-partition-va-thundering-herd]]
 - [[kiem-thu-do-tin-cay]]
 - [[load-shedding-va-backpressure]]
+- [[multi-tenancy-va-co-lap-tenant]]
 - [[vector-search-va-index-ann]]

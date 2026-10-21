@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "1. Bức tranh tổng thể"
 url: "https://www.cockroachlabs.com/blog/cspann-real-time-indexing-billions-vectors/"
 tags: "Vector index, ANN, C-SPANN, SPANN, SPFresh, Hierarchical K-means, Partition split/merge, RaBitQ, Quantization, Rerank, Prefix column, Multi-tenant, Regional by row"
-concepts: ["ha-tang-tim-kiem", "hot-partition-va-thundering-herd", "vector-search-va-index-ann"]
+concepts: ["ha-tang-tim-kiem", "hot-partition-va-thundering-herd", "vector-search-va-index-ann", "multi-tenancy-va-co-lap-tenant"]
 fulltext: true
 ---
 # Real-Time Indexing for Billions of Vectors: How we built fast, fresh vector indexing at scale in CockroachDB
@@ -37,5 +37,6 @@ fulltext: true
 
 ## Liên quan
 - [[vector-search-va-index-ann]]
+- [[multi-tenancy-va-co-lap-tenant]]
 - [[cockroach-2026-pebble-value-separation]] · [[upstash-2026-redis-search]] · [[planetscale-2026-postgres-search-engine]] (search nhúng trong DB)
 - [[ha-tang-tim-kiem]] · [[hot-partition-va-thundering-herd]]

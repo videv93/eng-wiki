@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "2. Lõi dữ liệu & mở rộng"
 url: "https://www.inngest.com/blog/2024-10-queue-retros"
 tags: "Postmortem, Queue, Multi-tenant, Queue shard, NATS, Cardinality"
-concepts: ["su-co-va-postmortem", "event-driven-va-message-queue", "sharding-va-tach-database"]
+concepts: ["su-co-va-postmortem", "event-driven-va-message-queue", "sharding-va-tach-database", "multi-tenancy-va-co-lap-tenant"]
 fulltext: true
 ---
 # October 2024 queue retrospective
@@ -43,4 +43,5 @@ Inngest chạy durable workflow cho khách; lõi là một **queue đa tenant** 
 - [[su-co-va-postmortem]]
 - [[event-driven-va-message-queue]]
 - [[sharding-va-tach-database]]
+- [[multi-tenancy-va-co-lap-tenant]]
 - Cùng công ty: [[inngest-2026-foundationdb-phan-1]], [[inngest-2026-migrate-foundationdb]], [[inngest-2026-su-co-thang-9]]

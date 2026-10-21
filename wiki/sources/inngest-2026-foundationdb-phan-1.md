@@ -8,7 +8,7 @@ assessed_by: wiki   # không có trong sheet; phần 1 của series mà sheet tr
 roadmap: "2. Lõi dữ liệu & mở rộng"
 url: "https://www.inngest.com/blog/migration-to-foundationdb-part-1"
 tags: "Queue, Valkey, FoundationDB, Multi-tenant, Quyết định công nghệ"
-concepts: ["chon-database-theo-workload", "hot-partition-va-thundering-herd"]
+concepts: ["chon-database-theo-workload", "hot-partition-va-thundering-herd", "multi-tenancy-va-co-lap-tenant"]
 fulltext: true
 ---
 # Our Migration to FoundationDB, Part 1
@@ -61,4 +61,5 @@ Quy trình chung họ nêu: hiểu yêu cầu và nguồn gốc của chúng, l�
 ## Liên quan
 - [[chon-database-theo-workload]]
 - [[hot-partition-va-thundering-herd]]
+- [[multi-tenancy-va-co-lap-tenant]]
 - Cùng công ty: [[inngest-2026-migrate-foundationdb]]

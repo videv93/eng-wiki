@@ -39,6 +39,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[kien-truc-frontend]]
 - [[load-shedding-va-backpressure]]
 - [[migration-khong-downtime]]
+- [[multi-tenancy-va-co-lap-tenant]]
 - [[nen-tang-noi-bo-cho-service]]
 - [[sharding-va-tach-database]]
 - [[su-co-va-postmortem]]

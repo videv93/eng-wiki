@@ -33,6 +33,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[kiem-thu-do-tin-cay]]
 - [[load-shedding-va-backpressure]]
 - [[migration-khong-downtime]]
+- [[multi-tenancy-va-co-lap-tenant]]
 - [[nen-tang-noi-bo-cho-service]]
 - [[observability-va-monitoring]]
 - [[pipeline-du-lieu-va-analytics]]

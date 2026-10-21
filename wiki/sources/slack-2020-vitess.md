@@ -6,7 +6,7 @@ stage: "3. Quy mô lớn"
 difficulty: "Nâng cao"
 url: "https://slack.engineering/scaling-datastores-at-slack-with-vitess/"
 tags: "Database, Sharding"
-concepts: ["sharding-va-tach-database", "migration-khong-downtime", "hot-partition-va-thundering-herd"]
+concepts: ["sharding-va-tach-database", "migration-khong-downtime", "hot-partition-va-thundering-herd", "multi-tenancy-va-co-lap-tenant"]
 fulltext: true
 ---
 # Scaling Datastores at Slack with Vitess
@@ -55,3 +55,4 @@ fulltext: true
 - [[sharding-va-tach-database]]
 - [[migration-khong-downtime]]
 - [[hot-partition-va-thundering-herd]]
+- [[multi-tenancy-va-co-lap-tenant]]

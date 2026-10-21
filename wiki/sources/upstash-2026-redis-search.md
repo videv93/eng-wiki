@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "1. Bức tranh tổng thể"
 url: "https://upstash.com/blog/how-upstash-redis-search-works"
 tags: "Redis Search, Tantivy, Inverted index, Key prefix index, Disk-backed queue, Go channel, Segment trên KV store, Global replication, cgo, FFI Go↔Rust, Fork thư viện, Multi-tenant"
-concepts: ["ha-tang-tim-kiem", "tach-compute-va-storage", "batching-va-round-trip"]
+concepts: ["ha-tang-tim-kiem", "tach-compute-va-storage", "batching-va-round-trip", "multi-tenancy-va-co-lap-tenant"]
 fulltext: true
 ---
 # How Upstash Redis Search Works?
@@ -39,5 +39,6 @@ fulltext: true
 - Mô hình thread mặc định của thư viện có thể không hợp với multi-tenant; fork tối thiểu thay vì viết lại.
 
 ## Liên quan
+- [[multi-tenancy-va-co-lap-tenant]]
 - [[planetscale-2026-postgres-search-engine]] · [[upstash-2026-redis-khi-mat-az]] · [[upstash-2026-qstash-tin-cay]] · [[scylladb-2026-rust-driver-dynamodb]] (FFI Rust)
 - [[ha-tang-tim-kiem]] · [[tach-compute-va-storage]] · [[batching-va-round-trip]]

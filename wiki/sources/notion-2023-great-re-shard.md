@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "2. Lõi dữ liệu & mở rộng"
 url: "https://www.notion.com/blog/the-great-re-shard"
 tags: "Resharding, Postgres, 32 → 96 shard, Logical schema, Logical replication, Index rebuild, PgBouncer sharding, Dark read, Failover, Reverse replication, Zero downtime"
-concepts: ["sharding-va-tach-database", "migration-khong-downtime"]
+concepts: ["sharding-va-tach-database", "migration-khong-downtime", "multi-tenancy-va-co-lap-tenant"]
 fulltext: true
 ---
 # The Great Re-shard: adding Postgres capacity (again) with zero downtime
@@ -40,5 +40,6 @@ fulltext: true
 - Shard nhỏ hơn làm tenant lớn nổi bật hơn: resharding đều không giải được tenant khổng lồ.
 
 ## Liên quan
+- [[multi-tenancy-va-co-lap-tenant]]
 - [[notion-2021-shard-postgres]] (lần shard đầu, 2021) · [[figma-2024-horizontal-sharding]] · [[shopify-2018-pods]]
 - [[sharding-va-tach-database]] · [[migration-khong-downtime]]

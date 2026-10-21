@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "2. Lõi dữ liệu & mở rộng"
 url: "https://www.oreilly.com/radar/questioning-the-lambda-architecture/"
 tags: "Lambda architecture, Kappa architecture, Reprocessing, Kafka retention, Samza, Hadoop, Storm, Summingbird, Leaky abstraction, Blue/green output table"
-concepts: ["pipeline-du-lieu-va-analytics", "event-driven-va-message-queue"]
+concepts: ["pipeline-du-lieu-va-analytics", "event-driven-va-message-queue", "stream-processing"]
 fulltext: true
 ---
 # Questioning the Lambda Architecture
@@ -38,5 +38,6 @@ fulltext: true
 - Bảng output mới + chuyển đọc là cùng ý tưởng với blue/green deploy, áp cho dữ liệu dẫn xuất.
 
 ## Liên quan
+- [[stream-processing]]
 - [[walmart-2018-item-availability-analytics]] (lambda ở production) · [[linkedin-2019-data-pipeline-monitoring]]
 - [[pipeline-du-lieu-va-analytics]] · [[event-driven-va-message-queue]]

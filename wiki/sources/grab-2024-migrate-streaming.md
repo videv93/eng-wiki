@@ -8,7 +8,7 @@ assessed_by: wiki   # sheet "Roadmap đọc" không có stage/difficulty
 roadmap: "2. Lõi dữ liệu & mở rộng"
 url: "https://engineering.grab.com/seamless-migration"
 tags: "Migration, Kafka, Stream processing"
-concepts: ["migration-khong-downtime", "event-driven-va-message-queue"]
+concepts: ["migration-khong-downtime", "event-driven-va-message-queue", "stream-processing"]
 fulltext: true
 ---
 # How we seamlessly migrated high volume real-time streaming traffic with zero data loss and duplication
@@ -42,3 +42,4 @@ Theo Grab: cách chuyển theo mốc thời gian đảm bảo hai bên đổi tr
 ## Liên quan
 - [[migration-khong-downtime]]
 - [[event-driven-va-message-queue]]
+- [[stream-processing]]

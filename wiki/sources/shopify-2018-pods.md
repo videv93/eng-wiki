@@ -8,7 +8,7 @@ assessed_by: wiki   # sheet "Roadmap đọc" không có stage/difficulty
 roadmap: "1. Bức tranh tổng thể"
 url: "https://shopify.engineering/a-pods-architecture-to-allow-shopify-to-scale"
 tags: "Sharding, Cô lập, Disaster recovery"
-concepts: ["sharding-va-tach-database", "do-tin-cay-va-multi-region", "scale-doc-truoc"]
+concepts: ["sharding-va-tach-database", "do-tin-cay-va-multi-region", "scale-doc-truoc", "multi-tenancy-va-co-lap-tenant"]
 fulltext: true
 ---
 # A Pods Architecture To Allow Shopify To Scale
@@ -39,3 +39,4 @@ Theo Shopify: shard thì scale được nhưng chưa đủ; phải cô lập t�
 - [[sharding-va-tach-database]]
 - [[do-tin-cay-va-multi-region]]
 - [[scale-doc-truoc]]
+- [[multi-tenancy-va-co-lap-tenant]]

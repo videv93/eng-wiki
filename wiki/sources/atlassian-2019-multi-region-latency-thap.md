@@ -8,7 +8,7 @@ assessed_by: wiki   # sheet "Roadmap đọc" không có stage/difficulty
 roadmap: "1. Bức tranh tổng thể"
 url: "https://medium.com/atlassian-engineering/our-not-so-magic-journey-scaling-low-latency-multi-region-services-on-aws-398a30687c48"
 tags: "Multi-region, Cache, CQRS, Sidecar"
-concepts: ["do-tin-cay-va-multi-region", "nen-tang-noi-bo-cho-service", "hot-partition-va-thundering-herd", "sharding-va-tach-database", "cache-va-invalidation"]
+concepts: ["do-tin-cay-va-multi-region", "nen-tang-noi-bo-cho-service", "hot-partition-va-thundering-herd", "sharding-va-tach-database", "cache-va-invalidation", "multi-tenancy-va-co-lap-tenant"]
 fulltext: false
 read_via: browser   # Medium chặn crawler; đã đọc toàn văn qua trình duyệt ngày 2026-10-16
 ---
@@ -44,3 +44,4 @@ Gần 100% reliability từ phía client; **p99 ~0,7ms** (đo ở client); tải
 - [[hot-partition-va-thundering-herd]]
 - [[sharding-va-tach-database]]
 - [[cache-va-invalidation]]
+- [[multi-tenancy-va-co-lap-tenant]]

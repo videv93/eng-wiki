@@ -8,7 +8,7 @@ assessed_by: wiki
 roadmap: "3. Vận hành & độ tin cậy"
 url: "https://deno.com/blog/2023-08-22-outage-post-mortem"
 tags: "Postmortem, DDoS, Blast radius, Package registry, Isolation"
-concepts: ["su-co-va-postmortem", "do-tin-cay-va-multi-region"]
+concepts: ["su-co-va-postmortem", "do-tin-cay-va-multi-region", "multi-tenancy-va-co-lap-tenant"]
 fulltext: true
 ---
 # August 22nd, 2023 Deno Deploy Post-mortem
@@ -38,4 +38,5 @@ fulltext: true
 
 ## Liên quan
 - [[deno-2023-deno-kv-internals]]
+- [[multi-tenancy-va-co-lap-tenant]]
 - [[su-co-va-postmortem]] · [[do-tin-cay-va-multi-region]]

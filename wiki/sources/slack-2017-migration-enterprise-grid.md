@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "2. Lõi dữ liệu & mở rộng"
 url: "https://slack.engineering/maximum-warp-building-migrations-for-slack-enterprise-grid/"
 tags: "Enterprise Grid, shard theo team, shard của organization, đổi ID team/user, data handler validate/transform/insert, idempotent, job queue riêng, rate limit nội bộ, job queue inspector, tag, progress bot"
-concepts: ["sharding-va-tach-database", "migration-khong-downtime"]
+concepts: ["sharding-va-tach-database", "migration-khong-downtime", "multi-tenancy-va-co-lap-tenant"]
 fulltext: true
 ---
 # Maximum Warp: Building Migrations for Slack Enterprise Grid
@@ -38,5 +38,6 @@ fulltext: true
 - Migration theo từng khách hàng nên được tự động hoá đến mức đội phi kỹ thuật vận hành được, với tiến độ hiển thị công khai.
 
 ## Liên quan
+- [[multi-tenancy-va-co-lap-tenant]]
 - [[sharding-va-tach-database]] · [[migration-khong-downtime]]
 - Sau này Slack chuyển sang Vitess, shard theo nhiều khoá: [[slack-2020-vitess]]

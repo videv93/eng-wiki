@@ -28,6 +28,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[event-driven-va-message-queue]]
 - [[hot-partition-va-thundering-herd]]
 - [[monolith-va-microservices]]
+- [[multi-tenancy-va-co-lap-tenant]]
 - [[nen-tang-noi-bo-cho-service]]
 - [[sinh-id-phan-tan]]
 - [[xac-thuc-va-phan-quyen]]

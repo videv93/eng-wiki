@@ -28,6 +28,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - [[migration-khong-downtime]]: Migration không downtime
 - [[mo-hinh-to-chuc-sre]]: Mô hình tổ chức SRE
 - [[monolith-va-microservices]]: Monolith và microservices: đi và quay lại
+- [[multi-tenancy-va-co-lap-tenant]]: Multi-tenancy và cô lập tenant
 - [[nen-tang-ml]]: Nền tảng ML (feature, training, serving, giám sát model)
 - [[nen-tang-noi-bo-cho-service]]: Nền tảng nội bộ cho service (đường ray chung)
 - [[observability-va-monitoring]]: Observability và monitoring
@@ -38,6 +39,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - [[scale-doc-truoc]]: Scale dọc trước khi scale ngang
 - [[sharding-va-tach-database]]: Sharding và tách database
 - [[sinh-id-phan-tan]]: Sinh ID phân tán
+- [[stream-processing]]: Stream processing
 - [[su-co-va-postmortem]]: Sự cố và postmortem
 - [[tach-compute-va-storage]]: Tách compute khỏi storage
 - [[thu-nghiem-ab-va-experimentation]]: Thử nghiệm A/B và nền tảng experimentation

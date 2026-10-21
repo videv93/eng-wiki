@@ -27,5 +27,6 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[hot-partition-va-thundering-herd]]
 - [[kien-truc-frontend]]
 - [[load-shedding-va-backpressure]]
+- [[multi-tenancy-va-co-lap-tenant]]
 - [[sharding-va-tach-database]]
 - [[su-co-va-postmortem]]

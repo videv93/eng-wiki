@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "3. Vận hành & độ tin cậy"
 url: "https://airbnb.tech/infrastructure/building-a-fault-tolerant-metrics-storage-system-at-airbnb/"
 tags: "metrics storage, multi-tenant theo service, shuffle sharding, guardrail theo tenant, control plane, shadow cluster, query sharding, tách đường alert khỏi ad hoc, compaction shard, zone-aware, multi-cluster, Promxy, federated query 5-10x, rollout operator"
-concepts: ["observability-va-monitoring", "do-tin-cay-va-multi-region"]
+concepts: ["observability-va-monitoring", "do-tin-cay-va-multi-region", "multi-tenancy-va-co-lap-tenant"]
 fulltext: true
 ---
 # Building a fault-tolerant metrics storage system at Airbnb
@@ -40,6 +40,7 @@ fulltext: true
 - Cụm tự điều chỉnh được thì thêm/thay cụm rẻ: "cattle, not pets".
 
 ## Liên quan
+- [[multi-tenancy-va-co-lap-tenant]]
 - [[observability-va-monitoring]] · [[do-tin-cay-va-multi-region]]
 - Cùng đợt chuyển observability: [[airbnb-2026-monitoring-reliably]] · [[airbnb-2026-tu-vendor-den-tu-van-hanh-observability]]
 - Cell và blast radius ở Slack: [[slack-2023-kien-truc-cell]]

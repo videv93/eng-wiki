@@ -25,6 +25,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[event-driven-va-message-queue]]
 - [[failover-va-replica]]
 - [[migration-khong-downtime]]
+- [[multi-tenancy-va-co-lap-tenant]]
 - [[query-planner-va-hieu-nang-truy-van]]
 - [[sharding-va-tach-database]]
 - [[su-co-va-postmortem]]

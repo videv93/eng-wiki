@@ -123,3 +123,4 @@ Trang này nói về pipeline dữ liệu cho analytics, data warehouse/lake và
 - Liên hệ: [[batching-va-round-trip]] (micro-batch, gom file khi ghi lake).
 - Liên hệ: [[thu-nghiem-ab-va-experimentation]] (pipeline metric của thí nghiệm, holdback).
 - Liên hệ: [[nen-tang-ml]] (feature store: cùng định nghĩa cho training và serving, nạp batch/stream, chỉ ghi phần đã đổi).
+- Liên hệ: [[stream-processing]] (tầng tính toán trên stream: state, checkpoint, cửa sổ, join, xử lý lại, HA của job stream).

@@ -31,6 +31,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[do-tin-cay-va-multi-region]]
 - [[event-driven-va-message-queue]]
 - [[migration-khong-downtime]]
+- [[multi-tenancy-va-co-lap-tenant]]
 - [[observability-va-monitoring]]
 - [[tach-compute-va-storage]]
 - [[tu-dong-hoa-van-hanh]]

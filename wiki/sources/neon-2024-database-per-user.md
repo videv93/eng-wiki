@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "1. Bức tranh tổng thể"
 url: "https://neon.com/blog/database-per-user-architecture-with-isolated-application-environments"
 tags: "Multi-tenancy, Database-per-user, Isolated environment, Control plane, Versioning"
-concepts: ["sharding-va-tach-database", "migration-khong-downtime"]
+concepts: ["sharding-va-tach-database", "migration-khong-downtime", "multi-tenancy-va-co-lap-tenant"]
 fulltext: true
 ---
 # Database-per-User Architecture With Isolated Application Environments
@@ -39,4 +39,5 @@ fulltext: true
 ## Liên quan
 - [[sharding-va-tach-database]]
 - [[migration-khong-downtime]]
+- [[multi-tenancy-va-co-lap-tenant]]
 - Cùng công ty: [[neon-2025-aws-cni-outage]], [[neon-2026-cai-thien-do-tin-cay]]

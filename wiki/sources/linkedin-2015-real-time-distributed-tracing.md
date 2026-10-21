@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "3. Vận hành & độ tin cậy"
 url: "https://engineering.linkedin.com/distributed-service-call-graph/real-time-distributed-tracing-website-performance-and-efficiency"
 tags: "Distributed tracing, Call graph, Samza, Kafka, Self-latency, Page key, Root cause analysis, Capacity planning, Cost per page"
-concepts: ["tracing-phan-tan", "chi-phi-ha-tang"]
+concepts: ["tracing-phan-tan", "chi-phi-ha-tang", "stream-processing"]
 fulltext: true
 ---
 # Real-time Distributed Tracing for Website Performance and Efficiency Optimizations
@@ -38,5 +38,6 @@ fulltext: true
 - Gộp trace theo khoảng thời gian (15 phút) đủ cho phân tích xu hướng; vẫn giữ một số call tree mẫu để xem chi tiết.
 
 ## Liên quan
+- [[stream-processing]]
 - [[linkedin-2019-data-pipeline-monitoring]] · [[clickhouse-2026-linkedin-tracing-sang-metric]] · [[pinterest-2017-distributed-tracing]]
 - [[tracing-phan-tan]] · [[chi-phi-ha-tang]]

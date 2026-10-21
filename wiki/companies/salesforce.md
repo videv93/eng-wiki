@@ -31,6 +31,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[kien-truc-frontend]]
 - [[load-shedding-va-backpressure]]
 - [[monolith-va-microservices]]
+- [[multi-tenancy-va-co-lap-tenant]]
 - [[observability-va-monitoring]]
 - [[pipeline-du-lieu-va-analytics]]
 - [[tracing-phan-tan]]

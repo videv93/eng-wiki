@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "2. Lõi dữ liệu & mở rộng"
 url: "https://netflixtechblog.com/data-mesh-a-data-movement-and-processing-platform-netflix-1288bcab2873"
 tags: "Data Mesh, CDC, DBLog, Kafka, Flink, Avro, Schema evolution, Control plane, Data plane, Lineage, Keystone, Delta"
-concepts: ["pipeline-du-lieu-va-analytics", "nen-tang-noi-bo-cho-service"]
+concepts: ["pipeline-du-lieu-va-analytics", "nen-tang-noi-bo-cho-service", "stream-processing"]
 fulltext: true
 ---
 # Data Mesh — A Data Movement and Processing Platform @ Netflix
@@ -41,5 +41,6 @@ fulltext: true
 - Mỗi processor một job riêng dễ hiểu nhưng tốn tài nguyên; cân nhắc gộp khi quy mô lớn.
 
 ## Liên quan
+- [[stream-processing]]
 - [[doximity-2026-batch-sang-near-real-time]] · [[netflix-2021-observability-async-workflow]] · [[meta-2026-migrate-data-ingestion]]
 - [[pipeline-du-lieu-va-analytics]] · [[nen-tang-noi-bo-cho-service]]

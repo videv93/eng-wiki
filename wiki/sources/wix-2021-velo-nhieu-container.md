@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "4. Hành trình tiến hoá"
 url: "https://www.wix.engineering/post/moving-velo-to-multiple-container-sites-the-why-the-how-and-the-lessons-learned"
 tags: "Velo, Kore, Kubernetes, Warm pod pool, Cold start, Multi-tenant, Scheduler, Pod cache, Long tail, Async provisioning"
-concepts: ["nen-tang-noi-bo-cho-service", "hot-partition-va-thundering-herd"]
+concepts: ["nen-tang-noi-bo-cho-service", "hot-partition-va-thundering-herd", "multi-tenancy-va-co-lap-tenant"]
 fulltext: true
 ---
 # Moving Velo to Multiple Container Sites: The Why, The How and The Lessons Learned
@@ -36,5 +36,6 @@ fulltext: true
 - Tách việc scale khỏi đường request chính để không làm chậm request.
 
 ## Liên quan
+- [[multi-tenancy-va-co-lap-tenant]]
 - [[deno-2024-nen-tang-multi-tenant]] (isolate cho multi-tenant, giảm cold start lúc deploy) · [[wix-2021-hieu-nang-website-ha-tang]] · [[wix-2020-sap-xep-ci-cd]]
 - [[nen-tang-noi-bo-cho-service]] · [[hot-partition-va-thundering-herd]]

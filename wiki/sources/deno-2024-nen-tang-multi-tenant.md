@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "1. Bức tranh tổng thể"
 url: "https://deno.com/blog/build-secure-performant-cloud-platform"
 tags: "Deno Deploy, Subhosting, V8 isolate, Multi-tenant, Untrusted code, Cold start, Anycast, Control plane, Data plane, Edge"
-concepts: ["do-tin-cay-va-multi-region", "deploy-va-release-an-toan"]
+concepts: ["do-tin-cay-va-multi-region", "deploy-va-release-an-toan", "multi-tenancy-va-co-lap-tenant"]
 fulltext: true
 ---
 # How we built a secure, performant, multi-tenant cloud platform to run untrusted code
@@ -46,5 +46,6 @@ fulltext: true
 - Đặt cạnh sự cố DDoS năm 2023 ([[deno-2023-deploy-postmortem]]): cách ly giữa deployment đã giữ các tenant khác sống, còn phần tự co giãn cho một deployment bị dội tải thì không theo kịp; ứng dụng đã vendor dependency thì không bị ảnh hưởng, đúng với lý do vendor ở bài này.
 
 ## Liên quan
+- [[multi-tenancy-va-co-lap-tenant]]
 - [[deno-2023-deploy-postmortem]] · [[deno-2023-deno-kv-internals]] · [[cloudflare-2025-workers-kv-thiet-ke-lai]] · [[flyio-2023-tach-scheduler-khoi-orchestrator]]
 - [[do-tin-cay-va-multi-region]] · [[deploy-va-release-an-toan]]

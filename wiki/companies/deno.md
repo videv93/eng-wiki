@@ -26,4 +26,5 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[do-tin-cay-va-multi-region]]
 - [[event-driven-va-message-queue]]
 - [[giao-dich-phan-tan]]
+- [[multi-tenancy-va-co-lap-tenant]]
 - [[su-co-va-postmortem]]

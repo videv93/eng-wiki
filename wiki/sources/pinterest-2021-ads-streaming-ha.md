@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "2. Lõi dữ liệu & mở rộng"
 url: "https://medium.com/pinterest-engineering/ensuring-high-availability-of-ads-realtime-streaming-services-ea3889420490"
 tags: "Kafka Streams, Hot-hot, Failover tự động, Health check, Flip-flop, Ads"
-concepts: ["tu-dong-hoa-van-hanh", "failover-va-replica", "event-driven-va-message-queue"]
+concepts: ["tu-dong-hoa-van-hanh", "failover-va-replica", "event-driven-va-message-queue", "stream-processing"]
 fulltext: true
 ---
 # Ensuring High Availability of Ads Realtime Streaming Services
@@ -41,3 +41,4 @@ Budget Enforcer dùng đầu tiên, tin cậy với ít công vận hành, đặ
 - [[tu-dong-hoa-van-hanh]]
 - [[failover-va-replica]]
 - [[event-driven-va-message-queue]]
+- [[stream-processing]]

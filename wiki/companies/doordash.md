@@ -26,6 +26,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[ha-tang-tim-kiem]]
 - [[kiem-thu-do-tin-cay]]
 - [[monolith-va-microservices]]
+- [[multi-tenancy-va-co-lap-tenant]]
 - [[nen-tang-ml]]
 - [[observability-va-monitoring]]
 - [[quan-ly-fleet-va-migrate-code]]

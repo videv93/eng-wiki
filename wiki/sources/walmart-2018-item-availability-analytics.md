@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "3. Vận hành & độ tin cậy"
 url: "https://medium.com/walmartlabs/how-we-build-a-robust-analytics-platform-using-spark-kafka-and-cassandra-lambda-architecture-70c2d1bc8981"
 tags: "Analytics, Lambda architecture, Kafka, Spark Streaming, Spark batch, Cassandra, Parquet, Tableau, Upsert"
-concepts: ["pipeline-du-lieu-va-analytics", "chon-database-theo-workload"]
+concepts: ["pipeline-du-lieu-va-analytics", "chon-database-theo-workload", "stream-processing"]
 fulltext: false
 read_via: browser
 ---
@@ -38,5 +38,6 @@ read_via: browser
 - Bài không nói về xử lý trùng, trễ hay lỗi giữa hai nhánh; xem [[allegro-2024-db-sang-data-warehouse]] cho lý do chọn batch để kiểm được tính đầy đủ.
 
 ## Liên quan
+- [[stream-processing]]
 - Cùng công ty: [[walmart-2017-scale-cassandra]] · [[walmart-2019-bcdr-microservices]] · [[walmart-2019-member-transaction-history]]
 - [[pipeline-du-lieu-va-analytics]] · [[chon-database-theo-workload]]

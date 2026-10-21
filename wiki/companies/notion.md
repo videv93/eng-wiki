@@ -32,6 +32,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[giao-dich-phan-tan]]
 - [[kien-truc-frontend]]
 - [[migration-khong-downtime]]
+- [[multi-tenancy-va-co-lap-tenant]]
 - [[nen-tang-noi-bo-cho-service]]
 - [[pipeline-du-lieu-va-analytics]]
 - [[quan-ly-fleet-va-migrate-code]]

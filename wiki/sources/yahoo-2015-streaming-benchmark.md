@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "2. Lõi dữ liệu & mở rộng"
 url: "https://yahooeng.tumblr.com/post/135321837876/benchmarking-streaming-computation-engines-at"
 tags: "Apache Storm, Apache Flink, Spark Streaming, Micro-batch, Kafka, Redis, Benchmark, Latency vs throughput, Backpressure, Acking"
-concepts: ["pipeline-du-lieu-va-analytics", "batching-va-round-trip", "load-shedding-va-backpressure"]
+concepts: ["pipeline-du-lieu-va-analytics", "batching-va-round-trip", "load-shedding-va-backpressure", "stream-processing"]
 fulltext: true
 ---
 # Benchmarking Streaming Computation Engines at Yahoo!
@@ -41,4 +41,5 @@ fulltext: true
 
 ## Liên quan
 - [[yahoo-2015-bookkeeper]]
+- [[stream-processing]]
 - [[pipeline-du-lieu-va-analytics]] · [[batching-va-round-trip]] · [[load-shedding-va-backpressure]]

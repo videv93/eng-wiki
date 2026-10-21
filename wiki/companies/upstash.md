@@ -26,6 +26,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[ha-tang-tim-kiem]]
 - [[load-shedding-va-backpressure]]
 - [[migration-khong-downtime]]
+- [[multi-tenancy-va-co-lap-tenant]]
 - [[observability-va-monitoring]]
 - [[scale-doc-truoc]]
 - [[su-co-va-postmortem]]
