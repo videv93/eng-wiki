@@ -55,15 +55,15 @@ Effectively, you have two different feeds:
 - A **market-data feed** carries sequenced quotes, trades, and book updates with gap recovery, and it belongs to the transaction plane.
 - An **activity feed** carries alerts, posts, research, and portfolio events. The feeds discussed here are the second kind.
 
-| Source event | What the user sees | Real-time feature | 
-|---|---|---|
-| `PriceThresholdCrossed` | Watchlist or price alert | Notification feed | 
-| `OrderFilled` | Portfolio activity item | Activity feed | 
-| `ResearchPublished` | Personalized research timeline | Activity feed | 
-| `AnalystPosted` | Community post and discussion | Activity feed and chat | 
-| `AdvisorMessageSent` | Private client conversation | Chat | 
-| `MarketBriefingStarted` | Live commentary with chat alongside | Video and chat | 
-| `KYCSessionRequested` | Identity-review call | Video | 
+| Source event            | What the user sees                  | Real-time feature      |     |
+| ----------------------- | ----------------------------------- | ---------------------- | --- |
+| `PriceThresholdCrossed` | Watchlist or price alert            | Notification feed      |     |
+| `OrderFilled`           | Portfolio activity item             | Activity feed          |     |
+| `ResearchPublished`     | Personalized research timeline      | Activity feed          |     |
+| `AnalystPosted`         | Community post and discussion       | Activity feed and chat |     |
+| `AdvisorMessageSent`    | Private client conversation         | Chat                   |     |
+| `MarketBriefingStarted` | Live commentary with chat alongside | Video and chat         |     |
+| `KYCSessionRequested`   | Identity-review call                | Video                  |     |
 
 The trading backend decides what happened, and the experience plane's job is distribution. That means getting the event to the right people, in the right feed, channel, or call, quickly enough that it's still useful when it arrives.
 
@@ -131,13 +131,13 @@ Here's [how it works](/activity-feeds/docs/javascript/architecture/):
 - Aggregation keys get computed on write, so aggregated feeds open quickly. Ranked feeds can't be fully precomputed, so a fast expression parser re-ranks them at read time.
 - The cached result is stored in TiKV with a cursor per followed source, so a later read only pulls what's new since that cursor. TiKV also handles the multi-Raft clustering and rebalancing we used to run ourselves.
 
-|  | Fanout on write | Fanout on read | Materialized feed | 
-|---|---|---|---|
-| Write cost | High, one copy per follower | Low, a single write | Low, a single write | 
-| Read cost | Low, the feed is precomputed | High, assembled at read time | Low, cached with delta fetching | 
-| Celebrity accounts | Millions of writes per activity | No problem | No problem, nothing is copied per follower, same as fanout on read | 
-| Inactive users | Wasted writes to feeds nobody reads | Nothing wasted | Nothing wasted, same as fanout on read | 
-| Read latency | \~1 to 5 ms | \~100 to 500 ms or more | \~10 ms | 
+|                    | Fanout on write                     | Fanout on read               | Materialized feed                                                  |     |
+| ------------------ | ----------------------------------- | ---------------------------- | ------------------------------------------------------------------ | --- |
+| Write cost         | High, one copy per follower         | Low, a single write          | Low, a single write                                                |     |
+| Read cost          | Low, the feed is precomputed        | High, assembled at read time | Low, cached with delta fetching                                    |     |
+| Celebrity accounts | Millions of writes per activity     | No problem                   | No problem, nothing is copied per follower, same as fanout on read |     |
+| Inactive users     | Wasted writes to feeds nobody reads | Nothing wasted               | Nothing wasted, same as fanout on read                             |     |
+| Read latency       | \~1 to 5 ms                         | \~100 to 500 ms or more      | \~10 ms                                                            |     |
 
 Reads then go through a few layers of caching before they touch storage:
 

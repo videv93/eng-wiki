@@ -1,7 +1,7 @@
 ---
 type: concept
 name: Query planner và hiệu năng truy vấn
-sources: [gocardless-2019-postgres-query-planner, zerodha-2021-working-with-postgresql, render-2024-postgres-stats, neon-2026-cai-thien-do-tin-cay, render-2024-postgres-query-don-gian, tigerdata-2026-chi-phi-mot-insert, tigerdata-2026-composite-index-chi-phi-ghi, clickhouse-2026-clickstack-nhanh-5-lan, snowflake-2026-optima-planning, tigerdata-2026-sizing-bang-iiot, elastic-2026-knn-filter-post-filtering, qdrant-2026-filtered-vector-search-acorn, uber-2026-export-workload-tiet-kiem, doordash-2018-enforce-timeout]
+sources: [gocardless-2019-postgres-query-planner, zerodha-2021-working-with-postgresql, render-2024-postgres-stats, neon-2026-cai-thien-do-tin-cay, render-2024-postgres-query-don-gian, tigerdata-2026-chi-phi-mot-insert, tigerdata-2026-composite-index-chi-phi-ghi, clickhouse-2026-clickstack-nhanh-5-lan, snowflake-2026-optima-planning, tigerdata-2026-sizing-bang-iiot, elastic-2026-knn-filter-post-filtering, qdrant-2026-filtered-vector-search-acorn, uber-2026-export-workload-tiet-kiem, doordash-2018-enforce-timeout, linkedin-2020-liquid-phan-2]
 ---
 # Query planner và hiệu năng truy vấn
 
@@ -19,6 +19,7 @@ Trang này nói về **plan, thống kê và chi phí của index** trong một 
 ## Diễn tiến theo thời gian
 - **2018 · DoorDash:** Query nặng nhất trên staging theo Performance Insights cần instance lớn gấp 1.000 lần; trên Aurora, I/O bất ngờ có thể làm replica tự khởi động lại. `statement_timeout` thấp chặn query xấu trước khi bão hoà CPU/I/O. [[doordash-2018-enforce-timeout]]
 - **2019 · GoCardless:** DB Postgres khoảng 2 TB, bảng `payment_transitions` gần nửa tỉ dòng. Query `WHERE payout_id = … ORDER BY id LIMIT 1` đột ngột chậm vì `n_distinct` của `payout_id` bị ước **25.650 thay vì khoảng 3,5 triệu**; planner tưởng mỗi payout có khoảng 2.600 dòng nên chọn quét primary key "để dừng sớm", thực tế quét khoảng 17,5 triệu dòng. Nguyên nhân gốc: `ANALYZE` lấy mẫu theo page, mà các dòng cùng payout nằm cạnh nhau trên đĩa, nên mẫu bị lệch; phải tăng statistics target của cột lên 5.000 mới ổn định. [[gocardless-2019-postgres-query-planner]]
+- **2020 · LinkedIn:** LIquid: planner tĩnh theo thống kê cấp bảng thua self-join trên dữ liệu skew; planner động thoả ràng buộc rẻ nhất trước, dựa trên kích thước tập đọc được trong 1 L3 miss; tránh tích Descartes giả bằng trả subgraph. [[linkedin-2020-liquid-phan-2]]
 - **2021 · Zerodha:** chỉnh `work_mem` (khoảng 600 MB vì sort/JOIN lớn) và `shared_buffers` dựa trên `EXPLAIN ANALYZE`; theo Zerodha, phần lớn vấn đề của RDBMS là do index và vacuum kém, chưa phải lúc chia shard. [[zerodha-2021-working-with-postgresql]]
 - **2021 · GitHub:** khi tách bảng MySQL ra cụm riêng phải gỡ JOIN; join ở phía app đôi khi lại **nhanh hơn** vì planner của MySQL có lúc chọn plan tệ. [[github-2021-partitioning-mysql]]
 - **2024 · Render:** query join hai bảng (100 nghìn và 90 triệu dòng) theo `data ->> 'serviceId'` trong cột JSON chạy hàng giờ ở staging. Merge join phải đi qua 87% index trước khi gặp dòng join được; bỏ `LIMIT` thì planner đổi sang hash join + quét toàn bảng. Nguyên nhân: thống kê được tính trên cả object JSON, không trên biểu thức. `CREATE STATISTICS` trên biểu thức làm query gốc chạy dưới 1 ms bằng nested loop. [[render-2024-postgres-stats]]

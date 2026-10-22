@@ -2033,6 +2033,34 @@ LABEL[("gitlab", 2019, "gitlab-2020-scale-sidekiq")] = "2019→2020"
 LABEL[("doordash", 2020, "doordash-2022-iguazu-kafka-flink")] = "2020→2022"
 LABEL[("twitter", 2020, "twitter-2022-sparrow")] = "2020→2022"
 
+# Đợt 55 (2026-10-22): 16 bài LinkedIn ngoài sheet để dựng lại LinkedIn (profile, đồ thị, feed); không có công ty mới
+for k, add, story in [
+ ("linkedin", [(2009, "2. Tăng trưởng", "Voldemort (KV kiểu Dynamo, open source 2/2009) cho tính năng nhiều ghi như Who's Viewed My Profile và dữ liệu tính offline; hơn 400 ms → dưới 10 ms.", "linkedin-2009-voldemort-phan-1"),
+               (2005, "2. Tăng trưởng", "Databus (2005; bản production từ 2011, open source 2/2013): CDC theo thứ tự commit, relay + bootstrap snapshot cho infinite lookback; nuôi search index và read replica profile.", "linkedin-2013-databus"),
+               (2013, "3. Quy mô lớn", "Rest.li open source (2/2013): REST+JSON, IDL, batch, R2 trên Netty, D2 discovery + cân bằng tải phía client qua ZooKeeper; chuyển toàn bộ service sang.", "linkedin-2013-restli"),
+               (2014, "3. Quy mô lớn", "Rest.li 2.0 không tương thích ngược: handshake phiên bản qua cấu hình D2, beta kín ramp bằng A/B, khoảng 100 service trong Q4/2014 (bài 3/2015).", "linkedin-2015-restli-2x-nang-cap-giao-thuc"),
+               (2014, "3. Quy mô lớn", "Bài viết của member toả ra feed (Feed-Mixer đọc Activities Index trên Espresso), thông báo cho kết nối mạnh qua Rest.li, email Pulse bằng Hadoop.", "linkedin-2014-network-distribution"),
+               (2012, "3. Quy mô lớn", "Pinot (bắt đầu khoảng 2012): OLAP dạng cột trên Helix, ingest Kafka + Hadoop; Who's Viewed Your Profile vài chục ms, 18 sản phẩm cho member (bài 9/2014).", "linkedin-2014-pinot"),
+               (2015, "3. Quy mô lớn", "Feed ba tầng: các first pass ranker trả top-k, second pass ranker (logistic regression) trong feed mixer, re-ranker đa dạng hoá.", "linkedin-2015-feed-relevance-phan-1"),
+               (2014, "3. Quy mô lớn", "FollowFeed thay Sensei (2014→2016): timeline theo entity trên RocksDB, fan-out-on-read (on-write lớn gấp 62 lần), 720 partition, relevance chạy trên index node, ingest qua Kafka; p99 nhanh 5 lần, capex −50%.", "linkedin-2016-followfeed"),
+               (2017, "3. Quy mô lớn", "Activity Graph: feature lưu chuẩn hoá trong EntityFeatureStore (Bloom filter + Caffeine + RocksDB, cache không khởi động lạnh); PathsToRoots để decorate URN song song.", "linkedin-2017-activity-graph-phan-2"),
+               (2018, "3. Quy mô lớn", "Load test 2/2018 làm FollowFeed sụp: hàng đợi Jetty 5.000 → 500, retry budget toàn cục → theo host, timeout thư viện khớp timeout ứng dụng.", "linkedin-2018-feed-chiu-tai-dinh"),
+               (2019, "3. Quy mô lớn", "Đo feature coverage của FollowFeed: response lấy mẫu 0,1% từ broker dark canary, Spark so với 30 ngày ingest, alert qua ThirdEye.", "linkedin-2019-followfeed-features-auditing"),
+               (2019, "3. Quy mô lớn", "Chọn ứng viên feed: engine Quasar, model deploy như data pack (3 ngày → 30 phút), tracking feature join bằng Samza, một cây XGBoost, đo bằng recall.", "linkedin-2019-feed-cong-dong"),
+               (2016, "3. Quy mô lớn", "LIquid (khoảng 2016→2020): graph DB quan hệ, cạnh là bộ ba chuỗi, graph log một writer + index wait-free; mạng cấp 2 tính lúc đọc vì materialize khuếch đại ghi khoảng 250 lần.", "linkedin-2020-liquid-phan-1"),
+               (2020, "3. Quy mô lớn", "LIquid: index băm (2–3 L3 miss mỗi cạnh), Datalog, query planner động theo kích thước tập, compound edge cho quan hệ n-ngôi.", "linkedin-2020-liquid-phan-2"),
+               (2023, "3. Quy mô lớn", "PYMK chuyển từ GAIA sang LIquid: 120 → 18.000 QPS, hơn 1 s → dưới 50 ms; Economic Graph 270 tỷ cạnh, 2 triệu query/giây.", "linkedin-2023-liquid-ket-noi"),
+               (2014, "4. Điều chỉnh", "Profile: Oracle → Espresso (2014), rồi Couchbase làm tầng cache không fallback (bài 2023): SCN last-writer-wins, tombstone, bootstrap định kỳ; storage node −90%, đỉnh 4,8 triệu profile/giây.", "linkedin-2023-profile-datastore")],
+  "\n\nĐợt 55 lấp phần sản phẩm lõi. Về lưu trữ sớm: Voldemort (2009) cho tính năng nhiều ghi [[linkedin-2009-voldemort-phan-1]], Databus làm CDC nuôi search index và replica [[linkedin-2013-databus]], Pinot cho phân tích hướng member như Who's Viewed Your Profile [[linkedin-2014-pinot]]. Giao thức giữa service là Rest.li với D2 (2013) [[linkedin-2013-restli]], nâng cấp không tương thích bằng handshake qua D2 [[linkedin-2015-restli-2x-nang-cap-giao-thuc]]. Profile đi từ Oracle sang Espresso năm 2014 rồi thêm Couchbase làm tầng cache không fallback khi Espresso chạm trần [[linkedin-2023-profile-datastore]]. Feed là bài toán fan-out: năm 2014 Feed-Mixer đọc Activities Index [[linkedin-2014-network-distribution]], kiến trúc first/second pass ranker [[linkedin-2015-feed-relevance-phan-1]], rồi FollowFeed thay Sensei, chọn fan-out-on-read và chạy relevance ngay trên index node [[linkedin-2016-followfeed]], kèm kho feature chuẩn hoá [[linkedin-2017-activity-graph-phan-2]], một lần sụp ở load test vì hàng đợi và retry [[linkedin-2018-feed-chiu-tai-dinh]], đo coverage feature [[linkedin-2019-followfeed-features-auditing]] và tách model khỏi deploy [[linkedin-2019-feed-cong-dong]]. Đồ thị kết nối đi từ graph service chỉ lưu `(source, dest, score)` tới LIquid, graph DB quan hệ dùng Datalog [[linkedin-2020-liquid-phan-1]] [[linkedin-2020-liquid-phan-2]], đủ nhanh để PYMK chuyển từ tính offline sang online [[linkedin-2023-liquid-ket-noi]]."),
+]:
+    name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
+LABEL[("linkedin", 2005, "linkedin-2013-databus")] = "2005→2013"
+LABEL[("linkedin", 2014, "linkedin-2015-restli-2x-nang-cap-giao-thuc")] = "2014→2015"
+LABEL[("linkedin", 2012, "linkedin-2014-pinot")] = "2012→2014"
+LABEL[("linkedin", 2014, "linkedin-2016-followfeed")] = "2014→2016"
+LABEL[("linkedin", 2016, "linkedin-2020-liquid-phan-1")] = "2016→2020"
+LABEL[("linkedin", 2014, "linkedin-2023-profile-datastore")] = "2014→2023"
+
 for slug, (name, story, rows) in C.items():
     p = W / "companies" / f"{slug}.md"
     srcs = sorted({r[3] for r in rows}); assert all(s in src for s in srcs), slug

@@ -3989,6 +3989,82 @@
   "doordash-2018-enforce-timeout": [
    "load-shedding-va-backpressure",
    "query-planner-va-hieu-nang-truy-van"
+  ],
+  "linkedin-2019-followfeed-features-auditing": [
+   "nen-tang-ml",
+   "pipeline-du-lieu-va-analytics",
+   "observability-va-monitoring"
+  ],
+  "linkedin-2014-network-distribution": [
+   "realtime-va-fan-out",
+   "event-driven-va-message-queue"
+  ],
+  "linkedin-2018-feed-chiu-tai-dinh": [
+   "load-shedding-va-backpressure",
+   "load-test-va-capacity",
+   "su-co-va-postmortem"
+  ],
+  "linkedin-2019-feed-cong-dong": [
+   "nen-tang-ml",
+   "thu-nghiem-ab-va-experimentation",
+   "deploy-va-release-an-toan"
+  ],
+  "linkedin-2020-liquid-phan-2": [
+   "chon-database-theo-workload",
+   "query-planner-va-hieu-nang-truy-van"
+  ],
+  "linkedin-2017-activity-graph-phan-2": [
+   "cache-va-invalidation",
+   "realtime-va-fan-out",
+   "batching-va-round-trip"
+  ],
+  "linkedin-2014-pinot": [
+   "chon-database-theo-workload",
+   "pipeline-du-lieu-va-analytics",
+   "stream-processing"
+  ],
+  "linkedin-2023-profile-datastore": [
+   "cache-va-invalidation",
+   "scale-doc-truoc",
+   "chi-phi-ha-tang"
+  ],
+  "linkedin-2013-restli": [
+   "nen-tang-noi-bo-cho-service",
+   "monolith-va-microservices"
+  ],
+  "linkedin-2020-liquid-phan-1": [
+   "chon-database-theo-workload",
+   "realtime-va-fan-out"
+  ],
+  "linkedin-2009-voldemort-phan-1": [
+   "chon-database-theo-workload",
+   "sharding-va-tach-database"
+  ],
+  "linkedin-2013-databus": [
+   "event-driven-va-message-queue",
+   "pipeline-du-lieu-va-analytics",
+   "cache-va-invalidation"
+  ],
+  "linkedin-2015-restli-2x-nang-cap-giao-thuc": [
+   "migration-khong-downtime",
+   "nen-tang-noi-bo-cho-service",
+   "quan-ly-fleet-va-migrate-code"
+  ],
+  "linkedin-2015-feed-relevance-phan-1": [
+   "nen-tang-ml",
+   "realtime-va-fan-out"
+  ],
+  "linkedin-2023-liquid-ket-noi": [
+   "chon-database-theo-workload",
+   "nen-tang-ml",
+   "realtime-va-fan-out"
+  ],
+  "linkedin-2016-followfeed": [
+   "realtime-va-fan-out",
+   "sharding-va-tach-database",
+   "cache-va-invalidation",
+   "nen-tang-ml",
+   "chi-phi-ha-tang"
   ]
  },
  "url_slug": {
@@ -4885,7 +4961,23 @@
   "https://medium.com/@Pinterest_Engineering/learn-to-stop-using-shiny-new-things-and-love-mysql-3e1613c2ce14": "pinterest-2015-yeu-mysql",
   "https://www.etsy.com/codeascraft/how-etsy-caches": "etsy-2017-consistent-hashing-cache-smearing",
   "https://www.etsy.com/codeascraft/scaling-etsy-payments-with-vitess-part-1--the-data-model": "etsy-2023-payments-vitess-phan-1",
-  "https://www.etsy.com/codeascraft/scaling-etsy-payments-with-vitess-part-2--the-seamless-migration": "etsy-2023-payments-vitess-phan-2"
+  "https://www.etsy.com/codeascraft/scaling-etsy-payments-with-vitess-part-2--the-seamless-migration": "etsy-2023-payments-vitess-phan-2",
+  "https://engineering.linkedin.com/blog/2016/03/followfeed--linkedin-s-feed-made-faster-and-smarter": "linkedin-2016-followfeed",
+  "https://engineering.linkedin.com/blog/2018/05/making-linkedin-s-organic-feed-handle-peak-traffic": "linkedin-2018-feed-chiu-tai-dinh",
+  "https://engineering.linkedin.com/blog/2019/followfeed-features-auditing": "linkedin-2019-followfeed-features-auditing",
+  "https://engineering.linkedin.com/blog/2019/06/community-focused-feed-optimization": "linkedin-2019-feed-cong-dong",
+  "https://engineering.linkedin.com/blog/2017/07/building-the-activity-graph--part-2": "linkedin-2017-activity-graph-phan-2",
+  "https://engineering.linkedin.com/blog/2015/11/making-your-feed-more-relevant--part-i": "linkedin-2015-feed-relevance-phan-1",
+  "https://engineering.linkedin.com/blog/2020/liquid-the-soul-of-a-new-graph-database-part-1": "linkedin-2020-liquid-phan-1",
+  "https://engineering.linkedin.com/blog/2020/liquid--the-soul-of-a-new-graph-database--part-2": "linkedin-2020-liquid-phan-2",
+  "https://engineering.linkedin.com/blog/2023/how-liquid-connects-everything-so-our-members-can-do-anything": "linkedin-2023-liquid-ket-noi",
+  "https://engineering.linkedin.com/architecture/restli-restful-service-architecture-scale": "linkedin-2013-restli",
+  "https://engineering.linkedin.com/restli/restli-2x-and-protocol-upgrade-story": "linkedin-2015-restli-2x-nang-cap-giao-thuc",
+  "https://engineering.linkedin.com/blog/2023/upscaling-profile-datastore-while-reducing-costs": "linkedin-2023-profile-datastore",
+  "https://engineering.linkedin.com/data-replication/open-sourcing-databus-linkedins-low-latency-change-data-capture-system": "linkedin-2013-databus",
+  "https://engineering.linkedin.com/analytics/real-time-analytics-massive-scale-pinot": "linkedin-2014-pinot",
+  "https://blog.linkedin.com/2009/03/20/project-voldemort-scaling-simple-storage-at-linkedin": "linkedin-2009-voldemort-phan-1",
+  "https://engineering.linkedin.com/publishing-platform/maximizing-our-publishing-platform-reach-network-distribution": "linkedin-2014-network-distribution"
  },
  "skipped": {
   "https://engineering.zalando.com/posts/2016/07/scaling-our-tech-organization-and-architecture.html": "chỉ là link video talk, không có nội dung",

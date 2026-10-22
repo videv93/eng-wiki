@@ -12,15 +12,15 @@ Atlassian lên AWS năm 2016. Tenant Context Service (ánh xạ tenant → vị 
 ## Timeline
 Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 
-| Năm | Giai đoạn | Thay đổi | Nguồn |
-|---|---|---|---|
-| 2016 | 3. Quy mô lớn | "All in" trên AWS; viết lại nhiều service cho stateless. | [[atlassian-2019-multi-region-latency-thap]] |
-| 2019 | 3. Quy mô lớn | TCS: CQRS + DynamoDB, cache trên node + SNS, Caffeine, sidecar client gọi song song nhiều region; p99 ~0,7ms. | [[atlassian-2019-multi-region-latency-thap]] |
-| 2019 | 3. Quy mô lớn | Jira realtime: JiRT đọc StreamHub, đẩy qua FPS; event chỉ mang ID, client tự refetch có kiểm quyền. | [[atlassian-2019-jira-event-driven]] |
-| 2020 | 3. Quy mô lớn | Test infrastructure as code cho hơn 22 cụm Kubernetes: dựng cụm thật mỗi commit, phá bỏ bằng aws-nuke. | [[atlassian-2020-test-infrastructure-as-code]] |
+| Năm  | Giai đoạn     | Thay đổi                                                                                                                            | Nguồn                                           |
+| ---- | ------------- | ----------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------- |
+| 2016 | 3. Quy mô lớn | "All in" trên AWS; viết lại nhiều service cho stateless.                                                                            | [[atlassian-2019-multi-region-latency-thap]]    |
+| 2019 | 3. Quy mô lớn | TCS: CQRS + DynamoDB, cache trên node + SNS, Caffeine, sidecar client gọi song song nhiều region; p99 ~0,7ms.                       | [[atlassian-2019-multi-region-latency-thap]]    |
+| 2019 | 3. Quy mô lớn | Jira realtime: JiRT đọc StreamHub, đẩy qua FPS; event chỉ mang ID, client tự refetch có kiểm quyền.                                 | [[atlassian-2019-jira-event-driven]]            |
+| 2020 | 3. Quy mô lớn | Test infrastructure as code cho hơn 22 cụm Kubernetes: dựng cụm thật mỗi commit, phá bỏ bằng aws-nuke.                              | [[atlassian-2020-test-infrastructure-as-code]]  |
 | 2026 | 3. Quy mô lớn | StreamHub từ Kinesis sang Kafka (MSK) với Tiered Storage; 150 tỷ event/ngày; quota, quarantine, failover cluster, companion region. | [[atlassian-2026-streamhub-kinesis-sang-kafka]] |
-| 2026 | 3. Quy mô lớn | Events rail giao webhook: hơn 10 tỷ event/tháng, matching và delivery tách bằng queue, công bằng bốn lớp. | [[atlassian-2026-events-rail-webhook]] |
-| 2026 | 3. Quy mô lớn | AOSC: resharding và đổi mapping OpenSearch online (backfill + changes snapshot + alias), hơn 300 cụm, 1,7 PB. | [[atlassian-2026-opensearch-aosc]] |
+| 2026 | 3. Quy mô lớn | Events rail giao webhook: hơn 10 tỷ event/tháng, matching và delivery tách bằng queue, công bằng bốn lớp.                           | [[atlassian-2026-events-rail-webhook]]          |
+| 2026 | 3. Quy mô lớn | AOSC: resharding và đổi mapping OpenSearch online (backfill + changes snapshot + alias), hơn 300 cụm, 1,7 PB.                       | [[atlassian-2026-opensearch-aosc]]              |
 
 ## Concept liên quan
 - [[cache-va-invalidation]]

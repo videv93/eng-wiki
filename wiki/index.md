@@ -115,7 +115,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - [[jepsen]]: Jepsen (2013–2025, 7 nguồn)
 - [[kubernetes]]: Kubernetes (2018–2026, 6 nguồn)
 - [[line]]: LINE (LY Corp) (2026–2026, 2 nguồn)
-- [[linkedin]]: LinkedIn (2013–2022, 38 nguồn)
+- [[linkedin]]: LinkedIn (2009–2023, 54 nguồn)
 - [[lmax]]: LMAX (2011–2011, 1 nguồn)
 - [[loveholidays]]: Loveholidays (2021–2021, 3 nguồn)
 - [[lyft]]: Lyft (2018–2021, 4 nguồn)
@@ -199,6 +199,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2006 · [[google-2006-chubby]]: The Chubby lock service for loosely-coupled distributed systems
 - 2007 · [[plentyoffish-2007-highscalability-kien-truc]]: PlentyOfFish Architecture
 - 2007 · [[youtube-2007-highscalability-kien-truc]]: YouTube Architecture
+- 2009 · [[linkedin-2009-voldemort-phan-1]]: Project Voldemort: Scaling Simple Storage at LinkedIn
 - 2009 · [[stackoverflow-2009-architecture]]: Stack Overflow Architecture (2009)
 - 2010 · [[twitter-2010-snowflake]]: Announcing Snowflake
 - 2011 · [[airbnb-2011-aws-outage]]: When The Cloud Gets Dark — How Amazon's Outage Affected Airbnb
@@ -216,6 +217,8 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2013 · [[instagram-2013-postgres-5-meo]]: Handling Growth with Postgres: 5 Tips From Instagram
 - 2013 · [[jepsen-2013-cassandra-2-0]]: Call me maybe: Cassandra
 - 2013 · [[jepsen-2013-kafka-0-8]]: Call me maybe: Kafka
+- 2013 · [[linkedin-2013-databus]]: Open sourcing Databus: LinkedIn's low latency change data capture system
+- 2013 · [[linkedin-2013-restli]]: Rest.li: RESTful Service Architecture at Scale
 - 2013 · [[linkedin-2013-the-log]]: The Log: What every software engineer should know about real-time data's unifying abstraction
 - 2013 · [[meta-2013-graph-search]]: Under the Hood: Building out the infrastructure for Graph Search
 - 2013 · [[netflix-2013-active-active-multi-region]]: Active-Active for Multi-Regional Resiliency
@@ -231,6 +234,8 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2014 · [[janestreet-2014-never-break-the-build]]: Making "never break the build" scale
 - 2014 · [[linkedin-2014-galene]]: Did you mean "Galene"?
 - 2014 · [[linkedin-2014-gc-optimization]]: Garbage Collection Optimization for High-Throughput and Low-Latency Java Applications
+- 2014 · [[linkedin-2014-network-distribution]]: Maximizing Our Publishing Platform Reach with Network Distribution
+- 2014 · [[linkedin-2014-pinot]]: Real-time Analytics at Massive Scale with Pinot
 - 2014 · [[linkedin-2014-questioning-lambda]]: Questioning the Lambda Architecture
 - 2014 · [[meta-2014-mysql-gtid]]: Lessons from Deploying MySQL GTID at Scale
 - 2014 · [[netflix-2014-presto-tren-aws]]: Using Presto in our Big Data Platform on AWS
@@ -253,8 +258,10 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2015 · [[janestreet-2015-lower-latency-gc]]: Building a lower-latency GC
 - 2015 · [[linkedin-2015-brief-history-scaling]]: A Brief History of Scaling LinkedIn
 - 2015 · [[linkedin-2015-espresso]]: Introducing Espresso - LinkedIn's hot new distributed document store
+- 2015 · [[linkedin-2015-feed-relevance-phan-1]]: Making Your Feed More Relevant – Part I
 - 2015 · [[linkedin-2015-kafka-at-scale]]: Running Kafka At Scale
 - 2015 · [[linkedin-2015-real-time-distributed-tracing]]: Real-time Distributed Tracing for Website Performance and Efficiency Optimizations
+- 2015 · [[linkedin-2015-restli-2x-nang-cap-giao-thuc]]: Rest.li 2.x and a Protocol Upgrade Story
 - 2015 · [[medium-2015-hotspot-dynamodb]]: How Medium Detects Hotspots in DynamoDB using ElasticSearch, Logstash and Kibana
 - 2015 · [[pinterest-2015-sharding-mysql]]: Sharding Pinterest: How we scaled our MySQL fleet
 - 2015 · [[pinterest-2015-yeu-mysql]]: Learn to stop using shiny new things and love MySQL
@@ -277,6 +284,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2016 · [[dropbox-2016-magic-pocket]]: Scaling to exabytes and beyond (Magic Pocket)
 - 2016 · [[expedia-2016-aws-data-pipeline]]: AWS Lessons Learned for Data Processing Pipelines
 - 2016 · [[grab-2016-rails-sang-go]]: This Rocket Ain't Stopping - Achieving Zero Downtime for Rails to Golang API Migration
+- 2016 · [[linkedin-2016-followfeed]]: FollowFeed: LinkedIn's Feed Made Faster and Smarter
 - 2016 · [[medium-2016-dynamodb-spark]]: Medium’s DynamoDB Data Source for Apache Spark
 - 2016 · [[medium-2016-tech-stack]]: The Stack That Helped Medium Drive 2.6 Millennia of Reading Time
 - 2016 · [[netflix-2016-billing-migration-phan-1]]: Netflix Billing Migration to AWS
@@ -316,6 +324,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2017 · [[gocardless-2017-incident-postgres]]: Incident review: API and Dashboard outage on 10 October 2017
 - 2017 · [[grab-2017-aws]]: Driving Southeast Asia Forward with AWS
 - 2017 · [[instagram-2017-tat-python-gc]]: Dismissing Python Garbage Collection at Instagram
+- 2017 · [[linkedin-2017-activity-graph-phan-2]]: Building the Activity Graph, Part 2
 - 2017 · [[linkedin-2017-couchbase-ecosystem]]: Couchbase Ecosystem at LinkedIn
 - 2017 · [[linkedin-2017-iris-oncall]]: Open Sourcing Iris and Oncall
 - 2017 · [[linkedin-2017-multi-cluster-monolith]]: Improving Resiliency and Stability of a Large-scale Monolithic API Service
@@ -358,6 +367,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2018 · [[kubernetes-2018-ipvs-load-balancing]]: IPVS-Based In-Cluster Load Balancing Deep Dive
 - 2018 · [[linkedin-2018-concourse-notifications]]: Concourse: Generating Personalized Content Notifications in Near-Real-Time
 - 2018 · [[linkedin-2018-dynamometer-hdfs]]: Dynamometer: Scale Testing HDFS on Minimal Hardware with Maximum Fidelity
+- 2018 · [[linkedin-2018-feed-chiu-tai-dinh]]: Making LinkedIn's Organic Feed Handle Peak Traffic
 - 2018 · [[linkedin-2018-linkedout-failure-injection]]: LinkedOut: A Request-Level Failure Injection Framework
 - 2018 · [[linkedin-2018-project-star-on-call]]: Project STAR*: Streamlining Our On-Call Process
 - 2018 · [[linkedin-2018-realtime-presence]]: Now You See Me, Now You Don't: LinkedIn's Real-Time Presence Platform
@@ -431,6 +441,8 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2019 · [[linkedin-2019-brooklin]]: Open sourcing Brooklin: Near real-time data streaming at scale
 - 2019 · [[linkedin-2019-data-pipeline-monitoring]]: An inside look at LinkedIn's data pipeline monitoring system
 - 2019 · [[linkedin-2019-datahub]]: DataHub: A generalized metadata search & discovery tool
+- 2019 · [[linkedin-2019-feed-cong-dong]]: Community-focused Feed optimization
+- 2019 · [[linkedin-2019-followfeed-features-auditing]]: Auditing content features in FollowFeed
 - 2019 · [[linkedin-2019-nuage]]: Solving manageability challenges at scale with Nuage
 - 2019 · [[linkedin-2019-thirdeye-smart-alerts]]: Smart alerts in ThirdEye, LinkedIn's real-time monitoring platform
 - 2019 · [[lyft-2019-amundsen]]: Amundsen — Lyft's data discovery & metadata engine
@@ -508,6 +520,8 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2020 · [[linkedin-2020-dark-canaries]]: Production testing with dark canaries
 - 2020 · [[linkedin-2020-experimentation-engine-20x]]: Making the LinkedIn experimentation engine 20x faster
 - 2020 · [[linkedin-2020-linux-filesystem-regressions]]: Fixing Linux filesystem performance regressions
+- 2020 · [[linkedin-2020-liquid-phan-1]]: LIquid: The soul of a new graph database, Part 1
+- 2020 · [[linkedin-2020-liquid-phan-2]]: LIquid: The soul of a new graph database, Part 2
 - 2020 · [[linkedin-2020-merging-code-ci]]: How LinkedIn handles merging code in high-velocity repositories
 - 2020 · [[linkedin-2020-metadata-architectures]]: DataHub: Popular metadata architectures explained
 - 2020 · [[linkedin-2020-t-rex-experimentation]]: Our Evolution Towards T-REX: The Prehistory of Experimentation Infrastructure at LinkedIn
@@ -734,6 +748,8 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2023 · [[instacart-2023-item-availability-ml]]: How Instacart Modernized the Prediction of Real Time Availability for Hundreds of Millions of Items While Saving Costs
 - 2023 · [[janestreet-2023-python-xar]]: Building reproducible Python environments with XARs
 - 2023 · [[jepsen-2023-mysql-8-0-34]]: Jepsen: MySQL 8.0.34
+- 2023 · [[linkedin-2023-liquid-ket-noi]]: How LIquid Connects Everything So Our Members Can Do Anything
+- 2023 · [[linkedin-2023-profile-datastore]]: Upscaling LinkedIn's Profile Datastore While Reducing Costs
 - 2023 · [[miro-2023-contract-testing-tu-openapi]]: How the Miro Developer Platform leverages contract testing
 - 2023 · [[monzo-2023-giam-tai-khi-spike]]: Protecting our platform from spikes in usage by reducing load from the Monzo app
 - 2023 · [[netflix-2023-gop-model-recommendation]]: Lessons Learnt From Consolidating ML Models in a Large Scale Recommendation System

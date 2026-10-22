@@ -1,7 +1,7 @@
 ---
 type: concept
 name: Stream processing
-sources: [linkedin-2014-questioning-lambda, linkedin-2015-real-time-distributed-tracing, yahoo-2015-streaming-benchmark, zillow-2016-streaming-data, walmart-2018-item-availability-analytics, dream11-2019-realtime-analytics-alerting, pinterest-2021-ads-streaming-ha, netflix-2022-data-mesh-platform, onehouse-2024-ha-tang-du-lieu-uber, grab-2024-migrate-streaming, stripe-2025-realtime-analytics-billing, doximity-2026-batch-sang-near-real-time, zalando-2026-chuyen-sang-flink, uber-2026-feature-consistency-ml, alibaba-2026-kafka-sang-iceberg, linkedin-2013-the-log, linkedin-2017-venice-helix, linkedin-2018-concourse-notifications, linkedin-2018-samza-aeon, linkedin-2022-near-realtime-features, zillow-2025-user-memory, doordash-2022-iguazu-kafka-flink, twitter-2022-sparrow]
+sources: [linkedin-2014-questioning-lambda, linkedin-2015-real-time-distributed-tracing, yahoo-2015-streaming-benchmark, zillow-2016-streaming-data, walmart-2018-item-availability-analytics, dream11-2019-realtime-analytics-alerting, pinterest-2021-ads-streaming-ha, netflix-2022-data-mesh-platform, onehouse-2024-ha-tang-du-lieu-uber, grab-2024-migrate-streaming, stripe-2025-realtime-analytics-billing, doximity-2026-batch-sang-near-real-time, zalando-2026-chuyen-sang-flink, uber-2026-feature-consistency-ml, alibaba-2026-kafka-sang-iceberg, linkedin-2013-the-log, linkedin-2017-venice-helix, linkedin-2018-concourse-notifications, linkedin-2018-samza-aeon, linkedin-2022-near-realtime-features, zillow-2025-user-memory, doordash-2022-iguazu-kafka-flink, twitter-2022-sparrow, linkedin-2014-pinot]
 ---
 # Stream processing
 
@@ -16,6 +16,7 @@ Khi batch hằng ngày hay hằng giờ không còn đủ tươi (chi tiêu qu�
 Trang này nói về **tầng tính toán** (Storm, Samza, Flink, Spark Streaming, Kafka Streams, KSQL). Tầng vận chuyển (broker, consumer, thứ tự, DLQ) ở [[event-driven-va-message-queue]]; chọn batch hay stream trong bức tranh pipeline dữ liệu chung, CDC, lake và điều phối ở [[pipeline-du-lieu-va-analytics]].
 
 ## Diễn tiến theo thời gian
+- **2012→2014 · LinkedIn:** Pinot nhận stream Kafka để phân tích hướng member gần realtime, Hadoop để đối soát. [[linkedin-2014-pinot]]
 - **2013 · LinkedIn (Jay Kreps):** job batch hằng ngày chỉ là tính toán liên tục với cửa sổ một ngày; khi dữ liệu có sẵn dạng log nhiều subscriber, stream (Samza, Storm) trở nên tự nhiên. State là bảng dẫn xuất từ changelog; log compaction giữ bản mới nhất mỗi key. [[linkedin-2013-the-log]]
 - **2014 · LinkedIn (Jay Kreps, O'Reilly):** lambda (Hadoop + Storm, logic viết hai lần) theo Kreps là gánh nặng không sửa được; LinkedIn từng thử một API chạy "trong suốt" trên cả hai và thấy đó là trừu tượng rò rỉ nhất. Đề xuất **kappa**: một hệ stream (Samza), giữ log đủ lâu trong Kafka (LinkedIn giữ hơn 1 PB online), xử lý lại bằng cách chạy bản thứ hai của job từ đầu log ra **bảng output mới** rồi chuyển đọc. [[linkedin-2014-questioning-lambda]]
 - **2015 · LinkedIn:** Samza gom các trace cùng một request gốc thành một event trên Kafka; inCapacity dựng call graph theo thời gian thực từ đó, gộp mỗi 15 phút, tự lần nguyên nhân gốc theo self-latency. Stream processing làm nền cho tracing và capacity, không chỉ analytics. [[linkedin-2015-real-time-distributed-tracing]]
