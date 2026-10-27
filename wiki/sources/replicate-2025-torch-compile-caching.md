@@ -19,9 +19,8 @@ fulltext: true
 > Replicate là nền tảng chạy model qua API; số đo và nhận định về sản phẩm là "theo Replicate" (họ tự đo).
 
 ## Thay đổi chính
-- Model dùng `torch.compile` phải biên dịch lại mỗi lần container khởi động, dù bản biên dịch nhanh hơn hơn 30% (đo trên Kontext dev).
-- Replicate **cache artifact biên dịch** qua vòng đời container: khởi động thì tìm cache; thấy thì Torch dùng lại; tắt êm thì cập nhật. Khoá là version model, lưu gần node GPU, giống cache của CI/CD.
-- Cold boot giảm 2–3 lần: flux-kontext-dev khoảng 120 giây còn 60; flux-schnell 150 còn 70; flux.1-dev-lora 400 còn 150.
+- `torch.compile` phải biên dịch lại mỗi lần container khởi động. Replicate **cache artifact biên dịch** theo version model, lưu gần node GPU.
+- Theo Replicate, cold boot giảm 2–3 lần (flux-kontext-dev khoảng 120 giây còn 60).
 
 ## Bài học cho SWE
 - Chi phí khởi động lặp lại ở mọi container thì cache theo version đầu vào.

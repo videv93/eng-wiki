@@ -2096,7 +2096,7 @@ C.update({
  (2024, "3. Quy mô lớn", "FLUX nhanh: fp8 + torch.compile + cuDNN attention + API đồng bộ; schnell 0,29 giây, dev 3,03 giây; go_fast tắt được, mã mở (bài 10/2024).", "replicate-2024-flux-nhanh-va-mo-nguon"),
  (2024, "4. Điều chỉnh", "A40 bị bỏ, chuyển sang L40S nhanh hơn khoảng 40%; giá theo công việc, đổi lịch hai đợt và giảm instance tối thiểu (bài 11/2024).", "replicate-2024-doi-gpu-a40-sang-l40s"),
  (2024, "3. Quy mô lớn", "Fine-tune FLUX nhanh bằng model gốc: lượng tử hoá LoRA fp8 rồi gộp vào nền, định tuyến tới instance đã nạp (bài 11/2024).", "replicate-2024-flux-fine-tune-nhanh"),
- (2025, "4. Điều chỉnh", "Cache artifact torch.compile theo version model qua vòng đời container; cold boot nhanh hơn 2–3 lần (bài 9/2025).", "replicate-2025-torch-compile-caching"),
+ (2025, "4. Điều chỉnh", "Cache artifact torch.compile theo version model, lưu gần node GPU; theo Replicate cold boot nhanh hơn 2–3 lần (thông báo ngắn, bài 9/2025).", "replicate-2025-torch-compile-caching"),
  (2025, "4. Điều chỉnh", "TaylorSeer: cache đạo hàm đặc trưng, ước lượng bước bỏ qua, giảm khoảng 30 bước xuống 10–15 lần gọi model (bài 7/2025).", "replicate-2025-flux-kontext-taylorseer"),
  (2025, "3. Quy mô lớn", "MCP remote trên Cloudflare Workers: token lưu trong KV sau OAuth, lọc phản hồi API bằng jq do model tự sinh (bài 8/2025).", "replicate-2025-remote-mcp-server"),
 ]),

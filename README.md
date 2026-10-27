@@ -2,7 +2,7 @@
 
 Hệ thống của các công ty công nghệ **tiến hoá từ đơn giản đến phức tạp** như thế nào, kể lại theo trục thời gian từ engineering blog của chính họ.
 
-**948 bài nguồn · 142 công ty · 46 concept · 1999–2026.** Tất cả bằng tiếng Việt, giữ nguyên thuật ngữ kỹ thuật tiếng Anh. Mỗi nhận định đều dẫn về bài gốc.
+**961 bài nguồn · 143 công ty · 46 concept · 1999–2026.** Tất cả bằng tiếng Việt, giữ nguyên thuật ngữ kỹ thuật tiếng Anh. Mỗi nhận định đều dẫn về bài gốc.
 
 ## Bắt đầu trong 5 phút
 
@@ -28,32 +28,32 @@ Số trong ngoặc là số bài nguồn được dẫn trong trang.
 **Giai đoạn 1–2: một database không còn đủ**
 - [Sinh ID phân tán](wiki/concepts/sinh-id-phan-tan.md) (11)
 - [Scale dọc trước khi scale ngang](wiki/concepts/scale-doc-truoc.md) (34)
-- [Cache và invalidation](wiki/concepts/cache-va-invalidation.md) (71)
+- [Cache và invalidation](wiki/concepts/cache-va-invalidation.md) (72)
 - [Sharding và tách database](wiki/concepts/sharding-va-tach-database.md) (61)
 - [Chọn database theo workload](wiki/concepts/chon-database-theo-workload.md) (79)
 - [Hot partition và thundering herd](wiki/concepts/hot-partition-va-thundering-herd.md) (84)
 
 **Giai đoạn 3: nhiều service, nhiều team, nhiều vùng**
-- Kiến trúc và tổ chức: [Monolith và microservices](wiki/concepts/monolith-va-microservices.md) (62) · [Nền tảng nội bộ cho service](wiki/concepts/nen-tang-noi-bo-cho-service.md) (127) · [Đổi ngôn ngữ và runtime](wiki/concepts/doi-ngon-ngu-va-runtime.md) (57) · [Chi phí hạ tầng, build vs buy](wiki/concepts/chi-phi-ha-tang.md) (98)
-- Dữ liệu giữa các service: [Event-driven và message queue](wiki/concepts/event-driven-va-message-queue.md) (96) · [Giao dịch phân tán](wiki/concepts/giao-dich-phan-tan.md) (31) · [Realtime và fan-out](wiki/concepts/realtime-va-fan-out.md) (46) · [Migration không downtime](wiki/concepts/migration-khong-downtime.md) (126)
-- Độ tin cậy và vận hành: [Failover và replica](wiki/concepts/failover-va-replica.md) (62) · [Độ tin cậy và multi-region](wiki/concepts/do-tin-cay-va-multi-region.md) (79) · [Load shedding và backpressure](wiki/concepts/load-shedding-va-backpressure.md) (59) · [Deploy và release an toàn](wiki/concepts/deploy-va-release-an-toan.md) (82) · [Tự động hoá vận hành](wiki/concepts/tu-dong-hoa-van-hanh.md) (72) · [Sự cố và postmortem](wiki/concepts/su-co-va-postmortem.md) (76)
+- Kiến trúc và tổ chức: [Monolith và microservices](wiki/concepts/monolith-va-microservices.md) (62) · [Nền tảng nội bộ cho service](wiki/concepts/nen-tang-noi-bo-cho-service.md) (127) · [Đổi ngôn ngữ và runtime](wiki/concepts/doi-ngon-ngu-va-runtime.md) (57) · [Chi phí hạ tầng, build vs buy](wiki/concepts/chi-phi-ha-tang.md) (100)
+- Dữ liệu giữa các service: [Event-driven và message queue](wiki/concepts/event-driven-va-message-queue.md) (96) · [Giao dịch phân tán](wiki/concepts/giao-dich-phan-tan.md) (31) · [Realtime và fan-out](wiki/concepts/realtime-va-fan-out.md) (47) · [Migration không downtime](wiki/concepts/migration-khong-downtime.md) (127)
+- Độ tin cậy và vận hành: [Failover và replica](wiki/concepts/failover-va-replica.md) (62) · [Độ tin cậy và multi-region](wiki/concepts/do-tin-cay-va-multi-region.md) (79) · [Load shedding và backpressure](wiki/concepts/load-shedding-va-backpressure.md) (59) · [Deploy và release an toàn](wiki/concepts/deploy-va-release-an-toan.md) (82) · [Tự động hoá vận hành](wiki/concepts/tu-dong-hoa-van-hanh.md) (72) · [Sự cố và postmortem](wiki/concepts/su-co-va-postmortem.md) (77)
 
 **Concept bổ sung (thêm từ đợt 41 trở đi, 26 concept, xếp theo tên):**
-- [Batching và khấu hao round-trip](wiki/concepts/batching-va-round-trip.md) (31)
-- [Bảo mật hạ tầng và quản lý secret](wiki/concepts/bao-mat-ha-tang-va-secret.md) (37)
+- [Batching và khấu hao round-trip](wiki/concepts/batching-va-round-trip.md) (32)
+- [Bảo mật hạ tầng và quản lý secret](wiki/concepts/bao-mat-ha-tang-va-secret.md) (39)
 - [CI và build ở quy mô lớn](wiki/concepts/ci-va-build-quy-mo-lon.md) (55)
-- [Coding agent trong engineering (migrate, viết lại, chạy song song, quyền hạn)](wiki/concepts/coding-agent-trong-engineering.md) (22)
+- [Coding agent trong engineering (migrate, viết lại, chạy song song, quyền hạn)](wiki/concepts/coding-agent-trong-engineering.md) (23)
 - [Hạ tầng nghiên cứu định lượng (dữ liệu thị trường, feature, backtest)](wiki/concepts/nghien-cuu-dinh-luong-va-backtest.md) (19)
-- [Hạ tầng phục vụ LLM inference](wiki/concepts/ha-tang-llm-inference.md) (9)
+- [Hạ tầng phục vụ LLM inference](wiki/concepts/ha-tang-llm-inference.md) (13)
 - [Hạ tầng tìm kiếm](wiki/concepts/ha-tang-tim-kiem.md) (33)
 - [Hệ thống độ trễ thấp (low latency)](wiki/concepts/he-thong-do-tre-thap.md) (12)
 - [Kiến trúc frontend](wiki/concepts/kien-truc-frontend.md) (50)
 - [Kiểm thử độ tin cậy (chaos, fault injection, mô phỏng tất định)](wiki/concepts/kiem-thu-do-tin-cay.md) (43)
-- [Load test và kiểm chứng capacity](wiki/concepts/load-test-va-capacity.md) (23)
-- [Multi-tenancy và cô lập tenant](wiki/concepts/multi-tenancy-va-co-lap-tenant.md) (40)
+- [Load test và kiểm chứng capacity](wiki/concepts/load-test-va-capacity.md) (24)
+- [Multi-tenancy và cô lập tenant](wiki/concepts/multi-tenancy-va-co-lap-tenant.md) (43)
 - [Mã hoá đầu cuối và hệ thống mà server không được đọc](wiki/concepts/ma-hoa-dau-cuoi-va-quyen-rieng-tu.md) (17)
 - [Mô hình tổ chức SRE](wiki/concepts/mo-hinh-to-chuc-sre.md) (6)
-- [Nền tảng ML (feature, training, serving, giám sát model)](wiki/concepts/nen-tang-ml.md) (39)
+- [Nền tảng ML (feature, training, serving, giám sát model)](wiki/concepts/nen-tang-ml.md) (45)
 - [Observability và monitoring](wiki/concepts/observability-va-monitoring.md) (76)
 - [Pipeline dữ liệu và analytics](wiki/concepts/pipeline-du-lieu-va-analytics.md) (81)
 - [Query planner và hiệu năng truy vấn](wiki/concepts/query-planner-va-hieu-nang-truy-van.md) (15)
@@ -63,7 +63,7 @@ Số trong ngoặc là số bài nguồn được dẫn trong trang.
 - [Tracing phân tán và log theo request](wiki/concepts/tracing-phan-tan.md) (12)
 - [Tách compute khỏi storage](wiki/concepts/tach-compute-va-storage.md) (30)
 - [Vector search và index ANN](wiki/concepts/vector-search-va-index-ann.md) (10)
-- [Xác thực và phân quyền (authn/authz)](wiki/concepts/xac-thuc-va-phan-quyen.md) (37)
+- [Xác thực và phân quyền (authn/authz)](wiki/concepts/xac-thuc-va-phan-quyen.md) (38)
 - [Xử lý sự cố và on-call](wiki/concepts/xu-ly-su-co-va-on-call.md) (33)
 
 **Giai đoạn 4: điều chỉnh.** Không có concept riêng; xem cuối [overview.md](wiki/overview.md): Segment gom microservice về một, Uber gom 2.200 service thành 70 domain, Discord bỏ Cassandra, Twitter và Etsy thay sharding tự xây bằng Vitess.

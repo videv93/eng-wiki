@@ -22,12 +22,11 @@ fulltext: true
 - Andreas Jansson (Replicate) làm AutoCog: dùng GPT-4 viết `cog.yaml` và `predict.py` để đóng gói repo ML, theo kiểu Auto-GPT.
 
 ## Thay đổi chính
-- **Vòng lặp:** xếp file của repo theo độ liên quan; đưa vào GPT-4 bao nhiêu file vừa cửa sổ ngữ cảnh; sinh hai file cấu hình; chạy `cog predict`; lỗi thì chẩn đoán và sửa, tối đa năm lần.
-- **Cắt việc nhỏ:** mỗi việc con là một prompt cộng đoạn mã đọc kết quả; cửa sổ ngữ cảnh (bài ghi 8096 token) buộc phải xếp hạng rồi cắt file.
-- **Hay hỏng khi** sai version package hoặc lạc hướng. Cờ `--continue` cho người sửa tay rồi chạy tiếp; theo bài thường chỉ cần một cú huých.
+- **Vòng lặp:** xếp file repo theo độ liên quan, nhét vừa cửa sổ ngữ cảnh (bài ghi 8096 token) vào GPT-4, sinh hai file, chạy `cog predict`, lỗi thì chẩn đoán và sửa, tối đa năm lần.
+- **Hay hỏng** khi sai version package hoặc lạc hướng; cờ `--continue` cho người sửa tay rồi chạy tiếp.
 
 ## Bài học cho SWE
-- Với agent thời đó, hiệu quả nằm ở chia nhỏ tác vụ và quản ngân sách ngữ cảnh; chừa chỗ cho người chen vào giữa vòng lặp.
+- Với agent thời đó, hiệu quả nằm ở chia nhỏ tác vụ, quản ngân sách ngữ cảnh và chừa chỗ cho người chen vào vòng lặp.
 
 ## Liên quan
 - [[vercel-2026-software-factory-ai-sdk]] · [[coding-agent-trong-engineering]]
