@@ -152,6 +152,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - [[redis]]: Redis (2026–2026, 1 nguồn)
 - [[redpanda]]: Redpanda (2023–2026, 4 nguồn)
 - [[render]]: Render (2024–2026, 6 nguồn)
+- [[replicate]]: Replicate (2023–2025, 13 nguồn)
 - [[riot-games]]: Riot Games (2015–2021, 7 nguồn)
 - [[rust]]: Rust (2020–2026, 5 nguồn)
 - [[salesforce]]: Salesforce (2017–2026, 8 nguồn)
@@ -762,6 +763,12 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2023 · [[openai-2023-su-co-chatgpt-20-3]]: March 20 ChatGPT outage: Here's what happened
 - 2023 · [[railway-2023-horizontal-scaling]]: So You Think You Can Scale?
 - 2023 · [[redpanda-2023-equal-experts-kafka-sang-redpanda]]: Accelerating real-time alerts with Redpanda: a successful migration story
+- 2023 · [[replicate-2023-autocog]]: AutoCog — Generate Cog configuration with GPT-4
+- 2023 · [[replicate-2023-embedding-ma-nguon-re-hon]]: Using open-source models for faster and cheaper text embeddings
+- 2023 · [[replicate-2023-llama-2-grammars]]: Jet-setting with Llama 2 + Grammars
+- 2023 · [[replicate-2023-lora-nhanh-hon-dreambooth]]: Introducing LoRA: A faster way to fine-tune Stable Diffusion
+- 2023 · [[replicate-2023-ml-needs-better-tools]]: Machine learning needs better tools
+- 2023 · [[replicate-2023-streaming-llm-sse]]: Streaming output for language models
 - 2023 · [[slack-2023-cron-tin-cay]]: Executing Cron Scripts Reliably At Scale
 - 2023 · [[slack-2023-kien-truc-cell]]: Slack's Migration to a Cellular Architecture
 - 2023 · [[slack-2023-migrate-imdsv2]]: Our Journey Migrating to AWS IMDSv2
@@ -819,6 +826,10 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2024 · [[render-2024-ha-postgresql]]: Announcing High Availability for Render PostgreSQL
 - 2024 · [[render-2024-postgres-query-don-gian]]: PostgreSQL Stories: A simple query with a big problem
 - 2024 · [[render-2024-postgres-stats]]: PostgreSQL Stories: From slow query to fast, via stats
+- 2024 · [[replicate-2024-doi-gpu-a40-sang-l40s]]: NVIDIA L40S GPUs are here
+- 2024 · [[replicate-2024-flux-fine-tune-nhanh]]: FLUX fine-tunes are now fast
+- 2024 · [[replicate-2024-flux-nhanh-va-mo-nguon]]: FLUX is fast and it's open source
+- 2024 · [[replicate-2024-shared-network-lo-hong]]: Shared network vulnerability disclosure
 - 2024 · [[slack-2024-chef-infrastructure]]: Advancing Our Chef Infrastructure
 - 2024 · [[slack-2024-nang-cap-spark-3-emr-6]]: Navigating the Spark 3 and EMR 6 Upgrade Journey at Slack
 - 2024 · [[stripe-2024-migrate-document-db-khong-downtime]]: How Stripe's document databases supported 99.999% uptime with zero-downtime data migrations
@@ -902,6 +913,9 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2025 · [[railway-2025-railpack-bo-nix]]: Why We're Moving on From Nix (Introducing Railpack)
 - 2025 · [[redpanda-2025-su-co-gcp]]: Behind the scenes: Redpanda Cloud's response to the GCP outage
 - 2025 · [[render-2025-song-sot-su-co-aws]]: How Render Services Stayed Up During the AWS October Outage
+- 2025 · [[replicate-2025-flux-kontext-taylorseer]]: How we optimized FLUX.1 Kontext [dev]
+- 2025 · [[replicate-2025-remote-mcp-server]]: Announcing Replicate's remote MCP server
+- 2025 · [[replicate-2025-torch-compile-caching]]: Torch compile caching for inference speed
 - 2025 · [[rust-2025-bootstrap-compiler]]: Redesigning the Initial Bootstrap Sequence
 - 2025 · [[rust-2025-crates-io-session-cookie]]: crates.io security incident: improperly stored session cookies
 - 2025 · [[slack-2025-anomaly-event-response]]: Building Slack's Anomaly Event Response
