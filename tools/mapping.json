@@ -4065,6 +4065,80 @@
    "cache-va-invalidation",
    "nen-tang-ml",
    "chi-phi-ha-tang"
+  ],
+  "vercel-2026-fluid-compute-moi-hinh-dang": [
+   "tach-compute-va-storage",
+   "multi-tenancy-va-co-lap-tenant",
+   "chi-phi-ha-tang"
+  ],
+  "vercel-2024-hanh-trinh-caching": [
+   "cache-va-invalidation",
+   "kien-truc-frontend"
+  ],
+  "vercel-2026-nextjs-across-platforms": [
+   "kien-truc-frontend",
+   "kiem-thu-do-tin-cay"
+  ],
+  "vercel-2026-sandbox-network-boundary": [
+   "bao-mat-ha-tang-va-secret",
+   "multi-tenancy-va-co-lap-tenant",
+   "xac-thuc-va-phan-quyen"
+  ],
+  "vercel-2026-turbopack-incremental": [
+   "ci-va-build-quy-mo-lon",
+   "cache-va-invalidation",
+   "kien-truc-frontend"
+  ],
+  "vercel-2026-turbopack-chunking": [
+   "kien-truc-frontend",
+   "batching-va-round-trip"
+  ],
+  "vercel-2023-bao-mat-server-components-actions": [
+   "bao-mat-ha-tang-va-secret",
+   "xac-thuc-va-phan-quyen",
+   "kien-truc-frontend"
+  ],
+  "vercel-2024-turbopack-dev-stable": [
+   "kien-truc-frontend",
+   "ci-va-build-quy-mo-lon"
+  ],
+  "vercel-2020-incremental-adoption": [
+   "kien-truc-frontend",
+   "migration-khong-downtime"
+  ],
+  "vercel-2026-migrate-database-moi-build": [
+   "migration-khong-downtime",
+   "chon-database-theo-workload",
+   "batching-va-round-trip"
+  ],
+  "vercel-2026-software-factory-ai-sdk": [
+   "coding-agent-trong-engineering",
+   "bao-mat-ha-tang-va-secret"
+  ],
+  "vercel-2022-layouts-rfc": [
+   "kien-truc-frontend",
+   "cache-va-invalidation"
+  ],
+  "vercel-2025-composable-caching": [
+   "cache-va-invalidation",
+   "kien-truc-frontend"
+  ],
+  "vercel-2025-cve-2025-66478": [
+   "bao-mat-ha-tang-va-secret",
+   "su-co-va-postmortem"
+  ],
+  "vercel-2026-v0-navigations-instant": [
+   "kien-truc-frontend",
+   "coding-agent-trong-engineering",
+   "kiem-thu-do-tin-cay"
+  ],
+  "vercel-2019-webpack-memory": [
+   "kien-truc-frontend",
+   "load-shedding-va-backpressure"
+  ],
+  "vercel-2026-next-16-3-instant-navigations": [
+   "kien-truc-frontend",
+   "cache-va-invalidation"
   ]
  },
  "url_slug": {
@@ -4977,7 +5051,24 @@
   "https://engineering.linkedin.com/data-replication/open-sourcing-databus-linkedins-low-latency-change-data-capture-system": "linkedin-2013-databus",
   "https://engineering.linkedin.com/analytics/real-time-analytics-massive-scale-pinot": "linkedin-2014-pinot",
   "https://blog.linkedin.com/2009/03/20/project-voldemort-scaling-simple-storage-at-linkedin": "linkedin-2009-voldemort-phan-1",
-  "https://engineering.linkedin.com/publishing-platform/maximizing-our-publishing-platform-reach-network-distribution": "linkedin-2014-network-distribution"
+  "https://engineering.linkedin.com/publishing-platform/maximizing-our-publishing-platform-reach-network-distribution": "linkedin-2014-network-distribution",
+  "https://nextjs.org/blog/webpack-memory": "vercel-2019-webpack-memory",
+  "https://nextjs.org/blog/incremental-adoption": "vercel-2020-incremental-adoption",
+  "https://nextjs.org/blog/layouts-rfc": "vercel-2022-layouts-rfc",
+  "https://nextjs.org/blog/security-nextjs-server-components-actions": "vercel-2023-bao-mat-server-components-actions",
+  "https://nextjs.org/blog/our-journey-with-caching": "vercel-2024-hanh-trinh-caching",
+  "https://nextjs.org/blog/turbopack-for-development-stable": "vercel-2024-turbopack-dev-stable",
+  "https://nextjs.org/blog/composable-caching": "vercel-2025-composable-caching",
+  "https://nextjs.org/blog/CVE-2025-66478": "vercel-2025-cve-2025-66478",
+  "https://nextjs.org/blog/turbopack-chunking": "vercel-2026-turbopack-chunking",
+  "https://nextjs.org/blog/turbopack-incremental-computation": "vercel-2026-turbopack-incremental",
+  "https://nextjs.org/blog/making-v0-navigations-instant": "vercel-2026-v0-navigations-instant",
+  "https://nextjs.org/blog/nextjs-across-platforms": "vercel-2026-nextjs-across-platforms",
+  "https://nextjs.org/blog/next-16-3-instant-navigations": "vercel-2026-next-16-3-instant-navigations",
+  "https://vercel.com/blog/a-sandbox-without-a-network-boundary-is-only-half-a-sandbox": "vercel-2026-sandbox-network-boundary",
+  "https://vercel.com/blog/building-a-software-factory-for-ai-sdk": "vercel-2026-software-factory-ai-sdk",
+  "https://vercel.com/blog/fluid-compute-takes-any-shape": "vercel-2026-fluid-compute-moi-hinh-dang",
+  "https://vercel.com/blog/how-we-migrated-the-database-behind-every-vercel-build": "vercel-2026-migrate-database-moi-build"
  },
  "skipped": {
   "https://engineering.zalando.com/posts/2016/07/scaling-our-tech-organization-and-architecture.html": "chỉ là link video talk, không có nội dung",
@@ -5099,6 +5190,53 @@
   "https://optiver.com/insights/technology-blog/platform-engineering-end-to-end/": "phỏng vấn hỏi–đáp chung về platform engineering và AI, không có chi tiết hệ thống",
   "https://optiver.com/insights/technology-blog/choosing-between-free-threading-and-async-in-python/": "viết lại talk giải thích chung sync/async/free-threading, không kể hệ thống của Optiver",
   "https://optiver.com/insights/technology-blog/nvidia-accelerated-computing-in-trading/": "trích đoạn fireside chat với NVIDIA, quá mỏng",
-  "https://optiver.com/insights/technology-blog/ui-as-a-systems-problem/": "bài luận chung về UI và data layer, không kể một hệ thống cụ thể"
+  "https://optiver.com/insights/technology-blog/ui-as-a-systems-problem/": "bài luận chung về UI và data layer, không kể một hệ thống cụ thể",
+  "https://nextjs.org/blog/next-5-1": "release note của phiên bản Next.js (danh sách tính năng và breaking change); loại theo tiêu đề, chưa tải",
+  "https://nextjs.org/blog/next-5": "release note của phiên bản Next.js (danh sách tính năng và breaking change); loại theo tiêu đề, chưa tải",
+  "https://nextjs.org/blog/next-6": "release note của phiên bản Next.js (danh sách tính năng và breaking change); loại theo tiêu đề, chưa tải",
+  "https://nextjs.org/blog/next-6-1": "release note của phiên bản Next.js (danh sách tính năng và breaking change); loại theo tiêu đề, chưa tải",
+  "https://nextjs.org/blog/next-7": "release note của phiên bản Next.js (danh sách tính năng và breaking change); loại theo tiêu đề, chưa tải",
+  "https://nextjs.org/blog/create-next-app": "giới thiệu công cụ CLI tạo project, không kể thay đổi hệ thống; loại theo tiêu đề, chưa tải",
+  "https://nextjs.org/blog/next-8": "release note của phiên bản Next.js (danh sách tính năng và breaking change); loại theo tiêu đề, chưa tải",
+  "https://nextjs.org/blog/next-8-1": "release note của phiên bản Next.js (danh sách tính năng và breaking change); loại theo tiêu đề, chưa tải",
+  "https://nextjs.org/blog/next-9": "release note của phiên bản Next.js (danh sách tính năng và breaking change); loại theo tiêu đề, chưa tải",
+  "https://nextjs.org/blog/next-9-1": "release note của phiên bản Next.js (danh sách tính năng và breaking change); loại theo tiêu đề, chưa tải",
+  "https://nextjs.org/blog/styling-next-with-styled-jsx": "hướng dẫn dùng thư viện CSS, không kể thay đổi hệ thống; loại theo tiêu đề, chưa tải",
+  "https://nextjs.org/blog/next-10": "release note của phiên bản Next.js (danh sách tính năng và breaking change); loại theo tiêu đề, chưa tải",
+  "https://nextjs.org/blog/next-9-2": "release note của phiên bản Next.js (danh sách tính năng và breaking change); loại theo tiêu đề, chưa tải",
+  "https://nextjs.org/blog/next-9-3": "release note của phiên bản Next.js (danh sách tính năng và breaking change); loại theo tiêu đề, chưa tải",
+  "https://nextjs.org/blog/next-9-4": "release note của phiên bản Next.js (danh sách tính năng và breaking change); loại theo tiêu đề, chưa tải",
+  "https://nextjs.org/blog/next-9-5": "release note của phiên bản Next.js (danh sách tính năng và breaking change); loại theo tiêu đề, chưa tải",
+  "https://nextjs.org/blog/next-10-1": "release note của phiên bản Next.js (danh sách tính năng và breaking change); loại theo tiêu đề, chưa tải",
+  "https://nextjs.org/blog/next-10-2": "release note của phiên bản Next.js (danh sách tính năng và breaking change); loại theo tiêu đề, chưa tải",
+  "https://nextjs.org/blog/next-11": "release note của phiên bản Next.js (danh sách tính năng và breaking change); loại theo tiêu đề, chưa tải",
+  "https://nextjs.org/blog/next-11-1": "release note của phiên bản Next.js (danh sách tính năng và breaking change); loại theo tiêu đề, chưa tải",
+  "https://nextjs.org/blog/next-12": "release note của phiên bản Next.js (danh sách tính năng và breaking change); loại theo tiêu đề, chưa tải",
+  "https://nextjs.org/blog/next-12-1": "release note của phiên bản Next.js (danh sách tính năng và breaking change); loại theo tiêu đề, chưa tải",
+  "https://nextjs.org/blog/next-12-2": "release note của phiên bản Next.js (danh sách tính năng và breaking change); loại theo tiêu đề, chưa tải",
+  "https://nextjs.org/blog/next-12-3": "release note của phiên bản Next.js (danh sách tính năng và breaking change); loại theo tiêu đề, chưa tải",
+  "https://nextjs.org/blog/next-13": "release note của phiên bản Next.js (danh sách tính năng và breaking change); loại theo tiêu đề, chưa tải",
+  "https://nextjs.org/blog/next-13-1": "release note của phiên bản Next.js (danh sách tính năng và breaking change); loại theo tiêu đề, chưa tải",
+  "https://nextjs.org/blog/next-13-2": "release note của phiên bản Next.js (danh sách tính năng và breaking change); loại theo tiêu đề, chưa tải",
+  "https://nextjs.org/blog/next-13-3": "release note của phiên bản Next.js (danh sách tính năng và breaking change); loại theo tiêu đề, chưa tải",
+  "https://nextjs.org/blog/next-13-4": "release note của phiên bản Next.js (danh sách tính năng và breaking change); loại theo tiêu đề, chưa tải",
+  "https://nextjs.org/blog/next-13-5": "release note của phiên bản Next.js (danh sách tính năng và breaking change); loại theo tiêu đề, chưa tải",
+  "https://nextjs.org/blog/next-14": "release note của phiên bản Next.js (danh sách tính năng và breaking change); loại theo tiêu đề, chưa tải",
+  "https://nextjs.org/blog/next-14-1": "release note của phiên bản Next.js (danh sách tính năng và breaking change); loại theo tiêu đề, chưa tải",
+  "https://nextjs.org/blog/next-14-2": "release note của phiên bản Next.js (danh sách tính năng và breaking change); loại theo tiêu đề, chưa tải",
+  "https://nextjs.org/blog/next-15": "release note của phiên bản Next.js (danh sách tính năng và breaking change); loại theo tiêu đề, chưa tải",
+  "https://nextjs.org/blog/next-15-rc": "release note của phiên bản Next.js (danh sách tính năng và breaking change); loại theo tiêu đề, chưa tải",
+  "https://nextjs.org/blog/next-15-1": "release note của phiên bản Next.js (danh sách tính năng và breaking change); loại theo tiêu đề, chưa tải",
+  "https://nextjs.org/blog/building-apis-with-nextjs": "hướng dẫn dùng route handler, không kể thay đổi hệ thống; loại theo tiêu đề, chưa tải",
+  "https://nextjs.org/blog/next-15-2": "release note của phiên bản Next.js (danh sách tính năng và breaking change); loại theo tiêu đề, chưa tải",
+  "https://nextjs.org/blog/next-15-3": "release note của phiên bản Next.js (danh sách tính năng và breaking change); loại theo tiêu đề, chưa tải",
+  "https://nextjs.org/blog/next-15-4": "release note của phiên bản Next.js (danh sách tính năng và breaking change); loại theo tiêu đề, chưa tải",
+  "https://nextjs.org/blog/next-15-5": "release note của phiên bản Next.js (danh sách tính năng và breaking change); loại theo tiêu đề, chưa tải",
+  "https://nextjs.org/blog/next-16": "release note của phiên bản Next.js (danh sách tính năng và breaking change); loại theo tiêu đề, chưa tải",
+  "https://nextjs.org/blog/next-16-beta": "release note của phiên bản Next.js (danh sách tính năng và breaking change); loại theo tiêu đề, chưa tải",
+  "https://nextjs.org/blog/next-16-1": "release note của phiên bản Next.js (danh sách tính năng và breaking change); loại theo tiêu đề, chưa tải",
+  "https://nextjs.org/blog/next-16-2": "release note của phiên bản Next.js (danh sách tính năng và breaking change); loại theo tiêu đề, chưa tải",
+  "https://nextjs.org/blog/next-16-3": "release note của phiên bản Next.js (danh sách tính năng và breaking change); loại theo tiêu đề, chưa tải",
+  "https://nextjs.org/blog/next-16-4": "release note của phiên bản Next.js (danh sách tính năng và breaking change); loại theo tiêu đề, chưa tải"
  }
 }
