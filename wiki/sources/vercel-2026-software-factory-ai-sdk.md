@@ -2,7 +2,7 @@
 type: "source"
 company: "Vercel"
 year: 2026
-year_note: "datePublished 2026-08-12 (JSON-LD trang vercel.com). Ngoài Roadmap đọc (sheet 'Tất cả bài'). Số liệu là sau khoảng bốn tuần chạy production, do Vercel tự báo cáo."
+year_note: "datePublished 2026-08-12 (JSON-LD, tính theo UTC; trang hiển thị ngày đăng 11/8/2026). Ngoài Roadmap đọc (sheet 'Tất cả bài'). Số liệu là sau khoảng bốn tuần chạy production, do Vercel tự báo cáo."
 stage: "4. Điều chỉnh"
 difficulty: "Trung bình"
 assessed_by: wiki

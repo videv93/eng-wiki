@@ -4,6 +4,7 @@ company: "Vercel"
 year: 2026
 url: https://vercel.com/blog/how-we-migrated-the-database-behind-every-vercel-build
 fulltext: true
+fulltext_note: "khối mã nguồn (<pre>) không có hoặc chỉ một phần trong bản trích"
 ---
 Every build on Vercel starts in the build warm pool, which is a set of standby containers that let builds begin without waiting for new compute. The pool runs on state that tracks which containers are ready, the tokens each one uses to authenticate, and the mapping that ties every running build back to the deployment that gets billed for it. When we built the pool, we put all of that in Redis, which was fast and made sense at the time.
 

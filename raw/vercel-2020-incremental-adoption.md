@@ -4,6 +4,7 @@ company: "Vercel"
 year: 2020
 url: https://nextjs.org/blog/incremental-adoption
 fulltext: true
+fulltext_note: "trafilatura trích bài lặp hai lần; bản lặp đã bỏ bằng tay trước khi lưu (đợt 56), nay `tools/fetch_urls.py` làm bước này (undouble); khối mã nguồn (<pre>) không có hoặc chỉ một phần trong bản trích"
 ---
 Next.js has been designed for gradual adoption. With Next.js, you can continue using your existing code and add as much (or as little) React as you need. By starting small and incrementally adding more pages, you can prevent derailing feature work by avoiding a complete rewrite.
 

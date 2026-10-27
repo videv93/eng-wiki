@@ -4,6 +4,7 @@ company: "Vercel"
 year: 2025
 url: https://nextjs.org/blog/composable-caching
 fulltext: true
+fulltext_note: "trafilatura trích bài lặp hai lần; bản lặp đã bỏ bằng tay trước khi lưu (đợt 56), nay `tools/fetch_urls.py` làm bước này (undouble); khối mã nguồn (<pre>) không có hoặc chỉ một phần trong bản trích"
 ---
 We’re working on a simple and powerful caching model for Next.js. In a previous post, we talked about our journey with caching and how we’ve arrived at the
 

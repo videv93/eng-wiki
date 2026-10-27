@@ -4,6 +4,7 @@ company: "Vercel"
 year: 2024
 url: https://nextjs.org/blog/turbopack-for-development-stable
 fulltext: true
+fulltext_note: "trafilatura trích bài lặp hai lần; bản lặp đã bỏ bằng tay trước khi lưu (đợt 56), nay `tools/fetch_urls.py` làm bước này (undouble); bản giữ lại là bản đầu, công cụ hiện chọn bản có cấu trúc nên hai bản khác nhau vài đoạn"
 ---
 It's been a long road, but we are happy to announce that next dev --turbo is now stable and ready to speed up your development experience. We've been using it to iterate on vercel.com, nextjs.org, v0, and all of our other applications with great results.
 

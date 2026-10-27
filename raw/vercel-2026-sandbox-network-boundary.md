@@ -4,6 +4,7 @@ company: "Vercel"
 year: 2026
 url: https://vercel.com/blog/a-sandbox-without-a-network-boundary-is-only-half-a-sandbox
 fulltext: true
+fulltext_note: "khối mã nguồn (<pre>) không có hoặc chỉ một phần trong bản trích"
 ---
 Running untrusted code safely requires more than separating it from the host. You also have to control what that code can reach.
 

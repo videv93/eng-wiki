@@ -4,6 +4,7 @@ company: "Vercel"
 year: 2026
 url: https://nextjs.org/blog/turbopack-chunking
 fulltext: true
+fulltext_note: "trafilatura trích bài lặp hai lần; bản lặp đã bỏ bằng tay trước khi lưu (đợt 56), nay `tools/fetch_urls.py` làm bước này (undouble); khối mã nguồn (<pre>) không có hoặc chỉ một phần trong bản trích"
 ---
 Open the network tab of this page and you’ll see a list of JavaScript files with seemingly random names:
 

@@ -19,18 +19,16 @@ fulltext: true
 > Vercel vừa làm framework Next.js vừa bán nền tảng chạy nó; nhận định về sản phẩm của họ trong trang này đều là "theo Vercel". Bài còn có lời của đối tác (Netlify, Cloudflare, OpenNext); chỉ giữ phần cơ chế.
 
 ## Bối cảnh
-- Nhiều app Next.js chạy như một server Node.js `next start`. Khi scale ra nhiều instance, theo bài có những thứ **phải đúng** (cache đồng bộ giữa instance, revalidation lan truyền, streaming), cộng các lựa chọn hiệu năng (CDN toàn cầu, edge, cold start của serverless). Các khả năng (streaming, Server Components, PPR, middleware, Cache Components) và cách chúng tương tác chưa từng được mô tả chính thức, nên nhà cung cấp nền tảng khó hỗ trợ đầy đủ. Một kỹ sư Netlify nói khoảng 90% vấn đề quy về thiếu cách ổn định, có tài liệu để cấu hình và đọc build output.
-- OpenNext (dự án cộng đồng) lấp chỗ trống bằng cách dịch build output của Next.js sang primitive của từng nhà cung cấp, đầu tiên cho AWS.
+- Nhiều app Next.js chạy như một server Node.js `next start`; scale ra nhiều instance thì theo bài có những thứ phải đúng (cache đồng bộ giữa instance, revalidation lan truyền, streaming), nhưng cách chúng tương tác chưa từng được mô tả chính thức, nên nhà cung cấp khó hỗ trợ đầy đủ. Một kỹ sư Netlify nói khoảng 90% vấn đề quy về thiếu cách ổn định, có tài liệu để đọc build output. OpenNext (cộng đồng) lấp chỗ trống bằng cách dịch build output sang primitive của từng nhà cung cấp.
 
 ## Thay đổi chính
-- **Adapter API (Next.js 16.2):** build sinh mô tả có kiểu và có phiên bản của ứng dụng (route, prerender, asset tĩnh, runtime, phụ thuộc, luật cache, quyết định routing); adapter đọc và ánh xạ lên hạ tầng. Hai hook: `modifyConfig`, `onBuildComplete`; breaking change chỉ ở major. Adapter của Vercel dùng chính hợp đồng này, không có hook riêng (theo Vercel).
-- **Bộ test dùng chung:** test của Next.js (streaming, cache, điều hướng, tình huống thực) mở cho tác giả adapter, cho kết quả đạt/không theo từng tính năng, cùng bộ Vercel tự dùng. Tính năng mới ra thì hành vi được mã hoá vào test.
-- **Adapter "verified":** mã nguồn mở và qua toàn bộ test thì được đặt dưới org Next.js trên GitHub và liệt kê trong tài liệu; do chính đội làm sở hữu. Adapter đóng nguồn vẫn dùng được cùng API.
-- **Working group hệ sinh thái:** diễn đàn thường trực giữa đội Next.js và nhà cung cấp; ghi chú họp công khai; breaking change báo trước tương xứng quy mô.
+- **Adapter API (Next.js 16.2):** build sinh mô tả có kiểu và có phiên bản của ứng dụng (route, prerender, asset, luật cache, routing) để adapter ánh xạ lên hạ tầng; breaking change chỉ ở major. Adapter của Vercel dùng chính hợp đồng này, không có hook riêng (theo Vercel).
+- **Bộ test dùng chung** của Next.js mở cho tác giả adapter, cho kết quả đạt/không theo tính năng.
+- **Adapter "verified":** mã mở và qua toàn bộ test thì được liệt kê chính thức; adapter đóng nguồn vẫn dùng cùng API. Một working group với nhà cung cấp họp công khai.
 
 ## Bài học cho SWE
-- Muốn hệ sinh thái chạy được thứ mình làm ở nhiều nơi, cần một hợp đồng ổn định, có kiểu và có phiên bản; đừng để họ dịch ngược từ đầu ra nội bộ.
-- Bộ test dùng chung là cách đo "tương thích" công bằng, kể cả với chính nền tảng của mình.
+- Muốn hệ sinh thái chạy thứ mình làm ở nhiều nơi, cần một hợp đồng ổn định, có kiểu và phiên bản, không để họ dịch ngược đầu ra nội bộ.
+- Bộ test dùng chung là cách đo "tương thích" công bằng, kể cả với nền tảng của chính mình.
 
 ## Liên quan
 - [[cloudflare-2026-vinext-nextjs-bang-ai]] · [[railway-2026-frontend-bo-nextjs]]

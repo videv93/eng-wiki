@@ -4,6 +4,7 @@ company: "Vercel"
 year: 2026
 url: https://nextjs.org/blog/making-v0-navigations-instant
 fulltext: true
+fulltext_note: "trafilatura trích bài lặp hai lần; bản lặp đã bỏ bằng tay trước khi lưu (đợt 56), nay `tools/fetch_urls.py` làm bước này (undouble); khối mã nguồn (<pre>) không có hoặc chỉ một phần trong bản trích"
 ---
 Last month we shared a preview of some new tools in Next.js 16.3 that bring instant page navigations to apps built with React Server Components.
 

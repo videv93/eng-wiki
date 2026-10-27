@@ -4,6 +4,7 @@ company: "Vercel"
 year: 2026
 url: https://nextjs.org/blog/nextjs-across-platforms
 fulltext: true
+fulltext_note: "trafilatura trích bài lặp hai lần; bản lặp đã bỏ bằng tay trước khi lưu (đợt 56), nay `tools/fetch_urls.py` làm bước này (undouble); bản giữ lại là bản đầu, công cụ hiện chọn bản có cấu trúc nên hai bản khác nhau vài đoạn"
 ---
 Next.js 16.2 introduced a stable [Adapter API](/docs/app/api-reference/config/next-config-js/adapterPath), built in collaboration with [OpenNext](https://opennext.js.org/), Netlify, Cloudflare, AWS Amplify, and Google Cloud. This post covers how that happened, and the commitments we're making to ensure Next.js works well on every platform:
 

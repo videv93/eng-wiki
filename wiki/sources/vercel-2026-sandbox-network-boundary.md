@@ -19,20 +19,17 @@ fulltext: true
 > Vercel vừa làm framework Next.js vừa bán nền tảng chạy nó; nhận định về sản phẩm của họ trong trang này đều là "theo Vercel". Bài giới thiệu tính năng của Vercel Sandbox, nhưng phần mô hình đe doạ và cơ chế áp dụng chung được.
 
 ## Bối cảnh
-- Chạy code không tin cậy (nhất là do agent sinh hoặc đọc từ repo) cần cô lập khỏi host **và** kiểm soát nó chạm tới đâu qua mạng. Theo Vercel, microVM chặn code chạm host hay workload khác nhưng không chặn lấy cắp dữ liệu, dò dịch vụ nội bộ, tấn công ra ngoài hay dùng credential có trong môi trường. Một prompt injection trong issue hay dependency chỉ cần ra được ngoài mạng để gửi dữ liệu đi, không cần thoát khỏi VM.
-- Theo bài, các nghiên cứu gần đây cho thấy một đường mạng bị bỏ sót (DNS còn mở, allowlist rỗng mà "fail open", hostname hiểu khác nhau giữa policy và proxy, dịch vụ package bị dùng làm relay) cũng là lối thoát khỏi cô lập.
+- Chạy code không tin cậy (nhất là do agent sinh hoặc đọc từ repo) cần cô lập khỏi host **và** kiểm soát nó chạm tới đâu qua mạng. Theo Vercel, microVM chặn code chạm host hay workload khác nhưng không chặn lấy cắp dữ liệu hay dùng credential có trong môi trường: một prompt injection trong issue hay dependency chỉ cần ra được ngoài mạng, không cần thoát VM. Bài còn dẫn nghiên cứu gần đây về các đường mạng bị bỏ sót (DNS còn mở, allowlist "fail open", dịch vụ package bị dùng làm relay).
 
 ## Thay đổi chính
-- **Chính sách mạng:** mở hoàn toàn, cô lập hoàn toàn, hoặc chi tiết (mặc định từ chối phần không khớp), kết hợp luật theo domain (chính xác với dịch vụ đổi IP) và theo CIDR (mọi giao thức, mạng riêng). Quyền kết nối thay đổi được theo vòng đời mà không restart (ví dụ cài dependency lúc đầu, thu hẹp trước khi chạy code không tin cậy, mở một đích để đẩy kết quả).
-- **Firewall chạy trên host, ngoài microVM:** Linux chuyển hướng trong suốt TCP và DNS qua firewall, giữ đích gốc; với luật theo domain thì đọc **SNI** ở đầu bắt tay TLS, kiểm domain và CIDR, rồi kết nối thẳng không giải mã.
-- **Tiêm credential ở biên mạng:** credential để trong biến môi trường hay file là bearer token ai trong sandbox cũng đọc và mang đi được. Thay vào đó, firewall tạo CA riêng cho sandbox (huỷ khi sandbox dừng), chỉ với các domain được cấu hình mới chấm dứt TLS để thêm hay thay header xác thực rồi nối TLS mới tới upstream. Credential không vào VM, chỉ gửi tới đích cấu hình, có thể giới hạn thêm theo path, method, query, header.
-- **Request forwarding:** chuyển các HTTPS được chọn qua proxy của khách, kèm token OIDC định danh team, project, sandbox. Proxy thành lớp policy lập trình được (che trường nhạy cảm, quyền theo user, quét supply chain, audit, đổi danh tính lấy credential hẹp).
-- Theo bài, mọi Vercel Sandbox đều có sẵn cả cô lập compute lẫn firewall; Vercel cho rằng sandbox không nên đòi gắn phương thức thanh toán mới xử lý an toàn code không tin cậy.
+- **Chính sách mạng** mở, cô lập hoặc chi tiết (mặc định từ chối), luật theo domain và CIDR, đổi được theo vòng đời mà không restart (cài dependency trước, thu hẹp trước khi chạy code không tin cậy).
+- **Firewall chạy ngoài microVM, trên host:** chuyển hướng trong suốt TCP và DNS; luật theo domain đọc **SNI** ở đầu bắt tay TLS rồi nối thẳng, không giải mã.
+- **Tiêm credential ở biên mạng:** credential trong biến môi trường là bearer token ai trong sandbox cũng mang đi được. Thay vào đó firewall tạo CA riêng cho mỗi sandbox, chỉ với domain cấu hình mới chấm dứt TLS để thêm header xác thực; credential không vào VM và có thể giới hạn theo path, method.
+- **Request forwarding:** chuyển HTTPS được chọn qua proxy của khách kèm token OIDC định danh team, project, sandbox, làm proxy thành lớp policy lập trình được (audit, quyền theo user, quét supply chain).
 
 ## Bài học cho SWE
-- Cô lập tiến trình chưa đủ: biên mạng và quyền nằm trong ranh giới bảo mật; hãy liệt kê mọi đường (DNS, proxy, dịch vụ danh tính, mạng nội bộ).
-- Đặt policy và secret ngoài môi trường chạy code không tin cậy, ngay cả khi code có root bên trong.
-- Quyền nên rõ ràng và tạm thời: tới đích nào, request nào dùng credential, khi nào dừng hết.
+- Cô lập tiến trình chưa đủ: biên mạng nằm trong ranh giới bảo mật; liệt kê mọi đường (DNS, proxy, mạng nội bộ).
+- Đặt policy và secret ngoài môi trường chạy code không tin cậy, kể cả khi code có root bên trong.
 
 ## Liên quan
 - [[vercel-2026-fluid-compute-moi-hinh-dang]] · [[vercel-2026-software-factory-ai-sdk]] · [[flyio-2024-macaroons]]
