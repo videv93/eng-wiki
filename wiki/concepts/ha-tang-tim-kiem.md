@@ -59,8 +59,8 @@ Trang này nói về **hạ tầng** (index, cập nhật, phân phối, HA, v�
 | | Dựng offline định kỳ, bất biến + lớp cập nhật trực tuyến | Facebook Unicorn, LinkedIn Galene | Dựng lại là chuyện thường; cần pipeline offline và cơ chế gộp lớp |
 | | Index là nguồn dữ liệu sống, đổi hình online | Atlassian 2026 | Không cần pipeline offline; đổi schema phải dùng copy + CDC + cutover |
 | Đổi schema index | Re-index toàn bộ | GitLab 2019 | Đơn giản; không scale khi index lớn |
-| | Copy + phát lại thay đổi + đổi alias | Atlassian AOSC 2026 | Online, chặn ghi vài giây; phải chạy bên trong cụm, cần giới hạn tốc độ |
-| | Ghi kép ở ứng dụng | (Atlassian cân nhắc rồi bỏ) | Không cần plugin; đẩy migration vào code indexer, khó chắc hai bên bằng nhau |
+| | Copy + phát lại thay đổi + đổi alias | Atlassian AOSC 2026 | Online, chặn ghi vài giây; phải chạy bên trong cụm, cần rate limiting |
+| | Dual write ở ứng dụng | (Atlassian cân nhắc rồi bỏ) | Không cần plugin; đẩy migration vào code indexer, khó chắc hai bên bằng nhau |
 | Phạm vi bật | Tất cả hoặc không | GitLab trước 2019 | Không bật được trên instance lớn nhất |
 | | Theo group/project, mở rộng dần | GitLab 2019 | Có dữ liệu thật để tối ưu; quản trị phức tạp hơn |
 | Trộn kết quả nhiều nguồn | Ở tầng API sau search | Grab trước 2021 | Đơn giản; mất dữ liệu recall khi xếp hạng chung |
@@ -79,7 +79,7 @@ Trang này nói về **hạ tầng** (index, cập nhật, phân phối, HA, v�
 4. **Kích thước index là chi phí hạng nhất**: NGram, soft delete, replica có thể đưa nó lên ngang dữ liệu gốc. [[gitlab-2019-elasticsearch-phan-1]]
 5. Bật search trên instance lớn bằng **phạm vi chọn lọc, mở rộng dần, tự dogfood**, và tự động backfill theo vòng đời dữ liệu nguồn. [[gitlab-2019-elasticsearch-phan-2]]
 6. **Một loại query nặng đủ làm nóng cả cụm** dù lượng nhỏ; cần định danh client trong slow log, rate limit theo loại client, và giới hạn aggregation. [[zalando-2025-query-tu-dos-search]]
-7. Mô hình HA và tự động hoá của cụm search phải khớp với hệ chứa nó và với ràng buộc an toàn của chính nó (zone awareness). [[github-2026-search-ha-ghes]] [[zalando-2024-autoscale-elasticsearch]]
+7. Mô hình HA và tự động hoá của cụm search phải khớp với hệ chứa nó và với guardrail của chính nó (zone awareness). [[github-2026-search-ha-ghes]] [[zalando-2024-autoscale-elasticsearch]]
 8. Static rank sắp posting list theo độ quan trọng để dừng sớm, dành CPU cho scorer. [[meta-2013-graph-search]] [[linkedin-2014-galene]] [[instagram-2015-search-unicorn]]
 9. Bắt đầu ở mức nhỏ nhất đủ dùng: dữ liệu vài chục nghìn mục có thể search ngay trên client hay trong bộ nhớ; chuyển sang cụm riêng khi dữ liệu nhân theo nhiều chiều. [[mozilla-2021-mdn-autocomplete-search]] [[github-2023-docs-search]]
 10. Index dẫn xuất không cần luồng cập nhật hoàn hảo nếu có **dựng lại định kỳ** từ snapshot nguồn để sửa phần mất. [[instagram-2015-search-unicorn]] [[linkedin-2014-galene]]

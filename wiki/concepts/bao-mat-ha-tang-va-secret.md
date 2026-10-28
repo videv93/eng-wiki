@@ -86,11 +86,11 @@ Trang này nói về phía hạ tầng và vận hành (secret, quyền, sự c�
 12. **Phân quyền theo hành động trên secret:** thêm mới thì tự phục vụ, ghi đè và đọc hàng loạt thì kiểm soát chặt; secret bất biến có phiên bản biến việc đổi secret thành một deploy. Bootstrap bằng danh tính sẵn có của workload để tránh gà-và-trứng. [[monzo-2019-quan-ly-secret]]
 13. **Hệ có quyền rộng (deployer, công cụ admin) phải tự bị giới hạn:** ai gọi được, dùng được tài nguyên nào, chống replay, để lại audit. [[coinbase-2018-odin-deployer]] [[coinbase-2026-control-center-van-hanh-noi-bo]]
 14. **Detection rule nên là dữ liệu khai báo như policy phân quyền:** phân tích được, người gần vấn đề tự viết được; thử ngôn ngữ mới trên kiến trúc cũ trước khi dựng SIEM. [[monzo-2022-security-detection-sigma]]
-15. **Chia tài khoản cloud là một cách giới hạn bán kính ảnh hưởng** cho cả bảo mật lẫn rate limit của nhà cung cấp; phải gom quyền về một điểm trước khi số tài khoản tăng. [[segment-2018-iam-100-tai-khoan-aws]]
+15. **Chia tài khoản cloud là một cách giới hạn blast radius** cho cả bảo mật lẫn rate limit của nhà cung cấp; phải gom quyền về một điểm trước khi số tài khoản tăng. [[segment-2018-iam-100-tai-khoan-aws]]
 16. **(Một nguồn: Replicate, theo lời họ) Cô lập mạng không thay được mã hoá nội bộ:** Replicate cho biết họ biết cần mã hoá lưu lượng nội bộ nhưng trì hoãn vì tin cô lập mạng, trong khi model và dịch vụ tin cậy chung network namespace; bỏ quyền mạng thô (`NET_ADMIN`, `NET_RAW`) khỏi container chạy code không tin cậy là bước vá họ chọn trước. Một sự cố, nên đọc như gợi ý, không phải quy tắc chung. [[replicate-2024-shared-network-lo-hong]]
 
 ## Câu hỏi mở
-- Chưa có nguồn đo chi phí vận hành của kho secret tập trung (độ trễ, sự cố của chính kho secret làm sập dịch vụ). Monzo 2019 có ghi "scale Vault theo tải" là việc tiếp theo nhưng chưa có bài kể kết quả.
+- Chưa có nguồn đo chi phí vận hành của kho secret tập trung (latency, sự cố của chính kho secret làm sập dịch vụ). Monzo 2019 có ghi "scale Vault theo tải" là việc tiếp theo nhưng chưa có bài kể kết quả.
 - Detection rule chạy thử trên dữ liệu lịch sử trước khi bật (Monzo 2022 nêu là việc đang làm) và tỉ lệ alert giả của rule do analyst viết: chưa có số liệu.
 - Xoay vòng tự động lỗi là rủi ro độ tin cậy (Uber nêu, muốn coi cập nhật secret như deploy code); chưa có nguồn kể sự cố do xoay vòng.
 - Chưa có nguồn đo hiệu quả của mô hình security champion (Riot 2017 tự nhận khó đo).

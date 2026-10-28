@@ -17,10 +17,10 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - [[doi-ngon-ngu-va-runtime]]: Đổi ngôn ngữ và runtime
 - [[event-driven-va-message-queue]]: Event-driven, message queue và Kafka
 - [[failover-va-replica]]: Failover, replica và dự phòng dữ liệu
-- [[giao-dich-phan-tan]]: Giao dịch phân tán và nhất quán xuyên service
+- [[giao-dich-phan-tan]]: Distributed transaction và nhất quán xuyên service
 - [[ha-tang-llm-inference]]: Hạ tầng phục vụ LLM inference
 - [[ha-tang-tim-kiem]]: Hạ tầng tìm kiếm
-- [[he-thong-do-tre-thap]]: Hệ thống độ trễ thấp (low latency)
+- [[he-thong-do-tre-thap]]: Hệ thống low latency
 - [[hot-partition-va-thundering-herd]]: Hot partition và thundering herd
 - [[kiem-thu-do-tin-cay]]: Kiểm thử độ tin cậy (chaos, fault injection, mô phỏng tất định)
 - [[kien-truc-frontend]]: Kiến trúc frontend
