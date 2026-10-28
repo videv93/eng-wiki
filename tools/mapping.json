@@ -4139,6 +4139,128 @@
   "vercel-2026-next-16-3-instant-navigations": [
    "kien-truc-frontend",
    "cache-va-invalidation"
+  ],
+  "replicate-2023-ml-needs-better-tools": [
+   "nen-tang-ml"
+  ],
+  "replicate-2023-llama-2-grammars": [
+   "nen-tang-ml"
+  ],
+  "replicate-2023-lora-nhanh-hon-dreambooth": [
+   "nen-tang-ml",
+   "multi-tenancy-va-co-lap-tenant"
+  ],
+  "replicate-2024-flux-fine-tune-nhanh": [
+   "nen-tang-ml",
+   "multi-tenancy-va-co-lap-tenant"
+  ],
+  "replicate-2024-flux-nhanh-va-mo-nguon": [
+   "nen-tang-ml",
+   "ha-tang-llm-inference"
+  ],
+  "replicate-2025-torch-compile-caching": [
+   "ha-tang-llm-inference",
+   "cache-va-invalidation"
+  ],
+  "replicate-2025-remote-mcp-server": [
+   "xac-thuc-va-phan-quyen",
+   "bao-mat-ha-tang-va-secret"
+  ],
+  "replicate-2025-flux-kontext-taylorseer": [
+   "nen-tang-ml",
+   "ha-tang-llm-inference"
+  ],
+  "replicate-2023-embedding-ma-nguon-re-hon": [
+   "chi-phi-ha-tang",
+   "batching-va-round-trip"
+  ],
+  "replicate-2023-autocog": [
+   "coding-agent-trong-engineering"
+  ],
+  "replicate-2024-shared-network-lo-hong": [
+   "bao-mat-ha-tang-va-secret",
+   "multi-tenancy-va-co-lap-tenant",
+   "su-co-va-postmortem"
+  ],
+  "replicate-2024-doi-gpu-a40-sang-l40s": [
+   "chi-phi-ha-tang",
+   "migration-khong-downtime",
+   "load-test-va-capacity"
+  ],
+  "replicate-2023-streaming-llm-sse": [
+   "realtime-va-fan-out",
+   "ha-tang-llm-inference"
+  ],
+  "vercel-2025-next-16-1-cache-dia-turbopack": [
+   "ci-va-build-quy-mo-lon"
+  ],
+  "vercel-2023-next-13-4-app-router-stable": [
+   "kien-truc-frontend",
+   "migration-khong-downtime"
+  ],
+  "vercel-2020-next-9-5-isr": [
+   "kien-truc-frontend",
+   "cache-va-invalidation"
+  ],
+  "vercel-2022-next-12-2-isr-theo-yeu-cau": [
+   "cache-va-invalidation",
+   "kien-truc-frontend"
+  ],
+  "vercel-2026-next-16-2-agents-md": [
+   "coding-agent-trong-engineering"
+  ],
+  "vercel-2025-security-update-rsc-dos": [
+   "bao-mat-ha-tang-va-secret"
+  ],
+  "vercel-2021-next-12-compiler-rust": [
+   "doi-ngon-ngu-va-runtime",
+   "ci-va-build-quy-mo-lon",
+   "kien-truc-frontend"
+  ],
+  "vercel-2026-next-16-3-docs-cho-agent": [
+   "coding-agent-trong-engineering"
+  ],
+  "vercel-2026-dong-1500-issue-bang-agent": [
+   "coding-agent-trong-engineering"
+  ],
+  "vercel-2023-next-14-server-actions-ppr": [
+   "kien-truc-frontend",
+   "batching-va-round-trip",
+   "ci-va-build-quy-mo-lon"
+  ],
+  "vercel-2026-turbopack-giam-bo-nho": [
+   "ci-va-build-quy-mo-lon",
+   "cache-va-invalidation"
+  ],
+  "vercel-2024-next-15-doi-mac-dinh-cache": [
+   "cache-va-invalidation",
+   "quan-ly-fleet-va-migrate-code",
+   "bao-mat-ha-tang-va-secret"
+  ],
+  "vercel-2025-next-16-cache-components": [
+   "cache-va-invalidation",
+   "kien-truc-frontend",
+   "batching-va-round-trip",
+   "doi-ngon-ngu-va-runtime"
+  ],
+  "vercel-2026-turbopack-server-fast-refresh": [
+   "ci-va-build-quy-mo-lon",
+   "kien-truc-frontend"
+  ],
+  "vercel-2022-next-13-app-router-beta": [
+   "kien-truc-frontend",
+   "doi-ngon-ngu-va-runtime"
+  ],
+  "vercel-2026-connect-token-ngan-han": [
+   "xac-thuc-va-phan-quyen",
+   "bao-mat-ha-tang-va-secret"
+  ],
+  "vercel-2023-app-router-uu-tien-thang-6": [
+   "kien-truc-frontend",
+   "migration-khong-downtime"
+  ],
+  "vercel-2026-nextjs-cho-agent": [
+   "coding-agent-trong-engineering"
   ]
  },
  "url_slug": {
@@ -5068,7 +5190,38 @@
   "https://vercel.com/blog/a-sandbox-without-a-network-boundary-is-only-half-a-sandbox": "vercel-2026-sandbox-network-boundary",
   "https://vercel.com/blog/building-a-software-factory-for-ai-sdk": "vercel-2026-software-factory-ai-sdk",
   "https://vercel.com/blog/fluid-compute-takes-any-shape": "vercel-2026-fluid-compute-moi-hinh-dang",
-  "https://vercel.com/blog/how-we-migrated-the-database-behind-every-vercel-build": "vercel-2026-migrate-database-moi-build"
+  "https://vercel.com/blog/how-we-migrated-the-database-behind-every-vercel-build": "vercel-2026-migrate-database-moi-build",
+  "https://replicate.com/blog/machine-learning-needs-better-tools": "replicate-2023-ml-needs-better-tools",
+  "https://replicate.com/blog/lora-faster-fine-tuning-of-stable-diffusion": "replicate-2023-lora-nhanh-hon-dreambooth",
+  "https://replicate.com/blog/streaming": "replicate-2023-streaming-llm-sse",
+  "https://replicate.com/blog/autocog": "replicate-2023-autocog",
+  "https://replicate.com/blog/llama-2-grammars": "replicate-2023-llama-2-grammars",
+  "https://replicate.com/blog/run-bge-embedding-models": "replicate-2023-embedding-ma-nguon-re-hon",
+  "https://replicate.com/blog/shared-network-vulnerability-disclosure": "replicate-2024-shared-network-lo-hong",
+  "https://replicate.com/blog/flux-is-fast-and-open-source": "replicate-2024-flux-nhanh-va-mo-nguon",
+  "https://replicate.com/blog/fast-flux-fine-tunes": "replicate-2024-flux-fine-tune-nhanh",
+  "https://replicate.com/blog/nvidia-l40s-gpus-are-here": "replicate-2024-doi-gpu-a40-sang-l40s",
+  "https://replicate.com/blog/torch-compile-caching": "replicate-2025-torch-compile-caching",
+  "https://replicate.com/blog/flux-kontext-optimization": "replicate-2025-flux-kontext-taylorseer",
+  "https://replicate.com/blog/remote-mcp-server": "replicate-2025-remote-mcp-server",
+  "https://nextjs.org/blog/next-9-5": "vercel-2020-next-9-5-isr",
+  "https://nextjs.org/blog/next-12": "vercel-2021-next-12-compiler-rust",
+  "https://nextjs.org/blog/next-12-2": "vercel-2022-next-12-2-isr-theo-yeu-cau",
+  "https://nextjs.org/blog/next-13": "vercel-2022-next-13-app-router-beta",
+  "https://nextjs.org/blog/next-13-4": "vercel-2023-next-13-4-app-router-stable",
+  "https://nextjs.org/blog/june-2023-update": "vercel-2023-app-router-uu-tien-thang-6",
+  "https://nextjs.org/blog/next-14": "vercel-2023-next-14-server-actions-ppr",
+  "https://nextjs.org/blog/next-15": "vercel-2024-next-15-doi-mac-dinh-cache",
+  "https://nextjs.org/blog/next-16": "vercel-2025-next-16-cache-components",
+  "https://nextjs.org/blog/next-16-1": "vercel-2025-next-16-1-cache-dia-turbopack",
+  "https://nextjs.org/blog/security-update-2025-12-11": "vercel-2025-security-update-rsc-dos",
+  "https://nextjs.org/blog/agentic-future": "vercel-2026-nextjs-cho-agent",
+  "https://nextjs.org/blog/next-16-2-turbopack": "vercel-2026-turbopack-server-fast-refresh",
+  "https://nextjs.org/blog/next-16-2-ai": "vercel-2026-next-16-2-agents-md",
+  "https://nextjs.org/blog/next-16-3-ai-improvements": "vercel-2026-next-16-3-docs-cho-agent",
+  "https://nextjs.org/blog/next-16-3-turbopack": "vercel-2026-turbopack-giam-bo-nho",
+  "https://vercel.com/blog/the-end-of-credential-sprawl-for-agents": "vercel-2026-connect-token-ngan-han",
+  "https://nextjs.org/blog/how-we-closed-1500-github-issues": "vercel-2026-dong-1500-issue-bang-agent"
  },
  "skipped": {
   "https://engineering.zalando.com/posts/2016/07/scaling-our-tech-organization-and-architecture.html": "chỉ là link video talk, không có nội dung",
@@ -5228,6 +5381,41 @@
   "https://nextjs.org/blog/next-16-beta": "release note của phiên bản Next.js (danh sách tính năng và breaking change); loại theo tiêu đề, chưa tải",
   "https://nextjs.org/blog/next-16-2": "release note của phiên bản Next.js (danh sách tính năng và breaking change); loại theo tiêu đề, chưa tải",
   "https://nextjs.org/blog/next-16-3": "release note của phiên bản Next.js (danh sách tính năng và breaking change); loại theo tiêu đề, chưa tải",
-  "https://nextjs.org/blog/next-16-4": "release note của phiên bản Next.js (danh sách tính năng và breaking change); loại theo tiêu đề, chưa tải"
+  "https://nextjs.org/blog/next-16-4": "release note của phiên bản Next.js (danh sách tính năng và breaking change); loại theo tiêu đề, chưa tải",
+  "https://replicate.com/blog/model-docs": "hướng dẫn hoặc bài thực hành/giới thiệu model (tutorial, không phải engineering hệ thống); loại theo tiêu đề và độ dài, chỉ tải để đếm từ, chưa đọc kỹ",
+  "https://replicate.com/blog/grab-hundreds-of-images-with-clip-and-laion": "hướng dẫn dùng clip-retrieval để thu ảnh từ LAION; đã đọc đầu bài",
+  "https://replicate.com/blog/build-a-robot-artist-for-your-discord-server-with-stable-diffusion": "hướng dẫn hoặc bài thực hành/giới thiệu model (tutorial, không phải engineering hệ thống); loại theo tiêu đề và độ dài, chỉ tải để đếm từ, chưa đọc kỹ",
+  "https://replicate.com/blog/constraining-clipdraw": "hướng dẫn hoặc bài thực hành/giới thiệu model (tutorial, không phải engineering hệ thống); loại theo tiêu đề và độ dài, chỉ tải để đếm từ, chưa đọc kỹ",
+  "https://replicate.com/blog/exploring-text-to-image-models": "hướng dẫn notebook khám phá model text-to-image; đã đọc đầu bài",
+  "https://replicate.com/blog/run-stable-diffusion-on-m1-mac": "hướng dẫn hoặc bài thực hành/giới thiệu model (tutorial, không phải engineering hệ thống); loại theo tiêu đề và độ dài, chỉ tải để đếm từ, chưa đọc kỹ",
+  "https://replicate.com/blog/dreambooth-api": "hướng dẫn dùng API DreamBooth (API đã ngừng 8/2024); đã đọc đầu bài",
+  "https://replicate.com/blog/run-llama-locally": "hướng dẫn chạy Llama 2 cục bộ bằng llama.cpp, Ollama, MLC; đã đọc đầu bài",
+  "https://replicate.com/blog/how-to-prompt-llama": "hướng dẫn hoặc bài thực hành/giới thiệu model (tutorial, không phải engineering hệ thống); loại theo tiêu đề và độ dài, chỉ tải để đếm từ, chưa đọc kỹ",
+  "https://replicate.com/blog/how-to-tune-a-realistic-voice-clone": "hướng dẫn hoặc bài thực hành/giới thiệu model (tutorial, không phải engineering hệ thống); loại theo tiêu đề và độ dài, chỉ tải để đếm từ, chưa đọc kỹ",
+  "https://replicate.com/blog/fine-tune-llama-2": "hướng dẫn hoặc bài thực hành/giới thiệu model (tutorial, không phải engineering hệ thống); loại theo tiêu đề và độ dài, chỉ tải để đếm từ, chưa đọc kỹ",
+  "https://replicate.com/blog/fine-tune-musicgen": "hướng dẫn hoặc bài thực hành/giới thiệu model (tutorial, không phải engineering hệ thống); loại theo tiêu đề và độ dài, chỉ tải để đếm từ, chưa đọc kỹ",
+  "https://replicate.com/blog/fine-tune-sdxl": "hướng dẫn hoặc bài thực hành/giới thiệu model (tutorial, không phải engineering hệ thống); loại theo tiêu đề và độ dài, chỉ tải để đếm từ, chưa đọc kỹ",
+  "https://replicate.com/blog/fine-tune-cold-boots": "thông báo tính năng rất ngắn (khoảng 130 từ, bản trích không giữ danh sách); đã đọc toàn bài, không đủ nội dung kỹ thuật cho một trang",
+  "https://replicate.com/blog/run-latent-consistency-model-on-mac": "hướng dẫn hoặc bài thực hành/giới thiệu model (tutorial, không phải engineering hệ thống); loại theo tiêu đề và độ dài, chỉ tải để đếm từ, chưa đọc kỹ",
+  "https://replicate.com/blog/fine-tune-alpaca-with-lora": "hướng dẫn hoặc bài thực hành/giới thiệu model (tutorial, không phải engineering hệ thống); loại theo tiêu đề và độ dài, chỉ tải để đếm từ, chưa đọc kỹ",
+  "https://replicate.com/blog/how-to-use-rag-with-chromadb-and-mistral-7b-instruct": "hướng dẫn hoặc bài thực hành/giới thiệu model (tutorial, không phải engineering hệ thống); loại theo tiêu đề và độ dài, chỉ tải để đếm từ, chưa đọc kỹ",
+  "https://replicate.com/blog/turn-your-llm-into-a-poet": "hướng dẫn hoặc bài thực hành/giới thiệu model (tutorial, không phải engineering hệ thống); loại theo tiêu đề và độ dài, chỉ tải để đếm từ, chưa đọc kỹ",
+  "https://replicate.com/blog/painting-with-words-a-history-of-text-to-image-ai": "hướng dẫn hoặc bài thực hành/giới thiệu model (tutorial, không phải engineering hệ thống); loại theo tiêu đề và độ dài, chỉ tải để đếm từ, chưa đọc kỹ",
+  "https://replicate.com/blog/replicate-scaffold": "hướng dẫn hoặc bài thực hành/giới thiệu model (tutorial, không phải engineering hệ thống); loại theo tiêu đề và độ dài, chỉ tải để đếm từ, chưa đọc kỹ",
+  "https://replicate.com/blog/replicate-alpaca": "hướng dẫn hoặc bài thực hành/giới thiệu model (tutorial, không phải engineering hệ thống); loại theo tiêu đề và độ dài, chỉ tải để đếm từ, chưa đọc kỹ",
+  "https://replicate.com/blog/ai-video-is-having-its-stable-diffusion-moment": "bài quan điểm kèm bảng model video, không có nội dung kỹ thuật hệ thống; đã đọc đầu bài",
+  "https://replicate.com/blog/fine-tune-flux-with-an-api": "hướng dẫn hoặc bài thực hành/giới thiệu model (tutorial, không phải engineering hệ thống); loại theo tiêu đề và độ dài, chỉ tải để đếm từ, chưa đọc kỹ",
+  "https://replicate.com/blog/flux-first-impressions": "cảm nhận về chất lượng ảnh của FLUX.1 qua prompt mẫu; đã đọc đầu bài",
+  "https://replicate.com/blog/push-a-custom-sd3": "hướng dẫn từng bước đóng gói SD3 bằng Cog và đẩy lên Replicate; đã đọc đầu bài",
+  "https://replicate.com/blog/run-stable-diffusion-3-on-apple-silicon-mac": "hướng dẫn hoặc bài thực hành/giới thiệu model (tutorial, không phải engineering hệ thống); loại theo tiêu đề và độ dài, chỉ tải để đếm từ, chưa đọc kỹ",
+  "https://replicate.com/blog/using-synthetic-data-to-improve-flux-finetunes": "hướng dẫn tạo dữ liệu train tổng hợp cho fine-tune (kỹ thuật ML cho người dùng), không phải hệ thống; đã đọc đầu bài",
+  "https://replicate.com/blog/compare-ai-video-models": "so sánh model video của bên thứ ba (bảng giá, tốc độ, tính năng), không phải kỹ thuật hạ tầng; đã đọc đầu bài",
+  "https://replicate.com/blog/new-search-api": "thông báo API tìm kiếm; phần lọc jq cho ngữ cảnh LLM trùng với bài remote MCP đã ingest; đã đọc đầu bài",
+  "https://replicate.com/blog/nvidia-h100-gpus-are-here": "thông báo phần cứng kèm bảng giá và lệnh curl, đã đọc đầu bài",
+  "https://replicate.com/blog/replicate-cloudflare": "thông báo sáp nhập (Replicate vào Cloudflare), đã đọc toàn bài; không có nội dung kỹ thuật",
+  "https://replicate.com/blog/compare-image-editing-models": "so sánh model sửa ảnh của bên thứ ba bằng ảnh mẫu; đã đọc đầu bài",
+  "https://replicate.com/blog/fine-tune-video": "hướng dẫn hoặc bài thực hành/giới thiệu model (tutorial, không phải engineering hệ thống); loại theo tiêu đề và độ dài, chỉ tải để đếm từ, chưa đọc kỹ",
+  "https://nextjs.org/blog/nextjs-security-update-october-14-2026": "advisory bảo mật (danh sách CVE + phiên bản vá, không nêu cơ chế hay thay đổi hệ thống); đã đọc toàn bài (đợt 58)",
+  "https://nextjs.org/blog/building-app-like-experiences-with-nextjs-16-3": "hướng dẫn qua bốn app demo cho tính năng 16.3 (Instant Navigations, đã có ở vercel-2026-next-16-3-instant-navigations); đã đọc đầu bài và các mục (đợt 58)"
  }
 }
