@@ -7,7 +7,7 @@ sources: 4
 # Upstash
 
 ## Mạch tiến hoá
-Nhà cung cấp Redis serverless. Sau vụ mất một AZ của AWS tháng 5/2026, họ mô tả failover multi-AZ: bầu replica có số thứ tự ghi cao nhất, từ chối promote bản thiếu, trộn sau split-brain, backpressure lên ghi khi replica trễ, read-your-writes khi đọc replica [[upstash-2026-redis-khi-mat-az]]. QStash (2026) thêm backpressure theo bộ nhớ và chặn tạm endpoint treo của khách [[upstash-2026-qstash-tin-cay]]. Upstash cũng mô tả lớp giám sát từ bên ngoài: mỗi replica một check, và sự cố chỉ đóng khi check bên ngoài xanh lại [[upstash-2026-uptime-monitoring]]. Năm 2026, Redis Search được dựng trong chính DB: Tantivy ghi segment lên kho key-value được nhân bản, có queue bền để phát lại [[upstash-2026-redis-search]].
+Nhà cung cấp Redis serverless. Sau vụ mất một AZ của AWS tháng 5/2026, họ mô tả failover multi-AZ: bầu replica có số thứ tự ghi cao nhất, từ chối promote bản thiếu, trộn sau split-brain, backpressure lên ghi khi replica trễ, read-your-writes khi đọc replica [[upstash-2026-redis-khi-mat-az]]. QStash (2026) thêm backpressure theo bộ nhớ và chặn tạm endpoint treo của khách [[upstash-2026-qstash-tin-cay]]. Upstash cũng mô tả lớp giám sát từ bên ngoài: mỗi replica một check, và incident chỉ đóng khi check bên ngoài xanh lại [[upstash-2026-uptime-monitoring]]. Năm 2026, Redis Search được dựng trong chính DB: Tantivy ghi segment lên kho key-value được nhân bản, có queue bền để phát lại [[upstash-2026-redis-search]].
 
 ## Timeline
 Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).

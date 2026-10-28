@@ -7,7 +7,7 @@ sources: 2
 # Elastic
 
 ## Mạch tiến hoá
-Elastic (nhà cung cấp Elasticsearch) xuất hiện trong wiki qua các bài 2026 về vector search. Năm 2026, query vector có filter được engine tự chọn lọc trước hay lọc sau theo độ chọn lọc ước tính, có thử lại và lùi về lọc trước để không bao giờ trả thiếu kết quả [[elastic-2026-knn-filter-post-filtering]]. Cũng năm 2026, việc dựng index HNSW được đẩy sang GPU để không tranh CPU với query [[elastic-2026-gpu-vector-indexing-cuvs]].
+Elastic (nhà cung cấp Elasticsearch) xuất hiện trong wiki qua các bài 2026 về vector search. Năm 2026, query vector có filter được engine tự chọn lọc trước hay lọc sau theo độ chọn lọc ước tính, có retry và lùi về lọc trước để không bao giờ trả thiếu kết quả [[elastic-2026-knn-filter-post-filtering]]. Cũng năm 2026, việc dựng index HNSW được đẩy sang GPU để không tranh CPU với query [[elastic-2026-gpu-vector-indexing-cuvs]].
 
 ## Timeline
 Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).

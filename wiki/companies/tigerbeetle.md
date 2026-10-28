@@ -7,7 +7,7 @@ sources: 3
 # TigerBeetle
 
 ## Mạch tiến hoá
-TigerBeetle là database chỉ cho OLTP kiểu debit/credit. Bài 2026 (bản viết của một talk) lập luận rằng scale là khả năng sống sót, rằng sharding thua scale dọc khi có tranh chấp, và đề xuất "diagonal scaling": replicated state machine nhỏ, nóng, cộng object storage cho dữ liệu lạnh để giới hạn thời gian hồi phục [[tigerbeetle-2026-trillion-transactions]]. Bài 2024 kể lý do ra đời: theo nhà sáng lập, khoá dòng giữ qua round-trip mạng và vài tài khoản nội bộ nóng làm database đa dụng không scale được ghi sổ kép, nên TigerBeetle gom tới 8000 giao dịch vào một request và bỏ row lock [[tigerbeetle-2024-transaction-processing]]. Năm 2026 họ mô tả cách kiểm chứng từ trong ra bằng simulator chạy code thật, bổ sung cho Jepsen [[tigerbeetle-2026-protocol-aware-dst]].
+TigerBeetle là database chỉ cho OLTP kiểu debit/credit. Bài 2026 (bản viết của một talk) lập luận rằng scale là khả năng sống sót, rằng sharding thua scale dọc khi có tranh chấp, và đề xuất "diagonal scaling": replicated state machine nhỏ, nóng, cộng object storage cho dữ liệu lạnh để giới hạn thời gian hồi phục [[tigerbeetle-2026-trillion-transactions]]. Bài 2024 kể lý do ra đời: theo nhà sáng lập, row lock giữ qua network round-trip và vài tài khoản nội bộ nóng làm database đa dụng không scale được ghi sổ kép, nên TigerBeetle gom tới 8000 giao dịch vào một request và bỏ row lock [[tigerbeetle-2024-transaction-processing]]. Năm 2026 họ mô tả cách kiểm chứng từ trong ra bằng simulator chạy code thật, bổ sung cho Jepsen [[tigerbeetle-2026-protocol-aware-dst]].
 
 ## Timeline
 Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).

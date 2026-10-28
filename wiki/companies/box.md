@@ -14,7 +14,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 
 | Năm | Giai đoạn | Thay đổi | Nguồn |
 |---|---|---|---|
-| ~2017 | 3. Quy mô lớn | Snitch: S3A + metastore DynamoDB phát hiện và chờ list nhất quán, salt khoá chống hot partition, ép qua core-site.xml; chạy hơn một năm (bài 11/2018). | [[box-2018-snitch-s3-consistency]] |
+| ~2017 | 3. Quy mô lớn | Snitch: S3A + metastore DynamoDB phát hiện và chờ list nhất quán, salt lock chống hot partition, ép qua core-site.xml; chạy hơn một năm (bài 11/2018). | [[box-2018-snitch-s3-consistency]] |
 
 ## Concept liên quan
 - [[hot-partition-va-thundering-herd]]

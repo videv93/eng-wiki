@@ -14,7 +14,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 
 | Năm | Giai đoạn | Thay đổi | Nguồn |
 |---|---|---|---|
-| 2019 | 3. Quy mô lớn | Ba lần downtime (92/51/34 phút) vì DB dùng chung: vòng phản hồi dương sau failover; admission control (innodb_thread_concurrency + ứng dụng), khoá Redis, load test tới khi hỏng. | [[asana-2019-phan-tich-downtime]] |
+| 2019 | 3. Quy mô lớn | Ba lần downtime (92/51/34 phút) vì DB dùng chung: vòng phản hồi dương sau failover; admission control (innodb_thread_concurrency + ứng dụng), Redis lock, load test tới khi hỏng. | [[asana-2019-phan-tich-downtime]] |
 | 2019 | 3. Quy mô lớn | Vùng EU: domain DB không mở qua ranh giới vùng, master shard ở Mỹ qua mesh xuyên vùng, mỗi session một domain shard (bài 3/2020). | [[asana-2020-data-center-eu]] |
 
 ## Concept liên quan

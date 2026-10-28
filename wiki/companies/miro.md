@@ -17,7 +17,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 | 2019 | 2. Tăng trưởng | Bản load test đầu tiên ở mốc 12.000 user đồng thời, đúng lúc production sập 2 giờ; chuyển sang hạ tầng load test thường trực (bài 2020). | [[miro-2020-load-test-dang-tin]] |
 | 2020 | 2. Tăng trưởng | Prometheus HA bằng cặp giống hệt, Alertmanager cluster, PushGateway active/passive; lưu dài hạn VictoriaMetrics. | [[miro-2020-prometheus-ha]] |
 | 2020 | 2. Tăng trưởng | Khoảng 100 máy sinh tải, 150 máy service mỗi lần test; Terraform/Ansible, autoscale và monitoring giống production. | [[miro-2020-ha-tang-load-test]] |
-| 2023 | 3. Quy mô lớn | API công khai design-first: test sinh từ file OpenAPI bằng đồ thị phụ thuộc giữa endpoint. | [[miro-2023-contract-testing-tu-openapi]] |
+| 2023 | 3. Quy mô lớn | API công khai design-first: test sinh từ file OpenAPI bằng dependency graph giữa endpoint. | [[miro-2023-contract-testing-tu-openapi]] |
 
 ## Concept liên quan
 - [[chi-phi-ha-tang]]

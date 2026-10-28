@@ -24,11 +24,11 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 | 2024 | 4. Điều chỉnh | Web: dùng lại web Nhật cho Đài Loan/Hồng Kông (2024) → app mới Next.js App Router/RSC, BFF chung ConnectRPC, subdomain theo vùng (bài 10/2025). | [[mercari-2025-global-web-app]] |
 | 2025 | 3. Quy mô lớn | Quy trình bắt gói tin tự phục vụ trên Kubernetes: Ephemeral Container + quyền tạm qua Carrier, tcpdump -i any sau Istio mTLS. | [[mercari-2025-bat-goi-tin-kubernetes]] |
 | 2025 | 3. Quy mô lớn | Turborepo remote cache chạy ngay trong job GitHub Actions (action nền hoặc sidecar); task −50%, job −30% ở repo module hoá tốt (bài 2026). | [[mercari-2026-turborepo-remote-cache]] |
-| 2025 | 4. Điều chỉnh | Global App: nền tảng toàn cầu lai mở rộng/xây lại; modular monolith một binary, module bật/tắt để deploy tách, tầng phụ thuộc một chiều, 18 module; AlloyDB dùng chung cụm. | [[mercari-2025-ha-tang-global-app]] |
+| 2025 | 4. Điều chỉnh | Global App: nền tảng toàn cầu lai mở rộng/xây lại; modular monolith một binary, module bật/tắt để deploy tách, tầng phụ thuộc một chiều, 18 module; AlloyDB dùng chung cluster. | [[mercari-2025-ha-tang-global-app]] |
 | 2025 | 3. Quy mô lớn | Đơn hàng: lifecycle theo mặt hàng, saga có điều phối (Magician của Merpay) với giao dịch bù. | [[mercari-2025-order-management-global]] |
 | 2025 | 3. Quy mô lớn | Chọn DB: ma trận 11 tiêu chí + YCSB; AlloyDB làm DB chính, Spanner cho phần cần nhất quán toàn cầu. | [[mercari-2025-benchmark-database-global-app]] |
 | 2025 | 3. Quy mô lớn | Search Global App: VAIS:C managed để ra nhanh, chuyển Elasticsearch khi traffic lớn; backend có plugin, tách trừu tượng engine; lớp tính năng dùng lại trên EaaS. | [[mercari-2025-search-backend-global-app]] |
-| 2025 | 3. Quy mô lớn | Đồng bộ sản phẩm B2C từ Shops: live sync qua Pub/Sub + backfill từ BigQuery, Sync Tracker chống trùng/sai thứ tự, phát hành từ một shop. | [[mercari-2025-tich-hop-san-pham-b2c]] |
+| 2025 | 3. Quy mô lớn | Sync sản phẩm B2C từ Shops: live sync qua Pub/Sub + backfill từ BigQuery, Sync Tracker chống trùng/sai thứ tự, phát hành từ một shop. | [[mercari-2025-tich-hop-san-pham-b2c]] |
 | 2025 | 3. Quy mô lớn | Web monorepo pnpm + Turborepo, tầng app/feature/domain/core, i18n theo module qua import context và bundler alias. | [[mercari-2025-i18n-web-monorepo]] |
 | 2025 | 3. Quy mô lớn | Web: Data Access Layer duy nhất gọi BFF, interceptor cho request id/auth/locale, một lời gọi mỗi màn hình (bài 11/2025). | [[mercari-2025-data-fetching-web]] |
 | 2025 | 3. Quy mô lớn | iOS: repo app Nhật thành monorepo nhiều sản phẩm trên Bazel (hơn 900 module), không dùng lại module tính năng. | [[mercari-2025-ios-monorepo]] |

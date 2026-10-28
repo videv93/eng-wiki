@@ -14,7 +14,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 
 | Năm | Giai đoạn | Thay đổi | Nguồn |
 |---|---|---|---|
-| 2026 | 3. Quy mô lớn | E2EE cho Kafka: DEK/KEK, plaintext fallback, rollout theo tỉ lệ trong hai tuần, xoay khoá chồng lấn; CPU tăng dưới khoảng 1%. | [[line-2026-e2ee-kafka]] |
+| 2026 | 3. Quy mô lớn | E2EE cho Kafka: DEK/KEK, plaintext fallback, rollout theo tỉ lệ trong hai tuần, key rotation chồng lấn; CPU tăng dưới khoảng 1%. | [[line-2026-e2ee-kafka]] |
 | 2026 | 4. Điều chỉnh | Flava DBaaS: operator trên Kubernetes, infra operator tách IaaS, công cụ migrate tự phục vụ. | [[line-2026-flava-dbaas]] |
 
 ## Concept liên quan
