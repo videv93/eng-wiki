@@ -25,7 +25,7 @@ read_via: browser
 - MySQL 5.6 chạy song song các transaction **khác schema** (coi như không xung đột). Còn transaction cùng schema thì chưa.
 
 ## Cơ chế: lấy song song từ group commit
-- MariaDB 10.0 và MySQL 5.7 dựa vào **binary log group commit**: các transaction commit cùng lúc được ghi vào binlog bằng một thao tác. Commit cùng lúc nghĩa là chúng không giữ khoá của nhau, nên chạy song song trên slave là an toàn.
+- MariaDB 10.0 và MySQL 5.7 dựa vào **binary log group commit**: các transaction commit cùng lúc được ghi vào binlog bằng một thao tác. Commit cùng lúc nghĩa là chúng không giữ lock của nhau, nên chạy song song trên slave là an toàn.
 - Master ghi thông tin nhóm commit vào binlog; slave đọc thông tin đó để chạy song song.
 
 ## Vấn đề: intermediate master làm rơi mất song song
@@ -34,7 +34,7 @@ read_via: browser
 - Đo trên 4 môi trường thử nghiệm với workload production (MariaDB 10.0.16; MySQL 5.7 cho kết quả gần giống), theo dõi `BINLOG_COMMITS` và `BINLOG_GROUP_COMMITS` ở cả master lẫn slave: kích thước nhóm trung bình trên slave nhỏ hơn hẳn. Theo Booking, **intermediate master chia độ song song cho slave phía sau ít nhất 2 lần, có khi gần 4 lần**.
 
 ## Lời giải theo Booking
-- Cho mọi slave replicate thẳng từ master thì tăng tải master, và không thực tế giữa các site: mỗi site thường có 50, có khi hơn 100 slave, sẽ tốn băng thông WAN.
+- Cho mọi slave replicate thẳng từ master thì tăng tải master, và không thực tế giữa các site: mỗi site thường có 50, có khi hơn 100 slave, sẽ tốn bandwidth WAN.
 - Thay intermediate master bằng **Binlog Server**: nó gửi cho slave **đúng binlog lấy từ master**, nên mọi slave dù nối trực tiếp hay qua Binlog Server đều thấy cùng thông tin song song. Theo Booking, muốn tận dụng parallel replication thì intermediate master phải biến mất.
 
 ## Vì sao
@@ -42,7 +42,7 @@ read_via: browser
 - Booking đã có Binlog Server cho lý do khác (giảm tải, chuyển tiếp giữa site), nên lời giải là dùng lại một thành phần sẵn có.
 
 ## Bài học cho SWE
-- Trần ghi của cụm MySQL nhiều tầng nằm ở luồng apply của slave, và mỗi tầng relay có thể làm trần đó thấp thêm ([[failover-va-replica]]).
+- Trần ghi của cluster MySQL nhiều tầng nằm ở luồng apply của slave, và mỗi tầng relay có thể làm trần đó thấp thêm ([[failover-va-replica]]).
 - Một tầng chuyển tiếp nên **chuyển nguyên văn** thay vì xử lý lại rồi phát ra; xử lý lại làm rơi metadata tầng sau cần.
 - Đo trên workload thật bằng chính counter của engine (số commit / số group commit) trước khi tin con số benchmark.
 

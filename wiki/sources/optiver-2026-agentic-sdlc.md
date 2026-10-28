@@ -35,7 +35,7 @@ fulltext: true
 ## Bài học cho SWE
 - Muốn agent làm việc tất định thì biến mỗi bước thành nước đi hiển nhiên hoặc được ghi rõ, và để code kiểm kết quả từng bước.
 - Công cụ tốt cho agent (config chuẩn, ít prompt, lệnh đạt/không đạt) thường tốt hơn cho người.
-- Bước tiếp của Optiver: tổng quát hoá framework cho việc dài hơi có cấu trúc khác, đầu tư eval, môi trường cách ly, governance (danh tính, audit, policy), giữ người ở review kiến trúc, quyết định rủi ro và miền mới.
+- Bước tiếp của Optiver: tổng quát hoá framework cho việc dài hơi có cấu trúc khác, đầu tư eval, sandbox, governance (danh tính, audit, policy), giữ người ở review kiến trúc, quyết định rủi ro và miền mới.
 
 ## Liên quan
 - [[mercari-2025-agent-trong-web-monorepo]] · [[anthropic-2026-claude-code-auto-mode]] · [[shopify-2026-helix-native-migration]] (agent cần cổng và context)

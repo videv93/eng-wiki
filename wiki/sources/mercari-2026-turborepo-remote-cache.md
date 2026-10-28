@@ -23,13 +23,13 @@ fulltext: true
 
 ## Thay đổi chính
 - **Ba phương án cho server cache:**
-  - *Microservice trên GKE* như thông lệ công ty: cụm CI ở Mỹ, cụm GKE chính ở Nhật, nên latency cao và phí truyền dữ liệu **0,08 USD/GiB** quá đắt; một server chung cho mọi repo còn gây **cache pollution** và khó phân quyền.
+  - *Microservice trên GKE* như thông lệ công ty: cluster CI ở Mỹ, cluster GKE chính ở Nhật, nên latency cao và phí truyền dữ liệu **0,08 USD/GiB** quá đắt; một server chung cho mọi repo còn gây **cache pollution** và khó phân quyền.
   - *Cloud Run ở Mỹ*: rẻ về truyền dữ liệu, nhưng muốn tách cache theo repo thì phải có rất nhiều instance, tốn compute.
   - *Custom GitHub Action* (chọn): chạy chính server cache **ngay trong job**, lưu artifact trên storage của Google Cloud qua Workload Identity sẵn có của runner. Họ thừa nhận cách này "khác thường" nhưng rẻ và nhanh nhất.
 - **Hai dạng:** action JavaScript khởi động server như tiến trình Node.js nền và tự đặt `TURBO_API`, `TURBO_TOKEN`, `TURBO_TEAM` (người dùng chỉ thêm một bước vào workflow); với build trong Docker thì chạy server như **container sidecar** chung network namespace, khởi động sau bước lấy credential (nên không dùng service container của GitHub, vốn khởi động từ đầu job).
 
 ## Kết quả (theo Mercari)
-- Trên monorepo của chính đội: build vốn nhanh, cải thiện ít dù tỉ lệ trúng cache cao.
+- Trên monorepo của chính đội: build vốn nhanh, cải thiện ít dù tỉ lệ cache hit cao.
 - Trên một repo lớn, module hoá tốt: thời gian task Turbo giảm khoảng **50%**, tổng thời gian job giảm khoảng **30%**.
 - Khi thay đổi chạm nhiều package, có lúc **chậm hơn**: server cache mất khoảng **10 giây** khởi động, ăn hết lợi ích với task ngắn; họ tính viết server nhẹ hơn.
 - Repo có một ứng dụng lớn không phụ thuộc package nội bộ thì gần như không lợi gì; theo họ, đây là động lực để module hoá.

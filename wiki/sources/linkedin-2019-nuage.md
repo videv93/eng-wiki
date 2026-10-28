@@ -23,10 +23,10 @@ fulltext: true
 ## Thay đổi chính
 - **Platform hoá:** không viết riêng cho từng hệ; mỗi hệ tích hợp bằng một template ứng dụng + SDK module cắm vào được, chỉ tuỳ biến khi thật cần (ví dụ bước cần duyệt tay).
 - **Tập trung → phân tán:** bắt đầu tập trung khi chỉ hỗ trợ một hệ; lỗi một thành phần kéo cả hệ. Chuyển sang các microservice quản lý, chỉ gọi hệ phía dưới khi cần.
-- **Bị động → chủ động:** thu số liệu realtime để dự đoán khủng hoảng capacity, phát hiện DB có **hot partition** trước khi bị throttle, tự chỉnh capacity, dự đoán khi nào mở rộng cụm, dự đoán tác động khi đổi quota phía trên.
+- **Bị động → chủ động:** thu số liệu realtime để dự đoán khủng hoảng capacity, phát hiện DB có **hot partition** trước khi bị throttle, tự chỉnh capacity, dự đoán khi nào mở rộng cluster, dự đoán tác động khi đổi quota phía trên.
 - **Tự động hoá quy trình nhiều hệ:** ví dụ xoá một DB: chặn ghi, pause mọi CDC stream, báo consumer phía dưới, thu hồi quyền, chờ một thời gian, rồi mới xoá cứng online lẫn offline (trước đây mất vài tuần làm tay).
 - **Tính năng chung cho mọi hệ:**
-  - Provisioning: chọn cụm (mặc định best fit, tuỳ biến theo hệ).
+  - Provisioning: chọn cluster (mặc định best fit, tuỳ biến theo hệ).
   - **ACL bắt buộc khi tạo tài nguyên**; ai muốn truy cập thì Nuage mở review cho chủ tài nguyên, tài nguyên quan trọng qua cả đội Security; luật được router của từng hệ poll để thực thi.
   - Workflow dài (vài phút tới vài ngày) chạy trên **Helix Task Framework** dạng DAG.
   - **Quota:** cấu hình qua Nuage, thư viện thực thi chạy trong router/app server, cache quota, nhận cập nhật tức thì qua ZooKeeper; throttle theo số request hoặc chi phí request.

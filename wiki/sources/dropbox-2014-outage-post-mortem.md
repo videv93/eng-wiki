@@ -2,13 +2,13 @@
 type: "source"
 company: "Dropbox"
 year: 2014
-year_note: "Đăng 2014-01-12 theo metadata trang (sự cố từ tối thứ Sáu 2014-01-10). Ngoài Roadmap đọc (sheet 'Tất cả bài')."
+year_note: "Đăng 2014-01-12 theo metadata trang (incident từ tối thứ Sáu 2014-01-10). Ngoài Roadmap đọc (sheet 'Tất cả bài')."
 stage: "3. Quy mô lớn"
 difficulty: "Cơ bản"
 assessed_by: wiki
 roadmap: "3. Hệ phân tán & độ tin cậy"
 url: "https://dropbox.tech/infrastructure/outage-post-mortem"
-tags: "Sự cố, nâng cấp OS, script bảo trì, MySQL master-replica, khôi phục từ backup, replay binlog song song, kiểm trạng thái cục bộ"
+tags: "Incident, nâng cấp OS, script bảo trì, MySQL master-replica, khôi phục từ backup, replay binlog song song, kiểm trạng thái cục bộ"
 concepts: ["su-co-va-postmortem", "failover-va-replica", "tu-dong-hoa-van-hanh"]
 fulltext: true
 ---

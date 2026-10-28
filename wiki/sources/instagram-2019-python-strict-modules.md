@@ -23,7 +23,7 @@ read_via: browser
 - Instagram Server là **monolith Python vài triệu dòng**, hàng trăm commit mỗi ngày, deploy production vài phút một lần (2019). Theo Instagram, các tính năng động của Python ổn với codebase nhỏ và đội có kỷ luật, nhưng thành vấn đề khi hàng trăm developer (nhiều người mới với Python) cùng làm.
 - **Ba nỗi đau:**
   - *Khởi động chậm:* import một module chạy rất nhiều code (biên dịch regex, decorator đăng ký route, thân class, metaclass). Server khởi động **hơn 20 giây**, có lúc tụt về khoảng một phút; gần hết thời gian là import. Vì import có thể có side effect tuỳ ý, **không reload tăng dần một cách an toàn được**, phải khởi động lại từ đầu dù 99% code không đổi. Việc này còn lãng phí compute ở production vì deploy liên tục.
-  - *Side effect khi import không an toàn:* ví dụ lấy cấu hình qua mạng ở mức module: service mạng chết thì server không khởi động được; thứ tự import là thuộc tính nổi lên của toàn hệ, một import vô hại ở chỗ khác có thể làm module dùng service trước khi nó được khởi tạo, có lúc làm sập production.
+  - *Side effect khi import không an toàn:* ví dụ lấy cấu hình qua network ở mức module: service network chết thì server không khởi động được; thứ tự import là thuộc tính nổi lên của toàn hệ, một import vô hại ở chỗ khác có thể làm module dùng service trước khi nó được khởi tạo, có lúc làm sập production.
   - *Trạng thái toàn cục khả biến:* gán thuộc tính request vào class (singleton toàn cục) làm bẩn mọi request sau trong tiến trình; monkeypatch trong test gây test flaky nhiều tới mức họ chuyển sang mỗi test một tiến trình.
 
 ## Thay đổi chính

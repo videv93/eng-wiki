@@ -28,7 +28,7 @@ Theo Grab: để kỹ sư tập trung vào business logic thay vì viết boiler
 
 ## Bài học cho SWE
 - Tách microservices xong mà không có "đường ray" chung thì mỗi team sẽ tự làm lại cùng một thứ, theo cách khác nhau.
-- **Contract-first** (proto) cho phép sinh code, client và tài liệu đồng bộ với nhau.
+- **Contract-first** (proto) cho phép sinh code, client và tài liệu sync với nhau.
 - Đưa observability vào framework thay vì để từng team tự nhớ thêm. Twitter làm điều tương tự với Finagle + Viz/Zipkin năm 2013 ([[twitter-2013-tweets-per-second]]).
 - Bài viết mang tính giới thiệu, ít số liệu so sánh trước/sau.
 

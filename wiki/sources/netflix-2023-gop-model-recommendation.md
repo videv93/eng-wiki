@@ -25,7 +25,7 @@ fulltext: true
 - Mục tiêu online là phục vụ các SLA, mức sẵn sàng, ngân sách inference và logic nghiệp vụ khác nhau mà không kéo model về "mẫu số chung thấp nhất".
 
 ## Vì sao
-- Theo Netflix: ít code và ít deploy hơn (mỗi model mới tốn pipeline, nâng framework, sửa lỗi); on-call dễ hơn vì một codebase, ít chuyển ngữ cảnh, ít điểm hỏng; cải tiến cho một use case áp được cho các use case khác mà không làm thêm pipeline; dễ thêm use case mới nhờ schema ngữ cảnh linh hoạt.
+- Theo Netflix: ít code và ít deploy hơn (mỗi model mới tốn pipeline, nâng framework, sửa lỗi); on-call dễ hơn vì một codebase, ít context switch, ít điểm hỏng; cải tiến cho một use case áp được cho các use case khác mà không làm thêm pipeline; dễ thêm use case mới nhờ schema ngữ cảnh linh hoạt.
 - Đánh đổi: feature thêm cho một use case có thể làm hồi quy use case khác; theo Netflix, thực tế chưa thành vấn đề khi các use case đủ gần nhau. Chưa rõ có nên gộp model xếp hạng các đích hoàn toàn khác nhau.
 
 ## Bài học cho SWE

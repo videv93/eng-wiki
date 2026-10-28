@@ -36,7 +36,7 @@ fulltext: true
 ## Bài học cho SWE
 - Phân quyền mô hình hoá theo tài nguyên + thao tác, để người dùng tự ghép vai trò, đỡ hơn định nghĩa trước mọi vai trò.
 - Thứ kiểm được chữ ký mà cũng tạo được chữ ký (HMAC) phải nằm sau một dịch vụ cách ly.
-- Credential cho máy chủ nên suy ra từ hành động của khách và bị khoá vào đúng máy dùng nó.
+- Credential cho server nên suy ra từ hành động của khách và bị khoá vào đúng máy dùng nó.
 
 ## Liên quan
 - [[xac-thuc-va-phan-quyen]]

@@ -23,7 +23,7 @@ fulltext: true
 
 ## Thay đổi chính
 - **Ba lớp:**
-  - *Credits engine:* service gRPC độc lập, là nguồn sự thật cho metadata, chính sách, vòng đời và lịch sử audit của credit. Vòng đời là **máy trạng thái hữu hạn**, mỗi lần đổi trạng thái ghi vào "papertrail" với quy trình hai người duyệt.
+  - *Credits engine:* service gRPC độc lập, là nguồn sự thật cho metadata, chính sách, vòng đời và lịch sử audit của credit. Vòng đời là **finite state machine**, mỗi lần đổi trạng thái ghi vào "papertrail" với quy trình hai người duyệt.
   - *Logical financial account:* nhận ra credit không phải tiền của user theo nghĩa pháp lý mà là tiền của công ty, nên không cần bảo quản, chuyển về ngân hàng hay đối soát với tiền mặt. Thay vì làm hệ số dư riêng, họ **mở rộng nền tảng Money Movement and Storage (MMS)** sẵn có: thêm một biến thể financial account **chỉ là logic**, có số dư trong sổ cái nội bộ nhưng không gắn tài khoản ngân hàng thật nào.
   - *Fee settlement:* áp credit **ngay lúc tính phí**, trước khi phí chạm số dư chính, thay cho giảm giá hồi tố.
 - **Rào chắn chống rò từ logic sang tiền thật** (lỗi nguy hiểm nhất: một bút toán logic kích hoạt dịch chuyển tiền mặt):
@@ -33,7 +33,7 @@ fulltext: true
 - Mỗi bước sinh cùng loại sự kiện sổ cái mà hệ kế toán, báo cáo, data warehouse đã quen, nên không phải dựng pipeline báo cáo song song.
 
 ## Kết quả (theo Stripe)
-- Một primitive thay cho mớ ưu đãi tiền mặt, điều chỉnh tay và giảm giá; chạy nhiều chương trình (ưu đãi trong hợp đồng, trả trước theo năm, credit cho startup, credit bồi thường sau sự cố) mà mở chương trình mới không cần làm riêng. Có ở hơn 26 nước. Credit do Stripe cấp thành loại dùng nhiều nhất dù ban đầu chỉ định làm cho trả trước.
+- Một primitive thay cho mớ ưu đãi tiền mặt, điều chỉnh tay và giảm giá; chạy nhiều chương trình (ưu đãi trong hợp đồng, trả trước theo năm, credit cho startup, credit bồi thường sau incident) mà mở chương trình mới không cần làm riêng. Có ở hơn 26 nước. Credit do Stripe cấp thành loại dùng nhiều nhất dù ban đầu chỉ định làm cho trả trước.
 
 ## Vì sao
 - Dùng lại primitive đã được kiểm nghiệm của nền tảng tiền (financial account, OMT, sổ cái) được luôn tính audit và tích hợp downstream; phần việc mới chỉ còn logic riêng của credit ([[nen-tang-noi-bo-cho-service]]).

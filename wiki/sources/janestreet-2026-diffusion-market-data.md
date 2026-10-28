@@ -20,7 +20,7 @@ fulltext: true
 
 ## Bối cảnh
 - Model thường gặp trong tài chính định lượng nhận luồng sự kiện thị trường của một mã (lệnh treo được thêm, huỷ, khớp) và dự đoán giá tương lai. Model **sinh** thì hiếm hơn: tổng hợp được cả sự kiện sổ lệnh lẫn thời điểm chúng tới sàn, cho các "rollout" giàu chi tiết hơn một điểm dự báo.
-- Dữ liệu thị trường vừa rời rạc vừa liên tục: sổ lệnh tiến hoá theo từng lượt hành động, nhưng giá có số giá trị lớn tới mức gần như liên tục, và thời điểm thì liên tục thật. Phân phối có nhiều "gai": cải thiện giá một tick ("pennying") phổ biến hơn hai tick nhiều; lệnh tới theo cụm, quanh giây tròn.
+- Dữ liệu thị trường vừa rời rạc vừa liên tục: sổ lệnh tiến hoá theo từng lượt hành động, nhưng giá có số giá trị lớn tới mức gần như liên tục, và thời điểm thì liên tục thật. Phân phối có nhiều "gai": cải thiện giá một tick ("pennying") phổ biến hơn hai tick nhiều; lệnh tới theo cluster, quanh giây tròn.
 
 ## Thay đổi chính
 - Dữ liệu: bốn năm cổ phiếu Mỹ, mỗi dòng có timestamp, giá, loại sự kiện (trade, cập nhật giá mua/bán tốt nhất (BBO)…). Model sinh đặc trưng của sự kiện kế tiếp rồi nối vào luồng (autoregressive).

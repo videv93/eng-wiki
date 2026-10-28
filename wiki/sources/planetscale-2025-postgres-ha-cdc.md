@@ -22,9 +22,9 @@ fulltext: true
 CDC từ database là chuyện thường. Theo PlanetScale, thiết kế replication của Postgres làm CDC **ràng buộc** với HA theo cách khó vận hành.
 
 ## Cách Postgres làm
-- Cụm chuẩn: một primary, hai standby semi-sync (`ANY 1 (r1, r2)`), một client CDC đọc **logical replication slot** (pgoutput), poll vài giờ một lần.
+- Cluster chuẩn: một primary, hai standby semi-sync (`ANY 1 (r1, r2)`), một client CDC đọc **logical replication slot** (pgoutput), poll vài giờ một lần.
 - Slot là **đối tượng bền nằm cục bộ trên primary**, giữ `restart_lsn` (WAL cũ nhất cần) và `confirmed_flush_lsn` (vị trí subscriber đã xác nhận). Slot **ghim WAL** trên primary tới khi client tiến lên.
-- Postgres 17 có **failover slot** (đồng bộ trạng thái slot sang ứng viên promote), nhưng standby chỉ đủ điều kiện mang slot sau khi **subscriber đã đẩy slot tiến ít nhất một lần** trong lúc standby đó đang theo dõi. Điều kiện sẵn sàng: slot đã sync, vị trí khớp với standby, slot bền và chưa bị vô hiệu.
+- Postgres 17 có **failover slot** (sync trạng thái slot sang ứng viên promote), nhưng standby chỉ đủ điều kiện mang slot sau khi **subscriber đã đẩy slot tiến ít nhất một lần** trong lúc standby đó đang theo dõi. Điều kiện sẵn sàng: slot đã sync, vị trí khớp với standby, slot bền và chưa bị vô hiệu.
 - Các ca hỏng:
   1. CDC im lâu, slot trên standby ở trạng thái tạm; buộc failover thì luồng CDC gãy, phải khởi tạo lại connector và snapshot lại;
   2. thay replica (basebackup mới): replica mới chưa đủ điều kiện cho tới lần poll tiếp của CDC (ví dụ 6 giờ); mọi switchover trong lúc đó hoặc phải chờ hoặc làm gãy CDC;

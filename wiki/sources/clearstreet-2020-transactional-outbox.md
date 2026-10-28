@@ -36,7 +36,7 @@ fulltext: true
 ## Bài học cho SWE
 - CDC thô là cách nhanh nhất để có event, nhưng biến schema DB thành hợp đồng công khai; outbox là lớp đệm rẻ.
 - Đặt quy ước (hậu tố bảng, schema chuẩn) để công cụ chung xử lý mọi service giống nhau.
-- Bài chưa kể sự cố hay chi phí vận hành (bảng outbox phình, connector lỗi, đổi schema); đó vẫn là phần thiếu.
+- Bài chưa kể incident hay chi phí vận hành (bảng outbox phình, connector lỗi, đổi schema); đó vẫn là phần thiếu.
 
 ## Liên quan
 - [[neon-2025-postgres-as-platform]] (outbox trong Postgres, ví dụ giả định) · [[grammarly-2023-billing-platform]] (outbox chỉ được liệt kê)

@@ -19,7 +19,7 @@ fulltext: true
 > Đồng tác giả Sriram Sankar cũng là đồng tác giả bài Unicorn của Facebook năm 2013 ([[meta-2013-graph-search]]); hai thiết kế giống nhau ở nhiều chỗ (static rank, index dựng offline + live update).
 
 ## Bối cảnh
-- Search của LinkedIn (hơn 300 triệu member, 2014) dựng trên **Lucene**, rồi **đắp thêm từng lớp** mỗi khi gặp giới hạn: **Sensei** (sharding, quản lý cụm), **Search Content Store** (giữ mọi term của entity, vì Lucene cập nhật bằng xoá rồi thêm cả entity), **Zoie** (bản trong bộ nhớ cho phần chưa commit), cùng Bobo, Cleo, Krati, Norbert, đều mở mã nguồn.
+- Search của LinkedIn (hơn 300 triệu member, 2014) dựng trên **Lucene**, rồi **đắp thêm từng lớp** mỗi khi gặp giới hạn: **Sensei** (sharding, quản lý cluster), **Search Content Store** (giữ mọi term của entity, vì Lucene cập nhật bằng xoá rồi thêm cả entity), **Zoie** (bản trong bộ nhớ cho phần chưa commit), cùng Bobo, Cleo, Krati, Norbert, đều mở mã nguồn.
 - Theo LinkedIn, cách scale **phản ứng, hẹp** dẫn tới "chạm tường": tốn thời gian giữ hệ chạy và các mẹo scale:
   - **Dựng lại toàn bộ index cực khó** (index dựng tăng dần), nên ngại cải tiến index; khi index hỏng phải bỏ rất nhiều công.
   - Live update ở **cấp entity**: đổi một term phải thay cả entity hàng trăm term, và phải giữ bản thứ hai của index.

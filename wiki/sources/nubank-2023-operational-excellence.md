@@ -33,7 +33,7 @@ fulltext: true
 - Theo Nubank: nguồn ticket chung (SLO + support) cho dữ liệu để đo các mục tiêu; "cơ chế" (alarm, guard rail, kiểm tra) đáng tin hơn thiện chí.
 
 ## Bài học cho SWE
-- Đặt SLO lúc thiết kế và để vi phạm SLO tự sinh ticket thì on-call có hàng đợi việc đo được, không chỉ alert.
+- Đặt SLO lúc thiết kế và để vi phạm SLO tự sinh ticket thì on-call có queue việc đo được, không chỉ alert.
 - Theo dõi tỉ lệ nguyên nhân gốc tạo mới/đã giải để biết team đang trả nợ hay tích nợ.
 - Viết playbook là việc của ca trực, không là dự án riêng.
 

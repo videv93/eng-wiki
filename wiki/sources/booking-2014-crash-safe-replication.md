@@ -27,7 +27,7 @@ fulltext: true
 
 ## Vấn đề của lời giải đó (theo Booking.com)
 1. Bật trong file cấu hình thì áp dụng **mỗi lần khởi động**, kể cả restart bình thường không có crash.
-2. Slave đang trễ mà restart thì **tải lại binlog từ master**, tốn mạng của master. Đây là mối lo lớn nhất của họ: card mạng của master vốn đã là giới hạn. Slave **delayed replication** giữ hàng chục GB relay log chưa thực thi, restart nó làm quá tải card mạng master trong vài phút; slave ở xa thì bão hoà đường WAN.
+2. Slave đang trễ mà restart thì **tải lại binlog từ master**, tốn network của master. Đây là mối lo lớn nhất của họ: network card của master vốn đã là giới hạn. Slave **delayed replication** giữ hàng chục GB relay log chưa thực thi, restart nó làm quá tải network card master trong vài phút; slave ở xa thì bão hoà đường WAN.
 3. Master không có mặt thì slave không tiến được dù còn nhiều relay log chưa chạy.
 4. Binlog cần đã bị purge trên master thì slave không nối lại được, nên DBA phải chắc mọi slave đã **thực thi** trước khi purge.
 5. Giữ lại relay log (`relay-log-purge=0`) thì bản lưu có thể trùng hoặc thiếu event sau crash.

@@ -25,14 +25,14 @@ fulltext: true
 
 ## Thay đổi chính
 - **Mỗi tài khoản AWS = một môi trường của một project** (least privilege, service control policy khác nhau theo môi trường; nhóm bằng organizational unit).
-- **Tách tài khoản khỏi VPC**: phần cần latency thấp nhất nhưng phải tách quyền quản trị thì ở tài khoản khác nhau trong **một VPC dùng chung** (VPC sharing), cũng giảm phí traffic. Mỗi môi trường có **một tài khoản networking trung tâm**, giao cho team mạng.
-- **Transit Gateway thay VPC peering**, mesh đầy đủ giữa các region; quy hoạch địa chỉ IP với **route summarization** (mỗi region một khối mạng, route toàn cục theo khối) nên khai báo route một lần. PrivateLink cho một số service xuyên môi trường.
-- **Shard dải IP theo cỡ** (nhỏ, vừa, lớn); project lớn lên thì thêm dải mạng vào VPC, không phải dựng lại.
+- **Tách tài khoản khỏi VPC**: phần cần latency thấp nhất nhưng phải tách quyền quản trị thì ở tài khoản khác nhau trong **một VPC dùng chung** (VPC sharing), cũng giảm phí traffic. Mỗi môi trường có **một tài khoản networking trung tâm**, giao cho team network.
+- **Transit Gateway thay VPC peering**, mesh đầy đủ giữa các region; quy hoạch địa chỉ IP với **route summarization** (mỗi region một khối network, route toàn cục theo khối) nên khai báo route một lần. PrivateLink cho một số service xuyên môi trường.
+- **Shard dải IP theo cỡ** (nhỏ, vừa, lớn); project lớn lên thì thêm dải network vào VPC, không phải dựng lại.
 - **Migration:** lập tay bản đồ giao tiếp giữa service để không mang theo route cũ; công cụ nội bộ (Terraform + Go) **tạo tài khoản mới tự động, self-service qua một form, khoảng hai giờ**. Khó nhất là các service "dùng chung" (ví dụ công cụ test như Selenoid) không khớp mô hình "cô lập mặc định".
-- Kết quả theo bài: sẵn sàng cho ít nhất năm region, mọi thứ (môi trường, project, mạng) cô lập mặc định.
+- Kết quả theo bài: sẵn sàng cho ít nhất năm region, mọi thứ (môi trường, project, network) cô lập mặc định.
 
 ## Bài học cho SWE
-- Đa region bắt đầu từ **nền mạng và tài khoản**: ranh giới theo môi trường/project, quy hoạch IP cho route tổng hợp được ([[do-tin-cay-va-multi-region]]).
+- Đa region bắt đầu từ **nền network và tài khoản**: ranh giới theo môi trường/project, quy hoạch IP cho route tổng hợp được ([[do-tin-cay-va-multi-region]]).
 - Ranh giới theo team là ranh giới dễ đổi nhất; đặt ranh giới hạ tầng theo thứ ổn định hơn (project, môi trường).
 - Một migration hạ tầng lớn chỉ đi được khi việc tạo môi trường mới là self-service và nhanh ([[nen-tang-noi-bo-cho-service]]).
 

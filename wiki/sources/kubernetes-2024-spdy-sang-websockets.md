@@ -27,7 +27,7 @@ fulltext: true
 - **Chuyển dần qua nhiều bản, hai phía bật riêng:**
   - Phía server: feature gate `TranslateStreamCloseWebsocketRequests` (exec/attach, có từ v1.29) và `PortForwardWebsockets` (v1.30); tới v1.31 là beta, bật mặc định.
   - Phía client: biến môi trường `KUBECTL_REMOTE_COMMAND_WEBSOCKETS` và `KUBECTL_PORT_FORWARD_WEBSOCKETS`.
-  - `kubectl` 1.31 tự dùng hành vi mới nhưng cần cụm đã bật tính năng phía server; với cụm cũ hơn, có thể tự bật hai feature gate để thử.
+  - `kubectl` 1.31 tự dùng hành vi mới nhưng cần cluster đã bật tính năng phía server; với cluster cũ hơn, có thể tự bật hai feature gate để thử.
 
 ## Vì sao
 - Giao thức nằm giữa client và server còn phải đi qua mọi middlebox ở giữa; khi hệ sinh thái bỏ một giao thức, hệ của mình hỏng dù không đổi gì ([[migration-khong-downtime]]).

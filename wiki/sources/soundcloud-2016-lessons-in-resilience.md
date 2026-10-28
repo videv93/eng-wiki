@@ -22,14 +22,14 @@ fulltext: true
 
 ## Những câu hỏi khi chạy tải cao
 - Dự đoán sức khoẻ chính xác hơn bằng **cửa sổ trượt và tỉ lệ thành công**, thay cho *n* lỗi liên tiếp?
-- Một vài instance hỏng (ví dụ một vùng mạng trong data center) trong khi đa số khoẻ: có công bằng khi **chặn cả service**?
+- Một vài instance hỏng (ví dụ một vùng network trong data center) trong khi đa số khoẻ: có công bằng khi **chặn cả service**?
 - Service vẫn sống nhưng trả 5xx liên tục: client có dùng thông tin tầng ứng dụng để quyết định không?
 
 ## Thay đổi chính
 Ghép các module có sẵn của Finagle thành chính sách cho client:
 - **Failure accrual**: chính sách thành công theo cửa sổ (thời gian hoặc số request), tỉ lệ thành công tối thiểu, thời gian đánh dấu một instance là không dùng được.
 - **Theo dõi sức khoẻ theo từng instance** cộng **client-side load balancing**: request chỉ đi tới instance khoẻ, instance xấu được bỏ qua tạm thời để hồi phục. Vài node hỏng không còn làm cả service "biến mất".
-- **Response classification**: client tự định nghĩa thế nào là lỗi dựa trên giao thức (ví dụ HTTP 5xx), không chỉ tín hiệu mạng.
+- **Response classification**: client tự định nghĩa thế nào là lỗi dựa trên giao thức (ví dụ HTTP 5xx), không chỉ tín hiệu network.
 - Chuyển cửa sổ từ *số request* sang *thời gian*, vì khó chọn ngưỡng hợp cho cả service traffic cao lẫn thấp. Cách làm tương tự cho client DB, cache.
 - Theo bài, Ribbon + Hystrix của Netflix là lựa chọn thay thế tương đương.
 
@@ -38,7 +38,7 @@ Chính sách retry của client; khi traffic tăng đột ngột thì chặn ở
 
 ## Bài học cho SWE
 - Circuit breaker theo **cả service** và theo **lỗi liên tiếp** là quá thô; theo **từng instance** và **tỉ lệ trong cửa sổ** thì chính xác hơn ([[load-shedding-va-backpressure]]).
-- Ngắt mạch kết hợp load balancing phía client biến "service hỏng" thành "bỏ qua vài instance hỏng".
+- Circuit breaker kết hợp load balancing phía client biến "service hỏng" thành "bỏ qua vài instance hỏng".
 - Đưa chính sách chịu lỗi vào thư viện RPC chung, với mặc định hợp lý ([[nen-tang-noi-bo-cho-service]]).
 
 ## Liên quan

@@ -20,7 +20,7 @@ read_via: browser
 > Phần 3 của series "Evaluating MySQL Parallel Replication" (Jean-François Gagné); phần trước: [[booking-2015-better-parallel-replication]] (cơ chế, intermediate master) → [[booking-2015-slave-group-commit]]; phần tiếp: [[booking-2016-optimistic-parallel-replication]]. Các annex "Under the Hood" không ingest. Sheet trỏ tới annex của phần 4. Đọc qua trình duyệt (Medium chặn crawler); ghi chú bằng lời của wiki.
 
 ## Bối cảnh
-- Replication của MySQL lúc đó **đơn luồng** trên slave: muốn không có replication lag, master chỉ được ghi bằng khoảng **một core**, dù máy có 12 core trở lên. Đây là trần ghi của mỗi cụm.
+- Replication của MySQL lúc đó **đơn luồng** trên slave: muốn không có replication lag, master chỉ được ghi bằng khoảng **một core**, dù máy có 12 core trở lên. Đây là trần ghi của mỗi cluster.
 - Parallel replication có trong MariaDB 10.0 và MySQL 5.7; benchmark đã công bố hứa 10 lần (MariaDB) và 3 đến 6 lần (MySQL). Booking muốn biết con số trên workload thật.
 - Kỳ vọng của Booking: dùng được khoảng 25% số core cho ghi, tức tăng tốc **3 lần** là tốt (12 core), về sau cần 6 đến 10 lần (24 và 40 core).
 
@@ -37,7 +37,7 @@ read_via: browser
 - Giả thuyết: **transaction dài** làm tắc pipeline song song (cả nhóm phải chờ cái chậm nhất). Nhiều thiết kế của Booking có từ trước MySQL 5.6, khi commit đắt nên gom nhiều thay đổi vào một transaction; tối ưu đó nay hại cho parallel replication. Muốn nhanh hơn thì các transaction nên cỡ ngang nhau, cắt nhỏ cái lớn.
 
 ## Bài học cho SWE
-- **Replication lag đặt trần cho tốc độ ghi** của cả cụm master–replica, không chỉ cho độ tươi của replica ([[failover-va-replica]]).
+- **Replication lag đặt trần cho tốc độ ghi** của cả cluster master–replica, không chỉ cho độ tươi của replica ([[failover-va-replica]]).
 - Benchmark của nhà phát triển phần mềm không thay được workload thật; Booking dựng được test bằng dữ liệu production dù master còn ở bản cũ.
 - Tính năng mới không cứu được workload có hình dạng sai (transaction lớn không đều); tối ưu hợp với thời trước (ít commit) có thể thành vật cản ở thời sau.
 - Khi tối ưu ở một máy không đủ xa, sharding vẫn là đường dài hạn ([[sharding-va-tach-database]]).

@@ -22,9 +22,9 @@ fulltext: true
 ## Thay đổi chính
 - **Chaos engineering:**
   - **LinkedOut:** inject lỗi (timeout, exception, delay) ở **phía client Rest.li**, bật bằng bump dependency + config. Chọn đối tượng bằng hệ A/B **LiX** (tới từng member, từng request, từng method), nên chạy được ngay trên production mà member không bị ảnh hưởng. Có web app và Chrome extension liệt kê mọi service phía dưới của một trang.
-  - **FireDrill:** giả lập lỗi hạ tầng (mạng, đĩa, CPU/RAM ở mức host bằng module SaltStack), sau đó tới nguồn, switch, rack.
+  - **FireDrill:** giả lập lỗi hạ tầng (network, đĩa, CPU/RAM ở mức host bằng module SaltStack), sau đó tới nguồn, switch, rack.
 - **Thay đổi văn hoá, graceful degradation:** xác định *core flow* không được hỏng, giảm *core dependency*, nghĩ cách xuống cấp: đổi bằng thời gian (gọi sang DC khác), đổi bằng độ phức tạp (nguồn thay thế, dữ liệu cache), đổi bằng tính năng (search phức tạp → đơn giản, cá nhân hoá → mặc định). Thuyết phục bằng pilot thành công, roadshow, training, cân nhắc nhãn "Waterbear certified" ngoài điểm service scorecard.
-- **Sửa mặc định Rest.li:** lỗi một node trong cụm lớn lọt ra người dùng vì *degrader* (load balancer client) dùng mặc định chờ 10 giây mới coi request là chậm, quá dễ dãi với service hàng nghìn QPS, latency dưới 10 ms. **D2Tuner** đề xuất cấu hình degrader cho từng service theo số liệu lịch sử.
+- **Sửa mặc định Rest.li:** lỗi một node trong cluster lớn lọt ra người dùng vì *degrader* (load balancer client) dùng mặc định chờ 10 giây mới coi request là chậm, quá dễ dãi với service hàng nghìn QPS, latency dưới 10 ms. **D2Tuner** đề xuất cấu hình degrader cho từng service theo số liệu lịch sử.
 
 ## Vì sao
 - Theo LinkedIn, đa số chủ service giữ cấu hình mặc định, nên sửa framework dùng chung phủ được nhiều lỗi hơn đi sửa từng service.
@@ -35,5 +35,5 @@ fulltext: true
 - Xác định core flow trước rồi mới bàn degrade cái gì.
 
 ## Liên quan
-- [[linkedin-2018-linkedout-failure-injection]] (chi tiết LinkedOut) · [[linkedin-2017-multi-cluster-monolith]] (cùng năm, cô lập lỗi bằng cụm theo vertical) · [[linkedin-2020-dark-canaries]]
+- [[linkedin-2018-linkedout-failure-injection]] (chi tiết LinkedOut) · [[linkedin-2017-multi-cluster-monolith]] (cùng năm, cô lập lỗi bằng cluster theo vertical) · [[linkedin-2020-dark-canaries]]
 - [[kiem-thu-do-tin-cay]] · [[do-tin-cay-va-multi-region]] · [[load-shedding-va-backpressure]]

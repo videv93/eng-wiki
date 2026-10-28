@@ -32,7 +32,7 @@ fulltext: true
 - Mất vài tuần tinh chỉnh để hết báo giả; nay có báo trong kênh là có chuyện thật. Error Reporting còn lộ ra lỗi chưa ai biết (ví dụ phải đóng client GCP kể cả trong Cloud Function, nếu không thì hết bộ nhớ).
 
 ## Vì sao
-- Pipeline dữ liệu hỏng thường hiện ra bằng việc **thiếu** dữ liệu, không bằng lỗi; phải alert trên sự vắng mặt và trên độ trễ hàng đợi ([[observability-va-monitoring]]).
+- Pipeline dữ liệu hỏng thường hiện ra bằng việc **thiếu** dữ liệu, không bằng lỗi; phải alert trên sự vắng mặt và trên latency queue ([[observability-va-monitoring]]).
 
 ## Bài học cho SWE
 - Cắt log để tiết kiệm có thể tắt luôn cơ chế phát hiện lỗi phụ thuộc vào log đó; kiểm tra dịch vụ nào đang đọc log trước khi lọc.

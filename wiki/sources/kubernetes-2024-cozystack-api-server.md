@@ -33,11 +33,11 @@ fulltext: true
 - Một kiểu chung `Application`, nhưng đăng ký vào scheme dưới nhiều `Kind` theo tên chart, đọc từ **file cấu hình/ConfigMap**: `kind: Postgres → chart: postgres`, `Kafka`, `Redis`, `VirtualMachine`... Thêm chart mới không cần codegen hay biên dịch lại.
 - **Registry riêng** chuyển đổi hai chiều Application ↔ HelmRelease, lọc theo tên chart, `sourceRef`, tiền tố tên; cài `Get/List/Create/Delete`, trả `unstructured` để giữ đúng `Kind`.
 - Kết quả: hơn 20 kiểu (`buckets`, `postgreses`, `kafkas`, `kuberneteses`, `virtualmachines`...) dùng như resource thường bằng `kubectl`, phân quyền bằng RBAC chuẩn theo từng kind.
-- **Không có controller đồng bộ** giữa hai loại resource: mọi request được proxy trong suốt sang HelmRelease và ngược lại, nên không có trạng thái trung gian; dashboard và tích hợp cũ dùng HelmRelease vẫn chạy.
+- **Không có controller sync** giữa hai loại resource: mọi request được proxy trong suốt sang HelmRelease và ngược lại, nên không có trạng thái trung gian; dashboard và tích hợp cũ dùng HelmRelease vẫn chạy.
 
 ## Bài học cho SWE
 - Một **mặt tiền API** dịch sang resource nội bộ cho phép đổi phân quyền và giới hạn những gì user được làm mà không đổi bên dưới ([[nen-tang-noi-bo-cho-service]]).
-- Khi không cần lưu bản sao, proxy hai chiều tránh được cả một lớp đồng bộ và lệch trạng thái; đổi lại API phụ trở thành phụ thuộc trên đường đi của các thao tác lõi, nên phải nhanh và ổn định.
+- Khi không cần lưu bản sao, proxy hai chiều tránh được cả một lớp sync và lệch trạng thái; đổi lại API phụ trở thành phụ thuộc trên đường đi của các thao tác lõi, nên phải nhanh và ổn định.
 - So với vòng reconcile ở [[planetscale-2026-k8s-feedback-loops]]: CRD + controller lưu trạng thái và hội tụ dần; extension API server trả lời ngay từ nguồn khác.
 
 ## Liên quan

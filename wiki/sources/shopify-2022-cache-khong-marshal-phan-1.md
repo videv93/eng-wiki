@@ -16,11 +16,11 @@ fulltext: true
 
 **[[shopify]] · 2022 · 3. Quy mô lớn · Độ khó: Trung bình** — [bài gốc](https://shopify.engineering/caching-without-marshal-part-one)
 
-> Phần 1 của hai phần; phần 2 [[shopify-2022-cache-khong-marshal-phan-2]] kể cách migrate sang MessagePack. Phần lớn bài này mổ xẻ định dạng Marshal; wiki giữ phần sự cố và lý do.
+> Phần 1 của hai phần; phần 2 [[shopify-2022-cache-khong-marshal-phan-2]] kể cách migrate sang MessagePack. Phần lớn bài này mổ xẻ định dạng Marshal; wiki giữ phần incident và lý do.
 
 ## Bối cảnh
 - Mọi loại cache của Rails (trang, partial, query, low-level) dùng chung `read`/`write` trên `Rails.cache`, và mọi backend (monolith lõi của Shopify dùng Memcached) đều serialize bằng `Marshal.dump`/`Marshal.load`. Hướng dẫn Rails nói cache "chứa được mọi loại thông tin".
-- **Sự cố:** một kỹ sư refactor vài class quanh beta flag trong monolith; PR được duyệt, qua mọi test. Lên production thì một loạt exception kích hoạt sự cố, phải rollback ngay. Theo bài, **code đổi không sai; vấn đề là việc code đã đổi**: beta flag được cache, mà Marshal ghi **tên class** cùng dữ liệu. Code mới ghi object với class mới vào cache, code cũ (còn chạy trong lúc deploy) đọc và chết vì class không tồn tại.
+- **Incident:** một kỹ sư refactor vài class quanh beta flag trong monolith; PR được duyệt, qua mọi test. Lên production thì một loạt exception kích hoạt incident, phải rollback ngay. Theo bài, **code đổi không sai; vấn đề là việc code đã đổi**: beta flag được cache, mà Marshal ghi **tên class** cùng dữ liệu. Code mới ghi object với class mới vào cache, code cũ (còn chạy trong lúc deploy) đọc và chết vì class không tồn tại.
 
 ## Thay đổi chính
 - Hai cách giảm rủi ro đều bị loại: cache ít thứ hơn (mất lợi ích của cache), hoặc đổi code ít hơn (trái với mục tiêu làm code sạch).

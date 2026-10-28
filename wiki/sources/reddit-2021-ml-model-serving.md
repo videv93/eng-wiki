@@ -30,7 +30,7 @@ fulltext: true
   - Quan sát: khó biết trạng thái "model đáng ra được deploy" so với "model thật sự đang chạy".
 - **Gazette Inference Service:** service Go (baseplate.go) trên Kubernetes, chỉ làm inference, một endpoint `Predict` nhận tên model, phiên bản, danh sách record và feature. Service tự resolve schema của model từ registry cục bộ, lấy feature từ kho, đóng gói thành `FeatureFrame` rồi gửi sang **model server pool** của model đó.
 - **Mỗi model một pool riêng:** model server là service Python bọc một model (bản đầu chỉ hỗ trợ TensorFlow savedmodel), đóng container, deploy bằng Helm. Engineer ML deploy model mới bằng cách **commit một file cấu hình**: metadata, đường dẫn artifact, schema (giá trị mặc định, nguồn feature), phiên bản image của model server, tài nguyên và autoscaling. Chính các file này dựng registry model và schema của Inference Service.
-- **Giữ cache cục bộ trên hạ tầng mới:** memcached chạy dạng DaemonSet trên mỗi node, bật **topology aware routing** để request ưu tiên tới pod cùng node; cùng cơ chế áp cho model server pool để bù cho bước mạng mới thêm.
+- **Giữ cache cục bộ trên hạ tầng mới:** memcached chạy dạng DaemonSet trên mỗi node, bật **topology aware routing** để request ưu tiên tới pod cùng node; cùng cơ chế áp cho model server pool để bù cho bước network mới thêm.
 - Lúc viết đang chuyển dần các model khỏi Minsky; hướng tiếp: hỗ trợ framework khác, tách deploy model server khỏi deploy Inference Service bằng registry từ xa, làm lại pipeline/kho/phục vụ feature cho quy mô 1 tỉ user.
 
 ## Vì sao
@@ -38,9 +38,9 @@ fulltext: true
 
 ## Bài học cho SWE
 - Tách workload theo hình dạng tài nguyên: CPU-bound (inference) và I/O-bound (đọc dữ liệu) chung một event loop thì cái nặng làm hỏng cái nhẹ.
-- Đơn vị cô lập nên trùng với đơn vị thay đổi: mỗi model một deployment thì scale, dependency, sự cố và rollout đều theo từng model.
+- Đơn vị cô lập nên trùng với đơn vị thay đổi: mỗi model một deployment thì scale, dependency, incident và rollout đều theo từng model.
 - Cấu hình khai báo vừa là cách deploy vừa là "trạng thái mong muốn" để so với trạng thái thật trong Kubernetes.
-- Thêm một bước mạng thì bù bằng định tuyến theo topology, không bỏ hẳn cache cục bộ.
+- Thêm một bước network thì bù bằng định tuyến theo topology, không bỏ hẳn cache cục bộ.
 
 ## Liên quan
 - [[nen-tang-ml]] · [[monolith-va-microservices]]

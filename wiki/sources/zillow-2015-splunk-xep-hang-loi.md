@@ -25,7 +25,7 @@ fulltext: true
 ## Thay đổi chính
 - Định nghĩa một chỉ số trải nghiệm người dùng, **Factor X**, gộp lỗi Apache, URL hỏng, latency cao..., lấy mẫu **mỗi giây** và đo từ phía khách hàng.
 - Mỗi lỗi service (dạng chuẩn hoá) ghi vào một DB trong bộ nhớ hàng tỷ dòng; **mỗi phút**, với từng loại lỗi, lấy trung bình Factor X trong cửa sổ **−1 s/+29 s** quanh các lần lỗi đó xuất hiện (window join). Loại lỗi nào luôn đi cùng Factor X tăng vọt thì mức nghiêm trọng cao.
-- Xếp hạng bằng **Wilson score** để tính độ tin cậy theo số lần xuất hiện; một lần trùng hợp ngẫu nhiên với sự cố khác bị trung bình hoá đi.
+- Xếp hạng bằng **Wilson score** để tính độ tin cậy theo số lần xuất hiện; một lần trùng hợp ngẫu nhiên với incident khác bị trung bình hoá đi.
 - Kết quả tra trong Splunk vài giây: danh sách lỗi đang ảnh hưởng khách nhiều nhất.
 
 ## Vì sao

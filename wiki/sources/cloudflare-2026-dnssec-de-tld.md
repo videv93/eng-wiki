@@ -15,11 +15,11 @@ fulltext: true
 
 **[[cloudflare]] · 2026 · 3. Quy mô lớn · Độ khó: Trung bình** — [bài gốc](https://blog.cloudflare.com/de-tld-outage-dnssec/)
 
-> Sự cố nằm ở bên ngoài (DENIC, nhà quản lý `.de`). Bài kể cách một resolver lớn giảm thiệt hại. Phần mật mã của DNSSEC chỉ tóm tắt ngắn.
+> Incident nằm ở bên ngoài (DENIC, nhà quản lý `.de`). Bài kể cách một resolver lớn giảm thiệt hại. Phần mật mã của DNSSEC chỉ tóm tắt ngắn.
 
 ## Bối cảnh
 - DNSSEC: mỗi bản ghi có chữ ký (RRSIG); chuỗi tin cậy đi từ root xuống TLD xuống domain. **Gãy ở một mắt xích thì mọi thứ bên dưới đều lỗi xác thực**. Resolver bắt buộc phải trả SERVFAIL.
-- 5/5/2026, khoảng 19:30 UTC, DENIC xoay khoá định kỳ và phát hành **chữ ký sai** cho zone `.de`, một trong những TLD được truy vấn nhiều nhất.
+- 5/5/2026, khoảng 19:30 UTC, DENIC key rotation định kỳ và phát hành **chữ ký sai** cho zone `.de`, một trong những TLD được truy vấn nhiều nhất.
 
 ## Diễn biến
 - SERVFAIL của 1.1.1.1 cho `.de` tăng vọt rồi **tăng dần trong ba giờ** khi bản ghi cache lần lượt hết TTL.
@@ -36,7 +36,7 @@ fulltext: true
 ## Bài học cho SWE
 - Phụ thuộc theo cấp bậc (TLD) là điểm lỗi chung mà không kiến trúc phía dưới nào tránh được; chỉ giảm được tác động ([[do-tin-cay-va-multi-region]]).
 - **Serve stale** là một chế độ suy giảm có chủ đích: dữ liệu cũ tốt hơn lỗi, nhưng chỉ khi biết rõ đang trả dữ liệu cũ ([[cache-va-invalidation]]).
-- Cần sẵn một **công tắc tắt kiểm tra an toàn có phạm vi hẹp** cho lúc chính kiểm tra đó gây sự cố, kèm tiêu chí rõ khi nào được bật.
+- Cần sẵn một **công tắc tắt kiểm tra an toàn có phạm vi hẹp** cho lúc chính kiểm tra đó gây incident, kèm tiêu chí rõ khi nào được bật.
 - Mã lỗi sai làm chậm chẩn đoán cho mọi người ở hạ nguồn ([[su-co-va-postmortem]]).
 
 ## Liên quan

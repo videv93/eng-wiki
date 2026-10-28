@@ -21,7 +21,7 @@ fulltext: true
 ## Bối cảnh
 - Hai nhà sáng lập từng ở Facebook (nền tảng, hạ tầng; một người từng làm lõi SQL Server). Theo họ, Facebook scale được nhờ hai thứ: **Memcached** (KV trong RAM) và **sinh code** (HipHop dịch PHP sang C++). Ghép hai ý vào database: DB trong RAM nhưng giao diện là SQL thay vì KV.
 - Đối tác của Facebook đụng scale rất nhanh (game thêm 2–3 triệu user trong vài tuần). Theo họ, đọc nhanh từ RAM đã được Memcached giải; **ghi nhanh** thì chưa.
-- Số liệu họ công bố (2012): 200K TPS trên một EC2 lớn, 1,2 triệu TPS trên máy 64 core; cụm lớn nhất 500 node; 20 tỉ bản ghi một bảng trên một máy.
+- Số liệu họ công bố (2012): 200K TPS trên một EC2 lớn, 1,2 triệu TPS trên máy 64 core; cluster lớn nhất 500 node; 20 tỉ bản ghi một bảng trên một máy.
 
 ## Thiết kế
 - **Giả định dữ liệu vừa RAM.** Không có buffer pool; không query đọc nào phải chờ đĩa.
@@ -29,8 +29,8 @@ fulltext: true
 - **Skip list thay B-tree** cho range query: dễ làm lock-free, scale tốt khi nhiều luồng. Đánh đổi: quét tuần tự dài chậm hơn chút; skip list lock-free chỉ một chiều, cần cả tăng lẫn giảm thì phải hai index.
 - **MVCC:** mỗi lần sửa tạo phiên bản mới (danh sách liên kết lock-free); chỉ khoá khi hai giao dịch cùng ghi một dòng (dễ lập trình hơn là bắt giao dịch thứ hai thất bại); hàng dòng đã sửa được đưa cho garbage collector để khỏi quét cả bảng.
 - **Sinh code:** SQL → C++ → GCC → shared object, nạp vào DB. Parser hai pha: lớp nhẹ bỏ hằng số để ra "hình dạng" query, tra trong hash table lock-free; trúng thì chạy code đã biên dịch, trượt thì parse đầy đủ và biên dịch (0,5–10 giây mỗi query lúc đầu). Plan biên dịch giữ qua lần khởi động lại.
-- **Độ bền:** giao dịch commit vào buffer trong RAM rồi ghi đĩa bất đồng bộ; một thread flush log vài mili giây một lần với **group commit**. Buffer bằng 0 thì đồng bộ hoàn toàn. Log đạt 2 GB thì nén thành snapshot; khôi phục = đọc snapshot (nhiều luồng) + replay phần log còn lại. Chỉ ghi tuần tự.
-- **Replication:** theo dòng, master/nhiều slave, đồng bộ hoặc bất đồng bộ (vài ms trễ). Thêm slave online bằng cách gửi snapshot rồi replay log, khớp với cơ chế độ bền. Không làm master-master vì mất nhất quán.
+- **Độ bền:** giao dịch commit vào buffer trong RAM rồi ghi đĩa bất đồng bộ; một thread flush log vài mili giây một lần với **group commit**. Buffer bằng 0 thì sync hoàn toàn. Log đạt 2 GB thì nén thành snapshot; khôi phục = đọc snapshot (nhiều luồng) + replay phần log còn lại. Chỉ ghi tuần tự.
+- **Replication:** theo dòng, master/nhiều slave, sync hoặc bất đồng bộ (vài ms trễ). Thêm slave online bằng cách gửi snapshot rồi replay log, khớp với cơ chế độ bền. Không làm master-master vì mất nhất quán.
 - **Phân tán (sắp ra):** aggregator chia query và gom kết quả, leaf shared-nothing giữ dữ liệu; hash hoặc range partitioning, consistent hashing; MVCC chỉ trong một leaf, **không có giao dịch xuyên shard** cho tới khi làm 2PC. Metadata tập trung (MemSQL, MySQL hoặc ZooKeeper).
 - **Giao thức MySQL** thay vì tự viết client: dùng được mọi driver và công cụ sẵn có.
 - Bộ nhớ: `maximum_table_memory` vượt thì chặn ghi, đọc vẫn chạy.

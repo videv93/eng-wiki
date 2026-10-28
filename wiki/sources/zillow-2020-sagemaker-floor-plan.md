@@ -32,7 +32,7 @@ fulltext: true
 
 ## Bài học cho SWE
 - Trả thêm cho dịch vụ managed có thể đáng khi team nhỏ và workload nằm sẵn trong hệ sinh thái đó.
-- Với job dài, orchestrator gọi-rồi-kiểm-tra rẻ hơn một hàm chờ đồng bộ.
+- Với job dài, orchestrator gọi-rồi-kiểm-tra rẻ hơn một hàm chờ sync.
 - CI cho model nên kiểm cả chất lượng dự đoán, không chỉ code.
 
 ## Liên quan

@@ -2,7 +2,7 @@
 type: "source"
 company: "Neon"
 year: 2026
-year_note: "datePublished 2026-09-30 trong metadata trang; hai sự cố được nhắc là \"đầu năm nay\" (2026)."
+year_note: "datePublished 2026-09-30 trong metadata trang; hai incident được nhắc là \"đầu năm nay\" (2026)."
 stage: "4. Điều chỉnh"
 difficulty: "Trung bình"
 assessed_by: wiki
@@ -17,9 +17,9 @@ fulltext: true
 **[[neon]] · 2026 · 4. Điều chỉnh · Độ khó: Trung bình** — [bài gốc](https://neon.com/blog/how-we-systematically-improved-our-reliability)
 
 ## Bối cảnh
-- Lakebase Postgres (Neon) chạy một fleet rất lớn trên hai bề mặt (Neon và Databricks), ba cloud, **hơn 30 region**; mỗi region tới **15 cell** (bản triển khai cô lập để scale ngang và thu nhỏ blast radius), tổng hơn 70 môi trường (2026). Ở quy mô hàng triệu database, process crash, máy chết, mạng chập chờn là chuyện hằng ngày.
+- Lakebase Postgres (Neon) chạy một fleet rất lớn trên hai bề mặt (Neon và Databricks), ba cloud, **hơn 30 region**; mỗi region tới **15 cell** (bản triển khai cô lập để scale ngang và thu nhỏ blast radius), tổng hơn 70 môi trường (2026). Ở quy mô hàng triệu database, process crash, máy chết, network chập chờn là chuyện hằng ngày.
 - **Control plane** (tạo, cấu hình, theo dõi, phục hồi DB, HA, branch, scale-to-zero) hỏng thì khách không tạo, không đánh thức, không phục hồi được DB, nên không kết nối được.
-- Đầu năm 2026, **hai sự cố trong một tuần**: cả hai bắt đầu từ một dependency bên ngoài hỏng, kích hoạt một **vòng tự khuếch đại** làm sập control plane và không tự hồi được.
+- Đầu năm 2026, **hai incident trong một tuần**: cả hai bắt đầu từ một dependency bên ngoài hỏng, kích hoạt một **vòng tự khuếch đại** làm sập control plane và không tự hồi được.
 
 ## Thay đổi chính
 ### 1. Postmortem theo chuẩn Databricks
@@ -36,7 +36,7 @@ fulltext: true
 - **Thiết kế:** cơ chế **backpressure không hoạt động** như mong đợi; dưới tải có **starvation** và mất công bằng giữa các loại việc.
 
 ### 3. Tìm lỗi sớm hơn: điểm rủi ro cho mỗi thay đổi
-- Lỗi đến từ ba nguồn: **môi trường** (hạ tầng, mạng, dependency; cả hai sự cố bắt đầu ở đây), **thay đổi của mình** (code, config, migration, vận hành), **workload của khách** (traffic, retry, input xấu, đỉnh cron mỗi giờ).
+- Lỗi đến từ ba nguồn: **môi trường** (hạ tầng, network, dependency; cả hai incident bắt đầu ở đây), **thay đổi của mình** (code, config, migration, vận hành), **workload của khách** (traffic, retry, input xấu, đỉnh cron mỗi giờ).
 - **Risk = xác suất × tác động**; điểm càng cao thì càng phải qua nhiều kiểm tra ở bốn giai đoạn:
   - *design*: AI skill review độ tin cậy của thiết kế; **premortem** cho thay đổi rủi ro cao;
   - *build*: review code, load test và failure test, kiểm rollback;
@@ -49,7 +49,7 @@ fulltext: true
 - "Nhà cung cấp sập" không phải nguyên nhân hành động được; nguyên nhân là phòng vệ còn thiếu ở phía mình.
 - Rất nhiều lỗi nằm ở **giá trị mặc định** của thư viện và pool; ở quy mô lớn phải đặt lại có chủ đích.
 - Mức kiểm soát tỉ lệ với rủi ro của thay đổi: rủi ro thấp đi nhanh, rủi ro cao qua premortem và readiness review ([[deploy-va-release-an-toan]]).
-- Backpressure chỉ có giá trị nếu đã được thử dưới tải thật; Neon chỉ thấy nó không hoạt động khi có sự cố ([[load-shedding-va-backpressure]]).
+- Backpressure chỉ có giá trị nếu đã được thử dưới tải thật; Neon chỉ thấy nó không hoạt động khi có incident ([[load-shedding-va-backpressure]]).
 
 ## Liên quan
 - [[su-co-va-postmortem]]

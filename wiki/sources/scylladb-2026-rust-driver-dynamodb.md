@@ -16,11 +16,11 @@ fulltext: true
 
 **[[scylladb]] · 2026 · 3. Quy mô lớn · Độ khó: Trung bình** — [bài gốc](https://www.scylladb.com/2026/08/27/new-rust-driver-for-scylladbs-dynamodb-api/)
 
-> Bài nhà cung cấp; dự án sinh viên (Đại học Warsaw) hợp tác với ScyllaDB. Benchmark do chính họ chạy trên cụm nhỏ (3 node i3.xlarge); mọi con số là theo ScyllaDB.
+> Bài nhà cung cấp; dự án sinh viên (Đại học Warsaw) hợp tác với ScyllaDB. Benchmark do chính họ chạy trên cluster nhỏ (3 node i3.xlarge); mọi con số là theo ScyllaDB.
 
 ## Bối cảnh
 - **Alternator** là API tương thích DynamoDB của ScyllaDB. Dev Rust trước đó dùng SDK DynamoDB chuẩn của AWS. SDK đó thiết kế cho **dịch vụ managed sau một endpoint duy nhất** (AWS tự định tuyến phía sau), nên khi trỏ vào ScyllaDB thì mọi request rơi vào một node: node đó quá tải và thành điểm hỏng chung, các node khác ngồi chơi.
-- Driver cho Java, Python, Go đã giải quyết cùng một cách: giữ API của SDK, học topology cụm ở dưới, định tuyến mỗi request tới một node phục vụ được. Rust là ngôn ngữ tiếp theo.
+- Driver cho Java, Python, Go đã giải quyết cùng một cách: giữ API của SDK, học topology cluster ở dưới, định tuyến mỗi request tới một node phục vụ được. Rust là ngôn ngữ tiếp theo.
 
 ## Thay đổi chính
 - **Bọc SDK chính thức** (`aws-sdk-dynamodb`) và chèn logic qua Interceptor của SDK, nên ứng dụng chỉ đổi crate và builder, phần còn lại giữ nguyên; có thể dùng song song hai driver.
@@ -31,8 +31,8 @@ fulltext: true
 - **Latte** (công cụ benchmark Rust của ScyllaDB, kịch bản viết bằng Rune) được thêm hỗ trợ Alternator bằng conditional compilation (Cargo feature) để không phải refactor gần như mọi file nếu dùng trait; tách logic `cql` và `alternator` thành hai binary.
 
 ## Kết quả (theo ScyllaDB)
-- **Throughput tối đa:** driver mới làm bão hoà cả cụm với cả hai chiến lược, cao hơn SDK AWS khoảng **58%**. Ghi cuối cùng vẫn chạm mọi node (RF=3), nhưng đọc thì coordinator tự phục vụ được, nên dồn vào một node bỏ phí phần lớn cụm.
-- **Latency khi giới hạn 30.000 ops/s:** mức đủ làm một node quá tải nhưng chưa làm cả cụm quá tải. SDK AWS tăng latency mạnh, driver mới giữ thấp, nhất là p99.
+- **Throughput tối đa:** driver mới làm bão hoà cả cluster với cả hai chiến lược, cao hơn SDK AWS khoảng **58%**. Ghi cuối cùng vẫn chạm mọi node (RF=3), nhưng đọc thì coordinator tự phục vụ được, nên dồn vào một node bỏ phí phần lớn cluster.
+- **Latency khi giới hạn 30.000 ops/s:** mức đủ làm một node quá tải nhưng chưa làm cả cluster quá tải. SDK AWS tăng latency mạnh, driver mới giữ thấp, nhất là p99.
 - **Hot partition với LWT** (99% request vào 10% key của một nhóm nhỏ partition): round-robin **tệ hơn cả SDK AWS** vì rải request của cùng một key nóng qua nhiều coordinator, tăng tranh chấp. Key affinity tốt nhất.
 - **Benchmark công cụ benchmark:** YCSB chỉ đạt khoảng 78% throughput của node ScyllaDB vì nghẽn CPU ở máy tải, trong khi Latte bão hoà được với khoảng nửa CPU. Khi đo latency có tính *coordinated omission* (thời gian từ lúc request *đáng lẽ* bắt đầu), trung bình của YCSB cao gấp hơn 6 lần, p99 gấp 160 lần Latte.
 

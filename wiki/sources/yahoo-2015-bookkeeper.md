@@ -23,7 +23,7 @@ fulltext: true
 
 ## Kiến trúc
 - Ứng dụng làm việc với **ledger** (tạo, mở, thêm entry, đọc entry). Entry được nhân bản lên một số tối thiểu **bookie** theo **quorum**, và rải (stripe) qua các bookie để tăng throughput. BookKeeper tự lo HA khi bookie hỏng hay mất kết nối; metadata của bookie và ledger nằm trong **ZooKeeper**.
-- Trên mỗi bookie: entry ghi **đồng bộ** vào journal tuần tự (trên SSD) để bền, rồi vào entry log (đệm qua file system cache); hỏng thì khôi phục entry log từ journal. Có index để tra entry nhanh khi đọc.
+- Trên mỗi bookie: entry ghi **sync** vào journal tuần tự (trên SSD) để bền, rồi vào entry log (đệm qua file system cache); hỏng thì khôi phục entry log từ journal. Có index để tra entry nhanh khi đọc.
 - Ba điều Yahoo cần: scale ngang cả I/O lẫn dung lượng khi thêm máy, throughput cao nhờ I/O tuần tự, **mọi reader thấy cùng một log** kể cả khi có lỗi.
 
 ## Ứng dụng: Cloud Messaging Service (2015)

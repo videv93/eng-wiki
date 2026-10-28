@@ -35,7 +35,7 @@ fulltext: true
 - **Sync with Pipeline (SWP):** trước đây test chạy theo cron riêng, team phải tự chép cron của pipeline và tính offset để trỏ đúng batch, nên test hay chạy sớm, muộn hoặc nhầm batch, sinh alert nhiễu và DPI báo sai. Nay Genchi nghe event từ **Lighthouse** (dịch vụ theo dõi lần chạy Airflow: bắt đầu, xong, khoảng dữ liệu) và chạy test ngay khi pipeline xong, trên đúng lát dữ liệu đó. Độ tươi của pipeline là loại chạy riêng: theo lịch của pipeline, báo khi chạy quá thời gian dự kiến.
 
 ### Data Contract Registry
-- Nơi giữ hợp đồng (bảng data lake, stream Kafka, metric). Chỉ tài sản có hợp đồng hợp lệ mới được chứng nhận; **Kinabalu** (điều phối vòng đời sự cố) dùng hợp đồng để mở và giao DPI; **Ouroboros** (quản lý vòng đời bảng) đọc điều khoản thời gian lưu.
+- Nơi giữ hợp đồng (bảng data lake, stream Kafka, metric). Chỉ tài sản có hợp đồng hợp lệ mới được chứng nhận; **Kinabalu** (điều phối vòng đời incident) dùng hợp đồng để mở và giao DPI; **Ouroboros** (quản lý vòng đời bảng) đọc điều khoản thời gian lưu.
 - Khi hợp đồng đổi (schema, SLA độ tươi mới, sắp khai tử), registry tìm đúng người bị ảnh hưởng (chủ của bảng phía dưới, người query nhiều, phụ thuộc sâu với tài sản quan trọng) và nhắn Slack có mục tiêu.
 - Hợp đồng là JSON (lấy cảm hứng từ Data Contract Specification công khai), **chỉ chứa tham chiếu** tới quy tắc (id + version + health URL), không chép cấu hình test. Mỗi quy tắc có một URL sức khoẻ, nên Kinabalu xác định vi phạm bằng cách gọi URL thay vì tự định nghĩa "khoẻ" là gì (ví dụ test đầy đủ chỉ khoẻ khi N ngày gần nhất đều đủ, không chỉ lần chạy cuối pass).
 

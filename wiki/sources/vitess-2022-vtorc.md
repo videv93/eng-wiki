@@ -24,14 +24,14 @@ fulltext: true
 
 ## Khác biệt chính
 - **Phát hiện:** Orchestrator tự **bò qua topology** để vẽ bản đồ. VTOrc hỏi **topology server** của Vitess, nơi mọi VTTablet (sidecar cạnh mỗi MySQL) đã tự đăng ký. Topology server cũng lưu primary của mỗi shard, nên VTOrc biết hệ **phải** trông thế nào (khai báo), còn Orchestrator phải suy ra từ hiện trạng (mệnh lệnh).
-- **Đồng bộ giữa nhiều instance:** hai orchestrator cùng promote hai primary khác nhau là **split-brain**. Muốn HA thì phải chạy nhiều instance (pod bị evict, hết CPU...). Orchestrator dùng Raft hoặc một kho chung; VTOrc dùng **shard lock** sẵn có của Vitess trên topology server (kho KV có đồng thuận), nên nhiều VTOrc cùng giám sát một cụm mà không cần biết nhau.
+- **Sync giữa nhiều instance:** hai orchestrator cùng promote hai primary khác nhau là **split-brain**. Muốn HA thì phải chạy nhiều instance (pod bị evict, hết CPU...). Orchestrator dùng Raft hoặc một kho chung; VTOrc dùng **shard lock** sẵn có của Vitess trên topology server (kho KV có đồng thuận), nên nhiều VTOrc cùng giám sát một cluster mà không cần biết nhau.
 - **Chỉ giữ dữ liệu tạm:** dữ liệu bền (cấu trúc topology, chính sách độ bền) nằm ở topology server; VTOrc restart lúc nào cũng được, tự nạp lại.
 - **Dọn bớt phối hợp:** với tích hợp cũ, VTTablet phải báo Orchestrator vào chế độ bảo trì trước khi backup (backup dừng replication, không muốn bị "sửa"). VTOrc thấy được metadata của VTTablet nên tự biết tablet đang backup và không can thiệp.
 - UI sẽ gộp vào VTAdmin; hướng tới xử lý cả lỗi của VTTablet chứ không chỉ MySQL.
 
 ## Bài học cho SWE
 - Công cụ failover đặt **bên trong** hệ, đọc trạng thái mong muốn từ một nguồn sự thật, đơn giản và ít bug hơn công cụ tổng quát gắn từ ngoài ([[failover-va-replica]]).
-- Nhiều instance tự động hoá cùng một cụm cần **một khoá chung** để chỉ một bên hành động, cùng ý với khoá etcd của Yelp ([[yelp-2020-cassandra-kubernetes-operator]], [[tu-dong-hoa-van-hanh]]).
+- Nhiều instance tự động hoá cùng một cluster cần **một khoá chung** để chỉ một bên hành động, cùng ý với etcd lock của Yelp ([[yelp-2020-cassandra-kubernetes-operator]], [[tu-dong-hoa-van-hanh]]).
 - Automation không nên "sửa" một node đang cố ý ở trạng thái lạ (backup); nó cần thấy ngữ cảnh đó.
 
 ## Liên quan

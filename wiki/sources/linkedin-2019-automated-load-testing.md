@@ -17,7 +17,7 @@ fulltext: true
 **[[linkedin]] · 2019 · 3. Quy mô lớn · Độ khó: Trung bình** — [bài gốc](https://engineering.linkedin.com/blog/2019/eliminating-toil-with-fully-automated-load-testing)
 
 ## Bối cảnh
-- Năm 2013 LinkedIn chạy nhiều data center và dựng **TrafficShift** để chuyển traffic thật giữa các DC khi có sự cố.
+- Năm 2013 LinkedIn chạy nhiều data center và dựng **TrafficShift** để chuyển traffic thật giữa các DC khi có incident.
 - **Định tuyến:** member vào PoP qua GeoDNS (PoP là IPVS + Apache Traffic Server). **Stickyrouting** gán mỗi member một DC chính và một DC phụ bằng job Hadoop định kỳ (theo khoảng cách và capacity từng DC); cookie do ATS đặt chỉ ra *bucket* trong DC.
 - **Load test hằng ngày bằng traffic thật:** đánh dấu bucket ở các DC khác là offline để dồn traffic vào DC cần test, tìm QPS tối đa DC đó chịu được. Làm tay: kỹ sư chọn số bucket mỗi bước, khoảng chờ, thời lượng, vừa xem dashboard vừa canh kênh chat, mất **2–3 giờ mỗi ngày** và căng thẳng.
 
@@ -31,7 +31,7 @@ fulltext: true
 
 ## Bài học cho SWE
 - Cơ chế failover giữa DC cũng là công cụ load test: dồn traffic thật vào một DC để đo trần.
-- Tự động hoá việc điều khiển theo metric phải tính cả độ trễ của chính metric.
+- Tự động hoá việc điều khiển theo metric phải tính cả latency của chính metric.
 - Luôn có nút dừng tay trong quy trình tự động chạy trên production.
 
 ## Liên quan

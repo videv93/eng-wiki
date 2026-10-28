@@ -17,7 +17,7 @@ fulltext: true
 **[[pinterest]] · 2017 · 3. Quy mô lớn · Độ khó: Trung bình** — [bài gốc](https://medium.com/pinterest-engineering/distributed-tracing-at-pinterest-with-new-open-source-tools-a4f8a5562f6b)
 
 ## Bối cảnh
-- Backend Pinterest (2017): hàng trăm microservice trên hàng chục nghìn máy; một request home feed có thể gọi mạng hàng trăm lần tới hàng chục service. Metric (OpenTSDB) và log (ELK) cho biết request chậm, không cho biết **vì sao**.
+- Backend Pinterest (2017): hàng trăm microservice trên hàng chục nghìn máy; một request home feed có thể network call hàng trăm lần tới hàng chục service. Metric (OpenTSDB) và log (ELK) cho biết request chậm, không cho biết **vì sao**.
 
 ## Thay đổi chính
 - **Pintrace**: pipeline tracing gồm hai nửa: instrumentation trong code và backend xử lý trace.

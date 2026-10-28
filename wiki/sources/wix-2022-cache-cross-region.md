@@ -26,7 +26,7 @@ fulltext: true
 Mỗi pod khi khởi động đọc compact topic **từ đầu** để dựng KV trong RAM. Ổn với topic nhỏ; với topic lớn, đọc lại hàng trăm nghìn event làm **khởi động pod chậm vài phút**, phá autoscaling. Không đạt yêu cầu "dataset tăng dần".
 
 ## Lần 2: thư viện WixCache
-1. **DB xuyên region:** DynamoDB **Global Table** (replication giữa region do AWS lo, theo dõi được độ trễ replication).
+1. **DB xuyên region:** DynamoDB **Global Table** (replication giữa region do AWS lo, theo dõi được replication lag).
 2. **Thư viện cache trong pod:** LRU, write-through, warm-up cấu hình được. API: `Get` (RAM trước, miss thì đọc DynamoDB rồi lưu), `Put` (ghi RAM và DB), `Delete` (xoá cả hai, replication xoá ở region khác), `localPut` (chỉ cập nhật RAM, dùng cho consumer).
 3. **Cập nhật RAM ở mọi pod mọi region:** chỉ replication DB thì pod ở region B vẫn trả giá trị cũ. Một **sync service** đọc CDC của DynamoDB qua Kinesis Data Streams và đẩy thành message Kafka nội bộ (một topic mỗi bảng); một **dispatcher** có bảng định tuyến bảng → topic. Pod trong region consume topic (mỗi pod một subscriber group ngẫu nhiên, nên pod nào cũng nhận) và cập nhật RAM.
 

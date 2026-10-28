@@ -32,7 +32,7 @@ fulltext: true
 - **Tối ưu (khoảng 2023–2024):**
   - một squad riêng cho GCS: TTL theo mẫu truy cập, Intelligent tiering. Dung lượng GCS **thấp hơn 2 năm trước**;
   - chuyển hơn 90% hạ tầng phục vụ traffic sang thế hệ CPU mới nhất: latency giảm và rẻ hơn;
-  - nén mạng giữa các service throughput cao;
+  - nén network giữa các service throughput cao;
   - tự động cấu hình compute khi deploy model.
 
 ## Vì sao (theo Etsy)

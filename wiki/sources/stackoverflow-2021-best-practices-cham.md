@@ -35,7 +35,7 @@ Theo bài: thời gian và nguồn lực có hạn; khi một thứ cực quan t
 ## Bài học cho SWE
 - Một kiến trúc tối ưu hiệu năng ở thời điểm cần scale có thể thành nợ khi ưu tiên chuyển sang khả năng test, autonomy của team và tốc độ thay đổi.
 - Ghi rõ đánh đổi nào là có chủ đích và vì điều kiện gì; khi điều kiện đổi (framework nhanh hơn, có khách trả tiền) thì xem lại.
-- Bốn năm sau, chính các tối ưu này (giả định độ trễ dưới 30 ms, app biết tên server) là trở ngại lớn nhất khi lên cloud ([[stackoverflow-2025-site-public-len-cloud]]).
+- Bốn năm sau, chính các tối ưu này (giả định latency dưới 30 ms, app biết tên server) là trở ngại lớn nhất khi lên cloud ([[stackoverflow-2025-site-public-len-cloud]]).
 
 ## Liên quan
 - [[monolith-va-microservices]]

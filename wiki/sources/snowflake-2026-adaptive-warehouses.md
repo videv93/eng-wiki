@@ -26,7 +26,7 @@ fulltext: true
 ## Thay đổi chính: bốn nút thắt, lần lượt
 1. **Ghi delta:** với thay đổi thưa, ghi file delta nhỏ kèm bitmap thay vì viết lại cả partition.
 2. **Dùng lại thống kê cột** trên các đường DML đủ điều kiện thay vì tính lại. Giữ một số thống kê chính *chính xác*; lưu thêm chút metadata để biết khi nào chỉ cần chỉnh nhẹ, khi nào phải tính lại hết.
-3. Giảm CPU thì **thời gian chờ I/O lộ ra**. Hai cách: thread nền tải và parse dữ liệu trong khi thread chính xử lý partition đã sẵn; cache metadata đã parse trong RAM (một file thống kê phục vụ nhiều partition). Cache bỏ được việc gom lô partition trước khi tải metadata, vốn gây bùng CPU và để partition cuối chờ.
+3. Giảm CPU thì **thời gian chờ I/O lộ ra**. Hai cách: thread nền tải và parse dữ liệu trong khi thread chính xử lý partition đã sẵn; cache metadata đã parse trong RAM (một file thống kê phục vụ nhiều partition). Cache bỏ được việc gom batch partition trước khi tải metadata, vốn gây bùng CPU và để partition cuối chờ.
 4. **Bố trí file theo workload:** dùng lịch sử query để xếp các cột hay được đọc cùng nhau cạnh nhau trong file mới ghi. Chỉ áp cho file mới, không đo riêng trong benchmark.
 - Mỗi bước gỡ một nút thắt và làm lộ nút tiếp theo: bớt ghi → metadata thành chi phí chính → bớt tính → chờ I/O lộ ra.
 

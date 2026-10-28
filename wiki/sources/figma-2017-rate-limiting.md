@@ -44,7 +44,7 @@ Bảo vệ availability của web app trước các đợt request dồn dập, 
 - Chọn thuật toán theo các ràng buộc cụ thể: nguyên tử trong môi trường phân tán, bộ nhớ, độ chính xác.
 - Thao tác **ghi-rồi-đọc nguyên tử** (`INCR`) an toàn hơn đọc-rồi-ghi khi nhiều process dùng chung trạng thái.
 - Tín hiệu từ chối (429) cũng là thông tin cho kẻ tấn công.
-- Giới hạn tốc độ là tuyến phòng thủ đầu tiên trước tải dồn dập, cùng họ với semaphore và back-pressure trong [[hot-partition-va-thundering-herd]].
+- Rate limiting là tuyến phòng thủ đầu tiên trước tải dồn dập, cùng họ với semaphore và back-pressure trong [[hot-partition-va-thundering-herd]].
 
 ## Liên quan
 - [[hot-partition-va-thundering-herd]]

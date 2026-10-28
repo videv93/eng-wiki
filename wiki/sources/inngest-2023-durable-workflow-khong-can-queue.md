@@ -23,7 +23,7 @@ Năm 2023 có tranh luận "database có làm queue được không". Theo Innge
 
 ## Ý chính
 - **Không có workflow engine:** viết từng task chạy trong queue, đẩy job, nối job này sang job khác, tự quản trạng thái giữa các bước.
-- **Có workflow engine:** viết một hàm gồm nhiều **step**; mỗi step được enqueue và thử lại tới khi thành công; kết quả step được ghi nhớ. Ví dụ thu tiền: `sleepUntil` ngày hoá đơn → thử charge (tối đa 3 lần, cách nhau 24 giờ) → song song cập nhật DB và gửi biên nhận → hết lượt thì khoá tài khoản.
+- **Có workflow engine:** viết một hàm gồm nhiều **step**; mỗi step được enqueue và retry tới khi thành công; kết quả step được ghi nhớ. Ví dụ thu tiền: `sleepUntil` ngày hoá đơn → thử charge (tối đa 3 lần, cách nhau 24 giờ) → song song cập nhật DB và gửi biên nhận → hết lượt thì khoá tài khoản.
 - **Bên dưới vẫn là queue:** hai primitive chung là `step` (chạy gần exactly-once) và `sleep`, cả hai cần queue. Vòng lặp: tạo run và enqueue với input → engine đọc job, gọi hàm kèm trạng thái hiện tại → SDK bỏ qua step đã xong (memoize) và chạy step tiếp theo → cập nhật trạng thái nguyên tử, enqueue step mới. Hàm giống một generator.
 - Phần khó (theo bài): workflow không bao giờ kết thúc, backpressure khi run bắt đầu nhanh hơn kết thúc, song song giữa các step. Có engine đẩy độ phức tạp về developer, có engine chỉ chạy đơn luồng.
 - **Event-driven workflow:** hàm chạy khi có event khớp; `cancelOn` (tự huỷ khi có event, ví dụ user bị xoá) và `waitForEvent` (chờ event khớp điều kiện, có timeout). Engine phải gộp queue với message broker: mỗi event đồng thời khởi động run mới, xét huỷ, xét tín hiệu chờ; kèm rate limit, debounce, idempotency, gom batch theo hàm.

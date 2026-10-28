@@ -22,7 +22,7 @@ fulltext: true
 - **Pipeline cũ:** một project "**deep integration test**" chạy *mọi* test cho *mọi* service liên quan, **trước khi merge**, mỗi commit. Mỗi lần chạy dựng toàn bộ service trong môi trường dev riêng. Lý do: chưa có pipeline deploy kiểm soát thứ tự, nên master xấu có thể lên thẳng production.
 
 ## Vấn đề khi số service và test tăng
-- CI ngày càng chậm, **flaky** (nhiều phụ thuộc đồng bộ lẫn bất đồng bộ).
+- CI ngày càng chậm, **flaky** (nhiều phụ thuộc sync lẫn bất đồng bộ).
 - Viết và debug test rất lâu (một test chạm nhiều service, không biết xem log ở đâu).
 - Phản hồi chậm (đợi lâu mới biết chỉ là một service không khởi động được vì config sai).
 - Khó scale; ngược với **tháp test**, vì khuyến khích viết nhiều test nặng ở đỉnh.

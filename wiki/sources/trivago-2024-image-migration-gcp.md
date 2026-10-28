@@ -41,7 +41,7 @@ fulltext: true
 - Hai lần migrate từng phần để lại hệ phân tán qua nhiều môi trường; chỉ thiết kế lại theo yêu cầu hiện tại mới gỡ được.
 
 ## Bài học cho SWE
-- Migrate từng phần mà để lại **DB chung và ánh xạ ID** ở chỗ cũ thì mỗi lần chuyển lại thêm một lớp đồng bộ; đôi khi phải chuyển trái tim trước ([[migration-khong-downtime]]).
+- Migrate từng phần mà để lại **DB chung và ánh xạ ID** ở chỗ cũ thì mỗi lần chuyển lại thêm một lớp sync; đôi khi phải chuyển trái tim trước ([[migration-khong-downtime]]).
 - "Lift-and-shift" pipeline dữ liệu kéo theo mọi giả định cũ; khi nền đã đổi, viết lại theo yêu cầu có thể rẻ hơn ([[pipeline-du-lieu-va-analytics]]).
 - Chốt hợp đồng (API schema, schema topic) sớm để các team làm song song.
 - A/B test cả một hạ tầng cần đảm bảo hai nhánh công bằng (cache nóng như nhau).

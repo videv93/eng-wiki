@@ -20,7 +20,7 @@ fulltext: true
 
 ## Bối cảnh
 - Latency thường là yếu tố quyết định trong giao dịch thuật toán; HRT tốn nhiều công tối thiểu latency của stack giao dịch. Một khía cạnh ít được bàn sâu: **huge page** và **TLB**.
-- Mỗi lần truy cập bộ nhớ (cả dữ liệu lẫn lệnh, kể cả đã nằm trong cache), phần cứng phải dịch địa chỉ ảo sang địa chỉ vật lý theo từng trang. Bảng trang x86 có nhiều tầng: tra một trang 4 KiB cần ít nhất 3 lần đọc bộ nhớ phụ thuộc nhau; nếu cả ba trượt cache, với 70 ns mỗi lần là 210 ns trước khi lấy được dữ liệu.
+- Mỗi lần truy cập bộ nhớ (cả dữ liệu lẫn lệnh, kể cả đã nằm trong cache), phần cứng phải dịch địa chỉ ảo sang địa chỉ vật lý theo từng trang. Bảng trang x86 có nhiều tầng: tra một trang 4 KiB cần ít nhất 3 lần đọc bộ nhớ phụ thuộc nhau; nếu cả ba cache miss, với 70 ns mỗi lần là 210 ns trước khi lấy được dữ liệu.
 
 ## Thay đổi chính
 - **TLB** là cache phần cứng cho kết quả dịch địa chỉ. CPU server gần đây có khoảng 1.500–2.000 entry/core. Với trang 4 KiB, TLB chỉ phủ khoảng **8 MiB**, nhỏ hơn cả CPU cache và nhỏ hơn nhiều working set. Với trang 2 MiB, phủ khoảng **4 GiB**.

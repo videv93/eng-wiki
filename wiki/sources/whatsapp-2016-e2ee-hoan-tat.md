@@ -23,8 +23,8 @@ fulltext: true
 - Hơn 1 tỉ user hoạt động hằng tháng dùng Signal Protocol (2016).
 
 ## Thay đổi chính
-- **Giai đoạn chuyển tiếp:** khi chưa ai cũng cập nhật, trên mạng vẫn còn tin plaintext. Client hiện thông báo trong cuộc trò chuyện khi chat 1:1 hay group chuyển sang mã hoá; trạng thái mã hoá xem được trong phần cài đặt của chat.
-- **Chống hạ cấp:** khi client đã thấy một liên hệ hỗ trợ mã hoá đầy đủ, nó **không gửi plaintext** tới liên hệ đó nữa, kể cả khi liên hệ quay về bản cũ. Việc này ngăn server hoặc kẻ tấn công trên mạng ép hạ cấp.
+- **Giai đoạn chuyển tiếp:** khi chưa ai cũng cập nhật, trên network vẫn còn tin plaintext. Client hiện thông báo trong cuộc trò chuyện khi chat 1:1 hay group chuyển sang mã hoá; trạng thái mã hoá xem được trong phần cài đặt của chat.
+- **Chống hạ cấp:** khi client đã thấy một liên hệ hỗ trợ mã hoá đầy đủ, nó **không gửi plaintext** tới liên hệ đó nữa, kể cả khi liên hệ quay về bản cũ. Việc này ngăn server hoặc kẻ tấn công trên network ép hạ cấp.
 - **Hết hạn client cũ:** về sau các client chưa hỗ trợ mã hoá sẽ hết hạn, và bản mới sẽ không gửi hay nhận plaintext nữa.
 - **Xác minh:** quét QR hoặc đọc to chuỗi số. Signal Protocol được sửa để có fingerprint toàn số ("security code"): 12 nhóm 5 chữ số. Chọn số vì dễ bản địa hoá cho một tỉ user (danh sách từ một ngôn ngữ không dùng được, hex không hợp với mọi bảng chữ cái), dễ phân biệt khi nhìn và nghe, vẫn gọn. User có thể bật thông báo khi security code của liên hệ đổi.
 

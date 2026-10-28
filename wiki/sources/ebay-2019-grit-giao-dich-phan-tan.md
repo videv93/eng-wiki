@@ -20,7 +20,7 @@ fulltext: true
 
 ## Bối cảnh
 - Trong microservices, một ứng dụng gọi nhiều service do nhiều team viết, mỗi service dùng DB riêng. Vẫn có nhu cầu thật về **giao dịch ACID xuyên service**.
-- **2PC** là lựa chọn duy nhất không đòi ứng dụng làm thêm gì, nhưng không hợp với nền tảng scale-out: đường đi dài qua nhiều bên tham gia, và giữ khoá suốt các pha. Cách dùng transaction log do ứng dụng tự thực thi (saga) thì đẩy độ phức tạp sang ứng dụng.
+- **2PC** là lựa chọn duy nhất không đòi ứng dụng làm thêm gì, nhưng không hợp với nền tảng scale-out: đường đi dài qua nhiều bên tham gia, và giữ lock suốt các pha. Cách dùng transaction log do ứng dụng tự thực thi (saga) thì đẩy độ phức tạp sang ứng dụng.
 
 ## Thay đổi chính: protocol GRIT
 Kết hợp **optimistic concurrency control (OCC)**, 2PC và ý tưởng **deterministic database**.
@@ -32,7 +32,7 @@ Kết hợp **optimistic concurrency control (OCC)**, 2PC và ý tưởng **dete
   1. **thực thi lạc quan:** DB service ghi lại read-set và write-set, **chưa sửa dữ liệu**;
   2. **commit logic:** mỗi DBTM kiểm tra xung đột (OCC) và ra quyết định cục bộ; GTM gom lại thành quyết định toàn cục. Giao dịch coi như đã commit khi write-set được ghi bền vào log;
   3. **áp vật lý:** LogPlayer áp log xuống storage **bất đồng bộ**.
-- Không có khoá bi quan trong lúc chạy hay commit, và không phải chờ commit vật lý. Theo eBay, hợp với giao dịch **ít xung đột**.
+- Không có pessimistic locking trong lúc chạy hay commit, và không phải chờ commit vật lý. Theo eBay, hợp với giao dịch **ít xung đột**.
 - **Hiện thực cho một DB (NuGraphStore, backend cho JanusGraph):** plugin lưu trữ ghi lại read-set (cặp key và LSN) và write-set; DBTM kiểm tra OCC; LogStore được nhân bản đóng vai WAL; LogPlayer áp vào storage; storage hỗ trợ snapshot theo LSN; triển khai trên hai AZ.
 
 ## Bài học cho SWE

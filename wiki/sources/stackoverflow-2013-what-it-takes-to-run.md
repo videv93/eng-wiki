@@ -25,10 +25,10 @@ Nick Craver mô tả Stack Overflow là chạy *"with scale" nhưng không "at s
 - tổng thời gian: SQL 155 giờ, Redis 27 giờ, tag engine 36 giờ, xử lý ASP.NET 757 giờ.
 
 ## Thay đổi chính (ảnh chụp kiến trúc 2013)
-- **Phần cứng đang chạy:** 4 SQL Server, 11 web server IIS, 2 Redis, 3 tag engine, 3 Elasticsearch, 2 HAProxy, 2 mạng (Nexus 5596), 2 firewall ASA, 2 router.
+- **Phần cứng đang chạy:** 4 SQL Server, 11 web server IIS, 2 Redis, 3 tag engine, 3 Elasticsearch, 2 HAProxy, 2 network (Nexus 5596), 2 firewall ASA, 2 router.
   - 2 trong 4 SQL Server **trước chỉ để backup**, vừa được dùng cho tải chỉ đọc (chủ yếu Stack Exchange API).
   - 2 web server dành cho dev và meta, gần như không có tải.
-- **Phần cứng thực sự cần** (bỏ phần dư thừa, giữ hiệu năng): 2 SQL Server (Stack Overflow một máy, mọi site khác một máy, và theo tác giả gộp vào một máy vẫn còn dư), 2 web server ("có thể 3"), 1 Redis, 1 tag engine, 1 Elasticsearch, 1 load balancer, 1 mạng.
+- **Phần cứng thực sự cần** (bỏ phần dư thừa, giữ hiệu năng): 2 SQL Server (Stack Overflow một máy, mọi site khác một máy, và theo tác giả gộp vào một máy vẫn còn dư), 2 web server ("có thể 3"), 1 Redis, 1 tag engine, 1 Elasticsearch, 1 load balancer, 1 network.
 - **Scale up:** SQL Server 384 GB RAM và 1,8 TB SSD; Redis 96 GB; Elasticsearch 196 GB; tag engine dùng CPU nhanh nhất mua được; web server bình thường (32 GB, 2 CPU 4 nhân).
 - **Lưu trữ:** khoảng 2 TB dữ liệu SQL, toàn bộ trên SSD. Thời gian ghi trung bình "0 ms", tức dưới đơn vị đo được. SAN chỉ dùng cho VM phụ trợ; nếu SAN chết, các site vẫn chạy.
 - **Tỉ lệ đọc/ghi trên đĩa của DB là 40:60** (ghi nhiều hơn đọc), vì DB nằm gọn trong RAM và có 2 tầng cache phía trước nên gần như mọi lần đọc không chạm tới đĩa.

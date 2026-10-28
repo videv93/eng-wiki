@@ -2,7 +2,7 @@
 type: "source"
 company: "Slack"
 year: 2023
-year_note: "Năm theo sheet 'Tất cả bài'; sự cố khởi đầu ngày 30/6/2021, dự án 1,5 năm theo bài. Ngoài Roadmap đọc."
+year_note: "Năm theo sheet 'Tất cả bài'; incident khởi đầu ngày 30/6/2021, dự án 1,5 năm theo bài. Ngoài Roadmap đọc."
 stage: "3. Quy mô lớn"
 difficulty: "Trung bình"
 assessed_by: wiki
@@ -19,9 +19,9 @@ fulltext: true
 > Bài đầu của một series; phần sau (cách silo service nội bộ, service không silo được) chưa ingest.
 
 ## Bối cảnh
-- Phần lớn hạ tầng lõi ở nhiều AZ trong một region (us-east-1). Ngày **30/6/2021**, một đường mạng nối một AZ với các AZ khác lỗi chập chờn hai lần; người dùng thấy lỗi dù kiến trúc nhiều AZ lẽ ra che được.
-- Vì sao lộ ra: một request API fan-out ra hàng trăm RPC, frontend phải ghi nhận lỗi rồi mới loại được backend hỏng; Vitess nhất quán mạnh nên mỗi shard chỉ có một primary nhận ghi. Đây là **gray failure**: mỗi thành phần thấy tính sẵn sàng khác nhau (trong AZ hỏng thấy mọi thứ ổn, ngoài AZ thấy AZ đó chết, kể cả client cùng AZ cũng thấy khác nhau tuỳ đường mạng).
-- Trong sự cố, người trực nhìn đồ thị theo AZ là thấy ngay; họ chỉ thiếu một nút "AZ này hỏng, tránh nó".
+- Phần lớn hạ tầng lõi ở nhiều AZ trong một region (us-east-1). Ngày **30/6/2021**, một đường network nối một AZ với các AZ khác lỗi chập chờn hai lần; người dùng thấy lỗi dù kiến trúc nhiều AZ lẽ ra che được.
+- Vì sao lộ ra: một request API fan-out ra hàng trăm RPC, frontend phải ghi nhận lỗi rồi mới loại được backend hỏng; Vitess strong consistency nên mỗi shard chỉ có một primary nhận ghi. Đây là **gray failure**: mỗi thành phần thấy tính sẵn sàng khác nhau (trong AZ hỏng thấy mọi thứ ổn, ngoài AZ thấy AZ đó chết, kể cả client cùng AZ cũng thấy khác nhau tuỳ đường network).
+- Trong incident, người trực nhìn đồ thị theo AZ là thấy ngay; họ chỉ thiếu một nút "AZ này hỏng, tránh nó".
 
 ## Thay đổi chính
 - **Không tự động hoá phát hiện gray failure, mà dựa vào phán đoán của người + một nút rút traffic khỏi AZ.** Mục tiêu: rút gần hết trong 5 phút (SLA 99,99% cho dưới 1 giờ downtime/năm); rút không gây lỗi cho người dùng, để dùng như **biện pháp chung** thử được ngay cả khi chưa rõ nguyên nhân (rút thử, không đỡ thì trả lại); rút và trả lại tăng dần tới mức 1%; cơ chế rút không phụ thuộc tài nguyên trong AZ bị rút.

@@ -2,7 +2,7 @@
 type: "source"
 company: "Canva"
 year: 2024
-year_note: "Sự cố ngày 2024-11-12."
+year_note: "Incident ngày 2024-11-12."
 stage: "3. Quy mô lớn"
 difficulty: "Trung bình"
 assessed_by: wiki   # sheet "Roadmap đọc" không có stage/difficulty
@@ -33,18 +33,18 @@ fulltext: true
 - **9:29: chặn toàn bộ traffic ở CDN** bằng firewall rule của Cloudflare (chuyển canva.com sang trang status) để task khởi động mà không bị đè.
 - **Mở lại dần:** bắt đầu với user Úc dưới rate limit chặt, rồi tăng dần.
 
-## Thay đổi sau sự cố
+## Thay đổi sau incident
 - Runbook chặn, định tuyến lại và mở dần traffic.
 - Tăng số task nền và bộ nhớ mỗi task; thêm luật **load shedding** ở API Gateway; load test định kỳ.
 - Sửa bug telemetry, thêm microbenchmark đa luồng.
 - **Canary theo dõi thêm sự kiện "tải trang xong"**, không chỉ tỷ lệ lỗi JS; thêm một bậc rollout; thêm timeout khi tải asset.
-- Theo Canva: họ viết incident report nội bộ cho mọi sự cố mức cao và trung bình từ 2017; đây là báo cáo công khai đầu tiên.
+- Theo Canva: họ viết incident report nội bộ cho mọi incident mức cao và trung bình từ 2017; đây là báo cáo công khai đầu tiên.
 
 ## Bài học cho SWE
 - **Cơ chế gộp request (coalescing) cũng là cơ chế dồn request:** khi luồng gốc kẹt, nó giữ hàng trăm nghìn request rồi thả ra cùng lúc. Đây là mặt trái của kỹ thuật chống thundering herd trong [[cache-va-invalidation]].
 - **Canary chỉ đo lỗi thì mù với request treo.** Cần đo cả việc hoàn tất (page load). Xem [[deploy-va-release-an-toan]].
 - **Khôi phục phải giảm cầu trước:** thêm task khi traffic còn dồn chỉ làm task mới chết theo. Chặn ở CDN rồi mở dần là cách ra, giống bài học của Discord 2026 ([[discord-2026-voice-outage]]).
-- Đúng mẫu "thay đổi nhỏ + bộ khuếch đại + giới hạn ẩn" ([[su-co-va-postmortem]]): deploy thường lệ, mạng CDN lỗi, coalescing, bug lock trong telemetry.
+- Đúng mẫu "thay đổi nhỏ + bộ khuếch đại + giới hạn ẩn" ([[su-co-va-postmortem]]): deploy thường lệ, network CDN lỗi, coalescing, bug lock trong telemetry.
 
 ## Liên quan
 - [[su-co-va-postmortem]]

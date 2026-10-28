@@ -20,19 +20,19 @@ fulltext: true
 
 ## Bối cảnh
 - Mọi tương tác (bấm, vuốt, cuộn) được log thành event từ hàng chục nghìn microservice ở nhiều data center; quy mô hàng chục nghìn node, hàng trăm petabyte, hàng nghìn tỉ event/ngày (2022).
-- Pipeline nạp log cũ là **batch**, tối ưu thông lượng (hàng tỉ event/phút) nên dữ liệu mới tới tay kỹ sư dữ liệu sau tới vài giờ.
+- Pipeline nạp log cũ là **batch**, tối ưu throughput (hàng tỉ event/phút) nên dữ liệu mới tới tay kỹ sư dữ liệu sau tới vài giờ.
 
 ## Thay đổi chính
 - Sparrow bắt đầu từ Hack Week 2020: làm lại pipeline theo hướng **streaming-first**.
 - **Streaming Event Aggregator** gom event từ service đẩy vào message queue (Kafka hoặc Google Pub/Sub); **Streaming Event Processor** chạy Apache Beam trên Google Dataflow đọc queue, biến đổi/đổi định dạng rồi ghi liên tục vào BigQuery và Cloud Storage.
 - Pipeline phải phục vụ cả stream (dữ liệu tươi) lẫn dữ liệu lịch sử (báo cáo dài kỳ, vốn batch đơn giản và rẻ hơn).
-- Độ trễ từ hàng giờ xuống vài phút, thậm chí vài giây. Theo Twitter, quy mô của họ đẩy dịch vụ Google Cloud tới giới hạn, công sức scale pipeline và hạ tầng đi kèm rất lớn.
+- Latency từ hàng giờ xuống vài phút, thậm chí vài giây. Theo Twitter, quy mô của họ đẩy dịch vụ Google Cloud tới giới hạn, công sức scale pipeline và hạ tầng đi kèm rất lớn.
 
 ## Vì sao
 - Muốn phân tích hành vi người dùng gần thời gian thực để làm sản phẩm và thử nghiệm nhanh hơn.
 
 ## Bài học cho SWE
-- Batch để tối ưu thông lượng đổi lấy độ trễ; khi nhu cầu đổi, thiết kế phải giữ được cả hai đường tiêu thụ (stream và lịch sử).
+- Batch để tối ưu throughput đổi lấy latency; khi nhu cầu đổi, thiết kế phải giữ được cả hai đường tiêu thụ (stream và lịch sử).
 - Dịch vụ cloud managed cũng có giới hạn ở quy mô rất lớn; cần thời gian scale cùng nhà cung cấp.
 
 ## Liên quan

@@ -23,7 +23,7 @@ fulltext: true
 
 ## Thay đổi chính
 - **Preemption:** cho batch dùng hết tài nguyên rảnh, khi interactive tới thì huỷ một số task batch để lấy lại tài nguyên. Cái giá là mất phần tính toán đã làm, vì đa số job không hỗ trợ checkpoint.
-- **Cumulative Resource Share (CRS):** khó nói task của user A quan trọng hơn của user B, nhưng dễ biết thứ tự quan trọng giữa các task của *một* user. CRS của một task là tổng tài nguyên của các task cùng user quan trọng bằng hoặc hơn nó, chia cho tổng tài nguyên cụm. Preempt khi chênh lệch CRS vượt một hằng số dung sai δ. Cook mở rộng cho trọng số theo user và nhiều loại tài nguyên (CPU, bộ nhớ).
+- **Cumulative Resource Share (CRS):** khó nói task của user A quan trọng hơn của user B, nhưng dễ biết thứ tự quan trọng giữa các task của *một* user. CRS của một task là tổng tài nguyên của các task cùng user quan trọng bằng hoặc hơn nó, chia cho tổng tài nguyên cluster. Preempt khi chênh lệch CRS vượt một hằng số dung sai δ. Cook mở rộng cho trọng số theo user và nhiều loại tài nguyên (CPU, bộ nhớ).
 - **Kiểm chứng trước khi lên production:** viết simulator, chạy lại trace production 7 ngày, so có và không có preemption.
 
 ## Vì sao
@@ -31,7 +31,7 @@ fulltext: true
 - 2016: Cook đã chạy production khoảng 1,5 năm; mở mã nguồn.
 
 ## Bài học cho SWE
-- Nhiều người dùng chung một cụm: công bằng + preemption giải được mâu thuẫn "cho batch dùng hết" và "giữ chỗ cho interactive" mà không cần đoán tải.
+- Nhiều người dùng chung một cluster: công bằng + preemption giải được mâu thuẫn "cho batch dùng hết" và "giữ chỗ cho interactive" mà không cần đoán tải.
 - Ưu tiên giữa tenant khó định nghĩa; ưu tiên trong một tenant thì dễ. Dựng thứ tự toàn cục từ thứ tự cục bộ.
 - Kiểm chứng thuật toán lập lịch bằng replay trace production trong simulator trước khi bật.
 

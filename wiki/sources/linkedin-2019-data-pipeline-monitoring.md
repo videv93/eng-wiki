@@ -18,7 +18,7 @@ fulltext: true
 
 ## Bối cảnh
 - Dữ liệu vào Hadoop chủ yếu qua **Apache Gobblin** (nguồn Kafka, Espresso, Oracle), job batch chạy hàng giờ trên hàng trăm dataset. Giám sát lúc đó chỉ là **trạng thái pass/fail của job** trên dashboard Azkaban tự làm (Kyaraben).
-- Sự cố mở đầu: sau một migration, pipeline ingest Kafka **bootstrap lại** mọi topic đã ingest tới bốn ngày trước. Job vẫn báo thành công, chỉ có watermark ngừng tiến; **1,5 ngày sau** người dùng hạ nguồn mới hỏi vì sao thiếu dữ liệu. Rollback ngay, nhưng với tốc độ ghi HDFS lúc đó, mất **gần hai tuần** để đuổi kịp 1,5 ngày trễ.
+- Incident mở đầu: sau một migration, pipeline ingest Kafka **bootstrap lại** mọi topic đã ingest tới bốn ngày trước. Job vẫn báo thành công, chỉ có watermark ngừng tiến; **1,5 ngày sau** người dùng hạ nguồn mới hỏi vì sao thiếu dữ liệu. Rollback ngay, nhưng với tốc độ ghi HDFS lúc đó, mất **gần hai tuần** để đuổi kịp 1,5 ngày trễ.
 
 ## Thay đổi chính
 - **Job thành các bước đo được bằng sự kiện:** Gobblin phát sự kiện fire-and-forget ở từng mốc (thời gian tạo work unit, thời gian chạy MapReduce, đăng ký Hive, task lỗi kèm dataset và lý do, file đã publish kèm số bản ghi đọc/ghi) vào Kafka.

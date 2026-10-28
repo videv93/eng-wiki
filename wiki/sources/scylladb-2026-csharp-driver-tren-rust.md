@@ -16,16 +16,16 @@ fulltext: true
 
 **[[scylladb]] · 2026 · 3. Quy mô lớn · Độ khó: Khó** — [bài gốc](https://www.scylladb.com/2026/09/22/building-a-faster-c-sharp-driver/)
 
-> Phần 2/2: phần 1 là [[scylladb-2026-async-ffi-rust-csharp]]. Bài nhà cung cấp; benchmark do chính họ chạy trên một máy với cụm 3 node cục bộ, mọi con số là theo ScyllaDB. Dự án hiện **tạm dừng** để ưu tiên Node.js RS Driver.
+> Phần 2/2: phần 1 là [[scylladb-2026-async-ffi-rust-csharp]]. Bài nhà cung cấp; benchmark do chính họ chạy trên một máy với cluster 3 node cục bộ, mọi con số là theo ScyllaDB. Dự án hiện **tạm dừng** để ưu tiên Node.js RS Driver.
 
 ## Bối cảnh
 - Hiện đại hoá một codebase driver C# khoảng mười năm tuổi (fork của DataStax) bằng cách đặt nó lên lõi Rust driver, theo chiến lược một lõi cho mọi ngôn ngữ (xem phần 1).
 - Kiến trúc hai driver lệch nhau: C# có đối tượng `Cluster` quản lý session và kết nối điều khiển (cho phép đọc metadata trước khi có session), Rust thì không. Họ dựng một kiến trúc lai giữ API C# cũ.
 
 ## Thay đổi chính
-- **Đồng bộ build:** lâu nay phải tự build và link thư viện Rust trước mỗi lần chạy test, dẫn tới nhiều buổi gỡ lỗi chỉ vì thư viện cũ; cuối cùng tự động hoá việc build/link ngay trong `.csproj`.
+- **Sync build:** lâu nay phải tự build và link thư viện Rust trước mỗi lần chạy test, dẫn tới nhiều buổi gỡ lỗi chỉ vì thư viện cũ; cuối cùng tự động hoá việc build/link ngay trong `.csproj`.
 - **Callback thay cho dữ liệu trung gian:** để không cấp phát tạm, bên giữ buffer (Rust) điều khiển còn bên giữ dữ liệu (C#) điền vào khi được hỏi. Serialization để lại ở C# (tham số là `Object` tổng quát, chuyển metadata kiểu sang Rust thì lợi bất cập hại), từng giá trị được chép vào builder mà Rust đặt trên stack của chính nó để tránh đuổi con trỏ. Các phương án nhanh hơn (một buffer liền, `stackalloc` lai) để dành nếu hiệu năng chưa đủ.
-- **Race khi đóng session (TOCTOU):** một luồng thấy session còn mở rồi chạy query, luồng khác đóng nó giữa chừng. Khoá phía C# không đủ vì **trả về một Task không có nghĩa là Task đã xong**: lệnh FFI vừa bắt đầu thì khoá đã nhả. Chuyển đồng bộ xuống Rust: RWLock trên session native, query dùng `try_read()` không chặn (lấy không được thì từ chối ngay), đóng session dùng `write()`.
+- **Race khi đóng session (TOCTOU):** một luồng thấy session còn mở rồi chạy query, luồng khác đóng nó giữa chừng. Khoá phía C# không đủ vì **trả về một Task không có nghĩa là Task đã xong**: lệnh FFI vừa bắt đầu thì khoá đã nhả. Chuyển sync xuống Rust: RWLock trên session native, query dùng `try_read()` không chặn (lấy không được thì từ chối ngay), đóng session dùng `write()`.
 - **Lỗi thành exception:** trait `ErrorToException` ánh xạ từng loại lỗi Rust sang exception C# tương ứng qua bảng con trỏ hàm tạo sẵn khi khởi động; quy tắc "không ném exception C# khi còn Rust trên stack"; panic của Rust đổi sang abort ngay thay vì unwind qua FFI.
 - **Metadata:** topology dùng cache đối tượng `Host` toàn cục và tự đếm tham chiếu kiểu `Arc` cho snapshot native, vì GC chỉ thấy một wrapper nhỏ chứ không thấy bộ nhớ thật phía Rust. Schema metadata trước đây nửa cache nửa lười nên dữ liệu lệch nhau; nay là **snapshot tại thời điểm truy cập**.
 - **Log:** log của Rust trước kẹt ở stdout, nay được chuyển tiếp từ `tracing` sang logger của C#, chỉnh mức và đích chung.
@@ -38,7 +38,7 @@ fulltext: true
 
 ## Bài học cho SWE
 - Khi bọc một lõi viết bằng ngôn ngữ khác, giữ API cũ cho người dùng và chấp nhận một lớp kiến trúc lai ở giữa.
-- Đồng bộ đặt ở phía có vòng đời thật của tài nguyên; khoá quanh một lời gọi trả về Task không bảo vệ được phần việc chạy sau đó.
+- Sync đặt ở phía có vòng đời thật của tài nguyên; khoá quanh một lời gọi trả về Task không bảo vệ được phần việc chạy sau đó.
 - GC không thấy bộ nhớ native nằm sau wrapper, nên tài nguyên lớn cần dọn chủ động.
 
 ## Liên quan

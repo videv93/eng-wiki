@@ -25,7 +25,7 @@ fulltext: true
 - Ban đầu tự thiết kế giải pháp, rồi chọn **Vitess** (YouTube làm) dù tài liệu còn sơ sài, vì nó cho cảm giác vẫn là một DB và route SQL tới đúng shard.
 - Chỗ "ảo giác" hở: transaction xuyên shard không ACID đầy đủ, query fan-out có hiệu năng và uptime khác hẳn. Vì giữ tiền của khách, Cash App **không đổi nhất quán lấy availability**: sửa code để phần xử lý tiền không làm transaction xuyên shard.
 - Khái niệm **entity group** (chủ yếu là khách hàng): mọi dữ liệu của một nhóm luôn ở cùng shard qua các lần split, trong nhóm là ACID; ghi xuyên nhóm ("cowrite") cần biện pháp riêng.
-- Shard split đầu tiên (khoảng 11/2017) là **vertical split** tách các bảng không shard khỏi các bảng sẽ shard tiếp: clone bảng, giữ đồng bộ bằng replay binlog, rồi `MigrateServedFrom ... MASTER` chuyển traffic master. Lúc đó lệnh không đảo ngược được nếu không mất dữ liệu (về sau Vitess đã cho đảo ngược). Downtime dưới một giây. Một năm sau họ làm split thường xuyên, tránh giờ đỉnh thứ Sáu.
+- Shard split đầu tiên (khoảng 11/2017) là **vertical split** tách các bảng không shard khỏi các bảng sẽ shard tiếp: clone bảng, giữ sync bằng replay binlog, rồi `MigrateServedFrom ... MASTER` chuyển traffic master. Lúc đó lệnh không đảo ngược được nếu không mất dữ liệu (về sau Vitess đã cho đảo ngược). Downtime dưới một giây. Một năm sau họ làm split thường xuyên, tránh giờ đỉnh thứ Sáu.
 
 ## Vì sao
 - Tăng trưởng quá nhanh so với scale dọc và replica; sharding là bước cuối còn lại.

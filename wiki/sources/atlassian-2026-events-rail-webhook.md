@@ -34,8 +34,8 @@ fulltext: true
 - **Công bằng nhiều lớp, không tập trung** (mỗi lớp bắt một kiểu áp lực mà lớp trước bỏ sót):
   1. **Negative-lookup cache**: lưu câu trả lời "không có subscription" với TTL ngắn, chỉ cho loại event có tỉ lệ không khớp cao. TTL là cần gạt giữa hit rate và độ tươi khi có subscription mới.
   2. **Cô lập queue**: mỗi pipeline (product event, lifecycle, repository hook, audit log...) có queue và fleet worker riêng, deploy riêng, nên burst của pipeline này không có đường làm chậm pipeline kia. Tiêu chí tách là đặc tính vận hành (timeout, retry, cách hồi phục), không phải nhãn "nhanh/chậm".
-  3. **Rate limit theo app+môi trường và theo tenant**, dịch vụ dùng chung toàn cụm, hai bucket đều phải còn. Hết thì **hoãn, không bỏ**.
-  4. **Giới hạn concurrency theo recipient**: recipient trả lời 10 giây mỗi request không bao giờ chạm rate limit, nhưng chiếm dần năng lực giao. Đếm số delivery đang bay trong counter dùng chung toàn cụm; mỗi lượt giữ chỗ có hạn ngắn để pod chết không làm kẹt vĩnh viễn.
+  3. **Rate limit theo app+môi trường và theo tenant**, dịch vụ dùng chung toàn cluster, hai bucket đều phải còn. Hết thì **hoãn, không bỏ**.
+  4. **Giới hạn concurrency theo recipient**: recipient trả lời 10 giây mỗi request không bao giờ chạm rate limit, nhưng chiếm dần năng lực giao. Đếm số delivery đang bay trong counter dùng chung toàn cluster; mỗi lượt giữ chỗ có hạn ngắn để pod chết không làm kẹt vĩnh viễn.
 - **Giữ cho delivery tin cậy:**
   - mỗi delivery có **ID ổn định qua các lần retry** (theo event, không theo lần thử) để recipient khử trùng;
   - retry exponential backoff có jitter, vài lần rồi vào **DLQ riêng mỗi pipeline** để xem và replay;
@@ -44,7 +44,7 @@ fulltext: true
   - Log có cấu trúc (giới hạn kích thước), metric gắn region, loại event, lớp recipient, kết quả; trace xuyên hai stage.
 
 ## Vì sao (theo Atlassian)
-Lưu lượng tăng 18% mỗi tháng và có hai nguồn tải mới: **AI agent** thao tác trong sản phẩm (dồn theo đợt, nhịp máy, dày hơn người một bậc) và khách **chuyển từ Data Center lên Cloud** (ngày migrate tạo bước nhảy tải của tenant). Công bằng phải là tính chất được thiết kế sẵn, không phải thứ hệ thống "lớn dần lên" sau mỗi sự cố.
+Lưu lượng tăng 18% mỗi tháng và có hai nguồn tải mới: **AI agent** thao tác trong sản phẩm (dồn theo đợt, nhịp máy, dày hơn người một bậc) và khách **chuyển từ Data Center lên Cloud** (ngày migrate tạo bước nhảy tải của tenant). Công bằng phải là tính chất được thiết kế sẵn, không phải thứ hệ thống "lớn dần lên" sau mỗi incident.
 
 ## Bài học cho SWE
 - Với pub-sub chọn lọc, **tối ưu đường không khớp trước đường khớp**: nó chạy nhiều hơn. Cache kết quả âm là cách rẻ nhất ([[cache-va-invalidation]]).

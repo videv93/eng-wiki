@@ -16,7 +16,7 @@ fulltext: true
 **[[triggerdev]] · 2026 · 3. Quy mô lớn · Độ khó: Trung bình** — [bài gốc](https://trigger.dev/blog/incident-report-oct-6-2026)
 
 ## Bối cảnh
-- Trigger.dev đồng bộ biến môi trường từ Vercel trước mỗi lần build. API của Vercel trả biến loại **Sensitive** với `value: ""` vì integration không được đọc giá trị.
+- Trigger.dev sync biến môi trường từ Vercel trước mỗi lần build. API của Vercel trả biến loại **Sensitive** với `value: ""` vì integration không được đọc giá trị.
 - Đường sync before-build đã bỏ qua kiểu secret cũ của Vercel nhưng **sót kiểu Sensitive**. Bug này nằm im vì endpoint import của Trigger.dev **vứt mọi giá trị rỗng**.
 
 ## Chuyện gì xảy ra
@@ -27,8 +27,8 @@ fulltext: true
 - 12:53 workflow nội bộ hỏng → 15:02 tìm ra nguyên nhân → 15:10 tắt tính năng (2 giờ 49 phút).
 
 ## Khôi phục
-- Không lấy lại được từ Vercel vì API không trả giá trị Sensitive. Phải **dựng lại bản sao database ngay trước sự cố** và chép **dữ liệu đã mã hoá** sang, không giải mã secret của khách.
-- Mỗi giá trị chỉ được khôi phục nếu **vẫn rỗng và không có lần ghi nào khác ngoài lần ghi của sự cố**, kiểm tra nguyên tử cùng lúc ghi, để không đè lên credential khách đã xoay vòng. Xong lúc 19:52 UTC.
+- Không lấy lại được từ Vercel vì API không trả giá trị Sensitive. Phải **dựng lại bản sao database ngay trước incident** và chép **dữ liệu đã mã hoá** sang, không giải mã secret của khách.
+- Mỗi giá trị chỉ được khôi phục nếu **vẫn rỗng và không có lần ghi nào khác ngoài lần ghi của incident**, kiểm tra nguyên tử cùng lúc ghi, để không đè lên credential khách đã xoay vòng. Xong lúc 19:52 UTC.
 
 ## Khắc phục (theo Trigger.dev)
 - Bỏ qua biến Sensitive trong sync; thêm **bảo vệ phía nhận** để integration không lặng lẽ thay giá trị có sẵn bằng giá trị rỗng.
@@ -40,9 +40,9 @@ fulltext: true
 - Sửa một hành vi có thể **gỡ lớp che** cho bug khác. Hành vi "vứt giá trị rỗng" là một lớp bảo vệ không ai ghi lại ([[deploy-va-release-an-toan]]).
 - Test trên tổ chức thử chỉ có giá trị khi dữ liệu thử phủ các trường hợp biên của dữ liệu thật.
 - Hai đường code làm cùng một việc sẽ lệch nhau theo thời gian.
-- Ghi đè không có lịch sử thì khôi phục rất đắt. Khi khôi phục hàng loạt, phải kiểm tra điều kiện để không đè lên thao tác người dùng đã làm sau sự cố ([[su-co-va-postmortem]]).
+- Ghi đè không có lịch sử thì khôi phục rất đắt. Khi khôi phục hàng loạt, phải kiểm tra điều kiện để không đè lên thao tác người dùng đã làm sau incident ([[su-co-va-postmortem]]).
 - Khôi phục giá trị không replay các run đã lỗi; replay cần xem tác dụng phụ (idempotency).
 
 ## Liên quan
-- [[triggerdev-2026-su-co-runs-list]] (sự cố khác cùng năm)
+- [[triggerdev-2026-su-co-runs-list]] (incident khác cùng năm)
 - [[su-co-va-postmortem]] · [[deploy-va-release-an-toan]]

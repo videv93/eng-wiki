@@ -25,7 +25,7 @@ fulltext: true
 - **Chọn hướng mới bằng benchmark trên một luật thật từ production:** `govaluate` 907 ns/op, Go plugin gốc 503 ns/op, Yaegi (trình thông dịch Go) 11.091 ns/op, Rego (OPA) 13.796 ns/op; plugin RPC của HashiCorp bị loại vì chậm. Chọn **Go plugin gốc**: nhanh như code gốc sau khi nạp, có type safety, Veto vốn viết bằng Go.
 - **Veto v2:** đội vận hành viết luật bằng Go thuần theo khung ba hàm: `Slug`, `Validate` (trả kết quả kèm thông báo cho khách), và `TestData` (mỗi luật **tự mang test case**, chạy trước khi được publish).
 - **Lách các giới hạn của Go plugin** (phải cùng phiên bản Go, cùng dependency, cùng GOPATH với host; không unload được, không nạp lại cùng một plugin): build host và plugin trong cùng image Docker với đường dẫn giả lập; gộp nhiều luật vào một `.so` bằng cách sửa AST để thêm tiền tố tên hàm theo luật; **chèn hằng timestamp** vào mã nguồn để mỗi bản build là plugin mới, nạp lại được khi hot reload; nhúng hàm `Description` liệt kê luật trong plugin.
-- **Quy trình:** dashboard có editor; server *validation* build và chạy test của luật, trả log build đầy đủ nếu lỗi; server *compiler* đồng bộ luật, biên dịch, đẩy plugin lên Veto production và gọi hot reload. Cả hai chạy trên một cụm K8s nội bộ.
+- **Quy trình:** dashboard có editor; server *validation* build và chạy test của luật, trả log build đầy đủ nếu lỗi; server *compiler* sync luật, biên dịch, đẩy plugin lên Veto production và gọi hot reload. Cả hai chạy trên một cluster K8s nội bộ.
 
 ## Vì sao
 - Theo Zerodha, DSL "thông minh" thành nút thắt về khả năng dùng khi luật nghiệp vụ phức tạp dần; một ngôn ngữ đơn giản như Go lại dễ học với người vận hành hơn một DSL tự chế, và developer mở rộng được thoải mái.

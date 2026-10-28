@@ -33,7 +33,7 @@ fulltext: true
   4. Lệnh migrate: tắt ghi ở master cũ, chờ master mới nhận nốt sự kiện, bật ghi ở master mới; theo bài thường chỉ khoảng **một giây** không ghi được.
   5. Ứng dụng không cần biết từ một shard thành hai: Vitess tự định tuyến lại.
 - Theo Vitess, trong năm trước đó YouTube đã reshard (ngang và dọc) gần như **mọi** database MySQL của họ theo cách này.
-- **Benchmark YCSB** trên Google Container Engine: thông lượng ghi tăng gần tuyến tính theo số shard (ngưỡng: latency ghi trung bình trên 15 ms hoặc p99 trên 50 ms); thông lượng đọc tăng theo số replica.
+- **Benchmark YCSB** trên Google Container Engine: throughput ghi tăng gần tuyến tính theo số shard (ngưỡng: latency ghi trung bình trên 15 ms hoặc p99 trên 50 ms); throughput đọc tăng theo số replica.
 
 ## Vì sao
 - Đưa logic định tuyến shard và việc quản trị từng shard xuống một tầng chung, để team nhỏ quản một đội máy lớn và ứng dụng giữ đơn giản.

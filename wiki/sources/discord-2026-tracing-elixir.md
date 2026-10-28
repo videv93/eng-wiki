@@ -29,7 +29,7 @@ fulltext: true
   - Guild cực lớn tụt lại sau khi bật trace; chụp stacktrace mỗi khoảng 100 ms thấy phần lớn thời gian là **giải trace context**, trong khi hơn 99% context là "không lấy mẫu". Sửa: chỉ gửi context khi trace được lấy mẫu (đổi lại, thao tác giữa đường có thể tự bắt đầu trace mới, ra trace không đủ).
   - Session tốn thêm 10 điểm phần trăm CPU vì nhiều session tự bắt đầu trace mới sau fan-out. Sửa: cấm session tạo root span với message sau fan-out (chỉ được nối trace có sẵn): CPU 55% → 45%.
   - Nối trace từ API service (Python, gửi context qua header gRPC) làm **CPU gấp đôi**; profiler (thử nghiệm từ Hack Week) cho thấy 75% thời gian xử lý gRPC là giải context. Sửa: đọc byte cờ cuối chuỗi context trước; bit "sampled" bằng 0 thì bỏ qua, không giải.
-- **Kết quả:** một sự cố gần đây, trace cho thấy user mất gần **16 phút** mới kết nối được tới guild bị suy giảm (client báo guild đang sập); trước đó không định lượng được ảnh hưởng tới user.
+- **Kết quả:** một incident gần đây, trace cho thấy user mất gần **16 phút** mới kết nối được tới guild bị suy giảm (client báo guild đang sập); trước đó không định lượng được ảnh hưởng tới user.
 
 ## Vì sao
 - Mô hình fan-out khiến chi phí tracing tỉ lệ với số người nhận, không phải số request; lấy mẫu phải theo hình dạng của fan-out ([[realtime-va-fan-out]], [[tracing-phan-tan]]).

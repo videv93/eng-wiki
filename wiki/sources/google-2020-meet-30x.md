@@ -18,7 +18,7 @@ fulltext: true
 
 ## Bối cảnh
 - Từ 17/2/2020, SRE của Meet nhận page về năng lực theo region (alert kiểu triệu chứng: "quá nhiều task lỗi", "cắt tải quá nhiều"), bắt đầu ở châu Á rồi Ý. Dùng lượng tăng **30 lần** trong khoảng ba tháng; lúc kết thúc có hơn **100 triệu người tham gia họp mỗi ngày**.
-- Không có sự cố đang diễn ra, nhưng họ vẫn **khai báo incident** cho một rủi ro năng lực toàn cầu, trong lúc cả team chuyển sang làm từ xa.
+- Không có incident đang diễn ra, nhưng họ vẫn **khai báo incident** cho một rủi ro năng lực toàn cầu, trong lúc cả team chuyển sang làm từ xa.
 
 ## Cách tổ chức
 - Incident Commander, Communications Lead, Operations Lead ở cả Bắc Mỹ và châu Âu để phủ 24 giờ; mỗi vai có một **standby** dự đủ họp và tài liệu để thay ngay khi người chính ốm hoặc cần nghỉ.
@@ -33,7 +33,7 @@ fulltext: true
 - Có lúc chấp nhận rủi ro khác thường: deploy bản sửa hiệu năng với **thời gian canary ngắn hơn** vì nó mua thêm thời gian trước khi hết năng lực.
 
 ## Bài học cho SWE
-- Dùng khung incident cho một rủi ro chưa thành sự cố, và thiết kế nó cho "marathon": standby, bàn giao, giảm họp ([[su-co-va-postmortem]]).
+- Dùng khung incident cho một rủi ro chưa thành incident, và thiết kế nó cho "marathon": standby, bàn giao, giảm họp ([[su-co-va-postmortem]]).
 - Chuẩn bị sẵn cách **giảm chất lượng có kiểm soát** (degrade mặc định, vẫn cho user chọn) trước khi cần ([[load-shedding-va-backpressure]]).
 - Overhead cố định mỗi process làm nhiều task nhỏ kém hiệu quả; đo throughput trên mỗi CPU.
 - Khi không thể chờ thông tin đầy đủ, xếp hạng rủi ro và lợi ích linh hoạt, kéo dài "đường băng" năng lực.

@@ -8,7 +8,7 @@ difficulty: "Trung bình"
 assessed_by: wiki
 roadmap: "1. Bức tranh tổng thể"
 url: "https://www.figma.com/blog/inside-figma-a-case-study-on-strict-null-checks/"
-tags: "TypeScript, strictNullChecks, migration code tăng dần, allowlist, denylist, đồ thị phụ thuộc, vòng phụ thuộc, strongly connected component"
+tags: "TypeScript, strictNullChecks, migration code tăng dần, allowlist, denylist, dependency graph, vòng phụ thuộc, strongly connected component"
 concepts: ["quan-ly-fleet-va-migrate-code"]
 fulltext: true
 ---
@@ -18,7 +18,7 @@ fulltext: true
 
 ## Bối cảnh
 - Figma dùng TypeScript từ trước bản 2.0 (khi `strictNullChecks` ra đời); code mới vẫn không nhất thiết qua được cờ này. Bật cờ trên frontend khoảng 1.162 file sinh hơn 4.000 lỗi, sửa một lỗi thường lộ thêm lỗi khác.
-- Theo số liệu sự cố của Figma, một vài sự cố mức nghiêm trọng cao đã có thể bị chặn bởi strict null checks.
+- Theo số liệu incident của Figma, một vài incident mức nghiêm trọng cao đã có thể bị chặn bởi strict null checks.
 - Codebase tăng từ 376 nghìn lên 464 nghìn dòng trong thời gian migration.
 
 ## Thay đổi chính
@@ -33,7 +33,7 @@ fulltext: true
 - Tình trạng nửa vời có giá (hai lần compile ăn CPU), nên mục tiêu là làm xong chứ không phải refactor hoàn hảo.
 
 ## Bài học cho SWE
-- Migration theo đơn vị có phụ thuộc thì đi theo thứ tự của đồ thị phụ thuộc, ưu tiên nút có nhiều thứ đứng sau.
+- Migration theo đơn vị có phụ thuộc thì đi theo thứ tự của dependency graph, ưu tiên nút có nhiều thứ đứng sau.
 - Allowlist khi phần đã chuyển còn nhỏ, denylist khi phần chưa chuyển còn nhỏ: điểm đổi chính là lúc mặc định cho code mới đổi theo.
 - Vòng phụ thuộc lớn là nợ kiến trúc lộ ra khi migrate; phá nó có lợi riêng.
 

@@ -33,7 +33,7 @@ fulltext: true
 - Theo bài, khác Rust ở chỗ không bắt mọi người dùng API phải theo dõi sở hữu; code thường vẫn để GC lo khi an toàn ("chỉ ở chỗ cần" theo mục tiêu của OxCaml).
 
 ## Bài học cho SWE
-- Cầu nối giữa hai runtime khác cơ chế bộ nhớ (refcount và tracing GC) sinh ra độ trễ giải phóng mà không bên nào thấy; tài nguyên đắt (GPU, frame lớn) làm nó thành vấn đề thật.
+- Cầu nối giữa hai runtime khác cơ chế bộ nhớ (refcount và tracing GC) sinh ra latency giải phóng mà không bên nào thấy; tài nguyên đắt (GPU, frame lớn) làm nó thành vấn đề thật.
 - Đưa quy ước sở hữu vào type system thay cho tài liệu và review.
 
 ## Liên quan

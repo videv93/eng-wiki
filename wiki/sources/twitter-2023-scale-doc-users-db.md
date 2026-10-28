@@ -25,7 +25,7 @@ fulltext: true
 - Thêm thật nhiều replica để scale đọc lên hàng triệu QPS là không khả thi. Họ dùng **VTGate** (proxy stateless của Vitess) chủ yếu để **scale đọc**, dù Vitess thường được dùng để shard và scale ghi. VTTablet đi kèm mỗi MySQL lo pool kết nối, viết lại query, khử trùng query.
 - **VTGate tách khỏi máy MySQL**, chạy trên Mesos/Aurora, scale lên hàng trăm instance, tinh chỉnh CPU, số luồng, GOGC; mỗi VTGate chịu được vài nghìn kết nối.
 - Topology service dùng ZooKeeper sẵn có; tích hợp Orchestrator để quản lý replication MySQL.
-- **Mã hoá khi truyền là bắt buộc:** Twitter đóng góp ngược vào Vitess một tuỳ chọn bật TLS không downtime, và sửa để Vitess xác thực client bằng cả chuỗi chứng chỉ.
+- **Encryption in transit là bắt buộc:** Twitter đóng góp ngược vào Vitess một tuỳ chọn bật TLS không downtime, và sửa để Vitess xác thực client bằng cả chuỗi chứng chỉ.
 
 ## Kết quả
 URS (ứng dụng tier 1) chạy trên Vitess nhiều tháng với availability rất cao cho cả đọc lẫn ghi. Twitter khuyến nghị Vitess cho ngành.

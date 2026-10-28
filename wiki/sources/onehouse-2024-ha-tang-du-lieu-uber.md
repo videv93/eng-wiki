@@ -26,7 +26,7 @@ fulltext: true
 - **Lambda architecture:** một luồng dữ liệu vào phục vụ cả hai nhánh. Nhánh realtime: Kafka → Flink → **Pinot**, trên đó một lớp Presto tự viết cho phép viết Presto SQL chạy trên Pinot như backend production. Nhánh batch: ingest bằng Spark vào data lake (Parquet trên HDFS), Hive dựng data model.
 - **Hudi** (khởi đầu ở Uber, vào Apache năm 2016): theo Onehouse, đưa upsert xuống khoảng 10 phút và độ tươi đầu-cuối từ 24 giờ xuống một giờ, vì xử lý tăng dần thay vì nạp lại; Record Level Index bỏ được kho khoá–giá trị phụ (HBase).
 - **Ba tầng truy vấn:** Presto SQL mặc định (hàng nghìn người dùng, soạn trong QueryBuilder, chạy production qua orchestrator uWorc); Flink SQL/Spark SQL cho UDF và job lớn (hàng trăm người); API lập trình trên Flink/Spark cho ca phức tạp nhất.
-- **Độ tin cậy và scale:** định tuyến truy vấn nặng và nhẹ sang cụm khác nhau; cụm riêng cho interactive và cho job theo lịch; **Hive Sync** chép dữ liệu sang region phụ, khi mất region thì một cụm Presto dự phòng chạy job ưu tiên cao, còn lại chạy với SLA giảm; retry tự động khi deploy/restart cụm; nhiều bản sao dữ liệu; thêm replica cho shard nóng; erasure coding và tiered storage cho dữ liệu cũ.
+- **Độ tin cậy và scale:** định tuyến truy vấn nặng và nhẹ sang cluster khác nhau; cluster riêng cho interactive và cho job theo lịch; **Hive Sync** chép dữ liệu sang region phụ, khi mất region thì một cluster Presto dự phòng chạy job ưu tiên cao, còn lại chạy với SLA giảm; retry tự động khi deploy/restart cluster; nhiều bản sao dữ liệu; thêm replica cho shard nóng; erasure coding và tiered storage cho dữ liệu cũ.
 - **Hiệu năng:** reader vector hoá, nested column, predicate pushdown trong Presto; thư viện **Alluxio** trong worker Presto dùng SSD cục bộ làm cache, kèm **affinity scheduling** để truy vấn rơi đúng chỗ đã cache.
 - **Hybrid cloud:** đang đưa dữ liệu lên Google Cloud (Hive Sync từ HDFS sang GCS); router Presto hỏi Hive Metastore xem bảng nằm on-prem hay cloud để đặt truy vấn; Presto đọc GCS qua một HDFS client tự viết như thể đọc HDFS.
 
@@ -35,7 +35,7 @@ fulltext: true
 
 ## Bài học cho SWE
 - Phân loại khách theo độ tươi và QPS trước khi chọn engine; một engine khó phục vụ cả bốn loại.
-- Tách cụm theo loại truy vấn (nặng/nhẹ, interactive/lịch) để truy vấn lớn không làm chậm truy vấn nhỏ.
+- Tách cluster theo loại truy vấn (nặng/nhẹ, interactive/lịch) để truy vấn lớn không làm chậm truy vấn nhỏ.
 - Cache cục bộ chỉ có ích khi scheduler gửi việc về đúng nơi đã cache.
 
 ## Liên quan

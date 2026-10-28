@@ -17,12 +17,12 @@ fulltext: true
 **[[mozilla]] · 2018 · 3. Quy mô lớn · Độ khó: Trung bình** — [bài gốc](https://hacks.mozilla.org/2018/11/firefox-sync-privacy/)
 
 ## Bối cảnh
-- Firefox Sync đồng bộ bookmark, lịch sử, mật khẩu giữa các thiết bị cho hàng triệu người dùng. Mozilla muốn dữ liệu đồng bộ được mã hoá **mặc định** sao cho chính Mozilla không đọc được.
+- Firefox Sync sync bookmark, lịch sử, mật khẩu giữa các thiết bị cho hàng triệu người dùng. Mozilla muốn dữ liệu sync được mã hoá **mặc định** sao cho chính Mozilla không đọc được.
 - Theo Mozilla, phần khó của mã hoá là khoá: khoá sinh ở đâu, nằm ở đâu, đi qua đâu. Nhà cung cấp tự giữ khoá thì mã hoá không chống được mối đe doạ đáng lo nhất.
 
 ## Thay đổi chính
 - **Mật khẩu không bao giờ rời máy.** Máy người dùng dẫn xuất passphrase thành hai giá trị không suy ra được nhau: một **authentication token** gửi lên server thay cho mật khẩu, và một **khoá mã hoá** ở lại máy. Cả hai qua 1.000 vòng PBKDF2, tách miền bằng HKDF với `info` khác nhau.
-- Server băm token thêm một lần bằng scrypt (N=65536, r=8, p=1) trước khi lưu, để cơ sở dữ liệu token khó bẻ hơn.
+- Server băm token thêm một lần bằng scrypt (N=65536, r=8, p=1) trước khi lưu, để database token khó bẻ hơn.
 - Khoá dẫn xuất từ passphrase dùng để mở một khoá mã hoá dữ liệu (sinh lúc setup, server chỉ thấy bản đã bọc); dữ liệu mã hoá AES-256-CBC kèm HMAC.
 - **Lịch sử thiết kế:** giao thức Sync ban đầu dùng ghép thiết bị thủ công (khoá sinh sẵn, mang sang máy mới); tháng 4/2014 (Firefox 29) đổi sang dẫn xuất từ mật khẩu vì người dùng mất thiết bị là mất luôn dữ liệu, và mật khẩu làm số người dùng Sync tăng đáng kể.
 - Bài tự nhận các hằng số đã cũ: 1.000 vòng PBKDF2 là đánh đổi cho thiết bị yếu thời đó (token chỉ đi qua HTTPS có HPKP và không được lưu), CBC+HMAC nên nâng lên chế độ có xác thực.

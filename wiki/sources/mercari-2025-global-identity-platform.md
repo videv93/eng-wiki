@@ -23,7 +23,7 @@ fulltext: true
 - Đầu 2024: cho người dùng Đài Loan tạo tài khoản bằng email + mật khẩu và mua trên web C2C, chỉ dùng tính năng marketplace.
 
 ## Thay đổi chính
-- **Tài khoản toàn cầu không vào hệ cũ:** dữ liệu tài khoản mới nằm trong một microservice riêng; vì nhiều dịch vụ vẫn đọc DB cũ, một **reconciler** đồng bộ dữ liệu giữa hệ mới và hệ cũ. Mỗi người một tài khoản dùng toàn cầu, thêm thuộc tính `country_region_code`.
+- **Tài khoản toàn cầu không vào hệ cũ:** dữ liệu tài khoản mới nằm trong một microservice riêng; vì nhiều dịch vụ vẫn đọc DB cũ, một **reconciler** sync dữ liệu giữa hệ mới và hệ cũ. Mỗi người một tài khoản dùng toàn cầu, thêm thuộc tính `country_region_code`.
 - **Account Signup Orchestrator:** hệ cũ dùng bảng tạm trong một DB chung cho các bước đăng ký; khi mỗi domain (định danh, KYC) có DB riêng thì không còn bảng tạm, nên một service điều phối kiểm tra "tài khoản đã sẵn sàng chưa" và nối các bước, người dùng bỏ dở thì tiếp tục được.
 - **Luồng đăng ký do server dẫn:** frontend chỉ là bộ điều phối, lấy "chỉ dẫn" từ server rồi vẽ UI tương ứng, lặp tới khi server báo xong; yêu cầu khác nhau theo vùng (xác minh tuổi, KYC) nằm ở server.
 - **Kiểm soát theo vùng ở hai lớp:** authorization server chỉ cấp token nếu `country_region_code` của tài khoản nằm trong danh sách vùng của OAuth client; resource server cấu hình vùng được phép cho từng endpoint và kiểm khi xác thực token.
@@ -31,10 +31,10 @@ fulltext: true
 - Ngôn ngữ qua `ui_locales` của OIDC; app mobile dùng in-app browser để chia sẻ phiên SSO; chuẩn hoá đăng xuất theo RP-Initiated Logout. Do thời gian, trang đăng nhập cho người ngoài Nhật vẫn tách riêng.
 
 ## Vì sao
-- Không muốn đưa thêm tài khoản mới vào hệ cũ đang cần tách, nhưng cũng không thể bắt mọi dịch vụ đọc từ hệ mới ngay; đồng bộ hai chiều mua thời gian cho việc chuyển dần.
+- Không muốn đưa thêm tài khoản mới vào hệ cũ đang cần tách, nhưng cũng không thể bắt mọi dịch vụ đọc từ hệ mới ngay; sync hai chiều mua thời gian cho việc chuyển dần.
 
 ## Bài học cho SWE
-- Dữ liệu mới vào hệ mới, giữ tương thích bằng đồng bộ ngược sang hệ cũ cho tới khi người đọc chuyển hết.
+- Dữ liệu mới vào hệ mới, giữ tương thích bằng sync ngược sang hệ cũ cho tới khi người đọc chuyển hết.
 - Khi tách DB theo domain, quy trình nhiều bước từng dựa vào bảng tạm cần một điều phối viên rõ ràng.
 - Kiểm soát truy cập theo vùng nên có ở cả nơi cấp token lẫn nơi phục vụ API; mức bảo đảm theo endpoint cho phép đăng ký nhẹ rồi nâng dần.
 

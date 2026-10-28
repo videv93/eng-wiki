@@ -27,9 +27,9 @@ fulltext: true
 - **Giả định ban đầu:** độ chi tiết theo giờ là đủ; **không dùng CDC** (đắt hơn nhiều), ETL trực tiếp, nguồn có update thì nạp lại toàn bộ; transform bằng SQL ngay trong ClickHouse; chỉ dùng thành phần open source.
 - **Kiến trúc:** mỗi nguồn dùng công cụ riêng để đẩy dữ liệu vào **S3 làm tầng trung gian chuẩn** (export native, BigQuery export, AWS AppFlow cho Salesforce, Fivetran cho Marketo, một app tự viết cho M3ter). Bảng fact lấy phần tăng theo giờ; bảng nhỏ hay có update thì thay toàn bộ mỗi giờ. Từ S3 nạp vào tầng RAW (cùng cấu trúc nguồn) bằng hàm bảng `s3`, rồi Airflow chạy transform sang tầng MART cho Superset. Kết quả ghi vào bảng staging có tên riêng mỗi lượt chạy DAG rồi mới chèn vào bảng đích, để dùng lại phần tăng mà không quét lại bảng đích.
 - **Idempotent:** hầu hết bảng dùng `ReplicatedReplacingMergeTree` (cùng khoá thì giữ bản cuối), nên nạp lại một giờ bao nhiêu lần cũng được; khi đọc để transform dùng `FINAL` cho khỏi đếm đôi.
-- **Nhất quán giữa replica:** ClickHouse mặc định eventual consistency, insert xong chưa chắc mọi replica có dữ liệu, bước ELT sau có thể đọc thiếu. Họ chạy mọi insert với `insert_quorum=3` (cụm có 3 node), **không dùng `auto`**: khi một node đang nâng cấp, thà insert lỗi (`TOO_FEW_LIVE_REPLICAS`) rồi Airflow retry còn hơn để node vừa khởi động lại thiếu dữ liệu một lúc.
+- **Nhất quán giữa replica:** ClickHouse mặc định eventual consistency, insert xong chưa chắc mọi replica có dữ liệu, bước ELT sau có thể đọc thiếu. Họ chạy mọi insert với `insert_quorum=3` (cluster có 3 node), **không dùng `auto`**: khi một node đang nâng cấp, thà insert lỗi (`TOO_FEW_LIVE_REPLICAS`) rồi Airflow retry còn hơn để node vừa khởi động lại thiếu dữ liệu một lúc.
 - **DAG:** cân nhắc nhiều DAG phụ thuộc nhau, nhưng dataset của Airflow không cho đổi tên giữa các lượt chạy và trigger thì thành "ác mộng phụ thuộc". Chọn: DAG riêng cho mỗi lượt nguồn → S3, và **một DAG chính rất lớn** làm mọi transform.
-- **Hạ tầng:** Airflow và Superset trong Docker trên EC2, đồng bộ qua Redis, metadata trong RDS Postgres. Hai môi trường (Preprod, Prod) ở hai region, Preprod giữ nhất quán để chuyển sang được khi Prod hỏng; thay đổi đi qua PR vào Preprod rồi PR Preprod → Prod.
+- **Hạ tầng:** Airflow và Superset trong Docker trên EC2, sync qua Redis, metadata trong RDS Postgres. Hai môi trường (Preprod, Prod) ở hai region, Preprod giữ nhất quán để chuyển sang được khi Prod hỏng; thay đổi đi qua PR vào Preprod rồi PR Preprod → Prod.
 - **Phân quyền ở tầng DB, không ở BI:** Google Groups ánh xạ sang role trong ClickHouse qua một bảng quyền (DB, bảng, cột, filter dòng); script dựng lại user/role và cấp quyền `WITH REPLACE OPTION` để xoá mọi quyền cấp tay. Superset thay user DB bằng user đang đăng nhập (`DB_CONNECTION_MUTATOR`).
 - **GDPR:** không cần UPDATE/DELETE; chèn bản mới đã che dữ liệu cá nhân, `ReplacingMergeTree` giữ bản cuối, rồi `OPTIMIZE ... FINAL`; phần tăng mới join với danh sách ID đã xoá để tự che.
 
@@ -46,7 +46,7 @@ fulltext: true
 - Eventual consistency giữa replica là vấn đề thật cho pipeline nhiều bước "ghi xong rồi đọc ngay"; chọn quorum cố định (lỗi rõ ràng) hơn là quorum tự giảm (âm thầm thiếu dữ liệu).
 - Thiết kế cho retry: ghi idempotent + DAG chạy lại được là điều kiện để mọi thứ khác đơn giản.
 - Tầng trung gian chứa thực thể nghiệp vụ và quy ước đặt tên là những thứ bị bỏ qua lúc đầu và phải trả giá sau một năm.
-- Phân quyền ở database, đồng bộ từ hệ nhóm sẵn có, xoá mọi quyền cấp tay mỗi lần chạy.
+- Phân quyền ở database, sync từ hệ nhóm sẵn có, xoá mọi quyền cấp tay mỗi lần chạy.
 
 ## Liên quan
 - [[xac-thuc-va-phan-quyen]]

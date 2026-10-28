@@ -25,11 +25,11 @@ fulltext: true
 
 ## Thay đổi chính
 - **Torque:** framework trung tâm, test viết bằng code (Gatling, Scala), mỗi service mới thêm một module; chạy qua Jenkins job nên ai cũng dùng được (SDET, dev, DevOps) mà không cần hiểu bên trong.
-- **Quy trình một lần chạy:** Jenkins → Terraform + Ansible dựng EC2 sinh tải và deploy code → các generator giành **khoá Redis** (Redisson) → generator thắng lấy dữ liệu, đẩy lên S3, gọi Lambda (hoặc Spark nếu 100–200 triệu dòng, vượt giới hạn Lambda) chia file theo số generator và ghi đường dẫn vào Redis → mỗi generator tải phần dữ liệu riêng rồi bơm tải; báo tiến độ qua Slack.
+- **Quy trình một lần chạy:** Jenkins → Terraform + Ansible dựng EC2 sinh tải và deploy code → các generator giành **Redis lock** (Redisson) → generator thắng lấy dữ liệu, đẩy lên S3, gọi Lambda (hoặc Spark nếu 100–200 triệu dòng, vượt giới hạn Lambda) chia file theo số generator và ghi đường dẫn vào Redis → mỗi generator tải phần dữ liệu riêng rồi bơm tải; báo tiến độ qua Slack.
 - **Tái dùng:** cùng định nghĩa cho smoke, performance, functional test và nhiều mô hình tải (soak, spike); số generator tuỳ chỉnh theo tải cần.
 
 ## Vì sao
-- Kết quả mùa IPL (theo Dream11): test cho hơn 150 API, hơn 1.500 lần chạy tải, hơn 50 service quan trọng được benchmark ở 5 lần tải bình thường, mô phỏng trọn ngày thi đấu; không có sự cố do scale ở production.
+- Kết quả mùa IPL (theo Dream11): test cho hơn 150 API, hơn 1.500 lần chạy tải, hơn 50 service quan trọng được benchmark ở 5 lần tải bình thường, mô phỏng trọn ngày thi đấu; không có incident do scale ở production.
 
 ## Bài học cho SWE
 - Ở quy mô cần nhiều máy sinh tải, phần khó là điều phối: chia dữ liệu duy nhất cho từng generator, dựng và dọn hạ tầng; đáng làm thành dịch vụ dùng chung.

@@ -19,7 +19,7 @@ fulltext: true
 ## Bối cảnh
 - Mục tiêu độ tin cậy 99,9995% cho request thanh toán; service mesh nội bộ xử lý hàng triệu request/giây giữa hàng nghìn service (2026). Gần 10 năm dùng **Envoy** làm data plane.
 - Vấn đề với Envoy, theo Stripe:
-  - **Số kết nối**: mô hình mỗi core một worker, mỗi worker giữ kết nối tới mọi upstream nên mỗi server nhận một kết nối cho mỗi core của mỗi client. Service hạ tầng nhận request từ cả fleet (ví dụ xử lý tracing) phải giữ hàng trăm nghìn kết nối; thường chỉ lộ ra khi quá nhiều kết nối gây sự cố.
+  - **Số kết nối**: mô hình mỗi core một worker, mỗi worker giữ kết nối tới mọi upstream nên mỗi server nhận một kết nối cho mỗi core của mỗi client. Service hạ tầng nhận request từ cả fleet (ví dụ xử lý tracing) phải giữ hàng trăm nghìn kết nối; thường chỉ lộ ra khi quá nhiều kết nối gây incident.
   - **Nâng cấp rủi ro** (Hyrum's Law với fleet nhiều service khác nhau): năm 2024 một bản nâng cấp kéo theo nghttp2 có chống rapid-reset HTTP/2, cấu hình mặc định từ chối nhầm traffic hợp lệ của một service; may bắt được trong load test QA.
   - Khó làm tính năng riêng: một cách định tuyến giúp thu nhỏ máy chạy Ruby (đắt) cần tuỳ biến Envoy quá nhiều nên chưa từng làm.
 

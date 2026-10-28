@@ -16,7 +16,7 @@ fulltext: true
 
 **[[eleme]] · 2020 · 2. Tăng trưởng · Độ khó: Dễ** — [bài gốc](https://www.alibabacloud.com/blog/5-year-evolution-of-ele-mes-transaction-system-part-1_596825)
 
-> Phần 1 của series 6 phần, hồi ký của một kỹ sư team đơn hàng (Ele.me là nền tảng giao đồ ăn, sau thuộc Alibaba). Các phần sau: [[eleme-2020-giao-dich-phan-2]] (shard, message broadcast), [[eleme-2020-giao-dich-phan-3]] (test, diễn tập lỗi), [[eleme-2020-giao-dich-phan-4]] (Redis, polling), [[eleme-2020-giao-dich-phan-5]] (sự cố RabbitMQ), [[eleme-2020-giao-dich-phan-6]] (tách domain).
+> Phần 1 của series 6 phần, hồi ký của một kỹ sư team đơn hàng (Ele.me là nền tảng giao đồ ăn, sau thuộc Alibaba). Các phần sau: [[eleme-2020-giao-dich-phan-2]] (shard, message broadcast), [[eleme-2020-giao-dich-phan-3]] (test, diễn tập lỗi), [[eleme-2020-giao-dich-phan-4]] (Redis, polling), [[eleme-2020-giao-dich-phan-5]] (incident RabbitMQ), [[eleme-2020-giao-dich-phan-6]] (tách domain).
 
 ## Bối cảnh
 - **2012:** **Zeus** là một ứng dụng Python gom các module lõi (đơn hàng, user, nhà hàng) trong một repo, chạy trên cùng máy. Module đơn hàng EOS (Ele.me Order Service) có commit đầu tiên ngày 1/9/2012.
@@ -35,7 +35,7 @@ fulltext: true
 - Sinh ra **zeus_core**, framework SOA cho Python, tách ra khoảng 4/2016.
 
 ## Kết quả
-Giai đoạn 1 kéo dài khoảng nửa năm, **không gây sự cố nào**. Theo tác giả, đó là nhờ thói quen tốt của kỹ sư và vận hành, không phải công cụ cao cấp; khi đó họ chưa có kỹ sư test chuyên trách.
+Giai đoạn 1 kéo dài khoảng nửa năm, **không gây incident nào**. Theo tác giả, đó là nhờ thói quen tốt của kỹ sư và vận hành, không phải công cụ cao cấp; khi đó họ chưa có kỹ sư test chuyên trách.
 
 ## Bài học cho SWE
 - **Tách logic trước, tách vật lý sau:** module trong repo chung → proxy + registry chuyển traffic → tách repo → tách cấu hình → tách deploy. Cùng mẫu với GitHub và Figma ([[monolith-va-microservices]], [[migration-khong-downtime]]).

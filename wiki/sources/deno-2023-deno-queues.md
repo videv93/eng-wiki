@@ -25,7 +25,7 @@ fulltext: true
 - Hai API: `enqueue()` (gửi ngay hoặc kèm `delay`) và `listenQueue()` (handler). Chạy local thì trên SQLite, trên Deno Deploy thì trên FoundationDB; Deploy tự bật V8 isolate khi có message.
 - **At-least-once:** đa số message gọi handler một lần, khi lỗi có thể nhiều lần; ứng dụng phải chịu được trùng.
 - **Gắn với giao dịch KV:** có thể `enqueue` **trong cùng một giao dịch nguyên tử** với lệnh ghi KV (cùng thành công hoặc cùng thất bại), và cập nhật KV trong handler bằng giao dịch nguyên tử để mỗi message chỉ có hiệu lực một lần.
-- Handler ném lỗi thì runtime thử lại tới tối đa 5 lần (mặc định); hết lượt thì **message bị bỏ**.
+- Handler ném lỗi thì runtime retry tới tối đa 5 lần (mặc định); hết lượt thì **message bị bỏ**.
 - Tính tiền theo thao tác KV: enqueue = một lần ghi; nhận = một lần ghi + một request.
 
 ## Vì sao

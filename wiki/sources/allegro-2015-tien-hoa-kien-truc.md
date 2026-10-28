@@ -23,7 +23,7 @@ Allegro (sàn thương mại điện tử Ba Lan) ra đời năm 1999: 3 develop
    - hơn 100 web server, chuyển DB sang Oracle;
    - tự viết bằng C/C++ nhiều tầng cache, connection pool, cả search engine.
 
-   *Ưu:* mua được vài năm mà không cần cuộc cách mạng nào, ít phụ thuộc giải pháp enterprise. *Nhược:* bỏ qua open source, tốn thời gian lẽ ra dùng cho tính năng.
+   *Ưu:* mua được vài năm mà không cần cuộc cách network nào, ít phụ thuộc giải pháp enterprise. *Nhược:* bỏ qua open source, tốn thời gian lẽ ra dùng cho tính năng.
 2. **2008–2009, framework "tự chế" trong cùng repo:**
    - codebase hàng triệu dòng PHP viết kiểu thủ tục; viết code mới trong thư mục `framework`.
 
@@ -33,7 +33,7 @@ Allegro (sàn thương mại điện tử Ba Lan) ra đời năm 1999: 3 develop
    - một team dựng nền tảng, các team khác lần lượt chuyển sang;
    - chỉ được gọi code cũ qua **Anti-Corruption Layer**.
 
-   *Ưu:* ranh giới mới/cũ rõ, service sở hữu dữ liệu, bỏ được nhiều logic chết. *Nhược:* chờ lâu, phụ thuộc một team, frontend chung buộc release đồng bộ, phụ thuộc giữa module mọc lại, phần kỹ thuật chung (job nền, cache) không ai sở hữu.
+   *Ưu:* ranh giới mới/cũ rõ, service sở hữu dữ liệu, bỏ được nhiều logic chết. *Nhược:* chờ lâu, phụ thuộc một team, frontend chung buộc release sync, phụ thuộc giữa module mọc lại, phần kỹ thuật chung (job nền, cache) không ai sở hữu.
 4. **"Rubikon", microservices theo DDD:**
    - chia theo bounded context, mỗi team một context; giao tiếp qua event bus (ưu tiên) hoặc gọi trực tiếp qua discovery;
    - mỗi context có frontend riêng (ghép trang bằng ESI);

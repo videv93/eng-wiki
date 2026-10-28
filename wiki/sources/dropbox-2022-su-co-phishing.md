@@ -2,7 +2,7 @@
 type: "source"
 company: "Dropbox"
 year: 2022
-year_note: "Trang không ghi ngày; bản Wayback sớm nhất 2022-11-01. Sự cố được GitHub báo ngày 14/10/2022."
+year_note: "Trang không ghi ngày; bản Wayback sớm nhất 2022-11-01. Incident được GitHub báo ngày 14/10/2022."
 stage: "3. Quy mô lớn"
 difficulty: "Dễ"
 assessed_by: wiki
@@ -16,7 +16,7 @@ fulltext: true
 
 **[[dropbox]] · 2022 · 3. Quy mô lớn · Độ khó: Dễ** — [bài gốc](https://dropbox.tech/security/a-recent-phishing-campaign-targeting-dropbox)
 
-> Bài công bố sự cố ngắn của chính Dropbox; ít chi tiết kỹ thuật về điều tra.
+> Bài công bố incident ngắn của chính Dropbox; ít chi tiết kỹ thuật về điều tra.
 
 ## Chuyện gì đã xảy ra
 - Đầu 10/2022, nhiều nhân viên nhận email giả làm **CircleCI** (Dropbox dùng CircleCI cho một số deploy nội bộ, và đăng nhập CircleCI được bằng tài khoản GitHub). Một phần email bị cách ly tự động, phần còn lại vào hộp thư.

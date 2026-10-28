@@ -37,7 +37,7 @@ fulltext: true
 ## Những gì không suôn sẻ
 1. **Evict không có rate limit:** chạy VPA ở chế độ Off để kiểm gợi ý, bật Auto thì **hàng nghìn pod bị evict liên tiếp**. Monzo đóng góp bản sửa cho phép cấu hình rate limit eviction.
 2. **Eviction không tôn trọng rollout strategy** của Deployment: có thể evict mọi replica cùng lúc. Sửa bằng **Pod Disruption Budget** cho mỗi service.
-3. **Không lấy được lịch sử từ Prometheus** ở cụm lớn: recommender dựng mô hình lại từ đầu mỗi lần restart, gợi ý dao động, evict nhiều hơn, rồi **evict chính recommender**; có lúc hơn 1.000 eviction/giờ. Theo Monzo, ngân hàng vẫn không bị ảnh hưởng nhờ Kubernetes giữ đúng thứ đang chạy.
+3. **Không lấy được lịch sử từ Prometheus** ở cluster lớn: recommender dựng mô hình lại từ đầu mỗi lần restart, gợi ý dao động, evict nhiều hơn, rồi **evict chính recommender**; có lúc hơn 1.000 eviction/giờ. Theo Monzo, ngân hàng vẫn không bị ảnh hưởng nhờ Kubernetes giữ đúng thứ đang chạy.
 4. **Hai autoscaler giẫm nhau:** HPA mặc định tính 70% trên **cả pod**, nên với pod request nhỏ, riêng envoy (xử lý cập nhật về downstream) đã đủ kích HPA scale lên. Sửa bằng custom metric chỉ tính container service.
 
 ## Bài học cho SWE

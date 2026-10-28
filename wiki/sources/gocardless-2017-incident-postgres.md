@@ -16,11 +16,11 @@ fulltext: true
 **[[gocardless]] · 2017 · 2. Tăng trưởng · Độ khó: Trung bình** — [bài gốc](https://gocardless.com/blog/incident-review-api-and-dashboard-outage-on-10th-october/)
 
 ## Bối cảnh
-- Dữ liệu quan trọng nhất nằm trên **Postgres 3 node**: primary + 1 replica đồng bộ + 1 replica bất đồng bộ (mỗi lần ghi thành công đều có ít nhất 2 bản).
+- Dữ liệu quan trọng nhất nằm trên **Postgres 3 node**: primary + 1 synchronous replica + 1 replica bất đồng bộ (mỗi lần ghi thành công đều có ít nhất 2 bản).
 - **Pacemaker** tự promote replica khi primary hỏng và quản lý **VIP** (IP ảo) mà app Rails kết nối tới. Tự động hoá này đã chạy tốt suốt 2 năm.
 
 ## Diễn biến
-- **10/10/2017, 15:09–16:59 (BST): API và dashboard sập 1 giờ 50 phút.** Nguyên nhân: mảng đĩa (RAID) của primary hỏng (3 đĩa mất cùng lúc), và **Pacemaker không promote được replica**, biến sự cố lẽ ra chỉ 1–2 phút thành gần 2 giờ.
+- **10/10/2017, 15:09–16:59 (BST): API và dashboard sập 1 giờ 50 phút.** Nguyên nhân: mảng đĩa (RAID) của primary hỏng (3 đĩa mất cùng lúc), và **Pacemaker không promote được replica**, biến incident lẽ ra chỉ 1–2 phút thành gần 2 giờ.
 - Mọi cách can thiệp vào Pacemaker đều thất bại (nó luôn đặt lại cấu hình replica). Cuối cùng họ tắt automation (maintenance mode), **promote bằng tay**, rồi trỏ app thẳng vào IP thật của primary mới.
 - Sau đó: chạy với một VIP quản lý bằng tay, kiểm tra toàn vẹn dữ liệu (không thấy hỏng).
 
@@ -31,7 +31,7 @@ fulltext: true
 - **Cần đúng 3 điều kiện cùng lúc:**
   1. `default-resource-stickiness` khác 0 (để tránh dời tài nguyên không cần thiết);
   2. một **Backup VIP** với luật colocation **`-INF`** "không bao giờ nằm cùng primary" (đang nằm ở đúng replica cần promote);
-  3. **hai process crash gần như cùng lúc** (Postgres trên primary và một tiến trình con trên replica đồng bộ).
+  3. **hai process crash gần như cùng lúc** (Postgres trên primary và một tiến trình con trên synchronous replica).
 - **Cách sửa bất ngờ:** viết luật ngược lại, **`INF` "luôn nằm cùng một replica"**. Về logic là tương đương, nhưng hành vi khi có lỗi hoàn toàn khác.
 
 ## Thay đổi chính

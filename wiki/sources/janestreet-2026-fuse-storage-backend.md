@@ -17,7 +17,7 @@ fulltext: true
 **[[jane-street]] · 2026 · 3. Quy mô lớn · Độ khó: Khó** — [bài gốc](https://blog.janestreet.com/linux-engineering-depot-fuse-index/)
 
 ## Bối cảnh
-- Nhiều workload xử lý dữ liệu cần truy cập thông lượng cao vào lượng lưu trữ lớn. Trước đây dùng sản phẩm mua ngoài (Dell Isilon, VAST); khi dataset lớn dần và nghiên cứu cần truy cập nhanh hơn tới nhiều dữ liệu hơn, họ chạm giới hạn scale của các sản phẩm này.
+- Nhiều workload xử lý dữ liệu cần truy cập throughput cao vào lượng lưu trữ lớn. Trước đây dùng sản phẩm mua ngoài (Dell Isilon, VAST); khi dataset lớn dần và nghiên cứu cần truy cập nhanh hơn tới nhiều dữ liệu hơn, họ chạm giới hạn scale của các sản phẩm này.
 - Họ tự viết **Depot**, một object store kiểu S3 tối ưu cho nghiên cứu, bằng OCaml. Nhưng nhiều thành phần trong hạ tầng nghiên cứu giao dịch đọc file qua giao diện POSIX; một số chuyển được, số khác phải đổi kiến trúc sâu.
 
 ## Thay đổi chính
@@ -34,7 +34,7 @@ fulltext: true
 - Khi thay kho lưu trữ, một lớp tương thích (POSIX qua FUSE) giúp chuyển dần thay vì ép mọi client đổi.
 - Test giao thức bằng dữ liệu bắt từ một bản cài đặt có sẵn.
 - Đọc code thật chứ không chỉ tài liệu (cả để biết đọc song song an toàn).
-- Copy dữ liệu là chi phí ẩn lớn nhất ở đường dữ liệu thông lượng cao.
+- Copy dữ liệu là chi phí ẩn lớn nhất ở đường dữ liệu throughput cao.
 
 ## Liên quan
 - [[hrt-2025-distributed-filesystem-research]] (HRT cũng tự làm filesystem cho nghiên cứu) · [[twosigma-2018-flint]]

@@ -23,7 +23,7 @@ fulltext: true
 
 ## Thay đổi chính
 - **Prerender cho app động:** trước đây chỉ có hai công cụ (tĩnh/PPR, hoặc chuyển dữ liệu về client); app động không có lối. Từ 16.3, phần động có thể khai báo loading bằng Suspense hoặc đánh dấu `use cache`; Next.js trích phần đó đưa về client trước khi chuyển trang. Một kỹ sư v0 nhận xét làm được "instant" dễ hơn nhiều so với tưởng, vì không cần công sức như PPR tĩnh.
-- **Vòng lặp agent** cần: mục tiêu kiểm chứng được (test fail tới khi pass), guardrail, một Skill chứa các mẫu đã kiểm chứng, và phản hồi thật từ metric production. Phần khó là viết test cho "điều hướng này tức thì"; `instant()` của Playwright tạm dừng điều hướng và khẳng định phần UI nào phải hiện mà không có request mạng.
+- **Vòng lặp agent** cần: mục tiêu kiểm chứng được (test fail tới khi pass), guardrail, một Skill chứa các mẫu đã kiểm chứng, và phản hồi thật từ metric production. Phần khó là viết test cho "điều hướng này tức thì"; `instant()` của Playwright tạm dừng điều hướng và khẳng định phần UI nào phải hiện mà không có request network.
 - **Quy trình:** gom các hành trình quan trọng bị chậm (New Chat, cài đặt, hồ sơ; Instant Insights liệt kê route chậm) → agent viết test fail → refactor cho tới khi pass → đo production. Phần lớn sửa chỉ là đưa truy cập dữ liệu động xuống dưới một Suspense boundary; có chỗ phải dời một phụ thuộc chặn ra khỏi root layout.
 - **Kết quả (theo Vercel):** trang chủ (đăng nhập/chưa), trang chat và mọi trang con của settings từ chặn thành tức thì; 16 test mới giữ không thoái lui, quan trọng khi agent cũng sửa code. Hai Skill công khai: tối ưu cho app đã dùng Cache Components, và hướng dẫn chuyển sang Cache Components.
 

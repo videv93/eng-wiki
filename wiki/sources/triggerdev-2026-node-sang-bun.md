@@ -31,7 +31,7 @@ fulltext: true
 
 ## Bẫy khi đổi runtime
 - **Memory leak chỉ có ở mô hình HTTP của Bun:** RSS tăng đều sau khi lên production. Khi client ngắt kết nối, handler dọn connection manager nhưng **không resolve `Promise<Response>`**; Bun giữ trạng thái request tới khi promise settle (Node/Fastify gắn trạng thái với socket nên tự dọn). Sửa: resolve với 499. Trước đó `idleTimeout` mặc định 10 giây của Bun cắt long-poll sớm, gấp 6 lần churn và làm leak nhanh hơn; nâng lên 120 giây làm leak chậm lại chứ không hết. Sửa xong CPU tăng khoảng 5% (cái giá của việc dọn đúng).
-- Bun không tự tin CA của cụm Kubernetes (phải đặt `NODE_EXTRA_CA_CERTS`); `AbortSignal` bắn hai lần; nhiều metric mặc định của prom-client sai dưới Bun, phải tự làm gauge.
+- Bun không tự tin CA của cluster Kubernetes (phải đặt `NODE_EXTRA_CA_CERTS`); `AbortSignal` bắn hai lần; nhiều metric mặc định của prom-client sai dưới Bun, phải tự làm gauge.
 - Production: bộ nhớ 192 → khoảng 85 MB; CPU và event loop lag phẳng hơn hẳn so với Node.
 
 ## Vì sao

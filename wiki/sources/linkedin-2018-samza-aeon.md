@@ -35,5 +35,5 @@ fulltext: true
 - Đo từng đoạn của luồng để biết đoạn nào gây trễ trước khi tối ưu.
 
 ## Liên quan
-- [[linkedin-2015-real-time-distributed-tracing]] (trace cho luồng đồng bộ) · [[linkedin-2018-realtime-presence]] · [[linkedin-2013-the-log]]
+- [[linkedin-2015-real-time-distributed-tracing]] (trace cho luồng sync) · [[linkedin-2018-realtime-presence]] · [[linkedin-2013-the-log]]
 - [[tracing-phan-tan]] · [[stream-processing]] · [[observability-va-monitoring]]

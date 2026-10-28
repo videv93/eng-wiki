@@ -16,7 +16,7 @@ fulltext: true
 
 **[[grab]] · 2025 · 3. Quy mô lớn · Độ khó: Dễ** — [bài gốc](https://engineering.grab.com/signals-market-place)
 
-> Phần 1 của series Data Mesh (Signals Marketplace). Phần 2: [[grab-2026-data-mesh-certification]] (công cụ); phần 3: [[grab-2026-data-mesh-dpi]] (sự cố dữ liệu tự động). Bài thiên về tổ chức và cách đo, ít chi tiết hệ thống.
+> Phần 1 của series Data Mesh (Signals Marketplace). Phần 2: [[grab-2026-data-mesh-certification]] (công cụ); phần 3: [[grab-2026-data-mesh-dpi]] (incident dữ liệu tự động). Bài thiên về tổ chức và cách đo, ít chi tiết hệ thống.
 
 ## Bối cảnh
 - Sau khoảng mười năm tăng trưởng (ride hailing, giao đồ ăn, tài chính), Grab đã vượt xa mức một data warehouse do một nhóm trung tâm quản lý. Các team ưu tiên tính năng, việc bảo trì dữ liệu bị đẩy xuống sau.

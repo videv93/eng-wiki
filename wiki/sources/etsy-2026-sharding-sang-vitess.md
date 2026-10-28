@@ -23,7 +23,7 @@ fulltext: true
 - **Ưu:** scale được; một shard sập chỉ mất 1/1000 traffic.
 - **Nhược:**
   - scale ngang làm tay, phức tạp, mất **nhiều tháng**;
-  - **index DB là điểm hỏng chung**: nó sập là sập cả site, và số sự cố tăng theo thời gian;
+  - **index DB là điểm hỏng chung**: nó sập là sập cả site, và số incident tăng theo thời gian;
   - developer phải hiểu và tự quản lý sharding.
 
 ## Thay đổi chính
@@ -45,7 +45,7 @@ Mất **5 năm, ~2.500 PR, ~6.000 query**.
 - Mở đường cho reshard, rebalance, MoveTable.
 
 ## Vì sao
-Theo Etsy: số sự cố do index DB tăng, scale bằng tay quá chậm, và sharding làm khó developer.
+Theo Etsy: số incident do index DB tăng, scale bằng tay quá chậm, và sharding làm khó developer.
 
 ## Bài học cho SWE
 - **Tầng sharding tự xây thường giấu một điểm hỏng chung** (bảng tra cứu shard). Đổi sang **thuật toán** (hash) thì bỏ được bảng tra.

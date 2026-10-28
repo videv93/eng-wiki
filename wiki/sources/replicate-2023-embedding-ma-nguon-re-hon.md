@@ -28,7 +28,7 @@ fulltext: true
 
 ## Bài học cho SWE
 - Giá theo token và giá theo giây phần cứng chỉ so được khi GPU bận đầy; ở đây batch lớn và dữ liệu có sẵn nên hợp với cách tính theo giây.
-- Phép so chỉ tính thời gian chạy model (không có cold boot, hàng đợi hay tải thấp), nên là cận dưới cho phía tự chạy; số này không suy rộng cho tải rời rạc.
+- Phép so chỉ tính thời gian chạy model (không có cold boot, queue hay tải thấp), nên là cận dưới cho phía tự chạy; số này không suy rộng cho tải rời rạc.
 
 ## Liên quan
 - [[replicate-2024-doi-gpu-a40-sang-l40s]]

@@ -25,14 +25,14 @@ fulltext: true
 ## Thay đổi chính
 - Package chỉ có hai hàm. `synctest.Run` chạy một hàm trong goroutine mới; nó và mọi goroutine nó sinh ra nằm trong một **bubble**. `synctest.Wait` chờ tới khi mọi goroutine trong bubble đều bị chặn bởi goroutine khác trong bubble.
 - Trong bubble, package `time` chạy trên **đồng hồ giả**: thời gian chỉ tiến khi mọi goroutine đều bị chặn bền (durably blocked); khi đó `Wait` trả về nếu đang có người chờ, nếu không thì thời gian nhảy tới mốc gần nhất có thể đánh thức một goroutine, và nếu không còn mốc nào thì bubble deadlock và `Run` panic.
-- "Chặn bền" chỉ gồm các thao tác chỉ goroutine trong bubble mới gỡ được: kênh tạo trong bubble, `select` toàn nhánh chặn bền, `time.Sleep`, `sync.Cond.Wait`, `sync.WaitGroup.Wait`. Mutex không tính (có thể bị giữ bởi goroutine ngoài bubble, như cache toàn cục trong `reflect`); I/O mạng thật không tính, nên test client/server dùng mạng trong bộ nhớ (`net.Pipe`). Thao tác trên kênh của bubble từ bên ngoài thì panic.
+- "Chặn bền" chỉ gồm các thao tác chỉ goroutine trong bubble mới gỡ được: kênh tạo trong bubble, `select` toàn nhánh chặn bền, `time.Sleep`, `sync.Cond.Wait`, `sync.WaitGroup.Wait`. Mutex không tính (có thể bị giữ bởi goroutine ngoài bubble, như cache toàn cục trong `reflect`); I/O network thật không tính, nên test client/server dùng network trong bộ nhớ (`net.Pipe`). Thao tác trên kênh của bubble từ bên ngoài thì panic.
 - Race detector hiểu `Wait`: thiếu một lần `Wait` thì báo data race đúng chỗ. Ví dụ trong bài: test hành vi `Expect: 100-continue` của `net/http` tất định, không cần sửa code được test.
 
 ## Vì sao
 - Mục tiêu theo bài: test code đồng thời đơn giản, nhanh và tin cậy mà không bắt code production phải thiết kế quanh clock giả.
 
 ## Bài học cho SWE
-- Flaky do thời gian là vấn đề của môi trường chạy, không chỉ của từng test: một runtime điều khiển được thời gian và biết khi nào mọi thứ đã đứng yên thì loại được cả lớp lỗi.
+- Flaky do thời gian là vấn đề của runtime, không chỉ của từng test: một runtime điều khiển được thời gian và biết khi nào mọi thứ đã đứng yên thì loại được cả lớp lỗi.
 - Ranh giới của mô phỏng phải nói rõ thứ gì nằm ngoài (mutex dùng chung, I/O thật); ở đó vẫn phải thay bằng bản giả.
 
 ## Liên quan

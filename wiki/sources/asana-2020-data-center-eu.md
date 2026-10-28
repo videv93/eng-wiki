@@ -36,4 +36,4 @@ fulltext: true
 
 ## Liên quan
 - [[do-tin-cay-va-multi-region]] · [[sharding-va-tach-database]]
-- Sự cố của database dùng chung năm trước: [[asana-2019-phan-tich-downtime]]
+- Incident của database dùng chung năm trước: [[asana-2019-phan-tich-downtime]]

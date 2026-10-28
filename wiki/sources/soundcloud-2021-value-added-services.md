@@ -41,13 +41,13 @@ fulltext: true
 - Logic phân quyền nằm trong một codebase nên audit được.
 - **Đánh đổi:**
   - thêm một service thì thêm chi phí node, monitoring, on-call;
-  - thêm một round-trip mạng.
+  - thêm một network round-trip.
 - Họ cân nhắc làm VAS thành **thư viện link vào lúc build** (như JVMKit trước đây) nhưng bỏ, vì mỗi service có thể dùng một phiên bản khác nhau và dẫn tới diamond dependency.
 - Contract bằng IDL qua Twinagle (Twirp trên Finagle) giúp đổi VAS an toàn hơn.
 
 ## Bài học cho SWE
 - Khi entity lõi bị tách thành nhiều microservice, cần **một điểm vào chuẩn cho mỗi aggregate**, nhất là cho phân quyền. Nếu không, mỗi client sẽ tự ghép và tự phân quyền.
-- Service dùng chung thay vì thư viện dùng chung: đổi version skew lấy một hop mạng.
+- Service dùng chung thay vì thư viện dùng chung: đổi version skew lấy một network hop.
 - Migrate endpoint từng cái, so response cũ/mới: cùng tinh thần shadow/parallel run như [[grab-2016-rails-sang-go]] và [[zalando-2021-parallel-run]].
 - Phần 3 kể chuyện VAS phình to và tách thành gateway theo domain: [[soundcloud-2021-domain-gateway]].
 

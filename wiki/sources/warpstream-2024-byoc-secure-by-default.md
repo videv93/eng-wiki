@@ -19,7 +19,7 @@ fulltext: true
 > Bài của nhà cung cấp, giọng quảng bá; mọi nhận định ở đây là theo WarpStream. Giữ lại vì nó nêu rõ một hệ quả kiến trúc: tách compute/storage và dữ liệu/metadata thay đổi được mô hình quyền truy cập của nhà cung cấp.
 
 ## Bối cảnh
-- Hai mô hình triển khai hạ tầng dữ liệu quen thuộc: tự quản lý (mua license) và SaaS (nhà cung cấp chạy trong cloud của họ). **BYOC** chia phần mềm thành control plane (ở nhà cung cấp) và data plane (compute + storage ở tài khoản khách): dữ liệu không rời môi trường của khách, khách tự chọn instance, dùng giảm giá cam kết, và với Kafka thì tránh phần lớn phí mạng.
+- Hai mô hình triển khai hạ tầng dữ liệu quen thuộc: tự quản lý (mua license) và SaaS (nhà cung cấp chạy trong cloud của họ). **BYOC** chia phần mềm thành control plane (ở nhà cung cấp) và data plane (compute + storage ở tài khoản khách): dữ liệu không rời môi trường của khách, khách tự chọn instance, dùng giảm giá cam kết, và với Kafka thì tránh phần lớn phí network.
 - Theo WarpStream, BYOC cho Kafka trước đây hiếm vì Kafka có trạng thái trên đĩa cục bộ (hot partition, lệch dung lượng, partition thiếu replica) cần quản lý liên tục, nên nhà cung cấp phải có quyền rộng vào môi trường khách: VPC, service account, subnet, IAM role, firewall, bucket.
 
 ## Thay đổi chính

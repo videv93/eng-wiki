@@ -20,13 +20,13 @@ fulltext: true
 
 ## Ý chính
 - Theo Neon, đội platform thường dựng giàn giáo quanh database (message queue để phát thay đổi, cron đồng bộ schema, webhook báo hệ phía sau). Postgres đã có sẵn đủ thứ để **thay đổi schema thành sự kiện**: DDL là transaction hạng nhất, notification xếp hàng và gửi ngay sau commit.
-- Bài toán ví dụ: SaaS logistics cho khách tự định nghĩa schema thiết bị IoT; mỗi lần thêm loại sensor thì tự sinh SDK TypeScript, đồng bộ sang warehouse, cập nhật dashboard.
+- Bài toán ví dụ: SaaS logistics cho khách tự định nghĩa schema thiết bị IoT; mỗi lần thêm loại sensor thì tự sinh SDK TypeScript, sync sang warehouse, cập nhật dashboard.
 
 ## Ba khối xây dựng
 - **Event trigger:** chạy khi có DDL (`CREATE`, `ALTER`, `DROP`), **trong cùng transaction** với DDL: trigger lỗi thì thay đổi schema rollback.
 - **LISTEN/NOTIFY:** pub/sub có từ Postgres 6.4, payload tới 8 KB, giao dưới mili giây cho mọi listener đang nối. Notification **mất nếu không ai nghe**.
 - **Outbox:** event trigger ghi một dòng vào bảng outbox rồi `NOTIFY`; worker đọc bảng, đánh dấu xong. Worker chết thì sự kiện vẫn nằm đó: **at-least-once** chỉ bằng bảng Postgres. Theo bài, outbox hơn NOTIFY ở ba điểm: bền, phát lại được sau khi sửa bug, query được (schema nào đổi nhiều, automation nào chậm, cái gì lỗi).
-- Worker lai: NOTIFY cho độ trễ thấp khi mọi thứ chạy, **tự rơi về poll bảng** khi mất kết nối listener.
+- Worker lai: NOTIFY cho low latency khi mọi thứ chạy, **tự rơi về poll bảng** khi mất kết nối listener.
 
 ## Chi tiết đáng chú ý
 - Đa tenant: tách tenant bằng namespace schema; trigger ghi lại schema của tenant nào bị sửa để định tuyến automation.

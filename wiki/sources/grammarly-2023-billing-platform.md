@@ -16,7 +16,7 @@ fulltext: true
 
 **[[grammarly]] · 2023 · 3. Quy mô lớn · Độ khó: Dễ** — [bài gốc](https://www.grammarly.com/blog/engineering/billing-and-payments-platform/)
 
-> Bài tổng quan ở mức cao: liệt kê yêu cầu và danh sách pattern, **không kể lại quyết định hay sự cố nào**, không có sơ đồ chi tiết trong bản đọc được. Hữu ích như một checklist của hệ thanh toán, không phải một câu chuyện tiến hoá.
+> Bài tổng quan ở mức cao: liệt kê yêu cầu và danh sách pattern, **không kể lại quyết định hay incident nào**, không có sơ đồ chi tiết trong bản đọc được. Hữu ích như một checklist của hệ thanh toán, không phải một câu chuyện tiến hoá.
 
 ## Bối cảnh
 - Hơn **30 triệu người dùng mỗi ngày** (2023), gói Free/Premium/Business; nhiều tiền tệ địa phương (USD, EUR, GBP, INR), nhiều phương thức thanh toán, tích hợp nhiều **PSP và orchestrator** để giữ tỉ lệ duyệt giao dịch cao.
@@ -24,7 +24,7 @@ fulltext: true
 
 ## Thay đổi chính (các pattern được liệt kê)
 - **Hiệu năng, mở rộng:** xử lý song song; scale độc lập từng service; **optimistic locking** để phát hiện xung đột giữa giao dịch nghiệp vụ đồng thời và rollback; giao tiếp giữa service theo sự kiện kèm **backpressure**.
-- **Chịu lỗi:** **transactional outbox** (cập nhật DB và gửi message nguyên tử), circuit breaker, **DLQ** để điều tra message lỗi, **xử lý message idempotent** để retry không gây tác dụng phụ, rate limiting để một service không kéo sập billing của mọi service, timeout, retry cho lỗi tự lành (mạng, bên thứ ba sập).
+- **Chịu lỗi:** **transactional outbox** (cập nhật DB và gửi message nguyên tử), circuit breaker, **DLQ** để điều tra message lỗi, **xử lý message idempotent** để retry không gây tác dụng phụ, rate limiting để một service không kéo sập billing của mọi service, timeout, retry cho lỗi tự lành (network, bên thứ ba sập).
 - **Quan sát:** metric kỹ thuật và **metric kinh doanh**; alert cả hai loại (PSP không trả lời; tỉ lệ duyệt thanh toán đổi bất thường); trace và log xuyên luồng bất đồng bộ.
 
 ## Bài học cho SWE

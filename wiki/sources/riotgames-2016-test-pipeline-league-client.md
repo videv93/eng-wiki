@@ -32,7 +32,7 @@ fulltext: true
 - Theo Riot: hệ thống mất hơn một năm và đổi hướng nhiều lần; vài lần đầu bật LKG là "hỗn loạn". Khi team không tin kết quả test thì hệ thống test vô giá trị, nên giữ tín hiệu sạch quan trọng hơn thêm test.
 
 ## Bài học cho SWE
-- Cách ly test không ổn định khỏi suite chặn deploy, và có đường vào riêng cho test mới, là cách giữ niềm tin vào tín hiệu.
+- Cách ly flaky test khỏi suite chặn deploy, và có đường vào riêng cho test mới, là cách giữ niềm tin vào tín hiệu.
 - Ghép phiên bản mới của một thành phần với bản tốt gần nhất của mọi thành phần khác cho phép kiểm tích hợp mà lỗi không lan sang team khác.
 - Test nằm cùng repo với code thì được cập nhật cùng code.
 

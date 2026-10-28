@@ -20,7 +20,7 @@ fulltext: true
 
 ## Bối cảnh
 - Dagger Engine là thứ chạy pipeline CI (dựa trên BuildKit). Nâng cấp engine tại chỗ dễ gây gián đoạn, nên họ muốn developer **tự chọn phiên bản engine** trong workflow và phiên bản mới tự có sẵn khi phát hành.
-- **Hai cách scale:** *ngang* (engine tạm, theo hàng đợi job, không có cache cục bộ bền giữa các lần chạy, rẻ khi ít dùng) và *dọc* (engine lớn sống lâu chạy phần lớn pipeline, có cache trên đĩa bền, đắt khi tải dao động). Bài chọn cách ngang.
+- **Hai cách scale:** *ngang* (engine tạm, theo job queue, không có cache cục bộ bền giữa các lần chạy, rẻ khi ít dùng) và *dọc* (engine lớn sống lâu chạy phần lớn pipeline, có cache trên đĩa bền, đắt khi tải dao động). Bài chọn cách ngang.
 
 ## Thay đổi chính
 - **Giao diện cho developer:** `runs-on: dagger-v0-11-1`; đổi phiên bản là đổi chuỗi đó. Bản tuỳ chọn thêm kích thước: `dagger-v0-11-4-16c-32g`.
@@ -32,7 +32,7 @@ fulltext: true
 
 ## Vì sao
 - Mỗi phiên bản engine là một nhóm hạ tầng riêng do dữ liệu (danh sách release) sinh ra, nên nâng cấp thành việc chọn phiên bản ở phía người dùng chứ không phải thao tác tại chỗ trên engine đang chạy ([[ci-va-build-quy-mo-lon]]).
-- Gom nhiều job vào một engine trên một máy lớn đổi lấy cache dùng chung; co giãn node theo hàng đợi bỏ chi phí máy nhàn rỗi ([[chi-phi-ha-tang]]).
+- Gom nhiều job vào một engine trên một máy lớn đổi lấy cache dùng chung; co giãn node theo queue bỏ chi phí máy nhàn rỗi ([[chi-phi-ha-tang]]).
 
 ## Bài học cho SWE
 - Cho phép nhiều phiên bản hạ tầng CI cùng chạy và để người dùng chọn, thay vì nâng cấp tại chỗ cho mọi người cùng lúc.

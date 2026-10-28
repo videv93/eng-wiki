@@ -17,7 +17,7 @@ fulltext: true
 **[[jane-street]] · 2022 · 3. Quy mô lớn · Độ khó: Khó** — [bài gốc](https://blog.janestreet.com/magic-trace/)
 
 ## Bối cảnh
-- Hệ giao dịch của Jane Street gần như toàn thời gian ngồi chờ gói tin mạng và phải phản hồi nhanh hơn nhiều so với chu kỳ lấy mẫu khoảng 250 µs của **sampling profiler**, nên profiler lấy mẫu gần như vô dụng cho latency ở thang đó.
+- Hệ giao dịch của Jane Street gần như toàn thời gian ngồi chờ gói tin network và phải phản hồi nhanh hơn nhiều so với chu kỳ lấy mẫu khoảng 250 µs của **sampling profiler**, nên profiler lấy mẫu gần như vô dụng cho latency ở thang đó.
 - **Tracing bằng instrumentation** (kiểu tracy, khoảng 2 ns/lần gọi) phải gắn tay, gắn khắp nơi thì làm chậm hàm 1 ns lên gấp ba, và vấn đề thường nằm ở chỗ chưa gắn.
 - **Intel Processor Trace (IPT)** ghi toàn bộ luồng điều khiển với timing khoảng 30 ns, overhead 2–20% (các chương trình của họ dưới 10%, thường dưới 5%), nhưng hầu như không ai dùng vì khó bắt dữ liệu và chỉ có bản dump text khổng lồ; dữ liệu khoảng 1 GB/s, decode chậm hơn thời gian thực khoảng 60 lần.
 

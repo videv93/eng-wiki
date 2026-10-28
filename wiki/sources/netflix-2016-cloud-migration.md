@@ -26,14 +26,14 @@ fulltext: true
 
 ## Kết quả (2008→2016)
 - Số thành viên streaming gấp 8 lần, lượng xem tăng 3 bậc độ lớn. 1/2016 mở thêm 130 quốc gia, dùng nhiều vùng AWS.
-- Availability tiến gần **bốn số 9**. Vẫn có sự cố, nhất là giai đoạn đầu (ví dụ sự cố đêm Giáng sinh 2012).
+- Availability tiến gần **bốn số 9**. Vẫn có incident, nhất là giai đoạn đầu (ví dụ incident đêm Giáng sinh 2012).
 - Chi phí trên mỗi lượt bắt đầu xem thấp hơn hẳn data center. Theo Netflix, đây là lợi ích phụ, **không phải lý do chính**.
 
 ## Vì sao
 Theo Netflix: không thể lắp server đủ nhanh để theo kịp tăng trưởng; cloud cho phép thêm hàng nghìn server và hàng petabyte trong vài phút. Độ tin cậy đến từ việc dựng hệ thống tin cậy trên các thành phần không tin cậy nhưng dư thừa, cộng với diễn tập thường xuyên (Simian Army).
 
 ## Bài học cho SWE
-- Một sự cố có thể quyết định hướng kiến trúc cả thập kỷ.
+- Một incident có thể quyết định hướng kiến trúc cả thập kỷ.
 - **Lift-and-shift mang theo mọi vấn đề cũ.** Đó là lý do migration mất 7 năm.
 - Thay đổi kiến trúc đi cùng thay đổi tổ chức (DevOps, team tự quyết).
 - Phần nhạy cảm nhất (billing, dữ liệu cá nhân) đi sau cùng.

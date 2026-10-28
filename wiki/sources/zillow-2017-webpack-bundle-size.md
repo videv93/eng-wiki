@@ -2,7 +2,7 @@
 type: "source"
 company: "Zillow"
 year: 2017
-year_note: "datePublished 2017-02-22 trong bản Wayback (2018); sự cố bundle tháng 12/2016. Ngoài sheet; tìm qua Wayback CDX của zillow.com/engineering/ và zillow.com/tech/."
+year_note: "datePublished 2017-02-22 trong bản Wayback (2018); incident bundle tháng 12/2016. Ngoài sheet; tìm qua Wayback CDX của zillow.com/engineering/ và zillow.com/tech/."
 stage: "3. Quy mô lớn"
 difficulty: "Dễ"
 assessed_by: wiki

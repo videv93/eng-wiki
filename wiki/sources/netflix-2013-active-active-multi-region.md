@@ -20,7 +20,7 @@ fulltext: true
 
 ## Bối cảnh
 - Theo Netflix, tỉ lệ hỏng phụ thuộc hai thứ: quy mô deploy và tốc độ thay đổi; chạy lớn mà vẫn đổi nhanh thì "lúc nào cũng có thứ hỏng". Mục tiêu nội bộ là **99,99%**. Mất trọn một region rất hiếm, nhưng chính tốc độ thay đổi của họ đôi khi làm hỏng service quan trọng trong một region.
-- Giữa 2013, dự án **Isthmus** đã chống được sự cố ELB toàn region (bài học từ đêm Giáng sinh 2012). Bước tiếp: active-active đầy đủ giữa us-east-1 và us-west-2, xong trong vài tháng.
+- Giữa 2013, dự án **Isthmus** đã chống được incident ELB toàn region (bài học từ đêm Giáng sinh 2012). Bước tiếp: active-active đầy đủ giữa us-east-1 và us-west-2, xong trong vài tháng.
 
 ## Thay đổi chính
 - **Điều kiện:** service trên đường gọi của user phải stateless (mọi sao chép trạng thái nằm ở tầng dữ liệu), chỉ dùng tài nguyên trong cùng region (ứng dụng ghi S3 phải ghi vào bucket của từng region), **không có lời gọi xuyên region** trên đường của user; sao chép dữ liệu bất đồng bộ.
@@ -43,7 +43,7 @@ fulltext: true
 - Active-active đòi kỷ luật ở tầng ứng dụng: stateless, tài nguyên cục bộ, không gọi xuyên region trên đường nóng; sao chép dồn về tầng dữ liệu.
 - Chuyển traffic sang region kia là tự tạo thundering herd lên cache nguội và service chưa scale: cần trần traffic ở edge và chuyển từ từ.
 - Cache đa region có thể giữ đơn giản bằng invalidation xuyên region thay vì sao chép dữ liệu cache.
-- Chỉ tin được failover đã diễn tập ở production, kể cả kịch bản cắt mạng giữa region.
+- Chỉ tin được failover đã diễn tập ở production, kể cả kịch bản cắt network giữa region.
 
 ## Liên quan
 - [[kiem-thu-do-tin-cay]]

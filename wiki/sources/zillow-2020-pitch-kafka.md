@@ -38,7 +38,7 @@ Quyết định ở Zillow: lập team **Streaming Platform**, mục tiêu Kafka
 - Vấn đề là khả năng tìm thấy và hợp đồng dữ liệu, không phải throughput; công nghệ chỉ có giá trị khi có team nền tảng biến nó thành đường đi chuẩn ([[nen-tang-noi-bo-cho-service]], [[event-driven-va-message-queue]]).
 
 ## Bài học cho SWE
-- Đề xuất công nghệ bằng tác động lên tổ chức (thời gian tìm dữ liệu, sự cố do đổi schema, chi phí hiện tại), không bằng benchmark.
+- Đề xuất công nghệ bằng tác động lên tổ chức (thời gian tìm dữ liệu, incident do đổi schema, chi phí hiện tại), không bằng benchmark.
 - Self-service cần rào chắn: provider tạo tài nguyên có giới hạn và metadata bắt buộc.
 
 ## Liên quan

@@ -22,7 +22,7 @@ fulltext: true
 - **Thundering herd:** hệ gọi ADS retry mỗi 15 giây, lúc cao điểm kéo sập toàn bộ hệ khoảng một giờ.
 
 ## Đánh đổi
-- Vị trí cũ vài giây không sao; có một vài tài xế còn hơn không có ai. Theo PACELC, ADS chọn **PA/EL**: khi phân mảnh mạng thì ưu tiên availability, bình thường thì ưu tiên latency hơn consistency. Tức là **đổi tính đầy đủ và độ chính xác lấy availability và latency thấp**.
+- Vị trí cũ vài giây không sao; có một vài tài xế còn hơn không có ai. Theo PACELC, ADS chọn **PA/EL**: khi phân mảnh network thì ưu tiên availability, bình thường thì ưu tiên latency hơn consistency. Tức là **đổi tính đầy đủ và độ chính xác lấy availability và latency thấp**.
 
 ## Thay đổi chính
 - **Tách đọc/ghi trên Redis Cluster** (multi-master, mỗi master một shard, nhiều replica). Lọc geo chạy bằng Lua `EVAL`, nhưng `EVAL` không được coi là lệnh chỉ đọc nên bị đẩy hết về master, và client go-redis mặc định cũng vậy. Gojek **đề xuất `EVAL_RO`/`EVALSHA_RO` cho Redis và được chấp nhận** (script có lệnh ghi thì lỗi an toàn), đồng thời đóng góp vào go-redis để tạm gọi replica bằng `EVAL`.

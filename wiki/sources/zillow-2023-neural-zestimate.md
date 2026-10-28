@@ -20,7 +20,7 @@ read_via: browser
 ## Bối cảnh
 - Zestimate ra 2/2006 cho **40 triệu** nhà, cập nhật hằng tháng; nay hơn **100 triệu** nhà, cập nhật vài lần mỗi tuần.
 - Hệ trước: một **chuỗi mô hình riêng rẽ theo vùng nhỏ** (thường theo county): tính biến động giá vùng → điều chỉnh giá bán lịch sử theo biến động → ensemble mô hình ước lượng giá đã điều chỉnh → gộp ensemble. Tức **hàng nghìn mô hình** theo vùng; phức tạp, khó bảo trì, không tối ưu chung được (mô hình điều chỉnh giá train riêng với mô hình ước lượng).
-- Zillow Prize (2017–2019, giải 1 triệu USD trên Kaggle, hơn 3.700 đội): đội thắng hơn benchmark của Zillow khoảng 13%; cách nổi bật là một mạng neural nhận dữ liệu thô, gộp các bước vốn tách rời.
+- Zillow Prize (2017–2019, giải 1 triệu USD trên Kaggle, hơn 3.700 đội): đội thắng hơn benchmark của Zillow khoảng 13%; cách nổi bật là một network neural nhận dữ liệu thô, gộp các bước vốn tách rời.
 
 ## Thay đổi chính
 - **6/2021 ra Neural Zestimate**: **một mô hình toàn quốc** học chung mọi bước.

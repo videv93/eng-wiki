@@ -32,7 +32,7 @@ fulltext: true
 
 ## Bài học cho SWE
 - Khi không liệt kê được hết người dùng của một đường cũ, cho nó hỏng có kiểm soát (brownout) theo lịch công bố, thời lượng tăng dần, để lộ phụ thuộc trước ngày tắt thật.
-- Đổi khoá ký cũng là một migration: phải công bố ánh xạ phiên bản → khoá và giữ khoá cũ cho bản cũ.
+- Đổi khoá ký cũng là một migration: phải công bố ánh xạ phiên bản → khoá và giữ lock cũ cho bản cũ.
 
 ## Liên quan
 - [[kubernetes-2026-viet-lai-image-promoter]] (hạ tầng phát hành image của một dự án CNCF khác)

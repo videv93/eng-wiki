@@ -27,7 +27,7 @@ fulltext: true
 - **Disaster recovery theo pod:** mỗi pod có một cặp data center (một active, một dự phòng). **Pod Mover** dời một pod sang data center dự phòng trong khoảng **một phút**, không rớt request hay job. Sơ tán cả data center chỉ là dời lần lượt từng pod. Shopify muốn dời pod hằng ngày.
 
 ## Vì sao
-Theo Shopify: shard thì scale được nhưng chưa đủ; phải cô lập từng shard để lỗi không lan thành sự cố toàn nền tảng. Thêm pod mới cũng không ảnh hưởng tới pod cũ.
+Theo Shopify: shard thì scale được nhưng chưa đủ; phải cô lập từng shard để lỗi không lan thành incident toàn nền tảng. Thêm pod mới cũng không ảnh hưởng tới pod cũ.
 
 ## Bài học cho SWE
 - **Sharding mà vẫn có thao tác "lặp qua mọi shard" thì không cô lập lỗi được.** Shard nào hỏng cũng kéo theo tất cả.

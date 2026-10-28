@@ -2,7 +2,7 @@
 type: "source"
 company: "OpenAI"
 year: 2023
-year_note: "Sự cố ngày 2023-03-20."
+year_note: "Incident ngày 2023-03-20."
 stage: "3. Quy mô lớn"
 difficulty: "Trung bình"
 assessed_by: wiki   # sheet "Roadmap đọc" không có stage/difficulty
@@ -22,8 +22,8 @@ fulltext: true
 
 ## Nguyên nhân
 - **Kiến trúc:** cache thông tin user trong **Redis Cluster** để không phải hỏi DB mỗi request; server Python chạy asyncio dùng thư viện **redis-py** với một **pool kết nối dùng chung**.
-- **Bug trong redis-py (bản asyncio cho Redis Cluster):** mỗi kết nối hoạt động như hai hàng đợi, request vào và response ra. Nếu request bị **huỷ** sau khi đã đẩy vào nhưng trước khi lấy response ra, kết nối bị "bẩn": request **không liên quan** tiếp theo dùng lại kết nối đó sẽ nhận nhầm dữ liệu còn sót lại.
-  - Phần lớn trường hợp chỉ là lỗi server, user thử lại.
+- **Bug trong redis-py (bản asyncio cho Redis Cluster):** mỗi kết nối hoạt động như hai queue, request vào và response ra. Nếu request bị **huỷ** sau khi đã đẩy vào nhưng trước khi lấy response ra, kết nối bị "bẩn": request **không liên quan** tiếp theo dùng lại kết nối đó sẽ nhận nhầm dữ liệu còn sót lại.
+  - Phần lớn trường hợp chỉ là lỗi server, user retry.
   - Nhưng đôi khi dữ liệu nhầm **đúng kiểu dữ liệu mong đợi**, nên cache trả về trông hợp lệ mà lại thuộc về user khác.
 - **Kích hoạt:** lúc 1 giờ sáng ngày 20/3, một thay đổi ở server vô tình làm **tăng vọt số request Redis bị huỷ**, nên xác suất nhận nhầm tăng lên.
 
@@ -31,7 +31,7 @@ fulltext: true
 - Gửi bản vá cho maintainer Redis, test kỹ.
 - **Thêm kiểm tra thừa: dữ liệu trả về từ cache phải khớp với user đang hỏi.**
 - Quét log để chắc mỗi tin nhắn chỉ tới đúng user; đối chiếu nhiều nguồn để xác định chính xác người bị ảnh hưởng và thông báo.
-- Thêm logging để phát hiện nếu tái diễn; tăng độ bền và quy mô cụm Redis để giảm lỗi kết nối khi tải cao.
+- Thêm logging để phát hiện nếu tái diễn; tăng độ bền và quy mô cluster Redis để giảm lỗi kết nối khi tải cao.
 - Lịch sử chat được khôi phục, trừ vài giờ.
 
 ## Bài học cho SWE

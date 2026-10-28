@@ -19,7 +19,7 @@ fulltext: true
 > Bài của dự án mã nguồn mở; mọi nhận định là theo các maintainer.
 
 ## Bối cảnh
-- **EmergencyReparentShard (ERS)** là failover của Vitess khi primary của shard chết hoặc không liên lạc được. VTOrc dùng ERS để tự xử lý nhiều sự cố. Primary chết thì shard không ghi được, nên càng nhanh càng tốt, nhưng phải chắc giữ đúng lịch sử transaction.
+- **EmergencyReparentShard (ERS)** là failover của Vitess khi primary của shard chết hoặc không liên lạc được. VTOrc dùng ERS để tự xử lý nhiều incident. Primary chết thì shard không ghi được, nên càng nhanh càng tốt, nhưng phải chắc giữ đúng lịch sử transaction.
 - Các pha: khoá shard → **dừng nhận replication** và thu vị trí đã nhận/đã áp của mọi tablet còn sống (đóng băng lịch sử) → chờ áp relay log và kiểm lịch sử lạc (errant) → chọn ứng viên (luật promote, ràng buộc cell, chính sách độ bền; tablet tiến xa nhất chưa chắc là primary cuối, có thể làm nguồn trung gian cho ứng viên khác bắt kịp) → trỏ lại replica, chờ semi-sync ack sẵn sàng, ghi primary mới vào topology. Theo bài: mỗi lần chờ thêm là thêm một chỗ ERS có thể hỏng.
 
 ## Ba thay đổi trong v25

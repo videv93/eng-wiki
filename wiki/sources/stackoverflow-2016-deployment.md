@@ -49,7 +49,7 @@ Theo tác giả: build queue dài làm người ta gom commit lớn; commit nh�
 ## Bài học cho SWE
 - Phối hợp với load balancer khi deploy (drain → health check rồi mới nhận traffic) quyết định có lỗi lúc deploy hay không.
 - Mô hình expand-contract (thêm trước, dọn sau) cho cả schema lẫn API là điều kiện để deploy nhiều lần mỗi ngày mà không rollback.
-- Cache breaker theo hash nội dung vừa tiết kiệm băng thông vừa bắt được lỗi đường dẫn ngay lúc build.
+- Cache breaker theo hash nội dung vừa tiết kiệm bandwidth vừa bắt được lỗi đường dẫn ngay lúc build.
 - Năm 2019, chính hệ build này (TeamCity, chuỗi dev → build) là đường kẻ tấn công đi vào ([[stackoverflow-2021-su-co-bao-mat-2019]]); sau đó build được tách khỏi deploy.
 
 ## Liên quan

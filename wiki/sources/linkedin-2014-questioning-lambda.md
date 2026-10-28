@@ -24,7 +24,7 @@ fulltext: true
 
 ## Thay đổi chính
 - **Vấn đề của lambda:** giữ hai hệ phân tán phức tạp cho ra **cùng một kết quả** đau đúng như tưởng tượng, và theo Kreps không sửa được. Một framework trừu tượng phủ cả hai (Summingbird) chỉ giảm được việc viết hai lần; gánh nặng vận hành và gỡ lỗi hai hệ vẫn còn, tính năng chỉ là phần giao của hai bên, và nó cắt người dùng khỏi hệ sinh thái Hadoop.
-- **LinkedIn đã thử:** nhiều kiến trúc lai với Hadoop và cả một API riêng để code chạy "trong suốt" ở real-time hoặc Hadoop. Chạy được nhưng không dễ chịu: giữ code hai hệ đồng bộ rất khó, API che giấu thành **trừu tượng rò rỉ nhất**, đòi hiểu sâu cả hai tầng.
+- **LinkedIn đã thử:** nhiều kiến trúc lai với Hadoop và cả một API riêng để code chạy "trong suốt" ở real-time hoặc Hadoop. Chạy được nhưng không dễ chịu: giữ code hai hệ sync rất khó, API che giấu thành **trừu tượng rò rỉ nhất**, đòi hiểu sâu cả hai tầng.
 - **Phương án thay thế (kappa):** chỉ một hệ stream. (1) giữ toàn bộ log cần xử lý lại trong Kafka (ví dụ retention 30 ngày); (2) khi cần tính lại, chạy **bản thứ hai của job** từ đầu log, ghi ra **bảng output mới**, tăng độ song song để đuổi kịp nhanh; (3) đuổi kịp thì chuyển ứng dụng sang đọc bảng mới; (4) dừng job cũ, xoá bảng cũ. Giữ hai bảng một thời gian cho phép **quay lui tức thì**, hoặc chuyển dần bằng A/B test.
 - LinkedIn làm cách này với Samza; giữ hơn **1 PB dữ liệu Kafka** online, nhiều ứng dụng dùng retention dài cho đúng mục đích này. Kafka được thiết kế từ đầu để làm nền cho mô hình xử lý lại kiểu đó.
 

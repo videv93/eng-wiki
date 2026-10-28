@@ -22,12 +22,12 @@ read_via: browser   # crawler thất bại; đã đọc toàn văn qua netflixte
 
 ## Thay đổi chính
 - **Dùng SSD thay một phần RAM:** đọc ngẫu nhiên trên RAM thường dưới 1μs, trên SSD 100–500μs, trong khi SLA của EVCache ~1ms (timeout 20ms) ở ~100K RPS. Thử nghiệm trên I3.2xlarge (NVMe) đạt hơn 200K IOPS với item 1 KB, latency hiếm khi vượt 1ms. Nghĩa là **đạt SLA với chi phí thấp hơn nhiều**.
-- **Bước 1, EVCache Moneta:** toàn bộ dữ liệu trên SSD (RocksDB), dữ liệu nóng trên RAM (memcached). Cụm nhỏ đi hơn 60% so với cụm chỉ dùng RAM, hợp với dữ liệu gợi ý được tính định kỳ. Nhưng **không chuyển được các cụm online lớn**: ghi đè gây compaction trên RocksDB, ảnh hưởng throughput và đôi khi vượt SLA. Compaction kiểu FIFO cũng làm chỉ dùng được tối đa ~50% dung lượng đĩa.
-- **Bước 2, memcached extstore:** metadata (key) giữ trong RAM, dữ liệu trên flash. Dùng hết dung lượng đĩa (không cần giữ hai bản cũ/mới). Lệnh `lru_crawler` để duyệt key, dùng làm ấm cụm mới khi deploy hoặc scale, và chụp snapshot định kỳ để có độ bền khi gặp thảm hoạ.
-- Đọc phần lớn ≤ ~100μs, ổn định hơn Moneta. Mọi cụm Moneta đã chuyển sang extstore; một số cụm RAM lớn được thay bằng cụm extstore nhỏ hơn nhiều.
+- **Bước 1, EVCache Moneta:** toàn bộ dữ liệu trên SSD (RocksDB), dữ liệu nóng trên RAM (memcached). Cluster nhỏ đi hơn 60% so với cluster chỉ dùng RAM, hợp với dữ liệu gợi ý được tính định kỳ. Nhưng **không chuyển được các cluster online lớn**: ghi đè gây compaction trên RocksDB, ảnh hưởng throughput và đôi khi vượt SLA. Compaction kiểu FIFO cũng làm chỉ dùng được tối đa ~50% dung lượng đĩa.
+- **Bước 2, memcached extstore:** metadata (key) giữ trong RAM, dữ liệu trên flash. Dùng hết dung lượng đĩa (không cần giữ hai bản cũ/mới). Lệnh `lru_crawler` để duyệt key, dùng làm ấm cluster mới khi deploy hoặc scale, và chụp snapshot định kỳ để có độ bền khi gặp thảm hoạ.
+- Đọc phần lớn ≤ ~100μs, ổn định hơn Moneta. Mọi cluster Moneta đã chuyển sang extstore; một số cluster RAM lớn được thay bằng cluster extstore nhỏ hơn nhiều.
 
 ## Kết quả
-Theo Netflix: phần lớn cụm EVCache giờ được **scale theo nhu cầu mạng, không theo dung lượng lưu trữ**. Bài không có con số tiết kiệm bằng tiền.
+Theo Netflix: phần lớn cluster EVCache giờ được **scale theo nhu cầu network, không theo dung lượng lưu trữ**. Bài không có con số tiết kiệm bằng tiền.
 
 ## Vì sao
 Theo Netflix: đa region nhân ba dữ liệu cache, và giữ hết trên RAM thì quá đắt.

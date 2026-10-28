@@ -27,7 +27,7 @@ read_via: browser
 ## Thay đổi chính
 - **Bảng job trong một database trung tâm**: mỗi job có thời điểm bắt đầu và kết thúc lần cuối, máy và process đang chạy. Worker **"giữ chỗ"** job bằng cách cập nhật nguyên tử thời điểm bắt đầu; job chỉ giữ được nếu lần bắt đầu cuối trước đầu chu kỳ hiện tại và không đang chạy. Luật được viết thành một câu SQL, để DB chọn job. Khoảng 145 job khi viết bài.
 - Worker là một script nhỏ chạy mỗi phút, giữ job rồi **fork process con** để chạy; master nạp sẵn module và dữ liệu chỉ đọc nên con dùng chung bộ nhớ. Con báo kết quả (thành công, lỗi, thời gian) rồi thoát.
-- **Tự lành:** job chết mà không kịp ghi thời điểm kết thúc (ví dụ hết RAM bị kill) thì master đặt lại trạng thái để job chạy lại ở nơi khác. Bảng chỉ chứa dữ liệu tạm; định nghĩa job nằm trong code và tự đồng bộ vào bảng, nên DB hỏng thì dựng lại bằng một lời gọi hàm.
+- **Tự lành:** job chết mà không kịp ghi thời điểm kết thúc (ví dụ hết RAM bị kill) thì master đặt lại trạng thái để job chạy lại ở nơi khác. Bảng chỉ chứa dữ liệu tạm; định nghĩa job nằm trong code và tự sync vào bảng, nên DB hỏng thì dựng lại bằng một lời gọi hàm.
 - **Đánh đổi:** phụ thuộc vào DB trung tâm (chi phí lập lịch nhỏ so với việc cron làm trên DB production); chưa có lập lịch theo phụ thuộc giữa job như Chronos.
 - Kết quả: tin cậy (máy chết thì máy khác nhận), an toàn (job cô lập trong process riêng), đều giờ (mọi job một tần suất bắt đầu cùng lúc), scale bằng cách thêm máy cài package worker.
 

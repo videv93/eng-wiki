@@ -28,16 +28,16 @@ Các bài khác trong series hay nói kiểu "SQL Server chỉ dùng 5–10% CPU
   - RAM: *phải* mua bao nhiêu và *có thể* dùng bao nhiêu;
   - CPU: ít nhân nhanh hay nhiều nhân chậm, có tranh chấp L3 không;
   - DR có cần số máy bằng primary không.
-- **Quy ước chung:** mọi máy nối mạng bằng ≥2 đường 10 Gbps active/active (LACP); 2 nguồn điện từ 2 PDU; có cả iDRAC và KVM.
+- **Quy ước chung:** mọi máy nối network bằng ≥2 đường 10 Gbps active/active (LACP); 2 nguồn điện từ 2 PDU; có cả iDRAC và KVM.
 - **Các máy phục vụ site (New York, 2016):**
-  - **SQL cụm Stack Overflow:** 2 máy, 384 GB RAM, SSD NVMe 4 TB + 24 SSD SATA.
-  - **SQL cụm "mọi thứ còn lại":** 2 máy, **768 GB RAM**, 3 SSD NVMe 2 TB. Denver chỉ có 1 máy cho mỗi cặp.
+  - **SQL cluster Stack Overflow:** 2 máy, 384 GB RAM, SSD NVMe 4 TB + 24 SSD SATA.
+  - **SQL cluster "mọi thứ còn lại":** 2 máy, **768 GB RAM**, 3 SSD NVMe 2 TB. Denver chỉ có 1 máy cho mỗi cặp.
   - **Web:** 11 máy, 2 CPU 12 nhân, 64 GB RAM.
   - **Service (tag engine, indexing):** 3 máy.
   - **Redis:** 2 máy, 256 GB RAM.
   - **Elasticsearch:** 3 máy, 192 GB RAM.
-  - **HAProxy:** 2 máy cho traffic qua CloudFlare, 2 máy cho traffic trực tiếp; mỗi máy có cặp card riêng cho mạng trong (DMZ) và mạng ngoài.
-- **Các máy phụ trợ:** VMware cho domain controller và việc lặt vặt; cụm Logstash 288 TB raw; máy ML (Providence) chạy job đêm cho gợi ý việc làm, rảnh 99% thời gian.
+  - **HAProxy:** 2 máy cho traffic qua CloudFlare, 2 máy cho traffic trực tiếp; mỗi máy có cặp card riêng cho network trong (DMZ) và network ngoài.
+- **Các máy phụ trợ:** VMware cho domain controller và việc lặt vặt; cluster Logstash 288 TB raw; máy ML (Providence) chạy job đêm cho gợi ý việc làm, rảnh 99% thời gian.
 - **Ghi log mọi HTTP hit** từ HAProxy (qua syslog) vào một SQL Server riêng, **mỗi ngày một clustered columnstore index**, chỉ giữ vài trường (URL, UserAgent, thời gian SQL/Redis…). Dùng để điều tra lỗi của user và phát hiện botnet.
 
 ## Vì sao
@@ -47,7 +47,7 @@ Các bài khác trong series hay nói kiểu "SQL Server chỉ dùng 5–10% CPU
 
 ## Bài học cho SWE
 - Một con số phần trăm sử dụng chỉ có nghĩa khi kèm cấu hình máy.
-- Scale up vẫn đi kèm dư thừa ngang ở mọi tầng: cặp máy, cặp mạng, cặp nguồn điện, một data center DR.
+- Scale up vẫn đi kèm dư thừa ngang ở mọi tầng: cặp máy, cặp network, cặp nguồn điện, một data center DR.
 - Log HTTP thô đặt trong columnstore theo ngày là cách rẻ để giữ dữ liệu điều tra lâu dài; năm 2025 hệ này mới bị thay bằng log CDN đưa vào Snowflake ([[stackoverflow-2025-site-public-len-cloud]]).
 
 ## Liên quan

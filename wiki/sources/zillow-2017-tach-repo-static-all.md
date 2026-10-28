@@ -23,7 +23,7 @@ fulltext: true
 
 ## Thay đổi chính
 - Tách static-all thành nhiều **bundle theo tính năng** (không theo team), mỗi bundle chứa mọi file tĩnh của tính năng; phụ thuộc giữa bundle được phép nhưng **một chiều**; build task dùng chung.
-- Kiểm kê từng file trong một bảng "Ownership Map", gán team; code cũ ít dùng (trang SEO đuôi dài) để lại.
+- Kiểm kê từng file trong một bảng "Ownership Map", gán team; code cũ ít dùng (trang SEO long tail) để lại.
 - Quy trình mỗi bundle: tạo repo, chuyển file, xoá bản gốc. JS không phải sửa tham chiếu vì **dịch vụ JS loader** biết mọi module theo tên duy nhất, trang tham chiếu theo tên bundle.
 - Test tự động qua endpoint kiểm tra của loader: **trùng module** (copy mà quên xoá), **thiếu phụ thuộc**, và **phụ thuộc vòng** (công cụ vẽ đồ thị từ hack week).
 - Các team chia đợt theo roadmap; kênh Slack, email, wiki, epic JIRA.

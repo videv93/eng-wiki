@@ -17,10 +17,10 @@ fulltext: true
 **[[triggerdev]] · 2026 · 3. Quy mô lớn · Độ khó: Nâng cao** — [bài gốc](https://trigger.dev/blog/upgrading-a-56tb-database)
 
 ## Bối cảnh
-- **Một cụm Aurora Postgres khoảng 56 TB**: bảng run 29,4 TB, các bảng liên quan tới run 25,4 TB, dữ liệu control plane (tổ chức, project, billing, deploy) chỉ 1,23 TB. Tăng **250 GB/ngày**.
+- **Một cluster Aurora Postgres khoảng 56 TB**: bảng run 29,4 TB, các bảng liên quan tới run 25,4 TB, dữ liệu control plane (tổ chức, project, billing, deploy) chỉ 1,23 TB. Tăng **250 GB/ngày**.
 - **Không có giờ thấp điểm** (chạy background job của người khác, nhiều múi giờ); một run có thể kéo dài nhiều tháng; khách mất doanh thu nếu downtime.
-- **Bắt buộc nâng cấp** Postgres 14.15 → 14.22 trước 31/7. Bản nhỏ nhưng phải reboot, mà mọi thứ nằm trong một cụm, nên reboot là sập cả ứng dụng.
-- Chép live cả 56 TB thì nguy cơ hàng đợi ghi không bao giờ cạn. Theo Trigger.dev, nhân dịp này họ chuyển sang **PlanetScale Postgres Metal**: NVMe cục bộ (vacuum không tranh I/O với production như trên ổ mạng của Aurora), đổi tham số không cần reboot cả cụm, nhà cung cấp lo nâng cấp. Nhưng đĩa lớn nhất lúc đó là 60 TB, nên bắt buộc phải chia dữ liệu.
+- **Bắt buộc nâng cấp** Postgres 14.15 → 14.22 trước 31/7. Bản nhỏ nhưng phải reboot, mà mọi thứ nằm trong một cluster, nên reboot là sập cả ứng dụng.
+- Chép live cả 56 TB thì nguy cơ queue ghi không bao giờ cạn. Theo Trigger.dev, nhân dịp này họ chuyển sang **PlanetScale Postgres Metal**: NVMe cục bộ (vacuum không tranh I/O với production như trên ổ network của Aurora), đổi tham số không cần reboot cả cluster, nhà cung cấp lo nâng cấp. Nhưng đĩa lớn nhất lúc đó là 60 TB, nên bắt buộc phải chia dữ liệu.
 
 ## Thay đổi chính
 - **Bỏ lại dữ liệu nguội:** 96,8% run đã xong, và 99% run xong trong 8,4 ngày. Run cũ ở lại Aurora; **run mới tạo ở DB mới**; chỉ chép 1,23 TB control plane. Kết quả là ba DB: Aurora (run cũ), PlanetScale control plane, PlanetScale RunOps (run mới).
@@ -46,7 +46,7 @@ fulltext: true
 - **Tách nóng/lạnh để khỏi phải dời dữ liệu lạnh:** dữ liệu mới vào DB mới, dữ liệu cũ ở lại, định tuyến bằng ID. Cùng ý với Etsy (vindex lai, không dời dữ liệu) và Twilio (tách theo vòng đời) ([[sharding-va-tach-database]]).
 - Mẫu cutover với **pooler tạm dừng kết nối + `finally` quay về** là cách làm chuẩn, như GoCardless và Vitess ([[migration-khong-downtime]]).
 - Thu quyền ghi của DB cũ là cách rẻ để tìm đường ghi bị quên.
-- Lý do đổi nhà cung cấp DB ở đây là I/O và vận hành (vacuum tranh I/O trên ổ mạng, reboot khi đổi tham số), không phải tính năng ([[chon-database-theo-workload]]).
+- Lý do đổi nhà cung cấp DB ở đây là I/O và vận hành (vacuum tranh I/O trên ổ network, reboot khi đổi tham số), không phải tính năng ([[chon-database-theo-workload]]).
 
 ## Liên quan
 - [[migration-khong-downtime]]

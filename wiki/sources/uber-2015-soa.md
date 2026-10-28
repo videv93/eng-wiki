@@ -24,7 +24,7 @@ fulltext: true
 - **Vấn đề mới, gói trong ba chữ:**
   1. *Obviousness:* khó tìm service phù hợp; mỗi service một kiểu; contract REST/RPC lỏng lẻo và khác nhau. Một kỹ sư tóm lại: họ đã "biến API monolith thành API monolith phân tán".
   2. *Safety:* không có contract chặt thì không deploy độc lập được.
-  3. *Resilience:* không có cách chuẩn xử lý timeout/sự cố phía client, dễ gây sự cố dây chuyền.
+  3. *Resilience:* không có cách chuẩn xử lý timeout/incident phía client, dễ gây incident dây chuyền.
 - **Giải pháp đang triển khai:**
   - **Apache Thrift** làm IDL: định nghĩa kiểu và interface một chỗ, sinh code cho Python, Node, Go.
   - Công cụ phát hành client lên pip/npm.

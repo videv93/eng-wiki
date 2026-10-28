@@ -40,10 +40,10 @@ fulltext: true
 - **Tách instance ClickHouse chỉ đọc** cho runs list và log, để query nặng không tranh RAM với merge.
 - Partition nhỏ hơn, batch insert lớn hơn để tạo ít part hơn.
 - Thay đổi ClickHouse production phải thử trên đường merge với dữ liệu giống production.
-- **Giới hạn chi phí query và rate limit** trên runs list để một caller không khuếch đại sự cố cho mọi người.
+- **Giới hạn chi phí query và rate limit** trên runs list để một caller không khuếch đại incident cho mọi người.
 
 ## Bài học cho SWE
-- Tách đường thực thi khỏi đường quan sát là lý do sự cố này không mất dữ liệu. Nguồn sự thật nằm ở Postgres, ClickHouse chỉ là bản phân tích.
+- Tách đường thực thi khỏi đường quan sát là lý do incident này không mất dữ liệu. Nguồn sự thật nằm ở Postgres, ClickHouse chỉ là bản phân tích.
 - Một bản sửa triệu chứng có thể gỡ một lớp bảo vệ không ai biết là đang chịu lực ([[su-co-va-postmortem]]).
 - **Nâng cấp managed tự động** là một thay đổi production mà mình không kiểm soát.
 - Query đọc nặng (`FINAL`) tranh tài nguyên với việc dọn dẹp nền tạo ra vòng phản hồi; tách đọc ra replica riêng là cách cắt vòng ([[scale-doc-truoc]]).

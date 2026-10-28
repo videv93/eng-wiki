@@ -19,7 +19,7 @@ fulltext: true
 > Bài giới thiệu thư viện của dự án mã nguồn mở Tokio (async runtime cho Rust), không phải hệ của một công ty. Wiki giữ phần lý do: log tuần tự hỏng khi chương trình bất đồng bộ.
 
 ## Bối cảnh
-- Trong code đồng bộ, thứ tự log ngầm cho biết ngữ cảnh: các dòng giữa "accepted connection" và "closing connection" thuộc về kết nối đó. Trong hệ async như Tokio, một thread chạy xen kẽ nhiều task, nhiều worker thread chạy song song, nên **thứ tự log không còn nói lên nhân quả**: dòng "invalid request headers" không còn biết thuộc client nào. Log truyền thống chỉ ghi ngữ cảnh *tĩnh* (file, module, hàm), còn cái cần là ngữ cảnh *động* lúc chạy.
+- Trong code sync, thứ tự log ngầm cho biết ngữ cảnh: các dòng giữa "accepted connection" và "closing connection" thuộc về kết nối đó. Trong hệ async như Tokio, một thread chạy xen kẽ nhiều task, nhiều worker thread chạy song song, nên **thứ tự log không còn nói lên nhân quả**: dòng "invalid request headers" không còn biết thuộc client nào. Log truyền thống chỉ ghi ngữ cảnh *tĩnh* (file, module, hàm), còn cái cần là ngữ cảnh *động* lúc chạy.
 
 ## Thay đổi chính
 - Thư viện **`tracing`** (ban đầu tên `tokio-trace`, đổi tên vì không bắt buộc dùng runtime Tokio):

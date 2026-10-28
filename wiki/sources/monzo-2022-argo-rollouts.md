@@ -30,7 +30,7 @@ fulltext: true
 - Deploy chuyển sang **bất đồng bộ** (phân tích có thể mất hơn 5 phút), kết quả báo qua Slack.
 - **Migration 2.000+ service:**
   - **migrator service** chạy theo lô mỗi ngày (staging trước, production chậm hơn), **từ service ít quan trọng nhất** (theo "tier");
-  - có hàng đợi để retry và để dùng lại cùng pipeline khi cần revert;
+  - có queue để retry và để dùng lại cùng pipeline khi cần revert;
   - dùng tính năng của Argo cho phép *thêm* Rollout trỏ vào Deployment có sẵn thay vì *thay thế*, nên migration không phá huỷ gì và revert được. Không downtime.
 
 ## Bài học (Monzo tự nêu)
@@ -45,7 +45,7 @@ fulltext: true
 ## Bài học cho SWE
 - **Rollback tự động dựa trên metric** là tầng bảo vệ tiếp theo sau canary. Cloudflare 2025 nói rằng nếu đã có nó thì đợt sập thứ hai đã không xảy ra ([[cloudflare-2025-outage-dashboard-api]]).
 - Dùng lại ngưỡng alert chung cho mọi service thì có độ phủ lớn với ít công.
-- **Migration hàng loạt cần một "nhà máy"** (migrator + hàng đợi + revert), không phải script, và không phải phân tán cho từng team. Cùng tinh thần với [[nen-tang-noi-bo-cho-service]].
+- **Migration hàng loạt cần một "nhà máy"** (migrator + queue + revert), không phải script, và không phải phân tán cho từng team. Cùng tinh thần với [[nen-tang-noi-bo-cho-service]].
 
 ## Liên quan
 - [[deploy-va-release-an-toan]]

@@ -30,7 +30,7 @@ read_via: browser
 - **Inference:** bản đầu trên CPU chạy forward đầy đủ cho từng thuộc tính, nhiều worker tranh lõi, **gần 8 s/request**. Sửa: mỗi worker một luồng tính, chỉ tính xác suất trên token hợp lệ, **KV cache** lịch sử người dùng (giảm hơn 80% xử lý khi dự đoán nhiều thuộc tính). Latency **giảm 96%, còn khoảng 300 ms**.
 
 ## Vì sao
-- Mô hình chung train trên dữ liệu riêng của Zillow để thống nhất nhiều tác vụ cá nhân hoá ([[nen-tang-ml]]); mang các kỹ thuật phục vụ LLM (KV cache, giới hạn từ vựng đầu ra) sang phục vụ mô hình hành vi trên CPU ([[ha-tang-llm-inference]]).
+- Mô hình chung train trên dữ liệu riêng của Zillow để thống nhất nhiều tác vụ cá nhân hoá ([[nen-tang-ml]]); mang các kỹ thuật phục vụ LLM (KV cache, giới hạn từ vựng đầu ra) sang model serving hành vi trên CPU ([[ha-tang-llm-inference]]).
 
 ## Bài học cho SWE
 - LLM tổng quát không thay được mô hình học trên phân phối dữ liệu riêng của bạn; đo trước khi chọn.

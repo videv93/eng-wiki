@@ -25,7 +25,7 @@ fulltext: true
 3. **Tối ưu theo câu hỏi cụ thể** (cùng chuyên gia từng mảng):
    - CI runner: báo cáo chi phí theo repo, pipeline, job để tối ưu CI nội bộ.
    - Object storage: backup Postgres cũ tốn nhiều; bật lifecycle policy, giảm **900 TB** ở một bucket.
-   - Mạng: một thay đổi kiến trúc mạng làm chi phí đổi; cho runner tải artifact thẳng từ GCS thay vì đi qua proxy, giảm đáng kể chi phí mạng.
+   - Network: một thay đổi kiến trúc network làm chi phí đổi; cho runner tải artifact thẳng từ GCS thay vì đi qua proxy, giảm đáng kể chi phí network.
 4. **Đánh đổi:** khi hết việc dễ, cân giá trị của thay đổi phức tạp hơn, và chi phí của tính năng/kiến trúc mới (advanced global search cho mọi user trả phí: bản thử đầu rất đắt, team giảm mạnh chi phí rồi mới ra).
 5. **Chủ động:** phát hiện và cảnh báo khi chi tiêu lệch khỏi ngưỡng kỳ vọng; khi không còn tăng chi phí bất ngờ nào ngoài tăng nhu cầu thật thì việc tối ưu trở nên "nhàm chán". Lúc viết, mỗi workload ở giai đoạn 1–4, phần lớn công sức là đưa mọi thứ lên ít nhất giai đoạn 2.
 - **Ưu tiên** trên issue board theo bốn yếu tố: tiết kiệm, ảnh hưởng khách, chi phí tương lai, công sức; analyst, PM của SaaS và chuyên gia cùng duyệt, PM xếp vào milestone của team.

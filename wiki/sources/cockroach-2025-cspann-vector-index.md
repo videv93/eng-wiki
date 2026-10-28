@@ -21,7 +21,7 @@ fulltext: true
 ## Bối cảnh
 - Search ngữ nghĩa quy về tìm vector gần nhau (embedding vài trăm tới vài nghìn chiều). Vector không có thứ tự tự nhiên nên index truyền thống không dùng được; ở quy mô lớn phải dùng index **xấp xỉ** (ANN).
 - Theo Cockroach Labs, nhiều giải pháp giả định cả tập dữ liệu nằm trong RAM một máy (hoặc SSD cục bộ), không đa region, đòi ghi theo lô, trả kết quả cũ hoặc phải dựng lại định kỳ. DB phân tán giao dịch thì cần kết quả tươi.
-- **Ràng buộc kiến trúc** cho index trong CockroachDB: không có điều phối trung tâm (node nào cũng đọc/ghi được); không có cấu trúc lớn trong RAM (trạng thái nằm ở storage, không phải "làm ấm" khi khởi động, quan trọng với serverless); ít round-trip mạng; ánh xạ tự nhiên vào range key-value để split, merge, rebalance như dữ liệu thường; không có điểm nóng; cập nhật tăng dần không chặn query.
+- **Ràng buộc kiến trúc** cho index trong CockroachDB: không có điều phối trung tâm (node nào cũng đọc/ghi được); không có cấu trúc lớn trong RAM (trạng thái nằm ở storage, không phải "làm ấm" khi khởi động, quan trọng với serverless); ít network round-trip; ánh xạ tự nhiên vào range key-value để split, merge, rebalance như dữ liệu thường; không có điểm nóng; cập nhật tăng dần không chặn query.
 
 ## Thay đổi chính
 - **C-SPANN** (ghép ý từ SPANN, SPFresh của Microsoft và ScaNN của Google): **cây K-means phân tầng**; mỗi partition vài chục tới vài trăm vector, có centroid; centroid lại được gom thành tầng trên. Mỗi partition là một dải hàng liền nhau trong một range. Fanout khoảng 100 nên cây rộng và nông: 1 triệu vector cần 3 tầng, 10 tỉ vector chỉ 5 tầng, tức số round-trip nhỏ và đoán trước được. Partition dùng block cache của storage như dữ liệu thường.

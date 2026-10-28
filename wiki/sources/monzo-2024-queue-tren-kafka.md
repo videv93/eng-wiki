@@ -27,7 +27,7 @@ fulltext: true
   - **"Max runaway":** giới hạn khoảng cách giữa offset đã commit thấp nhất và offset sắp lấy, tức trần cho lượng việc trùng phải làm lại sau restart.
   - Lợi ích: cần ít partition hơn, và khi tồn đọng thì kỹ sư chỉ cần tăng concurrency thay vì đoán lại số partition từ đầu.
 - **Interface fluent có kiểu:** tổ hợp tuỳ chọn không hợp lệ thì **lỗi biên dịch** (bỏ `WithDeadletter` thì không gọi được `WithUnorderedConcurrency`). Bỏ cả hai thì có subscription Kafka thuần, tuần tự.
-- Đang làm thêm: khoá phân tán trên partition, khoá cục bộ theo partition key để lấy lại thứ tự trong từng key mà vẫn chạy song song giữa các key.
+- Đang làm thêm: distributed lock trên partition, khoá cục bộ theo partition key để lấy lại thứ tự trong từng key mà vẫn chạy song song giữa các key.
 
 ## Vì sao (theo Monzo)
 Triết lý "có chính kiến" của Monzo: làm con đường phổ biến nhất trở nên dễ và dễ chịu. Thư viện là chỗ thể hiện điều đó.
@@ -35,7 +35,7 @@ Triết lý "có chính kiến" của Monzo: làm con đường phổ biến nh�
 ## Bài học cho SWE
 - Hỏi thẳng **"có thật cần thứ tự không?"**; bỏ được thứ tự thì có dead letter và song song trong partition ([[nen-tang-noi-bo-cho-service]]).
 - Commit offset khi xử lý không theo thứ tự cần watermark và một trần cho việc làm lại.
-- Đưa ràng buộc an toàn vào **hệ kiểu** của thư viện để cấu hình sai không lọt tới production.
+- Đưa guardrail vào **hệ kiểu** của thư viện để cấu hình sai không lọt tới production.
 - Dead letter và retry nên tách theo consumer group, vì mỗi group có lỗi riêng.
 
 ## Liên quan

@@ -17,7 +17,7 @@ fulltext: true
 **[[jane-street]] · 2026 · 4. Điều chỉnh · Độ khó: Khó** — [bài gốc](https://blog.janestreet.com/flex-model-an-event-driven-feature-engineering-system/)
 
 ## Bối cảnh
-- Nhiều chiến lược giao dịch của Jane Street dùng mạng nơ-ron, nhưng dữ liệu thị trường thô (lệnh được thêm vào sổ lệnh, lệnh huỷ, giao dịch khớp) phải biến thành **feature** trước. Ví dụ đơn giản: *mid* (giữa giá mua tốt nhất và giá bán tốt nhất) chỉ cần trạng thái sổ hiện tại; "chênh lệch trung bình giữa giá khớp và mid qua 10 giao dịch gần nhất" thì cần thêm một bộ đệm lịch sử, tức feature có **state**. Model thật dùng hàng trăm tới hàng nghìn feature, nhiều cái phải cập nhật ở mỗi sự kiện, và researcher đổi danh sách liên tục.
+- Nhiều chiến lược giao dịch của Jane Street dùng neural network, nhưng dữ liệu thị trường thô (lệnh được thêm vào sổ lệnh, lệnh huỷ, giao dịch khớp) phải biến thành **feature** trước. Ví dụ đơn giản: *mid* (giữa giá mua tốt nhất và giá bán tốt nhất) chỉ cần trạng thái sổ hiện tại; "chênh lệch trung bình giữa giá khớp và mid qua 10 giao dịch gần nhất" thì cần thêm một bộ đệm lịch sử, tức feature có **state**. Model thật dùng hàng trăm tới hàng nghìn feature, nhiều cái phải cập nhật ở mỗi sự kiện, và researcher đổi danh sách liên tục.
 - Hệ cũ lên production khoảng **2012**, là một monolith gộp định nghĩa hàng trăm tín hiệu, sinh dữ liệu cho nghiên cứu, tính tín hiệu live và cả logic khớp lệnh. File chính hơn 11k dòng khi bắt đầu thay, hơn 17k khi khai tử; hai hàm lớn nhất gần 3k dòng mỗi cái. Thêm một feature chỉ là tỉ số hai số chạm 19 file. Mọi feature được tính cho mọi thị trường ở mọi lần đánh giá, nên một thị trường cần feature mới làm chậm tất cả.
 
 ## Thay đổi chính

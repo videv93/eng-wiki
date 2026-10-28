@@ -23,10 +23,10 @@ fulltext: true
 
 ## Thay đổi chính
 - **Couchbase làm tầng cache trong storage, không fallback về nguồn sự thật:** đây là cache để scale nên không được phép dội tải về Espresso khi lỗi. Ba nguyên tắc: chịu được mọi lỗi Couchbase, dữ liệu cache luôn có, SLO rõ cho độ lệch.
-- **Chịu lỗi:** router theo dõi sức khoẻ từng bucket theo tỉ lệ lỗi, bucket xấu thì ngừng gửi (tránh dồn request trong heap); 3 replica, đọc leader rồi follower; retry lỗi do router hay mạng trên router khác.
-- **Luôn có dữ liệu:** cache **toàn bộ profile ở mọi DC** (p95 dưới 24 KB) để chịu được failover DC. TTL hữu hạn để dọn bản ghi lệch (ví dụ lệnh xoá bị mất khi Kafka sự cố), cộng **bootstrap định kỳ** trong chu kỳ ngắn hơn TTL.
-- **Chống lệch:** ba bên cùng ghi cache (router, cache updater, bootstrapper). Thứ tự bằng **SCN** (số commit logic trong binlog của Espresso): last-writer-wins theo SCN lớn nhất; xoá = upsert tombstone chỉ chứa SCN; ghi đồng thời bắt bằng Couchbase CAS và thử lại.
-- **Đường ghi:** cache updater và bootstrapper là job Samza đọc stream CDC và stream bootstrap của **Brooklin**. Nhất quán cuối cùng.
+- **Chịu lỗi:** router theo dõi sức khoẻ từng bucket theo tỉ lệ lỗi, bucket xấu thì ngừng gửi (tránh dồn request trong heap); 3 replica, đọc leader rồi follower; retry lỗi do router hay network trên router khác.
+- **Luôn có dữ liệu:** cache **toàn bộ profile ở mọi DC** (p95 dưới 24 KB) để chịu được failover DC. TTL hữu hạn để dọn bản ghi lệch (ví dụ lệnh xoá bị mất khi Kafka incident), cộng **bootstrap định kỳ** trong chu kỳ ngắn hơn TTL.
+- **Chống lệch:** ba bên cùng ghi cache (router, cache updater, bootstrapper). Thứ tự bằng **SCN** (số commit logic trong binlog của Espresso): last-writer-wins theo SCN lớn nhất; xoá = upsert tombstone chỉ chứa SCN; ghi đồng thời bắt bằng Couchbase CAS và retry.
+- **Đường ghi:** cache updater và bootstrapper là job Samza đọc stream CDC và stream bootstrap của **Brooklin**. Eventual consistency.
 - **Hợp đồng cache theo request:** header "staleness bound" để ứng dụng bật/tắt cache và chọn độ cũ chấp nhận được; router quyết định phục vụ từ OHC, Couchbase hay storage node.
 - **Cache nguyên document:** projection quá đa dạng để cache theo từng kiểu, nên cache full profile; **projection và nâng cấp schema chuyển về Profile backend** (đọc với accept-type phiên bản 0 = như lúc ghi, backend lấy schema mới từ registry lúc chạy để chịu được canary ghi schema mới). Datum reader mới đọc thẳng Avro sang DataMap của Pegasus, nhanh hơn 28–40%.
 

@@ -23,7 +23,7 @@ fulltext: true
 
 ## Thay đổi chính
 - **Lifecycle theo từng mặt hàng:** mỗi item trong đơn tham chiếu một lifecycle định nghĩa các chuyển trạng thái hợp lệ; loại giao dịch mới chỉ cần định nghĩa lifecycle mới; các item trong cùng đơn đi theo lifecycle khác nhau; kiểm tra chuyển trạng thái ở mức lifecycle.
-- **Saga có điều phối (orchestration):** ví dụ đặt đơn xuyên biên giới: kiểm tra đơn → trừ coupon (module promotion) → thanh toán qua Merpay → ghi đơn → yêu cầu đối tác mua hộ. Bước nào lỗi thì engine chạy **giao dịch bù** cho các bước trước (coupon được trả lại), nhất quán cuối cùng mà không cần khoá phân tán.
+- **Saga có điều phối (orchestration):** ví dụ đặt đơn xuyên biên giới: kiểm tra đơn → trừ coupon (module promotion) → thanh toán qua Merpay → ghi đơn → yêu cầu đối tác mua hộ. Bước nào lỗi thì engine chạy **giao dịch bù** cho các bước trước (coupon được trả lại), eventual consistency mà không cần distributed lock.
   - Saga thay vì **TCC** vì TCC bắt mọi module tham gia viết ba API Try/Confirm/Cancel; TCC chỉ xét từng trường hợp cho thao tác khó hoàn tác.
   - Orchestration thay vì choreography vì có một điểm nhìn toàn cục, dễ làm, dễ debug.
   - Engine là **Magician**, công cụ nội bộ do Merpay viết (workflow saga, retry, worker bất đồng bộ), đã chạy các luồng thanh toán của Merpay và Mercoin.

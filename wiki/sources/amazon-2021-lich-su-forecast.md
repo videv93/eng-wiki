@@ -24,7 +24,7 @@ fulltext: true
 
 ## Thay đổi chính
 - **Gộp bằng random forest:** sản phẩm ở nhiều danh mục hành xử giống nhau (hàng mới ra mắt), nên một model chung trên feature tự thiết kế lấy được sức mạnh thống kê từ mọi danh mục. Viết lại thành **SQRF** (Sparse Quantile Random Forest): ra phân vị chứ không chỉ một con số, chịu được feature thưa giữa các dòng sản phẩm, scale tới hàng triệu sản phẩm. Vẫn cần người thiết kế feature.
-- **2014–2015, mạng nơ-ron:** các thử nghiệm đầu (do thực tập sinh) **không thắng SQRF đang chạy production**. Bước ngoặt là train trực tiếp trên **quantile loss nhiều horizon**, đúng metric dùng để đánh giá; mạng feed-forward thắng SQRF, cho phép bắt đầu khai tử các model cũ; theo Amazon độ chính xác tăng 15 lần và hệ đơn giản hơn nhiều.
+- **2014–2015, neural network:** các thử nghiệm đầu (do thực tập sinh) **không thắng SQRF đang chạy production**. Bước ngoặt là train trực tiếp trên **quantile loss nhiều horizon**, đúng metric dùng để đánh giá; network feed-forward thắng SQRF, cho phép bắt đầu khai tử các model cũ; theo Amazon độ chính xác tăng 15 lần và hệ đơn giản hơn nhiều.
 - **2016–2018, MQ-RNN/CNN:** bỏ feature thủ công; một cấu trúc model cho mọi sản phẩm bán nhanh, thay "hàng tá" hệ cũ cho từng dòng sản phẩm.
 - **2020, MQTransformer:** attention cho phép model nhìn lại sai số của chính nó. Hướng tiếp theo (2021): reinforcement learning tối ưu thẳng chi phí thay vì mức tồn kho.
 

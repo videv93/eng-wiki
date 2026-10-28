@@ -24,7 +24,7 @@ fulltext: true
 - **Storage (Scooby):** đồng thiết kế với team Magic Pocket; hơn 100 ổ HDD 3,5" mỗi chassis, hơn 2 PB mỗi máy, hơn 20 PB mỗi rack (8 chassis), NIC 100 Gb.
 - **Database (Diego):** cho Edgestore, File Journal, metadata của Magic Pocket: mật độ rack gấp đôi, CPU nhiều hơn 60%, SSD NVMe 16 TB (gấp đôi flash thế hệ trước).
 - **Compute (Cartman):** máy 1U cấp thấp, 46 máy/rack: 48 core, 256 GB RAM, NIC 25 Gb; nhanh và mạnh gấp 3 lần thế hệ trước, chủ yếu nhờ **multi-tenancy** (nhiều ứng dụng dùng chung máy) và xu hướng CPU nhiều core hơn.
-- **Edge (Coco):** máy ở POP nhận/mã hoá traffic: mật độ rack tăng 17%, core tăng 50%, mạng nhanh hơn 25%, RAM gấp 3.
+- **Edge (Coco):** máy ở POP nhận/mã hoá traffic: mật độ rack tăng 17%, core tăng 50%, network nhanh hơn 25%, RAM gấp 3.
 - Thế hệ 7: tiếp tục tối ưu multi-tenancy và tầng database; thử ổ HAMR và bộ tăng tốc cho ML. Theo bài, Dropbox đi sớm với CPU AMD Naples/Rome và ổ SMR.
 
 ## Vì sao

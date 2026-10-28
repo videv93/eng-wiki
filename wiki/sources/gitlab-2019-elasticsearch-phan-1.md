@@ -26,8 +26,8 @@ fulltext: true
 - **Forcemerge để lấy lại chỗ của soft delete:** xoá document trong Elasticsearch chỉ đánh dấu, chỗ được lấy lại khi merge; index có thể phình thêm tới 50% vì vậy. Nhưng forcemerge là lệnh chặn, làm hiệu năng sụt nặng khi chạy: bỏ, chỉ tinh chỉnh merge.
 - **Edge NGram:** để tìm theo tiền tố (từ, SHA commit) dùng NGram dài tối đa 40. Không giảm được cho SHA; thử giảm cho code tiết kiệm 7–15% với kết quả mâu thuẫn, chưa đổi vì chưa chắc chất lượng tìm kiếm không giảm.
 - **Tách index theo loại document:** mọi loại đang chung một index vì lọc quyền theo project sau khi Elasticsearch trả kết quả từng dòng thì quá đắt. Tách index **không tiết kiệm chỗ** (Elasticsearch 6 đã xử lý tốt sparse field) nhưng **index nhanh hơn rõ** và re-index từng model dễ hơn.
-- **Quản trị:** mọi thao tác phải làm trực tiếp trên cụm; tích hợp là **tất cả hoặc không** (bật cho mọi project hoặc không project nào); đổi schema đòi **re-index toàn bộ ngay**; dữ liệu index hỏng (ví dụ Sidekiq sập) chỉ sửa được bằng re-index cả cụm.
-- Hướng tiếp: giao diện quản trị trong GitLab, bật theo từng project, cho phép tắt code indexing (giữ tìm issue/MR), cân nhắc **cụm Elasticsearch riêng theo group** (như Gitaly theo project) để cụm không quá lớn và một cụm hỏng chỉ ảnh hưởng một group.
+- **Quản trị:** mọi thao tác phải làm trực tiếp trên cluster; tích hợp là **tất cả hoặc không** (bật cho mọi project hoặc không project nào); đổi schema đòi **re-index toàn bộ ngay**; dữ liệu index hỏng (ví dụ Sidekiq sập) chỉ sửa được bằng re-index cả cluster.
+- Hướng tiếp: giao diện quản trị trong GitLab, bật theo từng project, cho phép tắt code indexing (giữ tìm issue/MR), cân nhắc **cluster Elasticsearch riêng theo group** (như Gitaly theo project) để cluster không quá lớn và một cluster hỏng chỉ ảnh hưởng một group.
 - Quyết định: chuyển toàn bộ thời gian engineer từ giảm index sang **cải thiện quản trị**, để bật **index chọn lọc** và tự dùng trên production (dogfooding).
 
 ## Bài học cho SWE

@@ -19,7 +19,7 @@ read_via: browser
 
 ## Bối cảnh
 - 2019: hơn **1,5 triệu đêm phòng/ngày**, **50.000+ server vật lý** ở 4 data center và 6 PoP. Quy mô đủ để có team reliability riêng cho từng nền tảng lớn.
-- Vấn đề **sở hữu**: một team reliability lo một hệ mà nhiều (có khi hàng chục) team sản phẩm cùng đẩy code. Mỗi team sản phẩm hiểu "reliability" khác nhau; phần lớn kỳ vọng team reliability làm hết (toil, monitoring, sự cố), điều không thực tế.
+- Vấn đề **sở hữu**: một team reliability lo một hệ mà nhiều (có khi hàng chục) team sản phẩm cùng đẩy code. Mỗi team sản phẩm hiểu "reliability" khác nhau; phần lớn kỳ vọng team reliability làm hết (toil, monitoring, incident), điều không thực tế.
 
 ## Thay đổi chính
 - **Reliability Collaboration Model (RCM):** liệt kê đầy đủ mọi việc giữ một hệ ổn định, chia bốn nhóm (vận hành cơ bản, disaster recovery, observability, vận hành nâng cao: capacity planning, quản lý dependency, nâng cấp server…), và ba **mức hỗ trợ** chia việc khác nhau:
@@ -43,6 +43,6 @@ read_via: browser
 
 ## Liên quan
 - [[mo-hinh-to-chuc-sre]]
-- [[booking-2017-incidents-day-after]] (hai năm trước: quy trình sự cố) · [[booking-2014-crash-safe-replication]]
+- [[booking-2017-incidents-day-after]] (hai năm trước: quy trình incident) · [[booking-2014-crash-safe-replication]]
 - [[netflix-2020-centralized-sre]] · [[mercari-2022-embedded-sre]] · [[monzo-2022-scaling-on-call]]
 - [[xu-ly-su-co-va-on-call]] · [[nen-tang-noi-bo-cho-service]]

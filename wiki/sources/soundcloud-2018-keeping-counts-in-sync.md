@@ -24,7 +24,7 @@ fulltext: true
 - **Lambda Architecture dạng tăng dần**: không tính lại tầng serving từ đầu, chỉ tính lại các bucket giờ/ngày/tháng thay đổi (job ngày và job tháng trên Hadoop/Crunch, đọc dữ liệu từ pipeline event dựa trên Kafka). Dựa trên nhận xét lượt nghe hầu như không đến từ quá khứ (trừ spam và backfill do bug).
 - Cả tầng batch và tầng realtime dùng **Cassandra**: batch nạp bằng SSTable loading; realtime dùng **distributed counter** của Cassandra, mỗi event là một lệnh tăng/giảm. API Stitch "khâu" hai tầng thành một kết quả.
 - **Tổng đếm**: muốn tổng mọi thời gian phải đọc mọi bucket, nên thêm **Memcached** phục vụ khoảng 90% bộ đếm được hỏi nhiều nhất. Tăng cả Cassandra và cache cùng lúc; vì pipeline chỉ **at-least-once** và cập nhật không giao dịch, hai bên lệch dần, nên **vô hiệu toàn bộ cache mỗi ngày với TTL ngẫu nhiên** để các track nóng không hết hạn cùng lúc gây đỉnh tải.
-- Top list ở một hệ riêng cùng đọc pipeline; khó là giữ hai hệ chạy cùng nhịp và tính lại đồng bộ khi có sự cố, lọc spam ở phía upstream chung.
+- Top list ở một hệ riêng cùng đọc pipeline; khó là giữ hai hệ chạy cùng nhịp và tính lại sync khi có incident, lọc spam ở phía upstream chung.
 
 ## Các phương án đã thử (chưa đổi)
 - **Đếm thẳng mọi lúc** (từ thời đầu: một database lớn chứa mọi event): không khả thi; database phân tích cột (Redshift, BigQuery, Kudu, Vertica) trả lời trong giây chứ không phải mili giây.
@@ -34,7 +34,7 @@ fulltext: true
 
 ## Bài học cho SWE
 - Cache cho bộ đếm cập nhật kép không giao dịch sẽ trôi; **xoá định kỳ** là cách chặn độ trôi đơn giản nhất ([[cache-va-invalidation]]).
-- TTL phải **ngẫu nhiên** để các khoá nóng không hết hạn cùng lúc ([[hot-partition-va-thundering-herd]]).
+- TTL phải **ngẫu nhiên** để các hot key không hết hạn cùng lúc ([[hot-partition-va-thundering-herd]]).
 - Tiền tổng hợp đổi dung lượng lấy latency mili giây; xem lại định kỳ các phương án khác là cách kiểm chứng lựa chọn cũ còn đúng ([[chon-database-theo-workload]]).
 
 ## Liên quan

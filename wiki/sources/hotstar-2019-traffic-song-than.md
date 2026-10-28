@@ -23,7 +23,7 @@ read_via: browser   # Medium chặn crawler; đã đọc toàn văn qua trình d
 
 ## Thay đổi chính
 - **Ba tham số cho mỗi service:**
-  - *trigger*: CPU, độ dài hàng đợi, phổ biến nhất là số request đang xử lý;
+  - *trigger*: CPU, độ dài queue, phổ biến nhất là số request đang xử lý;
   - *thời gian scale-up*: từ lúc quyết định tới lúc máy mới phục vụ được (thêm node, lập lịch, khởi động app, làm ấm). Đây là thứ cần tối ưu nhất;
   - *buffer*: mức tăng traffic tối đa có thể xảy ra trong khoảng thời gian scale-up.
 - **Hai chính sách:**

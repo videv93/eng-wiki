@@ -23,7 +23,7 @@ fulltext: true
 
 ## Thay đổi chính
 HRT đánh giá paper theo ba tiêu chí thay vì tiêu chí "mới lạ" của hội nghị:
-- **Đơn giản:** dùng cách đơn giản nhất đạt mục tiêu; linear model ngang random forest thì chọn linear. Ví dụ paper "Simple random search…" (Mania và cộng sự): một ánh xạ tuyến tính học bằng random search đạt kết quả ngang mạng nơ-ron phức tạp trên các benchmark điều khiển, cho thấy benchmark có thể không có tính chất ta cần.
+- **Đơn giản:** dùng cách đơn giản nhất đạt mục tiêu; linear model ngang random forest thì chọn linear. Ví dụ paper "Simple random search…" (Mania và cộng sự): một ánh xạ tuyến tính học bằng random search đạt kết quả ngang neural network phức tạp trên các benchmark điều khiển, cho thấy benchmark có thể không có tính chất ta cần.
 - **Tái lập được:** cả nghĩa "lặp lại đúng kết quả" lẫn "cài được cho bài toán của mình". Chính HRT gặp vấn đề này hằng ngày: muốn biết một thay đổi giao dịch sẽ chạy ra sao thì thử xem nó *đã* chạy ra sao trong quá khứ (backtest), nhưng khó tránh sai lệch hệ thống và **dễ tự lừa mình khi phân biệt chênh lệch nhỏ trong miền tín hiệu/nhiễu thấp**. HRT có cách chạy backtest chuẩn hoá nội bộ cho các thay đổi, điều mà nghiên cứu RL học thuật thiếu (paper "Statistical Precipice" của Agarwal và cộng sự: điểm ước lượng thường được báo cáo có độ bất định lớn, đổi giao thức đánh giá có thể đảo kết luận).
 - **Tổng quát:** optimizer mới thường thắng nhờ tune kỹ hơn bản đối chứng; paper "Crowded Valley" (Schmidt và cộng sự) thấy Adam (2014) vẫn là lựa chọn mặc định tốt, và các optimizer khác nhau cho phân phối kết quả gần như một optimizer được tune lại hay chạy lại với seed khác.
 

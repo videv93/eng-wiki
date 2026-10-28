@@ -30,7 +30,7 @@ read_via: browser
 - Kết quả: không còn bug do query lệch giữa hai nền tảng; bớt được hàng chục merge request đôi. Hướng tới chia sẻ thêm tầng domain, thận trọng với UI dùng chung (Compose Multiplatform còn thử nghiệm, rủi ro phụ thuộc Apple).
 
 ## Vì sao
-- Chia sẻ phần ít phụ thuộc nền tảng nhất (tầng mạng/dữ liệu) trước, nơi lệch hai bên gây bug thật ([[kien-truc-frontend]]).
+- Chia sẻ phần ít phụ thuộc nền tảng nhất (tầng network/dữ liệu) trước, nơi lệch hai bên gây bug thật ([[kien-truc-frontend]]).
 
 ## Bài học cho SWE
 - Code dùng chung ở repo riêng cần quy tắc version có thứ tự, không thì không ai biết đang dùng bản nào.

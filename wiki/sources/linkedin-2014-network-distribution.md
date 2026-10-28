@@ -26,7 +26,7 @@ fulltext: true
 - **Lọc spam:** thư viện Unified Content Filtering trả điểm spam, khả năng là tin tuyển dụng; vượt ngưỡng thì không phân phối.
 
 ## Bài học cho SWE
-- Một hành động ghi (đăng bài) toả ra nhiều kênh với độ trễ khác nhau: feed tính lúc đọc, thông báo bất đồng bộ có lọc, email bằng batch.
+- Một hành động ghi (đăng bài) toả ra nhiều kênh với latency khác nhau: feed tính lúc đọc, thông báo bất đồng bộ có lọc, email bằng batch.
 
 ## Liên quan
 - [[linkedin-2015-feed-relevance-phan-1]] · [[linkedin-2016-followfeed]] (thay hạ tầng feed năm 2016) · [[linkedin-2018-concourse-notifications]] · [[linkedin-2015-espresso]]

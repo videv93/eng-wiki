@@ -34,8 +34,8 @@ fulltext: true
 ## Bài học cho SWE
 - Khi chi phí tăng bình phương, giảm hằng số (passive) chỉ mua thời gian; cần đổi kiến trúc (relay).
 - Tối ưu "làm ít việc hơn" có thể chậm hơn vì tác dụng phụ ở runtime (GC); cần công cụ trace đến tận nguyên nhân kích hoạt.
-- Tách thao tác hiếm nhưng dài ra khỏi vòng xử lý chính để giữ độ phản hồi, không chỉ thông lượng.
+- Tách thao tác hiếm nhưng dài ra khỏi vòng xử lý chính để giữ độ phản hồi, không chỉ throughput.
 
 ## Liên quan
 - [[realtime-va-fan-out]] · [[doi-ngon-ngu-va-runtime]]
-- Nền: [[discord-2017-elixir-5m-users]] · [[discord-2019-rust-scale-elixir]]; băng thông gateway: [[discord-2024-giam-websocket-40]]
+- Nền: [[discord-2017-elixir-5m-users]] · [[discord-2019-rust-scale-elixir]]; bandwidth gateway: [[discord-2024-giam-websocket-40]]

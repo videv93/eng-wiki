@@ -24,7 +24,7 @@ fulltext: true
 
 ## Thay đổi chính
 - **Schema Linking** chép liên tục mọi schema sang registry của WarpStream, **giữ nguyên schema ID, subject, quy tắc tương thích**, nên sau migrate registry đích trả lời API giống hệt nguồn. Chỉ dựa vào API chuẩn của Confluent, không cần nguồn lưu trên Kafka.
-- Dùng được cho việc khác: read replica rẻ, đồng bộ schema giữa region/cloud, bản dự phòng ở region khác cho DR.
+- Dùng được cho việc khác: read replica rẻ, sync schema giữa region/cloud, bản dự phòng ở region khác cho DR.
 - **Tách control plane và data plane:** scheduler ở control plane của WarpStream giao job cho agent trong VPC của khách (lấy schema, lấy metadata, ghi schema vào object store của khách). Schema không bao giờ rời môi trường khách; control plane chỉ thấy metadata (tên subject, schema ID, quy tắc tương thích).
 - **Khai báo và reconcile:** khách viết file cấu hình chỉ cách nối tới registry nguồn; scheduler lặp bốn bước như Terraform, Kubernetes, React: tính trạng thái mong muốn, tính trạng thái hiện tại, so khác biệt, áp thay đổi.
   - Trạng thái mong muốn là danh sách **subject version** của nguồn; hiện tại là subject version của đích (đọc từ metadata store của WarpStream). Subject version **bất biến** và tăng đơn điệu (như commit trên một nhánh git), nên so khác biệt chỉ là so hai mảng.

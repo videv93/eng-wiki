@@ -25,7 +25,7 @@ read_via: browser
 
 ## Thay đổi chính (cơ chế)
 - **Commit đúng thứ tự (in-order commit):** MariaDB commit transaction trên slave theo đúng thứ tự trong binlog của master; MySQL mặc định commit khi xong, thứ tự binlog của slave có thể khác master.
-- In-order commit có thể sinh **deadlock mà storage engine không thấy**: T2 giữ tài nguyên T1 cần (engine biết), còn T1 phải commit trước T2 (chỉ code replication biết). Applier phải phát hiện, kill T2, để T1 chạy, rồi chạy lại T2. Ở 10.0 việc này hiếm: một slave khoảng 2.500 transaction/giây chỉ có 3 lần thử lại trong 4 phút.
+- In-order commit có thể sinh **deadlock mà storage engine không thấy**: T2 giữ tài nguyên T1 cần (engine biết), còn T1 phải commit trước T2 (chỉ code replication biết). Applier phải phát hiện, kill T2, để T1 chạy, rồi chạy lại T2. Ở 10.0 việc này hiếm: một slave khoảng 2.500 transaction/giây chỉ có 3 lần retry trong 4 phút.
 - Khi đã có phát hiện và giải deadlock, bước tiếp theo đơn giản: **chạy mọi transaction song song**, để in-order commit giữ dữ liệu nhất quán và rollback + chạy lại khi xung đột. Đó là optimistic parallel replication. Miễn ít xung đột (hay chi phí rollback nhỏ hơn lợi ích), nó nhanh hơn.
 - Cùng bài test như phần 3 (đuổi kịp 24 giờ transaction), so kiểu bảo thủ với kiểu `aggressive` (biến thể optimistic dùng được qua intermediate master), số luồng tăng theo thang log.
 

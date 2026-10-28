@@ -33,7 +33,7 @@ read_via: browser
 
 ## Bài học cho SWE
 - Pipeline CV nặng: giảm dữ liệu sớm (chọn frame) quan trọng ngang thuật toán.
-- Lớp orchestration (Metaflow) riêng giúp thử lại từng bước và cấp GPU chỉ cho bước cần.
+- Lớp orchestration (Metaflow) riêng giúp retry từng bước và cấp GPU chỉ cho bước cần.
 
 ## Liên quan
 - [[zillow-2020-on-device-stitching]] · [[zillow-2022-ml-model-serving]]

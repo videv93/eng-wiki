@@ -26,7 +26,7 @@ fulltext: true
 - **Quokka**, nền tảng shadow kèm CI/CD cho model, ba phần:
   - UI/API tự phục vụ: người làm model tự đưa model từ model store vào, chọn lịch deploy; có **lịch đặt chỗ** môi trường shadow cho từng thành viên với thời lượng cấu hình được; cấu hình **lấy mẫu traffic** từ production cho từng checkpoint (điểm ra quyết định rủi ro trên hành trình khách hàng).
   - Pipeline CI/CD tự động đóng artifact cùng stack production và deploy tới máy production, báo trạng thái định kỳ.
-  - **Audit pool (SHADOW):** cụm máy chạy song song với production, nhận traffic lấy mẫu được định tuyến từ pool production, cùng dữ liệu ngữ cảnh, cùng DB production, nhưng **không tham gia ra quyết định**: điểm chỉ được ghi lại. Từ đó đọc ra P99 thời gian chạy model, thời gian nạp dữ liệu, phân phối điểm.
+  - **Audit pool (SHADOW):** cluster máy chạy song song với production, nhận traffic lấy mẫu được định tuyến từ pool production, cùng dữ liệu ngữ cảnh, cùng DB production, nhưng **không tham gia ra quyết định**: điểm chỉ được ghi lại. Từ đó đọc ra P99 thời gian chạy model, thời gian nạp dữ liệu, phân phối điểm.
 - **Hai chế độ:** Test (đóng gói, deploy, audit lặp lại) và Release; model đã audit và đạt SLA thì **"tốt nghiệp" lên production bằng chính pipeline đó**. Shadow cũng chạy song song nhiều phiên bản của cùng một model để so sánh theo thời gian.
 - Stack: Node.js/React phía trước, Python/Java ở giữa, Hadoop/BigQuery, Aerospike cache, ONNX, TensorFlow, MLflow.
 - **Kết quả, theo PayPal:** số PR của các team data science tăng 50% mỗi quý; thời gian phát triển và deploy model giảm 80%; **không còn rollback hệ thống do model chạy lỗi**; năng suất gấp 3; hỗ trợ vận hành từ 8x5 lên 24x7 mà không thêm người.

@@ -23,18 +23,18 @@ fulltext: true
 - Đầu 2024, nhà cung cấp data center ở New Jersey quyết định đóng cửa, Stack Overflow phải rời đi trước 7/2025. Site public chuyển lên Google Cloud; Teams đã lên Azure từ 2023.
 
 ## Thay đổi chính
-- **2/7/2025:** tháo toàn bộ khoảng **50 máy chủ** ở New Jersey.
-- Mỗi máy có từ 8 sợi cáp trở lên: 1 cáp mạng quản lý 1G, 1 cáp KVM, 2 cáp 10G (thêm 2 cáp 10G cho máy cần băng thông như SQL), 2 cáp nguồn ở hai mạch điện khác nhau.
+- **2/7/2025:** tháo toàn bộ khoảng **50 server** ở New Jersey.
+- Mỗi máy có từ 8 sợi cáp trở lên: 1 cáp network quản lý 1G, 1 cáp KVM, 2 cáp 10G (thêm 2 cáp 10G cho máy cần bandwidth như SQL), 2 cáp nguồn ở hai mạch điện khác nhau.
 - Không giữ máy nào: vì bảo mật và PII của user, **mọi thứ bị nghiền hoặc tiêu huỷ**.
 - **Data center Colorado** (chủ yếu dùng cho DR) đã ngừng từ 6/2025, vì không còn cần nữa.
-- Từ đó Stack Overflow không còn data center hay văn phòng vật lý nào; theo bài, máy chủ giờ là "cattle, not pets".
+- Từ đó Stack Overflow không còn data center hay văn phòng vật lý nào; theo bài, server giờ là "cattle, not pets".
 
 ## Vì sao
 Theo bài, chuyển lên cloud đã được lên kế hoạch nhiều năm; việc data center đóng cửa đặt ra hạn chót cứng. DR ở data center thứ hai không còn cần khi đã chạy trên cloud.
 
 ## Bài học cho SWE
 - Phần cứng chứa dữ liệu user không được tái sử dụng hay bán lại; tiêu huỷ là một bước của việc ngừng data center.
-- Từ năm 2016 tới 2025, cùng một mạng site đi từ "mọi thứ đều có cặp ở rack bên cạnh và một data center DR" sang dư thừa nhờ multi-zone của cloud.
+- Từ năm 2016 tới 2025, cùng một network site đi từ "mọi thứ đều có cặp ở rack bên cạnh và một data center DR" sang dư thừa nhờ multi-zone của cloud.
 
 ## Liên quan
 - [[do-tin-cay-va-multi-region]]

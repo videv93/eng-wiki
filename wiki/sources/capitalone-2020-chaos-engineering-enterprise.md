@@ -23,8 +23,8 @@ fulltext: true
 
 ## Thay đổi chính (ba bài học)
 1. **Mục tiêu không phải 100% tin cậy:** đầu tư thời gian, công sức, công cụ cho chaos phải cân với SLO và độ quan trọng của hệ.
-2. **Phủ rộng các kiểu lỗi, dựa trên failure mode analysis:** ngoài bốn nhóm công cụ hay nhắm (tài nguyên, mạng, dependency, ứng dụng/tiến trình) còn có:
-   - *Môi trường:* cạn IP, đường truy cập để xử lý sự cố, và automation tự chữa phải được kiểm xem thứ nó dựa vào có sẵn khi cần.
+2. **Phủ rộng các kiểu lỗi, dựa trên failure mode analysis:** ngoài bốn nhóm công cụ hay nhắm (tài nguyên, network, dependency, ứng dụng/tiến trình) còn có:
+   - *Môi trường:* cạn IP, đường truy cập để xử lý incident, và automation tự chữa phải được kiểm xem thứ nó dựa vào có sẵn khi cần.
    - *Bảo mật:* đổi chuỗi tin cậy của chứng chỉ có thể gây hậu quả bất ngờ.
    - *Con người:* phụ thuộc vào kiến thức trong đầu chuyên gia thay vì tài liệu tự phục vụ làm tăng MTTR.
    - *Quy trình:* quy trình khôi phục ít dùng phải được diễn tập định kỳ.
@@ -35,7 +35,7 @@ fulltext: true
 - Theo tác giả, giả định về độ tin cậy của dependency (nội bộ và bên ngoài) thường không được kiểm; chaos biến giả định thành bằng chứng.
 
 ## Bài học cho SWE
-- Danh sách lỗi cần thử không dừng ở máy và mạng: chứng chỉ, quy trình khôi phục, người trực cũng là điểm hỏng.
+- Danh sách lỗi cần thử không dừng ở máy và network: chứng chỉ, quy trình khôi phục, người trực cũng là điểm hỏng.
 - Không có baseline thì không đọc được kết quả thí nghiệm.
 
 ## Liên quan

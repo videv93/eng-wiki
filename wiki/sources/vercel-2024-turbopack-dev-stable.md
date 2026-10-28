@@ -36,7 +36,7 @@ fulltext: true
 - Theo Vercel, chỉ port webpack sang Rust sẽ dễ hơn nhưng không đem lại lợi ích mong muốn; kiến trúc phải đổi từ gốc (một đồ thị đa môi trường, tính toán gia tăng chi tiết, đo đạc có sẵn).
 
 ## Bài học cho SWE
-- Độ trễ vòng lặp dev quyết định năng suất; thiết kế để chi phí sửa tỉ lệ với kích thước thay đổi, không phải kích thước dự án.
+- Latency vòng lặp dev quyết định năng suất; thiết kế để chi phí sửa tỉ lệ với kích thước thay đổi, không phải kích thước dự án.
 - Thêm cache vào kiến trúc không được thiết kế cho nó rất khó (bài trích "caching là một trong hai việc khó"); Turbopack chọn dựng nền gia tăng từ đầu.
 - Công cụ phải thu được dữ liệu chẩn đoán gọn (trace không chứa code người dùng) vì không thể xin được codebase của người báo lỗi.
 

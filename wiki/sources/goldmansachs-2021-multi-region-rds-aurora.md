@@ -17,9 +17,9 @@ fulltext: true
 **[[goldman-sachs]] · ~2021 (ước lượng) · 3. Quy mô lớn · Độ khó: Nâng cao** — [bài gốc](https://developer.gs.com/blog/posts/building-multi-region-resiliency-with-amazon-rds-and-amazon-aurora)
 
 ## Bối cảnh
-- Mảng Transaction Banking của Goldman Sachs phải **chứng minh với cơ quan quản lý và kiểm toán** rằng hệ thống vẫn chạy khi mất cả một vùng địa lý hoặc khi nhà cung cấp cloud sự cố lớn.
+- Mảng Transaction Banking của Goldman Sachs phải **chứng minh với cơ quan quản lý và kiểm toán** rằng hệ thống vẫn chạy khi mất cả một vùng địa lý hoặc khi nhà cung cấp cloud incident lớn.
 - Theo bài, "lên cloud không tự giải quyết mọi thứ", nhất là với **dịch vụ có trạng thái như DB quan hệ**. Họ có nhiều DB quan hệ (RDS Oracle, Aurora PostgreSQL) vì phần mềm bên thứ ba và quy định.
-- **Trong một region:** dùng Multi-AZ. RDS Oracle có bản sao đồng bộ ở AZ thứ hai; Aurora lưu 6 bản trên 3 AZ, ghi cần quorum 4/6, gồm 1 writer và 2 reader.
+- **Trong một region:** dùng Multi-AZ. RDS Oracle có bản sao sync ở AZ thứ hai; Aurora lưu 6 bản trên 3 AZ, ghi cần quorum 4/6, gồm 1 writer và 2 reader.
 - **Giữa các region:** AWS ra cross-region read replica cho RDS Oracle (cuối 2019) và global database cho Aurora PostgreSQL (đầu 2020). Cả hai **replicate bất đồng bộ**.
 
 ## Thay đổi chính
@@ -37,7 +37,7 @@ fulltext: true
   - **CNAME Route53 theo region** để ứng dụng luôn trỏ đúng DB;
   - SNS phát sự kiện failover; CloudWatch theo dõi tiến độ.
 - **Mô hình black/red:** Terraform tạo sẵn mọi tài nguyên (KMS key, secret...) cho DB thứ hai "red" nhưng chưa tạo DB. Failover = promote replica, rồi tạo replica mới (red) ở region cũ. Failback đi ngược lại. Sau mỗi lần, team ứng dụng phải cập nhật biến Terraform và import DB mới, vì **trạng thái Terraform và AWS lệch nhau**.
-- **Đồng bộ secret DB giữa region:** credential DB tự nhân bản theo DB, nhưng Secrets Manager khi đó chưa hỗ trợ đa region. Họ tự xây:
+- **Sync secret DB giữa region:** credential DB tự nhân bản theo DB, nhưng Secrets Manager khi đó chưa hỗ trợ đa region. Họ tự xây:
   - tag nhóm replica;
   - lambda rotation chỉ chạy cho secret của DB đang là primary;
   - SNS + lambda chép mật khẩu sang mọi region.

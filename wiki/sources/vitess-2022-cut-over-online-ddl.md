@@ -24,7 +24,7 @@ fulltext: true
 - Vitess lan truyền thay đổi **bất đồng bộ** (đọc binlog rồi áp vào bảng bóng), nên lúc nào hai bảng cũng có thể lệch một chút.
 - **Các cách cũ:**
   - **fb-osc:** đổi tên hai bước, có khoảnh khắc **bảng không tồn tại** nên app gặp lỗi lạ; công cụ chết giữa hai lần đổi tên thì sao?
-  - **gh-ost:** khoá bảng bằng một cơ chế phức tạp, trông nguyên tử với app; nhưng dựa vào thứ tự ưu tiên khoá nội bộ của MySQL, và có người dùng chỉ ra trường hợp thứ tự đó không đúng.
+  - **gh-ost:** table lock bằng một cơ chế phức tạp, trông nguyên tử với app; nhưng dựa vào thứ tự ưu tiên khoá nội bộ của MySQL, và có người dùng chỉ ra trường hợp thứ tự đó không đúng.
 
 ## Thay đổi chính: cut-over nhiều lớp của Vitess
 Mục tiêu: với app trông như nguyên tử (tệ nhất là chờ vài giây, không có lỗi lạ), và chắc chắn không có lệnh ghi nào lọt vào bảng gốc trong lúc bắt kịp.
@@ -32,11 +32,11 @@ Mục tiêu: với app trông như nguyên tử (tệ nhất là chờ vài giâ
 2. **Dừng thêm 100 ms** cho các query đã qua kiểm tra ACL ngay trước đó kịp chạy xong. Theo bài, đây không phải bảo đảm, vì "`sleep` không bao giờ là lời giải cho race condition".
 3. **"Đục lỗ":** `RENAME` bảng gốc đi chỗ khác. `RENAME` chờ query đang chạy xong; sau đó **không thể còn lệnh ghi nào vào bảng gốc**, kể cả query chạy thẳng vào MySQL. Ghi lại điểm thời gian (`gtid_executed`).
 4. **Hoàn tất:** đọc nốt binlog tới điểm đó, áp vào bảng bóng. Hai bảng khớp thì đổi tên bảng bóng vào chỗ, gỡ ACL, query đang đệm chạy trên bảng mới.
-- **Lỗi ở bước nào cũng quay lui được:** gỡ ACL, đổi tên bảng gốc về, thử lại sau. Nếu chính VTTablet chết giữa lúc "đục lỗ": trước khi đổi tên, hành động đã được **ghi audit**; VTTablet mới đọc audit, trả bảng gốc về chỗ, nhận lại migration và cut-over lại khi thích hợp (ACL nằm trong bộ nhớ nên tự mất).
+- **Lỗi ở bước nào cũng quay lui được:** gỡ ACL, đổi tên bảng gốc về, retry sau. Nếu chính VTTablet chết giữa lúc "đục lỗ": trước khi đổi tên, hành động đã được **ghi audit**; VTTablet mới đọc audit, trả bảng gốc về chỗ, nhận lại migration và cut-over lại khi thích hợp (ACL nằm trong bộ nhớ nên tự mất).
 
 ## Bài học cho SWE
 - **Có một proxy trên đường đi của mọi query** cho phép đệm traffic trong lúc đổi, cùng ý với PgBouncer tạm dừng query của GoCardless ([[gocardless-2017-incident-postgres]]) ([[migration-khong-downtime]]).
-- Kết hợp **cơ chế mềm** (đệm, chờ) với **bảo đảm cứng** (đổi tên bảng làm ghi trở nên bất khả). Đừng dựa vào `sleep` hay thứ tự khoá ngầm.
+- Kết hợp **cơ chế mềm** (đệm, chờ) với **bảo đảm cứng** (đổi tên bảng làm ghi trở nên bất khả). Đừng dựa vào `sleep` hay thứ tự lock ngầm.
 - Thiết kế mọi bước để **quay lui được**, và ghi ý định trước khi làm (audit) để process khác khôi phục được nếu mình chết giữa chừng.
 - Schema migration là một loại deploy cần giới hạn thời gian chờ, cùng tinh thần `lock_timeout` của GoCardless ([[deploy-va-release-an-toan]]).
 

@@ -31,7 +31,7 @@ fulltext: true
 - **Tự động hoá:** hệ **goal-state**: đọc kế hoạch (service nào, zone nào), một **vòng reconcile chạy như workflow Cadence** chọn service cần chuyển ở mỗi bước, theo **lô nhỏ**, không "big bang".
 
 ## Kết quả (theo Uber, 2025)
-- Hơn **2.800 service Go stateless** chạy trên Arm; gần **20% dung lượng OCI** chuyển từ x86 sang Ampere A1/A2, **không có sự cố nghiêm trọng**.
+- Hơn **2.800 service Go stateless** chạy trên Arm; gần **20% dung lượng OCI** chuyển từ x86 sang Ampere A1/A2, **không có incident nghiêm trọng**.
 - Tiếp theo: service Java, rồi workload stateful (Redis, etcd, Cassandra, MySQL, M3), batch và ML.
 
 ## Vì sao

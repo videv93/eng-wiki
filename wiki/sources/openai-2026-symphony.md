@@ -20,10 +20,10 @@ fulltext: true
 
 ## Bối cảnh
 - Sáu tháng trước bài này, một team ở OpenAI quyết định repo của một công cụ nội bộ **không có dòng code nào do người viết**, mọi thứ do Codex sinh ra; họ dựng repo thân thiện với agent, đầu tư mạnh vào test tự động và guardrail.
-- Nút thắt tiếp theo là **sự chú ý của người**: mỗi engineer mở vài phiên Codex, giao việc, review, chỉnh hướng; quá ba tới năm phiên thì chuyển ngữ cảnh làm năng suất tụt, quên phiên nào làm gì, phải nhảy giữa terminal để đẩy agent đi tiếp, gỡ việc dài bị kẹt giữa chừng.
+- Nút thắt tiếp theo là **sự chú ý của người**: mỗi engineer mở vài phiên Codex, giao việc, review, chỉnh hướng; quá ba tới năm phiên thì context switch làm năng suất tụt, quên phiên nào làm gì, phải nhảy giữa terminal để đẩy agent đi tiếp, gỡ việc dài bị kẹt giữa chừng.
 
 ## Thay đổi chính
-- **Lấy issue tracker làm control plane:** Symphony theo dõi board Linear; mỗi issue đang mở ứng với một workspace agent riêng; mỗi task đang hoạt động luôn có một agent chạy tới khi xong; agent sập hay kẹt thì Symphony khởi động lại. Trạng thái ticket là máy trạng thái của workflow (tới **Merging** là gần chắc vào được nhánh chính).
+- **Lấy issue tracker làm control plane:** Symphony theo dõi board Linear; mỗi issue đang mở ứng với một workspace agent riêng; mỗi task đang hoạt động luôn có một agent chạy tới khi xong; agent sập hay kẹt thì Symphony khởi động lại. Trạng thái ticket là state machine của workflow (tới **Merging** là gần chắc vào được nhánh chính).
 - **Việc tách khỏi phiên và khỏi PR:** một issue có thể ra nhiều PR qua nhiều repo, hoặc chỉ là điều tra không đụng code. Việc lớn: agent đọc codebase, Slack, Notion để viết kế hoạch; người duyệt kế hoạch; agent sinh **cây task có phụ thuộc**, và chỉ task không bị chặn mới được làm (nâng React chỉ bắt đầu sau khi chuyển sang Vite xong). Agent tự tạo issue mới cho việc ngoài phạm vi mà nó thấy (hiệu năng, refactor), người xem rồi xếp lịch.
 - **Chặng cuối của PR trong monorepo:** Symphony theo dõi CI, rebase, giải conflict, chạy lại check flaky.
 - **Kết quả, theo OpenAI:** số PR được merge ở vài team tăng 500% trong ba tuần đầu; product manager và designer tự tạo yêu cầu tính năng và nhận lại gói review kèm video chạy tính năng trong sản phẩm thật; việc thăm dò rẻ tới mức tạo ticket thử rồi bỏ là bình thường.

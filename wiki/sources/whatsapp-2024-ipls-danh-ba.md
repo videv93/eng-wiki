@@ -17,7 +17,7 @@ fulltext: true
 **[[whatsapp]] · 2024 · 3. Quy mô lớn · Độ khó: Khó** — [bài gốc](https://engineering.fb.com/2024/10/22/security/ipls-privacy-preserving-storage-for-your-whatsapp-contacts/)
 
 ## Bối cảnh
-- Danh bạ trước đây chỉ nằm trong điện thoại: mất máy là mất danh bạ, chỉ thêm được liên hệ từ điện thoại. Multi-device và nhiều account trên một máy (công việc, cá nhân) cần danh bạ riêng cho WhatsApp, đồng bộ qua thiết bị và khôi phục được.
+- Danh bạ trước đây chỉ nằm trong điện thoại: mất máy là mất danh bạ, chỉ thêm được liên hệ từ điện thoại. Multi-device và nhiều account trên một máy (công việc, cá nhân) cần danh bạ riêng cho WhatsApp, sync qua thiết bị và khôi phục được.
 - Lưu danh bạ trên server thì server có thể đọc; phải tìm cách để chỉ chủ account khôi phục được.
 
 ## Thay đổi chính
