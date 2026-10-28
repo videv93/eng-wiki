@@ -19,7 +19,7 @@ fulltext: true
 ## Bối cảnh
 - **PaymentService** của Merpay (mảng thanh toán của Mercari) nằm giữa kiến trúc microservices: dùng các phương thức thanh toán ở service phía dưới (kể cả service bên ngoài như thẻ tín dụng) để cung cấp luồng thanh toán cho service phía trên (Mercari, NFC, QR).
 - **Ví dụ:** trả 1.000 yên = 600 yên điểm (service nội bộ A) + 400 yên thẻ (service ngoài), cộng 1.000 yên cho merchant (service nội bộ B), rồi gửi thông báo. Mỗi bước có thể timeout, và khi đó **không biết bước đó đã chạy hay chưa**. Ví dụ timeout ở bước thẻ: điểm đã bị trừ, nhưng không biết thẻ đã bị trừ chưa. Commit DB cục bộ thất bại ở cuối thì mất luôn ID giao dịch.
-- **XA/2PC** lo ngại về hiệu năng và khả dụng, và không áp dụng được cho service bên ngoài. Họ theo hướng **BASE** (nhất quán cuối cùng, ưu tiên khả dụng), như eBay (2008) và Alipay với TCC.
+- **XA/2PC** lo ngại về hiệu năng và khả dụng, và không áp dụng được cho service bên ngoài. Họ theo hướng **BASE** (eventual consistency, ưu tiên khả dụng), như eBay (2008) và Alipay với TCC.
 
 ## Cách làm của PaymentService (ở tầng ứng dụng, không dùng distributed transaction của DB)
 - **Chia giao dịch thành các pha**, ghi lại pha hiện tại. ID giao dịch nội bộ được **chốt thành một pha riêng trước mọi thao tác**. Độ mịn của pha chọn theo mức dễ retry và rollback; thao tác gọi service khác thường là một pha riêng, kèm journal log.
@@ -34,7 +34,7 @@ fulltext: true
 ## Bài học cho SWE
 - Trong microservices, câu hỏi khó nhất là **"timeout rồi, việc đó đã xảy ra chưa?"**. Câu trả lời là idempotency key, cộng chốt ID trước, cộng đối soát sau ([[giao-dich-phan-tan]]).
 - Saga hay TCC chạy bằng state machine là cách phổ biến thay 2PC; đổi lại code khó đọc và cần đầu tư test, log ([[monolith-va-microservices]]).
-- Nhất quán cuối cùng **phải được kiểm chứng liên tục** bằng đối soát, không chỉ tin vào thiết kế.
+- Eventual consistency **phải được kiểm chứng liên tục** bằng đối soát, không chỉ tin vào thiết kế.
 
 ## Liên quan
 - [[giao-dich-phan-tan]]

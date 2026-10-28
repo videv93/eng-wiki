@@ -18,7 +18,7 @@ fulltext: true
 
 ## Bối cảnh
 Ba cách đưa dữ liệu vào data lake S3 trước đó, đều có vấn đề:
-- **Sqoop job** do team Data Science viết kéo thẳng từ bảng DB: người viết không hiểu ngữ nghĩa bảng, phải đuổi theo thay đổi schema, schema DB không hợp cho ML; job hằng ngày ảnh hưởng DB production nên DBA phải dựng replica chỉ đọc, có DB phải đọc snapshot cũ một ngày.
+- **Sqoop job** do team Data Science viết kéo thẳng từ bảng DB: người viết không hiểu ngữ nghĩa bảng, phải đuổi theo thay đổi schema, schema DB không hợp cho ML; job hằng ngày ảnh hưởng DB production nên DBA phải dựng read replica, có DB phải đọc snapshot cũ một ngày.
 - **Team sản phẩm tự ghi lên S3:** JSON, CSV, text tuỳ team, không ai kiểm schema, backfill không nhất quán; mỗi team tự tạo role, credential, Firehose; không biết chính sách PII và vòng đời dữ liệu.
 
 ## Thay đổi chính

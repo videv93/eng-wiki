@@ -32,7 +32,7 @@ fulltext: true
 
 ## Bài học cho SWE
 - Trước khi dựng hạ tầng search, đo xem dữ liệu có **vừa với client** không: vài chục nghìn tiêu đề nén còn trăm KB ([[ha-tang-tim-kiem]]).
-- Tải lười theo tín hiệu ý định (focus, hover) giữ trang nhẹ cho người không search.
+- Lazy loading theo tín hiệu ý định (focus, hover) giữ trang nhẹ cho người không search.
 - Đẩy xếp hạng vào bước build (sắp sẵn theo độ phổ biến) để phần runtime chỉ còn lọc.
 - So với [[github-2023-docs-search]]: cùng loại site docs, GitHub phải rời index trong bộ nhớ khi nhân 8 ngôn ngữ × 5 phiên bản và cần search toàn văn.
 

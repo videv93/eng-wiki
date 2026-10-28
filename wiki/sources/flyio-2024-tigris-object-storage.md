@@ -26,7 +26,7 @@ fulltext: true
 ## Kiến trúc của Tigris (theo bài)
 - Mỗi region của Fly.io chạy cụm **FoundationDB** dự phòng để theo dõi object (metadata).
 - **NVMe volume** của Fly.io là tầng cache byte thô đầu tiên.
-- Một hệ hàng đợi theo mô hình **QuiCK** của Apple phân phối dữ liệu tới nhiều replica, tới region đang có nhu cầu, và tới object store bên thứ ba như S3.
+- Một hệ queue theo mô hình **QuiCK** của Apple phân phối dữ liệu tới nhiều replica, tới region đang có nhu cầu, và tới object store bên thứ ba như S3.
 - Object dưới khoảng **128 KB** thành toàn cầu ngay, mặc định. Có định tuyến giữa region trong tầng phân phối, bảo đảm nhất quán, purge tức thì, relay region; theo bài, đây là bộ công cụ để dựng CDN chứ không phải một CDN cache.
 - API tương thích S3: `fly storage create` tiêm sẵn biến môi trường cho thư viện AWS; không đổi code.
 
@@ -34,7 +34,7 @@ fulltext: true
 - Compute và mạng là thứ họ hiểu; object storage quan trọng nên để một đội dồn toàn lực làm, và gộp vào một hoá đơn với compute, volume, database.
 
 ## Bài học cho SWE
-- Object storage một region là trung tâm dữ liệu cố định; user toàn cầu đẩy đến hoặc cache phía trước, hoặc storage tự phân phối theo nơi có nhu cầu ([[do-tin-cay-va-multi-region]]).
+- Object storage một region là data center cố định; user toàn cầu đẩy đến hoặc cache phía trước, hoặc storage tự phân phối theo nơi có nhu cầu ([[do-tin-cay-va-multi-region]]).
 - Mẫu tách metadata (kho giao dịch như FoundationDB) khỏi byte (cache cục bộ + object store) lặp lại ở nhiều hệ storage mới ([[tach-compute-va-storage]]; so với [[deno-2023-deno-kv-internals]] cũng dựng trên FoundationDB).
 - Build vs buy ở nhà cung cấp hạ tầng: nhận đối tác cho phần không phải thế mạnh, giữ trải nghiệm thống nhất bằng CLI và hoá đơn chung.
 

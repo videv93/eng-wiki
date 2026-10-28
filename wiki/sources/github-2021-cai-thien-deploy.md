@@ -17,12 +17,12 @@ fulltext: true
 
 ## Bối cảnh
 - Trong một năm, số developer đóng góp vào app GitHub.com **tăng gấp đôi**, và công cụ deploy cũ không còn theo kịp.
-- Deploy bằng **chatops** trong một kênh Slack (`#dotcom-ops`) theo mô hình *branch deploy* (deploy branch rồi mới merge). Một kênh vừa quản lý hàng đợi, vừa theo dõi deploy, vừa làm việc khác cho nhiều người: các bước của một lần deploy bị chen giữa bởi hàng trăm tin nhắn, developer không theo dõi được thay đổi của mình.
+- Deploy bằng **chatops** trong một kênh Slack (`#dotcom-ops`) theo mô hình *branch deploy* (deploy branch rồi mới merge). Một kênh vừa quản lý queue, vừa theo dõi deploy, vừa làm việc khác cho nhiều người: các bước của một lần deploy bị chen giữa bởi hàng trăm tin nhắn, developer không theo dõi được thay đổi của mình.
 - Canary chỉ có một tầng **2% traffic**, nên nhiều lỗi lọt qua tới 100% rồi mới phải mở sự cố và rollback.
 - Mỗi bước phải gõ một lệnh chatops riêng và tự phán đoán, hay gõ sai.
 
 ## Thay đổi chính
-- Mô hình deploy thành **máy trạng thái**: một deploy gồm nhiều *stage*; giữa các stage có *gate* kiểm tra trước khi đi tiếp.
+- Mô hình deploy thành **state machine**: một deploy gồm nhiều *stage*; giữa các stage có *gate* kiểm tra trước khi đi tiếp.
 - Chuỗi tự động: **canary 2% → canary 20% → production 100% → sẵn sàng merge**, mỗi gate là bộ hẹn giờ 5 phút. Có thể tạm dừng để test thêm, rollback/revert nhanh từ giao diện.
 - **Một lệnh chatops** khởi động cả chuỗi; theo dõi trên một UI tổng hợp thay cho việc lần theo kênh Slack.
 - Xây trên hệ thống deploy nội bộ đã có, không viết lại từ đầu.

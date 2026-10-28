@@ -32,7 +32,7 @@ fulltext: true
 - Mục tiêu theo bài: test code đồng thời đơn giản, nhanh và tin cậy mà không bắt code production phải thiết kế quanh clock giả.
 
 ## Bài học cho SWE
-- Flaky do thời gian là vấn đề của môi trường chạy, không chỉ của từng test: một runtime điều khiển được thời gian và biết khi nào mọi thứ đã đứng yên thì loại được cả lớp lỗi.
+- Flaky do thời gian là vấn đề của runtime, không chỉ của từng test: một runtime điều khiển được thời gian và biết khi nào mọi thứ đã đứng yên thì loại được cả lớp lỗi.
 - Ranh giới của mô phỏng phải nói rõ thứ gì nằm ngoài (mutex dùng chung, I/O thật); ở đó vẫn phải thay bằng bản giả.
 
 ## Liên quan

@@ -20,7 +20,7 @@ fulltext: true
 
 ## Bối cảnh
 - Âm thanh thô của một cuộc gọi khoảng 768 kbps; codec hiện đại nén còn 25–30 kbps. Meta dùng Opus (2012) cho mọi cuộc gọi.
-- Một phần đáng kể cuộc gọi chạy trên mạng kém. Khi bộ ước lượng băng thông thấy mạng xấu, bitrate phải giảm; gọi video lại càng ít chỗ cho audio. Mức thấp nhất của Opus là 6 kbps ở chế độ NarrowBand (0–4 kHz), giọng không rõ.
+- Một phần đáng kể cuộc gọi chạy trên mạng kém. Khi bộ ước lượng bandwidth thấy mạng xấu, bitrate phải giảm; gọi video lại càng ít chỗ cho audio. Mức thấp nhất của Opus là 6 kbps ở chế độ NarrowBand (0–4 kHz), giọng không rõ.
 - Codec dựa trên ML (như Encodec của Meta, 2022) cho chất lượng rất tốt ở bitrate thấp nhưng tốn tính toán, chỉ chạy ổn trên máy cao cấp.
 - **Thiết bị yếu:** hơn 20% cuộc gọi chạy trên thiết bị ARMv7, và hàng chục triệu cuộc gọi WhatsApp mỗi ngày trên máy hơn 10 năm tuổi.
 
@@ -35,7 +35,7 @@ fulltext: true
 
 ## Bài học cho SWE
 - Ở quy mô hàng tỉ user, phần đuôi (máy cũ, mạng tệ) là một khối lớn tuyệt đối; giải pháp "tốt nhất" về chất lượng có thể không giúp được họ.
-- Giảm chi phí tính toán và băng thông cùng lúc mở ra chỗ cho cơ chế chống lỗi (FEC).
+- Giảm chi phí tính toán và bandwidth cùng lúc mở ra chỗ cho cơ chế chống lỗi (FEC).
 
 ## Liên quan
 - [[realtime-va-fan-out]]

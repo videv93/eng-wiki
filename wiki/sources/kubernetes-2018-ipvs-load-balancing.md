@@ -24,11 +24,11 @@ fulltext: true
 - Kubernetes đã hỗ trợ 5.000 node từ bản 1.6, nhưng kube-proxy dùng iptables lại là nút cổ chai để thật sự chạy cụm cỡ đó. Ví dụ trong bài: cụm 5.000 node, 2.000 Service NodePort, mỗi Service 10 pod thì mỗi worker có ít nhất **20.000 luật iptables**, kernel rất bận.
 
 ## Thay đổi chính
-- Chế độ **IPVS** (IP Virtual Server, bộ cân bằng tải tầng 4 trong kernel Linux, một phần của LVS) lên GA ở 1.11: bật bằng `--proxy-mode=ipvs`.
-- IPVS được thiết kế riêng cho cân bằng tải và dùng **bảng băm**, nên theo bài gần như không giới hạn quy mô.
+- Chế độ **IPVS** (IP Virtual Server, load balancer tầng 4 trong kernel Linux, một phần của LVS) lên GA ở 1.11: bật bằng `--proxy-mode=ipvs`.
+- IPVS được thiết kế riêng cho load balancing và dùng **bảng băm**, nên theo bài gần như không giới hạn quy mô.
 - Có nhiều thuật toán chọn backend: round-robin (mặc định), least connection, hash theo đích/nguồn, shortest expected delay, never queue.
 - Cách dựng: một interface giả (`kube-ipvs0`) trên mỗi node, gắn mọi IP của Service vào đó, mỗi IP của Service là một virtual server của IPVS; mỗi endpoint (IP + port của pod) là một real server. Dùng chế độ NAT vì chỉ NAT hỗ trợ đổi port.
-- IPVS chỉ cân bằng tải; các việc khác (lọc gói, SNAT, masquerade, NodePort, LoadBalancer) vẫn dựa vào iptables, kết hợp **ipset** để giữ số luật nhỏ.
+- IPVS chỉ load balancing; các việc khác (lọc gói, SNAT, masquerade, NodePort, LoadBalancer) vẫn dựa vào iptables, kết hợp **ipset** để giữ số luật nhỏ.
 - Có tham số chu kỳ đồng bộ luật tối thiểu/tối đa, và danh sách CIDR không được đụng tới khi dọn luật (để không xoá luật IPVS do người dùng tự đặt).
 
 ## Vì sao

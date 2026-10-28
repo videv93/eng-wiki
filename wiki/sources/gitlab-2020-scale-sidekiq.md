@@ -8,7 +8,7 @@ difficulty: "Trung bình"
 assessed_by: wiki
 roadmap: "3. Hệ phân tán & độ tin cậy"
 url: "https://about.gitlab.com/blog/2020/06/24/scaling-our-use-of-sidekiq/"
-tags: "Sidekiq, Redis, BRPOP, queue, worker thread, Sidekiq role, queue selector, urgency, SLA hàng đợi, cpu-bound/memory-bound"
+tags: "Sidekiq, Redis, BRPOP, queue, worker thread, Sidekiq role, queue selector, urgency, SLA queue, cpu-bound/memory-bound"
 concepts: ["event-driven-va-message-queue", "load-shedding-va-backpressure"]
 fulltext: true
 ---
@@ -18,7 +18,7 @@ fulltext: true
 
 ## Bối cảnh
 - GitLab (Rails) xử lý việc nền bằng **Sidekiq** trên Redis. Lịch sử: 2013 mỗi worker class một queue, không ai quản; 2016 gom theo tính năng; 2017 lại mỗi worker class một queue, gom thành nhóm `realtime`, `asap`, `besteffort` để giám sát và giới hạn từng queue. Tác giả Sidekiq khuyên không quá vài queue (M process poll N queue = O(M×N) thao tác/giây lên Redis); GitLab chấp nhận đánh đổi này gần hai năm.
-- Giữa 2019 có nhiều sự cố lớn quanh hàng đợi nền: gọi Gitaly n+1 làm queue phình; một user tạo rất nhiều note trên một commit làm chậm queue gửi thông báo; job xử lý pipeline dồn, node pipeline hết CPU, pool pgbouncer của Sidekiq bão hoà.
+- Giữa 2019 có nhiều sự cố lớn quanh queue nền: gọi Gitaly n+1 làm queue phình; một user tạo rất nhiều note trên một commit làm chậm queue gửi thông báo; job xử lý pipeline dồn, node pipeline hết CPU, pool pgbouncer của Sidekiq bão hoà.
 
 ## Thay đổi chính
 - Trạng thái cũ: quan hệ nhiều-nhiều giữa job và role (một job chạy trên tới ba loại node); **worker thread dành riêng cho từng queue** (một phần tám fleet `realtime` cho `new_note`: dồn job thì phần lớn fleet ngồi chơi, thêm node chỉ thêm một phần tám năng lực); job gấp và job chậm (tới 10 phút) chung một queue.
@@ -33,7 +33,7 @@ fulltext: true
 
 ## Bài học cho SWE
 - Dành thread cố định cho từng queue làm fleet không co giãn được khi một loại job bùng nổ.
-- Đừng trộn job gấp với job chậm trong cùng hàng đợi ("làn 10 món" phải được giữ).
+- Đừng trộn job gấp với job chậm trong cùng queue ("làn 10 món" phải được giữ).
 - Đẩy thông tin về workload vào khai báo của chính job để định tuyến tự động khỏi lỗi thời.
 - Nhiều queue × nhiều client có chi phí ẩn trên broker (ở đây là `BRPOP` của Redis).
 

@@ -33,7 +33,7 @@ fulltext: true
 ## Bài học cho SWE
 - Cách ánh xạ key → máy quyết định chi phí của mỗi lần đổi kích thước pool.
 - Consistent hashing cân tải theo key, không theo lượt đọc; key nóng vẫn cần xử lý riêng.
-- Nhân bản key nóng là đổi không gian lấy thông lượng, kèm rủi ro đọc lệch giữa các bản.
+- Nhân bản key nóng là đổi không gian lấy throughput, kèm rủi ro đọc lệch giữa các bản.
 
 ## Liên quan
 - [[cache-va-invalidation]] · [[hot-partition-va-thundering-herd]]

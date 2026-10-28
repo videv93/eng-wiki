@@ -22,8 +22,8 @@ fulltext: true
 
 ## Nguyên nhân
 - **Kiến trúc:** cache thông tin user trong **Redis Cluster** để không phải hỏi DB mỗi request; server Python chạy asyncio dùng thư viện **redis-py** với một **pool kết nối dùng chung**.
-- **Bug trong redis-py (bản asyncio cho Redis Cluster):** mỗi kết nối hoạt động như hai hàng đợi, request vào và response ra. Nếu request bị **huỷ** sau khi đã đẩy vào nhưng trước khi lấy response ra, kết nối bị "bẩn": request **không liên quan** tiếp theo dùng lại kết nối đó sẽ nhận nhầm dữ liệu còn sót lại.
-  - Phần lớn trường hợp chỉ là lỗi server, user thử lại.
+- **Bug trong redis-py (bản asyncio cho Redis Cluster):** mỗi kết nối hoạt động như hai queue, request vào và response ra. Nếu request bị **huỷ** sau khi đã đẩy vào nhưng trước khi lấy response ra, kết nối bị "bẩn": request **không liên quan** tiếp theo dùng lại kết nối đó sẽ nhận nhầm dữ liệu còn sót lại.
+  - Phần lớn trường hợp chỉ là lỗi server, user retry.
   - Nhưng đôi khi dữ liệu nhầm **đúng kiểu dữ liệu mong đợi**, nên cache trả về trông hợp lệ mà lại thuộc về user khác.
 - **Kích hoạt:** lúc 1 giờ sáng ngày 20/3, một thay đổi ở server vô tình làm **tăng vọt số request Redis bị huỷ**, nên xác suất nhận nhầm tăng lên.
 

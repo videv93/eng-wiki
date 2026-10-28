@@ -32,7 +32,7 @@ fulltext: true
 ## Bài học cho SWE
 - Lỗi cache nguy hiểm nhất không phải dữ liệu cũ mà là **dữ liệu của người khác**. Cache key thiếu danh tính user là rò rỉ dữ liệu ([[cache-va-invalidation]]).
 - Đừng dựa vào hạ tầng phía trước "mặc định không cache". Response cá nhân hoá nên tự ghi `Cache-Control: private/no-store`.
-- Thay đổi cấu hình ở tầng edge có bán kính ảnh hưởng toàn cầu, nên cần rollout từ từ như code ([[deploy-va-release-an-toan]]).
+- Thay đổi cấu hình ở tầng edge có blast radius toàn cầu, nên cần rollout từ từ như code ([[deploy-va-release-an-toan]]).
 - 32 phút từ deploy tới phát hiện: chưa có tín hiệu tự động cho "response bị cache sai" ([[su-co-va-postmortem]]).
 
 ## Liên quan

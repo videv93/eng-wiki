@@ -21,7 +21,7 @@ fulltext: true
 ## Bối cảnh
 - Site public (Stack Overflow và mạng Stack Exchange) chạy trên máy chủ vật lý từ đầu: một máy → thêm máy SQL → data center (2010) → thêm CDN. Theo bài, các tối ưu hiệu năng đã cản trở cách làm hiện đại như service độc lập và autonomy của team ([[stackoverflow-2021-best-practices-cham]]).
 - **Hạn chót cứng: 31/7/2025**, khi hợp đồng data center hết và không gia hạn được vì cơ sở đó đóng cửa.
-- Theo tác giả, phần lớn site public "vẫn được thiết kế quanh việc có một data center": giả định về độ trễ, tên server, hiệu năng. Câu hỏi lớn nhất là "liệu nó có chạy được không".
+- Theo tác giả, phần lớn site public "vẫn được thiết kế quanh việc có một data center": giả định về latency, tên server, hiệu năng. Câu hỏi lớn nhất là "liệu nó có chạy được không".
 
 ## Thay đổi chính
 - **Bài học rút từ lần chuyển Teams (mất ba lần thử trong ba năm):**
@@ -44,7 +44,7 @@ fulltext: true
 Theo bài: với hạ tầng phức tạp, PII/GDPR và app gắn chặt vào data center, **"launch mới là 80%"** chứ không phải viết code. Ở data center, môi trường test và production khác nhau nên kết quả test không đáng tin và hay gây sự cố; trên cloud, API và IaC cho phép dựng môi trường giống hệt.
 
 ## Bài học cho SWE
-- App được tối ưu cho một môi trường cụ thể (độ trễ LAN dưới 1 ms, tên server cố định) mang theo giả định ngầm; load test trên môi trường đích là việc đầu tiên khi chuyển.
+- App được tối ưu cho một môi trường cụ thể (latency LAN dưới 1 ms, tên server cố định) mang theo giả định ngầm; load test trên môi trường đích là việc đầu tiên khi chuyển.
 - Chọn managed service ở chỗ nó đủ tốt (Redis), tự chạy ở chỗ nó không đáp ứng (SQL Server, Elastic). Giới hạn của managed service có thể buộc sửa app (database Redis → tiền tố key).
 - Chi phí license có thể chi phối cấu hình máy (tắt nhân CPU).
 - Hạn chót cứng từ bên ngoài, đội chuyên trách và các bước nhỏ là những điều họ rút ra từ lần migration trước.

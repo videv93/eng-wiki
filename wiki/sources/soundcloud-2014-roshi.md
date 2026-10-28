@@ -24,7 +24,7 @@ fulltext: true
 - Đổi mô hình sang **fan-in on read**: mỗi hành động chỉ là **một lần append vào outbox** của người làm; khi xem stream thì đọc các event mới nhất từ outbox của mọi người mình follow rồi merge. Ghi nhanh, lưu ít, stream luôn phản ánh graph hiện tại.
 - Cái khó dồn sang đọc: follow hàng nghìn người là hàng nghìn lần đọc song song, sắp xếp, merge, cắt trong deadline của một request. Theo SoundCloud, họ không biết ai ở quy mô tương tự dựng timeline bằng fan-in on read.
 - Dữ liệu toàn bộ chỉ dự kiến **cỡ trăm GB**, nên đặt **hết trong bộ nhớ** trên máy thường.
-- Dùng **CRDT** (thao tác kết hợp, giao hoán, idempotent) để có nhất quán cuối khi lỗi mà không phải tự lo điều phối phức tạp: một kiểu set gần **LWW-element-set** có dọn rác nội tuyến, lưu trạng thái trong **Redis ZSET**, tầng vận hành không trạng thái phía trên tự sửa khi đọc và ghi.
+- Dùng **CRDT** (thao tác kết hợp, giao hoán, idempotent) để có eventual consistency khi lỗi mà không phải tự lo điều phối phức tạp: một kiểu set gần **LWW-element-set** có dọn rác nội tuyến, lưu trạng thái trong **Redis ZSET**, tầng vận hành không trạng thái phía trên tự sửa khi đọc và ghi.
 - **Roshi**: khoảng 5.000 dòng Go (2.300 dòng test), khoảng 6 tháng-người, mã nguồn mở; lúc viết bài đang rollout.
 
 ## Vì sao (theo SoundCloud)
@@ -32,7 +32,7 @@ Câu hỏi hiển nhiên là "sao không dùng Cassandra hay hệ có sẵn?". T
 
 ## Bài học cho SWE
 - Fan-out on write và fan-in on read là hai đầu của cùng một đánh đổi đọc/ghi; khi chi phí ghi và lưu trữ chặn sản phẩm thì đáng xét lật mô hình ([[realtime-va-fan-out]]).
-- Ràng buộc thao tác thành idempotent, giao hoán thì nhất quán cuối gần như "miễn phí"; đổi lại phải thiết kế mô hình dữ liệu cho vừa CRDT.
+- Ràng buộc thao tác thành idempotent, giao hoán thì eventual consistency gần như "miễn phí"; đổi lại phải thiết kế mô hình dữ liệu cho vừa CRDT.
 - Bài toán nhỏ (vừa RAM) và hẹp có thể biện minh cho một kho tự viết thay vì database tổng quát ([[chon-database-theo-workload]]).
 
 ## Liên quan

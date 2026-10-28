@@ -17,7 +17,7 @@ fulltext: true
 **[[twilio]] · 2017 · 3. Quy mô lớn · Độ khó: Trung bình** — [bài gốc](https://www.twilio.com/blog/2017/11/chaos-engineering-ratequeue-ha.html)
 
 ## Bối cảnh
-- Tin nhắn gửi đi của Twilio có thể bị giới hạn tốc độ (quy định nhà mạng, hợp đồng, năng lực), nên mỗi sender ID có một **queue tạm** và được dequeue theo tốc độ cho phép.
+- Tin nhắn gửi đi của Twilio có thể bị rate limiting (quy định nhà mạng, hợp đồng, năng lực), nên mỗi sender ID có một **queue tạm** và được dequeue theo tốc độ cho phép.
 - **Ratequeue** là hệ queue + rate limit tự viết, lưu trên **Redis**, **shard ngang** (mỗi instance Ratequeue có Redis cục bộ riêng, nên một shard hỏng không ảnh hưởng shard khác); mỗi shard có primary + replica.
 - **Vấn đề:** primary hỏng thì tin nhắn trong shard đó đứng yên tới khi người trực thức dậy, vào VPN, đọc runbook, tìm replica cùng shard, promote, đưa vào load balancer, dựng replica mới. Mất **20 phút trở lên** và dễ sai.
 

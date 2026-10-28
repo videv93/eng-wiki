@@ -32,7 +32,7 @@ Sáu bug, mỗi cái nấp sau cái trước:
 - **Sửa ở từng tầng:** glibc, socket library, Async (timeout bao DNS), Kafka client (huỷ lần thử hết hạn, cache lookup đang chạy), khôi phục giới hạn FD cho mọi job bị ảnh hưởng.
 
 ## Vì sao
-- Mất ba lần điều tra vì mỗi lần đều "vào đồ thị từ một lá": crash chỉ nói "có áp lực FD", rò rỉ chỉ nói "có đợt cầu tăng vọt"; tới lần ba mới thấy cơn bão retry ở gốc. Phần nguồn gốc của đợt UDP tác giả ghi là giải thích có khả năng cao nhất, chưa kiểm chứng trực tiếp.
+- Mất ba lần điều tra vì mỗi lần đều "vào đồ thị từ một lá": crash chỉ nói "có áp lực FD", rò rỉ chỉ nói "có đợt cầu tăng vọt"; tới lần ba mới thấy retry storm ở gốc. Phần nguồn gốc của đợt UDP tác giả ghi là giải thích có khả năng cao nhất, chưa kiểm chứng trực tiếp.
 - Hệ có dự phòng nên mỗi sự cố đều sống sót được, cho phép điều tra không vội.
 
 ## Bài học cho SWE

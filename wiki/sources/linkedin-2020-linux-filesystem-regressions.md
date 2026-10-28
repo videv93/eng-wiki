@@ -21,7 +21,7 @@ fulltext: true
 
 ## Thay đổi chính
 - **Sự cố:** gần xong thì dừng vì p99 của một ứng dụng phục vụ tăng mạnh mỗi khi một ứng dụng khác deploy trên cùng máy; chỉ xảy ra trên image mới. Rollback hàng chục nghìn server cũng là rủi ro.
-- **Chẩn đoán:** không tài nguyên chung nào cạn (load, CPU hệ thống, page cache, hàng đợi đĩa) và perf không chỉ ra gì; máy không bận, chỉ chậm theo đồng hồ. Dựng test tái hiện (tải song song nhiều artifact lớn; benchmark fio) cho thấy lỗi ở cả kernel 4.19 và 5.4 và **chỉ trên máy có đĩa gốc HDD (RAID1 phần mềm)**, máy SSD không bị.
+- **Chẩn đoán:** không tài nguyên chung nào cạn (load, CPU hệ thống, page cache, queue đĩa) và perf không chỉ ra gì; máy không bận, chỉ chậm theo đồng hồ. Dựng test tái hiện (tải song song nhiều artifact lớn; benchmark fio) cho thấy lỗi ở cả kernel 4.19 và 5.4 và **chỉ trên máy có đĩa gốc HDD (RAID1 phần mềm)**, máy SSD không bị.
 - Thử patch upstream cho blk-mq thì đỡ một phần; đổi I/O scheduler không ảnh hưởng. Nghi ext4 (đã biết hồi quy direct I/O từ 4.9), thử **XFS thì hết lỗi**.
 - **Bisect kernel** trên một máy vật lý rút khỏi rotation: trên 4.19 revert hai commit ext4 từ chu kỳ 4.6; trên 5.4 cherry-pick một commit ext4 của 5.6.
 - **Cấu hình của vendor cũng gây hồi quy:** scsi-mq bị tắt trong config kernel của vendor; scheduler multi-queue bị build thành module nên không có lúc đĩa HDD đăng ký, kernel rơi về `noop`.

@@ -29,10 +29,10 @@ fulltext: true
 - Dựa vào hệ đã chịu tải lớn hơn nhiều giảm cả công xây lẫn công bảo trì.
 
 ## Bài học cho SWE
-- Cron lớn lên thành hệ phân tán: tách lập lịch (nhẹ, một leader) khỏi thực thi (nặng, đẩy vào hàng đợi).
+- Cron lớn lên thành hệ phân tán: tách lập lịch (nhẹ, một leader) khỏi thực thi (nặng, đẩy vào queue).
 - Khoá chống chạy chồng nên là trạng thái trong DB, vừa khoá vừa để quan sát.
 
 ## Liên quan
 - [[tu-dong-hoa-van-hanh]] · [[event-driven-va-message-queue]]
-- Hàng đợi bên dưới: [[slack-2017-scale-job-queue]]
+- Queue bên dưới: [[slack-2017-scale-job-queue]]
 - Cron phân tán ở công ty khác: [[quora-2013-distributed-cron]] · [[airbnb-2019-dynein-delayed-job-queue]]

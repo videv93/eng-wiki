@@ -35,7 +35,7 @@ Board của Next-Gen Jira Software **poll mỗi phút** để lấy dữ liệu 
   - xử lý từng event một, event đến trong lúc đó thì bỏ.
 
 ## Vì sao (theo Atlassian)
-Cộng tác cần độ trễ vài giây chứ không phải vài phút. Event-driven tách producer và consumer, nên chỉ cần ghép các khối nền tảng đã có (StreamHub, FPS, Permissions) với một service rất mỏng, và không ảnh hưởng team nào khác.
+Cộng tác cần latency vài giây chứ không phải vài phút. Event-driven tách producer và consumer, nên chỉ cần ghép các khối nền tảng đã có (StreamHub, FPS, Permissions) với một service rất mỏng, và không ảnh hưởng team nào khác.
 
 ## Bài học cho SWE
 - Chuyển từ polling sang push thường rẻ nếu backend **đã phát event**; việc chính là định tuyến event tới đúng client.

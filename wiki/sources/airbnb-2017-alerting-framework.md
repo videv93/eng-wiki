@@ -26,7 +26,7 @@ fulltext: true
 - Đưa cấu hình alert ra khỏi UI vào **một repo cấu hình**, đồng bộ qua API của Datadog bằng công cụ **Interferon** (gem Ruby, open source).
 - **Ruby DSL + host source:** alert viết bằng DSL; Interferon đọc thông tin host từ các nguồn cắm thêm (ví dụ AWS API, hoặc Optica của Airbnb) gồm role Chef và **metadata sở hữu** (`owners`, `owner_groups`). Một alert chung (ví dụ bộ nhớ) sinh thành nhiều alert, mỗi role một bản, **định tuyến tới chủ của host đó**. Trường `applies` lọc host (bỏ host test); nhóm người khai báo bằng YAML rồi mở rộng thành danh sách người được tag.
 - **Quy trình như code:** repo bắt buộc peer review (để alert có message rõ và ngưỡng hợp lý); pre-commit có trình kiểm cú pháp query Datadog; mỗi commit tạo artifact, deploy thì Interferon tải định nghĩa hiện có từ Datadog, so với bản sinh ra và **chỉ sửa phần khác**. Chạy lại **mỗi giờ** để theo kịp host/role mới. Có **dry-run** hiện delta giữa nhánh và Datadog; team được khuyến khích chạy dry-run trước khi deploy.
-- Team thêm host source riêng (ví dụ tên các hàng đợi Resque, ai sở hữu, ngưỡng đầy) trong repo của mình mà không cần sửa upstream.
+- Team thêm host source riêng (ví dụ tên các queue Resque, ai sở hữu, ngưỡng đầy) trong repo của mình mà không cần sửa upstream.
 
 ## Vì sao
 - Khi mỗi team tự trực service của mình, alert phải đi theo quyền sở hữu, và quyền sở hữu phải lấy từ dữ liệu hạ tầng chứ không nhập tay ([[xu-ly-su-co-va-on-call]]).

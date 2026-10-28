@@ -37,7 +37,7 @@ Trong vài tháng trước 5/2022, Stack Overflow liên tục bị DDoS theo hai
 Theo bài: DDoS đi kèm với thành công trên Internet. Bị tấn công liên tục cho thấy rõ thao tác nào lặp lại để tự động hoá, và chỗ nào monitoring còn thiếu (tấn công tầng ứng dụng có dấu hiệu sớm mà trước đó không có alert).
 
 ## Bài học cho SWE
-- Endpoint đắt mà ai cũng gọi được là bề mặt tấn công; giới hạn kích thước trang và độ sâu phân trang là phòng thủ chứ không chỉ là UX.
+- Endpoint đắt mà ai cũng gọi được là attack surface; giới hạn kích thước trang và độ sâu phân trang là phòng thủ chứ không chỉ là UX.
 - Rate limit theo IP không đủ trước botnet phân tán; cần lọc theo dấu hiệu của request, và chặn càng xa app (CDN) càng tốt.
 - Sau sự cố: tự động hoá thao tác lặp lại, viết runbook cho phần chưa tự động được, và đưa việc **thông báo cho user** vào runbook.
 - Log HTTP dễ truy vấn (ở Stack Overflow là log HAProxy trong SQL, xem [[stackoverflow-2018-monitoring]]) là thứ giúp tìm ra mẫu tấn công.

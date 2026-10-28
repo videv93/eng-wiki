@@ -20,7 +20,7 @@ fulltext: true
 
 ## Bối cảnh
 - Postgres là database mặc định của GoCardless, đứng sau monolith API chính (Rails). Schema đổi qua migration của Rails.
-- Phần lớn DDL lấy khoá **`ACCESS EXCLUSIVE`** (chặn cả đọc lẫn ghi). Bẫy lớn hơn là **hàng đợi khoá**: nếu một batch job dài đang giữ `ROW EXCLUSIVE`, lệnh DDL phải chờ, và **mọi query đến sau xếp sau nó**. Khoá thật chỉ giữ một phần giây, nhưng bảng không dùng được suốt thời gian chờ. Mặc định Postgres không bao giờ timeout query, nên thêm một cột cũng có thể làm sập app.
+- Phần lớn DDL lấy khoá **`ACCESS EXCLUSIVE`** (chặn cả đọc lẫn ghi). Bẫy lớn hơn là **queue khoá**: nếu một batch job dài đang giữ `ROW EXCLUSIVE`, lệnh DDL phải chờ, và **mọi query đến sau xếp sau nó**. Khoá thật chỉ giữ một phần giây, nhưng bảng không dùng được suốt thời gian chờ. Mặc định Postgres không bao giờ timeout query, nên thêm một cột cũng có thể làm sập app.
 - Migration trông vô hại của Rails như `add_reference :payments, :customer, foreign_key: true` sinh ra một transaction thêm cột **và** thêm foreign key: khoá `ACCESS EXCLUSIVE` trên **cả hai** bảng, giữ suốt lúc kiểm constraint (chậm trên bảng lớn). Database càng lớn thì càng bị cắn nhiều hơn.
 - Theo GoCardless, đó là rò rỉ trừu tượng: muốn tránh thì phải có hiểu biết sâu về concurrency của Postgres, thường chỉ có được sau một lần sự cố.
 

@@ -26,7 +26,7 @@ fulltext: true
 - **Emoji picker Android viết lại native:** bản React Native hiện khung trắng khi cuộn nhanh trên máy yếu, có khi hết bộ nhớ. Theo Discord, tối ưu từng phần không đủ nên chấp nhận Android native, iOS vẫn React Native; sẽ xem lại khi lên New Architecture của React Native.
 - Media proxy hỗ trợ WebP động (2024): đổi emoji động từ GIF sang WebP, máy yếu hiện được 60 fps.
 - **Danh sách:** năm 2023 chuyển ChannelList sang FlashList của Shopify (không cần biết trước kích thước phần tử), nhưng nó hay trắng khung trên Android yếu nên quay lại FastList tự viết. Viết thêm FastestList dùng RecyclerView native và "view portaling": phía native dời view JS đã render khi vào viewport, nên biết lúc không còn view để vẽ placeholder thay vì trắng khung chờ JS. Dùng cho GIF/sticker picker, danh sách DM, danh sách thành viên.
-- iOS media picker: dùng chế độ giao ảnh "opportunistic" (thumbnail chất lượng thấp trước) và đổi kích thước preview 370×370 → 256×256, cỡ trúng cache của PhotoKit: bỏ được 4,5 giây sinh preview.
+- iOS media picker: dùng chế độ giao ảnh "opportunistic" (thumbnail chất lượng thấp trước) và đổi kích thước preview 370×370 → 256×256, cỡ cache hit của PhotoKit: bỏ được 4,5 giây sinh preview.
 
 ## Vì sao
 - Theo Discord, React Native giúp ra tính năng nhanh trên nhiều nền tảng nhưng ít biên an toàn về hiệu năng; người dùng nặng nhất là nơi lộ vấn đề trước.
@@ -35,7 +35,7 @@ fulltext: true
 ## Bài học cho SWE
 - Tối ưu theo người dùng ở đuôi phân phối (nhiều server, nhiều emoji, máy rẻ) chứ không theo trung bình.
 - Thư viện ngoài tiện lúc làm mới có thể kém ở thiết bị yếu nhất; được phép quay lại cái tự viết, và cũng được phép chấp nhận hai codebase cho một màn hình khi số liệu đáng.
-- Chỉ cần đổi một tham số (kích thước ảnh preview) để trúng cache của hệ bên dưới có khi lợi hơn mọi tối ưu khác.
+- Chỉ cần đổi một tham số (kích thước ảnh preview) để cache hit của hệ bên dưới có khi lợi hơn mọi tối ưu khác.
 
 ## Liên quan
 - [[kien-truc-frontend]]

@@ -28,7 +28,7 @@ fulltext: true
 - Nếu app vào nền hoặc người dùng chụp panorama mới, ghi dữ liệu xuống đĩa trong vài giây rồi **ghép tiếp sau**; các bộ dữ liệu lưu lại cũng dùng để tái hiện lỗi và tinh chỉnh thuật toán.
 
 ## Vì sao
-- Gửi dữ liệu thô lên cloud tốn băng thông người dùng, chậm phản hồi và tăng chi phí theo số tour; điện thoại đời mới đủ mạnh để làm tại chỗ ([[chi-phi-ha-tang]], [[kien-truc-frontend]]).
+- Gửi dữ liệu thô lên cloud tốn bandwidth người dùng, chậm phản hồi và tăng chi phí theo số tour; điện thoại đời mới đủ mạnh để làm tại chỗ ([[chi-phi-ha-tang]], [[kien-truc-frontend]]).
 
 ## Bài học cho SWE
 - Dời compute về client đổi bài toán chi phí server thành bài toán ngân sách bộ nhớ và pin trên thiết bị.

@@ -2,7 +2,7 @@
 type: "source"
 company: "Uber"
 year: 2025
-year_note: "Trang không hiện ngày khi không chạy JS; bản Wayback sớm nhất 2025-06-30, nên ghi 2025. Chiến lược mới triển khai năm 2024 (theo bài). Bài ngoài sheet, lấy để trả lời câu hỏi mở về hàng đợi merge."
+year_note: "Trang không hiện ngày khi không chạy JS; bản Wayback sớm nhất 2025-06-30, nên ghi 2025. Chiến lược mới triển khai năm 2024 (theo bài). Bài ngoài sheet, lấy để trả lời câu hỏi mở về merge queue."
 stage: "3. Quy mô lớn"
 difficulty: "Khó"
 assessed_by: wiki
@@ -39,11 +39,11 @@ fulltext: true
 - Team lớn hơn và **trợ lý code AI** làm tốc độ commit tăng, đỉnh vào giờ làm việc ở Mỹ; dù giữ được thời gian build, thay đổi xung đột mới sẽ tới trước khi SubmitQueue xử lý xong thay đổi trước. Họ hẹn bài tiếp.
 
 ## Bài học cho SWE
-- Hàng đợi merge giữ main xanh có hai chi phí đối nghịch: build suy đoán (tài nguyên) và thời gian chờ; cần đo cả hai.
+- Merge queue giữ main xanh có hai chi phí đối nghịch: build suy đoán (tài nguyên) và thời gian chờ; cần đo cả hai.
 - Thứ tự giữa hai thay đổi chỉ quan trọng khi kết quả khác nhau; kiểm được tính giao hoán thì thay đổi nhỏ không phải chờ thay đổi lớn.
 - Huỷ build đang chạy để đuổi theo dự đoán mới có thể tốn hơn lợi ích.
 
 ## Liên quan
-- [[uber-2022-giam-nua-ci-go-monorepo]] (CI của Go monorepo) · [[github-2024-merge-queue]] (gom nhóm PR, loại PR xung đột) · [[rust-2020-ci-sang-github-actions]] (hàng đợi tuần tự)
+- [[uber-2022-giam-nua-ci-go-monorepo]] (CI của Go monorepo) · [[github-2024-merge-queue]] (gom nhóm PR, loại PR xung đột) · [[rust-2020-ci-sang-github-actions]] (queue tuần tự)
 - [[meta-2018-predictive-test-selection]] (cũng dùng ML để quyết định chạy build/test nào)
 - [[ci-va-build-quy-mo-lon]]

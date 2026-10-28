@@ -34,7 +34,7 @@ fulltext: true
 - Cảnh báo: một developer mở `BEGIN; SELECT ...` trên console production rồi đi pha trà cũng có thể gây downtime khi có người deploy schema.
 
 ## Bài học cho SWE
-- **Thứ gây sự cố là việc xếp hàng chờ khoá, không phải bản thân câu lệnh.** Hàng đợi khoá biến một lệnh nhanh thành downtime.
+- **Thứ gây sự cố là việc xếp hàng chờ khoá, không phải bản thân câu lệnh.** Queue khoá biến một lệnh nhanh thành downtime.
 - "Bảng rỗng nên an toàn" là giả định sai khi ràng buộc chạm tới một bảng nóng khác.
 - Schema migration là một dạng deploy, cũng cần giới hạn thiệt hại (`lock_timeout`). Xem [[deploy-va-release-an-toan]].
 - Bổ sung cho bài sự cố của chính GoCardless ([[gocardless-2017-incident-postgres]]).

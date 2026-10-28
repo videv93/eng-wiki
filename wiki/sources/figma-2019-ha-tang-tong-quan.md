@@ -33,7 +33,7 @@ Theo Figma: tốc độ và ổn định là ưu tiên số một, vì người 
 - **KISS đi xa hơn người ta nghĩ**: một DB trên máy lớn nhất vẫn đủ cho Figma tới 2019–2020. Xem [[scale-doc-truoc]].
 - Đối chiếu với diễn biến thực tế: năm 2019 Figma nói cần DB scale ngang, nhưng bước tiếp theo họ làm (2020–2022) là **tách dọc** để mua thời gian, và tới 2023 mới shard ngang ([[figma-2023-db-growing-pains]], [[figma-2024-horizontal-sharding]]). Kế hoạch dài hạn thường đi qua những bước trung gian rẻ hơn.
 - Giả định "nạp hết lúc khởi động" là nợ thiết kế lộ ra khi khách hàng lớn lên. Sửa nó cần cả product, không chỉ infra.
-- Gán một tài liệu cho một instance làm realtime đơn giản (một chỗ giữ trạng thái), nhưng làm đa vùng khó hơn.
+- Gán một tài liệu cho một instance làm realtime đơn giản (một chỗ giữ trạng thái), nhưng làm multi-region khó hơn.
 
 ## Liên quan
 - [[scale-doc-truoc]]

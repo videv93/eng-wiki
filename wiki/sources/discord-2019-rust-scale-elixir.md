@@ -17,7 +17,7 @@ fulltext: true
 **[[discord]] · 2019 · 3. Quy mô lớn · Độ khó: Trung bình** — [bài gốc](https://discord.com/blog/using-rust-to-scale-elixir-for-11-million-concurrent-users)
 
 ## Bối cảnh
-- Discord đổi cách cập nhật Member List: chỉ gửi thay đổi của phần danh sách đang hiển thị thay vì mọi thành viên, đỡ băng thông và pin cho client.
+- Discord đổi cách cập nhật Member List: chỉ gửi thay đổi của phần danh sách đang hiển thị thay vì mọi thành viên, đỡ bandwidth và pin cho client.
 - Phía server (Elixir) cần một sorted set giữ hàng trăm nghìn phần tử, chịu rất nhiều thay đổi và trả về vị trí (index) chỗ thêm/bớt.
 - Dữ liệu trong Elixir là bất biến: thêm một người vào guild 100.000 thành viên nghĩa là dựng danh sách mới 100.001 phần tử.
 

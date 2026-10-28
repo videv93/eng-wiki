@@ -25,13 +25,13 @@ fulltext: true
   2. Không được thì bắt lỗi, **quay về Marshal**, và gửi lớp của object hỏng vào log và StatsD.
   3. Khi đọc, phân biệt bằng tiền tố: `0408` là Marshal, còn lại là MessagePack.
   Log của bước 2 vừa cho biết cần extension type nào, vừa lộ những thứ lẽ ra không bao giờ nên vào cache.
-- **Bản mã hoá riêng cho ActiveRecord**, gồm cả association và tham chiếu vòng; khi đọc mà tên class hay association không còn, ném lỗi rõ ràng và coi như trượt cache. Hệ quả: trong lúc deploy đổi tên class, các key liên quan bị vô hiệu và phải nạp lại, chấp nhận được vì sau deploy cache chạy lại bình thường.
+- **Bản mã hoá riêng cho ActiveRecord**, gồm cả association và tham chiếu vòng; khi đọc mà tên class hay association không còn, ném lỗi rõ ràng và coi như cache miss. Hệ quả: trong lúc deploy đổi tên class, các key liên quan bị vô hiệu và phải nạp lại, chấp nhận được vì sau deploy cache chạy lại bình thường.
 - Gặp bug của `msgpack-ruby` (extension type không áp cho lớp con của Hash như `HashWithIndifferentAccess`), gửi PR sửa (bản 1.4.3).
-- **95% payload** mã hoá được ngay; 5% cuối là đuôi dài. Thêm type cho `TimeWithZone`, `Set`, rồi một type bắt mọi object có `as_pack`/`from_pack`, và module cho Struct/T::Struct. Khi log xác nhận không còn payload Marshal, bỏ hẳn Marshal.
+- **95% payload** mã hoá được ngay; 5% cuối là long tail. Thêm type cho `TimeWithZone`, `Set`, rồi một type bắt mọi object có `as_pack`/`from_pack`, và module cho Struct/T::Struct. Khi log xác nhận không còn payload Marshal, bỏ hẳn Marshal.
 - Kết quả: cache **an toàn mặc định**; tỉ lệ đầy của memcached giảm rõ (MessagePack gọn hơn). Mở mã nguồn thành thư viện Paquito.
 
 ## Vì sao
-- Định dạng có tiền tố phiên bản và danh sách kiểu tường minh biến lỗi tương thích từ "sập" thành "trượt cache" ([[cache-va-invalidation]]).
+- Định dạng có tiền tố phiên bản và danh sách kiểu tường minh biến lỗi tương thích từ "sập" thành "cache miss" ([[cache-va-invalidation]]).
 - Ghi định dạng mới, đọc được cả hai, quay về định dạng cũ khi chưa hỗ trợ, đo phần còn lại tới 0 rồi mới bỏ: mẫu migrate không downtime cho dữ liệu đang được dùng ([[migration-khong-downtime]]).
 
 ## Bài học cho SWE

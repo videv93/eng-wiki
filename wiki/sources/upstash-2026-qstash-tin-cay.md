@@ -28,16 +28,16 @@ fulltext: true
    - Một goroutine theo dõi heap; vượt ngưỡng (theo memory limit của máy, chừa phần cho socket buffer, file cache, runtime) thì bật **trạng thái nguy cấp**. Các đường fetch nặng (worker tìm task, poller đọc queue từ Redis, pipeline xuất log của khách) **dừng trước lần fetch tiếp** cho tới khi bộ nhớ xuống dưới ngưỡng.
    - Backpressure cục bộ và tạm thời; nhưng làm chậm việc của khách vẫn là chế độ suy giảm, nên vào trạng thái này là **gọi người trực** để thêm năng lực, không để "an toàn mà im lặng".
 2. **Endpoint của khách ngừng trả lời** (không fail nhanh, treo hàng giờ, hàng ngày): retry mạnh tay không giúp gì mà chiếm bộ nhớ, queue, thời gian xử lý của mọi người.
-   - **HostBlocker**: endpoint timeout thì host vào trạng thái chặn tạm thời, chờ rồi mới thử lại; timeout tiếp thì chờ lâu hơn. Có nút để admin đưa host về ngay khi khách sửa xong.
+   - **HostBlocker**: endpoint timeout thì host vào trạng thái chặn tạm thời, chờ rồi mới retry; timeout tiếp thì chờ lâu hơn. Có nút để admin đưa host về ngay khi khách sửa xong.
    - Theo Upstash: độ tin cậy không chỉ là retry mà là **cô lập** lỗi.
 3. **Thay hệ con trước khi thành sự cố:**
    - viết lại **flow control** để hành xử dự đoán được dưới tải;
-   - log từ **SQLite sang Elasticsearch**: **ghi kép nhiều tuần**, khi hệ mới đủ lịch sử bằng cửa sổ lưu giữ khách mong đợi thì chuyển dần đường đọc, giữ hệ cũ làm dự phòng thêm một thời gian.
+   - log từ **SQLite sang Elasticsearch**: **dual write nhiều tuần**, khi hệ mới đủ lịch sử bằng cửa sổ lưu giữ khách mong đợi thì chuyển dần đường đọc, giữ hệ cũ làm dự phòng thêm một thời gian.
 
 ## Bài học cho SWE
 - Ngưỡng bộ nhớ làm tín hiệu backpressure cho worker kéo việc: dừng kéo khi gần OOM; và phải báo người, vì suy giảm im lặng vẫn là sự cố ([[load-shedding-va-backpressure]]).
 - Giao tới endpoint bên ngoài cần **chặn theo host với thời gian chờ tăng dần**, cùng bài toán "recipient chậm" của Atlassian 2026 ([[atlassian-2026-events-rail-webhook]], [[event-driven-va-message-queue]]).
-- Migration kho log: ghi kép tới khi kho mới có đủ lịch sử bằng retention rồi mới chuyển đọc ([[migration-khong-downtime]]).
+- Migration kho log: dual write tới khi kho mới có đủ lịch sử bằng retention rồi mới chuyển đọc ([[migration-khong-downtime]]).
 
 ## Liên quan
 - [[load-shedding-va-backpressure]]

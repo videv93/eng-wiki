@@ -30,7 +30,7 @@ read_via: browser
 - **Enrich bằng KSQL** (join stream, lọc, tổng hợp). Theo Dream11 KSQL lúc đó còn non: có lần mất dữ liệu; chạy ở chế độ CLI đôi khi sinh bản ghi trùng nên dùng chế độ file.
 - **Ghi vào Elasticsearch** qua sink connector, index theo tuần để dễ lưu trữ dữ liệu cũ; hỗ trợ upsert; mapping schema phải xử lý cẩn thận.
 - **Alert bằng ElastAlert** với các kiểu luật: tần suất, spike, flatline (quá ít sự kiện), danh sách đen/trắng, giá trị mới chưa từng thấy, cardinality.
-- Giám sát chính pipeline bằng New Relic: trong IPL, độ trễ đầu-cuối tối đa dưới 2 phút.
+- Giám sát chính pipeline bằng New Relic: trong IPL, latency đầu-cuối tối đa dưới 2 phút.
 - Kết quả theo Dream11: ingest khoảng **40.000 sự kiện/giây**, trễ đầu-cuối **dưới 50 giây**; đội vận hành quyết định thêm contest, đội sản phẩm và marketing chỉnh chiến dịch theo thời gian thực.
 
 ## Vì sao

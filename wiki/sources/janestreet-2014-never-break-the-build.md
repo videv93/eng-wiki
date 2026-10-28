@@ -32,7 +32,7 @@ fulltext: true
 
 ## Bài học cho SWE
 - Test **trước** khi tích hợp, không phải sau, để không ai phải đi tìm "ai làm vỡ build".
-- Hàng đợi merge tuần tự có throughput giới hạn bởi thời gian build; đầu cơ, gộp lô và build incremental là các đòn bẩy, nhưng ở quy mô lớn phải chia cây release.
+- Merge queue tuần tự có throughput giới hạn bởi thời gian build; đầu cơ, gộp batch và build incremental là các đòn bẩy, nhưng ở quy mô lớn phải chia cây release.
 - Quy trình review ảnh hưởng trực tiếp tới tải CI.
 
 ## Liên quan

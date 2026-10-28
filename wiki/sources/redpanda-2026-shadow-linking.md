@@ -38,7 +38,7 @@ fulltext: true
 ## Bài học cho SWE
 - Async replication luôn có cửa sổ mất dữ liệu (RPO > 0); hỏi xem cửa sổ đó đo được và nhỏ cỡ nào ([[failover-va-replica]]).
 - Thứ cần sao chép không chỉ là dữ liệu: offset consumer, ACL, schema, cấu hình; thiếu một cái thì failover kẹt.
-- Bản sao chỉ đọc cho tới lúc failover tránh hai bên cùng ghi và lệch nhau.
+- Read replica cho tới lúc failover tránh hai bên cùng ghi và lệch nhau.
 - Hai region cùng active có thể dựng bằng hai link ngược chiều và quy ước đặt tên ([[do-tin-cay-va-multi-region]]).
 
 ## Liên quan

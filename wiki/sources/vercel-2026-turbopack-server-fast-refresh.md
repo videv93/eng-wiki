@@ -24,7 +24,7 @@ fulltext: true
 - Tree shaking cho `import()` động có destructure; Worker có `origin` đúng (thay `blob://`) để `fetch`/WASM chạy được; hơn 200 sửa lỗi, tối ưu mã hoá dữ liệu và hashing để giảm bộ nhớ.
 
 ## Bài học cho SWE
-- Hot reload chính xác cần biết đồ thị phụ thuộc; xoá cache theo chuỗi import là cách thô, tốn thời gian tỉ lệ với cả chuỗi.
+- Hot reload chính xác cần biết dependency graph; xoá cache theo chuỗi import là cách thô, tốn thời gian tỉ lệ với cả chuỗi.
 
 ## Liên quan
 - [[vercel-2026-turbopack-incremental]] · [[vercel-2026-turbopack-giam-bo-nho]]

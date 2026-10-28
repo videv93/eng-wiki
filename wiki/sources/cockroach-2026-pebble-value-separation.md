@@ -19,7 +19,7 @@ fulltext: true
 > Bài của nhà cung cấp về storage engine của chính họ; số liệu do họ tự đo trên benchmark nội bộ, ghi "theo Cockroach Labs". Bài nói về bên trong một database hơn là về tiến hoá hệ thống của người dùng; giữ vì nó cho thấy cách giảm chi phí ở tầng storage khi workload đổi (giá trị lớn, JSONB).
 
 ## Bối cảnh
-- CockroachDB ghi KV xuống **Pebble**, một LSM tree: compaction chạy nền liên tục đọc các SSTable, merge theo key, ghi lại. Compaction giảm read amplification nhưng tốn CPU, băng thông đọc và rất nhiều băng thông ghi.
+- CockroachDB ghi KV xuống **Pebble**, một LSM tree: compaction chạy nền liên tục đọc các SSTable, merge theo key, ghi lại. Compaction giảm read amplification nhưng tốn CPU, bandwidth đọc và rất nhiều bandwidth ghi.
 - Workload có **giá trị lớn** (hàng rộng, JSONB) chịu nặng nhất: compaction chỉ cần sắp theo key nhưng phải đọc và ghi lại cả value. Ý tưởng tách value khỏi key đã có từ WiscKey (FAST 2016), LavaStore (VLDB 2024), nhưng theo Cockroach Labs các bản đã công bố không hợp workload của họ.
 
 ## Thay đổi chính

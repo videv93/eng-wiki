@@ -27,7 +27,7 @@ Cuối 2018, Stack Overflow vẫn chạy ASP.NET MVC5 và đang chuyển sang .N
   - Redis, Elasticsearch, SQL Server ghi log ra đĩa local; log thiết bị mạng đưa vào Logstash + Kibana;
   - **mọi HTTP request public đi qua HAProxy** được ghi tóm tắt (không cookie, không form) vào SQL Server columnstore. App gửi header thời gian (tổng ASP.NET; số lệnh và số ms cho SQL, Redis, HTTP, tag engine, Elasticsearch), HAProxy tách các header đó ra và đưa vào dòng syslog. Dịch vụ nhận syslog là *Traffic Processing Service*;
   - theo tác giả, ý tưởng ghi log HTTP từ khoảng 2010 bị cả đội cho là lãng phí, nhưng hoá ra rất đáng: số SQL query của một request cho biết user đã đi sâu tới đâu trong code; khi connection pool dồn ứ thì lọc được mọi request của một server trong một khoảng thời gian;
-  - hiệu giữa thời gian HAProxy đo (`Tr`) và thời gian ASP.NET tự đo cho biết request mất bao lâu trong OS và hàng đợi thread của IIS.
+  - hiệu giữa thời gian HAProxy đo (`Tr`) và thời gian ASP.NET tự đo cho biết request mất bao lâu trong OS và queue thread của IIS.
 - **Health check:**
   - health check của stackoverflow.com là **trang chủ**: tải master view kéo theo rất nhiều phụ thuộc, nên bắt được cả lỗi mà một endpoint kiểm tra riêng sẽ bỏ sót (họ đã gặp trường hợp một cache không reload làm hỏng thanh trên cùng của mọi trang);
   - phải đặt `http-check expect 200`, vì trang lỗi của ASP.NET cũ là một redirect 302 mà HAProxy mặc định coi là khoẻ;

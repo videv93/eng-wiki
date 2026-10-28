@@ -22,7 +22,7 @@ fulltext: true
 ## Thay đổi chính
 - **Rest.li:** framework Java REST+JSON, thiết kế theo entity với động từ kiểu HTTP, **batch operation** chuẩn, client và server type-safe, IDL mô tả resource, kiểm tra tương thích khi API đổi.
 - **R2:** lớp transport REST bất đồng bộ, hiện thực HTTP bằng Netty.
-- **D2 (Dynamic Discovery):** ZooKeeper làm registry service và host; client tự lấy thông tin mới nhất và **cân bằng tải ở phía client**, tránh server quá tải.
+- **D2 (Dynamic Discovery):** ZooKeeper làm registry service và host; client tự lấy thông tin mới nhất và **load balancing ở phía client**, tránh server quá tải.
 - Đã dùng hơn một năm (2013); mọi service mới viết bằng Rest.li và LinkedIn chủ động chuyển **toàn bộ** service cũ, gồm following, recommendation và network update stream trên homepage.
 
 ## Bài học cho SWE

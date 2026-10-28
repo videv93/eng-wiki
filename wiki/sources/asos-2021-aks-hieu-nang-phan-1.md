@@ -26,7 +26,7 @@ fulltext: true
 ## Thay đổi chính
 - **Cạn cổng SNAT:** test tải đỉnh (mô phỏng Black Friday) đang tăng đều thì latency mọi percentile nhảy lên mức timeout. Nguyên nhân ở chiều ra: load balancer của AKS hết cổng SNAT. Mỗi IP public có 64.000 cổng, nhưng Azure mặc định chỉ cấp **1.024 cổng mỗi node**; kết nối giống nhau (cùng nguồn, cùng đích) không dùng chung cổng; cổng mất **4 phút** mới được dùng lại. PLP gọi tới 5 request ra ngoài cho mỗi request vào, nên cạn rất nhanh, request chờ cổng lâu hơn timeout của ứng dụng. Sửa: thêm IP public cho load balancer, tăng số cổng cấp cho mỗi node.
 - **Latency chậm 2,5 lần so với Cloud Services:**
-  - **SKU máy:** Cloud Services dùng D4_v2 (8 vCPU, mỗi vCPU một core thật); AKS ban đầu dùng D4_v3 (4 vCPU nhưng hyper-threading, chỉ 2 core thật, ít NIC và băng thông hơn), tức khoảng 33% sức tính trước đây. Lên D16_v3 (16 vCPU, 8 core thật) giảm khoảng 100 ms ở mọi percentile (khoảng 33%). Hiệu năng NodeJS gần tuyến tính theo CPU.
+  - **SKU máy:** Cloud Services dùng D4_v2 (8 vCPU, mỗi vCPU một core thật); AKS ban đầu dùng D4_v3 (4 vCPU nhưng hyper-threading, chỉ 2 core thật, ít NIC và bandwidth hơn), tức khoảng 33% sức tính trước đây. Lên D16_v3 (16 vCPU, 8 core thật) giảm khoảng 100 ms ở mọi percentile (khoảng 33%). Hiệu năng NodeJS gần tuyến tính theo CPU.
   - **Kích thước pod:** nhiều replica hơn thì latency giảm tuyến tính. Nửa core mỗi pod làm latency tệ tới hơn 50% dù gấp đôi replica; **2 vCPU mỗi pod** nhanh hơn khoảng 10% ở p75/p95 vì 2 vCPU hyper-thread ứng với một core thật, đúng với "một tiến trình NodeJS mỗi core". Pod to hơn cũng giảm số pod mỗi node, nên đỡ áp lực lên NIC và SNAT.
 - Sau phần 1, latency ở percentile cao vẫn chậm hơn Cloud Services khoảng 100 ms.
 

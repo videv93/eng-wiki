@@ -23,7 +23,7 @@ read_via: browser
 
 ## Thay đổi chính
 - **DBLog** (Java): xử lý log theo thứ tự commit, và dump bất cứ lúc nào qua API (cả DB, một bảng, hoặc một số primary key), để bootstrap kho dẫn xuất mới hoặc sửa dữ liệu hỏng.
-- Dump chia **chunk** theo primary key tăng dần (`pk > pk cuối của chunk trước` + limit), **xen kẽ** với event log để event realtime không bị dừng lâu; chỉnh được kích thước chunk và độ trễ giữa các chunk lúc đang chạy; tạm dừng và chạy tiếp từ chunk cuối.
+- Dump chia **chunk** theo primary key tăng dần (`pk > pk cuối của chunk trước` + limit), **xen kẽ** với event log để event realtime không bị dừng lâu; chỉnh được kích thước chunk và latency giữa các chunk lúc đang chạy; tạm dừng và chạy tiếp từ chunk cuối.
 - **Watermark** để chunk không ghi đè lịch sử mới hơn: một bảng một dòng trong namespace riêng. Các bước: tạm dừng xử lý log ngắn → cập nhật watermark thấp → `SELECT` chunk giữ trong bộ nhớ → cập nhật watermark cao → chạy tiếp log; mọi primary key xuất hiện trong log giữa hai watermark bị loại khỏi kết quả chunk; gặp watermark cao thì xuất phần còn lại của chunk trước khi xử lý log tiếp.
 - Chỉ yêu cầu DB có change log tuyến tính và "non-stale read"; không khoá bảng. MySQL qua binlog connector, PostgreSQL qua replication slot + wal2json; phần dump dùng chung SQL/JDBC.
 - Output cắm được bất kỳ đâu (stream, DB, API). **Active-passive** với leader election bằng lease trên Zookeeper, một instance mỗi AZ.

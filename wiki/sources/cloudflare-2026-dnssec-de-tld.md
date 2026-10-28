@@ -19,7 +19,7 @@ fulltext: true
 
 ## Bối cảnh
 - DNSSEC: mỗi bản ghi có chữ ký (RRSIG); chuỗi tin cậy đi từ root xuống TLD xuống domain. **Gãy ở một mắt xích thì mọi thứ bên dưới đều lỗi xác thực**. Resolver bắt buộc phải trả SERVFAIL.
-- 5/5/2026, khoảng 19:30 UTC, DENIC xoay khoá định kỳ và phát hành **chữ ký sai** cho zone `.de`, một trong những TLD được truy vấn nhiều nhất.
+- 5/5/2026, khoảng 19:30 UTC, DENIC key rotation định kỳ và phát hành **chữ ký sai** cho zone `.de`, một trong những TLD được truy vấn nhiều nhất.
 
 ## Diễn biến
 - SERVFAIL của 1.1.1.1 cho `.de` tăng vọt rồi **tăng dần trong ba giờ** khi bản ghi cache lần lượt hết TTL.

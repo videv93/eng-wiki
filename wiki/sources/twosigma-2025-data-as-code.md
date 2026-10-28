@@ -27,7 +27,7 @@ fulltext: true
 - **dbt** cho các biến đổi SQL nằm rải rác: version control, test chất lượng tự động.
 - **Data as code:** pipeline khai báo bằng Terraform; version cả dataset lẫn hạ tầng xử lý để **replay** được; CI/CD; nền tảng chất lượng dữ liệu chạy kiểm tra và sinh luôn chỉ số độ phủ kiểm tra.
 - Công cụ nội bộ: giám sát chất lượng tự động (phát hiện bất thường thống kê trước khi ảnh hưởng người dùng), khám phá và tài liệu hoá dataset, điều phối workflow tính toán phức tạp.
-- Hướng tiếp theo: **data contract** giữa đội dữ liệu và bên dùng để chặn thay đổi phá vỡ; LLM hỗ trợ chuẩn bị dữ liệu và tài liệu.
+- Hướng tiếp theo: **data contract** giữa đội dữ liệu và bên dùng để chặn breaking change; LLM hỗ trợ chuẩn bị dữ liệu và tài liệu.
 
 ## Vì sao
 - Theo Two Sigma, câu hỏi cũ "dữ liệu có tới không, có đúng giờ không" không còn đủ khi dataset được làm giàu, biến đổi và dùng bởi nhiều người; cần hiểu dữ liệu tiến hoá thế nào theo thời gian và lineage (DAG phụ thuộc thay đổi ra sao).

@@ -25,7 +25,7 @@ fulltext: true
 
 ## Thay đổi chính: proxy chỉ chuyển tiếp produce
 - Producer đổi bootstrap URL sang WarpStream **trước**, theo nhịp riêng của từng team; Agent WarpStream **chuyển tiếp produce request về cụm nguồn**. Gom toàn bộ luồng ghi về một chỗ WarpStream kiểm soát được, nên tự động hoá được bước cutover.
-- **Máy trạng thái cho mỗi topic** (ở control plane): `REJECT` (đang nhân bản, cấm ghi trực tiếp) → `PROXY` (chuyển tiếp, có thể kéo dài nhiều tháng) → `MIGRATING` (trả lỗi retriable, producer giữ trong buffer và tự thử lại) → `COMPLETE`. Cửa sổ cutover thường **vài giây**. Không xong trong timeout thì **tự quay về PROXY**; có thể huỷ tay bất cứ lúc nào trước khi xong.
+- **State machine cho mỗi topic** (ở control plane): `REJECT` (đang nhân bản, cấm ghi trực tiếp) → `PROXY` (chuyển tiếp, có thể kéo dài nhiều tháng) → `MIGRATING` (trả lỗi retriable, producer giữ trong buffer và tự retry) → `COMPLETE`. Cửa sổ cutover thường **vài giây**. Không xong trong timeout thì **tự quay về PROXY**; có thể huỷ tay bất cứ lúc nào trước khi xong.
 - **Làm lộ rủi ro sớm, trong giai đoạn còn quay lui được:**
   - **Giả lập latency:** WarpStream ghi thẳng object storage nên ack chậm hơn Kafka dùng đĩa. Producer chỉnh cho vài ms sẽ thiếu buffer và nghẽn (định luật Little: throughput ≈ số request đang bay × kích thước / latency ack). Proxy **cố ý giữ phản hồi** lâu bằng thời gian WarpStream sẽ cần, để producer được chỉnh trước cutover. Theo WarpStream, cách này đã bắt được một producer cấu hình sai của khách.
   - **Kiểm tra auth/ACL của WarpStream ngay ở proxy**, dù ghi thật vẫn sang cụm nguồn.

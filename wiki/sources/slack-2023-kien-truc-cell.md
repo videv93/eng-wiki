@@ -20,7 +20,7 @@ fulltext: true
 
 ## Bối cảnh
 - Phần lớn hạ tầng lõi ở nhiều AZ trong một region (us-east-1). Ngày **30/6/2021**, một đường mạng nối một AZ với các AZ khác lỗi chập chờn hai lần; người dùng thấy lỗi dù kiến trúc nhiều AZ lẽ ra che được.
-- Vì sao lộ ra: một request API fan-out ra hàng trăm RPC, frontend phải ghi nhận lỗi rồi mới loại được backend hỏng; Vitess nhất quán mạnh nên mỗi shard chỉ có một primary nhận ghi. Đây là **gray failure**: mỗi thành phần thấy tính sẵn sàng khác nhau (trong AZ hỏng thấy mọi thứ ổn, ngoài AZ thấy AZ đó chết, kể cả client cùng AZ cũng thấy khác nhau tuỳ đường mạng).
+- Vì sao lộ ra: một request API fan-out ra hàng trăm RPC, frontend phải ghi nhận lỗi rồi mới loại được backend hỏng; Vitess strong consistency nên mỗi shard chỉ có một primary nhận ghi. Đây là **gray failure**: mỗi thành phần thấy tính sẵn sàng khác nhau (trong AZ hỏng thấy mọi thứ ổn, ngoài AZ thấy AZ đó chết, kể cả client cùng AZ cũng thấy khác nhau tuỳ đường mạng).
 - Trong sự cố, người trực nhìn đồ thị theo AZ là thấy ngay; họ chỉ thiếu một nút "AZ này hỏng, tránh nó".
 
 ## Thay đổi chính

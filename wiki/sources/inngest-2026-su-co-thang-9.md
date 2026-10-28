@@ -31,7 +31,7 @@ fulltext: true
 2. **Retry khuếch đại** thay vì được hấp thụ: không idempotent ở mức transaction, không có gì xếp hàng phía trước.
 3. Query chờ khoá **chiếm chỗ trong pool**, biến tranh khoá trên vài bảng thành cạn kết nối cho mọi service.
 4. **PgBouncer không hồi cùng DB**: thời gian phục hồi bị giới hạn bởi PgBouncer chứ không phải bởi lỗi gốc.
-Yếu tố 3 và 4 biến một job chậm thành sự cố toàn nền tảng có đuôi dài.
+Yếu tố 3 và 4 biến một job chậm thành sự cố toàn nền tảng có long tail.
 
 ## Khắc phục
 - Kill switch dừng xoá từ marketplace; yêu cầu xoá vẫn ghi thành event nội bộ có ID xác định để đối soát sau.

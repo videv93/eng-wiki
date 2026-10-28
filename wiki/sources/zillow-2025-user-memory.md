@@ -36,7 +36,7 @@ Hạ tầng hai lớp:
 - Sở thích dài hạn và tín hiệu ngắn hạn có tốc độ đổi khác nhau nên hợp với hai đường batch và streaming ([[stream-processing]]); gộp lại thành một "bộ nhớ" phục vụ nhiều bề mặt cá nhân hoá ([[nen-tang-ml]]).
 
 ## Bài học cho SWE
-- Chọn độ trễ xử lý theo tốc độ thay đổi của tín hiệu, không theo mốt.
+- Chọn latency xử lý theo tốc độ thay đổi của tín hiệu, không theo mốt.
 - Giữ cả dữ liệu thô lẫn tóm tắt: tóm tắt cho mô hình, dữ liệu thô cho tính năng cần chính xác.
 
 ## Liên quan

@@ -34,7 +34,7 @@ read_via: browser
 - Đo trên 4 môi trường thử nghiệm với workload production (MariaDB 10.0.16; MySQL 5.7 cho kết quả gần giống), theo dõi `BINLOG_COMMITS` và `BINLOG_GROUP_COMMITS` ở cả master lẫn slave: kích thước nhóm trung bình trên slave nhỏ hơn hẳn. Theo Booking, **intermediate master chia độ song song cho slave phía sau ít nhất 2 lần, có khi gần 4 lần**.
 
 ## Lời giải theo Booking
-- Cho mọi slave replicate thẳng từ master thì tăng tải master, và không thực tế giữa các site: mỗi site thường có 50, có khi hơn 100 slave, sẽ tốn băng thông WAN.
+- Cho mọi slave replicate thẳng từ master thì tăng tải master, và không thực tế giữa các site: mỗi site thường có 50, có khi hơn 100 slave, sẽ tốn bandwidth WAN.
 - Thay intermediate master bằng **Binlog Server**: nó gửi cho slave **đúng binlog lấy từ master**, nên mọi slave dù nối trực tiếp hay qua Binlog Server đều thấy cùng thông tin song song. Theo Booking, muốn tận dụng parallel replication thì intermediate master phải biến mất.
 
 ## Vì sao

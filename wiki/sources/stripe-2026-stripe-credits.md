@@ -23,7 +23,7 @@ fulltext: true
 
 ## Thay đổi chính
 - **Ba lớp:**
-  - *Credits engine:* service gRPC độc lập, là nguồn sự thật cho metadata, chính sách, vòng đời và lịch sử audit của credit. Vòng đời là **máy trạng thái hữu hạn**, mỗi lần đổi trạng thái ghi vào "papertrail" với quy trình hai người duyệt.
+  - *Credits engine:* service gRPC độc lập, là nguồn sự thật cho metadata, chính sách, vòng đời và lịch sử audit của credit. Vòng đời là **finite state machine**, mỗi lần đổi trạng thái ghi vào "papertrail" với quy trình hai người duyệt.
   - *Logical financial account:* nhận ra credit không phải tiền của user theo nghĩa pháp lý mà là tiền của công ty, nên không cần bảo quản, chuyển về ngân hàng hay đối soát với tiền mặt. Thay vì làm hệ số dư riêng, họ **mở rộng nền tảng Money Movement and Storage (MMS)** sẵn có: thêm một biến thể financial account **chỉ là logic**, có số dư trong sổ cái nội bộ nhưng không gắn tài khoản ngân hàng thật nào.
   - *Fee settlement:* áp credit **ngay lúc tính phí**, trước khi phí chạm số dư chính, thay cho giảm giá hồi tố.
 - **Rào chắn chống rò từ logic sang tiền thật** (lỗi nguy hiểm nhất: một bút toán logic kích hoạt dịch chuyển tiền mặt):

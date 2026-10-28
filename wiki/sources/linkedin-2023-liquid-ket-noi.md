@@ -29,7 +29,7 @@ fulltext: true
 - Lúc ra mắt chỉ đạt ngang chi phí phần cứng với GAIA, sau đó tối ưu tiếp.
 
 ## Kết quả (2023)
-- PYMK: từ 120 lên **18.000 QPS**, độ trễ từ hơn 1 s xuống dưới 50 ms trung bình, CPU giảm hơn 3 lần. Từ 2 query ban đầu lên thêm khoảng một chục query; Social Seeking Notification và Hiring In Your Network cũng dùng LIquid.
+- PYMK: từ 120 lên **18.000 QPS**, latency từ hơn 1 s xuống dưới 50 ms trung bình, CPU giảm hơn 3 lần. Từ 2 query ban đầu lên thêm khoảng một chục query; Social Seeking Notification và Hiring In Your Network cũng dùng LIquid.
 
 ## Vì sao
 - Theo LinkedIn, gợi ý tính offline thì cũ và hẹp; cần một hệ online mà chi phí không tăng theo cấp số khi số query và member tăng.

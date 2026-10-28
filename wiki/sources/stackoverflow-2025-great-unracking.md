@@ -24,7 +24,7 @@ fulltext: true
 
 ## Thay đổi chính
 - **2/7/2025:** tháo toàn bộ khoảng **50 máy chủ** ở New Jersey.
-- Mỗi máy có từ 8 sợi cáp trở lên: 1 cáp mạng quản lý 1G, 1 cáp KVM, 2 cáp 10G (thêm 2 cáp 10G cho máy cần băng thông như SQL), 2 cáp nguồn ở hai mạch điện khác nhau.
+- Mỗi máy có từ 8 sợi cáp trở lên: 1 cáp mạng quản lý 1G, 1 cáp KVM, 2 cáp 10G (thêm 2 cáp 10G cho máy cần bandwidth như SQL), 2 cáp nguồn ở hai mạch điện khác nhau.
 - Không giữ máy nào: vì bảo mật và PII của user, **mọi thứ bị nghiền hoặc tiêu huỷ**.
 - **Data center Colorado** (chủ yếu dùng cho DR) đã ngừng từ 6/2025, vì không còn cần nữa.
 - Từ đó Stack Overflow không còn data center hay văn phòng vật lý nào; theo bài, máy chủ giờ là "cattle, not pets".

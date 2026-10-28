@@ -17,7 +17,7 @@ fulltext: true
 **[[linkedin]] · 2017 · 3. Quy mô lớn · Độ khó: Khó** — [bài gốc](https://engineering.linkedin.com/blog/2017/02/building-venice-with-apache-helix)
 
 ## Bối cảnh
-- LinkedIn có nhiều kho chuyên biệt với đánh đổi khác nhau (kho chỉ cần put/get nhanh, kho cần nhất quán mạnh và index). Theo bài, họ không viết mỗi kho từ đầu mà dùng thư viện chung; **Helix** (ra đời cho Espresso) lo quản lý cụm và được dùng cho storage, stream processing, search, analytics.
+- LinkedIn có nhiều kho chuyên biệt với đánh đổi khác nhau (kho chỉ cần put/get nhanh, kho cần strong consistency và index). Theo bài, họ không viết mỗi kho từ đầu mà dùng thư viện chung; **Helix** (ra đời cho Espresso) lo quản lý cụm và được dùng cho storage, stream processing, search, analytics.
 - **Voldemort Read-Only** là nơi phục vụ dữ liệu dẫn xuất: Hadoop tính dataset (ví dụ xếp hạng kết nối cấp hai cho People You May Know) rồi đẩy nguyên batch bất biến lên để web server đọc.
 - Nhu cầu mới là dữ liệu dẫn xuất từ **stream** (Samza), ví dụ "impression discounting": gợi ý đã xem mà không bấm bị hạ hạng gần realtime.
 

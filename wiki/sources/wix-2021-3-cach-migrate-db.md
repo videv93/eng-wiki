@@ -28,13 +28,13 @@ fulltext: true
 
 Ba cách migrate:
 1. **Theo vòng đời** (dữ liệu online/offline của khách truy cập site: sống ngắn nhờ TTL, mỗi lần ghi ghi đè toàn bộ, không đổi schema):
-   - ghi kép Cassandra rồi DynamoDB, **một trong hai lỗi thì cả request lỗi** (vì ghi đè toàn bộ, retry vẫn nhất quán);
+   - dual write Cassandra rồi DynamoDB, **một trong hai lỗi thì cả request lỗi** (vì ghi đè toàn bộ, retry vẫn nhất quán);
    - chờ hết **một vòng đời dữ liệu** thì hai bên giống nhau;
    - chuyển đọc/ghi sang bên mới, rồi bỏ bên cũ.
 
    Cho tới lúc chuyển hẳn vẫn ghi vào Cassandra, nên rollback được bất cứ lúc nào.
 2. **Lặp toàn bộ kiểu kinh điển** (tin nhắn: vài TB, vĩnh viễn, *bất biến*, nhưng phải đổi schema):
-   - ghi kép, lúc đầu ghi DynamoDB trong try/catch chỉ báo lỗi (**"shadow mode"**, để DynamoDB "ấm" lên rồi mới đưa vào đường chính);
+   - dual write, lúc đầu ghi DynamoDB trong try/catch chỉ báo lỗi (**"shadow mode"**, để DynamoDB "ấm" lên rồi mới đưa vào đường chính);
    - clone snapshot Cassandra làm nguồn migrate.
 
    Thử trên một bảng nhỏ phát hiện: **không biết tiến độ** (dù có metric) và **clone bị thiếu dữ liệu**. Họ bỏ cách này.
@@ -47,7 +47,7 @@ Ba cách migrate:
    Kết quả: biết chắc phòng nào đã xong, chuyển dần không có "điểm đỉnh", rollback được tới phút cuối. Có thể để lại dữ liệu rất cũ ở DB cũ nếu không cần bỏ hẳn nó.
 
 ## Đánh đổi
-Ghi kép tốn thêm tài nguyên ứng dụng (heap, CPU, GC) và tăng một chút latency ghi. Bước kiểm tra trạng thái thêm chút thời gian cho mỗi lần đọc nhưng không đáng kể.
+Dual write tốn thêm tài nguyên ứng dụng (heap, CPU, GC) và tăng một chút latency ghi. Bước kiểm tra trạng thái thêm chút thời gian cho mỗi lần đọc nhưng không đáng kể.
 
 ## Bài học cho SWE
 - **Thuộc tính của dữ liệu quyết định cách migrate:** dữ liệu sống ngắn thì chờ hết vòng đời; dữ liệu bất biến thì chép thoải mái; dữ liệu truy cập theo entity thì migrate tăng dần theo entity.

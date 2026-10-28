@@ -16,7 +16,7 @@ fulltext: true
 
 **[[vercel]] · 2026 · 3. Quy mô lớn · Độ khó: Trung bình** — [bài gốc](https://vercel.com/blog/a-sandbox-without-a-network-boundary-is-only-half-a-sandbox)
 
-> Vercel vừa làm framework Next.js vừa bán nền tảng chạy nó; nhận định về sản phẩm của họ trong trang này đều là "theo Vercel". Bài giới thiệu tính năng của Vercel Sandbox, nhưng phần mô hình đe doạ và cơ chế áp dụng chung được.
+> Vercel vừa làm framework Next.js vừa bán nền tảng chạy nó; nhận định về sản phẩm của họ trong trang này đều là "theo Vercel". Bài giới thiệu tính năng của Vercel Sandbox, nhưng phần threat model và cơ chế áp dụng chung được.
 
 ## Bối cảnh
 - Chạy code không tin cậy (nhất là do agent sinh hoặc đọc từ repo) cần cô lập khỏi host **và** kiểm soát nó chạm tới đâu qua mạng. Theo Vercel, microVM chặn code chạm host hay workload khác nhưng không chặn lấy cắp dữ liệu hay dùng credential có trong môi trường: một prompt injection trong issue hay dependency chỉ cần ra được ngoài mạng, không cần thoát VM. Bài còn dẫn nghiên cứu gần đây về các đường mạng bị bỏ sót (DNS còn mở, allowlist "fail open", dịch vụ package bị dùng làm relay).
@@ -29,7 +29,7 @@ fulltext: true
 
 ## Bài học cho SWE
 - Cô lập tiến trình chưa đủ: biên mạng nằm trong ranh giới bảo mật; liệt kê mọi đường (DNS, proxy, mạng nội bộ).
-- Đặt policy và secret ngoài môi trường chạy code không tin cậy, kể cả khi code có root bên trong.
+- Đặt policy và secret ngoài runtime code không tin cậy, kể cả khi code có root bên trong.
 
 ## Liên quan
 - [[vercel-2026-fluid-compute-moi-hinh-dang]] · [[vercel-2026-software-factory-ai-sdk]] · [[flyio-2024-macaroons]]

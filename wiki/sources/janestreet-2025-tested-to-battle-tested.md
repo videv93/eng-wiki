@@ -19,7 +19,7 @@ fulltext: true
 > Lưu ý: Jane Street là khách hàng và đồng thời dẫn vòng gọi vốn tiếp theo của Antithesis (bài nói rõ). Nhận định về công cụ ghi "theo Jane Street".
 
 ## Bối cảnh
-- **Aria** là message bus nội bộ độ trễ thấp, có thứ tự chặt và bảo đảm tin cậy, làm nền cho các team khác dựng hệ chịu lỗi (xem index của Aria ở [[janestreet-2026-message-bus-indexing]]). Càng nhiều team dùng, mỗi tuần không sự cố càng thành nghĩa vụ, trong khi hệ vẫn phải lớn và phức tạp thêm.
+- **Aria** là message bus nội bộ low latency, có thứ tự chặt và bảo đảm tin cậy, làm nền cho các team khác dựng hệ chịu lỗi (xem index của Aria ở [[janestreet-2026-message-bus-indexing]]). Càng nhiều team dùng, mỗi tuần không sự cố càng thành nghĩa vụ, trong khi hệ vẫn phải lớn và phức tạp thêm.
 - Bộ test đã có, lớn dần một cách tự nhiên: unit test; integration test trên **lớp mạng mô phỏng** (trễ, rơi gói, điều khiển thời gian); quickcheck sinh thứ tự sự kiện ngẫu nhiên; **version skew test** giữa client mới và server cũ và ngược lại; fuzz bằng AFL biến byte thành chuỗi cập nhật trạng thái; lab test hiệu năng hằng đêm; chaos test ở staging (tải giả, restart ngẫu nhiên).
 - Theo tác giả, mạng mô phỏng là phần quý nhất: test nhanh, tất định, ít mock, chạy hết trong mỗi build mà không flaky. Sự cố production hiếm dù deploy hằng tuần. Nhưng bug lọt qua luôn là kiểu "khó thế thì chẳng ai nghĩ ra để test".
 

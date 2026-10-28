@@ -19,7 +19,7 @@ fulltext: true
 > Bài ngắn của một công ty database (Memgraph); hạ tầng được nói tới là CI và benchmark, không phải dịch vụ cho khách. Số liệu theo Memgraph.
 
 ## Bối cảnh
-- Nhiều năm Memgraph đặt máy của mình trong datacenter (colocation): trả rack, điện, băng thông, bảo trì, và tự lo chu kỳ thay phần cứng, ổ và quạt hỏng, sự cố mạng, sửa tay, can thiệp tại chỗ. CI hay hỏng vì hạ tầng, kỹ sư phải chạy lại build nhiều lần.
+- Nhiều năm Memgraph đặt máy của mình trong datacenter (colocation): trả rack, điện, bandwidth, bảo trì, và tự lo chu kỳ thay phần cứng, ổ và quạt hỏng, sự cố mạng, sửa tay, can thiệp tại chỗ. CI hay hỏng vì hạ tầng, kỹ sư phải chạy lại build nhiều lần.
 
 ## Thay đổi chính
 - **Chuyển sang thuê Hetzner:** chi phí hạ tầng giảm khoảng **50%** so với colocation cho quy mô tương đương (trước đợt tăng giá gần đây của Hetzner, sau đó vẫn gần mức đó).

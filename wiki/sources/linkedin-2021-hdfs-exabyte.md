@@ -28,13 +28,13 @@ fulltext: true
   - *Read-your-own-writes:* client mang `LastSeenStateId` trong header RPC; Observer chưa tới state đó thì giữ request lại chờ.
   - *Giao tiếp bên thứ ba* (job client tạo file rồi báo ResourceManager cho task đọc): API `msync()` hỏi Active state mới nhất; để không phải sửa ứng dụng, client tự đồng bộ lúc khởi động (task mới luôn có client mới), có chế độ định kỳ, luôn-msync, hoặc chỉ dùng Active.
   - Kết quả: throughput namespace **gấp 3**, latency còn một phần ba; 150K ops/giây trung bình, đỉnh 250K, latency 1–2 ms.
-- **Ra ngoài Hadoop:** mã hoá đường truyền chọn lọc theo port (port mã hoá cho truy cập xuyên DC, port thường trong DC; nhanh hơn WebHDFS qua HTTPS), mã hoá lúc lưu theo dataset với KMS nội bộ, **Wormhole** thay các pipeline tự chế (có cả BitTorrent) đưa dữ liệu từ HDFS ra service online qua cụm drop box ở từng DC.
+- **Ra ngoài Hadoop:** encryption in transit chọn lọc theo port (port mã hoá cho truy cập xuyên DC, port thường trong DC; nhanh hơn WebHDFS qua HTTPS), mã hoá lúc lưu theo dataset với KMS nội bộ, **Wormhole** thay các pipeline tự chế (có cả BitTorrent) đưa dữ liệu từ HDFS ra service online qua cụm drop box ở từng DC.
 
 ## Vì sao
 - Kích thước metadata còn tăng được bằng heap, nhưng lượng thao tác phải chia cho nhiều server; đọc chiếm 95% nên tách đọc là đòn bẩy lớn nhất.
 
 ## Bài học cho SWE
-- Read replica của một hệ metadata vẫn giữ được nhất quán mạnh nếu client mang số state đã thấy và replica chờ tới state đó.
+- Read replica của một hệ metadata vẫn giữ được strong consistency nếu client mang số state đã thấy và replica chờ tới state đó.
 - Trường hợp "người khác báo cho tôi" cần một thao tác đồng bộ tường minh; đặt mặc định để đa số ứng dụng không phải gọi nó.
 - File nhỏ là bài toán metadata; tách chúng sang cụm riêng thay vì đè lên cụm chính.
 

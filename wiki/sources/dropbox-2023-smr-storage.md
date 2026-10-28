@@ -24,7 +24,7 @@ fulltext: true
 - **Điện:** điện năng trên mỗi TB giảm 5–6 lần so với ổ 4 TB đầu tiên. Ổ 18–20 TB tiêu thụ ~0,30 W/TB khi idle. Để phục vụ một exabyte, server thế hệ 6 dùng ít hơn 5 MW và chỉ 1/3 diện tích rack so với thế hệ 4.
 - **Tiền:** chứa nhiều hơn 10–20% dữ liệu so với PMR cùng dung lượng với giá gần như không đổi. Một ổ SMR thay được 4–5 ổ 4 TB, nên **dung lượng tăng mà diện tích vật lý giảm**, kéo theo ít lần sửa chữa hơn.
 - **Phần mềm:** ban đầu tự làm định dạng đĩa + libzbc, không qua filesystem. Nay chuyển sang hỗ trợ zoned device trong kernel Linux + libzbd để bỏ định dạng riêng. Có công cụ SMRtest sinh tải giống production.
-- **Làm việc với nhà cung cấp:** nhà cung cấp chạy thử tải của Dropbox trên đúng phần cứng của Dropbox, ở quy mô 5.000+ ổ (lớn hơn quy mô tự test của họ). Thêm một simulator Magic Pocket nội bộ để có tín hiệu sớm.
+- **Làm việc với nhà cung cấp:** nhà cung cấp chạy load testing của Dropbox trên đúng phần cứng của Dropbox, ở quy mô 5.000+ ổ (lớn hơn quy mô tự test của họ). Thêm một simulator Magic Pocket nội bộ để có tín hiệu sớm.
 - **Tương lai:**
   - HAMR, hướng tới ổ 50 TB+;
   - trọng tâm chuyển sang **chống rung**, vì track hẹp nên rung gây lỗi định vị đầu đọc;

@@ -26,14 +26,14 @@ year_note: "Năm theo sheet và nội dung bài (\"44 giờ tiết kiệm trong 
   - `new incident <tóm tắt>`: tạo ticket Jira, hỏi có page incident manager không; các trường thông tin thêm là tuỳ chọn để không làm chậm.
   - `new channel <ticket>`: tạo kênh Slack theo mã ticket, mời incident manager, đặt topic là link ticket, ghi ngược link kênh vào Jira.
   - `page <shortcut|service|user>`: tra danh mục service của PagerDuty (shortcut khai báo trong YAML), tạo incident PagerDuty kèm ticket và kênh, rồi mời người trực vào kênh.
-  - `get timeline`: gom mọi tin nhắn được gắn emoji 📝 thành timeline để dán vào báo cáo sau sự cố.
+  - `get timeline`: gom mọi tin nhắn được gắn emoji 📝 thành timeline để dán vào postmortem.
 - Sau sự cố: bot nhắc chủ ticket về buổi **after action review** hằng tuần, cảnh báo trước và sau hạn chót của ticket khắc phục, tự lưu trữ kênh 10 ngày sau khi đóng ticket.
 - **Log4j (12/2021):** cần tìm mọi service bị ảnh hưởng và gọi chủ của chúng. Bot page **hơn 300 team trong vài phút**; theo Airbnb, tiết kiệm khoảng 4 giờ so với gọi tay.
 - Kết quả theo Airbnb: ước tính **44 giờ** công tiết kiệm trong năm 2022 (đo bằng thời gian làm tay của từng việc).
 - Việc tiếp theo: gom các lần page về một incident PagerDuty, và đưa trạng thái page (đã nhận chưa, đã leo thang tới ai) về kênh Slack.
 
 ## Vì sao
-- Với hàng nghìn service, **tra người trực là một bài toán dữ liệu** (service → team → lịch trực), không thể nhớ được. Đặt việc tra này trong công cụ người ta đang dùng (Slack) bớt được chuyển ngữ cảnh.
+- Với hàng nghìn service, **tra người trực là một bài toán dữ liệu** (service → team → lịch trực), không thể nhớ được. Đặt việc tra này trong công cụ người ta đang dùng (Slack) bớt được context switch.
 - Kênh sự cố đồng thời là bản ghi: gắn emoji ngay lúc xảy ra rẻ hơn dựng lại timeline sau đó.
 
 ## Bài học cho SWE

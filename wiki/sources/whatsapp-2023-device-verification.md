@@ -26,7 +26,7 @@ fulltext: true
   1. *security-token* lưu trên thiết bị, được làm mới mỗi lần client lấy tin offline (bootstrapping);
   2. *nonce* để nhận ra kết nối đang lấy tin;
   3. *authentication-challenge*: một ping ẩn từ server tới thiết bị, chỉ gửi khi kết nối đáng ngờ.
-- Mỗi lần kết nối, client phải gửi security-token đang có. Kết nối đáng ngờ bị gửi challenge: thiết bị đang kết nối trả lời thì thành công; thiết bị khác trả lời thì gần như chắc là kẻ tấn công, chặn; không trả lời thì thử lại vài lần rồi chặn.
+- Mỗi lần kết nối, client phải gửi security-token đang có. Kết nối đáng ngờ bị gửi challenge: thiết bị đang kết nối trả lời thì thành công; thiết bị khác trả lời thì gần như chắc là kẻ tấn công, chặn; không trả lời thì retry vài lần rồi chặn.
 - User thật không phải làm gì và không bị gián đoạn. Đã rollout 100% Android, đang rollout iOS (4/2023).
 
 ## Bài học cho SWE

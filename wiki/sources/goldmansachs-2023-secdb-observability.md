@@ -18,7 +18,7 @@ fulltext: true
 
 ## Bối cảnh
 - **SecDb**: nền tảng giao dịch, định giá, quản trị rủi ro của Goldman Sachs, dùng liên tục hơn 30 năm bởi hơn 3.000 developer: hơn 200 triệu dòng code Slang (ngôn ngữ riêng), hơn 160 triệu job mỗi ngày, hơn 13.000 người dùng cuối mỗi ngày.
-- Hơn **10.000 database** KV trong RAM, phân tán toàn cầu: hơn 2,5 tỉ kết nối, 164 TB message, khoảng 8 PB dữ liệu. Các DB gom thành **ring** nhất quán cuối: ứng dụng ghi vào bất kỳ thành viên nào, tiến trình SecSync phân phối cập nhật và phát hiện bất nhất.
+- Hơn **10.000 database** KV trong RAM, phân tán toàn cầu: hơn 2,5 tỉ kết nối, 164 TB message, khoảng 8 PB dữ liệu. Các DB gom thành **ring** eventual consistency: ứng dụng ghi vào bất kỳ thành viên nào, tiến trình SecSync phân phối cập nhật và phát hiện bất nhất.
 - Giám sát cũ là một TSDB gắn chặt với SecDb cùng công cụ vẽ PlotTool, vốn làm cho dữ liệu tài chính chứ không phải cho tín hiệu vận hành thời gian thực; báo cáo và email cảnh báo qua batch job. Số DB tăng thì số email không cần xử lý ngay cũng tăng, nhất là lúc sự cố.
 
 ## Thay đổi chính (khoảng ba năm)

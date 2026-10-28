@@ -25,9 +25,9 @@ fulltext: true
 ## Thay đổi chính (thiết kế failover)
 - **Phát hiện:** replica gossip với nhau; cụm không phát hiện "mất AZ" mà phát hiện **một thành viên im lặng**. Một kiểm tra nền định kỳ riêng để bắt split-brain.
 - **Bầu primary không mất ghi:** mỗi lệnh ghi mang số thứ tự tăng dần; **replica đã thấy nhiều ghi nhất thắng**. Hoà thì ưu tiên primary cũ, rồi chọn tất định để mọi node tự ra cùng kết quả; chỉ một cuộc bầu chạy một lúc.
-- **Kiểm an toàn:** không replica nào đủ gần primary cũ thì thử lại vài lần rồi **tạm dừng ghi**, thay vì promote một replica thiếu dữ liệu. Chọn tính đúng hơn sẵn sàng, có chủ đích.
+- **Kiểm an toàn:** không replica nào đủ gần primary cũ thì retry vài lần rồi **tạm dừng ghi**, thay vì promote một replica thiếu dữ liệu. Chọn tính đúng hơn sẵn sàng, có chủ đích.
 - **Sau phân vùng mạng mà hai bên cùng ghi:** bên thắng kéo bản ghi của bên kia về và trộn: key chỉ một bên đụng thì giữ; key scalar cả hai cùng ghi thì **bản có timestamp mới hơn thắng**; kiểu tập hợp (hash, set) so theo từng field. Hai client ghi cùng một key scalar gần như cùng lúc ở hai phía thì một bản mất.
-- **Giữ replica theo kịp:** khi backup trễ, primary áp **backpressure lên ghi**: làm chậm ghi mới một lượng nhỏ, tăng dần theo độ trễ, có trần. Replica nối lại thì stream phần thiếu từ queue trong RAM nếu còn, không thì copy toàn bộ.
+- **Giữ replica theo kịp:** khi backup trễ, primary áp **backpressure lên ghi**: làm chậm ghi mới một lượng nhỏ, tăng dần theo latency, có trần. Replica nối lại thì stream phần thiếu từ queue trong RAM nếu còn, không thì copy toàn bộ.
 - **Đọc từ replica mà không cũ:** proxy chỉ đọc cục bộ khi (1) replica đã sync xong và gần hiện tại, (2) client không ở giữa `MULTI`, (3) lần ghi mới nhất của chính client đã áp ở replica đó; thiếu một điều kiện thì chuyển sang primary. Bảo đảm **read-your-writes** ngay cả khi đọc ở AZ khác.
 - **Multi-AZ:** mặc định các replica có thể nằm cùng một AZ; bật Prod Pack thì cặp primary trải hai AZ, thêm một read replica ở AZ khác, và **DNS đổi sang endpoint biết HA**, vì replica sống mà "cửa trước" chết thì cũng như không.
 - **Chi phí xuyên AZ:** proxy đặt cạnh replica và ưu tiên đọc cục bộ; chỉ nén traffic replication khi hai node khác AZ.

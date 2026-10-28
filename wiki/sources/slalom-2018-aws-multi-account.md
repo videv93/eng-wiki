@@ -33,7 +33,7 @@ fulltext: true
 - Theo Slalom: đồng nhất tài khoản team cho phép tự động hoá toàn bộ vòng đời; một điểm đăng nhập và role có giới hạn tài nguyên giữ cho các thành phần giám sát/kiểm toán không bị chính team sửa.
 
 ## Bài học cho SWE
-- Ranh giới tài khoản cloud là ranh giới bảo mật và bán kính ảnh hưởng rẻ nhất; muốn có nhiều tài khoản thì việc tạo tài khoản phải là một pipeline, không phải việc tay.
+- Ranh giới tài khoản cloud là ranh giới bảo mật và blast radius rẻ nhất; muốn có nhiều tài khoản thì việc tạo tài khoản phải là một pipeline, không phải việc tay.
 - Log kiểm toán nên nằm ở một tài khoản mà team sản phẩm không có quyền ghi.
 
 ## Liên quan

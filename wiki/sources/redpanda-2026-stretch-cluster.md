@@ -19,7 +19,7 @@ fulltext: true
 > Bài release note của nhà cung cấp (Redpanda Operator 26.2). Phần lớn là manifest mẫu; wiki chỉ giữ hai ý kiến trúc: stretch cluster và probe cho rolling restart. Mọi nhận định ghi "theo Redpanda". Đọc cùng [[redpanda-2026-shadow-linking]] (bản bất đồng bộ).
 
 ## Bối cảnh
-- Pipeline dữ liệu quan trọng chạy nhiều gigabit/giây, trải nhiều region. Sao chép bất đồng bộ (mirroring) luôn để lại cửa sổ mất dữ liệu và cần bước failover.
+- Pipeline dữ liệu quan trọng chạy nhiều gigabit/giây, trải nhiều region. Asynchronous replication (mirroring) luôn để lại cửa sổ mất dữ liệu và cần bước failover.
 
 ## Thay đổi chính
 - **Stretch Cluster** (GA): **một cụm logic** có broker trải trên nhiều cụm Kubernetes, thường mỗi cụm một AZ, region, thậm chí một cloud. Mỗi partition sao chép bằng **Raft**; ghi chỉ được ack khi đa số replica đã lưu bền.
@@ -31,11 +31,11 @@ fulltext: true
   - Nay: **pre-restart probe** hỏi chính broker có an toàn để restart không (rủi ro mất dữ liệu `acks=1`, partition mất leader, mất quorum với `acks=-1`); **post-restart probe** chờ broker lấy lại đủ replica in-sync (mặc định 100%) mới sang pod sau. Probe lỗi thì **fail closed**: hoãn chứ không đi tiếp.
 
 ## Vì sao
-- Theo Redpanda: đồng bộ qua quorum khác hẳn async: không có cửa sổ mất dữ liệu, không có thao tác promote. (Bài không nói chi phí độ trễ ghi khi quorum trải nhiều region.)
+- Theo Redpanda: đồng bộ qua quorum khác hẳn async: không có cửa sổ mất dữ liệu, không có thao tác promote. (Bài không nói chi phí latency ghi khi quorum trải nhiều region.)
 - "Ready" của Kubernetes không biết trạng thái sao chép; chỉ hệ lưu trữ mới biết restart lúc nào là an toàn.
 
 ## Bài học cho SWE
-- Sync quorum trải nhiều region đổi độ trễ ghi lấy RPO = 0; async đổi ngược lại. Chọn theo dữ liệu nào không được mất ([[failover-va-replica]], [[do-tin-cay-va-multi-region]]).
+- Sync quorum trải nhiều region đổi latency ghi lấy RPO = 0; async đổi ngược lại. Chọn theo dữ liệu nào không được mất ([[failover-va-replica]], [[do-tin-cay-va-multi-region]]).
 - Cần ít nhất ba miền lỗi để mất một miền vẫn còn đa số.
 - Rolling restart hệ có trạng thái phải hỏi trạng thái replica thật của từng node, không dựa vào health check chung; khi không chắc thì dừng ([[deploy-va-release-an-toan]]).
 

@@ -19,7 +19,7 @@ fulltext: true
 > Bài 5 trong series của Nick Craver (bài cuối đã viết). Bài trước: [[stackoverflow-2018-monitoring]]. Chi tiết hoá phần "cache 2 tầng" trong [[stackoverflow-2016-architecture]].
 
 ## Bối cảnh
-- Thang độ trễ (2019): RAM khoảng 100 ns; một lần gọi Redis qua LAN của họ 0,2–0,5 ms (chậm hơn RAM 2.000–5.000 lần); trang câu hỏi render trung bình **18–20 ms**, nên vài lần gọi Redis đã chiếm một phần đáng kể.
+- Thang latency (2019): RAM khoảng 100 ns; một lần gọi Redis qua LAN của họ 0,2–0,5 ms (chậm hơn RAM 2.000–5.000 lần); trang câu hỏi render trung bình **18–20 ms**, nên vài lần gọi Redis đã chiếm một phần đáng kể.
 - Nguyên tắc chung theo tác giả: **chỉ cache khi cần**. Cache tốn bộ nhớ, tốn GC, phải invalidate và khó debug hơn.
 - Redis ngày 30/7/2019: máy 256 GB nhưng dùng dưới 96 GB; khoảng 1,6 tỷ lệnh/ngày (đỉnh 87K/giây); CPU trung bình **2%**; 124 triệu key; cho 308 triệu HTTP hit. Họ chia ra nhiều instance để tổ chức, không phải vì hiệu năng.
 
@@ -36,7 +36,7 @@ fulltext: true
   - **bảng khoá theo key trên mỗi server** (`ConcurrentDictionary`) để 400 request cùng miss chỉ tạo **một** lần gọi DB;
   - hàm lookup nhận giá trị cũ, nên lỗi thì log rồi trả lại giá trị cũ. Theo tác giả, dữ liệu hơi cũ luôn tốt hơn trang lỗi (trừ khi tính năng không cho phép).
 - **Không dùng DTO riêng cho cache:** cache thẳng kiểu mà Dapper trả về, serialize bằng protobuf-net. Ít kiểu dữ liệu thì ít allocation hơn.
-- **Kiểu dữ liệu Redis khác:** List làm hàng đợi (gộp sự kiện, thao tác tài khoản), Set, Hash (ngày hoạt động mới nhất của từng site để quyết định có chạy badge không), Sorted Set (100 trace chậm nhất mỗi route). Pub/sub cũng dùng cho websocket.
+- **Kiểu dữ liệu Redis khác:** List làm queue (gộp sự kiện, thao tác tài khoản), Set, Hash (ngày hoạt động mới nhất của từng site để quyết định có chạy badge không), Sorted Set (100 trace chậm nhất mỗi route). Pub/sub cũng dùng cho websocket.
 - **Bỏ output cache:** nhiều năm họ cache nguyên HTML của trang chủ, trang câu hỏi, RSS. Nhưng phải tách theo nhiều biến thể (ẩn danh, mobile, kiểu nén), và **khoảng 80% câu hỏi được xem trong mỗi hai tuần**, nên tỉ lệ hit thấp. Còn chi phí bộ nhớ và GC (chuỗi lớn vào large object heap) thì cao. Kết quả là cache "hại nhiều hơn lợi"; nay không output cache gì, trừ vài route RSS có tỉ lệ hit cao.
 
 ## Sự cố được kể lại

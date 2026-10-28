@@ -39,7 +39,7 @@ fulltext: true
 ## Bài học cho SWE
 - Rate limit theo người dùng là phòng ngừa; load shedding theo trạng thái hệ là kiểm soát thiệt hại; cần cả hai.
 - Bộ bảo vệ không được thành điểm lỗi mới: fail open, có công tắc tắt, dark launch trước.
-- Giới hạn đồng thời đổi mô hình lập trình của client ("chia N worker xử lý hàng đợi" thay cho "dội API rồi lùi khi 429").
+- Giới hạn đồng thời đổi mô hình lập trình của client ("chia N worker xử lý queue" thay cho "dội API rồi lùi khi 429").
 
 ## Liên quan
 - [[load-shedding-va-backpressure]]

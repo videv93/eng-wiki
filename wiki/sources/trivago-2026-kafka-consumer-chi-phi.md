@@ -31,7 +31,7 @@ fulltext: true
 2. Một `Mono.delayElement` giữ mỗi message ít nhất **75 giây** (để downstream kịp chuẩn bị dữ liệu); không blocking nhưng bị chặn trần bởi concurrency của `flatMap` (mặc định 256): tối đa khoảng concurrency / số giây trễ.
 3. Thread pool của gRPC client chỉ 15 thread trong khi server có latency trung bình 7 giây, tối đa 30 giây, throughput 250 msg/giây.
 
-Mỗi vấn đề cắn ở một kịch bản khác nhau, nên **sửa riêng từng cái gần như không đổi gì**. Sửa cả ba (reactor-kafka, `flatMap` 10.000, pool gRPC 400) thì test đạt 8.000 msg/giây. Bản production: thêm cờ `IsFinished` để bỏ hẳn độ trễ trong RAM, chỉnh pool gRPC vừa phải.
+Mỗi vấn đề cắn ở một kịch bản khác nhau, nên **sửa riêng từng cái gần như không đổi gì**. Sửa cả ba (reactor-kafka, `flatMap` 10.000, pool gRPC 400) thì test đạt 8.000 msg/giây. Bản production: thêm cờ `IsFinished` để bỏ hẳn latency trong RAM, chỉnh pool gRPC vừa phải.
 
 ## Kết quả (theo trivago, 2026)
 - Pod từ **60 xuống 6** (chi phí deploy giảm 83%).

@@ -19,7 +19,7 @@ fulltext: true
 > Bài đi kèm paper SIGIR eCom 2022. Phần huấn luyện model (in-batch negative, cascade training, multi-task) chỉ tóm tắt ngắn; wiki giữ phần phục vụ và vị trí của retrieval bằng vector trong hệ search.
 
 ## Bối cảnh
-- 2022: catalog hơn 1 tỉ sản phẩm từ hơn 900 nhà bán lẻ. Query lệch mạnh: dưới 1.000 query phổ biến chiếm hơn 50% traffic, còn lại là đuôi dài từ rất cụ thể tới rất rộng. Với query phổ biến hoặc cụ thể có thể dựa vào tương tác cũ và khớp danh mục/thương hiệu/từ khoá; đuôi dài thì không.
+- 2022: catalog hơn 1 tỉ sản phẩm từ hơn 900 nhà bán lẻ. Query lệch mạnh: dưới 1.000 query phổ biến chiếm hơn 50% traffic, còn lại là long tail từ rất cụ thể tới rất rộng. Với query phổ biến hoặc cụ thể có thể dựa vào tương tác cũ và khớp danh mục/thương hiệu/từ khoá; long tail thì không.
 
 ## Thay đổi chính
 - **ITEMS**: model hai tháp (bi-encoder, Sentence Transformers) chiếu query và sản phẩm vào cùng không gian vector. Hai tháp độc lập nên **embedding sản phẩm không phụ thuộc query** và tính trước được. Huấn luyện từ log tìm kiếm (thêm vào giỏ sau khi tìm), lọc nhiễu "mua kèm" bằng ngưỡng tần suất, thêm query tổng hợp cho sản phẩm chưa có lượt mua.

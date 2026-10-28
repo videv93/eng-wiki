@@ -23,7 +23,7 @@ fulltext: true
   - Teams tăng trưởng nên số máy cố định không còn đủ;
   - không muốn kỹ sư phải tới data center sửa phần cứng;
   - **tuân thủ SOC 2** dễ hơn trên Azure (lần SOC 2 đầu năm 2020 rất tốn công);
-  - dễ dựng môi trường tạm để thử nghiệm.
+  - dễ dựng ephemeral environment để thử nghiệm.
 - **Kiến trúc multi-tenant hai tầng:**
   - DB trung tâm `Sites` liệt kê 173 site của mạng; mỗi site có DB nội dung riêng; site được chọn theo host;
   - Teams là tầng tenant thứ hai: `stackoverflow.com/c/yourteam`;
@@ -34,7 +34,7 @@ fulltext: true
 - **Kế hoạch v2: đưa cả ba tier lên cùng lúc, chia 5 pha:**
   1. chuyển Teams sang domain riêng `stackoverflowteams.com`;
   2. tách hạ tầng Teams khỏi site public ngay trong data center;
-  3. dựng môi trường Azure làm **bản sao chỉ đọc**, data center vẫn là primary;
+  3. dựng môi trường Azure làm **read replica**, data center vẫn là primary;
   4. chuyển Azure thành primary;
   5. cắt liên kết với data center.
 - **Pha 1 (bài này):**

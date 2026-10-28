@@ -22,7 +22,7 @@ fulltext: true
 - Bài ra mắt server MCP **remote** (`mcp.replicate.com`) cho Claude, Cursor, VS Code tìm, so sánh và chạy model; giữ phần thiết kế.
 
 ## Thay đổi chính
-- **Lọc phản hồi bằng jq:** JSON của API (danh sách model kèm đầu vào, đầu ra, mô tả) dễ làm đầy cửa sổ ngữ cảnh. Công cụ do Stainless viết để model tự sinh một biểu thức `jq` theo schema phản hồi và nhiệm vụ, chạy bằng bản WebAssembly, và chỉ trả phần liên quan.
+- **Lọc phản hồi bằng jq:** JSON của API (danh sách model kèm đầu vào, đầu ra, mô tả) dễ làm đầy context window. Công cụ do Stainless viết để model tự sinh một biểu thức `jq` theo schema phản hồi và nhiệm vụ, chạy bằng bản WebAssembly, và chỉ trả phần liên quan.
 - **Vận hành:** chạy trên Cloudflare Workers với OAuth Provider Framework: người dùng nhập API token của Replicate trên một trang web, token nằm trong Cloudflare KV. Theo bài, công cụ AI không bao giờ thấy token; server làm trung gian gọi API thay người dùng.
 
 ## Bài học cho SWE

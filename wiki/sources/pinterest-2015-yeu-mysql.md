@@ -26,7 +26,7 @@ fulltext: true
 - Đợt tái kiến trúc lớn, bỏ bớt "đồ xịn", với bốn câu hỏi cho mỗi công nghệ: có đáp ứng yêu cầu không, scale tới đâu (tránh scale sớm), chi phí có đáng không, **trưởng thành tới đâu** (quan trọng nhất sau yêu cầu cơ bản).
 - Hai bài học: **đừng là người dùng lớn nhất** của một công nghệ (vấn đề bị khuếch đại); **giữ đơn giản**, công nghệ nào cũng sẽ hỏng.
 - "Độ trưởng thành = (máu + mồ hôi) / độ phức tạp". Công nghệ non: khó tuyển người, ít cộng đồng để tra lỗi lúc 2 giờ sáng, dễ hỏng nặng. Theo tác giả, Pinterest từng mất dữ liệu bất ngờ trên gần như mọi công nghệ đã dùng, trừ MySQL; họ chưa bao giờ để bản gốc dữ liệu ở hệ nào khác ngoài MySQL thời đầu.
-- Chỗ không nên dùng MySQL, theo tác giả: tìm kiếm không gian nhiều chiều (vector đặc trưng), ghi rất nhanh khi chấp nhận nhất quán cuối (HBase, Cassandra), hàng đợi/feed (dùng Redis, công ty lớn thì HBase; Pinterest dùng HBase cho feed), log (Kafka → Secor → S3 → MapReduce). Scale vượt một máy thì cần shard tự làm (bài hẹn viết sau).
+- Chỗ không nên dùng MySQL, theo tác giả: tìm kiếm không gian nhiều chiều (vector đặc trưng), ghi rất nhanh khi chấp nhận eventual consistency (HBase, Cassandra), queue/feed (dùng Redis, công ty lớn thì HBase; Pinterest dùng HBase cho feed), log (Kafka → Secor → S3 → MapReduce). Scale vượt một máy thì cần shard tự làm (bài hẹn viết sau).
 
 ## Vì sao
 - Tác giả cho rằng phần lớn startup có yêu cầu kỹ thuật bình thường; rủi ro của công nghệ non lớn hơn lợi ích.

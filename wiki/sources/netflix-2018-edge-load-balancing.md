@@ -24,7 +24,7 @@ fulltext: true
 - Nguyên tắc: làm trong khung load balancer có sẵn để đội khác dùng lại (tuỳ biến cũ gắn chặt vào Zuul); học từ cách đã thử ở stack IPC khác; **tránh state phân tán**, quyết định cục bộ; **tránh cấu hình phía client và chỉnh tay** (cấu hình đặt ở client của đội khác sẽ lệch với thực tế server), ưu tiên cơ chế thích nghi, ngưỡng tĩnh thì để server báo lúc chạy.
 - Ý chính: client thấy rõ nhất **latency** của server, server biết rõ nhất **utilization** của chính nó; kết hợp cả hai.
 - **Join-the-shortest-queue** riêng lẻ trên nhiều load balancer gây **herding** (cùng chọn server ít tải rồi đè nó), và mỗi LB chỉ thấy phần kết nối của mình (thường "chọn giữa 0 và 0"). Chia sẻ state giữa các LB thì phải giải bài toán state phân tán (vận hành, bán kính hỏng khi dữ liệu sai, chi phí DB).
-- **Server tự báo utilization** qua header response `X-Netflix.server.utilization` (số request đang xử lý / mức tối đa, kèm target tuỳ chọn); thụ động theo response thay vì poll health-check. Thử CPU và load average thì dao động vì là trung bình trượt có độ trễ.
+- **Server tự báo utilization** qua header response `X-Netflix.server.utilization` (số request đang xử lý / mức tối đa, kèm target tuỳ chọn); thụ động theo response thay vì poll health-check. Thử CPU và load average thì dao động vì là trung bình trượt có latency.
 - **Choice-of-2** thay round-robin: chọn ngẫu nhiên hai server, so điểm gộp từ ba yếu tố: sức khoẻ phía client (tỉ lệ lỗi kết nối), utilization server báo, số request đang gửi từ LB này. Không dựa một yếu tố: server hỏng từ chối nhanh sẽ báo utilization thấp và hút thêm traffic.
 - Lọc mỗi request các server vượt ngưỡng utilization/sức khoẻ (best-effort N lần rồi bỏ lọc); **probation**: server chưa trả lời lần nào chỉ được một request đang chờ; **warmup** tăng dần trong 90 giây đầu; **decay** thống kê về 0 trong 30 giây để server không bị loại vĩnh viễn.
 - Load test tổng hợp (Zuul 200 node → origin 20 instance + nhóm 20 instance chậm): giảm load-shedding và lỗi kết nối nhiều bậc độ lớn so với round-robin, latency trung bình và đuôi giảm khoảng 3 lần; riêng utilization do server báo đóng góp một bậc giảm lỗi và phần lớn giảm latency. Nhóm chậm chỉ nhận khoảng 15% traffic thay vì 50%.
@@ -39,4 +39,4 @@ fulltext: true
 
 ## Liên quan
 - [[load-shedding-va-backpressure]] · [[hot-partition-va-thundering-herd]]
-- Cân bằng tải theo utilization do backend báo ở Dropbox: [[dropbox-2019-bandaid-load-balancing]]
+- Load balancing theo utilization do backend báo ở Dropbox: [[dropbox-2019-bandaid-load-balancing]]

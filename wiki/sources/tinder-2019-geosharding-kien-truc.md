@@ -8,7 +8,7 @@ difficulty: "Trung bình"
 assessed_by: wiki   # sheet "Roadmap đọc" không có stage/difficulty
 roadmap: "2. Lõi dữ liệu & mở rộng"
 url: "https://medium.com/tinder/geosharded-recommendations-part-2-architecture-3396a8a7efb"
-tags: "Sharding, Elasticsearch, Cân bằng tải, Performance test"
+tags: "Sharding, Elasticsearch, Load balancing, Performance test"
 concepts: ["sharding-va-tach-database", "hot-partition-va-thundering-herd"]
 fulltext: true
 ---

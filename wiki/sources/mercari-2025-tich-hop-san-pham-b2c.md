@@ -28,7 +28,7 @@ fulltext: true
 - **Sync Tracker:** chống trùng theo message ID, kiểm timestamp chống event đến sai thứ tự, ghi lại để giám sát và audit.
 - Chuỗi tách bước: sync → lưu → phát event → SearchIndexer cập nhật index bất đồng bộ, không chặn luồng sync.
 - **Ranh giới trong modular monolith:** một module riêng nhận event từ Shops và đổi sang model của Global Foundation, chỉ gọi API nội bộ của module inventory; inventory có API riêng cho sản phẩm có biến thể nhưng dùng lại API nội bộ sẵn có; search thống nhất interface cho C2C và B2C.
-- **Phát hành theo bậc:** live sync bắt đầu với **một shop**; index nhưng mặc định loại sản phẩm shop khỏi kết quả search; bật hiển thị qua feature flag cho người dùng nội bộ; rồi thêm shop vào whitelist bằng cấu hình. Historical sync chạy giờ thấp điểm, từ shop ít sản phẩm tới shop nhiều, chỉnh RPS theo capacity của cả service phụ thuộc, thử lại phần lỗi.
+- **Phát hành theo bậc:** live sync bắt đầu với **một shop**; index nhưng mặc định loại sản phẩm shop khỏi kết quả search; bật hiển thị qua feature flag cho người dùng nội bộ; rồi thêm shop vào whitelist bằng cấu hình. Historical sync chạy giờ thấp điểm, từ shop ít sản phẩm tới shop nhiều, chỉnh RPS theo capacity của cả service phụ thuộc, retry phần lỗi.
 
 ## Vì sao
 - Dữ liệu trong event có thể cũ hoặc thiếu; đọc lại từ nguồn sự thật đổi lấy độ đầy đủ, với giá là phụ thuộc vào API của hệ khác (cần retry, rate limit, xuống cấp nhẹ nhàng).

@@ -19,7 +19,7 @@ fulltext: true
 > Bài khách (Eric Laguer, Equal Experts, một công ty dịch vụ IT) đăng trên blog của nhà cung cấp, kể dự án cho một khách FinTech không nêu tên. Ít số liệu (không có con số latency trước/sau); mọi nhận định ghi "theo Equal Experts".
 
 ## Bối cảnh
-- Khách FinTech cần hệ **cảnh báo dữ liệu thị trường** độ trễ thấp: trung bình đầu-cuối vài chục ms.
+- Khách FinTech cần hệ **cảnh báo dữ liệu thị trường** low latency: trung bình đầu-cuối vài chục ms.
 - Stack đề xuất ban đầu: Kafka, Kafka Connect, Flink, ksqlDB, Vert.x. Khó cân số partition: ít quá thì Flink không tận dụng được chia dữ liệu, nhiều quá thì metadata của Kafka trong ZooKeeper thành gánh nặng.
 
 ## Thay đổi chính

@@ -18,7 +18,7 @@ fulltext: true
 
 ## Bối cảnh
 - HRT dùng Prometheus làm thành phần chính để giám sát hạ tầng toàn cầu, cả metric host lẫn metric service, cho môi trường giao dịch live và cụm nghiên cứu. Một instance scale lên rất xa nhưng vẫn có trần phần cứng.
-- Hai cách scale cộng đồng khuyên: **federation** (mỗi DC/service một instance, một instance "global" gom một phần dữ liệu) và **sharding** (gom lại cũng qua federation). Một instance mỗi DC hợp với môi trường giao dịch phân tán, nhưng không hợp với một cụm nghiên cứu lớn; federation lại mất khả năng tổng hợp ad-hoc trên toàn bộ dữ liệu, vì chỉ query được phần đã kéo về instance global.
+- Hai cách scale cộng đồng khuyên: **federation** (mỗi DC/service một instance, một instance "global" gom một phần dữ liệu) và **sharding** (gom lại cũng qua federation). Một instance mỗi DC hợp với môi trường distributed transaction, nhưng không hợp với một cụm nghiên cứu lớn; federation lại mất khả năng tổng hợp ad-hoc trên toàn bộ dữ liệu, vì chỉ query được phần đã kéo về instance global.
 
 ## Thay đổi chính
 - **Sharding + remote read:** hai loại instance. *Shard* chỉ lo scrape và ingest, nhiều shard hợp lại thành bộ dữ liệu đầy đủ. *Query node* không scrape gì, chỉ đọc remote từ các shard và chạy query, recording rule, alert.

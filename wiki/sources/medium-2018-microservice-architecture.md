@@ -26,10 +26,10 @@ read_via: browser
   4. **Thử công nghệ mới** khó.
 
 ## Thay đổi chính
-- Định nghĩa microservice bằng ba nguyên tắc: **một mục đích**, **ghép lỏng**, **gắn kết cao** (hành vi và dữ liệu liên quan nằm cùng chỗ). Thiếu cái thứ ba thì thành **"distributed monolith"**, theo Medium tệ hơn monolith tập trung.
+- Định nghĩa microservice bằng ba nguyên tắc: **một mục đích**, **loose coupling**, **gắn kết cao** (hành vi và dữ liệu liên quan nằm cùng chỗ). Thiếu cái thứ ba thì thành **"distributed monolith"**, theo Medium tệ hơn monolith tập trung.
 - Bảy chiến lược:
   - Chỉ tạo service mới khi có **giá trị sản phẩm hoặc kỹ thuật rõ**; "mười năm nữa vẫn còn monolith cũng được".
-  - **Không chia sẻ persistent storage** giữa service: một loại dữ liệu chỉ một service sở hữu; service khác gọi API, nhận sự kiện qua queue, hoặc giữ bản sao chỉ đọc qua ETL. Ví dụ: service gợi ý không đọc thẳng bảng post trong DynamoDB.
+  - **Không chia sẻ persistent storage** giữa service: một loại dữ liệu chỉ một service sở hữu; service khác gọi API, nhận sự kiện qua queue, hoặc giữ read replica qua ETL. Ví dụ: service gợi ý không đọc thẳng bảng post trong DynamoDB.
   - **Tách "xây service" khỏi "chạy service"**: Istio + Envoy sidecar cho mạng, **gRPC** cho giao tiếp, container trên ECS chuyển dần sang Kubernetes, hệ build/deploy riêng BBFD (service khai cổng, lệnh build/test/start, phần còn lại do nền tảng lo).
   - Observability **đồng nhất ngay từ đầu**: mỗi service tự có dashboard, alert, log search Datadog; LightStep cho tracing.
   - Không phải service nào cũng viết lại từ đầu: nếu Node.js hợp và code tốt thì **bóc khỏi monolith**.
@@ -48,5 +48,5 @@ read_via: browser
 - Monolith module hoá tốt là tiền đề rẻ nhất cho việc tách sau này.
 
 ## Liên quan
-- [[medium-2015-hotspot-dynamodb]] (cùng công ty, DynamoDB) · [[medium-2020-email-digest]] (hai năm sau: hàng đợi và service không do mình sở hữu)
+- [[medium-2015-hotspot-dynamodb]] (cùng công ty, DynamoDB) · [[medium-2020-email-digest]] (hai năm sau: queue và service không do mình sở hữu)
 - [[monolith-va-microservices]] · [[nen-tang-noi-bo-cho-service]]

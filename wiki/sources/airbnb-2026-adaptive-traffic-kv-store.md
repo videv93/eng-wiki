@@ -24,10 +24,10 @@ fulltext: true
 
 ## Thay đổi chính
 Mục tiêu đổi từ "không sập" sang **tối đa goodput**: làm được nhiều việc có ích nhất mà không giảm hiệu năng. Họ thêm ba lớp.
-- **Resource-aware rate control:** tính phí mỗi request theo **request unit (RU)**, gồm chi phí cố định, số byte và latency. Latency bắt được khác biệt giữa đọc trúng cache và đọc đĩa. Hệ số được hiệu chỉnh bằng load test. Mỗi dispatcher giữ một token bucket theo RU, nạp lại mỗi epoch ngắn, nên không cần phối hợp giữa các node.
+- **Resource-aware rate control:** tính phí mỗi request theo **request unit (RU)**, gồm chi phí cố định, số byte và latency. Latency bắt được khác biệt giữa đọc cache hit và đọc đĩa. Hệ số được hiệu chỉnh bằng load test. Mỗi dispatcher giữ một token bucket theo RU, nạp lại mỗi epoch ngắn, nên không cần phối hợp giữa các node.
 - **Load shedding theo mức quan trọng:**
   - **tỷ lệ latency** = p95 dài hạn / p95 ngắn hạn. Bình thường gần 1,0; tụt về khoảng 0,3 tức là latency đang tăng vọt. Khi đó tăng giá RU cho một lớp client ít quan trọng để bucket của nó cạn nhanh hơn, rồi mở rộng dần sang lớp khác;
-  - hàng đợi kiểu **CoDel**: request chờ quá lâu trong hàng thì bị fail sớm, giải phóng luồng cho việc ưu tiên hơn;
+  - queue kiểu **CoDel**: request chờ quá lâu trong hàng thì bị fail sớm, giải phóng luồng cho việc ưu tiên hơn;
   - traffic quan trọng (hỗ trợ khách, trust & safety) luôn được giữ.
 
   Theo Airbnb, thời gian hồi phục giảm khoảng một nửa.

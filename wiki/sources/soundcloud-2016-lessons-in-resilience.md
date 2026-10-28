@@ -38,7 +38,7 @@ Chính sách retry của client; khi traffic tăng đột ngột thì chặn ở
 
 ## Bài học cho SWE
 - Circuit breaker theo **cả service** và theo **lỗi liên tiếp** là quá thô; theo **từng instance** và **tỉ lệ trong cửa sổ** thì chính xác hơn ([[load-shedding-va-backpressure]]).
-- Ngắt mạch kết hợp load balancing phía client biến "service hỏng" thành "bỏ qua vài instance hỏng".
+- Circuit breaker kết hợp load balancing phía client biến "service hỏng" thành "bỏ qua vài instance hỏng".
 - Đưa chính sách chịu lỗi vào thư viện RPC chung, với mặc định hợp lý ([[nen-tang-noi-bo-cho-service]]).
 
 ## Liên quan

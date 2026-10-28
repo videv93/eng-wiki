@@ -21,7 +21,7 @@ fulltext: true
 - Facebook bật GTID trên **mọi instance MySQL production** trong vài tháng (2014).
 
 ## Thay đổi chính
-- **Kế hoạch triển khai chính thức không dùng được:** `gtid_mode` không đổi được lúc đang chạy và phải giống nhau giữa primary và replica, nên tài liệu bảo đặt primary read-only rồi **tắt cả replica set cùng lúc**, trái với yêu cầu sẵn sàng cao.
+- **Kế hoạch triển khai chính thức không dùng được:** `gtid_mode` không đổi được lúc đang chạy và phải giống nhau giữa primary và replica, nên tài liệu bảo đặt primary read-only rồi **tắt cả replica set cùng lúc**, trái với yêu cầu high availability.
 - **Họ sửa MySQL (fb-mysql):** cho phép replica có GTID bật nhận dữ liệu từ primary có GTID tắt, và không gán GTID trên server read-only. Quy trình cho từng replica set:
   1. restart lần lượt từng replica để bật GTID;
   2. promote một replica lên primary như bình thường (primary cũ cố ý bị ngắt replication);

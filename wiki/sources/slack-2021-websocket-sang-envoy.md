@@ -18,7 +18,7 @@ fulltext: true
 
 ## Bối cảnh
 - Hàng triệu user kết nối đồng thời lúc cao điểm, gửi nhau rất nhiều tin nhắn nhỏ qua **websocket** vào hệ "wss" (tin nhắn, presence, app). Từ đầu Slack dùng **HAProxy** ở nhiều region AWS để kết thúc websocket gần user.
-- **Vấn đề reload:** danh sách backend đổi thường xuyên. Cách Runtime API đã gây sự cố trước đây; cách render backend vào file cấu hình rồi reload thì mỗi lần reload sinh tiến trình mới, tiến trình cũ phải giữ hàng giờ cho websocket dài sống rút dần, phải định kỳ dọn tiến trình cũ và giới hạn tần suất reload. Cả hai cách đều cần hạ tầng phụ.
+- **Vấn đề reload:** danh sách backend đổi thường xuyên. Cách Runtime API đã gây sự cố trước đây; cách render backend vào file cấu hình rồi reload thì mỗi lần reload sinh tiến trình mới, tiến trình cũ phải giữ hàng giờ cho websocket dài sống rút dần, phải định kỳ dọn tiến trình cũ và rate limiting reload. Cả hai cách đều cần hạ tầng phụ.
 
 ## Thay đổi chính
 - **Lý do chọn Envoy (quyết định 2019):** cluster và endpoint cấu hình động (EDS) nên đổi endpoint không cần reload; đổi code/cấu hình thì **hot restart không rớt kết nối**, giữ cả số liệu thống kê; zone-aware routing, outlier detection, **panic routing** (khi tỷ lệ host khoẻ dưới ngưỡng thì gửi cho mọi host, theo Slack đã giúp trong sự cố 4/1/2021, [[slack-2021-su-co-4-1-2021]]). Thêm nữa: Envoy đã là data plane của service mesh, có người giỏi Envoy trong nhà, và dùng một phần mềm thay vì hai.

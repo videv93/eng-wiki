@@ -24,7 +24,7 @@ fulltext: true
 - Ràng buộc: không downtime cho luồng người dùng; hệ mới phải scale theo số thành viên tăng nhanh; là **hệ SOX** nên mọi công cụ migration phải tuân quy trình kiểm toán; không được làm chậm các team khác cũng đang migrate và mở nước mới.
 
 ## Thay đổi chính
-- **Tách Oracle theo nhu cầu nhất quán:** dữ liệu subscriber sang **Cassandra** (cần multi-region, sẵn sàng cao); dữ liệu thanh toán cần giao dịch ACID sang **MySQL**.
+- **Tách Oracle theo nhu cầu nhất quán:** dữ liệu subscriber sang **Cassandra** (cần multi-region, high availability); dữ liệu thanh toán cần giao dịch ACID sang **MySQL**.
 - **Đơn giản hoá trước khi chuyển:** chặt code thành module nhỏ, chuyển tax service lên cloud trước; bỏ việc phục vụ lịch sử billing từ các bảng lớn dùng chung, xây app mới ghi sự kiện billing vào Cassandra; **purge dữ liệu**: xét từng bảng, hỏi team pháp lý và CSKH họ thật sự cần lịch sử nào, chuyển phần còn lại sang kho khác rồi xoá.
 - **Công cụ để vừa an toàn vừa tuân thủ:** proxy và redirector đẩy dữ liệu ngược về DC để ứng dụng chưa chuyển không bị ảnh hưởng; Spinnaker ghi sự kiện deploy cho audit; Cassandra client có xác thực và audit; **comparator** đối chiếu dữ liệu Cassandra với Oracle theo từng nước qua Hive.
 - **Thử trước bằng dữ liệu sạch:** các nước mới mở được chạy luôn trên một hạ tầng billing "gầy" ở cloud, rồi mới mở rộng cho nước cũ lớn (Mỹ có cả DVD).

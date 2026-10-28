@@ -19,7 +19,7 @@ fulltext: true
 > Bài do TPM phụ trách chương trình viết, thiên về quy trình; không có số liệu tuân thủ hay độ tin cậy trước/sau.
 
 ## Bối cảnh
-- Hơn 100 triệu người dùng, 90% Fortune 100 là khách; GitHub cần trả nợ kỹ thuật, tăng độ tin cậy và khả năng quan sát. Từ đó có chương trình quản trị kỹ thuật Fundamentals với ba trụ: Accessibility, Security, Availability.
+- Hơn 100 triệu người dùng, 90% Fortune 100 là khách; GitHub cần trả nợ kỹ thuật, tăng độ tin cậy và observability. Từ đó có chương trình quản trị kỹ thuật Fundamentals với ba trụ: Accessibility, Security, Availability.
 
 ## Thay đổi chính
 - **Thuộc tính service nằm trong repo:** mỗi service có một file YAML giữ tầng (tier 0–3 theo mức quan trọng), QoS (critical, best effort, maintenance…), loại service, và chủ sở hữu (sponsor, team, kênh liên lạc).

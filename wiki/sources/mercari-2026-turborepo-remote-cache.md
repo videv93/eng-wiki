@@ -29,7 +29,7 @@ fulltext: true
 - **Hai dạng:** action JavaScript khởi động server như tiến trình Node.js nền và tự đặt `TURBO_API`, `TURBO_TOKEN`, `TURBO_TEAM` (người dùng chỉ thêm một bước vào workflow); với build trong Docker thì chạy server như **container sidecar** chung network namespace, khởi động sau bước lấy credential (nên không dùng service container của GitHub, vốn khởi động từ đầu job).
 
 ## Kết quả (theo Mercari)
-- Trên monorepo của chính đội: build vốn nhanh, cải thiện ít dù tỉ lệ trúng cache cao.
+- Trên monorepo của chính đội: build vốn nhanh, cải thiện ít dù tỉ lệ cache hit cao.
 - Trên một repo lớn, module hoá tốt: thời gian task Turbo giảm khoảng **50%**, tổng thời gian job giảm khoảng **30%**.
 - Khi thay đổi chạm nhiều package, có lúc **chậm hơn**: server cache mất khoảng **10 giây** khởi động, ăn hết lợi ích với task ngắn; họ tính viết server nhẹ hơn.
 - Repo có một ứng dụng lớn không phụ thuộc package nội bộ thì gần như không lợi gì; theo họ, đây là động lực để module hoá.

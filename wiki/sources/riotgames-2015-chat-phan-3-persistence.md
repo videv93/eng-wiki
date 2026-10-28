@@ -42,7 +42,7 @@ fulltext: true
 
 ## Bài học cho SWE
 - Chọn DB quen thuộc lúc đầu là hợp lý; đổi khi gặp đúng ba dấu hiệu: chỉ scale dọc, SPOF, migration schema tốn downtime ([[chon-database-theo-workload]]).
-- Từ bỏ nhất quán mạnh thì phải trả bằng **logic gộp xung đột** ở ứng dụng; CRDT trên mutation log là một cách làm việc đó xác định ([[giao-dich-phan-tan]]).
+- Từ bỏ strong consistency thì phải trả bằng **logic gộp xung đột** ở ứng dụng; CRDT trên mutation log là một cách làm việc đó xác định ([[giao-dich-phan-tan]]).
 - Đặt kho mới lên phần cứng sẵn có giúp migrate nhanh, đổi lại hai hệ chung tài nguyên.
 
 ## Liên quan

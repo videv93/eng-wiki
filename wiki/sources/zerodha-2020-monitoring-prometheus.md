@@ -26,7 +26,7 @@ fulltext: true
 - Xét Thanos nhưng theo Zerodha quá nhiều thành phần, vận hành nặng không cần thiết; chọn **VictoriaMetrics** (một binary, lúc đó còn mới) vì tin tác giả chính qua các dự án Go khác và benchmark ghi tốt, ít RAM/đĩa. Prometheus ghi đĩa cục bộ và song song đẩy remote; WAL giữ dữ liệu khi remote không sẵn sàng. Khoảng 56 tỉ data point sau dọn theo retention, ingest hàng chục nghìn series mỗi giây (2020); Grafana dùng VictoriaMetrics như datasource Prometheus, truy vấn gộp xuyên cụm.
 - **Cấu hình xuyên cụm:** Prometheus Operator; Kustomize với `base` dùng chung và `overlay` theo cụm (số replica, endpoint remote, Alertmanager ngoài cụm). Mỗi Prometheus gắn `externalLabels` (`zero_cluster: eks-cluster-dev`) để metric hai cụm không trùng nhau khi gom về một kho.
 - **Alertmanager tập trung** cho mọi Prometheus, khử trùng alert; đẩy sang Google Chat bằng công cụ tự viết. Rule và cấu hình alert nằm trong repo GitLab; CI lint, kiểm rồi đẩy lên S3, một sync server trên cụm Alertmanager tự reload khi có cấu hình mới.
-- Exporter tự viết: `store-exporter` lấy dữ liệu từ PostgreSQL/MySQL thành metric để vẽ và alert theo bất thường nghiệp vụ; exporter HTTP nhúng cho metric RED; exporter đọc API AWS (băng thông và sức khoẻ đường P2P, chính sách snapshot EBS).
+- Exporter tự viết: `store-exporter` lấy dữ liệu từ PostgreSQL/MySQL thành metric để vẽ và alert theo bất thường nghiệp vụ; exporter HTTP nhúng cho metric RED; exporter đọc API AWS (bandwidth và sức khoẻ đường P2P, chính sách snapshot EBS).
 
 ## Vì sao
 - Theo Zerodha: giữ ít phụ thuộc ở ứng dụng quan trọng, và chọn thành phần vận hành đơn giản (một binary) hơn kiến trúc nhiều mảnh.

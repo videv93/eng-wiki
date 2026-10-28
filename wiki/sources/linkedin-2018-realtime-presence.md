@@ -32,7 +32,7 @@ fulltext: true
 
 ## Bài học cho SWE
 - Trạng thái "đang có mặt" nên suy ra từ heartbeat + TTL, và "vắng mặt" cần một timer riêng vì không có event nào báo.
-- Chọn *d* là đánh đổi giữa tải heartbeat và độ trễ phát hiện offline.
+- Chọn *d* là đánh đổi giữa tải heartbeat và latency phát hiện offline.
 - Sticky routing best-effort đủ để tránh trùng việc khi state thật nằm ở kho chung.
 
 ## Liên quan

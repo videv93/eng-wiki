@@ -33,7 +33,7 @@ fulltext: true
 ## Bài học cho SWE
 - Khi lớp dưới chỉ cho cấp quyền theo app, thực thi phạm vi theo use case ở server và kiểm lại response.
 - Ràng buộc response với giao dịch (nonce + định danh) để không dùng lại được.
-- Xoay vòng khoá gốc là sự kiện thường lệ: thiết kế cho nhiều khoá cùng hợp lệ.
+- Key rotation gốc là sự kiện thường lệ: thiết kế cho nhiều khoá cùng hợp lệ.
 - Tách mô hình nội bộ khỏi API của nhà cung cấp bằng lớp ánh xạ.
 
 ## Liên quan

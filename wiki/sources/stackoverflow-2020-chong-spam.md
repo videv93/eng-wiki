@@ -23,7 +23,7 @@ fulltext: true
 
 ## Thay đổi chính (các lớp, từ ngoài vào trong)
 1. **Rate limit ở tầng thấp:** gửi request nhanh hơn sức người thì nhận **HTTP 429**. Ngưỡng cố ý không công bố. SRE có thể chặn hẳn IP gây phiền; danh sách exit node của Tor là công khai nên có thể tắt truy cập qua Tor khi cần.
-2. **SpamRam (trong app):** hệ tự viết kiểm tra mọi bài mới. Bài bị chặn sẽ đưa IP nguồn vào cơ chế chặn: chặn hẳn, giới hạn tốc độ mạnh, hoặc cấm đăng ("Bạn không thể đăng do lượng spam/lạm dụng từ mạng của bạn"). Cờ spam của user và moderator (kể cả khi moderator xoá user với lý do spam) quay ngược lại làm tín hiệu cho SpamRam.
+2. **SpamRam (trong app):** hệ tự viết kiểm tra mọi bài mới. Bài bị chặn sẽ đưa IP nguồn vào cơ chế chặn: chặn hẳn, rate limiting mạnh, hoặc cấm đăng ("Bạn không thể đăng do lượng spam/lạm dụng từ mạng của bạn"). Cờ spam của user và moderator (kể cả khi moderator xoá user với lý do spam) quay ngược lại làm tín hiệu cho SpamRam.
 3. **Cộng đồng gắn cờ:** user từ 15 reputation gắn cờ spam được; **6 cờ** thì bài tự xoá và tác giả được đưa vào SpamRam.
 4. **SmokeDetector và metasmoke (Charcoal, bot cộng đồng):**
    - nghe **websocket** cấp cho trang realtime để nhận mọi bài mới và bài sửa trên toàn mạng, quét bằng rất nhiều regex và heuristic, đẩy bài nghi spam vào chatroom cho người gắn cờ;

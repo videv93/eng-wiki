@@ -31,7 +31,7 @@ fulltext: true
 
 ## Bài học cho SWE
 - Cơ chế failover giữa DC cũng là công cụ load test: dồn traffic thật vào một DC để đo trần.
-- Tự động hoá việc điều khiển theo metric phải tính cả độ trễ của chính metric.
+- Tự động hoá việc điều khiển theo metric phải tính cả latency của chính metric.
 - Luôn có nút dừng tay trong quy trình tự động chạy trên production.
 
 ## Liên quan

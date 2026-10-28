@@ -22,7 +22,7 @@ fulltext: true
 - Andreas Jansson (Replicate) làm AutoCog: dùng GPT-4 viết `cog.yaml` và `predict.py` để đóng gói repo ML, theo kiểu Auto-GPT.
 
 ## Thay đổi chính
-- **Vòng lặp:** xếp file repo theo độ liên quan, nhét vừa cửa sổ ngữ cảnh (bài ghi 8096 token) vào GPT-4, sinh hai file, chạy `cog predict`, lỗi thì chẩn đoán và sửa, tối đa năm lần.
+- **Vòng lặp:** xếp file repo theo độ liên quan, nhét vừa context window (bài ghi 8096 token) vào GPT-4, sinh hai file, chạy `cog predict`, lỗi thì chẩn đoán và sửa, tối đa năm lần.
 - **Hay hỏng** khi sai version package hoặc lạc hướng; cờ `--continue` cho người sửa tay rồi chạy tiếp.
 
 ## Bài học cho SWE

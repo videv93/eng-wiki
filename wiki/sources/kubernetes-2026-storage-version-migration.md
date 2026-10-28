@@ -22,7 +22,7 @@ fulltext: true
 - Mỗi object của Kubernetes được ghi vào storage (etcd) theo một **storage version** (một dạng schema). Đổi storage version chỉ áp dụng cho lần ghi mới; object cũ vẫn nằm ở dạng cũ cho tới khi bị **ghi lại**.
 - Hai tình huống gặp vấn đề:
   - **Bỏ version cũ của CRD:** chỉ định `v1` làm storage version là chưa đủ; object cũ vẫn ở `v1alpha1`. Chưa thể gỡ `v1alpha1` khỏi `.status.storedVersions` hay ngừng phục vụ nó cho tới khi **mọi** object đã được ghi lại.
-  - **Mã hoá lúc lưu và xoay khoá:** bật mã hoá hay đổi khoá thì object cũ vẫn chưa mã hoá (hoặc mã bằng khoá cũ) cho tới khi được ghi lại qua API server.
+  - **Mã hoá lúc lưu và key rotation:** bật mã hoá hay đổi khoá thì object cũ vẫn chưa mã hoá (hoặc mã bằng khoá cũ) cho tới khi được ghi lại qua API server.
 - Trước đây phải tự viết script `kubectl get` / `kubectl replace`, hoặc cài thêm `kube-storage-version-migrator` ngoài lõi: tẻ nhạt, dễ sai, khó theo dõi.
 
 ## Thay đổi chính

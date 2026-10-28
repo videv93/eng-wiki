@@ -33,7 +33,7 @@ fulltext: true
 - **Vị trí trong tầng test:** unit (ca dựng tay) → integration (tương tác giữa hệ) → golden dataset (ví dụ mức service đã biết) → replay lịch sử (phân phối thật, gồm cả đầu vào không ai nghĩ ra).
 
 ## Vì sao
-- Theo Stripe, với hệ đã chạy nhiều năm, phần đuôi dài của đầu vào lịch sử có giá trị hơn mọi bộ test viết tay; Spark cho song song lớn và scale tuyến tính.
+- Theo Stripe, với hệ đã chạy nhiều năm, phần long tail của đầu vào lịch sử có giá trị hơn mọi bộ test viết tay; Spark cho song song lớn và scale tuyến tính.
 
 ## Bài học cho SWE
 - Đổi câu hỏi review từ "test có qua không" sang "hành vi đổi ở đâu, bao nhiêu, có chấp nhận được không" bằng một diff định lượng.

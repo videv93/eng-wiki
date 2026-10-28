@@ -20,7 +20,7 @@ read_via: browser   # blog.twitter.com → blog.x.com chặn crawler; đã đọ
 
 ## Thay đổi chính
 - **Yêu cầu:**
-  - Hàng chục nghìn ID/giây, sẵn sàng cao, nên chọn cách **không phối hợp** (uncoordinated).
+  - Hàng chục nghìn ID/giây, high availability, nên chọn cách **không phối hợp** (uncoordinated).
   - *Gần như* sắp theo thời gian ("k-sorted"): tweet đăng cách nhau dưới ~1 giây thì ID cũng gần nhau, vì client sắp tweet theo ID.
   - Vừa 64 bit. Họ từng tăng số bit của tweet ID và đã khổ vì có hơn 100.000 codebase phụ thuộc.
 - **Phương án bị loại:** ticket server MySQL kiểu Flickr (không đảm bảo thứ tự nếu không tự viết cơ chế đồng bộ lại); UUID (đều cần 128 bit); ZooKeeper sequential node (không đủ hiệu năng, và phối hợp làm giảm availability).

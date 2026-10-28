@@ -29,7 +29,7 @@ fulltext: true
 - Kết quả: không gián đoạn, không downtime trong suốt các đợt migrate.
 
 ## Vì sao
-- Với đường thanh toán, không có gì thay được môi trường giống production để thử đi thử lại; đường lùi (reverse replication) cho phép chấp nhận switch chưa hoàn hảo.
+- Với đường thanh toán, không có gì thay được môi trường giống production để thử đi retry; đường lùi (reverse replication) cho phép chấp nhận switch chưa hoàn hảo.
 
 ## Bài học cho SWE
 - Dữ liệu từng cùng nằm một DB, khi shard theo khoá khác, biến query bình thường thành scatter; tải tăng theo số shard.

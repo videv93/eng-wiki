@@ -25,7 +25,7 @@ read_via: browser
 - **zkafka**: thư viện Go mã nguồn mở, khoảng **100 service** dùng; dev chỉ viết hàm xử lý một message.
 - **Work-ahead:** xử lý song song nhiều message của cùng partition, đánh dấu từng message xong, và **chỉ commit offset khi mọi message trước đó đã xong** (commit logic cục bộ, đẩy lên broker định kỳ và lúc rebalance), tránh mất dữ liệu khi replica chết giữa chừng.
 - **Virtual partitions:** một goroutine router chia message vào pool goroutine theo **hash của key mod N**, nên message cùng key vẫn tuần tự còn khác key chạy song song; vượt giới hạn số partition vật lý mà không phá thứ tự theo key. Goroutine (khoảng 2 KB) rẻ hơn nhiều so với một replica (khoảng 40 MiB) trên Kubernetes.
-- **Dead letter** bằng cấu hình (tên topic); **retry pipeline** gồm nhiều worker cùng hàm xử lý, khác topic nguồn, topic dead letter và **độ trễ xử lý**; mỗi message có giới hạn thời gian (mặc định 1 phút) để luôn tiến được.
+- **Dead letter** bằng cấu hình (tên topic); **retry pipeline** gồm nhiều worker cùng hàm xử lý, khác topic nguồn, topic dead letter và **latency xử lý**; mỗi message có giới hạn thời gian (mặc định 1 phút) để luôn tiến được.
 - Chọn **thư viện** thay vì **service proxy** như Uber Consumer Proxy, theo Zillow vì: service tốn công làm và vận hành lâu dài (cô lập workload, scale), khó chứng minh đúng, thêm thành phần vào kịch bản lỗi, cần tầng lưu trạng thái riêng (commit âm cho message dead letter, message đang bay), thêm hop mạng.
 
 ## Vì sao

@@ -28,7 +28,7 @@ fulltext: true
 - **Đọc kết quả** qua `jepsen.log` và `timeline.html`: cột đầu là sự kiện của nemesis, các cột sau là từng worker. Xanh là thành công, đỏ là thất bại (trạng thái không đổi), cam là **không xác định**; exception không được xử lý bị Jepsen coi là không xác định vì nó không biết trạng thái đã đổi hay chưa.
 
 ## Vì sao
-- Theo Appian, chaos test bắt được race condition khó thấy khi phát triển; phần khó của HA không nằm ở logic một node mà ở failover và độ trễ của replica.
+- Theo Appian, chaos test bắt được race condition khó thấy khi phát triển; phần khó của HA không nằm ở logic một node mà ở failover và latency của replica.
 
 ## Bài học cho SWE
 - Kiểm bảo đảm nhất quán bằng lịch sử thao tác cộng một model, không bằng assertion từng bước: lỗi chỉ lộ ra khi xét thứ tự các thao tác chồng nhau.

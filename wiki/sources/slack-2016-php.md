@@ -31,7 +31,7 @@ fulltext: true
 Theo Slack (tác giả): ưu điểm của môi trường (cô lập lỗi, concurrency an toàn, năng suất) lớn hơn tác hại của ngôn ngữ. Hack/HHVM cho một lộ trình **thêm kiểu tĩnh và hiệu năng sau khi đã phát triển**, chỉ ở chỗ đáng làm.
 
 ## Bài học cho SWE
-- Đánh giá công nghệ theo **toàn bộ môi trường chạy và vòng lặp phát triển**, không chỉ theo cú pháp.
+- Đánh giá công nghệ theo **toàn bộ runtime và vòng lặp phát triển**, không chỉ theo cú pháp.
 - **Cải tiến dần thay vì viết lại:** gradual typing cho phép nâng chất lượng codebase lớn mà không phải dừng lại.
 - Mô hình "mỗi request một trạng thái sạch" tự nhiên cô lập lỗi. Đây cũng là lý do Instagram cần pre-fork + copy-on-write ([[instagram-2017-tat-python-gc]]), dù hai bài nói về hai runtime khác nhau.
 

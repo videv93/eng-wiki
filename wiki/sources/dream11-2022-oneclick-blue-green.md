@@ -31,7 +31,7 @@ year_note: "datePublished 2022-01-07 theo metadata bản Wayback; sheet không g
 5. **Kiểm tra trước khi chuyển:** health check; green **không được nhỏ hơn blue**; lấy **khoá hạ tầng giữa các automation**.
 6. **Chuyển traffic từng bước:** đẩy một phần nhỏ sang green, theo dõi lỗi phần cứng load balancer, lỗi ứng dụng, latency; trong ngưỡng thì tăng tiếp tới 100%. Có bất thường thì dừng và hỏi người dùng rollback tự động hay tay.
 7. **Hạ blue về 0** sau khi xong để không tốn tiền nuôi stack song song.
-8. **Rollback muộn** (vài giờ, vài ngày sau): đọc metadata trên S3, dựng lại blue, kiểm tra sức khoẻ, xin xác nhận rồi chuyển **100% trong một bước**.
+8. **Rollback muộn** (vài giờ, vài ngày sau): đọc metadata trên S3, dựng lại blue, health check, xin xác nhận rồi chuyển **100% trong một bước**.
 
 ## Vì sao
 - **Khoá giữa các automation:** hạ tầng càng lớn càng có nhiều automation cùng sửa nó (Scaler tăng giảm máy, OneClick deploy). Không có khoá thì chúng giẫm lên nhau; OneClick giữ khoá trên hạ tầng của service trong lúc chuyển traffic rồi báo cho các bên khác.

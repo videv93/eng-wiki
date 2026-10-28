@@ -27,13 +27,13 @@ fulltext: true
 - **Vòng đời:** PR mở thì CI tạo stack và `pulumi up`, lấy URL từ output gửi reviewer; commit mới thì `up` lại cùng stack; một **job định kỳ đối chiếu** stack PR với trạng thái PR, PR đóng quá thời gian ân hạn thì `destroy` và xoá stack.
 - **Bài học vận hành ở quy mô hàng trăm môi trường/ngày:**
   - Push nhiều commit liền nhau làm hai job CI cập nhật cùng một stack, gây xung đột; giờ **tuần tự hoá theo từng stack PR**, khác stack thì song song, và kiểm thao tác dở trước khi chạy tiếp.
-  - Webhook và job dọn dẹp có thể hỏng, để lại môi trường mồ côi; job đối chiếu định kỳ thử dọn lại. Tài nguyên bị sửa/xoá ngoài Pulumi (drift) làm `destroy` lỗi thì `pulumi refresh` rồi thử lại, và kiểm tài nguyên đã thật sự bị xoá khi provider không xác nhận.
+  - Webhook và job dọn dẹp có thể hỏng, để lại môi trường mồ côi; job đối chiếu định kỳ thử dọn lại. Tài nguyên bị sửa/xoá ngoài Pulumi (drift) làm `destroy` lỗi thì `pulumi refresh` rồi retry, và kiểm tài nguyên đã thật sự bị xoá khi provider không xác nhận.
 
 ## Vì sao
 - Theo tác giả: trung bình khoảng 4 phút từ `pulumi up` tới môi trường sẵn sàng ở URL preview (image đã build trước); dùng chung chương trình với Dev/Stage/Prod nên preview không thành một bản cài đặt riêng phải bảo trì.
 
 ## Bài học cho SWE
-- Môi trường tạm muốn giống production thì phải sinh từ cùng định nghĩa với production, chỉ khác cấu hình.
+- Ephemeral environment muốn giống production thì phải sinh từ cùng định nghĩa với production, chỉ khác cấu hình.
 - Dọn dẹp dựa trên sự kiện (webhook) luôn có lúc trượt; cần vòng đối chiếu trạng thái mong muốn với thực tế.
 - Cập nhật đồng thời vào cùng một state phải tuần tự hoá theo khoá.
 

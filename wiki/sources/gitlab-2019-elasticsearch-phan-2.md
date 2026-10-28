@@ -19,7 +19,7 @@ fulltext: true
 > Phần 2 trong hai bài; phần 1 (3/2019): [[gitlab-2019-elasticsearch-phan-1]].
 
 ## Bối cảnh
-- Bế tắc "con gà quả trứng": muốn giảm kích thước index thì cần dữ liệu từ một deployment thật, mà chưa có deployment thật vì index quá lớn. Phản hồi khách và test nhỏ không đủ; dogfooding là cách tốt nhất.
+- Deadlock "con gà quả trứng": muốn giảm kích thước index thì cần dữ liệu từ một deployment thật, mà chưa có deployment thật vì index quá lớn. Phản hồi khách và test nhỏ không đủ; dogfooding là cách tốt nhất.
 
 ## Thay đổi chính
 - **Index chọn lọc theo project và group** (từ bản 12.0), để bật trên GitLab.com mà không phải index tất cả.

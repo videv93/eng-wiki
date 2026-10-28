@@ -20,7 +20,7 @@ fulltext: true
 
 ## Bối cảnh
 - Engineer Hotstar tự vận hành thứ mình xây, deploy qua AWS Console, manifest Kubernetes hay Terraform. Đội security mới lập được vài tháng (cuối 2019), trước mùa cricket lớn.
-- Bề mặt tấn công: **hơn 20 tài khoản cloud**, **hai chữ số cụm Kubernetes**. Năm vùng cần siết: tài nguyên nội bộ lộ public (ingress, resource policy), bản ghi DNS bỏ quên (subdomain takeover), quyền vượt mức cần, secret, và trách nhiệm/kiểm toán (tài sản phải có chủ).
+- Attack surface: **hơn 20 tài khoản cloud**, **hai chữ số cụm Kubernetes**. Năm vùng cần siết: tài nguyên nội bộ lộ public (ingress, resource policy), bản ghi DNS bỏ quên (subdomain takeover), quyền vượt mức cần, secret, và trách nhiệm/kiểm toán (tài sản phải có chủ).
 
 ## Thay đổi chính
 - **Trách nhiệm chia sẻ:** khẩu hiệu "bạn chịu trách nhiệm cho hạ tầng bạn sở hữu và truy cập"; đội security cung cấp hướng dẫn và công cụ ít đổi quy trình nhất, team lead (vốn đã quen các guideline chung) phổ biến xuống.

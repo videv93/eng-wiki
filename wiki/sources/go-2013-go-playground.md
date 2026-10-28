@@ -24,7 +24,7 @@ fulltext: true
 
 ## Thay đổi chính
 - **Thời gian giả:** chương trình bị giới hạn cả thời gian thật (mỗi chương trình giữ tài nguyên ở backend và các tầng giữa, và để chống DoS). Runtime riêng cho Playground giữ một đồng hồ nội bộ; scheduler sửa để khi **mọi goroutine đều bị chặn** (deadlock) mà còn timer chờ, đồng hồ nhảy tới timer sớm nhất và đánh thức. Chương trình "ngủ" mà thực tế xong gần như tức thì.
-- **Phát lại output:** mỗi lần ghi stdout/stderr kèm header (thời điểm giả + độ dài); frontend tách thành danh sách sự kiện có độ trễ, client JavaScript phát lại theo đúng nhịp, nên người xem thấy như chạy thật.
+- **Phát lại output:** mỗi lần ghi stdout/stderr kèm header (thời điểm giả + độ dài); frontend tách thành danh sách sự kiện có latency, client JavaScript phát lại theo đúng nhịp, nên người xem thấy như chạy thật.
 - **File system và mạng giả** cài ở tầng `syscall` cho bản build NaCl: file system trong bộ nhớ, mạng giả trong process, để ví dụ về file và mạng chạy được mà không chạm vào máy thật.
 
 ## Vì sao

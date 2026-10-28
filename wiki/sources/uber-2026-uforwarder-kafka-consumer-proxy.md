@@ -35,7 +35,7 @@ fulltext: true
 - Tách việc đọc Kafka (offset, rebalance, retry, DLQ) khỏi consumer service thì mỗi service chỉ còn là một endpoint gRPC stateless, và các tính năng chung (cô lập, delay, gỡ chặn) làm một lần ở proxy.
 
 ## Bài học cho SWE
-- DLQ chỉ cứu được message tới được handler; cần phát hiện chặn từ phía hàng đợi (tracker gần đầy mà gần hết đã xong).
+- DLQ chỉ cứu được message tới được handler; cần phát hiện chặn từ phía queue (tracker gần đầy mà gần hết đã xong).
 - Thêm định tuyến bằng metadata (header) thay vì chia topic, để không phá các consumer khác của cùng dữ liệu.
 - Scale lên nhanh, xuống chậm, và gán dính, để giảm cả lag lẫn xáo trộn.
 - Ghi rõ ngữ nghĩa đảm bảo (trễ ít nhất, không chính xác).

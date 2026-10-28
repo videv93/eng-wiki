@@ -28,7 +28,7 @@ fulltext: true
 - **Chứng chỉ:** không dùng Let's Encrypt vì khi đó không có wildcard, mà mạng có hàng trăm domain. Dùng **một chứng chỉ gộp mọi domain chính và wildcard** (DigiCert), cài giống hệt ở cả load balancer và CDN để failover được. Domain dạng `meta.gaming.stackexchange.com` không được wildcard phủ (RFC 6125), nên phải **đổi sang `gaming.meta.stackexchange.com`**, kéo theo việc xây hệ đăng nhập chung (Universal Login: cookie ở domain cấp hai, phát cho các domain khác qua `<img>` kèm nonce).
 - **Cookie:** khi cookie nằm ở domain gốc thì mọi subdomain đều nhận cookie. Mọi dịch vụ bên thứ ba dưới domain đó (link email SendGrid, blog marketing) phải dời ra domain khác để không lộ cookie; đó là lý do blog nằm ở `stackoverflow.blog`.
 - **HAProxy kết thúc TLS** từ 2013 (HAProxy 1.5); bỏ lớp nginx đứng trước vì "đơn giản hơn thường tốt hơn". 4 process: 1 cho HTTP, 3 cho bắt tay TLS; frontend HTTPS nối vào backend HTTP qua abstract named socket.
-- **CDN/proxy để giảm độ trễ của một data center:** cần một điểm kết thúc TLS gần user, chống DDoS và CDN.
+- **CDN/proxy để giảm latency của một data center:** cần một điểm kết thúc TLS gần user, chống DDoS và CDN.
   - **Đo trước khi chuyển:** dựng pipeline *client timings* lấy dữ liệu `window.performance` từ 5% lượt xem trang, lưu vào SQL Server columnstore và gửi số tổng hợp sang Bosun; đến 2017 có hơn 5 tỷ điểm dữ liệu.
   - **Thử bằng traffic thật:** mua domain `teststackoverflow.com`, nhúng `<iframe>` vào một phần lượt xem trang Stack Overflow để đo DNS và thời gian tải qua từng cấu hình, mỗi lần đo ít nhất 24 giờ.
   - **Cloudflare:** DNS nhanh hơn hẳn. Mỹ và Canada chậm hơn một chút vì thêm một hop, phần còn lại của thế giới bằng hoặc nhanh hơn. Phải thêm ISP riêng cho kết nối CDN (4 ISP mỗi data center, chạy BGP) và 2 load balancer riêng. **Railgun** (chỉ gửi phần diff của trang) không chạy ổn định sau hơn một năm thử, nên bỏ.
@@ -49,7 +49,7 @@ fulltext: true
 - Một thay đổi "chỉ là cài chứng chỉ" chạm tới domain, cookie, đăng nhập, CDN, DNS, nội dung user và API nội bộ. Bật bằng feature flag theo từng site giúp rollout an toàn.
 - Đo bằng traffic thật của user (RUM, iframe tới domain thử) trước khi đổi tầng edge.
 - Khi đặt CDN trước site, phải nghĩ tới đường đi của traffic nội bộ.
-- Kiến trúc một data center thuận lợi cho hiệu năng server nhưng bất lợi cho độ trễ tới user ở xa; CDN bù phần đó.
+- Kiến trúc một data center thuận lợi cho hiệu năng server nhưng bất lợi cho latency tới user ở xa; CDN bù phần đó.
 
 ## Liên quan
 - [[migration-khong-downtime]]

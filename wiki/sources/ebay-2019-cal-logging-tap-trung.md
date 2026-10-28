@@ -35,7 +35,7 @@ fulltext: true
 ## Bài học cho SWE
 - Tách thread đọc mạng khỏi thread xử lý nặng khi phía gửi có buffer nhỏ.
 - Với JVM ở throughput cao, off-heap và giảm số object sống sót là đòn bẩy chính; đo bằng heap dump trước khi chỉnh.
-- Giới hạn bộ nhớ đệm và định trước chính sách bỏ dữ liệu khi đích chậm: pipeline quan sát được phép mất dữ liệu có kiểm soát.
+- Giới hạn cache và định trước chính sách bỏ dữ liệu khi đích chậm: pipeline quan sát được phép mất dữ liệu có kiểm soát.
 
 ## Liên quan
 - [[ebay-2026-minerva-observability]] · [[salesforce-2017-log-pipeline]] · [[grab-2019-logging-stack]] · [[clickhouse-2025-observability-100pb]]

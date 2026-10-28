@@ -31,7 +31,7 @@ fulltext: true
 - Theo bài, hệ chạy gần như không downtime từ khi dựng, ít công hỗ trợ. Ba bài học họ nêu: yêu cầu định hình hệ thống; chọn mã nguồn mở cẩn thận và dùng khi có thể; nhiều khi việc chính là ghép và cấu hình chứ không phải viết code.
 
 ## Bài học cho SWE
-- Ghi metric không được làm chậm hệ chính: đặt hàng đợi bền ở giữa để tách tốc độ ghi khỏi tốc độ kho đích.
+- Ghi metric không được làm chậm hệ chính: đặt queue bền ở giữa để tách tốc độ ghi khỏi tốc độ kho đích.
 - Ưu tiên thành phần đã có hỗ trợ nội bộ; đó là tiêu chí ngang với tính năng.
 
 ## Liên quan

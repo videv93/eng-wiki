@@ -34,7 +34,7 @@ fulltext: true
 
 ## Bài học cho SWE
 - Cache cho bộ đếm cập nhật kép không giao dịch sẽ trôi; **xoá định kỳ** là cách chặn độ trôi đơn giản nhất ([[cache-va-invalidation]]).
-- TTL phải **ngẫu nhiên** để các khoá nóng không hết hạn cùng lúc ([[hot-partition-va-thundering-herd]]).
+- TTL phải **ngẫu nhiên** để các hot key không hết hạn cùng lúc ([[hot-partition-va-thundering-herd]]).
 - Tiền tổng hợp đổi dung lượng lấy latency mili giây; xem lại định kỳ các phương án khác là cách kiểm chứng lựa chọn cũ còn đúng ([[chon-database-theo-workload]]).
 
 ## Liên quan

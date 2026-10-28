@@ -24,7 +24,7 @@ read_via: browser
 
 ## Thay đổi chính
 - **Tính phân bổ tối ưu:** không lấy mức dùng tức thời (nhiều nhóm máy lên xuống trong ngày) mà dùng mức dùng hiện tại và gần đây theo **instance family** (AWS tính RI theo normalization factor). Định nghĩa **ECD** (effective convertible discount) = mức giảm thực khi gán RI cho một family, có tính tỉ lệ sử dụng; gán RI theo ECD giảm dần cho tới hết giá trị RI. Ví dụ mức giảm khác nhau: x1 khoảng 66%, g2 khoảng 45% (RI convertible 3 năm trả trước).
-- **Giới hạn của API exchange:** không đổi nhiều-nhiều; hầu hết lần đổi phải trả thêm tiền; gộp RI khác hạn thì lấy hạn xa nhất nên có thể **làm giảm độ phủ**; giá trị còn lại của RI do AWS cập nhật định kỳ nên **không mô phỏng offline được**; có độ trễ và **không idempotent**.
+- **Giới hạn của API exchange:** không đổi nhiều-nhiều; hầu hết lần đổi phải trả thêm tiền; gộp RI khác hạn thì lấy hạn xa nhất nên có thể **làm giảm độ phủ**; giá trị còn lại của RI do AWS cập nhật định kỳ nên **không mô phỏng offline được**; có latency và **không idempotent**.
 - **t2.nano làm "tiền trung gian":** đổi RI thừa sang t2.nano trước, rồi từ t2.nano sang loại đích; chi phí mỗi lần đổi không quá giá một RI t2.nano. Tìm số t2.nano tối ưu bằng **binary search** gọi API báo giá; tách RI thành các phần 1, 2, 4, 8… (giống subset sum, O(log n) phần) để chọn được mọi số lượng.
 - **Thiết kế:** cron đọc mức dùng EC2 vào Graphite; tiến trình optimizer đọc Graphite, chạy thuật toán, gọi AWS; trạng thái lưu Redis. **Nhóm RI theo ngày hết hạn** và đổi trong từng nhóm. **Idempotency:** lưu trước danh sách ID RI sẽ bị ảnh hưởng, mỗi bước kiểm tra chúng đã biến mất chưa rồi mới chạy, tức at-most-once; ghi log mọi lời gọi API để người dừng và xem lại khi có lỗi.
 

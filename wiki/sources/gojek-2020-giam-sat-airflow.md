@@ -32,7 +32,7 @@ fulltext: true
 
 ## Bài học cho SWE
 - Alert kiểu deadman (không thấy tín hiệu trong N phút) bắt được thành phần chết lặng mà alert ngưỡng không bắt.
-- Đo độ trễ lập lịch, không chỉ thời gian chạy.
+- Đo latency lập lịch, không chỉ thời gian chạy.
 - Hệ giám sát cũng cần được giám sát.
 
 ## Liên quan

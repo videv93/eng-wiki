@@ -20,7 +20,7 @@ fulltext: true
 
 ## Bối cảnh
 - Harness (vòng lặp gọi model và chuyển tool call tới hạ tầng) chứa giả định về những gì model chưa tự làm được, và giả định đó **cũ đi** khi model tốt lên. Anthropic muốn một dịch vụ có interface bền hơn mọi cách cài đặt cụ thể, giống OS ảo hoá phần cứng thành *process*, *file*.
-- Ba thành phần được ảo hoá: **session** (log chỉ-ghi-thêm mọi chuyện đã xảy ra), **harness** ("bộ não": model + vòng lặp), **sandbox** ("đôi tay": môi trường chạy code, sửa file).
+- Ba thành phần được ảo hoá: **session** (log chỉ-ghi-thêm mọi chuyện đã xảy ra), **harness** ("bộ não": model + vòng lặp), **sandbox** ("đôi tay": runtime code, sửa file).
 
 ## Thiết kế ban đầu: một container chứa tất cả
 - Session, harness, sandbox chung một container: sửa file là syscall trực tiếp, không có ranh giới service phải thiết kế.
@@ -28,7 +28,7 @@ fulltext: true
 - Harness giả định mọi thứ model làm việc nằm cùng container; khách muốn nối vào VPC của họ thì phải peer mạng hoặc tự chạy harness.
 
 ## Thay đổi chính
-- **Harness ra khỏi container.** Nó gọi sandbox như mọi tool: `execute(name, input) → string`. Container thành **cattle**: chết thì harness nhận lỗi tool call, model quyết định thử lại thì dựng container mới bằng công thức chuẩn `provision({resources})`.
+- **Harness ra khỏi container.** Nó gọi sandbox như mọi tool: `execute(name, input) → string`. Container thành **cattle**: chết thì harness nhận lỗi tool call, model quyết định retry thì dựng container mới bằng công thức chuẩn `provision({resources})`.
 - **Harness cũng thành cattle.** Session log nằm ngoài harness; harness crash thì chạy bản mới bằng `wake(sessionId)`, đọc lại log bằng `getSession(id)` và tiếp từ sự kiện cuối; trong lúc chạy ghi bền bằng `emitEvent(id, event)`.
 - **Ranh giới bảo mật:** trong thiết kế cũ, code do model sinh chạy chung chỗ với credential, nên một prompt injection chỉ cần thuyết phục model đọc môi trường của chính nó. Sửa về cấu trúc: token **không bao giờ với tới được từ sandbox**. Git: token dùng để clone lúc khởi tạo và gắn vào remote, push/pull chạy được mà agent không cầm token. Tool tuỳ chỉnh qua MCP: OAuth token nằm trong vault, model gọi qua một proxy nhận token của session rồi tự lấy credential.
 - **Session là kho context ngoài cửa sổ của model:** `getEvents()` cho phép lấy lát cắt theo vị trí (đọc tiếp, tua lại vài sự kiện, đọc lại trước một hành động); biến đổi context (cho prompt cache, compaction) là việc của harness. Lưu trữ bền và quản lý context được tách ra vì không đoán được model tương lai cần gì.

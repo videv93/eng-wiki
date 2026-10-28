@@ -20,7 +20,7 @@ fulltext: true
 
 ## Thay đổi chính (năm hạn chế Uber nêu về Postgres)
 1. **Write amplification:** tuple bất biến, index trỏ thẳng tới vị trí vật lý (ctid). Cập nhật một cột thì **mọi index** phải thêm bản ghi mới, dù cột đó không được index. Bảng có 12 index thì một update chạm cả 12.
-2. **Replication tốn băng thông:** WAL chứa thay đổi vật lý ở mức đĩa, nên khuếch đại ghi thành khuếch đại replication. Băng thông xuyên lục địa đắt và có giới hạn. Lúc cao điểm, lưu trữ WAL lên dịch vụ file không theo kịp.
+2. **Replication tốn bandwidth:** WAL chứa thay đổi vật lý ở mức đĩa, nên write amplification thành khuếch đại replication. Bandwidth xuyên lục địa đắt và có giới hạn. Lúc cao điểm, lưu trữ WAL lên dịch vụ file không theo kịp.
 3. **Hỏng dữ liệu:** một bug của 9.2 khi promote master làm replica áp sai WAL. Có hàng xuất hiện hai lần, mỗi replica hỏng một kiểu. Họ phải dựng lại toàn bộ replica từ snapshot. Theo Uber, replication vật lý làm loại bug này có thể lan ra cả cây replication.
 4. **Replica không có MVCC thật:** transaction dài trên replica chặn việc áp WAL, nên Postgres phải kill transaction. Code dùng ORM dễ vô tình giữ transaction mở (ví dụ trong lúc gửi email).
 5. **Nâng cấp khó:** không replicate được giữa các bản GA khác nhau; `pg_upgrade` + snapshot mất nhiều giờ. Lên 9.2 xong là không dám nâng nữa (khi đó đã có 9.5). pglogical (9.4+) có thể giúp nhưng chưa vào mainline.

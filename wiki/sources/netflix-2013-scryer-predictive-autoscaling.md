@@ -32,7 +32,7 @@ fulltext: true
 - Theo Netflix, sau vài tháng production: hiệu năng cụm tốt hơn, availability tốt hơn, chi phí EC2 giảm.
 
 ## Vì sao
-- Traffic streaming có chu kỳ rõ; độ trễ khởi động instance dài làm mô hình phản ứng luôn chậm một nhịp.
+- Traffic streaming có chu kỳ rõ; latency khởi động instance dài làm mô hình phản ứng luôn chậm một nhịp.
 
 ## Bài học cho SWE
 - Autoscale theo metric hiện tại chỉ đúng khi thời gian thêm capacity ngắn hơn thời gian tải tăng. Khi khởi động mất hàng chục phút, phải dự đoán hoặc giữ đệm.
