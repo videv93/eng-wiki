@@ -4190,6 +4190,77 @@
   "replicate-2023-streaming-llm-sse": [
    "realtime-va-fan-out",
    "ha-tang-llm-inference"
+  ],
+  "vercel-2025-next-16-1-cache-dia-turbopack": [
+   "ci-va-build-quy-mo-lon"
+  ],
+  "vercel-2023-next-13-4-app-router-stable": [
+   "kien-truc-frontend",
+   "migration-khong-downtime"
+  ],
+  "vercel-2020-next-9-5-isr": [
+   "kien-truc-frontend",
+   "cache-va-invalidation"
+  ],
+  "vercel-2022-next-12-2-isr-theo-yeu-cau": [
+   "cache-va-invalidation",
+   "kien-truc-frontend"
+  ],
+  "vercel-2026-next-16-2-agents-md": [
+   "coding-agent-trong-engineering"
+  ],
+  "vercel-2025-security-update-rsc-dos": [
+   "bao-mat-ha-tang-va-secret"
+  ],
+  "vercel-2021-next-12-compiler-rust": [
+   "doi-ngon-ngu-va-runtime",
+   "ci-va-build-quy-mo-lon",
+   "kien-truc-frontend"
+  ],
+  "vercel-2026-next-16-3-docs-cho-agent": [
+   "coding-agent-trong-engineering"
+  ],
+  "vercel-2026-dong-1500-issue-bang-agent": [
+   "coding-agent-trong-engineering"
+  ],
+  "vercel-2023-next-14-server-actions-ppr": [
+   "kien-truc-frontend",
+   "batching-va-round-trip",
+   "ci-va-build-quy-mo-lon"
+  ],
+  "vercel-2026-turbopack-giam-bo-nho": [
+   "ci-va-build-quy-mo-lon",
+   "cache-va-invalidation"
+  ],
+  "vercel-2024-next-15-doi-mac-dinh-cache": [
+   "cache-va-invalidation",
+   "quan-ly-fleet-va-migrate-code",
+   "bao-mat-ha-tang-va-secret"
+  ],
+  "vercel-2025-next-16-cache-components": [
+   "cache-va-invalidation",
+   "kien-truc-frontend",
+   "batching-va-round-trip",
+   "doi-ngon-ngu-va-runtime"
+  ],
+  "vercel-2026-turbopack-server-fast-refresh": [
+   "ci-va-build-quy-mo-lon",
+   "kien-truc-frontend"
+  ],
+  "vercel-2022-next-13-app-router-beta": [
+   "kien-truc-frontend",
+   "doi-ngon-ngu-va-runtime"
+  ],
+  "vercel-2026-connect-token-ngan-han": [
+   "xac-thuc-va-phan-quyen",
+   "bao-mat-ha-tang-va-secret"
+  ],
+  "vercel-2023-app-router-uu-tien-thang-6": [
+   "kien-truc-frontend",
+   "migration-khong-downtime"
+  ],
+  "vercel-2026-nextjs-cho-agent": [
+   "coding-agent-trong-engineering"
   ]
  },
  "url_slug": {
@@ -5132,7 +5203,25 @@
   "https://replicate.com/blog/nvidia-l40s-gpus-are-here": "replicate-2024-doi-gpu-a40-sang-l40s",
   "https://replicate.com/blog/torch-compile-caching": "replicate-2025-torch-compile-caching",
   "https://replicate.com/blog/flux-kontext-optimization": "replicate-2025-flux-kontext-taylorseer",
-  "https://replicate.com/blog/remote-mcp-server": "replicate-2025-remote-mcp-server"
+  "https://replicate.com/blog/remote-mcp-server": "replicate-2025-remote-mcp-server",
+  "https://nextjs.org/blog/next-9-5": "vercel-2020-next-9-5-isr",
+  "https://nextjs.org/blog/next-12": "vercel-2021-next-12-compiler-rust",
+  "https://nextjs.org/blog/next-12-2": "vercel-2022-next-12-2-isr-theo-yeu-cau",
+  "https://nextjs.org/blog/next-13": "vercel-2022-next-13-app-router-beta",
+  "https://nextjs.org/blog/next-13-4": "vercel-2023-next-13-4-app-router-stable",
+  "https://nextjs.org/blog/june-2023-update": "vercel-2023-app-router-uu-tien-thang-6",
+  "https://nextjs.org/blog/next-14": "vercel-2023-next-14-server-actions-ppr",
+  "https://nextjs.org/blog/next-15": "vercel-2024-next-15-doi-mac-dinh-cache",
+  "https://nextjs.org/blog/next-16": "vercel-2025-next-16-cache-components",
+  "https://nextjs.org/blog/next-16-1": "vercel-2025-next-16-1-cache-dia-turbopack",
+  "https://nextjs.org/blog/security-update-2025-12-11": "vercel-2025-security-update-rsc-dos",
+  "https://nextjs.org/blog/agentic-future": "vercel-2026-nextjs-cho-agent",
+  "https://nextjs.org/blog/next-16-2-turbopack": "vercel-2026-turbopack-server-fast-refresh",
+  "https://nextjs.org/blog/next-16-2-ai": "vercel-2026-next-16-2-agents-md",
+  "https://nextjs.org/blog/next-16-3-ai-improvements": "vercel-2026-next-16-3-docs-cho-agent",
+  "https://nextjs.org/blog/next-16-3-turbopack": "vercel-2026-turbopack-giam-bo-nho",
+  "https://vercel.com/blog/the-end-of-credential-sprawl-for-agents": "vercel-2026-connect-token-ngan-han",
+  "https://nextjs.org/blog/how-we-closed-1500-github-issues": "vercel-2026-dong-1500-issue-bang-agent"
  },
  "skipped": {
   "https://engineering.zalando.com/posts/2016/07/scaling-our-tech-organization-and-architecture.html": "chỉ là link video talk, không có nội dung",
@@ -5325,6 +5414,8 @@
   "https://replicate.com/blog/nvidia-h100-gpus-are-here": "thông báo phần cứng kèm bảng giá và lệnh curl, đã đọc đầu bài",
   "https://replicate.com/blog/replicate-cloudflare": "thông báo sáp nhập (Replicate vào Cloudflare), đã đọc toàn bài; không có nội dung kỹ thuật",
   "https://replicate.com/blog/compare-image-editing-models": "so sánh model sửa ảnh của bên thứ ba bằng ảnh mẫu; đã đọc đầu bài",
-  "https://replicate.com/blog/fine-tune-video": "hướng dẫn hoặc bài thực hành/giới thiệu model (tutorial, không phải engineering hệ thống); loại theo tiêu đề và độ dài, chỉ tải để đếm từ, chưa đọc kỹ"
+  "https://replicate.com/blog/fine-tune-video": "hướng dẫn hoặc bài thực hành/giới thiệu model (tutorial, không phải engineering hệ thống); loại theo tiêu đề và độ dài, chỉ tải để đếm từ, chưa đọc kỹ",
+  "https://nextjs.org/blog/nextjs-security-update-october-14-2026": "advisory bảo mật (danh sách CVE + phiên bản vá, không nêu cơ chế hay thay đổi hệ thống); đã đọc toàn bài (đợt 58)",
+  "https://nextjs.org/blog/building-app-like-experiences-with-nextjs-16-3": "hướng dẫn qua bốn app demo cho tính năng 16.3 (Instant Navigations, đã có ở vercel-2026-next-16-3-instant-navigations); đã đọc đầu bài và các mục (đợt 58)"
  }
 }
