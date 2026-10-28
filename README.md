@@ -94,6 +94,7 @@ Schema và quy trình (ingest · query · lint) ở [CLAUDE.md](CLAUDE.md); hi�
 - `tools/build_sources.py` chỉ dùng khởi tạo lần đầu (ghi đè raw/ và wiki/); đã có khoá `--force`.
 - Bài mới từ "Roadmap đọc": thêm `url → slug` vào `tools/mapping.json` (`url_slug`) rồi `crawl.py --sheet "Roadmap đọc" --mapped`.
 - Sau mỗi lần ingest: trang company sinh bằng `python3 tools/build_companies.py`; index + lint link bằng `python3 tools/build_index.py`.
+- Thuật ngữ kỹ thuật giữ tiếng Anh (không dịch "queue" thành "hàng đợi"...): kiểm bằng `python3 tools/check_terms.py` trước khi commit; danh sách ở `tools/glossary.yml`.
 
 ## License
 
