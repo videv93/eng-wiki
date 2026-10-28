@@ -23,7 +23,7 @@ fulltext: true
 
 ## Thay đổi chính
 - **Chất lượng theo từng ảnh:** dùng dssim (đo độ khác nhau theo SSIM, xấp xỉ thị giác người) so ảnh nén với ảnh gốc, **tìm nhị phân** chất lượng JPEG thấp nhất mà điểm dssim còn dưới ngưỡng "trông vẫn tốt", với 85 làm trần (thuật toán theo cjpeg-dssim của Tobias Baldauf).
-- Làm **đồng bộ lúc upload** để người bán thấy đúng ảnh sẽ hiển thị. Bản script ban đầu gọi shell từ PHP mất 15–20 giây với ảnh lớn; bỏ bước chuyển JPEG↔PNG (dssim đã so được JPEG) và port sang PHP để giữ ảnh trong bộ nhớ, còn thêm trung bình 500 ms, p90 khoảng 800 ms cho cỡ ảnh 570 px hay hiển thị.
+- Làm **sync lúc upload** để người bán thấy đúng ảnh sẽ hiển thị. Bản script ban đầu gọi shell từ PHP mất 15–20 giây với ảnh lớn; bỏ bước chuyển JPEG↔PNG (dssim đã so được JPEG) và port sang PHP để giữ ảnh trong bộ nhớ, còn thêm trung bình 500 ms, p90 khoảng 800 ms cho cỡ ảnh 570 px hay hiển thị.
 - Chất lượng trung bình về khoảng 73; dung lượng ảnh lưu giảm 25–30% (so một tuần tháng 4/2016 với tháng 4/2017).
 - Trên trang listing, sau khi js/font/css đã được cache, khoảng 92% số byte còn lại là ảnh, nên giảm ảnh gần như là giảm page weight khi người dùng đi từ listing này sang listing khác.
 - Ảnh có nét mảnh, chữ, gradient bị giảm chất lượng nhiều hơn; công cụ cho chỉnh min/max chất lượng theo nhu cầu.

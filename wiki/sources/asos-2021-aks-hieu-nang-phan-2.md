@@ -25,7 +25,7 @@ fulltext: true
 - **Race của conntrack:** DNS lookup trong pod đi qua ClusterIP của CoreDNS, kube-proxy (iptables) dùng DNAT. glibc và musl gửi truy vấn A và AAAA **song song qua cùng một socket UDP**; hai gói đua nhau qua DNAT, một gói bị kernel bỏ, client chờ timeout 5 giây rồi retry. Kiểm bằng counter `insert_failed` của `conntrack -S`. SNAT cũng có race tương tự khi cấp cổng; cờ `--random-fully` cho MASQUERADE vào kube-proxy từ 9/2019 (Kubernetes 1.16) nhưng tới khoảng giữa 2020 cloud mới nâng iptables đủ để có tác dụng.
 - **Các cách giảm race:** `single-request-reopen` trong `dnsConfig` (chỉ glibc, musl/Alpine không hỗ trợ); ép NodeJS chỉ dùng IPv4 (`family: 4`) để bỏ truy vấn AAAA; DNS qua TCP (`use-vc`), chậm hơn một chút mỗi lần nhưng bỏ được ca 3 lần thử × 5 giây; chạy DNS dạng daemonset để hai gói đua đi tới cùng một server.
 - **Mặc định của Kubernetes nhân số truy vấn:** `ndots: 5` cộng bốn search domain làm `www.asos.com` bị thử bốn tên nội bộ trước tên thật, nhân hai vì A và AAAA, thành **10 lần resolve**, tăng xác suất race. Dùng FQDN có dấu chấm cuối, hoặc đặt **`ndots: 2`**: nhanh hơn **20%** ở mọi percentile. `dnsPolicy: Default` nhanh hơn chút nhưng mất tên ngắn của Service.
-- **NodeJS không hoàn toàn bất đồng bộ:** DNS lookup là lời gọi đồng bộ, được đẩy sang thread pool libuv mặc định **4 thread**. PLP có thể làm 5 lookup đồng thời nên pool đầy, lookup xếp hàng và request timeout trước khi kịp bắt đầu. `UV_THREADPOOL_SIZE=8` nhanh hơn khoảng 3% và latency mượt hơn hẳn.
+- **NodeJS không hoàn toàn bất đồng bộ:** DNS lookup là synchronous call, được đẩy sang thread pool libuv mặc định **4 thread**. PLP có thể làm 5 lookup đồng thời nên pool đầy, lookup xếp hàng và request timeout trước khi kịp bắt đầu. `UV_THREADPOOL_SIZE=8` nhanh hơn khoảng 3% và latency mượt hơn hẳn.
 - **Keep-alive:** theo gợi ý của Microsoft, dùng lại kết nối HTTP (agent `keepAlive`, gói `agentkeepalive`) để bớt DNS, handshake và cổng SNAT mới, đồng thời giảm tải DNAT/SNAT: latency **giảm một nửa** ở hầu hết percentile.
 
 ## Kết quả (theo ASOS)
@@ -34,7 +34,7 @@ fulltext: true
 
 ## Vì sao
 - Tail latency đến từ những chi phí cố định cho mỗi kết nối ra ngoài (DNS, NAT, handshake) bị nhân lên bởi mặc định của nền tảng; dùng lại kết nối là cách gỡ nhiều nhất vì nó trả chi phí đó một lần cho nhiều request ([[batching-va-round-trip]]).
-- Đổi nền tảng chạy làm lộ hành vi của tầng mạng mà ứng dụng không hề đổi; phải đo ở tải thật trước khi chuyển ([[migration-khong-downtime]]).
+- Đổi nền tảng chạy làm lộ hành vi của tầng network mà ứng dụng không hề đổi; phải đo ở tải thật trước khi chuyển ([[migration-khong-downtime]]).
 
 ## Bài học cho SWE
 - Thấy timeout đều đặn 5 giây trên Kubernetes thì nghĩ tới DNS và conntrack trước.

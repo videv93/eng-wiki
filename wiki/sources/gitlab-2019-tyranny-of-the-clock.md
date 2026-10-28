@@ -40,7 +40,7 @@ fulltext: true
 - Lời khuyên cho người dùng dịch vụ tập trung: **thêm sleep ngẫu nhiên** (khoảng 30 giây) hoặc chọn phút ngẫu nhiên trong giờ cho job định kỳ.
 
 ## Bài học cho SWE
-- Thundering herd không chỉ đến từ cache hết hạn; **lịch tròn của con người** cũng tạo đỉnh đồng bộ ở phía nhà cung cấp ([[hot-partition-va-thundering-herd]]).
+- Thundering herd không chỉ đến từ cache hết hạn; **lịch tròn của con người** cũng tạo đỉnh sync ở phía nhà cung cấp ([[hot-partition-va-thundering-herd]]).
 - Cho kết nối mới **chờ** (rate limit ở proxy) dịu hơn là từ chối; nhưng nó chỉ hiệu quả khi tải đã chia đều ([[load-shedding-va-backpressure]]).
 - Cấu hình "sticky" không ai nhớ lý do là món nợ; định lượng lỗi từ đầu (bao nhiêu % bị ảnh hưởng) quyết định mức ưu tiên điều tra ([[su-co-va-postmortem]]).
 

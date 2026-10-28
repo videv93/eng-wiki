@@ -17,8 +17,8 @@ fulltext: true
 **[[mercari]] · 2025 · 3. Quy mô lớn · Độ khó: Trung bình** — [bài gốc](https://engineering.mercari.com/en/blog/entry/20251218-capturing-network-packets-in-kubernetes/)
 
 ## Bối cảnh
-- Mercari chạy **vài trăm microservice**; đội Network (thuộc Platform) thường được nhờ điều tra sự cố mạng. Theo họ, khi không còn manh mối thì bắt gói tin là cách cuối, nhưng **quy trình phải định sẵn**, không thì vô dụng đúng lúc sự cố gấp.
-- Khó trên Kubernetes: developer không có quyền vào node (lý do bảo mật), pod cách ly multi-tenant; service mesh **Istio mã hoá mTLS** nên bắt ở card mạng chỉ thấy dữ liệu đã mã hoá. Và đội Platform muốn developer **tự làm được** mà không cần quyền đặc biệt của Platform.
+- Mercari chạy **vài trăm microservice**; đội Network (thuộc Platform) thường được nhờ điều tra network incident. Theo họ, khi không còn manh mối thì bắt gói tin là cách cuối, nhưng **quy trình phải định sẵn**, không thì vô dụng đúng lúc incident gấp.
+- Khó trên Kubernetes: developer không có quyền vào node (lý do bảo mật), pod cách ly multi-tenant; service mesh **Istio mã hoá mTLS** nên bắt ở network card chỉ thấy dữ liệu đã mã hoá. Và đội Platform muốn developer **tự làm được** mà không cần quyền đặc biệt của Platform.
 
 ## Thay đổi chính
 - **Mức pod (cách chính), dùng Ephemeral Container** (GA từ Kubernetes 1.25): gắn container debug tạm vào network namespace của pod đang chạy, không cần cài tcpdump vào image ứng dụng, không cần quyền node.
@@ -37,5 +37,5 @@ fulltext: true
 - Kết hợp quyền tạm thời (just-in-time) với Role định sẵn cho từng thao tác chẩn đoán.
 
 ## Liên quan
-- [[asos-2021-aks-hieu-nang-phan-2]] (lỗi mạng trên Kubernetes) · [[clickhouse-2025-kubenetmon]] · [[mercari-2022-embedded-sre]] · [[mercari-2026-cache-ci-image-runner-tam]]
+- [[asos-2021-aks-hieu-nang-phan-2]] (lỗi network trên Kubernetes) · [[clickhouse-2025-kubenetmon]] · [[mercari-2022-embedded-sre]] · [[mercari-2026-cache-ci-image-runner-tam]]
 - [[observability-va-monitoring]] · [[xu-ly-su-co-va-on-call]] · [[nen-tang-noi-bo-cho-service]]

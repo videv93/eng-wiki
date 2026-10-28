@@ -29,7 +29,7 @@ fulltext: true
   - Từ 1x tới 3x, điểm thành công dao động trong nhiễu (p = 0,40): phần lớn task bị giết ở 1x vốn cũng sẽ thất bại.
   - Trên 3x, điểm tăng nhanh hơn lỗi giảm: tài nguyên dư cho agent dùng cách chỉ chạy được khi rộng rãi (kéo dependency lớn, chạy test suite ngốn RAM). Không giới hạn so với 1x: **+6 điểm** (p < 0,01). Ví dụ một task Bayesian network: model cài cả bộ pandas/networkx/scikit-learn thì hết RAM ngay lúc cài nếu chặt, model tự viết toán bằng thư viện chuẩn thì qua.
   - SWE-bench (227 bài × 10 mẫu, RAM tới 5x): cùng chiều nhưng chỉ +1,54 điểm.
-- Biến ẩn khác: giới hạn thời gian, sức khoẻ cụm, cấu hình phần cứng, độ song song, bandwidth ra ngoài; tỉ lệ qua dao động theo giờ trong ngày (có lẽ do latency API), chưa đo chính thức.
+- Biến ẩn khác: giới hạn thời gian, sức khoẻ cluster, cấu hình phần cứng, độ song song, bandwidth ra ngoài; tỉ lệ qua dao động theo giờ trong ngày (có lẽ do latency API), chưa đo chính thức.
 
 ## Vì sao
 - Dưới khoảng 3x, tài nguyên thêm chỉ sửa độ ổn định hạ tầng; trên đó, nó **đổi cái eval đo**: giới hạn chặt thưởng chiến lược tiết kiệm, giới hạn rộng thưởng chiến lược nặng tay. Gộp cả hai vào một điểm mà không ghi cấu hình thì khó diễn giải.

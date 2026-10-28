@@ -17,7 +17,7 @@ fulltext: true
 **[[zalando]] · 2022 · 3. Quy mô lớn · Độ khó: Trung bình** — [bài gốc](https://engineering.zalando.com/posts/2022/02/transactional-outbox-with-aws-lambda-and-dynamodb.html)
 
 ## Bối cảnh
-- Order Store của Zalando Payments lưu dữ liệu thanh toán theo đơn hàng trong DynamoDB, cập nhật qua REST đồng bộ; mỗi thay đổi phải phát event lên Nakadi (message bus của Zalando).
+- Order Store của Zalando Payments lưu dữ liệu thanh toán theo đơn hàng trong DynamoDB, cập nhật qua REST sync; mỗi thay đổi phải phát event lên Nakadi (message bus của Zalando).
 - Ban đầu service ghi DynamoDB rồi gửi event ngay trong request, nên phụ thuộc cả DB lẫn bus. Lập luận của bài: availability của service là tích availability các dependency, 99,9% × 99,9% ≈ 99,8%.
 
 ## Thay đổi chính
@@ -28,7 +28,7 @@ fulltext: true
 - Đánh đổi nêu rõ: **không đảm bảo thứ tự event** (event vào DLQ sẽ đến muộn).
 
 ## Vì sao
-- Giảm dependency đồng bộ của request xuống còn DynamoDB để tăng availability; event chỉ cần eventual consistency.
+- Giảm dependency sync của request xuống còn DynamoDB để tăng availability; event chỉ cần eventual consistency.
 
 ## Bài học cho SWE
 - Khi DB có CDC (DynamoDB Streams, logical decoding), chính change log là outbox: không cần ghi hai lần trong một transaction.

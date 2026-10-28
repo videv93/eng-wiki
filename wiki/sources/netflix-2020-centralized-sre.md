@@ -24,14 +24,14 @@ fulltext: true
 - Khác phần lớn team SRE: CORE **không sở hữu service nào phục vụ khách**, không thường xuyên sửa code production, không xây hạ tầng, **không nhúng vào team service**.
 - CORE cấu hình và trực các alert trên **KPI kinh doanh cấp cao** (ví dụ số lượt bắt đầu stream mỗi giây). Alert kêu thì người trực CORE đánh giá phạm vi, xác định service liên quan, gọi team sở hữu, rồi **làm Incident Manager**.
 - Incident Manager làm hoặc giao: điều phối, ra quyết định (ví dụ có sơ tán một region không), ghi chép, hỗ trợ điều tra kỹ thuật, liên lạc với các bộ phận khác. Không theo mô hình ITIL.
-- Sau sự cố: hầu hết đi qua bước **"memorialization"** (viết lại diễn biến, giảm thiểu, việc tiếp theo); sự cố đặc biệt có Incident Review hoặc điều tra dài. Phân tích tập trung vào khía cạnh **sociotechnical**, chia sẻ ra ngoài nhóm liên quan.
-- Ngoài giờ trực: sửa dashboard, alert, automation; tư vấn độ tin cậy (kiến trúc, observability, sức khoẻ on-call); cùng các team tìm và sửa rủi ro hệ thống mà sự cố lộ ra; xây công cụ sự cố.
+- Sau incident: hầu hết đi qua bước **"memorialization"** (viết lại diễn biến, giảm thiểu, việc tiếp theo); incident đặc biệt có Incident Review hoặc điều tra dài. Phân tích tập trung vào khía cạnh **sociotechnical**, chia sẻ ra ngoài nhóm liên quan.
+- Ngoài giờ trực: sửa dashboard, alert, automation; tư vấn độ tin cậy (kiến trúc, observability, sức khoẻ on-call); cùng các team tìm và sửa rủi ro hệ thống mà incident lộ ra; xây công cụ incident.
 
 ## Vì sao
 - Theo Netflix: tập trung riêng vào độ tin cậy cho CORE bandwidth để vừa chủ động tìm rủi ro vừa phản ứng; **góc nhìn toàn hệ** giúp thấy rủi ro hệ thống đang hình thành; là team trung tâm nên chia sẻ bài học và tư vấn cho cả tổ chức dễ hơn.
 
 ## Bài học cho SWE
-- "Team tự trực" và "một nhóm trung tâm" không loại trừ nhau: team sở hữu bắt lỗi của service, nhóm trung tâm canh **tín hiệu kinh doanh** và chỉ huy sự cố liên team ([[xu-ly-su-co-va-on-call]]).
+- "Team tự trực" và "một nhóm trung tâm" không loại trừ nhau: team sở hữu bắt lỗi của service, nhóm trung tâm canh **tín hiệu kinh doanh** và incident commander liên team ([[xu-ly-su-co-va-on-call]]).
 - Alert trên KPI kinh doanh bắt được những gì alert từng service bỏ sót.
 - Postmortem nên nhìn cả con người và tổ chức, không chỉ máy.
 

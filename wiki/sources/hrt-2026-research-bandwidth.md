@@ -18,8 +18,8 @@ fulltext: true
 
 ## Bối cảnh
 - Giao dịch của HRT dựa trên lượng tính toán nghiên cứu khổng lồ: train nhiều loại model trên nhiều năm lịch sử từ các sàn khắp thế giới rồi mô phỏng hành vi của chúng trong vô số kịch bản giao dịch.
-- Xưa kia phần lớn chạy trong một site. Rồi HRT mở rộng storage và compute ra toàn cầu (cả Na Uy); chương trình ngày càng chạy xa dữ liệu, **bandwidth WAN** thành ràng buộc. Khi lưu lượng liên site làm nghẽn mạng, họ không biết user hay workflow nào gây ra.
-- Sự cố mẫu: một lần training dùng GPU ở Chicago, dữ liệu ở New York, chép qua dịch vụ chuyển dữ liệu liên vùng **DupeDog**; tốc độ chuyển tụt. Log DupeDog không thấy ai mới; cache file phân tán **Cashy** cũng không. Bộ đếm byte của switch cho thấy một nguồn lạ làm bão hoà đường vào Chicago.
+- Xưa kia phần lớn chạy trong một site. Rồi HRT mở rộng storage và compute ra toàn cầu (cả Na Uy); chương trình ngày càng chạy xa dữ liệu, **bandwidth WAN** thành ràng buộc. Khi lưu lượng liên site làm nghẽn network, họ không biết user hay workflow nào gây ra.
+- Incident mẫu: một lần training dùng GPU ở Chicago, dữ liệu ở New York, chép qua dịch vụ chuyển dữ liệu liên vùng **DupeDog**; tốc độ chuyển tụt. Log DupeDog không thấy ai mới; cache file phân tán **Cashy** cũng không. Bộ đếm byte của switch cho thấy một nguồn lạ làm bão hoà đường vào Chicago.
 
 ## Thay đổi chính
 - Researcher được tự do chọn công cụ, nên không thể bắt 100% lưu lượng WAN đi qua một dịch vụ có log. Cần ghi nhận ở tầng kernel.
@@ -30,7 +30,7 @@ fulltext: true
 - **Gộp nhiều nguồn, mỗi luồng đếm một lần:** eBPF cho socket, eBPF cho NFS, log dịch vụ (DupeDog biết *ai yêu cầu*, eBPF chỉ thấy user `dupedog`), bộ đếm switch làm tổng đối chiếu. Loại phần eBPF của port dịch vụ và port 2049 (NFS) để không đếm ba lần. Heatmap so tổng quy kết với bộ đếm switch theo site; ô đỏ chỉ ra phần còn thiếu (ví dụ replication filer-filer không có recorder ở hai đầu).
 
 ## Vì sao
-- Giờ khi mạng quá tải, biết ngay workflow nào gây ra; khi dời một chương trình sang site khác, biết nó nói chuyện với dữ liệu và dịch vụ nào. Có quy trình tự động throttle workflow gây hại, và "làm bão hoà WAN" đã vào danh sách.
+- Giờ khi network quá tải, biết ngay workflow nào gây ra; khi dời một chương trình sang site khác, biết nó nói chuyện với dữ liệu và dịch vụ nào. Có quy trình tự động throttle workflow gây hại, và "làm bão hoà WAN" đã vào danh sách.
 
 ## Bài học cho SWE
 - Log ở tầng dịch vụ chỉ phủ lưu lượng đi qua dịch vụ đó; muốn đầy đủ phải đo ở tầng thấp hơn và ghép lại.

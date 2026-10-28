@@ -21,7 +21,7 @@ fulltext: true
 - Ba service này hỏng thì mất tiền theo hai chiều: **chi vượt** (không thu được của nhà quảng cáo, mà chỗ đó lẽ ra cho quảng cáo khác) hoặc **chi thiếu** (không tiêu hết ngân sách). Giữ 100% uptime với lượng event lớn là rất khó.
 
 ## Thay đổi chính
-- **Hai pipeline hot-hot giống hệt** (primary và standby) cho mỗi service, cô lập hoàn toàn, **trên hai cụm Kafka riêng**; **lịch deploy so le** để bug lọt lưới không lên cả hai cùng lúc.
+- **Hai pipeline hot-hot giống hệt** (primary và standby) cho mỗi service, cô lập hoàn toàn, **trên hai cluster Kafka riêng**; **lịch deploy so le** để bug lọt lưới không lên cả hai cùng lúc.
 - **Health Monitor** (một ứng dụng Kafka Streams nhỏ) gom "health metric" của từng service mỗi 2–5 phút, dựa trên hai chỉ số: **QPS đầu vào** (event chi tiêu nhận được mỗi giây) và **latency event** (từ lúc Spend Aggregator sinh ra tới lúc service nhận). QPS thấp bất thường hoặc trễ cao bất thường thì pipeline bị coi là không khoẻ. Kết quả ghi vào file cấu hình phân tán (ZooKeeper).
 - **Chuyển tự động:** Ads Retriever luôn đọc output của **cả hai** pipeline; một thread nền ở Ads Server đọc trạng thái khoẻ và gắn vào mỗi request truy xuất thông tin "dùng giá trị của pipeline nào". Họ không muốn người trực phải chuyển tay, nhất là ngoài giờ.
 - **Chống flip-flop:** bản đầu chuyển qua lại mỗi khoảng 2 phút vì cách Kafka Streams tự hồi phục. Thêm **grace period**: pipeline phải khoẻ liên tục một khoảng (ví dụ 10 phút) mới được chuyển về.

@@ -30,15 +30,15 @@ fulltext: true
 - **Argo Rollouts** (theo dõi lỗi lúc deploy và tự rollback): Cloudflare đang chuyển dần các service sang; Tenant Service chưa được chuyển. Nếu đã có thì đợt sập thứ hai đã tự rollback. Việc này được nâng ưu tiên.
 - **Thundering herd khi khởi động lại:** restart Tenant Service khiến mọi dashboard cùng xác thực lại một lúc, bị bug khuếch đại. Họ hotfix bug và thêm **latency ngẫu nhiên (jitter)** cho retry phía dashboard.
 - Cấp thêm nhiều tài nguyên cho Tenant Service; cảnh báo trước khi chạm trần.
-- **Phân biệt request retry với request mới:** lúc sự cố không biết traffic tăng là do retry hay do request mới, trong khi biết được thì sẽ đoán ra ngay là vòng lặp ở dashboard. Dashboard sẽ gửi kèm thông tin này.
+- **Phân biệt request retry với request mới:** lúc incident không biết traffic tăng là do retry hay do request mới, trong khi biết được thì sẽ đoán ra ngay là vòng lặp ở dashboard. Dashboard sẽ gửi kèm thông tin này.
 
 ## Điều đã giúp giảm thiệt hại
-Đây là lỗi ở **control plane**, vốn tách bạch với data plane, nên mạng của Cloudflare không bị ảnh hưởng; chỉ user đang đổi cấu hình hoặc dùng dashboard bị ảnh hưởng. Cảnh báo tự động gọi đúng người.
+Đây là lỗi ở **control plane**, vốn tách bạch với data plane, nên network của Cloudflare không bị ảnh hưởng; chỉ user đang đổi cấu hình hoặc dùng dashboard bị ảnh hưởng. Cảnh báo tự động gọi đúng người.
 
 ## Bài học cho SWE
 - **Bug ở client có thể DDoS chính backend của mình.** Retry không có jitter và vòng lặp render là thứ khuếch đại.
 - **Một service nằm trên đường phân quyền** là phụ thuộc cứng của mọi API, nên cần cấp dư và rate limiting.
-- **Vá trong lúc sự cố có thể làm tệ hơn**; revert thường an toàn hơn. Rollback tự động (Argo Rollouts) giảm được rủi ro này. Cùng công cụ với Monzo ([[monzo-2022-argo-rollouts]]).
+- **Vá trong lúc incident có thể làm tệ hơn**; revert thường an toàn hơn. Rollback tự động (Argo Rollouts) giảm được rủi ro này. Cùng công cụ với Monzo ([[monzo-2022-argo-rollouts]]).
 - Giống Discord 2026 ([[discord-2026-voice-outage]]): khôi phục (restart) tạo ra thundering herd mới.
 - Tách control plane khỏi data plane giới hạn được thiệt hại.
 

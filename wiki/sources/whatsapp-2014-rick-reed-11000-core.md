@@ -31,7 +31,7 @@ fulltext: true
 - **Tách để lỗi không lan:** mọi thứ được partition; queue đọc và ghi riêng; **mỗi node đích một process gửi riêng** để node hỏng chỉ làm nghẽn tin tới nó (họ patch Mnesia để làm vậy khi replicate `async_dirty`); dùng `cast` thay `call` trừ khi cần kết quả từ DB; `call` dùng timeout thay vì monitor; `nosuspend` cho cast best-effort để node không bị scheduler treo khi buffer phân tán đầy; buffer phân tán lớn.
 - **Meta-cluster:** tự viết `wandist` (transport kiểu dist trên gen_tcp, dạng mesh giữa các node cần nói chuyện) cộng lớp định tuyến một hop trên `pg2`, để giới hạn kích thước một cluster và cho cluster trải dài nhiều data center.
 - **Song song hoá:** `gen_server` một luồng → `gen_factory` (nhiều worker) → `gen_industry` (nhiều tiến trình dispatch) khi chính tiến trình dispatch thành nút thắt do fan-in từ nhiều node. Worker chọn theo key cho thao tác DB; I/O có latency khó đoán thì dùng FIFO để tránh head-of-line blocking.
-- **Partition dịch vụ:** 2 đến 32 phần, đa số 32; node chạy theo cặp primary/secondary; giới hạn tối đa 8 tiến trình truy cập một bảng ETS hay một fragment Mnesia để kiểm soát tranh chấp khoá.
+- **Partition dịch vụ:** 2 đến 32 phần, đa số 32; node chạy theo cặp primary/secondary; giới hạn tối đa 8 tiến trình truy cập một bảng ETS hay một fragment Mnesia để kiểm soát tranh chấp lock.
 - **Mnesia không dùng transaction:** băm record về một partition → một fragment → một worker, nên mọi truy cập một record đi qua một process; mỗi fragment chỉ được ghi trên một node nên replication một chiều. Patch OTP cho nhiều transaction manager `async_dirty`, cho thư mục Mnesia trải nhiều ổ đĩa; thu "đảo" Mnesia về 2 node để thao tác schema chạy được khi có tải. Network partition: báo động nhanh, chạy tiếp, rồi gộp lại bằng tay.
 
 ## Tối ưu và patch
@@ -40,7 +40,7 @@ fulltext: true
 - Bảng account 512 fragment: tăng gấp đôi số host lại làm throughput giảm, vì cách băm tạo chuỗi băm dài hơn 2K (mục tiêu 7). Sửa hai dòng, nhanh gấp 4.
 - Patch BEAM: nhiều timer wheel thay cho một (hàng trăm nghìn lần đặt/xoá timer mỗi giây); round-robin file I/O bất đồng bộ qua các luồng; seed hash ETS; Mnesia nạp từ node gần thay vì bên kia lục địa; không xếp hàng dump khi đang dump.
 
-## Sự cố 22/2/2014
+## Incident 22/2/2014
 - 210 phút downtime ngay sau thương vụ Facebook, không do tải: một router backend bỏ một VLAN, cả cluster mất kết nối rồi nối lại hàng loạt, rơi vào trạng thái chưa từng gặp.
 - Phải dừng toàn bộ rồi khởi động lại, việc nhiều năm không làm. Phát hiện `pg2` khi mất/nối kết nối có thể nhắn tin theo bậc n³: queue tăng từ 0 lên 4 triệu trong vài giây.
 
@@ -57,7 +57,7 @@ fulltext: true
 - Khi máy bận hơn, giảm mật độ kết nối để có chỗ trống hấp thụ đỉnh; kỷ lục kết nối/máy không phải mục tiêu vận hành.
 - Cô lập theo đích (mỗi node một queue, đọc/ghi tách) để một chỗ chậm không chặn cả hệ.
 - Gửi mọi truy cập một record qua một process thay cho transaction là cách đổi tính nhất quán lấy throughput, đi kèm việc phải tự gộp khi network partition.
-- Tầng membership (pg2) có thể thành nguồn sự cố lớn nhất khi cả cluster mất kết nối cùng lúc; thứ hiếm khi làm (dừng và khởi động lại toàn bộ) nên được tập.
+- Tầng membership (pg2) có thể thành nguồn incident lớn nhất khi cả cluster mất kết nối cùng lúc; thứ hiếm khi làm (dừng và khởi động lại toàn bộ) nên được tập.
 
 ## Liên quan
 - [[realtime-va-fan-out]]

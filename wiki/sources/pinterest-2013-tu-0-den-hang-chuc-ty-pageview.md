@@ -21,7 +21,7 @@ fulltext: true
 ## Bối cảnh và các giai đoạn
 - **3/2010:** 2 nhà sáng lập, 1 kỹ sư, Rackspace, 1 web engine nhỏ, 1 MySQL nhỏ.
 - **1/2011:** EC2 + S3 + CloudFront, 4 web engine (để dự phòng), 1 MySQL + 1 read slave, 1 MongoDB cho counter, 2 kỹ sư.
-- **Tới 9/2011, "thời thử nghiệm":** tăng gấp đôi mỗi 1,5 tháng, thứ gì cũng hỏng hằng đêm. Thêm công nghệ theo các white paper: MySQL chia theo chức năng (5 DB + 9 slave), 4 node Cassandra, 15 node Membase (3 cụm), Memcache, Redis, Elasticsearch, 3 cụm Mongo, chỉ với 3 kỹ sư. Năm công nghệ DB khác nhau, mỗi cái hỏng theo cách riêng khi bị đẩy tới giới hạn.
+- **Tới 9/2011, "thời thử nghiệm":** tăng gấp đôi mỗi 1,5 tháng, thứ gì cũng hỏng hằng đêm. Thêm công nghệ theo các white paper: MySQL chia theo chức năng (5 DB + 9 slave), 4 node Cassandra, 15 node Membase (3 cluster), Memcache, Redis, Elasticsearch, 3 cluster Mongo, chỉ với 3 kỹ sư. Năm công nghệ DB khác nhau, mỗi cái hỏng theo cách riêng khi bị đẩy tới giới hạn.
 - **1/2012, "thời trưởng thành":** sau một đợt kiến trúc lại, chỉ còn MySQL shard (66 DB + 1 slave mỗi cái), Redis, Memcache, Solr shard; 6 kỹ sư.
 - **10/2012:** khoảng 4 lần so với tháng 1: 180 web engine, 240 API engine, 88 MySQL (cc2.8xlarge) + 1 slave mỗi cái, 110 Redis, 200 Memcache, 40 kỹ sư. Tăng trưởng bằng cách **thêm nhiều hơn cùng một loại máy**.
 
@@ -30,7 +30,7 @@ fulltext: true
 - Redis cho home feed chỉ snapshot mỗi 3 giờ, không replication: mất máy thì mất vài giờ dữ liệu, chấp nhận để đơn giản (bình luận dưới bài phản bác rằng điều này chỉ đúng với dữ liệu không có giá trị tiền bạc).
 
 ## Clustering hay sharding
-- **Clustering** (Cassandra, Membase, HBase: dữ liệu tự phân phối, tự di chuyển, node nói chuyện với nhau) theo kinh nghiệm của họ: còn non, phức tạp, ít người biết, nâng cấp đáng sợ, và **thuật toán quản lý cụm là điểm hỏng chung**: bug của nó làm sập mọi node, đã làm họ sập 4 lần. Các ca gặp: rebalance kẹt giữa chừng không có công cụ gỡ; cân bằng sai dồn dữ liệu về một node; **lỗi quyền sở hữu**: một secondary mới tới khoảng 80% thì tự nhận là primary, mất 20% dữ liệu mà không biết là phần nào.
+- **Clustering** (Cassandra, Membase, HBase: dữ liệu tự phân phối, tự di chuyển, node nói chuyện với nhau) theo kinh nghiệm của họ: còn non, phức tạp, ít người biết, nâng cấp đáng sợ, và **thuật toán quản lý cluster là điểm hỏng chung**: bug của nó làm sập mọi node, đã làm họ sập 4 lần. Các ca gặp: rebalance kẹt giữa chừng không có công cụ gỡ; cân bằng sai dồn dữ liệu về một node; **lỗi quyền sở hữu**: một secondary mới tới khoảng 80% thì tự nhận là primary, mất 20% dữ liệu mà không biết là phần nào.
 - **Sharding** (thủ công: dữ liệu không bao giờ di chuyển, node không biết nhau): thắng vì thuật toán đặt dữ liệu chỉ nửa trang code. Đổi lại mất join, mất giao dịch xuyên DB, ràng buộc chuyển lên ứng dụng, báo cáo phải chạy trên mọi shard.
 
 ## Cách shard

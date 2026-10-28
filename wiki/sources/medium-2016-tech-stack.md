@@ -26,7 +26,7 @@ fulltext: true
 - **Khoảng một chục service** (kiến trúc hướng service). Tiêu chí tách một service: công việc đủ riêng, ít khi phải đổi đồng thời qua ranh giới, và đặc điểm dùng tài nguyên khác.
 - App chính vẫn Node (chia sẻ code giữa server và client cho editor). Khi việc nặng chặn event loop, chạy nhiều instance mỗi máy và **định tuyến endpoint đắt sang instance riêng** để cô lập. Dịch vụ phụ viết bằng Go (dễ build, đóng gói, deploy).
 - **CDN nhiều nhà cung cấp:** CloudFlare cho tài nguyên tĩnh, nhưng gửi 5% sang Fastly và 5% sang CloudFront để **giữ cache của họ nóng** phòng khi phải chuyển gấp; CloudFlare cho cả traffic ứng dụng để chống DDoS.
-- **Dữ liệu:** DynamoDB vẫn là kho chính, với vấn đề **hot key** khi bài viral hay fan-out cho người có triệu follower, nên có cụm Redis đứng trước; Aurora cho dữ liệu mới cần truy vấn/lọc linh hoạt; Neo4j (1 master, 2 replica) cho quan hệ người–bài–tag–collection, đi đồ thị để gợi ý.
+- **Dữ liệu:** DynamoDB vẫn là kho chính, với vấn đề **hot key** khi bài viral hay fan-out cho người có triệu follower, nên có cluster Redis đứng trước; Aurora cho dữ liệu mới cần truy vấn/lọc linh hoạt; Neo4j (1 master, 2 replica) cho quan hệ người–bài–tag–collection, đi đồ thị để gợi ý.
 - **Dữ liệu phân tích:** Redshift; nạp liên tục dữ liệu lõi từ Dynamo và event log từ S3. Scheduler nội bộ **Conduit** chạy job theo điều kiện phụ thuộc đã thoả (ví dụ đủ log một ngày), tách người sản xuất dữ liệu khỏi người dùng. Spark dần thay cho ETL.
 - **Schema bằng Protocol Buffers** cho mọi tầng (app mobile, web, warehouse), có option tuỳ biến cho tên bảng, index, ràng buộc; sinh tài liệu từ `.proto`.
 - Ảnh: server Go, **groupcache** giảm việc trùng giữa các máy, sau đó là cache S3 bền, cuối cùng mới xử lý theo yêu cầu.

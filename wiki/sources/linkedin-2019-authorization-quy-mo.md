@@ -26,11 +26,11 @@ fulltext: true
 - **Làm mới định kỳ ở nền:** client gọi ACL server theo chu kỳ. Chu kỳ ngắn thì thay đổi có hiệu lực nhanh nhưng tải tăng.
 - **Lưu trữ:** ACL trong Espresso, Couchbase làm cache phía server; khi ACL bị sửa, **CDC qua Brooklin** báo để xoá cache.
 - **Log mọi lần check** bất đồng bộ qua Kafka để debug, phân tích traffic và phục vụ audit; số liệu đẩy lên inGraphs.
-- **Thực thi phân tán, dữ liệu tập trung:** ACL server có REST API; người dùng sửa ACL qua Nuage hoặc CLI. Tập trung cho phép áp chính sách mới hàng loạt, ví dụ khi có sự cố production, engineer được cấp **quyền tạm thời** vào mọi resource cần debug, phải qua duyệt và tự hết hạn sau thời gian ngắn.
+- **Thực thi phân tán, dữ liệu tập trung:** ACL server có REST API; người dùng sửa ACL qua Nuage hoặc CLI. Tập trung cho phép áp chính sách mới hàng loạt, ví dụ khi có incident production, engineer được cấp **quyền tạm thời** vào mọi resource cần debug, phải qua duyệt và tự hết hạn sau thời gian ngắn.
 - **Hướng tới:** chuyển từ kéo định kỳ sang **đẩy** để thay đổi đến nhanh hơn và bớt traffic giữa client và server.
 
 ## Vì sao
-- Ở hàng chục triệu call mỗi giây, một lần check qua mạng sẽ cộng dồn latency trên toàn site. Đánh đổi là độ trễ lan truyền thay đổi ACL bằng chu kỳ làm mới.
+- Ở hàng chục triệu call mỗi giây, một lần check qua network sẽ cộng dồn latency trên toàn site. Đánh đổi là độ trễ lan truyền thay đổi ACL bằng chu kỳ làm mới.
 
 ## Bài học cho SWE
 - Quyết định phân quyền trên đường nóng phải tính bằng dữ liệu đã có trong bộ nhớ; nguồn sự thật tập trung, điểm thực thi phân tán.

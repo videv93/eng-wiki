@@ -18,7 +18,7 @@ fulltext: true
 
 ## Bối cảnh
 - Nền tảng experimentation của DoorDash quản lý hơn 60.000 feature flag (gọi là dynamic value, DV) trên khoảng 623 repo; hơn một nghìn flag đã "chết" (tính năng đã rollout hết nhưng nhánh điều kiện còn trong code), mỗi tháng thêm khoảng 2.300 flag mới (2026). Dọn tay một flag mất 1–2 giờ, nên backlog chỉ tăng.
-- Theo DoorDash, flag chết không vô hại: thêm nhánh và trường hợp biên phải đọc khi xử lý sự cố, và giữ một đường code ngủ có thể bị bật nhầm (dẫn vụ một công ty giao dịch dùng lại flag cũ, mất 460 triệu USD trong 45 phút).
+- Theo DoorDash, flag chết không vô hại: thêm nhánh và trường hợp biên phải đọc khi xử lý incident, và giữ một đường code ngủ có thể bị bật nhầm (dẫn vụ một công ty giao dịch dùng lại flag cũ, mất 460 triệu USD trong 45 phút).
 - Định nghĩa "chết": 90 ngày không sửa, còn được tham chiếu trong code, chưa ở trạng thái lưu trữ, không trong danh sách loại trừ. Cron hằng ngày mở ticket Jira gán cho người tạo flag.
 
 ## Thay đổi chính

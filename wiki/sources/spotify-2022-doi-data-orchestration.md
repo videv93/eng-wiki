@@ -21,7 +21,7 @@ fulltext: true
 - Vấn đề của mô hình **thư viện**:
   - Bảo trì hai thư viện cùng chức năng.
   - Phải đẩy bản cập nhật tới mọi user, mà user không nâng phiên bản: khó đưa bản sửa và instrumentation mới tới hơn 1.000 repo; phiên bản phân mảnh.
-  - Container workflow là hộp đen với nền tảng: chỉ biết đồ thị task và upstream bị chặn sau khi chạy; một phần thời gian cụm GKE bị tốn cho việc poll phụ thuộc còn thiếu.
+  - Container workflow là hộp đen với nền tảng: chỉ biết đồ thị task và upstream bị chặn sau khi chạy; một phần thời gian cluster GKE bị tốn cho việc poll phụ thuộc còn thiếu.
 
 ## Thay đổi chính
 - Từ 2019, mục tiêu: nâng cấp không ma sát (đẩy nhiều chức năng nhất có thể xuống nền tảng để tự động áp cho mọi người) và mở đường cho tự động hoá (tự backfill phía sau, hành động theo event, huỷ khi có alert, báo consumer khi workflow trễ/hỏng), mà cần **nhìn thấy** task và workflow.

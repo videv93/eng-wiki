@@ -33,9 +33,9 @@ fulltext: true
 - Kết quả theo ClickHouse: OTel collector dùng hơn **800 core cho 2 triệu log/giây**; SysEx dùng **70 core cho 37 triệu log/giây**; tức gấp 20 lần lượng sự kiện với dưới 10% CPU, và không còn rơi dữ liệu ở edge.
 - **OTel vẫn giữ** cho mọi service, vì SysEx cần service còn sống để query, còn OTel đọc stdout/stderr được cả khi service crash-loop. Nhưng chỉ thu **info trở lên** (bỏ trace-level), nên pipeline OTel nhỏ lại.
 - Chuyển hướng sang **wide event, high cardinality**: lưu từng sự kiện với đủ chiều (pod, version, bảng, cửa sổ...) thay vì tiền tổng hợp thành metric; tổng hợp lúc truy vấn bằng SQL. Theo ClickHouse, Prometheus sẽ bùng cardinality với hàng chục nghìn pod name, còn histogram tiền tổng hợp thì không trả lời được "spike này là insert nào".
-- UI: chuyển dần từ Grafana tự dựng sang HyperDX (ClickHouse mua lại); Grafana vẫn giữ cho dashboard/alert dựa trên metric Prometheus và cho định tuyến truy vấn theo namespace tới đúng cụm theo region.
-- Nguồn mới: kubenetmon (luồng mạng, chi phí egress liên region), sự kiện Kubernetes, control plane, access log Istio.
-- Việc tiếp theo: **"zero-impact scraping"**, đọc thẳng bảng log trên S3 thay vì query cụm đang chạy, vì khách đôi khi thấy query scrape trong log của họ và lo lắng.
+- UI: chuyển dần từ Grafana tự dựng sang HyperDX (ClickHouse mua lại); Grafana vẫn giữ cho dashboard/alert dựa trên metric Prometheus và cho định tuyến truy vấn theo namespace tới đúng cluster theo region.
+- Nguồn mới: kubenetmon (luồng network, chi phí egress liên region), sự kiện Kubernetes, control plane, access log Istio.
+- Việc tiếp theo: **"zero-impact scraping"**, đọc thẳng bảng log trên S3 thay vì query cluster đang chạy, vì khách đôi khi thấy query scrape trong log của họ và lo lắng.
 
 ## Vì sao
 - Collector đa dụng trả giá cho tính tổng quát (parse, chuyển định dạng nhiều lần); khi nguồn và đích cùng một hệ, đường riêng rẻ hơn hàng chục lần.

@@ -17,7 +17,7 @@ fulltext: true
 **[[postman]] · 2020 · 3. Quy mô lớn · Độ khó: Trung bình** — [bài gốc](https://medium.com/better-practices/how-postman-engineering-handles-a-million-concurrent-connections-15c8807f6393)
 
 ## Bối cảnh
-- Service **Sync** là một trong những service đầu tiên của Postman: đồng bộ mọi hoạt động trên client với server qua WebSocket theo kiểu pub/sub. Ban đầu chỉ lo giao dịch DB (ví dụ cập nhật collection), dần ôm thêm việc thông báo cho mọi người đang xem. Nhiều team cùng sửa code, mọi thay đổi phải phối hợp: một "microservice" đã thành monolith.
+- Service **Sync** là một trong những service đầu tiên của Postman: sync mọi hoạt động trên client với server qua WebSocket theo kiểu pub/sub. Ban đầu chỉ lo giao dịch DB (ví dụ cập nhật collection), dần ôm thêm việc thông báo cho mọi người đang xem. Nhiều team cùng sửa code, mọi thay đổi phải phối hợp: một "microservice" đã thành monolith.
 - 2019: 11 triệu user, gần **1 triệu kết nối đồng thời** lúc đỉnh. Vấn đề:
   - **Mỗi lần deploy Sync là ngắt mọi client.** Một triệu socket kết nối lại làm tài nguyên server suy giảm, gây ngắt thêm: đợt dâng có thể đoán trước nhưng mất **6–8 giờ** mới hồi.
   - Mọi team phải tự học cách xử lý mất kết nối, kết nối lại, hoà giải xung đột dữ liệu.

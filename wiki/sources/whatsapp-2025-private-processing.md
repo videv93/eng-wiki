@@ -42,7 +42,7 @@ fulltext: true
 - **Minh bạch:** log trong app các request gửi tới Private Processing; công bố image CVM, một số mã nguồn (gồm mã kiểm attestation), mở bug bounty và sẽ ra whitepaper.
 
 ## Bài học cho SWE
-- Đưa tính toán phía server vào một hệ E2EE cần cả ba lớp: phần cứng cách ly (TEE), mạng ẩn danh (OHTTP + credential ẩn danh), và bằng chứng công khai về mã đang chạy (attestation đối chiếu ledger).
+- Đưa tính toán phía server vào một hệ E2EE cần cả ba lớp: phần cứng cách ly (TEE), network ẩn danh (OHTTP + credential ẩn danh), và bằng chứng công khai về mã đang chạy (attestation đối chiếu ledger).
 - Observability và debug phải được thiết kế lại khi chính người vận hành không được xem dữ liệu: danh sách trắng dòng log thay cho log tự do.
 
 ## Liên quan

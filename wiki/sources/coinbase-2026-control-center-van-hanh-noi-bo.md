@@ -36,7 +36,7 @@ read_via: browser
 
 ## Vì sao (đánh đổi theo Coinbase)
 - Authorization fail closed nên an toàn hơn uptime; cái giá là ranh giới đó phải được kiểm lại mỗi khi thêm một loại caller mới.
-- Một nền tảng trung tâm là một bước nhảy mạng và một failure domain chung; họ chấp nhận để có tính nhất quán, rồi đầu tư nhiều cho độ tin cậy của đường đó.
+- Một nền tảng trung tâm là một bước nhảy network và một failure domain chung; họ chấp nhận để có tính nhất quán, rồi đầu tư nhiều cho độ tin cậy của đường đó.
 - Hành vi dạng cấu hình làm mở rộng nhanh nhưng cấu hình phải được review, version và bảo vệ như code.
 - Handler trả lỗi nghiệp vụ trong payload chứ không bằng mã lỗi transport; quyết định này lan ra gateway, dashboard, SLO (tracing dựa trên status code sẽ không thấy lỗi nếu không chủ động đẩy ra).
 - Mỗi loại client mới (UI mới, batch job, agent tự động) là một điểm vào mới phải kéo vào cùng luật; governance là chi phí vận hành liên tục. Với agent, điểm đòn bẩy cao nhất là cách nó xác thực.

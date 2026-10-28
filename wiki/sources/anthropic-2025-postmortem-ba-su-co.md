@@ -2,7 +2,7 @@
 type: "source"
 company: "Anthropic"
 year: 2025
-year_note: "Ngày đăng 2025-09-17 (datePublished trên trang); các sự cố diễn ra 5/8–18/9/2025."
+year_note: "Ngày đăng 2025-09-17 (datePublished trên trang); các incident diễn ra 5/8–18/9/2025."
 stage: "3. Quy mô lớn"
 difficulty: "Khó"
 assessed_by: wiki

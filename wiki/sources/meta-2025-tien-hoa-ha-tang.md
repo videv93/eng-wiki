@@ -38,11 +38,11 @@ Facebook khởi đầu trên LAMP (Linux, Apache, MySQL, PHP). Đến 2025 phụ
   - **Che lỗi phần cứng:** Kraken (load test bằng traffic thật), Taiji (cân tải user ở edge), Maelstrom (rút traffic an toàn khi cả DC gặp thảm hoạ).
 - **2020 trở đi: AI.**
   - Gợi ý video ngắn đòi xếp hạng *toàn bộ* nội dung cho từng người, nên cần GPU.
-  - Năm 2022, LLM đẩy job training từ 128 lên 2k–4k GPU chạy đồng bộ: một lỗi dừng cả job, khác hẳn web (retry sang máy khác). Theo Meta, tỷ lệ gián đoạn đã giảm khoảng 50 lần.
+  - Năm 2022, LLM đẩy job training từ 128 lên 2k–4k GPU chạy sync: một lỗi dừng cả job, khác hẳn web (retry sang máy khác). Theo Meta, tỷ lệ gián đoạn đã giảm khoảng 50 lần.
   - Cuối 2023 có hai cluster 24k H100; sau đó dọn trống 5 DC production để dựng một cluster 129k H100; cluster kế tiếp 1 GW (Prometheus).
 
 ## Vì sao (theo Meta)
-Mỗi giai đoạn hết đường scale ở một tầng thì xuống tầng dưới: phần mềm, rồi DC, rồi mạng, rồi edge. Thời web, chiến lược là mua phần cứng rẻ, kém tin cậy và dùng phần mềm che lỗi. Với AI, chiến lược đó không còn đúng, vì cluster training là một hệ đồng bộ hiệu năng cao.
+Mỗi giai đoạn hết đường scale ở một tầng thì xuống tầng dưới: phần mềm, rồi DC, rồi network, rồi edge. Thời web, chiến lược là mua phần cứng rẻ, kém tin cậy và dùng phần mềm che lỗi. Với AI, chiến lược đó không còn đúng, vì cluster training là một hệ sync hiệu năng cao.
 
 ## Bài học cho SWE
 - **Chuỗi kinh điển:** DB theo nhóm user → cache → tầng graph/cache chuyên dụng → nhiều DC → region và edge. Xem [[scale-doc-truoc]].

@@ -19,7 +19,7 @@ fulltext: true
 > Bài mô tả giải pháp ở mức khái niệm ("cần chỉnh theo nhu cầu"), không kèm số liệu production.
 
 ## Bối cảnh
-- Chạy truy vấn phân tích nặng trên DB vận hành gây chậm, thậm chí sự cố; chuyển dữ liệu sang data warehouse còn cho phép giữ dữ liệu ngắn hơn ở DB production.
+- Chạy truy vấn phân tích nặng trên DB vận hành gây chậm, thậm chí incident; chuyển dữ liệu sang data warehouse còn cho phép giữ dữ liệu ngắn hơn ở DB production.
 - Ràng buộc: nguồn **PostgreSQL**, đích **BigQuery**; dòng **bất biến** (chỉ thêm, không sửa xoá); GCP **không kết nối thẳng** được tới Postgres (kể cả VPN/Interconnect); trễ tối đa **2 giờ**; **không được mất dòng nào**.
 
 ## Thay đổi chính

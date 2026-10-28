@@ -17,7 +17,7 @@ fulltext: true
 **[[meta]] · 2026 · 4. Điều chỉnh · Độ khó: Nâng cao** — [bài gốc](https://engineering.fb.com/2026/05/12/data-infrastructure/migrating-data-ingestion-systems-at-meta-scale/)
 
 ## Bối cảnh
-- Mỗi ngày, hệ ingestion của Meta cào tăng dần **vài petabyte** dữ liệu social graph từ MySQL (một trong những cụm MySQL lớn nhất thế giới) vào data warehouse để phục vụ analytics và training model.
+- Mỗi ngày, hệ ingestion của Meta cào tăng dần **vài petabyte** dữ liệu social graph từ MySQL (một trong những cluster MySQL lớn nhất thế giới) vào data warehouse để phục vụ analytics và training model.
 - Hệ cũ gồm các pipeline do **từng team khách hàng sở hữu**: chạy tốt ở quy mô nhỏ, nhưng mất ổn định khi yêu cầu về thời điểm dữ liệu có mặt (landing time) ngày càng chặt.
 - Hệ mới là **một dịch vụ do data warehouse tự quản**.
 - Hai hệ đều dùng **CDC**: một bảng full dump, một bảng delta và bảng đích. Dữ liệu đã land được dùng để sinh dữ liệu mới, nên **lỗi lan truyền** sang các lần sau.

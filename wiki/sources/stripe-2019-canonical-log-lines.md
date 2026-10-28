@@ -17,7 +17,7 @@ fulltext: true
 **[[stripe]] · 2019 · 3. Quy mô lớn · Độ khó: Dễ** — [bài gốc](https://stripe.com/blog/canonical-log-lines)
 
 ## Bối cảnh
-- Log có cấu trúc (`key=value`) linh hoạt hơn metric (metric và dashboard phải thiết kế trước, khó hỏi câu bất ngờ). Nhưng thông tin của một request rải trên nhiều dòng: muốn hỏi "user nào bị rate limit nhiều nhất" phải ghép các dòng theo request ID lúc query, quét nhiều dữ liệu, cú pháp khó nhớ khi đang có sự cố.
+- Log có cấu trúc (`key=value`) linh hoạt hơn metric (metric và dashboard phải thiết kế trước, khó hỏi câu bất ngờ). Nhưng thông tin của một request rải trên nhiều dòng: muốn hỏi "user nào bị rate limit nhiều nhất" phải ghép các dòng theo request ID lúc query, quét nhiều dữ liệu, cú pháp khó nhớ khi đang có incident.
 
 ## Thay đổi chính
 - **Canonical log line:** ngoài log thường, mỗi request (hoặc đơn vị việc) phát thêm **một dòng dài ở cuối** gom mọi thông tin chính: verb, path, status; user và cách xác thực, ID API key; rate limiter cho qua hay không, quota còn lại; tổng thời gian, thời gian trong DB, số query DB, số object VM cấp phát. Một dòng mỗi request mỗi service.

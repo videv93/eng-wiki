@@ -22,7 +22,7 @@ fulltext: true
   - Sai theo hướng này thì bán trùng món cuối; sai theo hướng kia thì báo hết hàng nhầm.
 - Quy mô: Black Friday 2025, đỉnh **5,1 triệu USD doanh số/phút** (tăng 11% so với năm trước); theo Shopify họ chiếm hơn 14% thương mại điện tử Mỹ.
 - **Mô hình cũ trên Redis:** `DECR`/`INCR` trên khoá số lượng. Concurrency ổn, nhưng reservation (Redis) và sổ tồn kho (MySQL) nằm ở **hai hệ thống**, nên bước claim không nguyên tử được và có thể oversell hoặc undersell. Không hỗ trợ nhiều kho; tốn thêm một cluster phải vận hành.
-- Các lần thử trước dùng một hàng có cột số lượng đều thất bại vì tranh chấp khoá trên hàng đó.
+- Các lần thử trước dùng một hàng có cột số lượng đều thất bại vì tranh chấp lock trên hàng đó.
 
 ## Thay đổi chính
 - **Mỗi đơn vị hàng một hàng + `SELECT ... FOR UPDATE SKIP LOCKED`** (MySQL 8), lấy cảm hứng từ 37signals: hàng nào đang bị khoá thì bỏ qua, lấy hàng khác, không phải chờ. Reservation và sổ tồn kho chung một DB nên có **ACID** cho cả reserve lẫn claim.
@@ -30,7 +30,7 @@ fulltext: true
 - **Tinh chỉnh khoá:**
   - **khoá chính ghép** chứa các cột lọc, nên từ 2 xuống 1 row lock mỗi reservation;
   - **`READ COMMITTED`** cho các transaction này để tránh gap lock gây deadlock khi bổ sung (lần đầu codebase dùng isolation level không mặc định);
-  - **thứ tự khoá thống nhất** giữa reserve và claim để hết deadlock vòng;
+  - **thứ tự lock thống nhất** giữa reserve và claim để hết deadlock vòng;
   - gom truy vấn của giỏ nhiều món bằng `UNION ALL`.
 - **Nút thắt thật là connection, không phải CPU.** Latency ổn, CPU chưa đầy, vậy mà vẫn chạm trần. Họ gắn tag vào mọi câu SQL (`/* conn_tag:checkout_completion */`), ProxySQL đo **thời gian giữ connection theo từng quy trình nghiệp vụ**. Kết quả: các phần khác của luồng checkout giữ connection quá lâu; reservation chỉ là "giọt nước tràn ly". Dọn luồng checkout bỏ được **50% lượt đọc và 33% transaction** trên primary. Tăng InnoDB thread concurrency (cấu hình từ nhiều năm trước, chưa xem lại).
 - **Cutover:** "shadow mode" dual write Redis + MySQL, Redis vẫn là nguồn sự thật. So sánh rồi mới chuyển nguồn sự thật sang MySQL; còn kill switch để quay về Redis. Rollout **từng pod**, từ pod ít traffic tới khách lớn nhất ([[shopify-2018-pods]]).

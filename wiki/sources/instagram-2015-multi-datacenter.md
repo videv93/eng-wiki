@@ -19,7 +19,7 @@ read_via: browser   # Medium chặn crawler; đã đọc toàn văn qua trình d
 - 2015: **400 triệu MAU, 40 tỷ ảnh/video, hơn 1 triệu request/giây**.
 - Động lực:
   - Năm 2012 một cơn bão ở Virginia làm sập gần nửa số instance, đội nhỏ mất 36 giờ dựng lại hạ tầng.
-  - Sự cố cục bộ (mất điện một rack memcache) cũng cần đường lui.
+  - Incident cục bộ (mất điện một rack memcache) cũng cần đường lui.
   - Mở rộng dung lượng linh hoạt hơn ở các data center của Facebook.
 
 ## Thay đổi chính

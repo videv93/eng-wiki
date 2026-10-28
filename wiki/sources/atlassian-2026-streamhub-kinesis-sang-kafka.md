@@ -29,20 +29,20 @@ fulltext: true
 - **Tiered Storage:** tầng local (EBS) chỉ giữ **5 phút** dữ liệu nóng; segment đã đóng đẩy bất đồng bộ lên S3, giữ 7 ngày. Consumer đã trễ quá 5 phút thì chịu thêm vài trăm ms là chấp nhận được. Giảm mạnh chi phí và backfill không còn tranh IOPS với consumer realtime.
 
 ## Những gì vỡ ở quy mô này
-1. **Giới hạn mạng của broker** quan trọng hơn CPU: replication, fan-out, relay xuyên region, retry, copy lên S3 đều cộng vào. Broker nhỏ nhận dữ liệu nhanh hơn tốc độ nó replicate và offload được, nên đĩa local đầy dần.
+1. **Giới hạn network của broker** quan trọng hơn CPU: replication, fan-out, relay xuyên region, retry, copy lên S3 đều cộng vào. Broker nhỏ nhận dữ liệu nhanh hơn tốc độ nó replicate và offload được, nên đĩa local đầy dần.
 2. **Tiered storage vẫn cần headroom local:** copy lên S3 chậm lại thì đĩa local tăng tuyến tính.
 3. **Giới hạn request rate của S3:** tăng retention từ 7 lên 21 ngày để điều tra rồi giảm lại tạo một **cơn bão delete**, làm chậm ghi lên S3, đĩa local tăng nhanh.
-4. **Cooldown khi mở rộng storage:** thêm đĩa lần đầu quá ít thì phải chờ hết cooldown mới thêm tiếp, kéo dài sự cố.
+4. **Cooldown khi mở rộng storage:** thêm đĩa lần đầu quá ít thì phải chờ hết cooldown mới thêm tiếp, kéo dài incident.
 5. **Control plane của dịch vụ managed:** khi một AZ suy giảm, control plane báo trạng thái sai và **chặn mọi thay đổi** (reboot broker, scale, thêm đĩa) đúng lúc cần nhất.
 6. **Scale chậm và không đối xứng:** đĩa chỉ tăng được không giảm được; nâng instance là rolling restart khoảng 15 phút/broker; broker mới không đỡ được topic nóng cho tới khi rebalance (mà rebalance lại thêm tải).
 
 ## Cách họ gia cố
-- Capacity planning theo **broker nóng nhất**, không theo trung bình cụm; giữ CPU dưới ngưỡng thận trọng; coi headroom là tính năng độ tin cậy, không phải lãng phí.
+- Capacity planning theo **broker nóng nhất**, không theo trung bình cluster; giữ CPU dưới ngưỡng thận trọng; coi headroom là tính năng độ tin cậy, không phải lãng phí.
 - Scale theo bội số AZ; cân lại partition và leader liên tục.
 - Đổi retention như một thao tác production rủi ro: segment lớn hơn, ít hơn; giãn thay đổi; đủ buffer đĩa.
 - **Rate limit và quarantine ở API ingest:** giới hạn động theo tenant, topic, producer, loại traffic; traffic lỗi lặp lại thì đưa sang đường giữ an toàn thay vì retry mãi trên đường nóng.
 - **Client quota của Kafka** (`producer_byte_rate`, `consumer_byte_rate`) để một pipeline cấu hình sai không chiếm hết bandwidth broker. Theo Atlassian, quota là **kiểm soát blast radius**, không chỉ là kiểm soát chi phí.
-- **Shard nhiều cụm + runbook failover cluster:** chuyển shard (khoảng 15 phút), song song dựng cụm sạch từ IaC (khoảng 2 giờ), quá ngưỡng thì chuyển hẳn producer và consumer sang. Lối thoát **không phụ thuộc control plane đang hỏng**.
+- **Shard nhiều cluster + runbook failover cluster:** chuyển shard (khoảng 15 phút), song song dựng cluster sạch từ IaC (khoảng 2 giờ), quá ngưỡng thì chuyển hẳn producer và consumer sang. Lối thoát **không phụ thuộc control plane đang hỏng**.
 - **Companion region:** cặp region được duyệt trước trong cùng ranh giới data residency để failover mà không vi phạm cam kết.
 
 ## Bài học cho SWE

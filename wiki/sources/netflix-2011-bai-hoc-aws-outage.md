@@ -16,8 +16,8 @@ fulltext: true
 **[[netflix]] · 2011 · 3. Quy mô lớn · Độ khó: Trung bình** — [bài gốc](https://netflixtechblog.com/lessons-netflix-learned-from-the-aws-outage-deefe5fd0c04)
 
 ## Bối cảnh
-- 21/4/2011: sự cố lớn ở AWS US-East làm sập hoặc làm chậm nhiều website lớn.
-- Với Netflix, đây là **bài kiểm tra lớn đầu tiên** xem kiến trúc cloud mới có tốt hơn so với sự cố năm 2008 không ([[netflix-2016-cloud-migration]]). Lúc này họ chạy ở 1 region, 3 AZ, phục vụ Mỹ và Canada.
+- 21/4/2011: incident lớn ở AWS US-East làm sập hoặc làm chậm nhiều website lớn.
+- Với Netflix, đây là **bài kiểm tra lớn đầu tiên** xem kiến trúc cloud mới có tốt hơn so với incident năm 2008 không ([[netflix-2016-cloud-migration]]). Lúc này họ chạy ở 1 region, 3 AZ, phục vụ Mỹ và Canada.
 
 ## Thay đổi chính (những gì đã làm đúng)
 - **Service stateless:** instance nào cũng phục vụ được mọi request; hỏng một máy thì route sang máy khác và tự dựng máy mới.
@@ -27,7 +27,7 @@ fulltext: true
   - *fallback*: không cá nhân hoá được thì trả kết quả cache (cũ) hoặc kết quả không cá nhân hoá;
   - *bỏ tính năng*: tính năng không thiết yếu mà chậm thì gỡ khỏi trang.
 - **Dư N+1:** cả 3 zone đều active (không có zone "chờ"), mua reserved instance ở mọi zone nhiều hơn mức dùng, để chịu được mất trọn một zone. Theo Netflix, đây là khoản tiền đáng chi.
-- **Tránh EBS** làm kho dữ liệu chính; dựa vào S3, SimpleDB, Cassandra (không bị ảnh hưởng trong sự cố). Coi mọi tài nguyên khác là tạm thời.
+- **Tránh EBS** làm kho dữ liệu chính; dựa vào S3, SimpleDB, Cassandra (không bị ảnh hưởng trong incident). Coi mọi tài nguyên khác là tạm thời.
 
 Kết quả: dịch vụ chạy không cần can thiệp, chỉ có tỷ lệ lỗi và latency cao hơn bình thường trong buổi sáng (giờ thấp điểm); số cuộc gọi hỗ trợ khách hàng không tăng rõ.
 
@@ -38,11 +38,11 @@ Kết quả: dịch vụ chạy không cần can thiệp, chỉ có tỷ lệ l�
 ## Bài học (Netflix tự rút ra)
 1. **Tạo thêm lỗi:** Chaos Monkey (giết service ngẫu nhiên) đã có, nhưng chưa có gì mô phỏng mất **cả một AZ**. Ý tưởng "Chaos Gorilla" ra đời từ đây.
 2. **Tự động hoá failover zone** thành thao tác "một nút bấm".
-3. **Hỗ trợ nhiều region**, vừa để phục vụ toàn cầu vừa để có thể rời hẳn một region khi có sự cố lớn.
+3. **Hỗ trợ nhiều region**, vừa để phục vụ toàn cầu vừa để có thể rời hẳn một region khi có incident lớn.
 4. **Bỏ phụ thuộc EBS:** chuyển instance có trạng thái sang AMI dựa trên S3; chuyển service MySQL lớn duy nhất chạy trên EBS sang Cassandra.
 
 ## Bài học cho SWE
-- Thiết kế cho lỗi từ đầu (stateless, nhiều zone, fallback) thì một sự cố lớn chỉ thành sự cố nhỏ.
+- Thiết kế cho lỗi từ đầu (stateless, nhiều zone, fallback) thì một incident lớn chỉ thành incident nhỏ.
 - **Quy trình bằng tay không scale được**: thứ chịu tải tốt khi có 1 region sẽ không đủ khi có hàng chục AZ.
 - Diễn tập chỉ chứng minh được thứ nó mô phỏng: Chaos Monkey không giúp gì khi mất cả zone.
 - Lớp load balancing có thể là điểm yếu ẩn khi tải giữa các zone không đều.

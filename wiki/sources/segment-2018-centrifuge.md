@@ -2,7 +2,7 @@
 type: "source"
 company: "Segment"
 year: 2018
-year_note: "Bản Wayback sớm nhất 2018-05-23 (trang không ghi ngày); sự cố đối tác được nhắc là ngày 17/3 (2018), một tháng sau khi triển khai đủ. Bài ngoài sheet, lấy để trả lời câu hỏi mở của monolith-va-microservices về Centrifuge."
+year_note: "Bản Wayback sớm nhất 2018-05-23 (trang không ghi ngày); incident đối tác được nhắc là ngày 17/3 (2018), một tháng sau khi triển khai đủ. Bài ngoài sheet, lấy để trả lời câu hỏi mở của monolith-va-microservices về Centrifuge."
 stage: "3. Quy mô lớn"
 difficulty: "Khó"
 assessed_by: wiki
@@ -33,7 +33,7 @@ fulltext: true
 
 ## Kết quả (theo Segment, 2018)
 - 5 kỹ sư, 9 tháng, 50.000 dòng Go; **400.000** HTTP request ra ngoài mỗi giây (load test 2 triệu); **340 tỉ** job trong một tháng. Khoảng **1,5%** dữ liệu chỉ giao được nhờ retry, một nửa số đó cần từ lần thử 3 tới 10.
-- Sự cố thật một tháng sau khi triển khai: một tích hợp phổ biến (bình thường 16.000 request/giây) chỉ còn khoảng 15% thành công trong gần hai giờ. Centrifuge giữ lại khoảng **85 triệu event** trong 90 phút và giao hết trong 30 phút sau đó; không mất dữ liệu, **các tích hợp khác không bị ảnh hưởng**. Họ thừa nhận chiến lược retry còn phải chỉnh: lúc đỉnh đã bắn khoảng 100.000 request/giây vào API của đối tác.
+- Incident thật một tháng sau khi triển khai: một tích hợp phổ biến (bình thường 16.000 request/giây) chỉ còn khoảng 15% thành công trong gần hai giờ. Centrifuge giữ lại khoảng **85 triệu event** trong 90 phút và giao hết trong 30 phút sau đó; không mất dữ liệu, **các tích hợp khác không bị ảnh hưởng**. Họ thừa nhận chiến lược retry còn phải chỉnh: lúc đỉnh đã bắn khoảng 100.000 request/giây vào API của đối tác.
 
 ## Bài học cho SWE
 - Queue chỉ có push/pop; khi cần đổi thứ tự, ưu tiên, hay cô lập theo tenant ở số lượng lớn, một DB làm queue có thể linh hoạt hơn.

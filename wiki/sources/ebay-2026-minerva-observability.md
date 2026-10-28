@@ -22,7 +22,7 @@ fulltext: true
 - Ràng buộc: giám sát **không được làm chậm hay làm mất ổn định** service tính và thu phí.
 
 ## Thay đổi chính
-- **Tách khỏi đường tính phí:** service tính phí chỉ đặt một bản ghi nhỏ (định danh item và sự kiện tính phí) vào **queue cục bộ**; producer nền đẩy sang event stream. Request không chờ mạng, enrich hay ghi kho phân tích.
+- **Tách khỏi đường tính phí:** service tính phí chỉ đặt một bản ghi nhỏ (định danh item và sự kiện tính phí) vào **queue cục bộ**; producer nền đẩy sang event stream. Request không chờ network, enrich hay ghi kho phân tích.
 - Queue cục bộ **giới hạn theo dung lượng và tuổi bản ghi**; quá hạn thì xả hoặc ghi đè kiểu **ring buffer** thay vì phình vô hạn. Chủ ý ưu tiên độ sẵn sàng của tính phí hơn việc giám sát không mất dữ liệu: event stream không phải nguồn sự thật, mất một đoạn chỉ tạo khoảng trống giám sát.
 - **Enrich bất đồng bộ:** consumer nền đọc read database giao dịch để lấy phí, listing, account, khuyến mãi; dữ liệu giám sát vì thế **nhất quán sau** (eventually consistent).
 - Kho phân tích **ClickHouse** (bản ghi khoảng 250 cột, truy vấn chỉ đọc vài cột). PoC 1,1 tỉ dòng trên máy 6 vCPU, 44 GB: tra cứu và tổng hợp khoảng 0,11–0,72 giây; eBay tự ghi chú đây không phải benchmark production. Cân nhắc đặt bản ghi cùng seller/item trên cùng shard; chọn giữa làm phẳng (trùng ngữ cảnh) và chuẩn hoá (join lúc đọc). Minerva chỉ **quan sát** kết quả, không tính lại phí.

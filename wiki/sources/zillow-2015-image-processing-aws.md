@@ -22,7 +22,7 @@ fulltext: true
 - Vấn đề: một nguồn chậm ở đầu hàng làm kẹt mọi nguồn khác (**head-of-line blocking**), không tận dụng được nguồn cho tải nhanh mà lại dễ dội quá tải nguồn chậm; nếu cache bị xoá dù một phần, tải dồn về tầng scale động và NAS **quá tải hàng giờ**; DR kém; công cụ xử lý ảnh khó mở rộng.
 
 ## Thay đổi chính
-- **Download Server** (vẫn trong data center) quản lý yêu cầu tải từ feed và giữ DB ảnh đồng bộ với kết quả trên cloud.
+- **Download Server** (vẫn trong data center) quản lý yêu cầu tải từ feed và giữ DB ảnh sync với kết quả trên cloud.
 - Một REST API trên Elastic Beanstalk nhận yêu cầu và đẩy vào **một queue SQS cho mỗi feed**.
 - **Throttled Downloader** điều chỉnh tốc độ và độ song song **theo từng nguồn**; ảnh gốc ghi lên S3, lỗi vào queue lỗi.
 - **Image Processor** (worker Beanstalk, Python PIL): làm sạch ảnh (bỏ viền màu đơn), **render trước một bộ kích thước chuẩn** lên S3; báo thành công/thất bại qua SQS.

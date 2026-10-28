@@ -22,7 +22,7 @@ fulltext: true
 
 ## Thiết kế benchmark
 - Ứng dụng quảng cáo đơn giản: đọc event JSON từ **Kafka** → giải mã → lọc theo `event_type` → chiếu `ad_id`, `event_time` → join `ad_id` với `campaign_id` trong **Redis** → đếm theo cửa sổ 10 giây mỗi campaign, ghi cửa sổ vào Redis kèm thời điểm cập nhật cuối; phải xử lý event đến trễ.
-- SLA 1 giây: Storm và Flink ghi Redis mỗi giây. Latency của một cửa sổ = (lần cập nhật cuối − thời điểm cửa sổ) − độ dài cửa sổ. 100 campaign × 10 quảng cáo; cụm 40 node, 20–25 node dùng cho benchmark; mỗi producer Kafka tụt lại ở khoảng 17.000 event/giây nên chạy nhiều producer. Mỗi lần chạy 30 phút.
+- SLA 1 giây: Storm và Flink ghi Redis mỗi giây. Latency của một cửa sổ = (lần cập nhật cuối − thời điểm cửa sổ) − độ dài cửa sổ. 100 campaign × 10 quảng cáo; cluster 40 node, 20–25 node dùng cho benchmark; mỗi producer Kafka tụt lại ở khoảng 17.000 event/giây nên chạy nhiều producer. Mỗi lần chạy 30 phút.
 
 ## Kết quả
 - **Storm và Flink** phản ứng gần tuyến tính, latency dưới giây ở throughput khá cao; Storm có p99 thấp nhất. Flink ổn định từ 50.000 tới 170.000 event/giây, latency tăng vọt sau p99.

@@ -37,7 +37,7 @@ fulltext: true
   - Kho ánh xạ nếu eventually consistent cũng phải đọc strong consistency, nếu không thì ánh xạ trỏ sai shard và các lệnh ghi sau đó hỏng.
 - **Chuẩn bị cho lỗi:**
   - **retry** với exponential backoff có jitter;
-  - worker đọc Kafka bất đồng bộ thì ít lo latency và có **checkpoint** để chạy tiếp sau khi crash; ghi đồng bộ trong request thì client phải tự retry;
+  - worker đọc Kafka bất đồng bộ thì ít lo latency và có **checkpoint** để chạy tiếp sau khi crash; synchronous write trong request thì client phải tự retry;
   - **refeed** index tìm kiếm từ kho nguồn sự thật: ngay khi phát hiện thiếu document, hoặc định kỳ bằng job nền. Refeed dày thì tốn tài nguyên, thưa thì bất nhất kéo dài.
 
 ## Vì sao (theo Tinder)

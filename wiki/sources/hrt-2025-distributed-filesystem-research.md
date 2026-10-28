@@ -26,11 +26,11 @@ fulltext: true
 - **Client** là thư viện C++ nhúng vào ứng dụng; dữ liệu chỉ chảy giữa client và chunk server để scale tuyến tính.
 - **Đặt dữ liệu theo copyset** thay vì chọn ngẫu nhiên, giảm xác suất mất dữ liệu khi nhiều đĩa hỏng cùng lúc; chunk của một block nằm ở rack khác nhau.
 - **Metadata trên FoundationDB:** scale ngang, chịu lỗi, giao dịch ACID và strict serializability nên xoá file nhiều dòng là chuyện nhỏ, không cần "garbage collector" sửa metadata lệch như Tectonic.
-- **Proxy** đứng giữa client và DB metadata: chống client lỗi làm hỏng metadata, làm access control, rate limit, cho phép thay DB sau này; chọn đĩa để ghi theo sức khoẻ cụm.
-- **Dịch vụ nền:** *shepherd* kiểm sức khoẻ (một instance mỗi cụm, không nằm trên đường đọc/ghi), *repair* ưu tiên khôi phục block còn ít dư địa nhất, *prober* là client chuyên đọc/ghi trong môi trường kiểm soát để đo latency thật, vì một tiến trình nạp dữ liệu bị nghẽn sẽ làm nghẽn cả lần training phân tán.
+- **Proxy** đứng giữa client và DB metadata: chống client lỗi làm hỏng metadata, làm access control, rate limit, cho phép thay DB sau này; chọn đĩa để ghi theo sức khoẻ cluster.
+- **Dịch vụ nền:** *shepherd* kiểm sức khoẻ (một instance mỗi cluster, không nằm trên đường đọc/ghi), *repair* ưu tiên khôi phục block còn ít dư địa nhất, *prober* là client chuyên đọc/ghi trong môi trường kiểm soát để đo latency thật, vì một tiến trình nạp dữ liệu bị nghẽn sẽ làm nghẽn cả lần training phân tán.
 
 ## Vì sao
-- 2025: một cụm "soft-production", đang dựng thêm vài cụm. Cụm NVMe là hệ lưu trữ bền có throughput cao nhất ở HRT; cụm HDD cho chi phí/GB thấp nhất. Theo HRT, researcher không còn phải để ý quota.
+- 2025: một cluster "soft-production", đang dựng thêm vài cluster. Cluster NVMe là hệ lưu trữ bền có throughput cao nhất ở HRT; cluster HDD cho chi phí/GB thấp nhất. Theo HRT, researcher không còn phải để ý quota.
 
 ## Bài học cho SWE
 - Ở quy mô hàng trăm PB, tự xây có thể rẻ hơn mua, nhưng chỉ khả thi khi bám prior art và cắt yêu cầu xuống tối thiểu (append-only).

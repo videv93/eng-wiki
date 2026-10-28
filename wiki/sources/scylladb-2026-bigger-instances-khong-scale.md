@@ -40,7 +40,7 @@ fulltext: true
 ## Bài học cho SWE
 - Khi "máy to hơn không nhanh hơn", so với một công cụ chuẩn (`fio`) để biết lỗi nằm ở phía mình hay phía phần cứng.
 - Một bản vá thô (tắt hẳn điều tiết) là thí nghiệm rẻ để xác nhận nghi phạm trước khi đọc kỹ công thức.
-- Công cụ quan sát nội bộ (tracer nhị phân, xuất độ dài queue trong đĩa) đáng đầu tư trước khi có sự cố; ở đây chúng đến từ một hackathon ([[observability-va-monitoring]]).
+- Công cụ quan sát nội bộ (tracer nhị phân, xuất độ dài queue trong đĩa) đáng đầu tư trước khi có incident; ở đây chúng đến từ một hackathon ([[observability-va-monitoring]]).
 - Giá trị mặc định kiểu `INT_MAX` cho "không giới hạn" là bẫy: nhánh không cấu hình ít được chạy và ít được test. Kiểm cả trường hợp biên "chi phí bằng 0".
 - Thống kê: phân biệt "đĩa đầy" (latency tăng theo song song) với "mình không gửi đủ" (latency đứng yên). Little's Law cho biết nên nhìn hai số này cùng nhau.
 

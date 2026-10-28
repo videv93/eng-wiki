@@ -26,7 +26,7 @@ fulltext: true
 ## Thay đổi chính
 1. **Centrifuge** thay cho 140+ queue riêng, đẩy event vào một service duy nhất.
 2. **Monorepo**, **một phiên bản cho mỗi dependency** (120 dependency), sửa mọi chỗ vỡ khi nâng cấp.
-3. **Traffic Recorder** (dựa trên yakbak): ghi lại request/response HTTP tới destination ở lần test đầu, các lần sau phát lại. Trước đó test gọi mạng thật nên chập chờn, mỗi destination có thể mất tới 5 phút, cả bộ tới 1 giờ. Sau: **cả 140+ destination chạy trong mili giây**.
+3. **Traffic Recorder** (dựa trên yakbak): ghi lại request/response HTTP tới destination ở lần test đầu, các lần sau phát lại. Trước đó test network call thật nên chập chờn, mỗi destination có thể mất tới 5 phút, cả bộ tới 1 giờ. Sau: **cả 140+ destination chạy trong mili giây**.
 4. Gộp **140+ service thành một**. Một kỹ sư deploy trong vài phút.
 
 ## Kết quả

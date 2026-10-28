@@ -30,9 +30,9 @@ fulltext: true
    - kết nối etcd dùng cho service discovery cũng đi qua cùng supervisor, nên instance **không gia hạn đăng ký được và rơi khỏi hash ring** (TTL 60 giây).
 5. **Khôi phục khó:**
    - restart từng instance thì instance khoẻ lại phải gánh phần dư (làm bản phụ cho instance hỏng), nên queue đầy lại ngay;
-   - restart cả cụm thì **thundering herd khi cold start** (tạo lại hàng triệu cuộc gọi);
+   - restart cả cluster thì **thundering herd khi cold start** (tạo lại hàng triệu cuộc gọi);
    - rate limit tạo syncer ở các service gọi tới thì lỗi thời hoặc chưa đặt; ở guilds nó chỉ giới hạn syncer "điều phối" mà không giới hạn syncer con của từng kênh.
-   - Cuối cùng: hạ rate limit, restart từng máy (kiểu "đập chuột"), và **gấp đôi cụm** (15 instance mới, dựng tay bằng Terraform + Salt vì phần A/V chưa lên Kubernetes). Khoẻ hoàn toàn lúc 14:26.
+   - Cuối cùng: hạ rate limit, restart từng máy (kiểu "đập chuột"), và **gấp đôi cluster** (15 instance mới, dựng tay bằng Terraform + Salt vì phần A/V chưa lên Kubernetes). Khoẻ hoàn toàn lúc 14:26.
 
 ## Thay đổi chính (sau postmortem)
 - **Admission webhook** trên Kubernetes: từ chối scale-down cho tới khi pod bàn giao xong process.
@@ -42,14 +42,14 @@ fulltext: true
 - Dài hạn: kiến trúc lại control plane A/V scale ngang qua nhiều region.
 
 ## Vì sao (bài học Discord tự nêu)
-- **"Một đợt tải đủ lớn sẽ tìm ra nút thắt trong hệ thống của bạn."** Các sự cố trước thì nút thắt là ScyllaDB (sau đó họ thêm circuit breaking tự động ở API); lần này DB ổn, nút thắt dời sang voice.
-- Khi gặp giới hạn dung lượng, đó là **bài toán kinh tế**: hoặc **tăng cung** (thêm máy), hoặc **giảm cầu** (rate limit, load shedding). Họ hỏi câu này cả trong lúc xử lý sự cố lẫn trong postmortem.
+- **"Một đợt tải đủ lớn sẽ tìm ra nút thắt trong hệ thống của bạn."** Các incident trước thì nút thắt là ScyllaDB (sau đó họ thêm circuit breaking tự động ở API); lần này DB ổn, nút thắt dời sang voice.
+- Khi gặp giới hạn dung lượng, đó là **bài toán kinh tế**: hoặc **tăng cung** (thêm máy), hoặc **giảm cầu** (rate limit, load shedding). Họ hỏi câu này cả trong lúc xử lý incident lẫn trong postmortem.
 - Biết rõ công cụ của mình: BEAM cho xem mailbox của từng process (Recon), thậm chí hotpatch.
 
 ## Bài học cho SWE
 - **Rate limit phải được chỉnh lại khi topology đổi** (VM → nhiều pod hơn). Giới hạn "theo host" thay đổi ý nghĩa khi số host đổi.
 - **Một process đơn luồng trên đường nóng** (supervisor) là nút thắt ẩn; khi nó tắc, các phụ thuộc không liên quan (service discovery) cũng tắc theo. Đây là mặt trái của mô hình actor mà [[discord-2017-elixir-5m-users]] từng tối ưu.
-- **Khôi phục cũng có thể gây ra thundering herd**: restart từng máy thì máy khoẻ bị quá tải, restart cả cụm thì gặp cold start. Cần giảm cầu trước rồi mới tăng cung.
+- **Khôi phục cũng có thể gây ra thundering herd**: restart từng máy thì máy khoẻ bị quá tải, restart cả cluster thì gặp cold start. Cần giảm cầu trước rồi mới tăng cung.
 - Việc migration hạ tầng (Kubernetes) tạo ra các giả định mới (grace period, số pod) phải được kiểm chứng. Xem [[deploy-va-release-an-toan]].
 
 ## Liên quan
