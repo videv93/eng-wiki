@@ -1,0 +1,1552 @@
+# tools/glossary.yml — thuật ngữ kỹ thuật phải giữ tiếng Anh trong wiki.
+# Dùng bởi tools/check_terms.py. Xem mục "Thuật ngữ kỹ thuật" trong CLAUDE.md.
+#
+# Mỗi mục:
+#   term:    dạng tiếng Anh chuẩn (viết thế này trong trang)
+#   status:  keep_english = phải giữ tiếng Anh, check_terms báo vi phạm khi gặp bản dịch
+#            review       = từ thông dụng, chỉ thống kê, KHÔNG báo vi phạm, KHÔNG tự sửa (chờ quyết định của Vị)
+#   bad_vi:  các bản dịch/biến thể tiếng Việt cần flag (so khớp không phân biệt dấu và hoa thường, theo ranh giới từ)
+#            "x"        flag, tự sửa bằng term
+#            "x -> y"   flag, tự sửa bằng y
+#            "?x"       chỉ flag (cần người đọc quyết định, không tự sửa)
+#   note:    ghi chú (tuỳ chọn)
+#   ok_before/ok_after/weak_before/weak_after/ok_line/no_before/no_after/no_line (tuỳ chọn): ngữ cảnh cho từ thông dụng có nhiều nghĩa (khoá, mạng, cụm, đồng bộ); mẫu regex trên văn bản đã chuẩn hoá,
+#            xem Ctx trong check_terms.py. Không khớp ngữ cảnh = "mơ hồ": không báo, không sửa, chỉ hiện trong --review-report
+#
+# Chỉ dùng dấu nháy kép, danh sách dạng flow [a, b]; không có dấu phẩy trong từng mục (parser trong check_terms.py là tập con YAML).
+
+
+# === Hàng đợi và messaging ===
+- term: "queue"
+  status: keep_english
+  bad_vi: ["hàng đợi tin nhắn -> message queue", "hàng đợi thông điệp -> message queue", "hàng đợi merge -> merge queue", "hàng đợi job -> job queue", "hàng đợi ưu tiên -> priority queue", "hàng đợi thư chết -> dead-letter queue", "hàng đợi"]
+  note: "\"hàng đợi\" đôi khi nghĩa đen là hàng người chờ (ít gặp trong wiki); đọc câu trước khi thay máy móc"
+- term: "message queue"
+  status: keep_english
+  bad_vi: []
+  note: "Đã bao phủ bởi mục queue"
+- term: "dead-letter queue"
+  status: keep_english
+  bad_vi: []
+  note: "DLQ"
+- term: "priority queue"
+  status: keep_english
+  bad_vi: []
+- term: "job queue"
+  status: keep_english
+  bad_vi: []
+- term: "merge queue"
+  status: keep_english
+  bad_vi: []
+  note: "Tên tính năng của GitHub/GitLab"
+- term: "pub/sub"
+  status: keep_english
+  bad_vi: ["xuất bản/đăng ký -> pub/sub", "xuất bản đăng ký -> pub/sub"]
+- term: "message broker"
+  status: keep_english
+  bad_vi: ["nhà môi giới tin nhắn", "người môi giới tin nhắn", "trung gian tin nhắn"]
+- term: "consumer group"
+  status: keep_english
+  bad_vi: ["nhóm tiêu thụ -> consumer group", "nhóm người tiêu thụ -> consumer group"]
+- term: "consumer"
+  status: keep_english
+  bad_vi: ["người tiêu thụ", "nhà tiêu thụ", "bên tiêu thụ"]
+  note: "Chỉ khi là consumer của message/stream"
+- term: "producer"
+  status: keep_english
+  bad_vi: []
+  note: "Có thể nghĩa \"nhà sản xuất\" thật; đọc ngữ cảnh"
+- term: "backpressure"
+  status: keep_english
+  bad_vi: ["áp lực ngược -> backpressure", "áp suất ngược -> backpressure", "áp lực ngược dòng -> backpressure"]
+- term: "load shedding"
+  status: keep_english
+  bad_vi: ["xả tải -> load shedding", "loại bỏ tải -> load shedding", "bỏ bớt tải -> load shedding"]
+- term: "rate limiting"
+  status: keep_english
+  bad_vi: ["giới hạn tốc độ -> rate limiting", "giới hạn tần suất -> rate limiting", "giới hạn tốc độ truy cập -> rate limiting", "giới hạn lưu lượng yêu cầu -> rate limiting"]
+  note: "Dạng danh từ \"rate limit\" cho giới hạn cụ thể"
+- term: "rate limit"
+  status: keep_english
+  bad_vi: []
+  note: "Danh từ: hạn mức cụ thể (AWS rate limit)"
+- term: "throttling"
+  status: keep_english
+  bad_vi: ["điều tiết yêu cầu -> throttling", "bóp nghẹt yêu cầu -> throttling"]
+- term: "token bucket"
+  status: keep_english
+  bad_vi: ["xô token -> token bucket", "thùng token -> token bucket", "xô thẻ bài -> token bucket"]
+- term: "leaky bucket"
+  status: keep_english
+  bad_vi: ["xô rò rỉ -> leaky bucket", "thùng rò -> leaky bucket"]
+- term: "circuit breaker"
+  status: keep_english
+  bad_vi: ["bộ ngắt mạch -> circuit breaker", "cầu dao tự động -> circuit breaker", "ngắt mạch -> circuit breaker", "cầu dao ngắt mạch -> circuit breaker"]
+  note: "\"ngắt mạch\" trong wiki đều là circuit breaker"
+- term: "bulkhead"
+  status: keep_english
+  bad_vi: []
+  note: "Mẫu cô lập tài nguyên"
+- term: "retry"
+  status: keep_english
+  bad_vi: ["thử lại -> retry"]
+  note: "Danh từ và động từ đều giữ retry"
+- term: "retry storm"
+  status: keep_english
+  bad_vi: ["bão thử lại -> retry storm", "cơn bão retry -> retry storm"]
+- term: "exponential backoff"
+  status: keep_english
+  bad_vi: ["lùi theo cấp số nhân -> exponential backoff", "thoái lui luỹ thừa -> exponential backoff"]
+- term: "backoff"
+  status: keep_english
+  bad_vi: ["lùi lại chờ -> backoff"]
+- term: "jitter"
+  status: keep_english
+  bad_vi: ["nhiễu ngẫu nhiên -> jitter", "độ rung ngẫu nhiên -> jitter"]
+- term: "timeout"
+  status: keep_english
+  bad_vi: ["hết thời gian chờ -> timeout"]
+  note: "\"hết thời gian\" có thể là run out of time; \"thời gian chờ\" nằm ở mục review"
+- term: "deadline"
+  status: keep_english
+  bad_vi: []
+  note: "Deadline của RPC; chưa có bản dịch sai phổ biến"
+- term: "deadlock"
+  status: keep_english
+  bad_vi: ["bế tắc -> deadlock", "khóa chết -> deadlock", "khoá chết -> deadlock", "tắc nghẽn khoá chết -> deadlock"]
+- term: "livelock"
+  status: keep_english
+  bad_vi: []
+- term: "race condition"
+  status: keep_english
+  bad_vi: ["điều kiện tranh chấp -> race condition", "điều kiện đua -> race condition", "tình trạng tranh chấp -> race condition", "tranh chấp dữ liệu -> race condition", "đua dữ liệu -> race condition"]
+- term: "starvation"
+  status: keep_english
+  bad_vi: []
+  note: "Có thể là nghĩa thường; đọc câu"
+- term: "idempotent"
+  status: keep_english
+  bad_vi: ["luỹ đẳng -> idempotent", "lũy đẳng -> idempotent", "bất biến luỹ đẳng -> idempotent"]
+- term: "idempotency"
+  status: keep_english
+  bad_vi: ["tính luỹ đẳng -> idempotency", "tính lũy đẳng -> idempotency", "tính bất biến lũy đẳng -> idempotency"]
+- term: "at-least-once"
+  status: keep_english
+  bad_vi: []
+  note: "Giữ nguyên dạng at-least-once khi nói delivery semantics"
+- term: "at-most-once"
+  status: keep_english
+  bad_vi: []
+- term: "exactly-once"
+  status: keep_english
+  bad_vi: []
+- term: "outbox"
+  status: keep_english
+  bad_vi: ["hộp thư đi -> outbox"]
+  note: "Transactional outbox pattern"
+- term: "saga"
+  status: keep_english
+  bad_vi: []
+  note: "Mẫu saga; giữ nguyên"
+- term: "two-phase commit"
+  status: keep_english
+  bad_vi: ["cam kết hai pha -> two-phase commit", "commit hai pha -> two-phase commit", "xác nhận hai pha -> two-phase commit"]
+- term: "consensus"
+  status: keep_english
+  bad_vi: ["thuật toán đồng thuận -> consensus algorithm", "giao thức đồng thuận -> consensus protocol"]
+  note: "\"đồng thuận\" đơn lẻ nằm ở mục review (cũng là \"sự đồng ý\" nói chung)"
+- term: "leader election"
+  status: keep_english
+  bad_vi: ["bầu chọn lãnh đạo -> leader election", "bầu cử lãnh đạo -> leader election", "bầu cử leader -> leader election", "bầu chọn leader -> leader election"]
+  note: "\"bầu chọn leader\" -> leader election"
+- term: "leader"
+  status: keep_english
+  bad_vi: ["nút lãnh đạo -> leader", "nút dẫn đầu -> leader"]
+  note: "\"lãnh đạo\" trong wiki thường là người quản lý, nên không flag"
+- term: "follower"
+  status: keep_english
+  bad_vi: ["nút theo sau -> follower", "người theo sau -> follower", "nút đi theo -> follower"]
+- term: "master-slave"
+  status: keep_english
+  bad_vi: ["chủ-tớ -> master-slave", "chủ tớ -> master-slave", "chủ/tớ -> master-slave", "chủ - tớ -> master-slave"]
+- term: "split-brain"
+  status: keep_english
+  bad_vi: ["não phân liệt -> split-brain", "chia đôi não -> split-brain", "não bị tách đôi -> split-brain"]
+- term: "quorum"
+  status: keep_english
+  bad_vi: ["số đại biểu -> quorum", "đa số hợp lệ -> quorum"]
+- term: "gossip protocol"
+  status: keep_english
+  bad_vi: ["giao thức tin đồn -> gossip protocol", "giao thức lan truyền tin đồn -> gossip protocol"]
+- term: "heartbeat"
+  status: keep_english
+  bad_vi: ["tín hiệu nhịp tim -> heartbeat"]
+- term: "fencing token"
+  status: keep_english
+  bad_vi: ["token rào chắn -> fencing token", "mã rào chắn -> fencing token"]
+- term: "health check"
+  status: keep_english
+  bad_vi: ["kiểm tra sức khoẻ -> health check", "kiểm tra sức khỏe -> health check", "kiểm tra tình trạng -> health check"]
+- term: "service discovery"
+  status: keep_english
+  bad_vi: ["khám phá dịch vụ -> service discovery", "phát hiện dịch vụ -> service discovery", "tìm kiếm dịch vụ -> service discovery"]
+- term: "fan-out"
+  status: keep_english
+  bad_vi: ["quạt ra -> fan-out", "phát tán ra -> fan-out"]
+- term: "fan-in"
+  status: keep_english
+  bad_vi: []
+- term: "event sourcing"
+  status: keep_english
+  bad_vi: ["nguồn sự kiện -> event sourcing", "truy xuất nguồn sự kiện -> event sourcing"]
+- term: "event-driven"
+  status: keep_english
+  bad_vi: ["hướng sự kiện -> event-driven", "điều khiển bằng sự kiện -> event-driven", "kiến trúc hướng sự kiện -> kiến trúc event-driven"]
+- term: "event bus"
+  status: keep_english
+  bad_vi: ["xe buýt sự kiện -> event bus", "kênh sự kiện chung -> event bus"]
+- term: "CQRS"
+  status: keep_english
+  bad_vi: []
+  note: "Giữ viết tắt"
+
+# === Kiến trúc ===
+- term: "microservices"
+  status: keep_english
+  bad_vi: ["vi dịch vụ -> microservices", "dịch vụ vi mô -> microservices", "kiến trúc vi dịch vụ -> kiến trúc microservices", "kiến trúc dịch vụ vi mô -> kiến trúc microservices"]
+- term: "microservice"
+  status: keep_english
+  bad_vi: ["một vi dịch vụ -> một microservice", "dịch vụ nhỏ ghép -> microservice"]
+- term: "monolith"
+  status: keep_english
+  bad_vi: ["kiến trúc nguyên khối -> kiến trúc monolith", "ứng dụng nguyên khối -> ứng dụng monolith"]
+  note: "\"nguyên khối\" đôi khi tính từ nghĩa thường; đọc câu"
+- term: "modular monolith"
+  status: keep_english
+  bad_vi: ["nguyên khối mô-đun -> modular monolith", "nguyên khối module -> modular monolith", "nguyên khối theo mô-đun -> modular monolith"]
+- term: "service mesh"
+  status: keep_english
+  bad_vi: ["lưới dịch vụ -> service mesh", "mạng lưới dịch vụ -> service mesh"]
+- term: "sidecar"
+  status: keep_english
+  bad_vi: ["xe máy kèm -> sidecar", "thùng xe bên hông -> sidecar"]
+  note: "Hiện không có bản dịch sai"
+- term: "API gateway"
+  status: keep_english
+  bad_vi: ["cổng API -> API gateway", "cổng giao tiếp API -> API gateway"]
+- term: "reverse proxy"
+  status: keep_english
+  bad_vi: ["proxy ngược -> reverse proxy", "máy chủ proxy ngược -> reverse proxy"]
+- term: "loose coupling"
+  status: keep_english
+  bad_vi: ["liên kết lỏng lẻo -> loose coupling", "ghép nối lỏng lẻo -> loose coupling", "liên kết lỏng -> loose coupling", "kết nối lỏng -> loose coupling", "ghép nối lỏng -> loose coupling", "ghép lỏng -> loose coupling", "khớp nối lỏng -> loose coupling", "kết hợp lỏng lẻo -> loose coupling"]
+  note: "Ví dụ gốc Kiwi. \"lỏng lẻo\" đơn lẻ có thể là \"loose\" nghĩa thường (contract lỏng lẻo)"
+- term: "tight coupling"
+  status: keep_english
+  bad_vi: ["liên kết chặt chẽ -> tight coupling", "ghép nối chặt chẽ -> tight coupling", "liên kết chặt -> tight coupling", "kết nối chặt -> tight coupling", "ghép nối chặt -> tight coupling", "ghép chặt -> tight coupling", "khớp nối chặt -> tight coupling", "kết hợp chặt chẽ -> tight coupling"]
+- term: "coupling"
+  status: keep_english
+  bad_vi: ["khớp nối -> coupling", "mức độ ghép nối -> coupling", "độ ghép nối -> coupling"]
+  note: "\"giảm khớp nối\" -> \"giảm coupling\""
+- term: "cohesion"
+  status: keep_english
+  bad_vi: ["độ gắn kết -> cohesion", "tính gắn kết -> cohesion"]
+- term: "high availability"
+  status: keep_english
+  bad_vi: ["sẵn sàng cao -> high availability", "khả năng sẵn sàng cao -> high availability", "tính sẵn sàng cao -> high availability"]
+  note: "Có thể viết tắt HA sau lần đầu"
+- term: "scalability"
+  status: keep_english
+  bad_vi: []
+  note: "Hạn chế: \"khả năng mở rộng\" đôi khi là extensibility; đọc câu"
+- term: "elasticity"
+  status: keep_english
+  bad_vi: ["khả năng co giãn -> elasticity", "tính co giãn -> elasticity"]
+- term: "autoscaling"
+  status: keep_english
+  bad_vi: ["tự động mở rộng -> autoscaling", "co giãn tự động -> autoscaling"]
+- term: "horizontal scaling"
+  status: keep_english
+  bad_vi: ["mở rộng ngang -> horizontal scaling", "mở rộng theo chiều ngang -> horizontal scaling"]
+  note: "\"scale ngang\" là lối nói đã quen trong wiki, không flag"
+- term: "vertical scaling"
+  status: keep_english
+  bad_vi: ["mở rộng dọc -> vertical scaling", "mở rộng theo chiều dọc -> vertical scaling"]
+- term: "failover"
+  status: keep_english
+  bad_vi: ["chuyển đổi dự phòng -> failover", "chuyển dự phòng -> failover", "chuyển đổi khi lỗi -> failover", "chuyển đổi lỗi -> failover", "chuyển sang dự phòng -> failover"]
+- term: "switchover"
+  status: keep_english
+  bad_vi: ["chuyển đổi chủ động -> switchover"]
+- term: "disaster recovery"
+  status: keep_english
+  bad_vi: ["khôi phục sau thảm họa -> disaster recovery", "khôi phục thảm họa -> disaster recovery", "phục hồi sau thảm họa -> disaster recovery", "phục hồi thảm họa -> disaster recovery", "khôi phục sau thảm hoạ -> disaster recovery"]
+- term: "hot standby"
+  status: keep_english
+  bad_vi: ["dự phòng nóng -> hot standby", "chờ nóng -> hot standby"]
+- term: "cold standby"
+  status: keep_english
+  bad_vi: ["dự phòng lạnh -> cold standby", "chờ lạnh -> cold standby"]
+- term: "active-active"
+  status: keep_english
+  bad_vi: ["hoạt động-hoạt động -> active-active", "chủ động-chủ động -> active-active", "hoạt động - hoạt động -> active-active"]
+- term: "active-passive"
+  status: keep_english
+  bad_vi: ["chủ động-thụ động -> active-passive", "hoạt động-thụ động -> active-passive"]
+- term: "multi-region"
+  status: keep_english
+  bad_vi: ["đa vùng -> multi-region", "đa khu vực -> multi-region"]
+- term: "multi-tenancy"
+  status: keep_english
+  bad_vi: ["đa thuê bao -> multi-tenancy", "đa người thuê -> multi-tenancy", "đa khách hàng -> multi-tenancy", "thuê bao đa -> multi-tenancy"]
+- term: "tenant"
+  status: keep_english
+  bad_vi: ["người thuê bao -> tenant", "bên thuê -> tenant"]
+  note: "Chỉ khi là tenant của hệ thống multi-tenant"
+- term: "availability zone"
+  status: keep_english
+  bad_vi: ["vùng khả dụng -> availability zone", "vùng sẵn sàng -> availability zone"]
+- term: "data center"
+  status: keep_english
+  bad_vi: ["trung tâm dữ liệu -> data center"]
+  note: "Giữ English theo lối kỹ sư VN"
+- term: "blast radius"
+  status: keep_english
+  bad_vi: ["bán kính ảnh hưởng -> blast radius", "bán kính nổ -> blast radius"]
+  note: "\"phạm vi ảnh hưởng\" thường dùng nghĩa thường; xem lại ngữ cảnh"
+- term: "graceful degradation"
+  status: keep_english
+  bad_vi: ["suy giảm êm -> graceful degradation", "suy giảm nhẹ nhàng -> graceful degradation", "xuống cấp có kiểm soát -> graceful degradation"]
+- term: "single point of failure"
+  status: keep_english
+  bad_vi: ["điểm lỗi duy nhất -> single point of failure", "điểm hỏng duy nhất -> single point of failure", "điểm thất bại đơn -> single point of failure"]
+- term: "control plane"
+  status: keep_english
+  bad_vi: ["mặt phẳng điều khiển -> control plane"]
+- term: "data plane"
+  status: keep_english
+  bad_vi: ["mặt phẳng dữ liệu -> data plane"]
+- term: "backward compatibility"
+  status: review
+  bad_vi: ["tương thích ngược"]
+  note: "Tên gọi quen thuộc \"tương thích ngược\""
+- term: "breaking change"
+  status: keep_english
+  bad_vi: ["thay đổi phá vỡ -> breaking change", "thay đổi gây lỗi -> breaking change", "thay đổi không tương thích -> breaking change"]
+- term: "technical debt"
+  status: review
+  bad_vi: ["nợ kỹ thuật"]
+  note: "Tên gọi quen thuộc \"nợ kỹ thuật\""
+
+# === Dữ liệu và lưu trữ ===
+- term: "sharding"
+  status: keep_english
+  bad_vi: ["phân vùng ngang -> sharding"]
+  note: "\"phân mảnh\" cũng là fragmentation (bộ nhớ, trải nghiệm); đọc câu"
+- term: "shard"
+  status: keep_english
+  bad_vi: []
+  note: "\"mảnh dữ liệu\" có thể là fragment; không tự sửa"
+- term: "resharding"
+  status: keep_english
+  bad_vi: ["chia lại mảnh -> resharding", "phân mảnh lại -> resharding"]
+- term: "hot partition"
+  status: keep_english
+  bad_vi: ["phân vùng nóng -> hot partition", "phân mảnh nóng -> hot partition"]
+- term: "hot key"
+  status: keep_english
+  bad_vi: ["khoá nóng -> hot key", "khóa nóng -> hot key"]
+- term: "partition"
+  status: keep_english
+  bad_vi: []
+  note: "Danh từ Kafka/DB đã để English; \"phân vùng\" nằm ở mục review"
+- term: "replication"
+  status: keep_english
+  bad_vi: ["sao chép đồng bộ -> synchronous replication", "sao chép bất đồng bộ -> asynchronous replication", "nhân bản dữ liệu -> data replication"]
+  note: "\"nhân bản\"/\"sao chép\" đơn lẻ nằm ở mục review (copy/clone nghĩa thường)"
+- term: "replication lag"
+  status: keep_english
+  bad_vi: ["độ trễ replication -> replication lag", "độ trễ nhân bản -> replication lag", "độ trễ sao chép -> replication lag"]
+- term: "replica"
+  status: keep_english
+  bad_vi: []
+  note: "\"bản sao\" nằm ở mục review"
+- term: "read replica"
+  status: keep_english
+  bad_vi: ["bản sao đọc -> read replica", "bản sao chỉ đọc -> read replica", "replica chỉ đọc -> read replica"]
+- term: "strong consistency"
+  status: keep_english
+  bad_vi: ["nhất quán mạnh -> strong consistency", "tính nhất quán mạnh -> strong consistency"]
+- term: "eventual consistency"
+  status: keep_english
+  bad_vi: ["nhất quán cuối cùng -> eventual consistency", "nhất quán sau cùng -> eventual consistency", "tính nhất quán cuối cùng -> eventual consistency", "nhất quán cuối -> eventual consistency"]
+- term: "causal consistency"
+  status: keep_english
+  bad_vi: ["nhất quán nhân quả -> causal consistency"]
+- term: "read-your-writes"
+  status: keep_english
+  bad_vi: ["đọc thấy ghi của mình -> read-your-writes", "đọc được ghi của chính mình -> read-your-writes"]
+- term: "linearizability"
+  status: keep_english
+  bad_vi: []
+- term: "serializability"
+  status: keep_english
+  bad_vi: ["khả năng tuần tự hoá -> serializability"]
+- term: "isolation level"
+  status: keep_english
+  bad_vi: ["mức cô lập -> isolation level", "mức độ cô lập -> isolation level"]
+- term: "distributed transaction"
+  status: keep_english
+  bad_vi: ["giao dịch phân tán -> distributed transaction"]
+  note: "\"giao dịch\" đơn lẻ nằm ở mục review (có thể là giao dịch tài chính)"
+- term: "optimistic locking"
+  status: keep_english
+  bad_vi: ["khóa lạc quan -> optimistic locking", "khoá lạc quan -> optimistic locking"]
+- term: "pessimistic locking"
+  status: keep_english
+  bad_vi: ["khóa bi quan -> pessimistic locking", "khoá bi quan -> pessimistic locking"]
+- term: "mutex"
+  status: keep_english
+  bad_vi: ["khoá loại trừ lẫn nhau -> mutex", "khóa loại trừ tương hỗ -> mutex"]
+- term: "lock-free"
+  status: keep_english
+  bad_vi: []
+- term: "write-ahead log"
+  status: keep_english
+  bad_vi: ["nhật ký ghi trước -> write-ahead log", "nhật ký ghi-trước -> write-ahead log", "log ghi trước -> write-ahead log"]
+- term: "WAL"
+  status: keep_english
+  bad_vi: []
+- term: "binlog"
+  status: keep_english
+  bad_vi: []
+- term: "change data capture"
+  status: keep_english
+  bad_vi: ["thu thập thay đổi dữ liệu -> change data capture", "bắt thay đổi dữ liệu -> change data capture", "ghi nhận thay đổi dữ liệu -> change data capture"]
+- term: "snapshot"
+  status: keep_english
+  bad_vi: ["ảnh chụp nhanh -> snapshot", "bản chụp nhanh -> snapshot"]
+- term: "checkpoint"
+  status: keep_english
+  bad_vi: ["điểm kiểm tra -> checkpoint", "điểm kiểm soát -> checkpoint", "điểm lưu trạng thái -> checkpoint"]
+- term: "compaction"
+  status: keep_english
+  bad_vi: ["nén gộp -> compaction", "gộp tệp nền -> compaction"]
+- term: "tombstone"
+  status: keep_english
+  bad_vi: ["bia mộ -> tombstone", "dấu xoá -> tombstone", "dấu xóa -> tombstone", "điểm đánh dấu xoá -> tombstone"]
+- term: "bloom filter"
+  status: keep_english
+  bad_vi: ["bộ lọc bloom -> bloom filter", "bộ lọc nở -> bloom filter"]
+- term: "LSM tree"
+  status: keep_english
+  bad_vi: ["cây LSM -> LSM tree"]
+- term: "B-tree"
+  status: keep_english
+  bad_vi: ["cây B -> B-tree"]
+- term: "consistent hashing"
+  status: keep_english
+  bad_vi: ["băm nhất quán -> consistent hashing", "băm đồng nhất -> consistent hashing", "băm ổn định -> consistent hashing"]
+- term: "inverted index"
+  status: keep_english
+  bad_vi: ["chỉ mục đảo ngược -> inverted index", "chỉ mục ngược -> inverted index", "chỉ mục nghịch đảo -> inverted index"]
+  note: "\"chỉ mục\" nằm ở mục review"
+- term: "materialized view"
+  status: keep_english
+  bad_vi: ["khung nhìn vật chất hoá -> materialized view", "khung nhìn cụ thể hoá -> materialized view", "view vật chất hoá -> materialized view"]
+- term: "query planner"
+  status: keep_english
+  bad_vi: ["bộ lập kế hoạch truy vấn -> query planner", "trình lập kế hoạch truy vấn -> query planner", "trình lập kế hoạch -> query planner"]
+- term: "query optimizer"
+  status: keep_english
+  bad_vi: ["bộ tối ưu truy vấn -> query optimizer", "trình tối ưu truy vấn -> query optimizer"]
+- term: "execution plan"
+  status: keep_english
+  bad_vi: ["kế hoạch thực thi -> execution plan", "kế hoạch truy vấn -> query plan"]
+- term: "schema migration"
+  status: keep_english
+  bad_vi: ["di chuyển lược đồ -> schema migration", "di trú lược đồ -> schema migration", "di chuyển schema -> schema migration"]
+- term: "schema evolution"
+  status: keep_english
+  bad_vi: ["tiến hoá lược đồ -> schema evolution", "tiến hoá schema -> schema evolution"]
+- term: "schema registry"
+  status: keep_english
+  bad_vi: ["sổ đăng ký lược đồ -> schema registry", "kho lược đồ -> schema registry"]
+- term: "backfill"
+  status: keep_english
+  bad_vi: ["điền bù -> backfill", "điền ngược -> backfill", "điền lại dữ liệu -> backfill", "lấp dữ liệu cũ -> backfill"]
+- term: "dual write"
+  status: keep_english
+  bad_vi: ["đọc/ghi kép -> dual read/write", "ghi kép -> dual write", "ghi hai nơi -> dual write"]
+  note: "\"ghi đôi\" có thể là double write/ghi hai lần; chỉ flag"
+- term: "data lake"
+  status: keep_english
+  bad_vi: ["hồ dữ liệu -> data lake"]
+- term: "data pipeline"
+  status: keep_english
+  bad_vi: ["đường ống dữ liệu -> data pipeline", "đường ống xử lý dữ liệu -> data pipeline"]
+- term: "stream processing"
+  status: keep_english
+  bad_vi: ["xử lý luồng -> stream processing", "xử lý dòng -> stream processing", "xử lý luồng dữ liệu -> stream processing"]
+  note: "\"luồng\" đơn lẻ nằm ở mục review"
+- term: "batch processing"
+  status: keep_english
+  bad_vi: ["xử lý theo lô -> batch processing", "xử lý lô -> batch processing"]
+- term: "batching"
+  status: keep_english
+  bad_vi: ["gộp lô -> gộp batch", "gom lô -> gom batch"]
+  note: "\"theo lô\" cân nhắc từng câu, không tự sửa"
+- term: "write amplification"
+  status: keep_english
+  bad_vi: ["khuếch đại ghi -> write amplification", "tăng khuếch đại ghi -> write amplification"]
+- term: "read amplification"
+  status: keep_english
+  bad_vi: ["khuếch đại đọc -> read amplification"]
+- term: "object storage"
+  status: keep_english
+  bad_vi: ["lưu trữ đối tượng -> object storage"]
+- term: "block storage"
+  status: keep_english
+  bad_vi: ["lưu trữ khối -> block storage"]
+- term: "file system"
+  status: keep_english
+  bad_vi: []
+  note: "\"hệ thống tệp\" nằm ở mục review"
+- term: "state machine"
+  status: keep_english
+  bad_vi: ["máy trạng thái -> state machine", "máy trạng thái hữu hạn -> finite state machine"]
+- term: "long tail"
+  status: keep_english
+  bad_vi: ["đuôi dài -> long tail"]
+- term: "tail latency"
+  status: keep_english
+  bad_vi: ["độ trễ đuôi -> tail latency", "độ trễ phần đuôi -> tail latency", "latency đuôi -> tail latency"]
+
+# === Cache và hiệu năng ===
+- term: "cache"
+  status: keep_english
+  bad_vi: ["bộ nhớ đệm -> cache", "bộ nhớ cache -> cache", "bộ đệm cache -> cache"]
+  note: "\"bộ đệm\" (buffer hay cache) nằm ở mục review"
+- term: "cache invalidation"
+  status: keep_english
+  bad_vi: ["vô hiệu hoá cache -> cache invalidation", "vô hiệu hóa cache -> cache invalidation", "vô hiệu hoá bộ nhớ đệm -> cache invalidation", "hủy hiệu lực cache -> cache invalidation"]
+- term: "cache hit"
+  status: keep_english
+  bad_vi: ["trúng cache -> cache hit", "cache trúng -> cache hit"]
+- term: "cache miss"
+  status: keep_english
+  bad_vi: ["trượt cache -> cache miss", "cache trượt -> cache miss"]
+- term: "cache stampede"
+  status: keep_english
+  bad_vi: ["đổ dồn cache -> cache stampede", "đổ xô vào cache -> cache stampede"]
+- term: "thundering herd"
+  status: keep_english
+  bad_vi: ["bầy đàn sấm sét -> thundering herd", "đàn sấm sét -> thundering herd", "hiệu ứng bầy đàn -> thundering herd"]
+- term: "TTL"
+  status: keep_english
+  bad_vi: ["thời gian hết hạn của cache -> TTL"]
+- term: "write-through"
+  status: keep_english
+  bad_vi: []
+  note: "\"ghi xuyên\" có thể là ghi xuyên qua (nhóm), không phải write-through; chỉ flag"
+- term: "write-back"
+  status: keep_english
+  bad_vi: ["ghi hoãn -> write-back", "ghi trễ về sau -> write-back"]
+- term: "eviction"
+  status: keep_english
+  bad_vi: ["loại bỏ khỏi cache -> eviction", "đẩy ra khỏi cache -> eviction"]
+- term: "cold start"
+  status: keep_english
+  bad_vi: ["khởi động nguội -> cold start", "khởi động lạnh -> cold start"]
+- term: "warm-up"
+  status: keep_english
+  bad_vi: ["khởi động ấm -> warm-up"]
+- term: "latency"
+  status: keep_english
+  bad_vi: ["độ trễ -> latency", "độ chậm trễ -> latency"]
+  note: "\"độ trễ\" gần như luôn là latency; một số cụm là \"delay\": cố ý/cố định/lan truyền/công bố — chỉ flag, đọc từng câu"
+- term: "low latency"
+  status: keep_english
+  bad_vi: ["độ trễ thấp -> low latency", "độ trễ rất thấp -> very low latency"]
+- term: "throughput"
+  status: keep_english
+  bad_vi: ["thông lượng -> throughput", "lưu lượng xử lý -> throughput"]
+- term: "bandwidth"
+  status: keep_english
+  bad_vi: ["băng thông -> bandwidth", "băng tần -> bandwidth"]
+- term: "load balancer"
+  status: keep_english
+  bad_vi: ["bộ cân bằng tải -> load balancer", "máy cân bằng tải -> load balancer", "thiết bị cân bằng tải -> load balancer"]
+- term: "load balancing"
+  status: keep_english
+  bad_vi: ["cân bằng tải phía client -> client-side load balancing", "cân bằng tải toàn cầu -> global load balancing", "cân bằng tải -> load balancing", "cân bằng tải toàn cục -> global load balancing"]
+  note: "\"cân bằng tải\" dạng động từ -> load balancing/load balance; kiểm tra câu"
+- term: "connection pool"
+  status: keep_english
+  bad_vi: ["hồ kết nối -> connection pool", "bể kết nối -> connection pool", "nhóm kết nối -> connection pool"]
+- term: "head-of-line blocking"
+  status: keep_english
+  bad_vi: ["chặn đầu hàng -> head-of-line blocking", "nghẽn đầu hàng -> head-of-line blocking"]
+- term: "handshake"
+  status: keep_english
+  bad_vi: []
+  note: "\"bắt tay\" nằm ở mục review (cũng là nghĩa thường)"
+- term: "benchmark"
+  status: keep_english
+  bad_vi: ["điểm chuẩn -> benchmark", "đo chuẩn -> benchmark", "bài đo hiệu năng -> benchmark"]
+- term: "profiling"
+  status: keep_english
+  bad_vi: ["phân tích hiệu năng chi tiết -> profiling"]
+- term: "flame graph"
+  status: keep_english
+  bad_vi: ["biểu đồ ngọn lửa -> flame graph"]
+- term: "capacity planning"
+  status: keep_english
+  bad_vi: ["hoạch định năng lực -> capacity planning", "quy hoạch dung lượng -> capacity planning", "lập kế hoạch năng lực -> capacity planning"]
+- term: "headroom"
+  status: keep_english
+  bad_vi: []
+- term: "load testing"
+  status: keep_english
+  bad_vi: ["kiểm thử tải -> load testing", "thử nghiệm tải -> load testing", "kiểm tra tải -> load testing", "thử tải -> load testing"]
+- term: "stress test"
+  status: keep_english
+  bad_vi: ["thử nghiệm áp lực -> stress test", "kiểm thử áp lực -> stress test"]
+- term: "memory leak"
+  status: keep_english
+  bad_vi: ["rò rỉ bộ nhớ -> memory leak"]
+- term: "garbage collection"
+  status: keep_english
+  bad_vi: ["thu gom rác -> garbage collection", "dọn rác bộ nhớ -> garbage collection"]
+- term: "thread pool"
+  status: keep_english
+  bad_vi: ["hồ luồng -> thread pool", "bể luồng -> thread pool", "nhóm luồng -> thread pool"]
+- term: "event loop"
+  status: keep_english
+  bad_vi: ["vòng lặp sự kiện -> event loop"]
+- term: "non-blocking I/O"
+  status: keep_english
+  bad_vi: ["I/O không chặn -> non-blocking I/O", "I/O không chặn luồng -> non-blocking I/O"]
+- term: "context switch"
+  status: keep_english
+  bad_vi: ["chuyển ngữ cảnh -> context switch"]
+- term: "atomic operation"
+  status: keep_english
+  bad_vi: []
+- term: "coroutine"
+  status: keep_english
+  bad_vi: ["đồng quy trình -> coroutine"]
+
+# === Vận hành và observability ===
+- term: "observability"
+  status: keep_english
+  bad_vi: ["khả năng quan sát được -> observability", "khả năng quan sát -> observability"]
+- term: "distributed tracing"
+  status: keep_english
+  bad_vi: ["truy vết phân tán -> distributed tracing", "theo dấu phân tán -> distributed tracing"]
+- term: "tracing"
+  status: keep_english
+  bad_vi: []
+  note: "\"dấu vết\" có thể là trace hoặc nghĩa thường; đọc câu"
+- term: "audit log"
+  status: keep_english
+  bad_vi: ["nhật ký kiểm toán -> audit log", "nhật ký kiểm tra -> audit log"]
+- term: "dashboard"
+  status: keep_english
+  bad_vi: ["bảng điều khiển -> dashboard", "bảng theo dõi -> dashboard"]
+- term: "runbook"
+  status: keep_english
+  bad_vi: ["sổ tay vận hành -> runbook", "sổ tay ứng phó -> runbook", "cẩm nang vận hành -> runbook"]
+- term: "postmortem"
+  status: keep_english
+  bad_vi: ["đánh giá sau sự cố -> postmortem", "báo cáo sau sự cố -> postmortem", "phân tích sau sự cố -> postmortem", "khám nghiệm sau sự cố -> postmortem"]
+- term: "on-call"
+  status: keep_english
+  bad_vi: ["trực ca -> on-call", "trực chiến -> on-call"]
+  note: "\"trực\" đơn lẻ nằm ở mục review"
+- term: "error budget"
+  status: keep_english
+  bad_vi: ["ngân sách lỗi -> error budget", "ngân sách sai sót -> error budget"]
+- term: "golden signals"
+  status: keep_english
+  bad_vi: ["tín hiệu vàng -> golden signals"]
+- term: "SLO"
+  status: keep_english
+  bad_vi: ["mục tiêu mức dịch vụ -> SLO", "mục tiêu cấp độ dịch vụ -> SLO"]
+- term: "SLA"
+  status: keep_english
+  bad_vi: ["thỏa thuận mức dịch vụ -> SLA", "thoả thuận mức dịch vụ -> SLA", "cam kết mức dịch vụ -> SLA"]
+- term: "canary"
+  status: keep_english
+  bad_vi: ["chim hoàng yến -> canary"]
+- term: "blue-green deployment"
+  status: keep_english
+  bad_vi: ["triển khai xanh lam -> blue-green deployment", "triển khai xanh-lục -> blue-green deployment", "triển khai xanh lục -> blue-green deployment"]
+- term: "rolling deployment"
+  status: keep_english
+  bad_vi: ["triển khai cuốn chiếu -> rolling deployment"]
+- term: "rollback"
+  status: keep_english
+  bad_vi: ["hoàn nguyên bản phát hành -> rollback", "hoàn nguyên -> rollback"]
+  note: "\"quay lui\" nằm ở mục review"
+- term: "rollout"
+  status: keep_english
+  bad_vi: []
+- term: "feature flag"
+  status: keep_english
+  bad_vi: ["cờ tính năng -> feature flag", "cờ chức năng -> feature flag", "công tắc tính năng -> feature flag"]
+- term: "chaos engineering"
+  status: keep_english
+  bad_vi: ["kỹ thuật hỗn loạn -> chaos engineering", "kỹ thuật phá hoại có chủ đích -> chaos engineering"]
+- term: "fault injection"
+  status: keep_english
+  bad_vi: ["tiêm lỗi -> fault injection", "chèn lỗi -> fault injection", "gây lỗi có chủ đích -> fault injection"]
+- term: "game day"
+  status: keep_english
+  bad_vi: []
+- term: "flaky test"
+  status: keep_english
+  bad_vi: ["test chập chờn -> flaky test", "kiểm thử chập chờn -> flaky test", "kiểm thử không ổn định -> flaky test", "test không ổn định -> flaky test", "lỗi chập chờn của test -> flaky test"]
+  note: "\"kết nối chập chờn\" là lỗi mạng, không đổi"
+- term: "monorepo"
+  status: keep_english
+  bad_vi: ["kho đơn -> monorepo", "kho mã đơn -> monorepo", "kho mã nguồn duy nhất -> monorepo", "kho đơn khối -> monorepo"]
+- term: "codemod"
+  status: keep_english
+  bad_vi: []
+- term: "dependency graph"
+  status: keep_english
+  bad_vi: ["đồ thị phụ thuộc -> dependency graph", "biểu đồ phụ thuộc -> dependency graph"]
+- term: "continuous integration"
+  status: keep_english
+  bad_vi: ["tích hợp liên tục -> continuous integration"]
+  note: "CI"
+- term: "continuous delivery"
+  status: keep_english
+  bad_vi: ["phân phối liên tục -> continuous delivery", "chuyển giao liên tục -> continuous delivery"]
+- term: "infrastructure as code"
+  status: keep_english
+  bad_vi: ["hạ tầng dưới dạng mã -> infrastructure as code", "hạ tầng như mã -> infrastructure as code", "hạ tầng bằng mã -> infrastructure as code"]
+- term: "build cache"
+  status: keep_english
+  bad_vi: []
+  note: "Đã bao phủ bởi mục cache"
+- term: "artifact"
+  status: keep_english
+  bad_vi: []
+  note: "Dùng khi nói build artifact; chưa thấy bản dịch sai"
+- term: "code review"
+  status: keep_english
+  bad_vi: ["đánh giá mã -> code review", "xem xét mã -> code review", "duyệt mã -> code review"]
+- term: "pull request"
+  status: keep_english
+  bad_vi: ["yêu cầu kéo -> pull request", "yêu cầu hợp nhất -> pull request"]
+- term: "refactoring"
+  status: keep_english
+  bad_vi: ["tái cấu trúc mã -> refactoring"]
+- term: "developer experience"
+  status: keep_english
+  bad_vi: ["trải nghiệm lập trình viên -> developer experience", "trải nghiệm nhà phát triển -> developer experience", "trải nghiệm của lập trình viên -> developer experience"]
+- term: "dogfooding"
+  status: keep_english
+  bad_vi: ["ăn thức ăn của chính mình -> dogfooding"]
+
+# === Bảo mật ===
+- term: "least privilege"
+  status: keep_english
+  bad_vi: ["đặc quyền tối thiểu -> least privilege", "quyền tối thiểu -> least privilege", "ít đặc quyền nhất -> least privilege", "nguyên tắc đặc quyền tối thiểu -> nguyên tắc least privilege"]
+- term: "secrets management"
+  status: keep_english
+  bad_vi: ["quản lý bí mật -> secrets management", "quản lý các bí mật -> secrets management"]
+  note: "\"bí mật\" đơn lẻ nằm ở mục review"
+- term: "key rotation"
+  status: keep_english
+  bad_vi: ["xoay khoá -> key rotation", "xoay vòng khoá -> key rotation", "xoay khóa -> key rotation", "luân chuyển khoá -> key rotation", "xoay vòng khóa -> key rotation"]
+- term: "credential rotation"
+  status: keep_english
+  bad_vi: ["xoay vòng thông tin xác thực -> credential rotation", "luân chuyển thông tin xác thực -> credential rotation"]
+- term: "encryption at rest"
+  status: keep_english
+  bad_vi: ["mã hoá khi lưu trữ -> encryption at rest", "mã hoá lúc nghỉ -> encryption at rest", "mã hoá dữ liệu nghỉ -> encryption at rest", "mã hóa khi lưu trữ -> encryption at rest"]
+- term: "encryption in transit"
+  status: keep_english
+  bad_vi: ["mã hoá khi truyền -> encryption in transit", "mã hoá đường truyền -> encryption in transit"]
+- term: "prompt injection"
+  status: keep_english
+  bad_vi: ["tiêm prompt -> prompt injection", "chèn lệnh -> prompt injection", "tiêm lệnh -> prompt injection", "tiêm nhiễm prompt -> prompt injection"]
+- term: "sandbox"
+  status: keep_english
+  bad_vi: ["hộp cát -> sandbox", "môi trường cách ly -> sandbox"]
+  note: "\"môi trường tạm\" thường là ephemeral environment, không phải sandbox"
+- term: "ephemeral environment"
+  status: keep_english
+  bad_vi: ["môi trường tạm thời -> ephemeral environment", "môi trường tạm -> ephemeral environment"]
+- term: "attack surface"
+  status: keep_english
+  bad_vi: ["bề mặt tấn công -> attack surface", "diện tích tấn công -> attack surface"]
+- term: "threat model"
+  status: keep_english
+  bad_vi: ["mô hình mối đe doạ -> threat model", "mô hình đe dọa -> threat model"]
+- term: "zero trust"
+  status: keep_english
+  bad_vi: []
+  note: "Dùng \"zero trust\" cho kiến trúc; \"không tin cậy\" nghĩa là untrusted/unreliable nên không flag"
+- term: "token"
+  status: keep_english
+  bad_vi: ["mã thông báo -> token", "thẻ bài truy cập -> token"]
+- term: "SSO"
+  status: keep_english
+  bad_vi: ["đăng nhập một lần -> SSO", "đăng nhập một chạm -> SSO"]
+
+# === ML, LLM và agent ===
+- term: "embedding"
+  status: keep_english
+  bad_vi: ["vector nhúng -> embedding", "véc-tơ nhúng -> embedding", "vec-tơ nhúng -> embedding", "nhúng ngữ nghĩa -> embedding"]
+- term: "vector search"
+  status: keep_english
+  bad_vi: ["tìm kiếm véc-tơ -> vector search", "tìm kiếm vec-tơ -> vector search"]
+- term: "inference"
+  status: keep_english
+  bad_vi: ["suy luận mô hình -> model inference"]
+  note: "\"suy luận\" thường là reasoning; chỉ flag, mục review"
+- term: "feature store"
+  status: keep_english
+  bad_vi: ["kho đặc trưng -> feature store"]
+- term: "model serving"
+  status: keep_english
+  bad_vi: ["phục vụ mô hình -> model serving", "triển khai phục vụ mô hình -> model serving"]
+- term: "context window"
+  status: keep_english
+  bad_vi: ["cửa sổ ngữ cảnh -> context window", "cửa sổ bối cảnh -> context window"]
+- term: "hallucination"
+  status: keep_english
+  bad_vi: ["ảo tưởng của mô hình -> hallucination"]
+  note: "\"ảo giác\" -> hallucination chỉ trong ngữ cảnh LLM; đọc câu"
+- term: "prompt"
+  status: keep_english
+  bad_vi: ["câu lệnh nhắc -> prompt", "lời gợi ý cho mô hình -> prompt"]
+  note: "Chỉ với prompt của LLM"
+- term: "guardrail"
+  status: keep_english
+  bad_vi: ["hàng rào bảo vệ -> guardrail", "lan can an toàn -> guardrail", "ràng buộc an toàn -> guardrail"]
+- term: "agent"
+  status: keep_english
+  bad_vi: ["tác tử -> agent"]
+  note: "\"tác nhân\" trong wiki là agent LLM/automation; đọc câu"
+- term: "coding agent"
+  status: keep_english
+  bad_vi: ["trợ lý lập trình -> coding agent", "tác nhân lập trình -> coding agent", "tác tử lập trình -> coding agent"]
+- term: "multi-agent"
+  status: keep_english
+  bad_vi: ["đa tác nhân -> multi-agent", "đa tác tử -> multi-agent"]
+- term: "fine-tuning"
+  status: keep_english
+  bad_vi: ["tinh chỉnh mô hình -> fine-tuning"]
+- term: "RAG"
+  status: keep_english
+  bad_vi: []
+  note: "Giữ viết tắt"
+- term: "A/B test"
+  status: keep_english
+  bad_vi: []
+  note: "Tiêu đề concept dùng \"Thử nghiệm A/B\"; không flag"
+- term: "experimentation"
+  status: keep_english
+  bad_vi: []
+
+# === Frontend và runtime ===
+- term: "hydration"
+  status: keep_english
+  bad_vi: ["thấm nước -> hydration", "hydrat hoá -> hydration", "bơm nước -> hydration"]
+- term: "server-side rendering"
+  status: keep_english
+  bad_vi: ["render phía máy chủ -> server-side rendering", "kết xuất phía máy chủ -> server-side rendering", "kết xuất phía server -> server-side rendering"]
+- term: "client-side rendering"
+  status: keep_english
+  bad_vi: ["render phía máy khách -> client-side rendering", "kết xuất phía máy khách -> client-side rendering"]
+- term: "lazy loading"
+  status: keep_english
+  bad_vi: ["tải lười -> lazy loading", "tải chậm -> lazy loading", "tải trễ -> lazy loading"]
+- term: "code splitting"
+  status: keep_english
+  bad_vi: ["chia nhỏ mã -> code splitting", "tách mã -> code splitting"]
+- term: "prefetch"
+  status: keep_english
+  bad_vi: []
+- term: "tree shaking"
+  status: keep_english
+  bad_vi: ["rung cây -> tree shaking", "lắc cây -> tree shaking"]
+- term: "hot reload"
+  status: keep_english
+  bad_vi: ["tải lại nóng -> hot reload", "nạp lại nóng -> hot reload"]
+- term: "middleware"
+  status: keep_english
+  bad_vi: ["phần mềm trung gian -> middleware"]
+- term: "serverless"
+  status: keep_english
+  bad_vi: ["phi máy chủ -> serverless", "không máy chủ -> serverless", "kiến trúc phi máy chủ -> kiến trúc serverless"]
+- term: "runtime"
+  status: keep_english
+  bad_vi: ["môi trường chạy -> runtime"]
+  note: "\"thời gian chạy\" có thể là thời gian thực thi (duration); đọc câu"
+
+# === Hạ tầng và mạng ===
+- term: "container"
+  status: keep_english
+  bad_vi: ["vùng chứa -> container", "bộ chứa -> container", "thùng chứa -> container"]
+- term: "scheduler"
+  status: keep_english
+  bad_vi: ["bộ lập lịch -> scheduler", "trình lập lịch -> scheduler", "bộ lên lịch -> scheduler"]
+- term: "orchestrator"
+  status: keep_english
+  bad_vi: []
+  note: "\"bộ điều phối\" có thể là orchestrator/coordinator/scheduler; đọc câu"
+- term: "namespace"
+  status: keep_english
+  bad_vi: ["không gian tên -> namespace"]
+- term: "pod"
+  status: keep_english
+  bad_vi: []
+  note: "Kubernetes"
+- term: "Kubernetes"
+  status: keep_english
+  bad_vi: []
+  note: "Tên riêng, giữ nguyên"
+- term: "WebSocket"
+  status: keep_english
+  bad_vi: []
+  note: "Giao thức; giữ nguyên"
+- term: "long polling"
+  status: keep_english
+  bad_vi: ["thăm dò dài -> long polling"]
+- term: "webhook"
+  status: keep_english
+  bad_vi: []
+- term: "gRPC"
+  status: keep_english
+  bad_vi: []
+- term: "spot instance"
+  status: keep_english
+  bad_vi: ["instance giá rẻ -> spot instance", "máy ảo giá rẻ -> spot instance"]
+- term: "CDN"
+  status: keep_english
+  bad_vi: ["mạng phân phối nội dung -> CDN", "mạng chuyển phát nội dung -> CDN"]
+- term: "DNS"
+  status: keep_english
+  bad_vi: []
+- term: "IOPS"
+  status: keep_english
+  bad_vi: []
+- term: "p99"
+  status: keep_english
+  bad_vi: []
+  note: "Percentile"
+- term: "SRE"
+  status: keep_english
+  bad_vi: []
+
+# === Bổ sung ===
+- term: "shadow traffic"
+  status: keep_english
+  bad_vi: ["lưu lượng bóng -> shadow traffic", "lưu lượng đổ bóng -> shadow traffic", "traffic bóng -> shadow traffic"]
+- term: "dark launch"
+  status: keep_english
+  bad_vi: ["ra mắt ngầm -> dark launch", "phát hành ngầm -> dark launch"]
+- term: "traffic shifting"
+  status: keep_english
+  bad_vi: ["dịch chuyển lưu lượng -> traffic shifting", "chuyển dịch lưu lượng -> traffic shifting"]
+- term: "hot storage"
+  status: keep_english
+  bad_vi: ["lưu trữ nóng -> hot storage"]
+- term: "cold storage"
+  status: keep_english
+  bad_vi: ["lưu trữ lạnh -> cold storage"]
+- term: "warm storage"
+  status: keep_english
+  bad_vi: ["lưu trữ ấm -> warm storage"]
+- term: "distributed lock"
+  status: keep_english
+  bad_vi: ["khoá phân tán -> distributed lock", "khóa phân tán -> distributed lock"]
+- term: "tail-based sampling"
+  status: keep_english
+  bad_vi: ["lấy mẫu theo đuôi -> tail-based sampling"]
+- term: "multi-version concurrency control"
+  status: keep_english
+  bad_vi: ["kiểm soát đồng thời đa phiên bản -> multi-version concurrency control"]
+- term: "optimistic concurrency control"
+  status: keep_english
+  bad_vi: ["kiểm soát đồng thời lạc quan -> optimistic concurrency control"]
+- term: "two-phase locking"
+  status: keep_english
+  bad_vi: ["khoá hai pha -> two-phase locking", "khóa hai pha -> two-phase locking"]
+- term: "read-modify-write"
+  status: keep_english
+  bad_vi: ["đọc-sửa-ghi -> read-modify-write"]
+- term: "compare-and-swap"
+  status: keep_english
+  bad_vi: ["so sánh và hoán đổi -> compare-and-swap"]
+- term: "copy-on-write"
+  status: keep_english
+  bad_vi: ["sao chép khi ghi -> copy-on-write"]
+- term: "graceful shutdown"
+  status: keep_english
+  bad_vi: ["tắt êm -> graceful shutdown", "tắt nhẹ nhàng -> graceful shutdown"]
+- term: "connection draining"
+  status: keep_english
+  bad_vi: ["xả kết nối -> connection draining"]
+- term: "sticky session"
+  status: keep_english
+  bad_vi: ["phiên dính -> sticky session"]
+- term: "session affinity"
+  status: keep_english
+  bad_vi: ["ái lực phiên -> session affinity"]
+- term: "MTTR"
+  status: keep_english
+  bad_vi: ["thời gian khôi phục trung bình -> MTTR"]
+- term: "RPO"
+  status: keep_english
+  bad_vi: ["mục tiêu điểm khôi phục -> RPO"]
+- term: "RTO"
+  status: keep_english
+  bad_vi: ["mục tiêu thời gian khôi phục -> RTO"]
+- term: "noisy neighbor"
+  status: keep_english
+  bad_vi: ["hàng xóm ồn ào -> noisy neighbor", "láng giềng ồn ào -> noisy neighbor"]
+- term: "cell-based architecture"
+  status: keep_english
+  bad_vi: ["kiến trúc tế bào -> cell-based architecture", "kiến trúc theo ô -> cell-based architecture"]
+- term: "shuffle sharding"
+  status: keep_english
+  bad_vi: ["phân mảnh xáo trộn -> shuffle sharding"]
+- term: "dependency injection"
+  status: keep_english
+  bad_vi: ["tiêm phụ thuộc -> dependency injection"]
+- term: "immutable infrastructure"
+  status: keep_english
+  bad_vi: ["hạ tầng bất biến -> immutable infrastructure"]
+- term: "stateless"
+  status: keep_english
+  bad_vi: ["phi trạng thái -> stateless"]
+- term: "rate limiter"
+  status: keep_english
+  bad_vi: ["bộ giới hạn tốc độ -> rate limiter"]
+- term: "thread safety"
+  status: keep_english
+  bad_vi: ["an toàn luồng -> thread safety"]
+- term: "memory barrier"
+  status: keep_english
+  bad_vi: ["rào cản bộ nhớ -> memory barrier"]
+- term: "false sharing"
+  status: keep_english
+  bad_vi: ["chia sẻ sai -> false sharing"]
+- term: "page cache"
+  status: keep_english
+  bad_vi: ["bộ nhớ đệm trang -> page cache"]
+- term: "exactly-once semantics"
+  status: keep_english
+  bad_vi: ["ngữ nghĩa đúng một lần -> exactly-once semantics"]
+
+# === Review (từ thông dụng, không tự sửa) ===
+- term: "memory"
+  status: review
+  bad_vi: ["bộ nhớ"]
+  note: "\"bộ nhớ\" gần như luôn là RAM/memory; nhưng từ thông dụng"
+- term: "file"
+  status: review
+  bad_vi: ["tệp", "tập tin"]
+  note: "Từ thông dụng"
+- term: "directory"
+  status: review
+  bad_vi: ["thư mục"]
+  note: "Từ thông dụng"
+- term: "disk"
+  status: review
+  bad_vi: ["đĩa", "ổ đĩa", "ổ cứng"]
+  note: "Từ thông dụng"
+- term: "buffer/cache"
+  status: review
+  bad_vi: ["bộ đệm"]
+  note: "Có thể là buffer hoặc cache tuỳ ngữ cảnh"
+- term: "consistent / consistency"
+  status: review
+  bad_vi: ["nhất quán", "tính nhất quán"]
+  note: "\"nhất quán\" cũng là tính từ thông thường (consistent)"
+- term: "async / asynchronous"
+  status: review
+  bad_vi: ["bất đồng bộ", "không đồng bộ"]
+  note: "Từ thông dụng"
+- term: "concurrent / concurrently"
+  status: review
+  bad_vi: ["đồng thời"]
+  note: "Trạng từ thông dụng (\"cùng lúc\")"
+- term: "thread / stream"
+  status: review
+  bad_vi: ["luồng"]
+  note: "\"luồng\" vừa là thread vừa là stream vừa là flow"
+- term: "process"
+  status: review
+  bad_vi: ["tiến trình", "quy trình"]
+  note: "\"quy trình\" = workflow thông thường"
+- term: "transaction"
+  status: review
+  bad_vi: ["giao dịch"]
+  note: "Cũng là giao dịch tài chính"
+- term: "query"
+  status: review
+  bad_vi: ["truy vấn"]
+  note: "Từ thông dụng"
+- term: "replicate / copy"
+  status: review
+  bad_vi: ["nhân bản", "sao chép", "bản sao"]
+  note: "Có thể là replication hoặc copy/clone nghĩa thường"
+- term: "backup"
+  status: review
+  bad_vi: ["sao lưu"]
+  note: "Từ thông dụng"
+- term: "deploy"
+  status: review
+  bad_vi: ["triển khai"]
+  note: "Từ thông dụng"
+- term: "release"
+  status: review
+  bad_vi: ["phát hành", "bản phát hành"]
+  note: "Từ thông dụng"
+- term: "monitoring"
+  status: review
+  bad_vi: ["giám sát"]
+  note: "Từ thông dụng"
+- term: "alert"
+  status: review
+  bad_vi: ["cảnh báo"]
+  note: "Từ thông dụng"
+- term: "log"
+  status: review
+  bad_vi: ["nhật ký"]
+  note: "Từ thông dụng"
+- term: "metric"
+  status: review
+  bad_vi: ["chỉ số", "số đo", "số liệu"]
+  note: "Từ thông dụng"
+- term: "node"
+  status: review
+  bad_vi: ["nút"]
+  note: "Từ thông dụng"
+- term: "region"
+  status: review
+  bad_vi: ["vùng"]
+  note: "Từ thông dụng"
+- term: "environment"
+  status: review
+  bad_vi: ["môi trường"]
+  note: "Từ thông dụng"
+- term: "partition (disk/table)"
+  status: review
+  bad_vi: ["phân vùng", "phân mảnh"]
+  note: "\"phân mảnh\" còn là fragmentation"
+- term: "index"
+  status: review
+  bad_vi: ["chỉ mục"]
+  note: "Từ thông dụng"
+- term: "routing"
+  status: review
+  bad_vi: ["định tuyến"]
+  note: "Từ thông dụng"
+- term: "orchestration"
+  status: review
+  bad_vi: ["điều phối"]
+  note: "Từ thông dụng"
+- term: "isolation"
+  status: review
+  bad_vi: ["cô lập", "cách ly"]
+  note: "Từ thông dụng"
+- term: "testing"
+  status: review
+  bad_vi: ["kiểm thử"]
+  note: "Từ thông dụng"
+- term: "graph"
+  status: review
+  bad_vi: ["đồ thị"]
+  note: "Từ thông dụng"
+- term: "batch"
+  status: review
+  bad_vi: ["theo lô", "lô", "đợt"]
+  note: "Từ thông dụng"
+- term: "branch"
+  status: review
+  bad_vi: ["nhánh"]
+  note: "Từ thông dụng"
+- term: "authentication"
+  status: review
+  bad_vi: ["xác thực"]
+  note: "Từ thông dụng (authn)"
+- term: "authorization"
+  status: review
+  bad_vi: ["phân quyền"]
+  note: "Từ thông dụng (authz)"
+- term: "end-to-end"
+  status: review
+  bad_vi: ["đầu-cuối", "đầu cuối"]
+  note: "\"mã hoá đầu cuối\" là tên gọi chuẩn"
+- term: "immutable"
+  status: review
+  bad_vi: ["bất biến"]
+  note: "Từ thông dụng"
+- term: "standby / spare"
+  status: review
+  bad_vi: ["dự phòng"]
+  note: "Từ thông dụng"
+- term: "reliability"
+  status: review
+  bad_vi: ["độ tin cậy"]
+  note: "Từ thông dụng"
+- term: "durability"
+  status: review
+  bad_vi: ["độ bền"]
+  note: "Từ thông dụng"
+- term: "availability"
+  status: review
+  bad_vi: ["khả dụng"]
+  note: "Từ thông dụng"
+- term: "secret"
+  status: review
+  bad_vi: ["bí mật"]
+  note: "Từ thông dụng"
+- term: "timeout / wait time"
+  status: review
+  bad_vi: ["thời gian chờ"]
+  note: "Cũng là wait time"
+- term: "data warehouse / data store"
+  status: review
+  bad_vi: ["kho dữ liệu"]
+  note: "Có thể là data warehouse hoặc data store"
+- term: "repository"
+  status: review
+  bad_vi: ["kho lưu trữ"]
+  note: "Từ thông dụng"
+- term: "topic"
+  status: review
+  bad_vi: ["chủ đề"]
+  note: "Từ thông dụng"
+- term: "broker (finance)"
+  status: review
+  bad_vi: ["môi giới"]
+  note: "\"môi giới\" trong wiki phần lớn là môi giới chứng khoán/bất động sản"
+- term: "compression"
+  status: review
+  bad_vi: ["nén"]
+  note: "Từ thông dụng"
+- term: "rollback / backtrack"
+  status: review
+  bad_vi: ["quay lui"]
+  note: "Cũng là backtrack/đi ngược"
+- term: "traffic"
+  status: review
+  bad_vi: ["lưu lượng"]
+  note: "\"lưu lượng\" thường là traffic nhưng cũng nghĩa thường (lưu lượng nước...)"
+- term: "module"
+  status: review
+  bad_vi: ["mô-đun", "mô đun"]
+  note: "Từ thông dụng"
+- term: "queue"
+  status: review
+  bad_vi: ["hàng chờ"]
+  note: "Mơ hồ, có thể là nghĩa thường; không tự sửa. \"hàng đợi\" đôi khi nghĩa đen là hàng người chờ (ít gặp trong wiki); đọc câu trước khi thay máy móc"
+- term: "producer"
+  status: review
+  bad_vi: ["người sản xuất"]
+  note: "Mơ hồ, có thể là nghĩa thường; không tự sửa. Có thể nghĩa \"nhà sản xuất\" thật; đọc ngữ cảnh"
+- term: "producer"
+  status: review
+  bad_vi: ["nhà sản xuất"]
+  note: "Mơ hồ, có thể là nghĩa thường; không tự sửa. Có thể nghĩa \"nhà sản xuất\" thật; đọc ngữ cảnh"
+- term: "rate limit"
+  status: review
+  bad_vi: ["hạn mức yêu cầu"]
+  note: "Mơ hồ, có thể là nghĩa thường; không tự sửa. Danh từ: hạn mức cụ thể (AWS rate limit)"
+- term: "throttling"
+  status: review
+  bad_vi: ["bóp băng thông"]
+  note: "Mơ hồ, có thể là nghĩa thường; không tự sửa. "
+- term: "bulkhead"
+  status: review
+  bad_vi: ["vách ngăn"]
+  note: "Mơ hồ, có thể là nghĩa thường; không tự sửa. Mẫu cô lập tài nguyên"
+- term: "timeout"
+  status: review
+  bad_vi: ["quá thời gian chờ"]
+  note: "Mơ hồ, có thể là nghĩa thường; không tự sửa. \"hết thời gian\" có thể là run out of time; \"thời gian chờ\" nằm ở mục review"
+- term: "timeout"
+  status: review
+  bad_vi: ["quá thời gian"]
+  note: "Mơ hồ, có thể là nghĩa thường; không tự sửa. \"hết thời gian\" có thể là run out of time; \"thời gian chờ\" nằm ở mục review"
+- term: "timeout"
+  status: review
+  bad_vi: ["hết thời gian"]
+  note: "Mơ hồ, có thể là nghĩa thường; không tự sửa. \"hết thời gian\" có thể là run out of time; \"thời gian chờ\" nằm ở mục review"
+- term: "starvation"
+  status: review
+  bad_vi: ["đói tài nguyên"]
+  note: "Mơ hồ, có thể là nghĩa thường; không tự sửa. Có thể là nghĩa thường; đọc câu"
+- term: "at-least-once"
+  status: review
+  bad_vi: ["ít nhất một lần"]
+  note: "Mơ hồ, có thể là nghĩa thường; không tự sửa. Giữ nguyên dạng at-least-once khi nói delivery semantics"
+- term: "at-most-once"
+  status: review
+  bad_vi: ["nhiều nhất một lần"]
+  note: "Mơ hồ, có thể là nghĩa thường; không tự sửa. "
+- term: "exactly-once"
+  status: review
+  bad_vi: ["đúng một lần"]
+  note: "Mơ hồ, có thể là nghĩa thường; không tự sửa. "
+- term: "exactly-once"
+  status: review
+  bad_vi: ["chính xác một lần"]
+  note: "Mơ hồ, có thể là nghĩa thường; không tự sửa. "
+- term: "heartbeat"
+  status: review
+  bad_vi: ["nhịp tim"]
+  note: "Mơ hồ, có thể là nghĩa thường; không tự sửa. "
+- term: "monolith"
+  status: review
+  bad_vi: ["nguyên khối"]
+  note: "Mơ hồ, có thể là nghĩa thường; không tự sửa. \"nguyên khối\" đôi khi tính từ nghĩa thường; đọc câu"
+- term: "loose coupling"
+  status: review
+  bad_vi: ["lỏng lẻo"]
+  note: "Mơ hồ, có thể là nghĩa thường; không tự sửa. Ví dụ gốc Kiwi. \"lỏng lẻo\" đơn lẻ có thể là \"loose\" nghĩa thường (contract lỏng lẻo)"
+- term: "scalability"
+  status: review
+  bad_vi: ["khả năng mở rộng"]
+  note: "Mơ hồ, có thể là nghĩa thường; không tự sửa. Hạn chế: \"khả năng mở rộng\" đôi khi là extensibility; đọc câu"
+- term: "autoscaling"
+  status: review
+  bad_vi: ["tự mở rộng"]
+  note: "Mơ hồ, có thể là nghĩa thường; không tự sửa. "
+- term: "multi-region"
+  status: review
+  bad_vi: ["nhiều vùng"]
+  note: "Mơ hồ, có thể là nghĩa thường; không tự sửa. "
+- term: "multi-region"
+  status: review
+  bad_vi: ["nhiều khu vực"]
+  note: "Mơ hồ, có thể là nghĩa thường; không tự sửa. "
+- term: "blast radius"
+  status: review
+  bad_vi: ["phạm vi ảnh hưởng"]
+  note: "Mơ hồ, có thể là nghĩa thường; không tự sửa. \"phạm vi ảnh hưởng\" thường dùng nghĩa thường; xem lại ngữ cảnh"
+- term: "control plane"
+  status: review
+  bad_vi: ["tầng điều khiển"]
+  note: "Mơ hồ, có thể là nghĩa thường; không tự sửa. "
+- term: "control plane"
+  status: review
+  bad_vi: ["lớp điều khiển"]
+  note: "Mơ hồ, có thể là nghĩa thường; không tự sửa. "
+- term: "data plane"
+  status: review
+  bad_vi: ["tầng dữ liệu"]
+  note: "Mơ hồ, có thể là nghĩa thường; không tự sửa. "
+- term: "sharding"
+  status: review
+  bad_vi: ["chia nhỏ dữ liệu"]
+  note: "Mơ hồ, có thể là nghĩa thường; không tự sửa. \"phân mảnh\" cũng là fragmentation (bộ nhớ, trải nghiệm); đọc câu"
+- term: "sharding"
+  status: review
+  bad_vi: ["phân mảnh dữ liệu"]
+  note: "Mơ hồ, có thể là nghĩa thường; không tự sửa. \"phân mảnh\" cũng là fragmentation (bộ nhớ, trải nghiệm); đọc câu"
+- term: "shard"
+  status: review
+  bad_vi: ["mảnh dữ liệu"]
+  note: "Mơ hồ, có thể là nghĩa thường; không tự sửa. \"mảnh dữ liệu\" có thể là fragment; không tự sửa"
+- term: "replication"
+  status: review
+  bad_vi: ["sao chép dữ liệu"]
+  note: "Mơ hồ, có thể là nghĩa thường; không tự sửa. \"nhân bản\"/\"sao chép\" đơn lẻ nằm ở mục review (copy/clone nghĩa thường)"
+- term: "lock-free"
+  status: review
+  bad_vi: ["không khoá"]
+  note: "Mơ hồ, có thể là nghĩa thường; không tự sửa. "
+- term: "lock-free"
+  status: review
+  bad_vi: ["không dùng khoá"]
+  note: "Mơ hồ, có thể là nghĩa thường; không tự sửa. "
+- term: "lock-free"
+  status: review
+  bad_vi: ["không khóa"]
+  note: "Mơ hồ, có thể là nghĩa thường; không tự sửa. "
+- term: "dual write"
+  status: review
+  bad_vi: ["ghi đôi"]
+  note: "Mơ hồ, có thể là nghĩa thường; không tự sửa. \"ghi đôi\" có thể là double write/ghi hai lần; chỉ flag"
+- term: "TTL"
+  status: review
+  bad_vi: ["thời gian sống"]
+  note: "Mơ hồ, có thể là nghĩa thường; không tự sửa. "
+- term: "write-through"
+  status: review
+  bad_vi: ["ghi xuyên"]
+  note: "Mơ hồ, có thể là nghĩa thường; không tự sửa. \"ghi xuyên\" có thể là ghi xuyên qua (nhóm), không phải write-through; chỉ flag"
+- term: "warm-up"
+  status: review
+  bad_vi: ["làm nóng cache"]
+  note: "Mơ hồ, có thể là nghĩa thường; không tự sửa. "
+- term: "latency"
+  status: review
+  bad_vi: ["độ trễ cố ý"]
+  note: "Mơ hồ, có thể là nghĩa thường; không tự sửa. \"độ trễ\" gần như luôn là latency; một số cụm là \"delay\": cố ý/cố định/lan truyền/công bố — chỉ flag, đọc từng câu"
+- term: "latency"
+  status: review
+  bad_vi: ["độ trễ cố định"]
+  note: "Mơ hồ, có thể là nghĩa thường; không tự sửa. \"độ trễ\" gần như luôn là latency; một số cụm là \"delay\": cố ý/cố định/lan truyền/công bố — chỉ flag, đọc từng câu"
+- term: "latency"
+  status: review
+  bad_vi: ["độ trễ lan truyền"]
+  note: "Mơ hồ, có thể là nghĩa thường; không tự sửa. \"độ trễ\" gần như luôn là latency; một số cụm là \"delay\": cố ý/cố định/lan truyền/công bố — chỉ flag, đọc từng câu"
+- term: "handshake"
+  status: review
+  bad_vi: ["bắt tay"]
+  note: "Mơ hồ, có thể là nghĩa thường; không tự sửa. \"bắt tay\" nằm ở mục review (cũng là nghĩa thường)"
+- term: "capacity planning"
+  status: review
+  bad_vi: ["lập kế hoạch dung lượng"]
+  note: "Mơ hồ, có thể là nghĩa thường; không tự sửa. "
+- term: "atomic operation"
+  status: review
+  bad_vi: ["thao tác nguyên tử"]
+  note: "Mơ hồ, có thể là nghĩa thường; không tự sửa. "
+- term: "tracing"
+  status: review
+  bad_vi: ["truy vết"]
+  note: "Mơ hồ, có thể là nghĩa thường; không tự sửa. \"dấu vết\" có thể là trace hoặc nghĩa thường; đọc câu"
+- term: "tracing"
+  status: review
+  bad_vi: ["dấu vết"]
+  note: "Mơ hồ, có thể là nghĩa thường; không tự sửa. \"dấu vết\" có thể là trace hoặc nghĩa thường; đọc câu"
+- term: "rollout"
+  status: review
+  bad_vi: ["triển khai dần"]
+  note: "Mơ hồ, có thể là nghĩa thường; không tự sửa. "
+- term: "rollout"
+  status: review
+  bad_vi: ["phát hành dần"]
+  note: "Mơ hồ, có thể là nghĩa thường; không tự sửa. "
+- term: "rollout"
+  status: review
+  bad_vi: ["phát hành từng phần"]
+  note: "Mơ hồ, có thể là nghĩa thường; không tự sửa. "
+- term: "rollout"
+  status: review
+  bad_vi: ["triển khai từng bước"]
+  note: "Mơ hồ, có thể là nghĩa thường; không tự sửa. "
+- term: "game day"
+  status: review
+  bad_vi: ["ngày diễn tập"]
+  note: "Mơ hồ, có thể là nghĩa thường; không tự sửa. "
+- term: "sandbox"
+  status: review
+  bad_vi: ["môi trường tạm"]
+  note: "Mơ hồ, có thể là nghĩa thường; không tự sửa. \"môi trường tạm\" thường là ephemeral environment, không phải sandbox"
+- term: "hallucination"
+  status: review
+  bad_vi: ["ảo giác"]
+  note: "Mơ hồ, có thể là nghĩa thường; không tự sửa. \"ảo giác\" -> hallucination chỉ trong ngữ cảnh LLM; đọc câu"
+- term: "prompt"
+  status: review
+  bad_vi: ["lời nhắc"]
+  note: "Mơ hồ, có thể là nghĩa thường; không tự sửa. Chỉ với prompt của LLM"
+- term: "agent"
+  status: review
+  bad_vi: ["tác nhân"]
+  note: "Mơ hồ, có thể là nghĩa thường; không tự sửa. \"tác nhân\" trong wiki là agent LLM/automation; đọc câu"
+- term: "prefetch"
+  status: review
+  bad_vi: ["tải trước"]
+  note: "Mơ hồ, có thể là nghĩa thường; không tự sửa. "
+- term: "prefetch"
+  status: review
+  bad_vi: ["tải sẵn"]
+  note: "Mơ hồ, có thể là nghĩa thường; không tự sửa. "
+- term: "middleware"
+  status: review
+  bad_vi: ["lớp trung gian"]
+  note: "Mơ hồ, có thể là nghĩa thường; không tự sửa. "
+- term: "runtime"
+  status: review
+  bad_vi: ["môi trường thực thi"]
+  note: "Mơ hồ, có thể là nghĩa thường; không tự sửa. \"thời gian chạy\" có thể là thời gian thực thi (duration); đọc câu"
+- term: "runtime"
+  status: review
+  bad_vi: ["ngôn ngữ chạy"]
+  note: "Mơ hồ, có thể là nghĩa thường; không tự sửa. \"thời gian chạy\" có thể là thời gian thực thi (duration); đọc câu"
+- term: "runtime"
+  status: review
+  bad_vi: ["thời gian chạy"]
+  note: "Mơ hồ, có thể là nghĩa thường; không tự sửa. \"thời gian chạy\" có thể là thời gian thực thi (duration); đọc câu"
+- term: "orchestrator"
+  status: review
+  bad_vi: ["bộ điều phối"]
+  note: "Mơ hồ, có thể là nghĩa thường; không tự sửa. \"bộ điều phối\" có thể là orchestrator/coordinator/scheduler; đọc câu"
+- term: "consensus / agreement"
+  status: review
+  bad_vi: ["đồng thuận"]
+  note: "\"đồng thuận\" cũng là \"sự đồng ý\" nói chung"
+- term: "on-call duty"
+  status: review
+  bad_vi: ["trực"]
+  note: "\"trực\" thường là on-call nhưng cũng là nghĩa thường"
+- term: "reasoning / inference"
+  status: review
+  bad_vi: ["suy luận"]
+  note: "\"suy luận\" là reasoning hoặc inference tuỳ ngữ cảnh"
+- term: "assistant / agent"
+  status: review
+  bad_vi: ["trợ lý"]
+  note: "assistant hay agent tuỳ ngữ cảnh"
+- term: "handshake / cooperate"
+  status: review
+  bad_vi: ["bắt tay"]
+  note: "Cũng là nghĩa thường (bắt tay hợp tác)"
+
+# === Từ thông dụng, Vị quyết định giữ tiếng Anh (có ngữ cảnh) ===
+- term: "server"
+  status: keep_english
+  bad_vi: ["máy chủ web -> web server", "máy chủ ứng dụng -> application server", "máy chủ cơ sở dữ liệu -> database server", "máy chủ proxy -> proxy server", "cụm máy chủ -> server cluster", "máy chủ -> server"]
+  note: "Vị quyết định 28/10: \"máy chủ\" luôn giữ server."
+- term: "database"
+  status: keep_english
+  bad_vi: ["cơ sở dữ liệu quan hệ -> relational database", "cơ sở dữ liệu phân tán -> distributed database", "cơ sở dữ liệu vector -> vector database", "cơ sở dữ liệu đồ thị -> graph database", "hệ quản trị cơ sở dữ liệu -> DBMS", "cơ sở dữ liệu -> database"]
+  note: "Vị quyết định 28/10: \"cơ sở dữ liệu\" luôn giữ database."
+- term: "incident"
+  status: keep_english
+  bad_vi: ["sự cố mạng -> network incident", "sự cố cụm -> cluster incident", "sự cố máy chủ -> server incident", "ứng phó sự cố -> incident response", "quản lý sự cố -> incident management", "người chỉ huy sự cố -> incident commander", "chỉ huy sự cố -> incident commander", "sự cố -> incident"]
+  note: "Vị quyết định 28/10: \"sự cố\" giữ incident (kể cả \"gặp sự cố\" thành \"gặp incident\"); \"đánh giá sau sự cố\" là postmortem."
+- term: "cluster"
+  status: keep_english
+  bad_vi: ["phân cụm -> clustering", "gom cụm -> clustering", "liên cụm -> cross-cluster", "cụm -> cluster"]
+  no_after: ["từ(?! [0-9]| xa| vài| một| hàng| nhiều)", "danh từ", "động từ", "câu", "bảng"]
+  note: "Vị quyết định 28/10: \"cụm\" giữ cluster. \"cụm từ\", \"cụm bảng\", \"phân cụm\" nghĩa khác nên để mơ hồ/clustering."
+- term: "network"
+  status: keep_english
+  bad_vi: ["mạng nơ-ron -> neural network", "mạng nơ ron -> neural network", "mạng nội bộ -> internal network", "mạng riêng ảo -> VPN", "mạng riêng -> private network", "mạng công ty -> corporate network", "mạng văn phòng -> office network", "mạng công cộng -> public network", "mạng thẻ -> card network", "mạng di động -> mobile network", "mạng cô lập -> isolated network", "lời gọi mạng -> network call", "lượt gọi mạng -> network call", "cuộc gọi mạng -> network call", "lần gọi mạng -> network call", "gọi mạng -> network call", "hiệu ứng mạng -> network effect", "card mạng -> network card", "đĩa mạng -> network disk", "phân vùng mạng -> network partition", "độ trễ mạng -> network latency", "latency mạng -> network latency", "băng thông mạng -> network bandwidth", "bandwidth mạng -> network bandwidth", "lưu lượng mạng -> network traffic", "round-trip mạng -> network round-trip", "hop mạng -> network hop", "mạng -> network"]
+  no_before: ["tính", "sinh", "vận", "cứu", "nhà", "thoát", "hại"]
+  no_after: ["sống", "lưới", "xã hội", "nhện", "người", "internet"]
+  note: "Vị quyết định 28/10: \"mạng\" (network) giữ tiếng Anh. Không đổi \"mạng sống\", \"tính mạng\", \"mạng xã hội\", \"mạng lưới\", \"nhà mạng\" (nghĩa khác, để mơ hồ)."
+- term: "sync / synchronous"
+  status: keep_english
+  bad_vi: ["replication đồng bộ -> synchronous replication", "replica đồng bộ -> synchronous replica", "nhân bản đồng bộ -> synchronous replication", "ghi đồng bộ -> synchronous write", "đọc đồng bộ -> synchronous read", "lời gọi đồng bộ -> synchronous call", "lượt gọi đồng bộ -> synchronous call", "lần gọi đồng bộ -> synchronous call", "gọi đồng bộ -> synchronous call", "api đồng bộ dữ liệu -> API sync dữ liệu", "api đồng bộ -> synchronous API", "request đồng bộ -> synchronous request", "hàm đồng bộ -> synchronous function", "drbd đồng bộ -> synchronous DRBD", "đồng bộ hoá -> sync", "đồng bộ -> sync"]
+  no_before: ["phá", "lực", "sức", "nguồn", "phục hồi", "cron", "lịch"]
+  no_after: ["lỏng", "hoàn hảo"]
+  note: "Vị quyết định 28/10: \"đồng bộ\" giữ sync (động từ/danh từ) hoặc synchronous (tính từ trong cụm đã liệt kê). \"bất đồng bộ\"/\"không đồng bộ\" (async) vẫn ở mục review. \"phá đồng bộ\", \"đồng bộ lỏng\", \"đồng bộ hoàn hảo\" nghĩa khác (jitter, clock) nên để mơ hồ."
+- term: "lock"
+  status: keep_english
+  bad_vi: ["khoá độc quyền -> exclusive lock", "khoá chia sẻ -> shared lock", "khoá đọc-ghi -> read-write lock", "khoá đọc/ghi -> read/write lock", "khoá cấp dòng -> row-level lock", "khoá dòng -> row lock", "khoá bảng -> table lock", "khoá toàn cục/bảng -> global/table lock", "khoá toàn cục -> global lock", "khoá hạ tầng -> infrastructure lock", "khoá deploy -> deploy lock", "khoá redis -> Redis lock", "khoá etcd -> etcd lock", "khoá -> lock"]
+  ok_before: ["queue", "thao tác an toàn về", "dịch vụ", "chờ", "tranh chấp", "tranh", "nhả", "thời gian giữ", "thời gian chờ", "giành", "giải phóng", "cạnh tranh", "xếp hàng chờ"]
+  ok_after: ["độc quyền", "chia sẻ", "dòng", "bảng", "đọc-ghi", "đọc/ghi", "advisory", "hạ tầng", "deploy", "redis", "etcd", "toàn cục", "cấp dòng", "ghi(?! tay)", "access", "accessexclusive", "exclusive", "state", "tường minh", "chống", "zombie", "ddl", "thô", "giữ qua", "của transaction", "mutex", "toàn namespace", "dùng chung", "queue"]
+  weak_before: ["bị", "dưới", "sau", "giữ", "lấy", "xin", "đang giữ", "không giữ", "tự nhả", "tự"]
+  weak_after: ["code"]
+  ok_line: ["query", "ddl", "migration", "transaction", "giao dịch", "commit", "dòng nóng", "row", "deadlock", "mutex", "lease", "trylock", "kernel", "pgbouncer", "retry", "autoscaler", "automation", "pool", "alter", "access exclusive", "bảng", "rtt", "access", "dòng", "chặn", "bảng", "postgres"]
+  no_before: ["chìa", "chuẩn hoá", "xoay", "mã", "sinh", "dẫn xuất", "băm", "đổi", "theo", "chọn", "phần cứng", "gộp", "suy"]
+  no_after: ["cache", "shard", "chính", "phụ", "ngoại", "ký", "công khai", "bí mật", "riêng", "giải mã", "mã hoá", "phân vùng", "partition", "tenant", "kép", "dẫn xuất", "api", "đội", "hash", "băm", "học", "đọc định", "phần cứng", "dữ liệu"]
+  no_line: ["hsm", "mã hoá", "giải mã", "mật khẩu", "e2ee", "chữ ký", "public key", "private key", "passkey", "webauthn", "otp", "tls"]
+  note: "Vị quyết định 28/10: \"khoá\" nghĩa lock/mutex giữ lock. \"khoá\" nghĩa key (khoá chính, khoá mã hoá, khoá cache, shard key) và \"khoá học\", \"mở khoá\" vẫn để mơ hồ (không sửa)."

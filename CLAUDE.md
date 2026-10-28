@@ -24,11 +24,66 @@ tools/               # script crawl, build
 
 - Slug: `<cong-ty>-<nam>-<mo-ta-ngan>`, chữ thường, không dấu, gạch nối.
 - Link nội bộ dùng wikilink Obsidian: `[[slug]]`. Mọi wikilink phải trỏ tới file có thật.
-- Ngôn ngữ: tiếng Việt; giữ nguyên thuật ngữ kỹ thuật tiếng Anh (sharding, fan-out, GC...).
+- Ngôn ngữ: tiếng Việt; **giữ nguyên thuật ngữ kỹ thuật tiếng Anh**, không dịch (quy tắc đầy đủ ở mục "Thuật ngữ kỹ thuật" bên dưới).
 - Mỗi trang có frontmatter YAML. Trục thời gian là xương sống: luôn ghi `year`.
 - Mỗi nhận định trong trang concept/company phải dẫn về ít nhất một `[[source]]`.
 - Ý kiến riêng của một công ty (ví dụ lý do bỏ Postgres của Uber) ghi rõ "theo X", không trình bày như sự thật chung.
 - Số liệu (QPS, số node, số user) ghi kèm năm.
+
+## Thuật ngữ kỹ thuật: giữ tiếng Anh, không dịch
+
+**Nguyên tắc.** Văn xuôi là tiếng Việt, nhưng thuật ngữ kỹ thuật giữ nguyên dạng tiếng Anh chuẩn, viết chữ thường (trừ đầu câu). Kỹ sư Việt gọi "loose coupling", không gọi "liên kết lỏng"; gọi "queue", không gọi "hàng đợi". Không dịch, không phiên âm, không "Việt hoá" bằng cách ghép từ.
+
+**Vì sao.**
+1. Người đọc là kỹ sư, họ tìm và gõ bằng từ tiếng Anh (Google, tài liệu, Stack Overflow, log, code). Bản dịch làm họ không khớp được trang wiki với thứ họ đang tra.
+2. Bản dịch tự chế không thống nhất ("liên kết lỏng", "kết nối lỏng", "ghép nối lỏng" cùng chỉ một thứ) và làm người đọc phải đoán nghĩa.
+3. Bài gốc, code và công cụ đều dùng từ tiếng Anh; giữ nguyên thì đối chiếu với nguồn dễ hơn và ít sai nghĩa hơn.
+4. Dịch từng từ hay làm lệch nghĩa ("độ trễ" có khi là delay, có khi là latency; "hàng đợi" có khi là hàng người chờ).
+
+**Giữ tiếng Anh.** Mọi thuật ngữ trong `tools/glossary.yml` có `status: keep_english` (hơn 300 mục): các khái niệm kiến trúc và phân tán (queue, latency, throughput, bandwidth, cache, load balancer, loose coupling, tight coupling, sharding, replication, consistency model, idempotent, backpressure, rate limiting, circuit breaker, microservices, failover, retry, timeout, deadlock, race condition, consensus, leader election...), pattern vận hành (canary, rollback, feature flag, postmortem, on-call, runbook), bảo mật (least privilege, key rotation, prompt injection, sandbox), hạ tầng, ML/agent và frontend. Cùng quy tắc cho tên sản phẩm, giao thức, viết tắt (Kafka, gRPC, p99, SLO, CDC) và tên pattern (saga, outbox, two-phase commit). Khi gặp thuật ngữ chưa có trong glossary, mặc định giữ tiếng Anh và thêm vào glossary.
+
+**Chia động từ/ngữ pháp quanh từ tiếng Anh.** Thuật ngữ đứng như một danh từ hoặc động từ tiếng Việt, không biến dạng, không thêm "-s/-ing" thừa. Dùng từ chỉ loại, tính từ và giới từ tiếng Việt xung quanh: "latency cao", "giảm latency", "xếp vào queue", "một queue riêng", "retry 3 lần", "bị timeout", "cache bị miss", "shard theo user_id", "rate limit theo từng tenant", "failover sang replica". Thứ tự từ theo tiếng Việt (danh từ chính trước, bổ nghĩa sau): "queue ưu tiên" nhưng tên riêng tính năng giữ nguyên "merge queue", "job queue", "priority queue".
+
+**Ví dụ trước/sau.**
+
+| Sai (dịch) | Đúng (giữ tiếng Anh) |
+|---|---|
+| Hệ thống dùng liên kết lỏng giữa các service | Hệ thống dùng loose coupling giữa các service |
+| Liên kết chặt khiến mỗi lần đổi phải deploy cả hai | Tight coupling khiến mỗi lần đổi phải deploy cả hai |
+| Xếp tác vụ vào hàng đợi rồi xử lý nền | Xếp tác vụ vào queue rồi xử lý nền |
+| Hàng đợi dài làm tăng độ trễ | Queue dài làm tăng latency |
+| Độ trễ p99 giảm từ 800 ms xuống 120 ms | Latency p99 giảm từ 800 ms xuống 120 ms |
+| Băng thông giữa hai region bị nghẽn | Bandwidth giữa hai region bị nghẽn |
+| Thông lượng ghi tăng gấp ba | Throughput ghi tăng gấp ba |
+| Dùng bộ cân bằng tải ở tầng 7 | Dùng load balancer ở tầng 7 |
+| Kết quả được lưu trong bộ nhớ đệm | Kết quả được lưu trong cache |
+| Thử lại ba lần rồi bỏ | Retry ba lần rồi bỏ |
+| Thao tác luỹ đẳng nên thử lại an toàn | Thao tác idempotent nên retry an toàn |
+| Bộ ngắt mạch mở khi lỗi vượt ngưỡng | Circuit breaker mở khi lỗi vượt ngưỡng |
+| Giới hạn tốc độ theo từng khách hàng | Rate limiting theo từng khách hàng |
+| Chuyển đổi dự phòng sang replica mất 30 giây | Failover sang replica mất 30 giây |
+| Đồ thị phụ thuộc quá lớn để build nhanh | Dependency graph quá lớn để build nhanh |
+| Độ trễ thấp (low latency) là yêu cầu cứng | Low latency là yêu cầu cứng |
+| Đo độ trễ nhân bản giữa leader và follower | Đo replication lag giữa leader và follower |
+| Cụm Kafka có 20 broker, đổi cụm máy chủ | Cluster Kafka có 20 broker, đổi server cluster |
+| Sự cố 12/12 làm cả cụm sập | Incident 12/12 làm cả cluster sập |
+| Máy chủ web đọc từ cơ sở dữ liệu quan hệ | Web server đọc từ relational database |
+| Mất mạng 1.435 giây, độ trễ mạng tăng | Mất network 1.435 giây, network latency tăng |
+| Migration chờ khoá sau một query dài | Migration chờ lock sau một query dài |
+| Replication đồng bộ làm ghi chậm; đồng bộ metadata hai chiều | Synchronous replication làm ghi chậm; sync metadata hai chiều |
+
+Không để cả hai: viết "latency" thay thế hẳn bản dịch, đừng viết "độ trễ (latency)" hay "latency (độ trễ)".
+
+**Từ thông dụng giữ tiếng Anh, có ngữ cảnh (Vị chốt 28/10).** Bảy từ sau cũng phải giữ tiếng Anh dù là tiếng Việt thường ngày: **server** (không "máy chủ"), **database** (không "cơ sở dữ liệu"), **network** (không "mạng"), **cluster** (không "cụm"), **incident** (không "sự cố"), **lock** (không "khoá" khi nghĩa là lock/mutex) và **sync / synchronous** (không "đồng bộ"). Vì các từ này còn nghĩa khác, `check_terms.py` chỉ sửa khi ngữ cảnh rõ (xem `ok_before`, `ok_after`, `no_*` trong glossary) và để nguyên các trường hợp mơ hồ: "mạng sống", "mạng xã hội", "mạng lưới", "nhà mạng"; "cụm từ", "cụm danh từ"; "bất đồng bộ"/"không đồng bộ" (async, vẫn là review); "khoá" nghĩa key (khoá chính, khoá shard, khoá cache, khoá mã hoá/ký/công khai), "từ khoá", "khoá học", "mở khoá" thì **giữ tiếng Việt** (chỉ lock/mutex mới đổi). Khi viết mới: lock/mutex/lease → viết "lock"; còn "khoá" nghĩa key thì giữ như hiện tại (không đổi hàng loạt). Danh sách các trường hợp mơ hồ còn lại: `python3 tools/check_terms.py --review-report` (mục có "(mơ hồ)").
+
+**Từ thông dụng còn lại (`status: review`).** Một số từ vẫn vừa là thuật ngữ vừa là tiếng Việt thường ("bộ nhớ", "tệp", "nhất quán", "luồng", "giao dịch", "truy vấn", "giám sát", "cảnh báo", "nút", "vùng", "môi trường"...). Chúng nằm trong glossary với `status: review`: `check_terms.py` chỉ thống kê, không báo vi phạm, không tự sửa. Cho đến khi Vị chốt từng từ, **không tự đổi** các từ này và cũng không cố ý thêm vào các từ tương tự; viết theo văn cảnh quen thuộc của trang đang sửa. Mục `?x` trong `bad_vi` là cụm cần người đọc quyết định (ví dụ "hàng đợi" đôi khi là hàng người chờ thật, "độ trễ cố ý" là delay).
+
+**Công cụ.**
+- `tools/glossary.yml`: danh sách thuật ngữ (term, status, bad_vi, note). Thêm thuật ngữ mới ở đó.
+- `tools/check_terms.py`: quét `wiki/` (không bao giờ quét `raw/`; bỏ qua code, inline code, URL, đích link). Dùng `--files`, `--json`, `--summary`, `--strict`, `--review-report`, `--fix [--dry-run]`.
+- `tools/check_sync.py` chạy `check_terms` ở cuối và in cảnh báo (chưa làm check_sync thất bại). Khi backlog về 0, đặt `TERMS_STRICT = True` trong `tools/check_sync.py` (hoặc chạy với `--strict-terms`) để thành lỗi.
+- **Trước mỗi commit:** `python3 tools/check_terms.py --files <các file đã sửa>` phải ra 0 vi phạm. Tự sửa được thì chạy `--fix --files ...` rồi đọc lại diff (đặc biệt chỗ "hàng đợi", "độ trễ", "cân bằng tải": kiểm tra nghĩa và ngữ pháp, không thay máy móc).
+- Khi viết tóm tắt/concept mới: viết thẳng bằng thuật ngữ tiếng Anh, đừng dịch rồi sửa.
 
 ## Template
 
@@ -78,6 +133,7 @@ Tổng hợp riêng của wiki, không dịch hay tóm một bài; mọi chi ti�
 3. Cập nhật `companies/<co>.md` (thêm dòng vào `ADD`/`STORY` trong `tools/build_companies.py` rồi chạy nó): chèn dòng timeline đúng thứ tự năm, sửa đoạn "Mạch tiến hoá" nếu nguồn mới đổi câu chuyện.
 4. Với mỗi concept liên quan: chèn vào "Diễn tiến theo thời gian" đúng vị trí năm (sắp theo **năm bắt đầu** của mốc, ví dụ `2008→2016` xếp theo 2008); tạo concept mới nếu ≥2 nguồn cùng nói về một pattern chưa có trang.
 5. Cập nhật `index.md`; append 1 dòng vào `log.md`: `- YYYY-MM-DD ingest <slug> — <đã sửa những trang nào>`.
+6. Trước khi commit: `python3 tools/check_terms.py --files <các file đã sửa>` phải 0 vi phạm (thuật ngữ giữ tiếng Anh, xem mục "Thuật ngữ kỹ thuật").
 
 ### Query
 1. Đọc `index.md` → mở concept/company liên quan → mở source khi cần chi tiết.
@@ -86,6 +142,7 @@ Tổng hợp riêng của wiki, không dịch hay tóm một bài; mọi chi ti�
 
 ### Lint
 - Wikilink hỏng, trang mồ côi (không ai link tới).
+- Thuật ngữ bị dịch sang tiếng Việt: `python3 tools/check_terms.py` (chạy cả trong `check_sync.py`).
 - Source chưa gắn concept; concept chỉ còn 1 nguồn.
 - Mâu thuẫn giữa các nguồn → ghi vào "Câu hỏi mở", không tự chọn bên.
 - Source có `fulltext: false` → ưu tiên crawl toàn văn rồi ingest lại (thử `--only <slug> --force`; site chặn bot thì đọc qua trình duyệt, ghi `read_via: browser`).

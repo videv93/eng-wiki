@@ -40,6 +40,7 @@ python3 tools/check_sync.py --fix-mapping   # đồng bộ source↔concept, raw
 | `insert_concept_entries.py` | Chèn mốc vào timeline concept đúng thứ tự năm, kèm thêm vào `sources:` | Input JSON `[[concept, năm_bắt_đầu, "- **YYYY · Cty:** … [[src]]", [srcs]], ...]`. **Dấu `"` trong chuỗi phải escape `\"`.** Năm ghi trong nhãn `**YYYY · …**` phải khớp năm sắp xếp; đừng tự bịa năm bắt đầu kiểu `~2012→` khi bài không nêu. |
 | `tag_concept.py` | Gắn một concept (thường là concept mới) vào nhiều source (frontmatter + mục Liên quan) | `python3 tools/tag_concept.py <concept> [src ...]`; không truyền src thì lấy từ `sources:` của concept. |
 | `check_sync.py` | Sau mỗi đợt | In MISMATCH, NO RAW, source thiếu trong company. |
+| `check_terms.py` (+ `glossary.yml`) | Trước mỗi commit; cũng chạy trong `check_sync.py` (cảnh báo) | Thuật ngữ kỹ thuật bị dịch sang tiếng Việt; `--fix` sửa phần chắc chắn. Quy tắc ở mục "Thuật ngữ kỹ thuật" của CLAUDE.md. |
 | `build_companies.py` | **Nguồn sự thật cho trang company.** Không sửa tay `wiki/companies/*.md`. | Xem cấu trúc ngay bên dưới. |
 | `build_index.py` | Sinh `wiki/index.md` + lint | |
 | `filter_candidates.py` | Lọc ứng viên mới từ "Roadmap đọc" | `.venv/bin/python`; in công ty, năm, giai đoạn, tiêu đề, link; đã bỏ bài có trong mapping và source. |
@@ -180,5 +181,5 @@ python3 tools/check_sync.py --fix-mapping   # đồng bộ source↔concept, raw
 3. Viết `wiki/sources/<slug>.md` theo template; số liệu kèm năm; ý kiến riêng ghi "theo X"; dòng `>` đầu trang cho series hoặc nguồn đặc biệt.
 4. Chèn mốc vào concept bằng `insert_concept_entries.py`; tạo concept mới nếu đủ nguồn (rồi `tag_concept.py`); cập nhật Quy tắc và Câu hỏi mở nếu nguồn mới trả lời được.
 5. Thêm block công ty/mốc vào `build_companies.py` (trước vòng `for slug, ...`), chạy nó.
-6. `build_index.py` → `check_sync.py --fix-mapping` → cập nhật `wiki/overview.md` (số nguồn/công ty, mẫu mới, thứ tự đọc) → append `wiki/log.md` → cập nhật mục 1 và 4 của file này.
+6. `check_terms.py --files <file đã sửa>` (0 vi phạm; quy tắc thuật ngữ trong CLAUDE.md) → `build_index.py` → `check_sync.py --fix-mapping` → cập nhật `wiki/overview.md` (số nguồn/công ty, mẫu mới, thứ tự đọc) → append `wiki/log.md` → cập nhật mục 1 và 4 của file này.
 
