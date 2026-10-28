@@ -34,20 +34,20 @@ Sự kiện của từng công ty đã nằm trong các mốc và quy tắc 12�
 
 | Nguồn đồng bộ | Dấu hiệu nhận ra | Cách phá đồng bộ đã được dùng | Mở đọc |
 |---|---|---|---|
-| **Đồng hồ và lịch** | Lỗi gom theo **giây trong phút**, đỉnh ở mốc tròn | Jitter phía client; lịch ngẫu nhiên **tất định** (băm từ định danh); giới hạn tốc độ tính từ tổng khối việc. Cloudflare 2026 là bài toán giả định tiêu biểu: nếu đổi chu kỳ quét 15 → 7 ngày thì 53% account sẽ đến hạn cùng lúc | [[gitlab-2019-tyranny-of-the-clock]], [[shopify-2022-airflow]], [[cloudflare-2026-scaling-security-scans]] |
+| **Đồng hồ và lịch** | Lỗi gom theo **giây trong phút**, đỉnh ở mốc tròn | Jitter phía client; lịch ngẫu nhiên **tất định** (băm từ định danh); giới hạn tốc độ tính từ tổng khối việc | [[gitlab-2019-tyranny-of-the-clock]], [[shopify-2022-airflow]], [[cloudflare-2026-scaling-security-scans]] |
 | **Deploy và khởi động** | Tải DB/control plane tăng theo **lịch deploy**, không theo traffic | Đưa đường nạp ra khỏi DB nguồn (object storage + GET có điều kiện); tách lớp giữ kết nối khỏi lớp hay deploy; dàn đều việc thêm node | [[canva-2026-session-revocations]], [[postman-2020-trieu-ket-noi-dong-thoi]], [[openai-2021-kubernetes-7500-node]] |
 | **Phục hồi sau sự cố** | Sự cố có **đợt hai** ngay sau khi "sửa" | Chặn hoặc rate limit đầu vào trước khi restart; mở lại từng phần; kiểm cache hit trước bước tiếp | [[cloudflare-2025-outage-dashboard-api]], [[discord-2026-voice-outage]], [[discord-2023-su-co-xac-thuc]] |
 | **Retry** | Traffic vào service lỗi **tăng** khi lỗi tăng | Chỉ retry ở nơi lỗi phát sinh; budget theo đích; đánh dấu request là retry | [[uber-2026-chong-retry-storm]], [[linkedin-2018-feed-chiu-tai-dinh]], [[slack-2022-su-co-2-22-22]] |
 | **Hành vi đồng loạt do sản phẩm** | Đỉnh trùng với **một hành động của chính mình**: gửi push, ra bản client, release asset | Gắn lý do request (header như `push-notification`, `app-open`); cắt tải có điều kiện; timeout khi chờ tài nguyên chung | [[monzo-2023-giam-tai-khi-spike]], [[canva-2024-su-co-api-gateway]], [[cloudflare-2025-outage-dashboard-api]] |
 
-Ba trong năm nguồn (deploy, phục hồi, sản phẩm) là **việc do chính đội vận hành kích hoạt**, nên về lý thuyết có thể biết trước. Postman ghi rằng đợt dâng sau deploy "có thể đoán trước" mà vẫn mất 6–8 giờ mới hồi ([[postman-2020-trieu-ket-noi-dong-thoi]]). Trường hợp đối chiếu: Etsy 2017 là tải dồn vào **một key phổ biến** chứ không do hệ tự tạo, nhưng cùng một hình dạng "mọi thứ đổ vào một chỗ" ([[etsy-2017-consistent-hashing-cache-smearing]]).
+Ba trong năm nguồn (deploy, phục hồi, sản phẩm) là **việc do chính đội vận hành kích hoạt**, nên về lý thuyết có thể biết trước. Postman ghi rằng đợt dâng sau deploy "có thể đoán trước" mà vẫn mất 6–8 giờ mới hồi ([[postman-2020-trieu-ket-noi-dong-thoi]]). Về lịch, Cloudflare 2026 cho một phép tính giả định đáng nhớ: nếu đổi chu kỳ quét 15 → 7 ngày thì 53% account sẽ đến hạn cùng lúc, nên scheduler phải rải tải chủ động ([[cloudflare-2026-scaling-security-scans]]). Trường hợp đối chiếu: Etsy 2017 là tải dồn vào **một key phổ biến** chứ không do hệ tự tạo, nhưng cùng một hình dạng "mọi thứ đổ vào một chỗ" ([[etsy-2017-consistent-hashing-cache-smearing]]).
 
 ## 3. Bộ khuếch đại: bốn phép tính nên làm trước khi có sự cố
 
 Phần lớn bộ khuếch đại đo được bằng phép nhân đơn giản. Bốn phép dưới đây lấy từ các nguồn; ví dụ số của wiki ghi rõ là minh hoạ.
 
 **a. Retry theo độ sâu.** Theo phân tích của Uber, nếu mỗi hop retry một lần thì tầng ở độ sâu *d* nhận tới 2^d lần request gốc; retry budget 10% hạ cơ số xuống 1,1 nhưng vẫn là luỹ thừa ([[uber-2026-chong-retry-storm]]).
-*Minh hoạ của wiki (theo cùng quy ước độ sâu của Uber, service gọi đầu tiên ở độ sâu 0):* chuỗi 5 service A → B → C → D → E, bốn hop gọi lên đều thử tối đa 3 lần (1 lần đầu + 2 retry); khi E lỗi hoàn toàn, E ở độ sâu 4 và nhận tới 3^4 = 81 lần lượng request gốc. Chuỗi 4 service thì E ở độ sâu 3: 3^3 = 27. Mỗi tầng đều chỉ cấu hình một mặc định hợp lý, tổng thể mới thành khuếch đại.
+*Minh hoạ của wiki (theo cùng quy ước độ sâu của Uber, service gọi đầu tiên ở độ sâu 0):* chuỗi 5 service A → B → C → D → E, bốn hop gọi lên đều thử tối đa 3 lần (1 lần đầu + 2 retry); khi E lỗi hoàn toàn, E ở độ sâu 4 và nhận tới 3^4 = 81 lần lượng request gốc. Bỏ một service (A → B → C → D) thì service cuối là D, ở độ sâu 3: 3^3 = 27. Mỗi tầng đều chỉ cấu hình một mặc định hợp lý, tổng thể mới thành khuếch đại.
 Câu hỏi tự kiểm: *đường gọi sâu nhất của bạn có mấy hop, và bao nhiêu hop trong đó tự retry?*
 
 **b. Hàng đợi hữu ích = capacity × timeout của client.** LinkedIn 2018 tính lại: máy chịu khoảng 1.200 QPS, client timeout 400 ms, nên chỉ khoảng 480 request đệm còn có ích; hàng đợi Jetty đặt 5.000, phần dư là RAM, GC và việc làm cho client đã bỏ đi ([[linkedin-2018-feed-chiu-tai-dinh]]). Hàng đợi quá dài không bảo vệ hệ, nó **trì hoãn** lúc từ chối và biến quá tải thành GC liên tục.
@@ -128,12 +128,13 @@ Tổng hợp của wiki từ 17 nguồn; đây là **giả thuyết cần kiểm
 
 | Triệu chứng quan sát | Nghi trước | Đo tiếp | Dạng tương tự |
 |---|---|---|---|
+| **Bước 0:** traffic người dùng có thật sự tăng không? | Nếu không: tải do chính hệ thống tạo ra (bảng này); nếu có: xem lại mục 7 và hướng dung lượng | Request theo loại: người dùng mới, retry, việc nội bộ (deploy, job, restart) | [[cloudflare-2025-outage-dashboard-api]] |
 | Lỗi hoặc tải dồn trong vài giây đầu mỗi phút, mỗi giờ, hoặc đúng mốc tròn | Lịch/cron đồng bộ | Biểu đồ lỗi theo **giây trong phút**; danh sách job cùng biểu thức lịch | [[gitlab-2019-tyranny-of-the-clock]], [[shopify-2022-airflow]] |
 | DB hoặc control plane nóng lên đúng lúc deploy hay thêm node, traffic người dùng phẳng | Tải khởi động | Tải DB theo thời điểm rollout; số instance × dữ liệu nạp mỗi instance | [[canva-2026-session-revocations]], [[openai-2021-kubernetes-7500-node]] |
 | Sau restart hoặc bản vá, sự cố quay lại mạnh hơn | Phục hồi đồng bộ | Số client xác thực lại, số kết nối mở lại trong phút đầu; cache hit rate của node vừa lên | [[cloudflare-2025-outage-dashboard-api]], [[discord-2023-su-co-xac-thuc]], [[discord-2026-voice-outage]] |
 | Request vào service lỗi tăng gấp bội khi chính nó lỗi | Retry xếp tầng | Tỷ lệ request có cờ retry theo độ sâu đường gọi; số hop tự retry | [[uber-2026-chong-retry-storm]], [[cloudflare-2025-outage-dashboard-api]] |
 | Đã có retry budget hoặc jitter mà một nhóm máy vẫn nhận gần gấp đôi tải | Cơ chế bảo vệ quá rộng (toàn cục) hoặc chỉ phá đồng bộ | Budget theo host so với tổng; tổng lượng retry sau jitter | [[linkedin-2018-feed-chiu-tai-dinh]], [[slack-2022-su-co-2-22-22]] |
-| Latency tăng, CPU còn thấp, hàng đợi dài, GC chạy liên tục | Hàng đợi vượt capacity × timeout | Độ dài queue so với capacity × timeout; tỷ lệ request đã quá hạn client khi được xử lý | [[linkedin-2018-feed-chiu-tai-dinh]] |
+| Heap (OldGen) đầy, GC chạy liên tục, throughput giảm dù traffic không tăng | Hàng đợi vượt capacity × timeout | Độ dài queue so với capacity × timeout; tỷ lệ request đã quá hạn client khi được xử lý | [[linkedin-2018-feed-chiu-tai-dinh]] |
 | Thêm máy mà máy mới chết ngay sau khi healthy | Cầu còn dồn, đám đông chưa giải tán | Tốc độ request vào so với số task healthy; có gì đang giữ request chờ rồi thả đồng loạt | [[canva-2024-su-co-api-gateway]] |
 | Query đọc nhân lên theo số shard khi cache trống; timeout kéo dài vì cache không nạp lại | Scatter query sau cache | Danh sách query chỉ chạy nổi nhờ cache; số shard mỗi lần miss | [[slack-2022-su-co-2-22-22]] |
 | Sau khi "dọn" hoặc tối ưu, service phía sau thấy cụm đỉnh đều đặn | Bỏ việc từng làm phẳng tải | Phân bố thời điểm request trước và sau thay đổi | [[medium-2020-email-digest]] |
@@ -144,14 +145,14 @@ Tổng hợp của wiki từ 17 nguồn; đây là **giả thuyết cần kiểm
 
 *Toàn bộ số trong ví dụ là giả định của wiki để minh hoạ cách tính, không phải số của công ty nào.* Công thức lấy từ các nguồn đã nêu ở mục 3.
 
-**Một hệ giả định.** 200 pod gateway; mỗi pod nạp 1.000.000 bản ghi lúc khởi động (cùng bậc độ lớn với Canva 2026); deploy 4 lần mỗi ngày theo lô 10% số pod; đường gọi sâu nhất có 5 service, mỗi hop thử tối đa 3 lần; mỗi máy chịu 500 QPS với timeout client 200 ms; đọc thông tin nhóm qua cache với 16 shard.
+**Một hệ giả định.** 200 pod gateway; mỗi pod nạp 1.000.000 bản ghi lúc khởi động (cùng bậc độ lớn với Canva 2026); deploy 4 lần mỗi ngày theo lô 10% số pod; đường gọi sâu nhất có 5 service, mỗi hop thử tối đa 3 lần; mỗi máy chịu 500 QPS với timeout client 200 ms; đọc thông tin nhóm 10.000 lượt/s qua cache với 16 shard; các pod trong một lô khởi động trong khoảng 60 giây.
 
 | Bước | Phép tính | Kết quả | Đọc kết quả |
 |---|---|---|---|
-| 1. Tải khởi động mỗi lô | 20 pod × 1.000.000 bản ghi (mục 3c) | 20 triệu bản ghi cùng lúc | Dồn vào DB theo lịch deploy; mỗi ngày 4 lần × 200 pod = 800 triệu bản ghi đọc. Nếu pod gấp đôi: gấp đôi cả hai con số |
-| 2. Khuếch đại retry ở service cuối | 3^4 (mục 3a) | 81× lượng request gốc | Chỉ cho hop sát chủ lỗi retry: 3×; budget 10% ở bốn hop: 1,1^4 ≈ 1,46× |
+| 1. Tải khởi động mỗi lô | 20 pod × 1.000.000 bản ghi (mục 3c) | 20 triệu bản ghi trong một lô; chia cho cửa sổ 60 giây là khoảng 333 nghìn bản ghi/s | Dồn vào DB theo lịch deploy; mỗi ngày 4 lần × 200 pod = 800 triệu bản ghi đọc. Nếu pod gấp đôi: gấp đôi cả hai con số |
+| 2. Khuếch đại retry ở service cuối | 3^4 (mục 3a) | tối đa 81× lượng request gốc (cận trên: khi mọi hop dùng hết số lần thử) | Chỉ cho hop sát chủ lỗi retry: 3×; budget 10% ở bốn hop: 1,1^4 ≈ 1,46× |
 | 3. Hàng đợi hữu ích | 500 QPS × 0,2 s (mục 3b) | khoảng 100 request | Queue đặt 5.000 nghĩa là 98% hàng đợi toàn việc vô ích khi đầy |
-| 4. Scatter sau cache | 10.000 lượt đọc/s × tỷ lệ miss × 16 shard (mục 3d) | miss 1%: 1.600 query/s; cache vừa mất, miss 50%: 80.000 query/s | Cận dưới, chưa tính timeout và retry làm miss tăng thêm |
+| 4. Scatter sau cache | 10.000 lượt đọc/s × tỷ lệ miss × 16 shard (mục 3d) | miss 1%: 1.600 query/s (không scatter chỉ 100 query/s, hệ số 16); cache vừa mất, miss 50%: 80.000 query/s (không scatter: 5.000) | Cận dưới, chưa tính timeout và retry làm miss tăng thêm |
 
 Cách đọc: bước 1 và 4 cho thấy tải dựa vào **số instance** và **tỷ lệ cache**, hai thứ ít ai đưa vào capacity plan; bước 2 và 3 cho thấy mặc định hợp lý ở từng tầng có thể cộng thành thảm hoạ.
 
@@ -168,7 +169,7 @@ Cách đọc: bước 1 và 4 cho thấy tải dựa vào **số instance** và 
 | 7 | Có nút giảm cầu hẹp (throttle theo loại request, vùng, phiên) đã thử trước khi cần? | Nút tồn tại, đã diễn tập | [[slack-2022-su-co-2-22-22]], [[canva-2024-su-co-api-gateway]] |
 | 8 | Request retry và lý do request có được đánh dấu để tách khỏi request mới? | Header hoặc nhãn trong log | [[cloudflare-2025-outage-dashboard-api]], [[monzo-2023-giam-tai-khi-spike]] |
 
-Cách chấm gợi ý (của wiki): tổng 0–8 là còn nhiều điểm mù, 9–12 là biết rủi ro nhưng chưa có giới hạn, 13–16 là đã đo. Điểm thấp nhất nên sửa trước là những dòng có thể chấm 0 và nằm ở đường request nhiều người dùng nhất.
+Cách đọc gợi ý (của wiki, chỉ là hướng dẫn thô): đếm số câu chấm 0 và số câu chấm 2, đừng cộng tổng. Còn câu chấm 0 thì sửa trước, bắt đầu từ câu nằm trên đường request nhiều người dùng nhất. Hết câu 0 nhưng còn câu chấm 1 thì việc tiếp theo là chuyển từ "biết" sang "đã đo và có giới hạn". Chỉ khi cả 8 câu đều 2 mới coi là đã tự kiểm xong, và nên làm lại khi số instance, topology hay chu kỳ deploy đổi.
 
 ## 10. Lộ trình đọc
 
