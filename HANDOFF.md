@@ -70,6 +70,8 @@ python3 tools/check_sync.py --fix-mapping   # đồng bộ source↔concept, raw
 - *(Quy tắc cũ, trước đợt 30)* **Bài lệch chủ đề** (AI/ML, security, client/mobile, sản phẩm/tổ chức) thì bỏ qua, ghi vào `skipped`. Link trong sheet không phải bài blog (sách, video talk, trang mục lục) cũng ghi vào `skipped`. Bài có phần security nhưng lõi là migration/vận hành (LINE E2EE Kafka 2026) thì giữ, chỉ tóm tắt ngắn phần mật mã. Bài có cả phần AI lẫn phần hạ tầng (Meta 2025, Cloudflare 500 Tbps) thì giữ và chỉ tóm tắt ngắn phần AI. Chủ đề của wiki: *hệ thống tiến hoá từ đơn giản đến phức tạp*.
 - **Tạo concept mới** khi có ≥2 nguồn rõ ràng cho một pattern chưa có trang. Cách làm đã dùng: viết trang concept (các mục Bài toán · Diễn tiến · Lựa chọn và đánh đổi · Quy tắc · Câu hỏi mở) → `tag_concept.py` → thêm "Liên hệ" từ concept gần nó → thêm vào overview (mục giai đoạn + thứ tự đọc).
 
+- **Deep-dive trả phí** (từ 2026-10-28, mỗi thứ Tư): nằm ở `wiki/deep-dives/<slug>.md`, frontmatter `type: deep-dive`, `is_premium: true`, `written`, `concepts`, `sources`; là tổng hợp riêng của wiki (bài học xuyên sự cố, concept, lộ trình đọc), không dịch hay tóm một bài; mọi chi tiết dẫn `[[source]]`, cuối trang có bảng ghi công kèm link bài gốc. `build_index.py` liệt kê chúng ở mục Deep-dives; thêm ít nhất một link vào từ overview hoặc concept để không mồ côi. Đã có: `tai-do-chinh-he-thong-tao-ra`.
+
 ## 4. Việc tiếp theo (ưu tiên giảm dần)
 
 
