@@ -63,13 +63,13 @@ class FalsePositives(unittest.TestCase):
         self.assertEqual(["độ trễ"], [h[0] for h in hits(fm)])
 
     def test_review_terms_not_violations(self):
-        for s in ["máy chủ web", "cơ sở dữ liệu", "bộ nhớ", "tệp cấu hình", "tính nhất quán"]:
+        for s in ["bộ nhớ", "tệp cấu hình", "tính nhất quán", "thư mục gốc", "đĩa cứng"]:
             self.assertEqual([], hits(f"Dùng {s} này."), s)
-        self.assertTrue(hits("Dùng máy chủ web.", review=True))
+        self.assertTrue(hits("Dùng bộ nhớ này.", review=True))
 
     def test_not_inside_other_words(self):
         self.assertEqual([], hits("Công ty Hàng đợi Xanh?"[:0] + "cache trung gian giữa hai tầng"))  # không dấu ≠ 'cache trúng'
-        self.assertEqual([], hits("Lãnh đạo ký sau sự cố."))
+        self.assertEqual([], hits("Lãnh đạo ký sau cuộc họp."))
         self.assertEqual([], hits("không tin cậy được nguồn này"))
 
     def test_flag_only_not_autofixed(self):
@@ -86,6 +86,69 @@ class FalsePositives(unittest.TestCase):
     def test_ambiguous_phrases_are_review_only(self):
         for s in ["Tác nhân gây lỗi chết.", "SDK nguyên khối", "độ trễ cố ý 75 giây"[:0] + "giao ít nhất một lần"]:
             self.assertEqual([], hits(s), s)
+
+
+class SevenCommonWords(unittest.TestCase):
+    """Vị quyết định 28/10: server/database/incident/cluster/network/sync/lock giữ tiếng Anh, có ngữ cảnh cho từ nhiều nghĩa."""
+
+    def test_unambiguous(self):
+        self.assertEqual("Chạy trên server vật lý.", fixed("Chạy trên máy chủ vật lý."))
+        self.assertEqual("Một web server và một database server.", fixed("Một máy chủ web và một máy chủ cơ sở dữ liệu."))
+        self.assertEqual("Dùng relational database.", fixed("Dùng cơ sở dữ liệu quan hệ."))
+        self.assertEqual("Postmortem sau incident lớn.", fixed("Postmortem sau sự cố lớn."))
+        self.assertEqual("Incident 18/9: retry storm.", fixed("Sự cố 18/9: retry storm."))
+        self.assertEqual("network incident ngắn", fixed("sự cố mạng ngắn"))
+        self.assertEqual("Hai cluster Kafka và server cluster.", fixed("Hai cụm Kafka và cụm máy chủ."))
+
+    def test_cluster_false_positives(self):
+        for s in ["chèn cụm từ phân biệt vào query", "một cụm danh từ", "shard trọn cụm bảng liên quan"]:
+            self.assertEqual([], hits(s), s)
+            self.assertTrue(hits(s, review=True), s)  # nhưng hiện trong review-report (mơ hồ)
+        self.assertEqual("cluster từ 3 tới 72 node", fixed("cụm từ 3 tới 72 node"))
+        self.assertEqual("cluster từ xa", fixed("cụm từ xa"))
+        self.assertEqual("bài toán clustering", fixed("bài toán phân cụm"))
+
+    def test_network(self):
+        self.assertEqual("Mất network 1.435 giây; network latency cao.", fixed("Mất mạng 1.435 giây; độ trễ mạng cao."))
+        self.assertEqual("network call qua private network", fixed("gọi mạng qua mạng riêng"))
+        self.assertEqual("Dùng neural network và card network.", fixed("Dùng mạng nơ-ron và mạng thẻ."))
+        self.assertEqual("lỗi network khi ghi", fixed("lỗi mạng khi ghi"))
+
+    def test_network_false_positives(self):
+        for s in ["Hậu quả là mất mạng sống của nhiều người", "đăng nhập bằng mạng xã hội", "mạng lưới của member", "ba nhà mạng Tier 1", "tính mạng con người"]:
+            self.assertEqual([], hits(s), s)
+        self.assertTrue(hits("đăng nhập bằng mạng xã hội", review=True))
+
+    def test_sync(self):
+        self.assertEqual("Sync metadata giữa hai region.", fixed("Đồng bộ metadata giữa hai region."))
+        self.assertEqual("Dùng synchronous replication và synchronous write.", fixed("Dùng replication đồng bộ và ghi đồng bộ."))
+        self.assertEqual("sync dữ liệu", fixed("đồng bộ hoá dữ liệu"))
+
+    def test_acronym_is_not_sentence_start(self):
+        self.assertEqual("dùng synchronous API ở đây", fixed("dùng API đồng bộ ở đây"))
+        self.assertEqual("Synchronous replication ở đây", fixed("Replication đồng bộ ở đây"))
+
+    def test_sync_false_positives(self):
+        for s in ["gọi bất đồng bộ qua queue", "hàm không đồng bộ", "jitter phá đồng bộ giữa các client", "đồng hồ đồng bộ lỏng"]:
+            self.assertEqual([], hits(s), s)
+
+    def test_lock_true(self):
+        self.assertEqual("migration chờ lock sau query dài", fixed("migration chờ khoá sau query dài"))
+        self.assertEqual("lấy infrastructure lock", fixed("lấy khoá hạ tầng"))
+        self.assertEqual("Giữ row lock và exclusive lock.", fixed("Giữ khoá dòng và khoá độc quyền."))
+        self.assertEqual("DDL giữ lock suốt transaction", fixed("DDL giữ khoá suốt transaction"))  # "giữ" chỉ là lock khi cùng dòng có tín hiệu lock (DDL, transaction...)
+        self.assertEqual("tranh chấp lock trong BEAM", fixed("tranh chấp khoá trong BEAM"))
+        self.assertEqual("lock `ACCESS EXCLUSIVE` trên bảng", fixed("khoá `ACCESS EXCLUSIVE` trên bảng"))
+
+    def test_lock_false_positives_keys_and_course(self):
+        for s in ["Chọn khoá shard theo workspace", "khoá chính của bảng", "khoá cache của build", "khoá công khai của thiết bị", "HSM giữ khoá người dùng",
+                  "Đăng ký khoá học SRE", "tìm theo từ khoá", "đổi khoá ký định kỳ", "mở khoá tài khoản"]:
+            self.assertEqual([], hits(s), s)
+        self.assertTrue(hits("khoá chính của bảng", review=True))
+
+    def test_distributed_lock_and_key_rotation_still_phrases(self):
+        self.assertEqual("distributed lock", fixed("khoá phân tán"))
+        self.assertEqual("key rotation", fixed("xoay khoá"))
 
 
 if __name__ == "__main__":

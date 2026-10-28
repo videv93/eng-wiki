@@ -19,6 +19,8 @@ import re, sys, json, pathlib, unicodedata, argparse, collections
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 GLOSSARY = pathlib.Path(__file__).resolve().parent / "glossary.yml"
+# Các khoá có giá trị là danh sách. bad_vi: bản dịch cần flag. ok_/no_/weak_/..: ngữ cảnh cho mục có từ thông dụng (xem Rule.ctx).
+FLOW_KEYS = {"bad_vi", "ok_before", "ok_after", "weak_before", "weak_after", "ok_line", "no_before", "no_after", "no_line"}
 SKIP_FM_KEYS = {"url", "concepts", "sources", "type", "slug", "fulltext", "read_via", "assessed_by", "roadmap", "company", "year", "stage", "difficulty"}
 
 
@@ -48,7 +50,7 @@ def load_glossary(path=GLOSSARY):
             line = "  " + line[2:]
         k, _, v = line.strip().partition(":")
         v = v.strip()
-        cur[k] = _flow(v) if k == "bad_vi" else _unq(v)
+        cur[k] = _flow(v) if k in FLOW_KEYS else _unq(v)
     for e in entries:
         assert e.get("term") and e.get("status") in ("keep_english", "review"), e
     return entries
@@ -79,18 +81,58 @@ def fold(s):
 
 
 class Rule:
-    __slots__ = ("term", "status", "bad", "fix", "pe", "pa", "note")
+    __slots__ = ("term", "status", "bad", "fix", "pe", "pa", "note", "ctx", "amb", "bare")
 
-    def __init__(self, term, status, bad, fix, note):
+    def __init__(self, term, status, bad, fix, note, ctx=None, bare=True):
         self.term, self.status, self.bad, self.fix, self.note = term, status, bad, fix, note
         # pe: khớp đúng dấu (sau norm); pa: khớp không dấu, chỉ chấp nhận nếu văn bản gốc cũng không có dấu
         self.pe = re.compile(r"\s+".join(re.escape(w) for w in norm(bad).split()) + r"(?!\w)")
         self.pa = re.compile(r"\s+".join(re.escape(w) for w in fold(bad).split()) + r"(?![a-z0-9_])")
+        self.ctx, self.bare = ctx, bare
+        # Mục có ngữ cảnh: khi ngữ cảnh không xác nhận thì coi là "mơ hồ" (review, không báo, không sửa), xem Ctx.
+        self.amb = Rule(term, "review", bad + " (mơ hồ)", None, "Ngữ cảnh mơ hồ, không tự sửa. " + note) if ctx else None
+
+
+class Ctx:
+    """Ngữ cảnh cho từ thông dụng (khoá, mạng, cụm, đồng bộ...). Mỗi trường là danh sách mẫu regex (đã chuẩn hoá dấu, chữ thường).
+
+    Một lần khớp được SỬA khi: không dính no_before (ngay trước từ) / no_after (ngay sau từ)
+    và có ok_before/ok_after (ngữ cảnh mạnh), hoặc có weak_before/weak_after cùng ok_line và không có no_line trong vùng ±160 ký tự quanh từ; nếu không khai báo ok_*/weak_* nào thì mặc định là sửa.
+    Ngược lại là "mơ hồ": không sửa, chỉ hiện trong --review-report."""
+
+    def __init__(self, e):
+        def rx(key, fmt):
+            xs = e.get(key) or []
+            return re.compile(fmt % "|".join(norm(x) for x in xs)) if xs else None
+        before, after, line = r"(?<!\w)(?:%s)$", r"(?:%s)(?!\w)", r"(?<!\w)(?:%s)(?!\w)"
+        self.ok_before, self.weak_before, self.no_before = rx("ok_before", before), rx("weak_before", before), rx("no_before", before)
+        self.ok_after, self.weak_after, self.no_after = rx("ok_after", after), rx("weak_after", after), rx("no_after", after)
+        self.ok_line, self.no_line = rx("ok_line", line), rx("no_line", line)
+        self.positive = any((self.ok_before, self.ok_after, self.weak_before, self.weak_after))
+
+    def accept(self, nt, s, e, bare=True):
+        bf = nt[max(0, s - 50):s].rstrip(" \t*_\"'(")
+        af = nt[e:e + 50].lstrip(" \t*_\"'")
+        af = re.sub(r"^\x00+", "code ", af)  # inline code ngay sau từ, khớp bằng mẫu "code"
+        win = nt[max(0, s - 160):e + 160]  # "ok_line/no_line" chỉ xét vùng quanh từ, không xét cả đoạn dài
+        hb = lambda r: bool(r and r.search(bf))
+        ha = lambda r: bool(r and r.match(af))
+        if hb(self.no_before) or ha(self.no_after):
+            return False
+        if not self.positive or not bare:
+            return True  # ok_*/weak_* chỉ bắt buộc với dạng trần; cụm đầy đủ chỉ bị chặn bởi no_before/no_after
+        if hb(self.ok_before) or ha(self.ok_after):
+            return True  # ngữ cảnh mạnh: không bị no_line chặn
+        if (hb(self.weak_before) or ha(self.weak_after)) and self.ok_line and self.ok_line.search(win):
+            return not (self.no_line and self.no_line.search(win))  # ngữ cảnh yếu: cần tín hiệu trong vùng quanh từ, và không có tín hiệu ngược
+        return False
 
 
 def build_rules(entries):
     rules, seen = [], set()
     for e in entries:
+        # Dạng trần = cụm ngắn nhất của mục (ví dụ "khoá"): cần ok_*/weak_*. Cụm đầy đủ như "khoá độc quyền" chỉ bị chặn bởi no_*.
+        shortest = min((len(norm(i.lstrip("?").split("->")[0]).split()) for i in e["bad_vi"]), default=0)
         for item in e["bad_vi"]:
             fix = e["term"]
             if item.startswith("?"):
@@ -103,7 +145,9 @@ def build_rules(entries):
             if key in seen:  # khoá/khóa... cùng một cụm sau chuẩn hoá dấu thanh
                 continue
             seen.add(key)
-            rules.append(Rule(e["term"], e["status"], bad, fix if e["status"] == "keep_english" else None, e["note"]))
+            has_ctx = any(e.get(k) for k in FLOW_KEYS - {"bad_vi"})
+            rules.append(Rule(e["term"], e["status"], bad, fix if e["status"] == "keep_english" else None, e["note"],
+                              Ctx(e) if has_ctx and e["status"] == "keep_english" and fix else None, len(norm(bad).split()) == shortest))
     return rules
 
 
@@ -198,6 +242,9 @@ def find_matches(line, masked, rules, include_review=False):
             if x and (best is None or x.end() - x.start() > best[1] - best[0]):
                 best = (x.start(), x.end(), r)
         if best:
+            r = best[2]
+            if r.ctx and not r.ctx.accept(nt, best[0], best[1], r.bare):
+                best = (best[0], best[1], r.amb)
             cands.append(best)
     chosen, end = [], -1
     for s, e, r in cands:
@@ -208,6 +255,9 @@ def find_matches(line, masked, rules, include_review=False):
 
 
 def case_like(orig, repl):
+    first = orig.split()[0] if orig.split() else ""
+    if len(first) > 1 and first.isupper():  # viết tắt (API đồng bộ) không phải đầu câu
+        return repl
     if orig[:1].isupper() and repl[:1].islower() and not orig.isupper():
         return repl[:1].upper() + repl[1:]
     return repl
@@ -305,24 +355,24 @@ def per_file_report(res):
 
 
 def review_report(files):
-    entries = load_glossary()
-    rules = [r for r in build_rules(entries) if r.status == "review"]
+    """Thống kê các lần khớp mục review và các lần khớp "mơ hồ" của mục có ngữ cảnh (khoá, mạng, cụm...)."""
+    rules = build_rules(load_glossary())
     stat = {}
     for f in files:
         f = pathlib.Path(f)
         for i, line, masked in iter_scannable(f.read_text(encoding="utf-8")):
-            nt = norm(masked)
-            for r in rules:
-                for x in r.pe.finditer(nt):
-                    d = stat.setdefault((r.term, r.bad), {"files": set(), "n": 0, "ex": [], "note": r.note})
-                    d["files"].add(str(f.resolve().relative_to(ROOT)))
-                    d["n"] += 1
-                    if len(d["ex"]) < 3 and len(line) < 700 and f.stem not in {e[0] for e in d["ex"]}:
-                        a0 = max(0, line.rfind(". ", 0, x.start()) + 1)
-                        b0 = line.find(". ", x.end())
-                        sent = line[a0: b0 + 1 if b0 != -1 else len(line)].strip(" -*|")
-                        if 40 <= len(sent) <= 220 and "[[" not in sent[:3]:
-                            d["ex"].append((str(f.stem), sent))
+            for s, e, r in find_matches(line, masked, rules, include_review=True):
+                if r.status != "review":
+                    continue
+                d = stat.setdefault((r.term, r.bad), {"files": set(), "n": 0, "ex": [], "note": r.note})
+                d["files"].add(str(f.resolve().relative_to(ROOT)))
+                d["n"] += 1
+                if len(d["ex"]) < 3 and len(line) < 700 and f.stem not in {x[0] for x in d["ex"]}:
+                    a0 = max(0, line.rfind(". ", 0, s) + 1)
+                    b0 = line.find(". ", e)
+                    sent = line[a0: b0 + 1 if b0 != -1 else len(line)].strip(" -*|")
+                    if 40 <= len(sent) <= 220 and "[[" not in sent[:3]:
+                        d["ex"].append((str(f.stem), sent))
     return stat
 
 

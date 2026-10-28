@@ -10,6 +10,8 @@
 #            "x -> y"   flag, tự sửa bằng y
 #            "?x"       chỉ flag (cần người đọc quyết định, không tự sửa)
 #   note:    ghi chú (tuỳ chọn)
+#   ok_before/ok_after/weak_before/weak_after/ok_line/no_before/no_after/no_line (tuỳ chọn): ngữ cảnh cho từ thông dụng có nhiều nghĩa (khoá, mạng, cụm, đồng bộ); mẫu regex trên văn bản đã chuẩn hoá,
+#            xem Ctx trong check_terms.py. Không khớp ngữ cảnh = "mơ hồ": không báo, không sửa, chỉ hiện trong --review-report
 #
 # Chỉ dùng dấu nháy kép, danh sách dạng flow [a, b]; không có dấu phẩy trong từng mục (parser trong check_terms.py là tập con YAML).
 
@@ -1045,22 +1047,10 @@
   bad_vi: ["ngữ nghĩa đúng một lần -> exactly-once semantics"]
 
 # === Review (từ thông dụng, không tự sửa) ===
-- term: "server"
-  status: review
-  bad_vi: ["máy chủ"]
-  note: "Từ thông dụng; Vị quyết định"
-- term: "database"
-  status: review
-  bad_vi: ["cơ sở dữ liệu"]
-  note: "Từ thông dụng; Vị quyết định"
 - term: "memory"
   status: review
   bad_vi: ["bộ nhớ"]
   note: "\"bộ nhớ\" gần như luôn là RAM/memory; nhưng từ thông dụng"
-- term: "network"
-  status: review
-  bad_vi: ["mạng"]
-  note: "Từ thông dụng, quá rộng"
 - term: "file"
   status: review
   bad_vi: ["tệp", "tập tin"]
@@ -1081,10 +1071,6 @@
   status: review
   bad_vi: ["nhất quán", "tính nhất quán"]
   note: "\"nhất quán\" cũng là tính từ thông thường (consistent)"
-- term: "sync / synchronous"
-  status: review
-  bad_vi: ["đồng bộ"]
-  note: "Từ thông dụng"
 - term: "async / asynchronous"
   status: review
   bad_vi: ["bất đồng bộ", "không đồng bộ"]
@@ -1097,10 +1083,6 @@
   status: review
   bad_vi: ["luồng"]
   note: "\"luồng\" vừa là thread vừa là stream vừa là flow"
-- term: "lock / key"
-  status: review
-  bad_vi: ["khoá", "khóa"]
-  note: "\"khoá\" vừa là lock vừa là key (khoá chính, khoá phân vùng)"
 - term: "process"
   status: review
   bad_vi: ["tiến trình", "quy trình"]
@@ -1141,17 +1123,9 @@
   status: review
   bad_vi: ["nhật ký"]
   note: "Từ thông dụng"
-- term: "incident"
-  status: review
-  bad_vi: ["sự cố"]
-  note: "Từ thông dụng"
 - term: "metric"
   status: review
   bad_vi: ["chỉ số", "số đo", "số liệu"]
-  note: "Từ thông dụng"
-- term: "cluster"
-  status: review
-  bad_vi: ["cụm"]
   note: "Từ thông dụng"
 - term: "node"
   status: review
@@ -1533,3 +1507,46 @@
   status: review
   bad_vi: ["bắt tay"]
   note: "Cũng là nghĩa thường (bắt tay hợp tác)"
+
+# === Từ thông dụng, Vị quyết định giữ tiếng Anh (có ngữ cảnh) ===
+- term: "server"
+  status: keep_english
+  bad_vi: ["máy chủ web -> web server", "máy chủ ứng dụng -> application server", "máy chủ cơ sở dữ liệu -> database server", "máy chủ proxy -> proxy server", "cụm máy chủ -> server cluster", "máy chủ -> server"]
+  note: "Vị quyết định 28/10: \"máy chủ\" luôn giữ server."
+- term: "database"
+  status: keep_english
+  bad_vi: ["cơ sở dữ liệu quan hệ -> relational database", "cơ sở dữ liệu phân tán -> distributed database", "cơ sở dữ liệu vector -> vector database", "cơ sở dữ liệu đồ thị -> graph database", "hệ quản trị cơ sở dữ liệu -> DBMS", "cơ sở dữ liệu -> database"]
+  note: "Vị quyết định 28/10: \"cơ sở dữ liệu\" luôn giữ database."
+- term: "incident"
+  status: keep_english
+  bad_vi: ["sự cố mạng -> network incident", "sự cố cụm -> cluster incident", "sự cố máy chủ -> server incident", "ứng phó sự cố -> incident response", "quản lý sự cố -> incident management", "người chỉ huy sự cố -> incident commander", "chỉ huy sự cố -> incident commander", "sự cố -> incident"]
+  note: "Vị quyết định 28/10: \"sự cố\" giữ incident (kể cả \"gặp sự cố\" thành \"gặp incident\"); \"đánh giá sau sự cố\" là postmortem."
+- term: "cluster"
+  status: keep_english
+  bad_vi: ["phân cụm -> clustering", "gom cụm -> clustering", "liên cụm -> cross-cluster", "cụm -> cluster"]
+  no_after: ["từ(?! [0-9]| xa| vài| một| hàng| nhiều)", "danh từ", "động từ", "câu", "bảng"]
+  note: "Vị quyết định 28/10: \"cụm\" giữ cluster. \"cụm từ\", \"cụm bảng\", \"phân cụm\" nghĩa khác nên để mơ hồ/clustering."
+- term: "network"
+  status: keep_english
+  bad_vi: ["mạng nơ-ron -> neural network", "mạng nơ ron -> neural network", "mạng nội bộ -> internal network", "mạng riêng ảo -> VPN", "mạng riêng -> private network", "mạng công ty -> corporate network", "mạng văn phòng -> office network", "mạng công cộng -> public network", "mạng thẻ -> card network", "mạng di động -> mobile network", "mạng cô lập -> isolated network", "lời gọi mạng -> network call", "lượt gọi mạng -> network call", "cuộc gọi mạng -> network call", "lần gọi mạng -> network call", "gọi mạng -> network call", "hiệu ứng mạng -> network effect", "card mạng -> network card", "đĩa mạng -> network disk", "phân vùng mạng -> network partition", "độ trễ mạng -> network latency", "latency mạng -> network latency", "băng thông mạng -> network bandwidth", "bandwidth mạng -> network bandwidth", "lưu lượng mạng -> network traffic", "round-trip mạng -> network round-trip", "hop mạng -> network hop", "mạng -> network"]
+  no_before: ["tính", "sinh", "vận", "cứu", "nhà", "thoát", "hại"]
+  no_after: ["sống", "lưới", "xã hội", "nhện", "người", "internet"]
+  note: "Vị quyết định 28/10: \"mạng\" (network) giữ tiếng Anh. Không đổi \"mạng sống\", \"tính mạng\", \"mạng xã hội\", \"mạng lưới\", \"nhà mạng\" (nghĩa khác, để mơ hồ)."
+- term: "sync / synchronous"
+  status: keep_english
+  bad_vi: ["replication đồng bộ -> synchronous replication", "replica đồng bộ -> synchronous replica", "nhân bản đồng bộ -> synchronous replication", "ghi đồng bộ -> synchronous write", "đọc đồng bộ -> synchronous read", "lời gọi đồng bộ -> synchronous call", "lượt gọi đồng bộ -> synchronous call", "lần gọi đồng bộ -> synchronous call", "gọi đồng bộ -> synchronous call", "api đồng bộ dữ liệu -> API sync dữ liệu", "api đồng bộ -> synchronous API", "request đồng bộ -> synchronous request", "hàm đồng bộ -> synchronous function", "drbd đồng bộ -> synchronous DRBD", "đồng bộ hoá -> sync", "đồng bộ -> sync"]
+  no_before: ["phá", "lực", "sức", "nguồn", "phục hồi", "cron", "lịch"]
+  no_after: ["lỏng", "hoàn hảo"]
+  note: "Vị quyết định 28/10: \"đồng bộ\" giữ sync (động từ/danh từ) hoặc synchronous (tính từ trong cụm đã liệt kê). \"bất đồng bộ\"/\"không đồng bộ\" (async) vẫn ở mục review. \"phá đồng bộ\", \"đồng bộ lỏng\", \"đồng bộ hoàn hảo\" nghĩa khác (jitter, clock) nên để mơ hồ."
+- term: "lock"
+  status: keep_english
+  bad_vi: ["khoá độc quyền -> exclusive lock", "khoá chia sẻ -> shared lock", "khoá đọc-ghi -> read-write lock", "khoá đọc/ghi -> read/write lock", "khoá cấp dòng -> row-level lock", "khoá dòng -> row lock", "khoá bảng -> table lock", "khoá toàn cục/bảng -> global/table lock", "khoá toàn cục -> global lock", "khoá hạ tầng -> infrastructure lock", "khoá deploy -> deploy lock", "khoá redis -> Redis lock", "khoá etcd -> etcd lock", "khoá -> lock"]
+  ok_before: ["queue", "thao tác an toàn về", "dịch vụ", "chờ", "tranh chấp", "tranh", "nhả", "thời gian giữ", "thời gian chờ", "giành", "giải phóng", "cạnh tranh", "xếp hàng chờ"]
+  ok_after: ["độc quyền", "chia sẻ", "dòng", "bảng", "đọc-ghi", "đọc/ghi", "advisory", "hạ tầng", "deploy", "redis", "etcd", "toàn cục", "cấp dòng", "ghi(?! tay)", "access", "accessexclusive", "exclusive", "state", "tường minh", "chống", "zombie", "ddl", "thô", "giữ qua", "của transaction", "mutex", "toàn namespace", "dùng chung", "queue"]
+  weak_before: ["bị", "dưới", "sau", "giữ", "lấy", "xin", "đang giữ", "không giữ", "tự nhả", "tự"]
+  weak_after: ["code"]
+  ok_line: ["query", "ddl", "migration", "transaction", "giao dịch", "commit", "dòng nóng", "row", "deadlock", "mutex", "lease", "trylock", "kernel", "pgbouncer", "retry", "autoscaler", "automation", "pool", "alter", "access exclusive", "bảng", "rtt", "access", "dòng", "chặn", "bảng", "postgres"]
+  no_before: ["chìa", "chuẩn hoá", "xoay", "mã", "sinh", "dẫn xuất", "băm", "đổi", "theo", "chọn", "phần cứng", "gộp", "suy"]
+  no_after: ["cache", "shard", "chính", "phụ", "ngoại", "ký", "công khai", "bí mật", "riêng", "giải mã", "mã hoá", "phân vùng", "partition", "tenant", "kép", "dẫn xuất", "api", "đội", "hash", "băm", "học", "đọc định", "phần cứng", "dữ liệu"]
+  no_line: ["hsm", "mã hoá", "giải mã", "mật khẩu", "e2ee", "chữ ký", "public key", "private key", "passkey", "webauthn", "otp", "tls"]
+  note: "Vị quyết định 28/10: \"khoá\" nghĩa lock/mutex giữ lock. \"khoá\" nghĩa key (khoá chính, khoá mã hoá, khoá cache, shard key) và \"khoá học\", \"mở khoá\" vẫn để mơ hồ (không sửa)."

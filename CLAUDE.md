@@ -65,10 +65,18 @@ tools/               # script crawl, build
 | Đồ thị phụ thuộc quá lớn để build nhanh | Dependency graph quá lớn để build nhanh |
 | Độ trễ thấp (low latency) là yêu cầu cứng | Low latency là yêu cầu cứng |
 | Đo độ trễ nhân bản giữa leader và follower | Đo replication lag giữa leader và follower |
+| Cụm Kafka có 20 broker, đổi cụm máy chủ | Cluster Kafka có 20 broker, đổi server cluster |
+| Sự cố 12/12 làm cả cụm sập | Incident 12/12 làm cả cluster sập |
+| Máy chủ web đọc từ cơ sở dữ liệu quan hệ | Web server đọc từ relational database |
+| Mất mạng 1.435 giây, độ trễ mạng tăng | Mất network 1.435 giây, network latency tăng |
+| Migration chờ khoá sau một query dài | Migration chờ lock sau một query dài |
+| Replication đồng bộ làm ghi chậm; đồng bộ metadata hai chiều | Synchronous replication làm ghi chậm; sync metadata hai chiều |
 
 Không để cả hai: viết "latency" thay thế hẳn bản dịch, đừng viết "độ trễ (latency)" hay "latency (độ trễ)".
 
-**Từ thông dụng (`status: review`).** Một số từ vừa là thuật ngữ vừa là tiếng Việt thường ("máy chủ", "cơ sở dữ liệu", "bộ nhớ", "mạng", "tệp", "nhất quán", "đồng bộ", "luồng", "khoá", "giao dịch", "truy vấn", "giám sát", "cảnh báo", "sự cố", "cụm", "nút", "vùng"...). Chúng nằm trong glossary với `status: review`: `check_terms.py` chỉ thống kê, không báo vi phạm, không tự sửa. Cho đến khi Vị chốt từng từ, **không tự đổi** các từ này và cũng không cố ý thêm vào các từ tương tự; viết theo văn cảnh quen thuộc của trang đang sửa. Mục `?x` trong `bad_vi` là cụm cần người đọc quyết định (ví dụ "hàng đợi" đôi khi là hàng người chờ thật, "độ trễ cố ý" là delay).
+**Từ thông dụng giữ tiếng Anh, có ngữ cảnh (Vị chốt 28/10).** Bảy từ sau cũng phải giữ tiếng Anh dù là tiếng Việt thường ngày: **server** (không "máy chủ"), **database** (không "cơ sở dữ liệu"), **network** (không "mạng"), **cluster** (không "cụm"), **incident** (không "sự cố"), **lock** (không "khoá" khi nghĩa là lock/mutex) và **sync / synchronous** (không "đồng bộ"). Vì các từ này còn nghĩa khác, `check_terms.py` chỉ sửa khi ngữ cảnh rõ (xem `ok_before`, `ok_after`, `no_*` trong glossary) và để nguyên các trường hợp mơ hồ: "mạng sống", "mạng xã hội", "mạng lưới", "nhà mạng"; "cụm từ", "cụm danh từ"; "bất đồng bộ"/"không đồng bộ" (async, vẫn là review); "khoá" nghĩa key (khoá chính, khoá shard, khoá cache, khoá mã hoá/ký/công khai), "từ khoá", "khoá học", "mở khoá" thì **giữ tiếng Việt** (chỉ lock/mutex mới đổi). Khi viết mới: lock/mutex/lease → viết "lock"; còn "khoá" nghĩa key thì giữ như hiện tại (không đổi hàng loạt). Danh sách các trường hợp mơ hồ còn lại: `python3 tools/check_terms.py --review-report` (mục có "(mơ hồ)").
+
+**Từ thông dụng còn lại (`status: review`).** Một số từ vẫn vừa là thuật ngữ vừa là tiếng Việt thường ("bộ nhớ", "tệp", "nhất quán", "luồng", "giao dịch", "truy vấn", "giám sát", "cảnh báo", "nút", "vùng", "môi trường"...). Chúng nằm trong glossary với `status: review`: `check_terms.py` chỉ thống kê, không báo vi phạm, không tự sửa. Cho đến khi Vị chốt từng từ, **không tự đổi** các từ này và cũng không cố ý thêm vào các từ tương tự; viết theo văn cảnh quen thuộc của trang đang sửa. Mục `?x` trong `bad_vi` là cụm cần người đọc quyết định (ví dụ "hàng đợi" đôi khi là hàng người chờ thật, "độ trễ cố ý" là delay).
 
 **Công cụ.**
 - `tools/glossary.yml`: danh sách thuật ngữ (term, status, bad_vi, note). Thêm thuật ngữ mới ở đó.
