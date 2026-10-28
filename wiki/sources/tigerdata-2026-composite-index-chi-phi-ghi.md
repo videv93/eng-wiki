@@ -19,7 +19,7 @@ fulltext: true
 > Bài của nhà cung cấp, cuối bài quảng bá hypertable (index theo từng chunk thời gian). Phần đo đạc và quy tắc ra quyết định áp dụng cho Postgres thường; số liệu là theo Tiger Data. Đi cặp với [[tigerdata-2026-chi-phi-mot-insert]].
 
 ## Bối cảnh
-- Index thường được thêm trong lúc xử lý sự cố và không ai quay lại kiểm tra. `EXPLAIN` cho biết index tiết kiệm bao nhiêu (đến từng buffer) nhưng không cho biết mỗi insert tốn thêm bao nhiêu: lợi ích có con số, chi phí chỉ là cảm giác.
+- Index thường được thêm trong lúc xử lý incident và không ai quay lại kiểm tra. `EXPLAIN` cho biết index tiết kiệm bao nhiêu (đến từng buffer) nhưng không cho biết mỗi insert tốn thêm bao nhiêu: lợi ích có con số, chi phí chỉ là cảm giác.
 - Ví dụ: bảng `readings` 40 triệu dòng, 90 ngày, 10.000 tag; index `(tag_id, ts DESC)` cho query dashboard.
 
 ## Thay đổi chính (quy trình bốn bước)

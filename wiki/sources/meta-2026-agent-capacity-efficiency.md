@@ -39,4 +39,4 @@ fulltext: true
 
 ## Liên quan
 - [[coding-agent-trong-engineering]] · [[chi-phi-ha-tang]]
-- [[meta-2026-kernelevolve]] · [[meta-2025-drp-root-cause]] (chẩn đoán tự động cho sự cố) · [[meta-2018-predictive-test-selection]]
+- [[meta-2026-kernelevolve]] · [[meta-2025-drp-root-cause]] (chẩn đoán tự động cho incident) · [[meta-2018-predictive-test-selection]]

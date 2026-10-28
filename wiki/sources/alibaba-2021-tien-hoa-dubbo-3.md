@@ -24,10 +24,10 @@ fulltext: true
 - Giao thức Dubbo 2 là nhị phân riêng: gateway, mesh, client mobile phải chuyển đổi giao thức; chỉ có request/response, không stream.
 
 ## Thay đổi chính
-- **Khám phá service theo ứng dụng** (thử từ 2.7.6): ứng dụng có 100 interface và 100 máy, mỗi lần release client thấy 10.000 thay đổi theo interface, nay chỉ còn 100; theo Alibaba bộ nhớ giảm ít nhất một nửa, cụm lên được hàng triệu instance.
+- **Khám phá service theo ứng dụng** (thử từ 2.7.6): ứng dụng có 100 interface và 100 máy, mỗi lần release client thấy 10.000 thay đổi theo interface, nay chỉ còn 100; theo Alibaba bộ nhớ giảm ít nhất một nửa, cluster lên được hàng triệu instance.
 - Để nâng cấp không hỏng lời gọi đang chạy, thêm **metadata center** giữ hai thứ: ánh xạ interface → ứng dụng (client tự quyết có dùng chế độ mới không, không đổi code nghiệp vụ) và **metadata snapshot** theo mỗi lần release (cấu hình mọi interface, ID snapshot nằm trong URL). Client cũ và mới cùng chạy được.
 - Giao thức **Triple** trên HTTP/2, tương thích gRPC, thêm stream và hai chiều, giữ request ID để tránh head-of-line blocking; vẫn hỗ trợ serialization cũ để chuyển dần sang Protobuf.
-- Hai cách vào service mesh dưới một control plane: **Thin SDK** (sidecar, SDK chỉ giữ lõi RPC) và **Proxyless** (SDK tự nói với control plane, không sidecar) cho nơi không chịu được chi phí chặn traffic của sidecar; hai kiểu được trộn trong cùng cụm.
+- Hai cách vào service mesh dưới một control plane: **Thin SDK** (sidecar, SDK chỉ giữ lõi RPC) và **Proxyless** (SDK tự nói với control plane, không sidecar) cho nơi không chịu được chi phí chặn traffic của sidecar; hai kiểu được trộn trong cùng cluster.
 - Lộ trình: 3.1 (11/2021) cho mesh, 3.2 (3/2022) điều phối traffic theo năng lực thực của từng node.
 
 ## Vì sao

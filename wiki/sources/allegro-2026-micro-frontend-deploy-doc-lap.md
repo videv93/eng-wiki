@@ -21,10 +21,10 @@ fulltext: true
 - Deploy theo **release train** thủ công hai lần mỗi ngày: phải gom đủ tác giả các thay đổi, kỹ sư trực tự dò lỗi và tìm chủ, một thay đổi lỗi phải revert thì cả chuyến chờ.
 
 ## Thay đổi chính
-- **Thử 1 (bỏ):** component dạng FaaS gọi qua HTTP lúc render; chi phí mạng quá cao và không áp được cho mọi phụ thuộc, hai cơ chế song song làm kiến trúc phức tạp hơn; Q2 2024 chuyển hết về component thường.
-- **Thử 2:** mở rộng cơ chế sẵn có cho A/B test (nhiều phiên bản một component trong registry, chọn lúc render). Mỗi phiên bản mới **mặc định tắt**; chủ tự bật trên từng môi trường theo thứ tự: test → Production 0% (chỉ mạng nội bộ) → Production 5% (ít nhất 10 phút) → Production 95%. Bản cũ giữ để lùi nhanh, chỉ xoá khi không môi trường nào dùng.
+- **Thử 1 (bỏ):** component dạng FaaS gọi qua HTTP lúc render; chi phí network quá cao và không áp được cho mọi phụ thuộc, hai cơ chế song song làm kiến trúc phức tạp hơn; Q2 2024 chuyển hết về component thường.
+- **Thử 2:** mở rộng cơ chế sẵn có cho A/B test (nhiều phiên bản một component trong registry, chọn lúc render). Mỗi phiên bản mới **mặc định tắt**; chủ tự bật trên từng môi trường theo thứ tự: test → Production 0% (chỉ internal network) → Production 5% (ít nhất 10 phút) → Production 95%. Bản cũ giữ để lùi nhanh, chỉ xoá khi không môi trường nào dùng.
 - Thành phần: Developer Portal (Backstage) để quản lý phiên bản; Dependencies Registry giữ trạng thái bật/tắt và lịch sử; Validator kiểm chuẩn (có monitoring, không hại hiệu năng); broker **Hermes** báo mọi instance opbox-web khi bật/tắt. Môi trường test của team được cài phiên bản động lúc chạy (Node.js không giải phóng được bộ nhớ module đã import nên chỉ dùng ở đó).
-- opbox-web tự deploy **ba lần mỗi ngày làm việc** qua canary 0% → 1% → 10% (mỗi bước 10 phút) → 100%, dừng tự động khi có lỗi hay sự cố đang diễn ra; lỗi render được **alert thẳng tới on-call của team chủ component**.
+- opbox-web tự deploy **ba lần mỗi ngày làm việc** qua canary 0% → 1% → 10% (mỗi bước 10 phút) → 100%, dừng tự động khi có lỗi hay incident đang diễn ra; lỗi render được **alert thẳng tới on-call của team chủ component**.
 
 ## Kết quả (theo Allegro)
 - 1.206 phụ thuộc, 126 team; mỗi lần deploy độc lập tiết kiệm khoảng 40 phút; tháng 6/2026 tiết kiệm khoảng 240 ngày công (khoảng 11 FTE).

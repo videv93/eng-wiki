@@ -17,12 +17,12 @@ fulltext: true
 **[[hudson-river-trading]] · 2021 · 3. Quy mô lớn · Độ khó: Trung bình** — [bài gốc](https://www.hudsonrivertrading.com/hrtbeat/scaling-prometheus-to-billions-of-samples-a-second/)
 
 ## Bối cảnh
-- HRT dùng Prometheus làm thành phần chính để giám sát hạ tầng toàn cầu, cả metric host lẫn metric service, cho môi trường giao dịch live và cụm nghiên cứu. Một instance scale lên rất xa nhưng vẫn có trần phần cứng.
-- Hai cách scale cộng đồng khuyên: **federation** (mỗi DC/service một instance, một instance "global" gom một phần dữ liệu) và **sharding** (gom lại cũng qua federation). Một instance mỗi DC hợp với môi trường distributed transaction, nhưng không hợp với một cụm nghiên cứu lớn; federation lại mất khả năng tổng hợp ad-hoc trên toàn bộ dữ liệu, vì chỉ query được phần đã kéo về instance global.
+- HRT dùng Prometheus làm thành phần chính để giám sát hạ tầng toàn cầu, cả metric host lẫn metric service, cho môi trường giao dịch live và cluster nghiên cứu. Một instance scale lên rất xa nhưng vẫn có trần phần cứng.
+- Hai cách scale cộng đồng khuyên: **federation** (mỗi DC/service một instance, một instance "global" gom một phần dữ liệu) và **sharding** (gom lại cũng qua federation). Một instance mỗi DC hợp với môi trường distributed transaction, nhưng không hợp với một cluster nghiên cứu lớn; federation lại mất khả năng tổng hợp ad-hoc trên toàn bộ dữ liệu, vì chỉ query được phần đã kéo về instance global.
 
 ## Thay đổi chính
 - **Sharding + remote read:** hai loại instance. *Shard* chỉ lo scrape và ingest, nhiều shard hợp lại thành bộ dữ liệu đầy đủ. *Query node* không scrape gì, chỉ đọc remote từ các shard và chạy query, recording rule, alert.
-- **Recording rule cực lớn** (ví dụ CPU của cả cụm nghiên cứu, mà ngay cả query tức thời cũng timeout): mỗi shard chạy rule trên phần dữ liệu của mình, gắn nhãn tạm `shard`; query node tổng hợp lại và bỏ nhãn.
+- **Recording rule cực lớn** (ví dụ CPU của cả cluster nghiên cứu, mà ngay cả query tức thời cũng timeout): mỗi shard chạy rule trên phần dữ liệu của mình, gắn nhãn tạm `shard`; query node tổng hợp lại và bỏ nhãn.
 - **HA:** mỗi server có bản đôi; Consul giữ pool cho query node và cho từng cặp shard, health check tự loại host chết. Thêm storage chịu hỏng ổ, snapshot từ xa.
 - **Đọc remote đồng thời:** query ban đầu chậm hơn đọc local; HRT đề xuất và cùng cộng đồng làm tính năng đọc nhiều nguồn remote song song (upstream). Giờ nút cổ chai là shard trả chậm nhất.
 

@@ -19,7 +19,7 @@ fulltext: true
 > Bài hướng dẫn ngắn; giá trị ở danh sách những gì cần đo cho một nền tảng điều phối dữ liệu.
 
 ## Bối cảnh
-- Đội Data Engineering của Gojek chạy **hơn một nghìn pipeline** trên Airflow (2020). Ngoài scheduler, webserver, worker, executor, họ có thêm tiến trình riêng: đồng bộ DAG từ GCS/git, đồng bộ biến Airflow tuỳ biến. Theo họ, càng nhiều thành phần thì càng dễ hỏng.
+- Đội Data Engineering của Gojek chạy **hơn một nghìn pipeline** trên Airflow (2020). Ngoài scheduler, webserver, worker, executor, họ có thêm tiến trình riêng: sync DAG từ GCS/git, sync biến Airflow tuỳ biến. Theo họ, càng nhiều thành phần thì càng dễ hỏng.
 
 ## Thay đổi chính
 - **Đường metric:** mỗi tiến trình Airflow (trong pod Kubernetes) bật client **statsd** trong `airflow.cfg`, gửi UDP tới **Telegraf**; tiến trình tự viết cũng phát heartbeat theo cách đó. Telegraf ghi vào **InfluxDB**; **Grafana** để xem, **Kapacitor** để alert.

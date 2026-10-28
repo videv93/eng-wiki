@@ -29,7 +29,7 @@ fulltext: true
 
 ## Migration không downtime
 - **Plaintext fallback:** deserializer có header thì giải mã, không có thì đọc như cũ. Thứ tự: **deploy consumer trước**, rồi mới bật mã hoá ở producer, theo dõi tới khi tỉ lệ plaintext về 0%.
-- **Rollout theo tỉ lệ** bằng cấu hình động: 1% → 10% → 50% → 100% theo CPU, latency, tỉ lệ lỗi; có bất thường thì đặt về 0% để quay lui. Lên 100% trong khoảng **hai tuần**, không sự cố nào.
+- **Rollout theo tỉ lệ** bằng cấu hình động: 1% → 10% → 50% → 100% theo CPU, latency, tỉ lệ lỗi; có bất thường thì đặt về 0% để quay lui. Lên 100% trong khoảng **hai tuần**, không incident nào.
 - **Key rotation không downtime:** producer poll KMS; khi có KEK mới, header chứa DEK mã hoá bằng **cả khoá cũ lẫn khoá mới**. Consumer chọn entry khớp khoá của mình. Chỉ tắt khoá cũ sau khi metric xác nhận consumer đã dùng khoá mới.
 - **Benchmark trước:** tái hiện RPS và kích thước message lớn nhất của production trên phần cứng giống hệt; CPU tăng **dưới khoảng 1%** mỗi instance, nên không cần thêm server. Production cũng đúng như dự đoán.
 

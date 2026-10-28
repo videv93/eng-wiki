@@ -39,7 +39,7 @@ Theo bài: DDoS đi kèm với thành công trên Internet. Bị tấn công li�
 ## Bài học cho SWE
 - Endpoint đắt mà ai cũng gọi được là attack surface; giới hạn kích thước trang và độ sâu phân trang là phòng thủ chứ không chỉ là UX.
 - Rate limit theo IP không đủ trước botnet phân tán; cần lọc theo dấu hiệu của request, và chặn càng xa app (CDN) càng tốt.
-- Sau sự cố: tự động hoá thao tác lặp lại, viết runbook cho phần chưa tự động được, và đưa việc **thông báo cho user** vào runbook.
+- Sau incident: tự động hoá thao tác lặp lại, viết runbook cho phần chưa tự động được, và đưa việc **thông báo cho user** vào runbook.
 - Log HTTP dễ truy vấn (ở Stack Overflow là log HAProxy trong SQL, xem [[stackoverflow-2018-monitoring]]) là thứ giúp tìm ra mẫu tấn công.
 
 ## Liên quan

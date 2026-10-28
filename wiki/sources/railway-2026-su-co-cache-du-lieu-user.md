@@ -36,5 +36,5 @@ fulltext: true
 - 32 phút từ deploy tới phát hiện: chưa có tín hiệu tự động cho "response bị cache sai" ([[su-co-va-postmortem]]).
 
 ## Liên quan
-- [[railway-2026-su-co-us-east]] (sự cố mạng cùng năm)
+- [[railway-2026-su-co-us-east]] (network incident cùng năm)
 - [[cache-va-invalidation]] · [[su-co-va-postmortem]] · [[deploy-va-release-an-toan]]

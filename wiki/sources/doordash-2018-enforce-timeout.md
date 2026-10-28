@@ -17,7 +17,7 @@ fulltext: true
 **[[doordash]] · 2018 · 2. Tăng trưởng · Độ khó: Cơ bản** — [bài gốc](https://doordash.engineering/2018/12/21/enforce-timeout-a-doordash-reliability-methodology/)
 
 ## Bối cảnh
-- Câu hỏi trong một cuộc họp quản lý: bỏ `statement_timeout` của PostgreSQL thì sao? Với hàng trăm kỹ sư đẩy code mỗi ngày, theo tác giả, sớm muộn sẽ có sự cố do dùng tài nguyên không giới hạn.
+- Câu hỏi trong một cuộc họp quản lý: bỏ `statement_timeout` của PostgreSQL thì sao? Với hàng trăm kỹ sư đẩy code mỗi ngày, theo tác giả, sớm muộn sẽ có incident do dùng tài nguyên không giới hạn.
 
 ## Thay đổi chính
 - Lập luận: timeout không làm việc nào nhanh hơn, nhưng đặt **cận trên** để ngoại lệ không gây thiệt hại lớn. Không có timeout thì tỉ lệ lỗi không tăng trong khi tài nguyên tiêu thụ cứ tăng, tới khi hệ bão hoà và throughput sụt, khó tìm nguyên nhân. Có timeout thì thiệt hại hiện ra trong error rate.

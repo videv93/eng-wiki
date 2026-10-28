@@ -25,10 +25,10 @@ fulltext: true
 ## Thay đổi chính
 - **Gửi danh sách đã nén** (serialize) thay cho `terms`, giải nén trong ES.
 - **So hai cách cắm vào ES:**
-  - *ActionPlugin* (API `_newsearch`): node query xin thêm document từ data node rồi lọc sau khi xếp hạng. Dễ làm, nhưng chấm điểm thừa cho document sẽ bị bỏ, tăng tải node query và traffic nội bộ, cập nhật phải restart cụm.
+  - *ActionPlugin* (API `_newsearch`): node query xin thêm document từ data node rồi lọc sau khi xếp hạng. Dễ làm, nhưng chấm điểm thừa cho document sẽ bị bỏ, tăng tải node query và traffic nội bộ, cập nhật phải restart cluster.
   - *Script qua LoaderPlugin* của phần 1: script giải nén danh sách ngay trên data node, trả điểm dưới `min_score` cho document cần bỏ. Không chấm thừa, không restart. Ở 125 QPS với danh sách 50k, cách này tốt hơn hẳn.
 - **Chọn cấu trúc dữ liệu bằng đo:** terms (gốc), hash set (to hơn cả giá trị thô), Bloom filter và **RoaringBitmap** (cả hai nhỏ hơn nhiều). Bloom nhanh hơn chút nhưng có dương tính giả, tức bỏ nhầm người; chọn **RoaringBitmap** vì chênh lệch nhỏ và không đổi logic nghiệp vụ.
-- **Kết quả production (theo Tinder):** latency giảm khoảng **80%** ở mọi percentile; CPU node query và data node giảm khoảng 35% và 50%; network IO giảm khoảng 50%. Cụm có thêm nhiều headroom.
+- **Kết quả production (theo Tinder):** latency giảm khoảng **80%** ở mọi percentile; CPU node query và data node giảm khoảng 35% và 50%; network IO giảm khoảng 50%. Cluster có thêm nhiều headroom.
 
 ## Vì sao
 - Lucene/ES không được thiết kế cho `terms` filter rất lớn; đẩy logic lọc vào hàm chấm điểm trên data node vừa bỏ được filter đắt vừa giữ đúng nghiệp vụ.
@@ -36,7 +36,7 @@ fulltext: true
 ## Bài học cho SWE
 - Tìm nút cổ chai bằng cách bỏ từng thành phần của query rồi đo, trước khi tối ưu ([[ha-tang-tim-kiem]]).
 - Cấu trúc xác suất (Bloom) chỉ dùng khi sai số chấp nhận được về nghiệp vụ; ở đây bỏ nhầm người là lỗi sản phẩm.
-- Tối ưu một query nóng trả về headroom cho cả cụm, tức hoãn được việc mua thêm máy ([[chi-phi-ha-tang]]).
+- Tối ưu một query nóng trả về headroom cho cả cluster, tức hoãn được việc mua thêm máy ([[chi-phi-ha-tang]]).
 - Nền tảng nạp code nóng ở phần 1 là thứ làm vòng thử nhanh này khả thi.
 
 ## Liên quan

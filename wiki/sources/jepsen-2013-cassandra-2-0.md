@@ -22,7 +22,7 @@ fulltext: true
 - Cassandra theo mô hình Dynamo (hash ring, N bản, quorum điều chỉnh được, hinted handoff, anti-entropy) nhưng bỏ vector clock để dùng **last-write-wins** thuần: một round-trip mỗi ghi thay vì hai.
 
 ## Thay đổi chính (kết quả)
-- **Sửa một cell không an toàn**: dù đồng bộ đồng hồ hoàn hảo, QUORUM và khoá ngoài như tài liệu gợi ý, 285/1.009 ghi được ack bị mất (28%).
+- **Sửa một cell không an toàn**: dù sync đồng hồ hoàn hảo, QUORUM và khoá ngoài như tài liệu gợi ý, 285/1.009 ghi được ack bị mất (28%).
 - Ghi dữ liệu bất biến thì an toàn: thêm phần tử vào **CQL set** giữ đủ 2.000/2.000 (hành xử như CRDT). Nên cẩn thận với thao tác list theo index, cập nhật map, và mọi kiểu xoá (tombstone có thể xoá cả ghi "từ tương lai").
 - **Counter** không phải PN-counter: partition nửa thời gian test làm lệch tới 50%.
 - **Row isolation** chỉ là xác suất: hai ghi trùng timestamp thì Cassandra chọn giá trị lớn hơn theo thứ tự từ điển cho từng cell, nên một dòng có thể ghép cell từ hai ghi khác nhau; đâu đó trong stack timestamp chỉ có độ phân giải mili giây (nhân thêm ba số 0), nên khoảng 1/200 dòng hỏng.

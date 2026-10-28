@@ -24,7 +24,7 @@ fulltext: true
   1. **Dựng instance mới** (compute và volume gắn liền, ít nhất bằng primary): instance lớn, volume EBS lớn thì mất lâu.
   2. **Khôi phục snapshot** từ S3 về volume. Theo Neon, RDS báo `available` trước khi nạp xong; block chưa có thì volume lấy từ S3 khi được chạm tới, latency chấp nhận được cho kiểm tra nội bộ nhưng không cho production. DB lớn mất hàng giờ.
   3. **Replay WAL** từ lúc snapshot tới T; snapshot cũ cộng ngày ghi nặng là rất nhiều WAL.
-- Khảo sát của Neon (50 developer chạy Postgres production): 59% có sự cố production nghiêm trọng trong 12 tháng, 30% ngừng từ 3 giờ trở lên, chỉ 21% phục hồi dưới 60 phút.
+- Khảo sát của Neon (50 developer chạy Postgres production): 59% có incident production nghiêm trọng trong 12 tháng, 30% ngừng từ 3 giờ trở lên, chỉ 21% phục hồi dưới 60 phút.
 
 ## Thay đổi chính (kiến trúc theo Neon)
 - **Compute và storage là hai hệ riêng, nối bằng WAL:** compute chạy Postgres (SQL, plan, MVCC, lock, sinh WAL) nhưng không giữ bản bền của dữ liệu. Storage gồm ba phần: **safekeeper** nhận WAL (transaction bền khi một quorum safekeeper xác nhận); **pageserver** biến WAL thành page, dựng lại được bất kỳ page nào tại bất kỳ LSN nào; **object storage** giữ lịch sử bất biến dài hạn.

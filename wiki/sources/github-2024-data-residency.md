@@ -22,13 +22,13 @@ fulltext: true
 - Doanh nghiệp muốn kiểm soát dữ liệu của mình nằm ở vùng địa lý nào. GitHub làm **Enterprise Cloud with data residency**: namespace riêng trên `ghe.com`, tách khỏi github.com, chạy trên Azure; bắt đầu từ EU (10/2024). Dự án nhiều năm, bắt đầu bằng PoC mùa hè 2022, hơn **100 team** và hơn **2.000 issue**.
 
 ## Thay đổi chính
-- **Kiến trúc: mở rộng, không tách nhánh.** Sau vài hướng thử, họ làm sản phẩm mới như một tập tính năng **mở rộng Enterprise Cloud**, để luôn đồng bộ tính năng với github.com; dùng vùng của Azure thay vì tự xây data center. Kiến trúc hai bên gần giống nhau để giảm độ phức tạp, rủi ro và chi phí phát triển.
+- **Kiến trúc: mở rộng, không tách nhánh.** Sau vài hướng thử, họ làm sản phẩm mới như một tập tính năng **mở rộng Enterprise Cloud**, để luôn sync tính năng với github.com; dùng vùng của Azure thay vì tự xây data center. Kiến trúc hai bên gần giống nhau để giảm độ phức tạp, rủi ro và chi phí phát triển.
 - **Một pipeline cho mọi target:** vẫn mô hình **deploy then merge** (deploy nhánh trước khi merge) qua merge queue. Thứ tự: deploy song song tới các môi trường nhân viên dùng (gồm một môi trường data residency nội bộ) → test tự động và tay → **canary** (load balancer chuyển dần phần trăm traffic github.com) → toàn bộ github.com → deploy và kiểm tra data residency ở EU → mới merge PR. Deploy tới github.com và data residency **cách nhau vài phút**. Target nào lỗi thì **rollback toàn bộ**, sửa xong chạy lại từ merge queue. Feature flag vẫn dùng để mở dần theo nhóm khách.
 - **Sinh pipeline tự động** cho hơn 100 service, để thêm target mới thì mọi service tự deploy tới đó theo thứ tự nhất quán.
 - **Tự dùng:** chuyển công việc hằng ngày của đội GitHub Enterprise Importer sang một môi trường data residency riêng; đã deploy tới đó hơn **8.000 lần**.
 
 ## Vì sao
-- Một sản phẩm tách nhánh sẽ lệch tính năng và đòi pipeline riêng; coi vùng mới là thêm một target deploy của cùng code giữ được mọi môi trường đồng bộ và theo dõi chung ([[deploy-va-release-an-toan]], [[do-tin-cay-va-multi-region]]).
+- Một sản phẩm tách nhánh sẽ lệch tính năng và đòi pipeline riêng; coi vùng mới là thêm một target deploy của cùng code giữ được mọi môi trường sync và theo dõi chung ([[deploy-va-release-an-toan]], [[do-tin-cay-va-multi-region]]).
 
 ## Bài học cho SWE
 - Thêm vùng/môi trường mới thì thêm target vào pipeline chung, không dựng pipeline riêng.

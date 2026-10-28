@@ -17,9 +17,9 @@ fulltext: true
 - Uber có khoảng **2.200 microservice quan trọng** (2020).
 - Lý do tách năm 2012–2013 (hai monolith): rủi ro availability, deploy rủi ro và đắt, ranh giới kém, các team không làm việc độc lập được khi lên hàng trăm kỹ sư. Theo Uber, microservices đã mang lại độ tin cậy, quyền sở hữu rõ ràng, tốc độ ra tính năng.
 - Khi lên hàng nghìn kỹ sư thì độ phức tạp bùng nổ:
-  - Điều tra một sự cố phải đi qua ~50 service của 12 team.
+  - Điều tra một incident phải đi qua ~50 service của 12 team.
   - Một tính năng đơn giản cần ~10 điểm chạm (ví dụ năm 2018).
-  - Team viết code trong service của nhau, deploy hộ nhau, tạo ra những "monolith nối mạng".
+  - Team viết code trong service của nhau, deploy hộ nhau, tạo ra những "monolith nối network".
 
 ## Thay đổi chính
 **DOMA** dựa trên ý tưởng: coi microservice là "thư viện có thêm chi phí I/O", và cả hệ thống là một chương trình phân tán lớn. Áp dụng các nguyên tắc đã có (DDD, Clean Architecture, thiết kế hướng interface).

@@ -21,7 +21,7 @@ fulltext: true
 
 ## Thay đổi chính
 - **Pinot:** kho phân tán dạng cột, thêm được loại index mới, nén riêng cho từng dimension khó (hàng trăm kỹ năng mỗi member, nhóm, công ty đang theo dõi).
-- Quản lý cụm bằng **Helix**; ingest gần realtime từ **Kafka**, Hadoop cho bootstrap và đối soát.
+- Quản lý cluster bằng **Helix**; ingest gần realtime từ **Kafka**, Hadoop cho bootstrap và đối soát.
 - Dữ liệu chia **segment theo thời gian** nên hết hạn dữ liệu chỉ là bỏ segment.
 - Làm lặp khoảng tám tháng trước khi có sản phẩm đầu tiên.
 

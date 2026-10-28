@@ -2,7 +2,7 @@
 type: "source"
 company: "LinkedIn"
 year: 2018
-year_note: "Sự cố load test ngày 2018-02-05; bài đăng 2018-05 (URL /blog/2018/05/). Bài ngoài sheet, lấy ở đợt 55."
+year_note: "Incident load test ngày 2018-02-05; bài đăng 2018-05 (URL /blog/2018/05/). Bài ngoài sheet, lấy ở đợt 55."
 stage: "3. Quy mô lớn"
 difficulty: "Trung bình"
 assessed_by: wiki

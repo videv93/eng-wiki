@@ -22,7 +22,7 @@ fulltext: true
 - Sản phẩm của các shop B2C Nhật (Mercari Shops) phải xuất hiện gần real-time trên Global Foundation. Hai thế giới khác data model: C2C một món một listing; B2C một sản phẩm có nhiều biến thể (cỡ, màu), mỗi biến thể tồn kho riêng. Hàng triệu sản phẩm, hàng nghìn shop.
 
 ## Thay đổi chính
-- **Hai đường đồng bộ qua cùng một service ProductSync:**
+- **Hai đường sync qua cùng một service ProductSync:**
   - **Live sync:** event Pub/Sub (tạo/sửa/xoá sản phẩm, đổi tồn kho), giao qua **PubSub gRPC Pusher** (sản phẩm nội bộ của Mercari, đẩy message thành request gRPC với tốc độ kiểm soát được). Mỗi event **gọi API của Shops để lấy trạng thái mới nhất** thay vì tin payload.
   - **Historical sync:** batch từ file export BigQuery trên GCS cho listing cũ (hết hàng, ngừng bán) và để sửa dữ liệu lệch; cấu hình theo job: offset bắt đầu/kết thúc, kích thước trang, độ song song, rate limit.
 - **Sync Tracker:** chống trùng theo message ID, kiểm timestamp chống event đến sai thứ tự, ghi lại để giám sát và audit.

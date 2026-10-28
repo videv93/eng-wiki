@@ -24,7 +24,7 @@ fulltext: true
 - Vitess lan truyền thay đổi **bất đồng bộ** (đọc binlog rồi áp vào bảng bóng), nên lúc nào hai bảng cũng có thể lệch một chút.
 - **Các cách cũ:**
   - **fb-osc:** đổi tên hai bước, có khoảnh khắc **bảng không tồn tại** nên app gặp lỗi lạ; công cụ chết giữa hai lần đổi tên thì sao?
-  - **gh-ost:** khoá bảng bằng một cơ chế phức tạp, trông nguyên tử với app; nhưng dựa vào thứ tự ưu tiên khoá nội bộ của MySQL, và có người dùng chỉ ra trường hợp thứ tự đó không đúng.
+  - **gh-ost:** table lock bằng một cơ chế phức tạp, trông nguyên tử với app; nhưng dựa vào thứ tự ưu tiên khoá nội bộ của MySQL, và có người dùng chỉ ra trường hợp thứ tự đó không đúng.
 
 ## Thay đổi chính: cut-over nhiều lớp của Vitess
 Mục tiêu: với app trông như nguyên tử (tệ nhất là chờ vài giây, không có lỗi lạ), và chắc chắn không có lệnh ghi nào lọt vào bảng gốc trong lúc bắt kịp.
@@ -36,7 +36,7 @@ Mục tiêu: với app trông như nguyên tử (tệ nhất là chờ vài giâ
 
 ## Bài học cho SWE
 - **Có một proxy trên đường đi của mọi query** cho phép đệm traffic trong lúc đổi, cùng ý với PgBouncer tạm dừng query của GoCardless ([[gocardless-2017-incident-postgres]]) ([[migration-khong-downtime]]).
-- Kết hợp **cơ chế mềm** (đệm, chờ) với **bảo đảm cứng** (đổi tên bảng làm ghi trở nên bất khả). Đừng dựa vào `sleep` hay thứ tự khoá ngầm.
+- Kết hợp **cơ chế mềm** (đệm, chờ) với **bảo đảm cứng** (đổi tên bảng làm ghi trở nên bất khả). Đừng dựa vào `sleep` hay thứ tự lock ngầm.
 - Thiết kế mọi bước để **quay lui được**, và ghi ý định trước khi làm (audit) để process khác khôi phục được nếu mình chết giữa chừng.
 - Schema migration là một loại deploy cần giới hạn thời gian chờ, cùng tinh thần `lock_timeout` của GoCardless ([[deploy-va-release-an-toan]]).
 

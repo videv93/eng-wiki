@@ -34,7 +34,7 @@ fulltext: true
 
 ## Bài học cho SWE
 - Muốn đổi mô hình mà không phá người dùng cũ: thêm cấu trúc mới chạy song song (`app/` cạnh `pages/`) và để từng phần chuyển sang.
-- Đẩy render về server làm điều hướng phải chờ mạng; đề xuất này (một thiết kế, chưa phải kết quả đo) trả lời bằng phần "hiện ngay" và cache theo đơn vị nhỏ.
+- Đẩy render về server làm điều hướng phải chờ network; đề xuất này (một thiết kế, chưa phải kết quả đo) trả lời bằng phần "hiện ngay" và cache theo đơn vị nhỏ.
 
 ## Liên quan
 - [[vercel-2024-hanh-trinh-caching]] · [[vercel-2026-next-16-3-instant-navigations]] · [[vercel-2020-incremental-adoption]]

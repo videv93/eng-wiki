@@ -23,7 +23,7 @@ fulltext: true
 - Các bảo đảm này đã được test kỹ trên **một node**. Cấu hình HA đặt ra bài toán mới: ghi chỉ đi vào **leader**, replica chỉ phục vụ đọc và tự đuổi theo giao dịch theo nhịp riêng. Khi leader chết phải bầu leader mới nhanh dưới tải nặng; replica có thể chưa kịp có giao dịch mới nhất, nên read-your-own-writes phải được kiểm dưới nhiều kiểu lỗi.
 
 ## Thay đổi chính
-- Chọn **Jepsen**: sinh ngẫu nhiên thao tác đọc/ghi, ghi lại thời điểm và thời lượng từng thao tác, đồng thời gây lỗi (mạng, giết thành phần, tải ngẫu nhiên); sau đó dùng model **Knossos** để chứng minh lịch sử thao tác có linearizable hay không.
+- Chọn **Jepsen**: sinh ngẫu nhiên thao tác đọc/ghi, ghi lại thời điểm và thời lượng từng thao tác, đồng thời gây lỗi (network, giết thành phần, tải ngẫu nhiên); sau đó dùng model **Knossos** để chứng minh lịch sử thao tác có linearizable hay không.
 - **Chạy Jepsen trong Docker** để ai cũng chạy được bằng `docker-compose up`, cả local lẫn CI: container `jepsen-control` điều phối (setup, sinh dữ liệu, gây lỗi), 5 container `jepsen-nX` chạy hệ cần test, container cho tác nhân gây lỗi (nemesis).
 - **Đọc kết quả** qua `jepsen.log` và `timeline.html`: cột đầu là sự kiện của nemesis, các cột sau là từng worker. Xanh là thành công, đỏ là thất bại (trạng thái không đổi), cam là **không xác định**; exception không được xử lý bị Jepsen coi là không xác định vì nó không biết trạng thái đã đổi hay chưa.
 

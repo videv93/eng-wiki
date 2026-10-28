@@ -18,7 +18,7 @@ fulltext: true
 
 ## Bối cảnh
 - **PSE-kafka** consume message giá khách sạn từ Kafka và đẩy quảng cáo sang một dịch vụ Ads bên ngoài, tức là tạo doanh thu trực tiếp. Mỗi giá có hạn dùng, nên lag càng lớn thì càng đẩy giá đã hết hạn.
-- Triệu chứng kéo dài: CPU production chỉ khoảng 10%; khởi động lâu mới vào được consumer group, kéo dài mọi lần deploy; **lag cao**, và số replica đã bằng số partition nên không thêm pod được nữa. Đã có **19 sự cố P1**.
+- Triệu chứng kéo dài: CPU production chỉ khoảng 10%; khởi động lâu mới vào được consumer group, kéo dài mọi lần deploy; **lag cao**, và số replica đã bằng số partition nên không thêm pod được nữa. Đã có **19 incident P1**.
 
 ## Điều tra
 - Tái hiện dễ ở môi trường test: đẩy đủ message thì lag tăng trong khi tốc độ consume và CPU giảm. Không chạm giới hạn phần cứng nên lỗi nằm ở phần mềm.

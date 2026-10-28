@@ -2,7 +2,7 @@
 type: "source"
 company: "GoCardless"
 year: 2020
-year_note: "Sự cố ngày 2020-10-25; trang ghi \"Last edited Jun 2024\" do chuyển CMS."
+year_note: "Incident ngày 2020-10-25; trang ghi \"Last edited Jun 2024\" do chuyển CMS."
 stage: "3. Quy mô lớn"
 difficulty: "Trung bình"
 assessed_by: wiki   # sheet "Roadmap đọc" không có stage/difficulty
@@ -38,7 +38,7 @@ fulltext: true
 - **Thành phần ai cũng phụ thuộc là điểm hỏng chung**, giống Tenant Service của Cloudflare ([[cloudflare-2025-outage-dashboard-api]]). Phụ thuộc lúc khởi động khác hẳn phụ thuộc lúc chạy: chỉ cái sau mới giết được app đang khoẻ.
 - Gia hạn tự động chưa đủ: thành phần dùng chứng chỉ phải **nạp lại** được; cần đo chứng chỉ thật đang được phục vụ, không chỉ chứng chỉ trong kho.
 - Tắt retry để "dễ đoán" có thể biến lỗi tạm thời thành lỗi chết người.
-- Chẩn đoán vội theo giả định ("chứng chỉ hết hạn thì tạo lại") làm chậm khôi phục ([[su-co-va-postmortem]]). Cùng họ sự cố chứng chỉ: Mozilla 2019 ([[mozilla-2019-su-co-add-ons-chung-chi]]).
+- Chẩn đoán vội theo giả định ("chứng chỉ hết hạn thì tạo lại") làm chậm khôi phục ([[su-co-va-postmortem]]). Cùng họ incident chứng chỉ: Mozilla 2019 ([[mozilla-2019-su-co-add-ons-chung-chi]]).
 
 ## Liên quan
 - [[su-co-va-postmortem]]

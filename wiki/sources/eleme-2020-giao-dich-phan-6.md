@@ -28,7 +28,7 @@ fulltext: true
 - **ToB/ToD, một thiết kế sai:** đầu 2016, khi tách mô hình tự giao hàng (BOD), giao dịch bị cắt thành các đoạn đơn ToB (gói dịch vụ cho merchant) và ToD (giao hàng). Kết quả:
   - user và merchant vẫn phải thấy mọi đoạn;
   - kênh ToD thành đường duy nhất giữa nền tảng và hệ logistics nên chịu tải nặng;
-  - dữ liệu đồng bộ offline.
+  - dữ liệu sync offline.
 
   Tác giả từng phản đối nhưng bị bác. Sau đó họ gộp ToB/ToD thành dữ liệu mở rộng của đơn hàng, chỉ đẩy dữ liệu giao hàng cần thiết qua kênh realtime, đổi từ message sang **RPC có token idempotent + consumer kéo bù**. Lý do: hai data center (nền tảng và logistics) ở hai thành phố, gọi xuyên DC nhiều lần làm xấu trải nghiệm.
 - **Kiến trúc phía merchant chia theo tầng kỹ thuật** (tầng hạ tầng chung bọc DB/Redis) khiến dữ liệu cùng domain nằm rải ở nhiều service. Họ gom lại theo domain.
@@ -39,7 +39,7 @@ fulltext: true
   - "tấn công vấn đề, không tấn công người".
 
 ## Tổng kết của tác giả
-Kiến trúc nên tiến hoá **theo nghiệp vụ và có tầm nhìn**, không phải theo sự cố. Nhìn lại thì **một nửa** quá trình tiến hoá của họ đến từ sự cố.
+Kiến trúc nên tiến hoá **theo nghiệp vụ và có tầm nhìn**, không phải theo incident. Nhìn lại thì **một nửa** quá trình tiến hoá của họ đến từ incident.
 
 ## Bài học cho SWE
 - **Tách service theo khác biệt của miền vấn đề và mức yêu cầu** (thuận và nghịch), kèm tách team theo Conway. Không tách theo tầng kỹ thuật ([[monolith-va-microservices]]).

@@ -23,11 +23,11 @@ fulltext: true
 - Poka-yoke (chống sai) là cơ chế trong quy trình ngăn, sửa hoặc làm lộ lỗi của người ngay khi nó xảy ra.
 
 ## Thay đổi chính
-- **Infrastructure-Application pattern** (theo loạt bài của Martin Atkins): hạ tầng dùng chung (cụm ECS, ALB, security group, Route 53, database, S3) do đội nền tảng quản trong Terraform riêng; developer chỉ quản phần hạ tầng của ứng dụng. Khác bản gốc, dữ liệu dùng chung giữa hai tầng không đi qua Consul mà tra thẳng API của nhà cung cấp, nên tầng tài khoản có thể viết bằng CloudFormation, CDK hay công cụ khác.
+- **Infrastructure-Application pattern** (theo loạt bài của Martin Atkins): hạ tầng dùng chung (cluster ECS, ALB, security group, Route 53, database, S3) do đội nền tảng quản trong Terraform riêng; developer chỉ quản phần hạ tầng của ứng dụng. Khác bản gốc, dữ liệu dùng chung giữa hai tầng không đi qua Consul mà tra thẳng API của nhà cung cấp, nên tầng tài khoản có thể viết bằng CloudFormation, CDK hay công cụ khác.
 - **Poka-yoke 1, module hai tầng:** module cấp thấp không chủ kiến (ví dụ `ecs-service`: service, autoscaling target, policy scale lên/xuống theo alarm bộ nhớ), bọc trong module có chủ kiến theo ứng dụng (thêm SNS, SQS...). Bắt buộc tạo ứng dụng qua module có chủ kiến thì thực hành tốt (mã hoá, security group đúng, IAM role, ACL của S3) có sẵn.
 - **Poka-yoke 2, tra cứu thay vì danh sách:** dùng `data` source với filter (AMI theo tag, cluster, VPC) thay vì bắt developer duy trì danh sách biến.
 - Đặt nội suy/ghép chuỗi ở một chỗ, tên tài nguyên nhất quán.
-- **Poka-yoke 3, state locking:** khoá state khi deploy để hai lần apply không đè nhau và lộ ra khi có người đang chạy.
+- **Poka-yoke 3, state locking:** lock state khi deploy để hai lần apply không đè nhau và lộ ra khi có người đang chạy.
 
 ## Vì sao
 - Theo tác giả: poka-yoke cho developer thất bại sớm, nhanh, mà không làm hỏng thứ họ không được đụng tới; giảm downtime và hiểu lầm khi deploy nhiều.

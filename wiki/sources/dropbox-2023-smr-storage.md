@@ -28,14 +28,14 @@ fulltext: true
 - **Tương lai:**
   - HAMR, hướng tới ổ 50 TB+;
   - trọng tâm chuyển sang **chống rung**, vì track hẹp nên rung gây lỗi định vị đầu đọc;
-  - server thế hệ 7 (>6 PB/khung) buộc thiết kế lại mạng để rút và sửa dữ liệu đủ nhanh;
+  - server thế hệ 7 (>6 PB/khung) buộc thiết kế lại network để rút và sửa dữ liệu đủ nhanh;
   - có thể cần ổ dual-actuator để giữ đủ IOPS/TB.
 
 ## Vì sao
 Theo Dropbox: giảm chi phí mỗi exabyte, giảm điện, mục tiêu bền vững. Đây là lợi thế chỉ có được khi tự sở hữu phần cứng.
 
 ## Bài học cho SWE
-- **Mật độ tăng thì nút thắt dời chỗ**: từ dung lượng sang IOPS/TB, tốc độ sửa dữ liệu qua mạng, độ rung. Cùng mạch với [[dropbox-2022-magic-pocket-bo-ssd-cache]].
+- **Mật độ tăng thì nút thắt dời chỗ**: từ dung lượng sang IOPS/TB, tốc độ sửa dữ liệu qua network, độ rung. Cùng mạch với [[dropbox-2022-magic-pocket-bo-ssd-cache]].
 - Kiểm thử ở quy mô lớn mới lộ ra những bug chỉ xuất hiện sau nhiều giờ chạy hoặc trên nhiều ổ.
 - Đây là mặt "lợi" của build vs buy: tối ưu sâu tới tận phần cứng, điều không làm được trên S3 ([[dropbox-2016-magic-pocket]]).
 

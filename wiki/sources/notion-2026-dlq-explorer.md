@@ -17,7 +17,7 @@ fulltext: true
 **[[notion]] · 2026 · 3. Quy mô lớn · Độ khó: Cơ bản** — [bài gốc](https://www.notion.com/blog/building-observability-into-notions-dead-letter-queue)
 
 ## Bối cảnh
-- Gần như mọi thao tác ở Notion có một task nền chạy qua job queue: thông báo khi bị @-mention, index trang cho search, sinh embedding, đồng bộ lịch, export workspace. Queue phân phối việc sao cho không workspace hay team nào chiếm hết worker.
+- Gần như mọi thao tác ở Notion có một task nền chạy qua job queue: thông báo khi bị @-mention, index trang cho search, sinh embedding, sync lịch, export workspace. Queue phân phối việc sao cho không workspace hay team nào chiếm hết worker.
 - Task thử hết số lần retry thì vào **dead-letter queue (DLQ)**: một bản ghi `DeadTask` ghi vào **bucket S3 riêng của mỗi cell**, chứa tên event, task group, workspace ID, actor, toàn bộ payload JSON, cell đích, loại lỗi, stack trace, thời điểm enqueue, số lần thử, thời điểm vào DLQ.
 - Trước đây cách duy nhất để xem DLQ là AWS CLI với quyền đọc S3 trực tiếp: cần đúng credentials, biết bucket nào, tự viết query. Theo Notion, **nhiều lỗi không được điều tra kỹ** vì quá phiền; quyền S3 rộng lại là thứ họ đang muốn thu hẹp.
 

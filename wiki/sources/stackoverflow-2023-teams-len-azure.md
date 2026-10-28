@@ -25,7 +25,7 @@ fulltext: true
   - **tuân thủ SOC 2** dễ hơn trên Azure (lần SOC 2 đầu năm 2020 rất tốn công);
   - dễ dựng ephemeral environment để thử nghiệm.
 - **Kiến trúc multi-tenant hai tầng:**
-  - DB trung tâm `Sites` liệt kê 173 site của mạng; mỗi site có DB nội dung riêng; site được chọn theo host;
+  - DB trung tâm `Sites` liệt kê 173 site của network; mỗi site có DB nội dung riêng; site được chọn theo host;
   - Teams là tầng tenant thứ hai: `stackoverflow.com/c/yourteam`;
   - dữ liệu riêng tư nằm trong vùng khoá kín **TFZ** (kỹ sư không truy cập được, trừ thủ tục "break-the-glass"), nhưng vẫn dùng chung DB `Sites` với site public.
 
@@ -42,7 +42,7 @@ fulltext: true
   - công cụ dời một team hoặc một nhóm team sang cha mới, **và dời ngược lại được**;
   - thứ tự: team nội bộ trước ("nếu có gì vỡ thì mình chịu trước"), rồi team free → Basic → Business;
   - redirect cho các URL cũ. Trang cài tích hợp Jira không chạy được với redirect (vì iframe), nên phải thay host header;
-  - **sự cố:** truy cập team đã dời qua URL cũ khiến code nạp lại toàn bộ cache site mỗi lần, một thao tác rất đắt, và "có lẽ đã làm sập site một hai lần".
+  - **incident:** truy cập team đã dời qua URL cũ khiến code nạp lại toàn bộ cache site mỗi lần, một thao tác rất đắt, và "có lẽ đã làm sập site một hai lần".
 - Xong pha 1 vào 12/2022, sau gần một năm.
 
 ## Vì sao

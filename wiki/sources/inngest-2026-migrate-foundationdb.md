@@ -28,7 +28,7 @@ fulltext: true
   - metadata service ánh xạ account → shard, cache trong Redis;
   - khi dời account: cập nhật ánh xạ, xoá cache. Nếu một request đã lấy ánh xạ cũ ngay trước đó: cùng database thì không sao; khác database thì migration phải gom phần sót lại.
 - **Dời account giữa shard:**
-  - cùng database: chỉ đổi quyền sở hữu, **không chép item**. Trước khi dời phải chờ không còn lease đang xử lý hay item đang bay, rồi khoá queue nguồn;
+  - cùng database: chỉ đổi quyền sở hữu, **không chép item**. Trước khi dời phải chờ không còn lease đang xử lý hay item đang bay, rồi lock queue nguồn;
   - khác database: chép từng item (thêm ở đích trước, xoá ở nguồn sau). Hai database không chung transaction được, nên dựa vào ID ổn định và xử lý trùng.
   - Item giữ nguyên thời điểm đến hạn. Hiện rebalancing làm bằng tay; tự động theo tải là bước tiếp.
 - **Công bằng khi không còn đơn luồng:** nhiều executor cùng lease việc, mỗi bước claim/xoá là một transaction FDB. Để account nhiều function không chiếm hết executor, họ dùng hai kiểu scan:

@@ -23,11 +23,11 @@ fulltext: true
 
 ## Ba kiểu sử dụng (theo ClickHouse)
 - **Migrate online một lần:** khách đã chạy analytics trên TimescaleDB, khi dữ liệu lớn lên thì phải tinh chỉnh nhiều; chuyển sang ClickHouse.
-- **Migrate từng bước:** ứng dụng phức tạp nên dời từng workload, **dời phần đọc trước rồi mới dời đường ghi**; CDC giữ hai bên đồng bộ với latency vài giây trong suốt thời gian chuyển.
+- **Migrate từng bước:** ứng dụng phức tạp nên dời từng workload, **dời phần đọc trước rồi mới dời đường ghi**; CDC giữ hai bên sync với latency vài giây trong suốt thời gian chuyển.
 - **Cùng tồn tại:** TimescaleDB giữ giao dịch/time-series, ClickHouse phục vụ analytics; CDC là cầu nối lâu dài.
 
 ## Thay đổi chính
-- Có **nạp ban đầu** (snapshot) và **đồng bộ liên tục** (CDC) nhờ logical replication có sẵn của Postgres.
+- Có **nạp ban đầu** (snapshot) và **sync liên tục** (CDC) nhờ logical replication có sẵn của Postgres.
 - Nạp ban đầu **song song trong một bảng** bằng cách chia theo `ctid` (vị trí vật lý của dòng): theo ClickHouse, hàng TB trong vài giờ thay vì vài ngày.
 - **Hypertable chia thành chunk** (bảng con). Logical replication ghi nhận thay đổi ở chunk; Postgres partition thường có tuỳ chọn `publish_via_partition_root` để quy về bảng cha, hypertable thì không, nên PeerDB tự tra bảng cha khi xử lý. Chunk mới tạo nằm trong schema nội bộ `_timescaledb_internal`; thêm schema này vào publication thì bắt được mọi chunk về sau.
 - **Hypertable nén** không có cột `ctid`, nên nạp song song lỗi; bản sửa tự phát hiện và lùi về nạp một luồng.

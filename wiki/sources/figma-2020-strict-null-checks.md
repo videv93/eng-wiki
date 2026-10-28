@@ -18,7 +18,7 @@ fulltext: true
 
 ## Bối cảnh
 - Figma dùng TypeScript từ trước bản 2.0 (khi `strictNullChecks` ra đời); code mới vẫn không nhất thiết qua được cờ này. Bật cờ trên frontend khoảng 1.162 file sinh hơn 4.000 lỗi, sửa một lỗi thường lộ thêm lỗi khác.
-- Theo số liệu sự cố của Figma, một vài sự cố mức nghiêm trọng cao đã có thể bị chặn bởi strict null checks.
+- Theo số liệu incident của Figma, một vài incident mức nghiêm trọng cao đã có thể bị chặn bởi strict null checks.
 - Codebase tăng từ 376 nghìn lên 464 nghìn dòng trong thời gian migration.
 
 ## Thay đổi chính

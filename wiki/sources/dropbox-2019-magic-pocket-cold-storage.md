@@ -35,7 +35,7 @@ fulltext: true
 - **Tiết kiệm:** warm là 1+1 (tổng `2 ×` hệ số replication nội bộ), cold 3 region là 2+1 (`1,5 ×`), **giảm 25% đĩa**; 4 region 3+1 giảm 33%. Dữ liệu chưa bị xoá khỏi warm cho tới khi qua nhiều vòng kiểm tra.
 
 ## Vì sao
-- Cross-region đầy đủ là chi phí lớn nhất; cold data hiếm khi đọc nên đổi chi phí mạng lấy chi phí đĩa là đáng.
+- Cross-region đầy đủ là chi phí lớn nhất; cold data hiếm khi đọc nên đổi chi phí network lấy chi phí đĩa là đáng.
 
 ## Bài học cho SWE
 - Theo nhóm tác giả: **thêm ràng buộc** (giữ failure domain độc lập bằng mọi giá) loại thiết kế sớm; **bỏ một ràng buộc ngầm** (đọc trong một region) mở ra lời giải mới.

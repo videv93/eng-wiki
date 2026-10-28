@@ -21,7 +21,7 @@ fulltext: true
 - Họ đã có giải pháp đẩy dữ liệu mới sang warehouse bất đồng bộ; phần dữ liệu cũ từ trước đó vẫn nằm trong DB.
 
 ## Thay đổi chính
-1. **Export** bằng SqlPackage ra file `bacpac` (công cụ export của portal chỉ cho DB tới 200 GB). Chạy từ một VM tạm có accelerated networking trong mạng nội bộ. Nén `Fast` nhanh hơn `Maximum` khoảng 2 giờ, file lớn hơn chưa tới 10%. 3 TB thành khoảng **100 GB**, mất vài giờ, chạy ban đêm.
+1. **Export** bằng SqlPackage ra file `bacpac` (công cụ export của portal chỉ cho DB tới 200 GB). Chạy từ một VM tạm có accelerated networking trong internal network. Nén `Fast` nhanh hơn `Maximum` khoảng 2 giờ, file lớn hơn chưa tới 10%. 3 TB thành khoảng **100 GB**, mất vài giờ, chạy ban đêm.
 2. **Thử import lại** từ file trước (SSMS lỗi, SqlPackage thì được) để chắc dữ liệu dùng lại được khi cần audit.
 3. **AzCopy** lên container tầng archive: vài phút.
 4. Xoá dữ liệu cũ rồi **SHRINK** (`WAIT_AT_LOW_PRIORITY`), mất vài giờ.

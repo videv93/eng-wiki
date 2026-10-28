@@ -25,7 +25,7 @@ fulltext: true
 ## Thiết kế ban đầu: một container chứa tất cả
 - Session, harness, sandbox chung một container: sửa file là syscall trực tiếp, không có ranh giới service phải thiết kế.
 - Nhưng container thành **pet**: container chết là mất session; container treo thì phải "chăm" cho sống lại. Cửa sổ duy nhất để nhìn vào là luồng sự kiện WebSocket, không cho biết lỗi ở đâu (bug harness, mất gói, container offline trông như nhau). Muốn gỡ thì phải mở shell vào container, mà container chứa dữ liệu user, nên thực tế là **không gỡ lỗi được**.
-- Harness giả định mọi thứ model làm việc nằm cùng container; khách muốn nối vào VPC của họ thì phải peer mạng hoặc tự chạy harness.
+- Harness giả định mọi thứ model làm việc nằm cùng container; khách muốn nối vào VPC của họ thì phải peer network hoặc tự chạy harness.
 
 ## Thay đổi chính
 - **Harness ra khỏi container.** Nó gọi sandbox như mọi tool: `execute(name, input) → string`. Container thành **cattle**: chết thì harness nhận lỗi tool call, model quyết định retry thì dựng container mới bằng công thức chuẩn `provision({resources})`.

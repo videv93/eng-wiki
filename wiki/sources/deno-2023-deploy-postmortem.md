@@ -29,7 +29,7 @@ fulltext: true
 ## Khắc phục (theo Deno)
 - Cải thiện khả năng cấp thêm tài nguyên cho ứng dụng bị spike bất thường.
 - Escalate on-call nhanh hơn; cập nhật status page kịp thời hơn.
-- Xem lại cách host code module, để sự cố ở `deno.com`/Deploy không kéo theo việc quản lý dependency của mọi chương trình Deno.
+- Xem lại cách host code module, để incident ở `deno.com`/Deploy không kéo theo việc quản lý dependency của mọi chương trình Deno.
 
 ## Bài học cho SWE
 - Hạ tầng mà cả hệ sinh thái phụ thuộc (registry) không nên chung số phận với website marketing ([[do-tin-cay-va-multi-region]]).

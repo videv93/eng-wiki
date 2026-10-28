@@ -21,13 +21,13 @@ fulltext: true
 - Theo Notion, đây không phải "copy môi trường sang region mới". Hệ thống dữ liệu (search, audit log, analytics, AI) phải biết mình đang ở region nào mà không để dữ liệu chảy qua region khác.
 
 ## Thay đổi chính
-- **Chuẩn bị:** tách hạ tầng thành các **mạng riêng cô lập**, mỗi mạng xử lý một lát dữ liệu ứng dụng và ít giao tiếp chéo. Mọi xử lý và lưu trữ của một workspace nằm trong cùng một mạng, nên **workspace ID là khoá định tuyến và phân vùng chính**, cùng khoá shard từ 2021 ([[notion-2021-shard-postgres]]). Theo Notion, hệ thống scale linh hoạt (nhiều mạng cô lập) thì đa region gần như "miễn phí" về mặt mẫu hình.
-- **Data lake theo region:** CDC bằng Debezium (trên Kubernetes) từ Postgres → Kafka → Spark → data lake của region. Search của workspace EU có cụm Elasticsearch riêng, chỉ index dữ liệu EU.
+- **Chuẩn bị:** tách hạ tầng thành các **private network cô lập**, mỗi network xử lý một lát dữ liệu ứng dụng và ít giao tiếp chéo. Mọi xử lý và lưu trữ của một workspace nằm trong cùng một network, nên **workspace ID là khoá định tuyến và phân vùng chính**, cùng khoá shard từ 2021 ([[notion-2021-shard-postgres]]). Theo Notion, hệ thống scale linh hoạt (nhiều isolated network) thì đa region gần như "miễn phí" về mặt mẫu hình.
+- **Data lake theo region:** CDC bằng Debezium (trên Kubernetes) từ Postgres → Kafka → Spark → data lake của region. Search của workspace EU có cluster Elasticsearch riêng, chỉ index dữ liệu EU.
 - **AI theo region:** bảng ánh xạ trung tâm workspace → region quyết định onboarding chạy ở đâu; embedding lưu trong vector DB của region.
-- **Điều phối tập trung, xử lý theo region:** giữ một Airflow ở US vì nó không đụng dữ liệu khách, chỉ gửi việc tới cụm EMR của đúng region. DAG lặp qua các region và sinh task theo region.
+- **Điều phối tập trung, xử lý theo region:** giữ một Airflow ở US vì nó không đụng dữ liệu khách, chỉ gửi việc tới cluster EMR của đúng region. DAG lặp qua các region và sinh task theo region.
 - **Event logging:**
   - client gửi header workspace ID, worker Cloudflare định tuyến tới đúng region;
-  - server luôn ở đúng mạng nên ghi vào load balancer cục bộ;
+  - server luôn ở đúng network nên ghi vào load balancer cục bộ;
   - endpoint lọc dữ liệu khách → Kafka của region → bảng Snowflake của region → view gộp.
 
   Nhân dịp này họ thay pipeline Flink tự quản (2022) bằng Snowpipe streaming connector managed.

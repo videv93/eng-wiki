@@ -22,7 +22,7 @@ fulltext: true
 
 ## Thay đổi chính
 - **SOA thất bại một nửa:** hơn một năm rưỡi mới xong mốc 1 (tách chức năng lõi ra RPC, quy trình production readiness); càng nhiều team và service vào đường đi của traffic khách, càng khó giữ độ tin cậy, nhất là khi bắt team sản phẩm tự vận hành service.
-- **Phân loại lại:** hệ lớn, phức tạp (chia sẻ file: trạng thái, quyền, quota) vẫn là service riêng do team lớn vận hành; phần lớn tính năng là **nhỏ, tự đủ** (trang chủ) và không cần service tự vận hành, vì sự cố của chúng có chung kiểu (spike từ ngoài, service phía dưới lỗi).
+- **Phân loại lại:** hệ lớn, phức tạp (chia sẻ file: trạng thái, quyền, quota) vẫn là service riêng do team lớn vận hành; phần lớn tính năng là **nhỏ, tự đủ** (trang chủ) và không cần service tự vận hành, vì incident của chúng có chung kiểu (spike từ ngoài, service phía dưới lỗi).
 - **Atlas, nền tảng managed "giống serverless":** developer chỉ viết interface và cài đặt endpoint; nền tảng tạo cluster, đẩy code, giám sát.
   - **Atlasservlet:** gom route theo tính năng (hơn 200 servlet cho hơn 5.000 route), mỗi cái một thư mục riêng do **một chủ sở hữu**, người khác không import được (Bazel visibility); phá import cycle mất nhiều năm với script và refactor, chặn tái phát bằng cùng cơ chế.
   - **Mỗi servlet một cluster:** cô lập lỗi mặc định, đẩy độc lập; cấu hình sinh tự động (dưới 50 dòng boilerplate); Envoy định tuyến theo route; giữa service dùng gRPC, HTTP qua gRPC-HTTP transcoding của Envoy; adapter chuyển endpoint cũ sang interface gRPC, chạy được ở cả Metaserver lẫn Atlas trong lúc chuyển.

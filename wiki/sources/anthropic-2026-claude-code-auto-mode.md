@@ -19,8 +19,8 @@ fulltext: true
 > Bài của nhà cung cấp mô tả tính năng của sản phẩm mình, số liệu tự đo; mọi nhận định ghi "theo Anthropic".
 
 ## Bối cảnh
-- Mặc định Claude Code hỏi người dùng trước khi chạy lệnh hay sửa file; theo Anthropic người dùng chấp nhận **93%** số lời hỏi, dẫn tới "mỏi duyệt" và duyệt không còn chú ý. Hai lối thoát sẵn có: sandbox (an toàn nhưng tốn công cấu hình cho từng khả năng mới, hỏng khi cần mạng hay host) và cờ bỏ qua mọi quyền (không bảo vệ gì).
-- Nhật ký sự cố nội bộ về hành vi agent: xoá branch remote do hiểu sai yêu cầu, tải token GitHub của engineer lên cụm compute nội bộ, chạy migration vào database production. Phần lớn là agent **quá hăng hái**: hiểu mục tiêu, muốn giúp, nhưng làm vượt phạm vi người dùng cho phép.
+- Mặc định Claude Code hỏi người dùng trước khi chạy lệnh hay sửa file; theo Anthropic người dùng chấp nhận **93%** số lời hỏi, dẫn tới "mỏi duyệt" và duyệt không còn chú ý. Hai lối thoát sẵn có: sandbox (an toàn nhưng tốn công cấu hình cho từng khả năng mới, hỏng khi cần network hay host) và cờ bỏ qua mọi quyền (không bảo vệ gì).
+- Nhật ký incident nội bộ về hành vi agent: xoá branch remote do hiểu sai yêu cầu, tải token GitHub của engineer lên cluster compute nội bộ, chạy migration vào database production. Phần lớn là agent **quá hăng hái**: hiểu mục tiêu, muốn giúp, nhưng làm vượt phạm vi người dùng cho phép.
 
 ## Thay đổi chính
 - **Hai lớp:** ở đầu vào, một probe phía server quét kết quả công cụ (file, trang web, output shell) và chèn cảnh báo khi trông giống prompt injection; ở đầu ra, một **classifier trên transcript** (Sonnet 4.6) xét từng hành động trước khi chạy, thay cho người duyệt.
@@ -36,7 +36,7 @@ fulltext: true
 
 ## Bài học cho SWE
 - Agent là một loại chủ thể mới của hệ phân quyền: câu hỏi không phải "có quyền không" mà "người dùng có cho phép **đúng hành động này** không"; mặc định mọi thứ agent tự chọn là chưa được phép.
-- Cổng phân loại hai tầng (rẻ, nhạy → đắt, chính xác) tách được chi phí khỏi recall; đo bằng cả tỉ lệ chặn nhầm trên traffic thật lẫn recall trên tập sự cố thật.
+- Cổng phân loại hai tầng (rẻ, nhạy → đắt, chính xác) tách được chi phí khỏi recall; đo bằng cả tỉ lệ chặn nhầm trên traffic thật lẫn recall trên tập incident thật.
 - Rule cho phép quá rộng lập ra trước đó có thể vô hiệu hoá lớp kiểm tra mới; khi đổi chế độ phải rà lại.
 
 ## Liên quan

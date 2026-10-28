@@ -29,7 +29,7 @@ read_via: browser
 
 ## Vì sao
 - Elasticsearch được chọn vì cần sắp xếp theo điểm liên quan tuỳ biến cho từng request ([[ha-tang-tim-kiem]]).
-- Mỗi lần refresh làm mất query cache, nên đổi độ tươi lấy tỉ lệ hit ([[cache-va-invalidation]]); gom ghi thành bulk để bớt áp lực lên cụm phục vụ đọc ([[batching-va-round-trip]]).
+- Mỗi lần refresh làm mất query cache, nên đổi độ tươi lấy tỉ lệ hit ([[cache-va-invalidation]]); gom ghi thành bulk để bớt áp lực lên cluster phục vụ đọc ([[batching-va-round-trip]]).
 
 ## Bài học cho SWE
 - Đo thời gian theo từng phase trước khi tối ưu; ở đây phase fetch, không phải query, là chỗ đáng sửa.

@@ -21,7 +21,7 @@ fulltext: true
 
 ## Thay đổi chính
 - Q1–Q4 2020: dựng hạ tầng chạy forecast **tự động mỗi tuần và theo yêu cầu**, phần tune nặng chạy vào cuối tuần; tune từ vài tháng xuống **vài giờ**.
-- Sau bước QA dữ liệu đầu vào, pipeline chia **ba nhánh**: *thị trường trưởng thành* (đủ lịch sử, mô hình time series, bỏ các gián đoạn một lần trước khi train); *thị trường mới* (ít dữ liệu: mô hình "proxy", phân cụm theo dữ liệu kinh tế vĩ mô và âm nhạc để tìm thị trường tương tự rồi học đường tăng trưởng của chúng, tức bài toán cold start); *mô hình tuỳ chỉnh* cho thị trường cần người can thiệp (phụ thuộc chiến dịch, thử model nghiên cứu, duyệt kết quả).
+- Sau bước QA dữ liệu đầu vào, pipeline chia **ba nhánh**: *thị trường trưởng thành* (đủ lịch sử, mô hình time series, bỏ các gián đoạn một lần trước khi train); *thị trường mới* (ít dữ liệu: mô hình "proxy", clustering theo dữ liệu kinh tế vĩ mô và âm nhạc để tìm thị trường tương tự rồi học đường tăng trưởng của chúng, tức bài toán cold start); *mô hình tuỳ chỉnh* cho thị trường cần người can thiệp (phụ thuộc chiến dịch, thử model nghiên cứu, duyệt kết quả).
 - Nhánh thị trường trưởng thành gồm các bước: tạo không gian tham số (lưu BigQuery) → gán nhãn train/test/validation → **tune song song** theo thị trường × lát cắt cross-validation × tổ hợp tham số (lúc đầu gọi thẳng Apache Beam, sau gói thành thư viện nội bộ) → chọn top model theo sai số có trọng số, kiểm trên holdout → chạy model tốt nhất → QC và **công cụ cho người kinh doanh nhập thông tin tương lai** (chiến dịch lớn quý sau) → tự sinh tóm tắt và biểu đồ cho cả công ty.
 - Công cụ: Dataflow (Beam do Google quản lý) cho việc cần song song lớn; job Python đóng Docker chạy trên Kubernetes cho việc nhỏ.
 

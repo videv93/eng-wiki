@@ -29,7 +29,7 @@ fulltext: true
    - consumer đọc trùng (webhook bị gọi hai lần, tốn tiền vì dịch vụ bên thứ ba tính theo lượt gọi);
    - cluster chính chết thì producer mất kết nối, và phần chưa kịp mirror (bất đồng bộ) bị mất;
    - region xa chịu thêm latency.
-3. **Active/passive:** đơn giản, có thứ tự. Đổi lại cụm passive ngồi không, region xa chịu latency, và **offset của consumer group khác nhau giữa hai cluster**. MirrorMaker 2 có checkpoint offset và `RemoteClusterUtils` để dịch offset, nhưng service phải tự biết mình đang chuyển cluster, tra offset và chỉ làm một lần. Làm sai thì đọc lại từ đầu.
+3. **Active/passive:** đơn giản, có thứ tự. Đổi lại cluster passive ngồi không, region xa chịu latency, và **offset của consumer group khác nhau giữa hai cluster**. MirrorMaker 2 có checkpoint offset và `RemoteClusterUtils` để dịch offset, nhưng service phải tự biết mình đang chuyển cluster, tra offset và chỉ làm một lần. Làm sai thì đọc lại từ đầu.
 4. **Active/active + Kafka Streams sắp lại thứ tự:** gửi **số phiên bản** của document trong header, một service sắp theo phiên bản rồi ghi ra topic `listing.ordered`. Chạy được, nhưng tốn công, thêm latency và tài nguyên. Tác giả khuyên không sắp theo timestamp ("không có thời điểm hiện tại").
 
 ## Kết luận (theo tác giả)
@@ -38,7 +38,7 @@ Mỗi cách đều có giá. Với nhiều trường hợp, **một cluster tr�
 ## Bài học cho SWE
 - **Thứ tự event chỉ được bảo đảm trong một log.** Nhân bản sang nhiều cluster là mất thứ tự, trừ khi có một nơi ghi duy nhất hoặc số phiên bản để sắp lại ([[realtime-va-fan-out]]).
 - Failover hệ streaming không chỉ là đổi địa chỉ broker: còn **offset của consumer** và việc xử lý trùng ([[do-tin-cay-va-multi-region]]).
-- Cân nhắc lại có thật cần đa region không: nhiều AZ trong một region thường đã đủ. Cùng câu hỏi với Coinbase (mất một AZ) và WarpStream (bán cụm đa region như tính năng cao cấp).
+- Cân nhắc lại có thật cần đa region không: nhiều AZ trong một region thường đã đủ. Cùng câu hỏi với Coinbase (mất một AZ) và WarpStream (bán cluster đa region như tính năng cao cấp).
 
 ## Liên quan
 - [[do-tin-cay-va-multi-region]]

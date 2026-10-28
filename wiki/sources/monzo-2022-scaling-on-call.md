@@ -29,7 +29,7 @@ fulltext: true
 - **Phi tập trung:** bỏ tầng primary/chuyên gia; **alert được định tuyến thẳng tới team sở hữu**, mỗi team trực cho hệ của mình.
 - Team Platform cung cấp **khung chung**: monitoring, alerting và định tuyến alert, để team nào cũng trực được dễ dàng.
 - **Engineering manager chịu trách nhiệm lịch trực** của team: đủ người, nghỉ bù sau khi bị page đêm, giảm việc trong tuần trực, chỉnh ngưỡng alert theo nhu cầu (ví dụ siết lại khi ra mắt sản phẩm), làm điểm leo thang cho team.
-- Thêm vai **technical incident manager**: nhóm lãnh đạo kỹ thuật được huấn luyện xử lý sự cố lớn, có quan hệ rộng trong tổ chức để thông tin chảy nhanh; người trực gọi được họ 24/7 qua công cụ sự cố.
+- Thêm vai **technical incident manager**: nhóm lãnh đạo kỹ thuật được huấn luyện xử lý incident lớn, có quan hệ rộng trong tổ chức để thông tin chảy nhanh; người trực gọi được họ 24/7 qua công cụ incident.
 - Chạy retro định kỳ cho quy trình on-call.
 
 ## Vì sao
@@ -39,7 +39,7 @@ fulltext: true
 ## Bài học cho SWE
 - Mô hình "một nhóm trực tuyến đầu cho mọi thứ" có trần: số service tăng làm kiến thức cần có tăng theo, đến lúc không ai đủ ([[xu-ly-su-co-va-on-call]]).
 - Phi tập trung on-call cần một nền tảng định tuyến alert tốt; chính nền tảng mới làm việc trao quyền khả thi ([[nen-tang-noi-bo-cho-service]]).
-- Phi tập trung phần sửa nhưng vẫn giữ một nhóm chỉ huy sự cố chung cho sự cố lớn.
+- Phi tập trung phần sửa nhưng vẫn giữ một nhóm incident commander chung cho incident lớn.
 
 ## Liên quan
 - [[monzo-2022-deploy-100-lan-ngay]] (cùng năm: deploy phi tập trung, guardrail tập trung)

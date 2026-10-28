@@ -23,11 +23,11 @@ fulltext: true
 - Cuối 2025 sao lưu E2EE đã dùng được passkey.
 
 ## Thay đổi chính
-- **Phân phối khoá đội HSM qua mạng:** client kiểm public key của đội HSM trước khi mở phiên. Ở WhatsApp các key này **gắn cứng trong app**; Messenger cần dựng đội HSM mới mà không bắt cập nhật app, nên key được gửi kèm phản hồi của HSM trong một gói xác thực **do Cloudflare ký và Meta ký kèm**; Cloudflare giữ log kiểm toán mọi gói.
+- **Phân phối khoá đội HSM qua network:** client kiểm public key của đội HSM trước khi mở phiên. Ở WhatsApp các key này **gắn cứng trong app**; Messenger cần dựng đội HSM mới mà không bắt cập nhật app, nên key được gửi kèm phản hồi của HSM trong một gói xác thực **do Cloudflare ký và Meta ký kèm**; Cloudflare giữ log kiểm toán mọi gói.
 - **Công bố bằng chứng mỗi lần dựng đội HSM mới** trên blog, để user tự kiểm theo mục Audit của whitepaper. Đội mới hiếm khi được dựng, thường vài năm một lần.
 
 ## Bài học cho SWE
-- Gắn cứng khoá tin cậy vào app là đơn giản nhưng khoá việc thay hạ tầng vào chu kỳ phát hành app; phân phối qua mạng cần một bên thứ ba ký để không thành cửa sau.
+- Gắn cứng khoá tin cậy vào app là đơn giản nhưng khoá việc thay hạ tầng vào chu kỳ phát hành app; phân phối qua network cần một bên thứ ba ký để không thành cửa sau.
 - Sự kiện hạ tầng hiếm (dựng đội HSM mới) là lúc dễ chèn thay đổi nhất, nên là lúc cần bằng chứng công khai nhất.
 
 ## Liên quan

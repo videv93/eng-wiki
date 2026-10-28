@@ -17,7 +17,7 @@ fulltext: true
 **[[twilio]] · 2014 · 2. Tăng trưởng · Độ khó: Trung bình** — [bài gốc](https://www.twilio.com/engineering/2014/06/26/how-we-replaced-our-data-pipeline-with-zero-downtime)
 
 ## Bối cảnh
-- Mỗi cuộc gọi hay tin nhắn đi qua các trạng thái **in-flight** (đổ chuông, đang gọi, xếp hàng), rồi thành bản ghi **post-flight** để lưu lâu dài và phân tích. Trước đây cả hai nằm chung một cụm MySQL.
+- Mỗi cuộc gọi hay tin nhắn đi qua các trạng thái **in-flight** (đổ chuông, đang gọi, xếp hàng), rồi thành bản ghi **post-flight** để lưu lâu dài và phân tích. Trước đây cả hai nằm chung một cluster MySQL.
 - **Ba vấn đề:**
   - **Tối ưu cho mọi thứ là không tối ưu cho gì:** in-flight cần ghi nhiều, post-flight cần đọc nhiều mà không sửa;
   - **DB dùng chung bị nhiều client truy cập trực tiếp:** thành điểm hỏng chung, khó biết lỗi của ai, mọi client gắn chặt vào công nghệ lưu trữ;
@@ -35,7 +35,7 @@ fulltext: true
   4. Tách DB in-flight: chỉ cần trỏ service sang DB mới.
   5. **Shard DB post-flight:**
      - định tuyến **đọc và ghi riêng**, để không có lúc một luồng ghi shard mới trong khi luồng khác còn đọc shard cũ;
-     - shard mới **làm slave của cụm cũ**, nên có đủ dữ liệu ngay khi chuyển;
+     - shard mới **làm slave của cluster cũ**, nên có đủ dữ liệu ngay khi chuyển;
      - chuyển đọc trước, ghi sau;
      - tránh trùng `AUTO_INCREMENT` khi cả hai master cùng nhận ghi: shard0 sinh số lẻ, shard1 số chẵn (`auto_increment_offset`/`increment`), rồi cắt replication;
      - xoá phần dữ liệu không còn thuộc shard và rebuild bảng để thu hồi dung lượng.

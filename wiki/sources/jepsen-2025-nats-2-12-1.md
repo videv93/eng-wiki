@@ -23,7 +23,7 @@ fulltext: true
 - 2.10.22: crash process có thể làm JetStream **quên luôn stream** (NATS tự tìm ra, sửa ở 2.10.23, 12/2024).
 - 2.12.1: không mất dữ liệu với partition, pause, crash process đơn giản. Nhưng **bitflip hoặc cắt cụt file `.blk` hay snapshot**, kể cả trên thiểu số node, làm mất một message, cả dải message, hoặc node xoá sạch dữ liệu stream; message có ở node này mà mất ở node khác.
 - **Mặc định fsync mỗi 2 phút nhưng ack ngay**: nhiều node mất điện/kernel crash gần nhau là mất ghi đã commit. Một **crash OS duy nhất** kết hợp crash process, pause hoặc partition có thể gây mất message đã ack và **split-brain kéo dài**.
-- Jepsen khuyến nghị đổi mặc định `fsync` sang `always` hoặc ghi rõ rủi ro; NATS đã bổ sung tài liệu. Cụm 3 và 5 node nhìn chung chạy như Raft thông thường: thiểu số bị cô lập thì không phục vụ.
+- Jepsen khuyến nghị đổi mặc định `fsync` sang `always` hoặc ghi rõ rủi ro; NATS đã bổ sung tài liệu. Cluster 3 và 5 node nhìn chung chạy như Raft thông thường: thiểu số bị cô lập thì không phục vụ.
 - Công cụ chính: **LazyFS** (INESC TEC) giả lập mất điện bằng cách bỏ ghi chưa fsync sau khi kill process.
 
 ## Vì sao

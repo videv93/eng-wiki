@@ -18,7 +18,7 @@ fulltext: true
 
 ## Bối cảnh
 - Yelp phục vụ từ **hai region AWS** ở hai bờ nước Mỹ. Request chỉ đọc (phần lớn traffic) đi tới region gần nhất, có logic cân tải giữa hai bên.
-- Khi một region không khoẻ (cấu hình hạ tầng xấu, data store quan trọng suy giảm, hiếm khi là AWS), công cụ chính là **failover**: dời một phần (giảm áp lực để hệ hồi phục) hoặc toàn bộ traffic sang region còn lại. Thao tác chỉ là sửa một file YAML trong Git, nhưng ngay cả lúc khẩn cấp vẫn cần **duyệt** (on-call phụ, manager, hoặc kỹ sư trong sự cố). On-call **diễn tập** failover một phần và toàn phần đều đặn.
+- Khi một region không khoẻ (cấu hình hạ tầng xấu, data store quan trọng suy giảm, hiếm khi là AWS), công cụ chính là **failover**: dời một phần (giảm áp lực để hệ hồi phục) hoặc toàn bộ traffic sang region còn lại. Thao tác chỉ là sửa một file YAML trong Git, nhưng ngay cả lúc khẩn cấp vẫn cần **duyệt** (on-call phụ, manager, hoặc kỹ sư trong incident). On-call **diễn tập** failover một phần và toàn phần đều đặn.
 - Thời đầu, Yelp nhiều lần **"làm chảy" region khoẻ** vì dồn quá nhiều traffic quá nhanh. Scale lên mất vài phút khi mọi thứ ổn, mà vài phút đó không có; tệ hơn, một thay đổi cấu hình cấp thấp gần đây có thể làm chậm hoặc chặn việc cấp máy mới.
 
 ## Thay đổi chính

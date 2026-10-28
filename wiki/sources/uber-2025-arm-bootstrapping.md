@@ -27,7 +27,7 @@ fulltext: true
 - Mục tiêu đầu tiên tưởng đơn giản: **build một service cho Arm và deploy bằng nền tảng deploy sẵn có**. Hoá ra mọi tầng, từ host tới pipeline build, đều gắn chặt với x86.
 - **Host:** dựng image host cho Arm (OS, kernel, phần mềm nền), build lại và kiểm từng thành phần.
 - **Build:** ảnh container của **5.000+ service** build bằng **Makisu** trên Buildkite; Makisu không cross-compile được, và nhiều service có bước build riêng gắn với Makisu. Thay vì bỏ Makisu, dùng **Bazel** (build được ảnh cho kiến trúc khác) để build ra Makisu bản Arm.
-- **Phụ thuộc vòng:** Makisu chạy trên Buildkite, Buildkite chạy trên nền tảng stateful **Odin**, Odin dựa vào các host agent (log, metric, mạng) mà tất cả đều build bằng Makisu. Phải chuyển lần lượt sang Bazel: host agent → thành phần Odin → Buildkite → cuối cùng Makisu.
+- **Phụ thuộc vòng:** Makisu chạy trên Buildkite, Buildkite chạy trên nền tảng stateful **Odin**, Odin dựa vào các host agent (log, metric, network) mà tất cả đều build bằng Makisu. Phải chuyển lần lượt sang Bazel: host agent → thành phần Odin → Buildkite → cuối cùng Makisu.
 - **Pipeline build phân tán:** chạy Makisu native trên cả máy x86 lẫn Arm, rồi ghép thành **một ảnh đa kiến trúc** (manifest list). Đổi lại **chi phí build gấp đôi** với hơn **400.000 lượt build ảnh/tuần**; theo Uber, kinh tế đơn vị của Arm vẫn đáng.
 - **Deploy:** thêm **ràng buộc đặt chỗ theo kiến trúc** vào nền tảng deploy; cơ chế an toàn tự **bỏ ràng buộc Arm và quay về x86** nếu một service lỡ deploy ảnh chỉ có một kiến trúc.
 

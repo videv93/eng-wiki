@@ -25,7 +25,7 @@ fulltext: true
 ## Tối ưu theo từng chặng của một RPC
 - **Codec:** reflection lúc chạy, nhiều lời gọi hàm và object nhỏ, khó tái dùng bộ nhớ (tải GC). Sinh code **FastThrift/FastPB**: tính `Size()` trước để cấp một khối nhớ cố định, ghi tuần tự, hàm con được inline. Phần CPU dành cho codec giảm từ **3,58% xuống 0,98%**.
 - **JIT (Frugal, cho Thrift):** code sinh ra phình theo số trường và phụ thuộc phiên bản công cụ của từng người. JIT sinh mã lúc chạy, dùng thanh ghi và inline sâu hơn: còn **0,78%**.
-- **Mạng (Netpoll):** `net` chuẩn của Go một goroutine mỗi kết nối (nặng khi nhiều instance hai phía), không tự biết kết nối đã đóng, `Write([]byte)` không nhận vùng nhớ rời nên phải chép. Netpoll tái dùng goroutine, đọc ghi zero-copy, tuning cho gói nhỏ đồng thời cao, có cả sửa Go runtime (ưu tiên lập lịch) và syscall theo lô trong kernel nội bộ.
+- **Network (Netpoll):** `net` chuẩn của Go một goroutine mỗi kết nối (nặng khi nhiều instance hai phía), không tự biết kết nối đã đóng, `Write([]byte)` không nhận vùng nhớ rời nên phải chép. Netpoll tái dùng goroutine, đọc ghi zero-copy, tuning cho gói nhỏ đồng thời cao, có cả sửa Go runtime (ưu tiên lập lịch) và syscall theo lô trong kernel nội bộ.
 - **Trong cùng máy với service mesh:** sidecar thêm một chặng; hijack bằng iptables tốn kém. UDS thay TCP nhanh hơn chút ít (benchmark: avg 127 → 118 µs, p99 232 → 205 µs phía client). **ShmIPC**: bộ nhớ chia sẻ làm kênh dữ liệu, UDS làm kênh báo sự kiện.
 - **Biến gọi khác máy thành cùng máy (pod affinity):** scheduler container đặt instance của upstream và downstream lên cùng máy vật lý khi có thể; control plane tính trọng số động để đẩy thêm traffic vào đường nội máy (vẫn giữ global load balancing); framework chọn gửi thẳng tới instance cùng máy hay qua mesh proxy.
 
@@ -38,7 +38,7 @@ fulltext: true
 - Tách microservice biến lời gọi hàm thành RPC đắt hơn sáu bậc; ở quy mô lớn, framework RPC và đường tới sidecar thành chi phí hạ tầng đáng kể ([[monolith-va-microservices]], [[chi-phi-ha-tang]]).
 - GC mặc định không được thiết kế cho service nhạy p99; tune theo giới hạn bộ nhớ thật thay vì theo kích thước heap ([[doi-ngon-ngu-va-runtime]]).
 - Đọc số CPU trong container là đọc sai; giới hạn là quota thời gian, vượt thì bị throttle cả container.
-- Tối ưu từ codec, mạng, IPC đến lập lịch là cùng một chuỗi; vài phần trăm CPU ở framework nhân với hàng chục nghìn service là đáng.
+- Tối ưu từ codec, network, IPC đến lập lịch là cùng một chuỗi; vài phần trăm CPU ở framework nhân với hàng chục nghìn service là đáng.
 
 ## Liên quan
 - [[bytedance-2022-cloudwego-middleware]] · [[discord-2020-go-sang-rust]]

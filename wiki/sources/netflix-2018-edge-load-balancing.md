@@ -17,7 +17,7 @@ fulltext: true
 **[[netflix]] · 2018 · 3. Quy mô lớn · Độ khó: Nâng cao** — [bài gốc](https://netflixtechblog.com/netflix-edge-load-balancing-695308b5548c)
 
 ## Bối cảnh
-- Cloud Gateway (Zuul) nhận hơn 1 triệu request/giây (2018). Zuul dùng Ribbon round-robin + loại server có tỉ lệ lỗi kết nối cao, kèm vài tuỳ biến bớt traffic cho server mới khởi động; một số cụm origin vẫn có lỗi do quá tải cao.
+- Cloud Gateway (Zuul) nhận hơn 1 triệu request/giây (2018). Zuul dùng Ribbon round-robin + loại server có tỉ lệ lỗi kết nối cao, kèm vài tuỳ biến bớt traffic cho server mới khởi động; một số cluster origin vẫn có lỗi do quá tải cao.
 - Thường chỉ **một phần** server quá tải: server lạnh sau khởi động (red-black deploy, autoscale), server chững lại vì cập nhật property/dữ liệu hoặc GC lớn, phần cứng tồi hoặc hàng xóm ồn.
 
 ## Thay đổi chính
@@ -34,8 +34,8 @@ fulltext: true
 
 ## Bài học cho SWE
 - Tác động vận hành: phân phối request không còn đều nên canary phải so RPS kèm CPU; nhóm deploy mới có regression nhận dưới 50% traffic; phát hiện server lạc loài khó hơn vì chúng nhận ít traffic.
-- Kết hợp tốt với cập nhật dữ liệu **cuốn chiếu** trong cụm: LB tạm giảm traffic tới vài server đang áp cập nhật (thường gây GC).
-- **Alert theo tỉ lệ lỗi bị mù**: LB giữ lỗi thấp nên vấn đề lớn trên một phần cụm không còn kích alert; phải thêm alert theo độ lệch utilization.
+- Kết hợp tốt với cập nhật dữ liệu **cuốn chiếu** trong cluster: LB tạm giảm traffic tới vài server đang áp cập nhật (thường gây GC).
+- **Alert theo tỉ lệ lỗi bị mù**: LB giữ lỗi thấp nên vấn đề lớn trên một phần cluster không còn kích alert; phải thêm alert theo độ lệch utilization.
 
 ## Liên quan
 - [[load-shedding-va-backpressure]] · [[hot-partition-va-thundering-herd]]

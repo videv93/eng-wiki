@@ -20,7 +20,7 @@ read_via: browser
 > Đọc toàn văn qua trình duyệt (blog Medium custom domain, fetch và Wayback đều lỗi).
 
 ## Bối cảnh
-- Văn hoá "you build it, you run it"; team Platform Infrastructure lo phần dùng chung (CI/CD, IaC, observability). Phần lớn service chạy trên GKE; service hướng khách chạy trên cụm dùng chung. Stack giám sát: Prometheus (hơn 1 triệu time series từ khoảng 100 nguồn, giữ gần 3 năm, 10 TB), Thanos, Grafana, Loki, Tempo, Alertmanager.
+- Văn hoá "you build it, you run it"; team Platform Infrastructure lo phần dùng chung (CI/CD, IaC, observability). Phần lớn service chạy trên GKE; service hướng khách chạy trên cluster dùng chung. Stack giám sát: Prometheus (hơn 1 triệu time series từ khoảng 100 nguồn, giữ gần 3 năm, 10 TB), Thanos, Grafana, Loki, Tempo, Alertmanager.
 - Prometheus có bộ alert mặc định tốt (ví dụ HPA chạy sát max replicas trong 15 phút: sắp hết khả năng autoscale). Nhưng alert chung không có chủ, rơi vào kênh chung.
 - Cách cũ: mỗi team chép alert với nhãn team riêng, kèm danh sách cho/chặn kiểu `hpa!~"app1|app2"` (trùng lặp, app mới phải sửa nhiều rule, dễ quên); định tuyến theo namespace (team thay đổi, namespace sống lâu hơn team).
 

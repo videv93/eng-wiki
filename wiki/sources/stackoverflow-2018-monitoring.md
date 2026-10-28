@@ -24,7 +24,7 @@ Cuối 2018, Stack Overflow vẫn chạy ASP.NET MVC5 và đang chuyển sang .N
 ## Thay đổi chính
 - **Logs:**
   - lỗi ứng dụng luôn được ghi, bằng **StackExchange.Exceptional** vào SQL Server;
-  - Redis, Elasticsearch, SQL Server ghi log ra đĩa local; log thiết bị mạng đưa vào Logstash + Kibana;
+  - Redis, Elasticsearch, SQL Server ghi log ra đĩa local; log thiết bị network đưa vào Logstash + Kibana;
   - **mọi HTTP request public đi qua HAProxy** được ghi tóm tắt (không cookie, không form) vào SQL Server columnstore. App gửi header thời gian (tổng ASP.NET; số lệnh và số ms cho SQL, Redis, HTTP, tag engine, Elasticsearch), HAProxy tách các header đó ra và đưa vào dòng syslog. Dịch vụ nhận syslog là *Traffic Processing Service*;
   - theo tác giả, ý tưởng ghi log HTTP từ khoảng 2010 bị cả đội cho là lãng phí, nhưng hoá ra rất đáng: số SQL query của một request cho biết user đã đi sâu tới đâu trong code; khi connection pool dồn ứ thì lọc được mọi request của một server trong một khoảng thời gian;
   - hiệu giữa thời gian HAProxy đo (`Tr`) và thời gian ASP.NET tự đo cho biết request mất bao lâu trong OS và queue thread của IIS.
@@ -34,7 +34,7 @@ Cuối 2018, Stack Overflow vẫn chạy ASP.NET MVC5 và đang chuyển sang .N
   - phân biệt "tôi còn sống" với "tôi sẵn sàng phục vụ". Web server mới build, đi từ DRAIN (qua health check) mất **8–20 giây** để sẵn sàng; đi từ MAINT (traffic dồn vào ngay khi khởi động) mất **2–3 phút** vì thread pool bị đói;
   - web server gọi thẳng từng tag engine (không qua HAProxy) và ping mỗi giây, lấy luôn thông tin lần cuối tag engine nạp dữ liệu từ DB;
   - Fastly health check để failover lần lượt: ISP chính NY → ISP phụ NY → ISP chính Colorado → ISP phụ Colorado. Pingdom kiểm tra từ bên ngoài.
-- **Metrics và alert: Bosun** (tự viết bằng Go, agent scollector, lưu trên OpenTSDB/HBase). Theo tác giả, HBase đòi nhiều phần cứng mạng hơn mức cần với lượng dữ liệu nhỏ; họ đã thử dùng SQL Server columnstore làm backend (50–100K metric/giây chỉ tốn khoảng 5% CPU) nhưng vài truy vấn cardinality cao quá nặng.
+- **Metrics và alert: Bosun** (tự viết bằng Go, agent scollector, lưu trên OpenTSDB/HBase). Theo tác giả, HBase đòi nhiều phần cứng network hơn mức cần với lượng dữ liệu nhỏ; họ đã thử dùng SQL Server columnstore làm backend (50–100K metric/giây chỉ tốn khoảng 5% CPU) nhưng vài truy vấn cardinality cao quá nặng.
   - Điểm tác giả thích nhất: **chạy thử alert trên dữ liệu lịch sử** để thấy nó sẽ bắn lúc nào trước khi bật.
   - Phân cấp: lỗi nghiêm trọng (site offline theo Pingdom, tỉ lệ lỗi cao) gọi thẳng PagerDuty cho SRE on-call; lỗi khẩn (tạo Team lỗi, scheduled task lỗi) đẩy vào chat; còn lại gửi email, kèm sẵn truy vấn SQL/Elasticsearch để chi tiết và 10 lần alert gần nhất.
 - **Grafana** (plugin Bosun) để xem lịch sử.

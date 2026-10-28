@@ -33,7 +33,7 @@ fulltext: true
 - **Case study: Campaign Management (CM)** của mảng Ads. Ads vốn tách biệt khỏi phần consumer nên tụt lại khi reddit.com chuyển sang Kubernetes.
   - Chuẩn bị: Docker image lên ECR; CI bằng Drone; pipeline deploy viết bằng **Starlark** cho Spinnaker; tài nguyên Kubernetes sinh từ manifest Starlark thay cho helm chart dài dòng.
   - **Chuyển kết nối lần lượt** từng service phụ thuộc (Ads API → Billing → Ads Serving, Reporting) sang CM mới, trong khi CM vẫn đang chạy production.
-  - Sự cố nhỏ: service discovery sai vì Ads API ở cluster khác, revert và sửa trong vài phút. Bài học: trước khi chuyển, **gọi thử một endpoint của CM từ phía service nhận** để chắc là nó tìm thấy được.
+  - Incident nhỏ: service discovery sai vì Ads API ở cluster khác, revert và sửa trong vài phút. Bài học: trước khi chuyển, **gọi thử một endpoint của CM từ phía service nhận** để chắc là nó tìm thấy được.
   - Với job của team khác (ngôn ngữ khác), họ lưu cấu hình trước và sau thay đổi để quay lại được.
 - Theo Reddit: "phải có cả một ngôi làng": cần nhiều team hạ tầng và team nghiệp vụ cùng tham gia.
 

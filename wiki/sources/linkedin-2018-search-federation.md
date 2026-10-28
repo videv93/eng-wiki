@@ -30,7 +30,7 @@ fulltext: true
 - **Cô lập code theo vertical** bằng workflow framework (SeaS, sau là ReMix): mỗi use case là một workflow ghép từ các operator dùng chung, không còn if-else.
 - **Làm theo từng đợt:**
   - Q4/2015–Q2/2016: chuyển hơn 40 use case sang workflow;
-  - 2016 → Q1/2017: gộp typeahead, QPS của mid-tier mới **giảm từ 16K xuống 8K**, không có sự cố;
+  - 2016 → Q1/2017: gộp typeahead, QPS của mid-tier mới **giảm từ 16K xuống 8K**, không có incident;
   - 2017: gộp search, dành một phần ba nhân lực trong ba quý.
 - **Parity check:** một thư viện so kết quả luồng cũ và mới trước khi A/B test. 95% kết quả chính trùng khớp; 5% lệch do nâng cấp spell check và query tagging. Ramp 5% member, p90 latency cải thiện 3%.
 
@@ -40,7 +40,7 @@ Lợi ích họ nêu: gom logic chung để tái sử dụng, dễ dùng hơn (k
 ## Bài học cho SWE
 - Không phải lúc nào cũng tách: ở đây **gộp service** mới giải được trùng lặp. Đổi lại, cô lập lỗi lại thành bài toán mới.
 - Migration logic nghiệp vụ cần **parity check tự động** giữa cũ và mới trước khi đưa cho user, cùng tinh thần shadow/parallel run ([[zalando-2021-parallel-run]]).
-- Cùng thời kỳ, LinkedIn chọn giữ monolith API và chia cụm ([[linkedin-2017-multi-cluster-monolith]]).
+- Cùng thời kỳ, LinkedIn chọn giữ monolith API và chia cluster ([[linkedin-2017-multi-cluster-monolith]]).
 
 ## Liên quan
 - [[monolith-va-microservices]]

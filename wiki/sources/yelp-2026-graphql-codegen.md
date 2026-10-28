@@ -18,7 +18,7 @@ fulltext: true
 
 ## Bối cảnh
 - Monorepo React của Yelp (hơn 500 package, hàng chục team) sinh kiểu TypeScript cho mọi query GraphQL vào thư mục `__generated__` cạnh component. Năm 2020 họ chọn **apollo-tooling** vì chạy được ngay không cần cấu hình.
-- Tháng 4/2023, Apollo **khai tử** các lệnh CLI đó. Lỗi đã biết không còn được sửa, gặp sự cố thì khó chẩn đoán.
+- Tháng 4/2023, Apollo **khai tử** các lệnh CLI đó. Lỗi đã biết không còn được sửa, gặp incident thì khó chẩn đoán.
 
 ## Thay đổi chính
 - **Chọn "đổi engine, giữ interface":** GraphQL Codegen cấu hình để sinh ra output **giống hệt** apollo-tooling, thay vì các hướng mới (gql.tada, chế độ native) đòi đổi cú pháp ở mọi component. Có tranh luận về việc nhân dịp hiện đại hoá luôn, nhưng mỗi ý tưởng đều kéo theo chi phí migration cho các team khác.

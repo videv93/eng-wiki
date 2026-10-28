@@ -7,7 +7,7 @@ difficulty: "Dễ"
 assessed_by: wiki   # sheet "Roadmap đọc" không có stage/difficulty
 roadmap: "4. Hành trình tiến hoá"
 url: "https://blog.cloudflare.com/500-tbps-of-capacity/"
-tags: "Mạng, Edge, DDoS, Tiến hoá 16 năm"
+tags: "Network, Edge, DDoS, Tiến hoá 16 năm"
 concepts: ["do-tin-cay-va-multi-region", "hot-partition-va-thundering-herd"]
 fulltext: true
 ---
@@ -19,11 +19,11 @@ fulltext: true
 
 ## Bối cảnh
 - **2010:** khởi đầu từ một văn phòng ở Palo Alto, **một nhà cung cấp transit** (nLayer, nay là GTT), một reverse proxy cài bằng cách đổi hai nameserver.
-- **2026:** vượt **500 Tbps năng lực kết nối ra ngoài** (tổng cổng tới transit, peering, Internet exchange) ở hơn 330 thành phố, hơn 125 nước, hơn 13.000 mạng peer. Đây không phải lưu lượng đỉnh; theo Cloudflare, phần lớn năng lực còn lại là **"ngân sách DDoS"**.
+- **2026:** vượt **500 Tbps năng lực kết nối ra ngoài** (tổng cổng tới transit, peering, Internet exchange) ở hơn 330 thành phố, hơn 125 nước, hơn 13.000 network peer. Đây không phải lưu lượng đỉnh; theo Cloudflare, phần lớn năng lực còn lại là **"ngân sách DDoS"**.
 
 ## Tiến hoá chính
 - **Mở rộng từng thành phố:** Chicago, Ashburn, San Jose, Amsterdam, Tokyo... Mỗi nơi là hợp đồng colocation, kéo cáp, lắp rack, peering qua IX. Có tháng năm 2018 họ mở 31 thành phố trong 24 ngày.
-- **Mạng thành lớp bảo mật:** từ cache website sang bảo vệ nhân viên, thay MPLS, bảo vệ cả mạng doanh nghiệp, bằng phần mềm chạy trên chính mạng thay vì thiết bị chuyên dụng.
+- **Network thành lớp bảo mật:** từ cache website sang bảo vệ nhân viên, thay MPLS, bảo vệ cả network doanh nghiệp, bằng phần mềm chạy trên chính network thay vì thiết bị chuyên dụng.
 - **Chống DDoS tự động trên mọi server:**
   - gói tin vào NIC đi thẳng vào chuỗi chương trình **XDP/eBPF**; `l4drop` lọc theo luật;
   - `dosd` phát hiện mẫu tấn công, áp luật cục bộ và **lan ra toàn cầu trong vài giây** qua Quicksilver (KV phân tán);
@@ -35,7 +35,7 @@ fulltext: true
 ## Bài học cho SWE
 - **Đưa khả năng phòng vệ tới từng node** (vòng điều khiển cục bộ, luật lan nhanh) thay vì gom về một trung tâm. Cùng nguyên tắc "giữ vòng điều khiển cục bộ" của Airbnb ([[airbnb-2026-adaptive-traffic-kv-store]], [[hot-partition-va-thundering-herd]]).
 - **Năng lực dư có chủ đích** là một phần của độ tin cậy: phần lớn 500 Tbps tồn tại để hấp thụ tấn công ([[do-tin-cay-va-multi-region]]).
-- Kiểm soát toàn bộ stack (phần cứng, mạng, phần mềm) cho phép tái dùng hạ tầng cho sản phẩm mới (Workers chạy trên chính các server chống DDoS).
+- Kiểm soát toàn bộ stack (phần cứng, network, phần mềm) cho phép tái dùng hạ tầng cho sản phẩm mới (Workers chạy trên chính các server chống DDoS).
 
 ## Liên quan
 - [[do-tin-cay-va-multi-region]]

@@ -28,8 +28,8 @@ fulltext: true
   - Hại (theo tác giả): code không đọc từ trên xuống, onboarding lâu, khó debug, nên cần test kết quả cuối và log tốt. Chia pha quá mịn thì ảnh hưởng hiệu năng.
 - **Idempotency bắt buộc:** mọi API phía dưới phải nhận **Idempotency Key** và cho cùng kết quả dù bị gọi nhiều lần. Họ không chọn cách "hỏi kết quả trước khi gọi lại", vì tốn một request và dễ quên. PaymentService truyền ID giao dịch đã chốt làm key.
 - **Compensating transaction** (bù trừ) do chính state machine quản lý. Muốn rollback sạch thì tách thành **giữ chỗ → thực hiện** (kiểu TCC), để rollback không để lại lịch sử "bẩn".
-- **Đối soát (reconciliation):** batch đồng bộ gọi API tra cứu của service phía dưới bằng idempotency key; worker bất đồng bộ so dữ liệu cục bộ với event kết quả. Đối soát cả với kế toán và hệ số dư; service phía trên cũng đối soát với PaymentService.
-- **Fault injection testing:** ngẫu nhiên tiêm timeout mạng, lỗi DB, kết nối chập chờn tới service ngoài. **Mọi luồng thanh toán bắt buộc qua** test này trước release, vì không có danh sách đầy đủ các ca lỗi do bên ngoài gây ra.
+- **Đối soát (reconciliation):** batch sync gọi API tra cứu của service phía dưới bằng idempotency key; worker bất đồng bộ so dữ liệu cục bộ với event kết quả. Đối soát cả với kế toán và hệ số dư; service phía trên cũng đối soát với PaymentService.
+- **Fault injection testing:** ngẫu nhiên tiêm timeout network, lỗi DB, kết nối chập chờn tới service ngoài. **Mọi luồng thanh toán bắt buộc qua** test này trước release, vì không có danh sách đầy đủ các ca lỗi do bên ngoài gây ra.
 
 ## Bài học cho SWE
 - Trong microservices, câu hỏi khó nhất là **"timeout rồi, việc đó đã xảy ra chưa?"**. Câu trả lời là idempotency key, cộng chốt ID trước, cộng đối soát sau ([[giao-dich-phan-tan]]).

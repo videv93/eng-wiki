@@ -16,7 +16,7 @@ fulltext: true
 ## Bối cảnh
 - Hơn 10 năm trước GitHub bắt đầu bằng Rails + **một MySQL**.
 - Các bước tiến hoá trước 2019: tách vài tính năng (ví dụ statuses) sang DB riêng; thêm read replica; dùng ProxySQL giảm số kết nối tới primary.
-- Nhưng lõi vẫn là một cluster **`mysql1`** chứa user, repo, issue, PR. Họ liên tục phải chuyển sang máy to hơn (scale dọc), và **mọi sự cố ở `mysql1` đều ảnh hưởng mọi tính năng** trên đó.
+- Nhưng lõi vẫn là một cluster **`mysql1`** chứa user, repo, issue, PR. Họ liên tục phải chuyển sang máy to hơn (scale dọc), và **mọi incident ở `mysql1` đều ảnh hưởng mọi tính năng** trên đó.
 - 2019: `mysql1` trung bình 950.000 query/giây (900K trên replica, 50K trên primary).
 
 ## Thay đổi chính
@@ -33,7 +33,7 @@ fulltext: true
 - Cách này đã tách `mysql1`: **130 bảng bận nhất (repo, issue, PR) được dời một lần**. Họ không dùng Vitess cho mọi trường hợp vì topology deploy và yêu cầu read-your-writes.
 
 ## Kết quả (2019 → 2021)
-Cùng các bảng đó giờ nằm trên nhiều cluster, tổng 1,2 triệu query/giây (traffic vẫn tăng), nhưng **tải trung bình mỗi host giảm một nửa**; số sự cố liên quan DB giảm rõ.
+Cùng các bảng đó giờ nằm trên nhiều cluster, tổng 1,2 triệu query/giây (traffic vẫn tăng), nhưng **tải trung bình mỗi host giảm một nửa**; số incident liên quan DB giảm rõ.
 
 ## Vì sao
 Theo GitHub: tăng trưởng và availability. Một cluster dùng chung là điểm hỏng chung của mọi tính năng lõi.

@@ -31,7 +31,7 @@ fulltext: true
 - **Thư viện nội bộ chỉ có cho Go** (config dựa trên Go template, chèn secret). Họ tự viết parser tương đương bằng nom.
 - **Trở ngại:**
   - borrow checker ít khó hơn dự kiến (lúc đầu cứ clone thoải mái, sau mới profile bằng flamegraph);
-  - **async** là chỗ dễ vấp: lỡ gọi Redis bằng hàm đồng bộ (blocking) trong code async làm hiệu năng rất tệ, cho tới khi đổi sang bản non-blocking.
+  - **async** là chỗ dễ vấp: lỡ gọi Redis bằng synchronous function (blocking) trong code async làm hiệu năng rất tệ, cho tới khi đổi sang bản non-blocking.
 - **Kiểm chứng bằng shadow traffic** cho cả hai service.
 
 ## Kết quả (2025)

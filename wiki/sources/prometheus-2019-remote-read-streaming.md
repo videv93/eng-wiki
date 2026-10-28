@@ -25,7 +25,7 @@ fulltext: true
 - Query cho dashboard thường chỉ trả khoảng 20 series nhưng là kết quả **gộp** từ hàng nghìn series bên dưới; với Thanos, request remote read hay rất nặng.
 
 ## Thay đổi chính
-- Bên trong Prometheus vốn đã đọc theo kiểu **iterator** (lấy từng series, rồi từng sample, theo nhu cầu), không cần danh sách dựng sẵn. Remote read mới dùng lại đúng mẫu đó qua mạng.
+- Bên trong Prometheus vốn đã đọc theo kiểu **iterator** (lấy từng series, rồi từng sample, theo nhu cầu), không cần danh sách dựng sẵn. Remote read mới dùng lại đúng mẫu đó qua network.
 - Protobuf không tự phân tách message, nên giao thức được mở rộng thành **chuỗi frame nhỏ** (chế độ `STREAMED_XOR_CHUNKS`; chế độ cũ là `SAMPLES`): server làm từng series, gửi một frame khi đủ khoảng **1 MB**, dùng lại vùng nhớ cho series sau.
 - Frame chứa **chính các chunk nén XOR** như trong TSDB, nên server không phải giải nén ra sample thô; client như Thanos dùng lại được định dạng này thì cũng không phải nén lại.
 - **Tương thích hai chiều:** client mới gửi thêm trường `accepted_response_types`; server cũ bỏ qua và trả kiểu cũ, server mới không thấy trường này thì trả kiểu cũ cho client cũ.
@@ -37,7 +37,7 @@ fulltext: true
 
 ## Bài học cho SWE
 - **Bộ nhớ không đổi theo request** làm capacity planning dễ hơn nhiều: chỉ cần giới hạn số request đồng thời, không phải đoán request to nhất ([[load-shedding-va-backpressure]]). Bộ nhớ là tài nguyên không nén được, vượt là chết.
-- Trả kết quả lớn thì stream thành frame nhỏ thay vì một message khổng lồ; giữ định dạng lưu trữ gốc qua mạng để tránh giải nén rồi nén lại.
+- Trả kết quả lớn thì stream thành frame nhỏ thay vì một message khổng lồ; giữ định dạng lưu trữ gốc qua network để tránh giải nén rồi nén lại.
 - Hạ tầng quan sát cũng phải được thiết kế cho tải nặng: một query gộp trông nhỏ có thể chạm hàng nghìn series bên dưới ([[observability-va-monitoring]]).
 - Mở rộng giao thức bằng một trường tuỳ chọn mà phía cũ bỏ qua là cách nâng cấp không phải cập nhật hai bên cùng lúc.
 

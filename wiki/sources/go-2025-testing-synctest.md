@@ -25,7 +25,7 @@ fulltext: true
 ## Thay đổi chính
 - Package chỉ có hai hàm. `synctest.Run` chạy một hàm trong goroutine mới; nó và mọi goroutine nó sinh ra nằm trong một **bubble**. `synctest.Wait` chờ tới khi mọi goroutine trong bubble đều bị chặn bởi goroutine khác trong bubble.
 - Trong bubble, package `time` chạy trên **đồng hồ giả**: thời gian chỉ tiến khi mọi goroutine đều bị chặn bền (durably blocked); khi đó `Wait` trả về nếu đang có người chờ, nếu không thì thời gian nhảy tới mốc gần nhất có thể đánh thức một goroutine, và nếu không còn mốc nào thì bubble deadlock và `Run` panic.
-- "Chặn bền" chỉ gồm các thao tác chỉ goroutine trong bubble mới gỡ được: kênh tạo trong bubble, `select` toàn nhánh chặn bền, `time.Sleep`, `sync.Cond.Wait`, `sync.WaitGroup.Wait`. Mutex không tính (có thể bị giữ bởi goroutine ngoài bubble, như cache toàn cục trong `reflect`); I/O mạng thật không tính, nên test client/server dùng mạng trong bộ nhớ (`net.Pipe`). Thao tác trên kênh của bubble từ bên ngoài thì panic.
+- "Chặn bền" chỉ gồm các thao tác chỉ goroutine trong bubble mới gỡ được: kênh tạo trong bubble, `select` toàn nhánh chặn bền, `time.Sleep`, `sync.Cond.Wait`, `sync.WaitGroup.Wait`. Mutex không tính (có thể bị giữ bởi goroutine ngoài bubble, như cache toàn cục trong `reflect`); I/O network thật không tính, nên test client/server dùng network trong bộ nhớ (`net.Pipe`). Thao tác trên kênh của bubble từ bên ngoài thì panic.
 - Race detector hiểu `Wait`: thiếu một lần `Wait` thì báo data race đúng chỗ. Ví dụ trong bài: test hành vi `Expect: 100-continue` của `net/http` tất định, không cần sửa code được test.
 
 ## Vì sao

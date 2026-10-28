@@ -23,7 +23,7 @@ fulltext: true
 ## Thay đổi chính
 - **Search chạy hoàn toàn ở client:** toàn bộ danh sách tiêu đề + URL là một file `search-index.json`, nén Brotli chỉ còn khoảng **144 KB**.
 - **Chỉ tải khi có ý định:** mặc định chỉ có một đoạn shim nhỏ bắt `onfocus`/`onmouseover` của ô search (hoặc phím `/`); lúc đó mới tải bundle JS và file index.
-- Dựng index **FlexSearch** một lần, dùng lại cho mọi phím gõ; tìm kiếm phản ứng được cả khi user gõ tiếp lúc mạng chưa về. Hiển thị bằng thư viện downshift để đảm bảo accessibility.
+- Dựng index **FlexSearch** một lần, dùng lại cho mọi phím gõ; tìm kiếm phản ứng được cả khi user gõ tiếp lúc network chưa về. Hiển thị bằng thư viện downshift để đảm bảo accessibility.
 - **Xếp hạng bằng thứ tự mảng:** bước build biết pageview của mọi URL nên sắp sẵn file index theo độ phổ biến; FlexSearch lọc, thứ tự tự nhiên của mảng quyết định kết quả nào lên đầu. Theo tác giả, đây cũng là kỹ thuật họ dùng với Elasticsearch cho search toàn văn.
 - Gõ `/` ở đầu thì tìm mờ theo **đường dẫn** (kiểu "go to file" của IDE).
 

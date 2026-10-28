@@ -22,7 +22,7 @@ fulltext: true
 - Trước bản này, người dùng phải tự tạo và quản lý event loop, dù hầu hết đều làm giống nhau; chạy code trên thread của reactor khác hẳn chạy từ thread khác (thread pool). Reactor của Tokio vừa lo I/O vừa **thực thi task** của người dùng.
 
 ## Thay đổi chính
-- **Tách reactor khỏi executor:** reactor chỉ lái tài nguyên I/O (`TcpStream`, `UdpSocket`), executor là phần riêng (`current_thread`, dự định chuyển vào crate `futures`). Nhờ vậy tạo kiểu mạng của Tokio từ bất kỳ thread nào, dễ viết app một hoặc nhiều thread. Thêm **event loop toàn cục mặc định** để đa số không phải tự dựng.
+- **Tách reactor khỏi executor:** reactor chỉ lái tài nguyên I/O (`TcpStream`, `UdpSocket`), executor là phần riêng (`current_thread`, dự định chuyển vào crate `futures`). Nhờ vậy tạo kiểu network của Tokio từ bất kỳ thread nào, dễ viết app một hoặc nhiều thread. Thêm **event loop toàn cục mặc định** để đa số không phải tự dựng.
 - **Phát hành ít xáo trộn:** thay đổi ra dưới dạng `tokio` 0.1, **không tăng phiên bản** các crate phụ thuộc (`tokio-io`, `futures`, `mio`); để một thời gian dùng thử rồi mới gom mọi breaking change vào một đợt (dự kiến 6–8 tuần).
 - **Crate `tokio` thành facade:** tách trait và kiểu ra nhiều crate con rồi re-export. Ứng dụng phụ thuộc `tokio`; thư viện chỉ chọn crate con cần dùng. Mỗi crate con ghi rõ **mức ổn định**: khối nền tảng giữ ổn định ít nhất một năm, crate thử nghiệm được phá vỡ nhanh hơn, nên `tokio` lặp nhanh mà hệ thư viện vẫn ổn định.
 

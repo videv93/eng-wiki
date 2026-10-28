@@ -17,15 +17,15 @@ fulltext: true
 **[[twitter]] · 2023 · 3. Quy mô lớn · Độ khó: Dễ** — [bài gốc](https://blog.x.com/engineering/en_us/topics/infrastructure/2023/the-data-platform-cluster-operator-service-for-hadoop-cluster-management)
 
 ## Bối cảnh
-- Twitter dùng Apache Hadoop bản gốc, không dùng giải pháp Hadoop enterprise, nên **thiếu công cụ quản lý cụm chuẩn** ở quy mô của họ.
-- SRE của Data Platform dành phần lớn thời gian cho việc vận hành cụm: thêm/bớt host, đáp ứng yêu cầu dung lượng, drain host trước khi gỡ, quản lý vòng đời host, giữ cụm khoẻ.
+- Twitter dùng Apache Hadoop bản gốc, không dùng giải pháp Hadoop enterprise, nên **thiếu công cụ quản lý cluster chuẩn** ở quy mô của họ.
+- SRE của Data Platform dành phần lớn thời gian cho việc vận hành cluster: thêm/bớt host, đáp ứng yêu cầu dung lượng, drain host trước khi gỡ, quản lý vòng đời host, giữ cluster khoẻ.
 
 ## Thay đổi chính
-- Xây **Data Platform Cluster Operator (DCO)** bằng Python/Flask, sau load balancer; backend **MySQL** (có sharding nếu cần) lưu dữ liệu và metadata cụm.
+- Xây **Data Platform Cluster Operator (DCO)** bằng Python/Flask, sau load balancer; backend **MySQL** (có sharding nếu cần) lưu dữ liệu và metadata cluster.
 - Request được phân tích, lưu DB, chuyển cho **workflow engine nội bộ** chạy "plan" là chuỗi task trên từng host; mỗi task **retry được** một số lần, engine thử nhánh khác khi task lỗi. Engine callback cập nhật trạng thái job; nếu DCO không sẵn lúc callback thì có tiến trình **poll định kỳ** trạng thái plan.
 - Thư viện `hadoop-admin` chứa logic quản trị và chạy lệnh trên node.
-- **Thêm host thành một bước:** SRE đưa file danh sách host và biến cụm; DCO cài gói, sửa cấu hình, restart service; theo dõi bằng job ID. **Gỡ host** cũng một bước, kèm cài lại để sẵn cho cụm khác.
-- Lưu lịch sử cấp/thu hồi storage và compute (dùng cho **chargeback**); quản lý vòng đời **keytab Kerberos** của mọi node; tính năng bật theo feature flag đọc từ YAML của từng cụm.
+- **Thêm host thành một bước:** SRE đưa file danh sách host và biến cluster; DCO cài gói, sửa cấu hình, restart service; theo dõi bằng job ID. **Gỡ host** cũng một bước, kèm cài lại để sẵn cho cluster khác.
+- Lưu lịch sử cấp/thu hồi storage và compute (dùng cho **chargeback**); quản lý vòng đời **keytab Kerberos** của mọi node; tính năng bật theo feature flag đọc từ YAML của từng cluster.
 - DCO chạy riêng ở mỗi data center và **không nằm trên đường dữ liệu** (HDFS, YARN) nên SLO uptime không cần cao.
 
 ## Vì sao

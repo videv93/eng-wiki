@@ -19,7 +19,7 @@ fulltext: true
 ## Bối cảnh
 - Algolia (search-as-a-service) đặt mục tiêu kiến trúc **99,9999%**: mọi thành phần phải hỏng được mà không ảnh hưởng dịch vụ.
 - Điểm đầu tiên request của khách chạm vào không phải router trong data center mà là **DNS**, phân giải từ trước đó, và thường bị bỏ qua.
-- Họ dùng NSONE vì hiệu năng và DNS theo dữ liệu (lái traffic của mạng search phân tán tới server gần nhất hoặc đang sống). Nhưng ngoài tầm kiểm soát của nhà cung cấp còn BGP và "tối ưu" của ISP; thời gian phân giải từ 10 lên 500 ms là không chấp nhận được với Algolia.
+- Họ dùng NSONE vì hiệu năng và DNS theo dữ liệu (lái traffic của network search phân tán tới server gần nhất hoặc đang sống). Nhưng ngoài tầm kiểm soát của nhà cung cấp còn BGP và "tối ưu" của ISP; thời gian phân giải từ 10 lên 500 ms là không chấp nhận được với Algolia.
 - Họ nhớ tới các vụ DDoS vào UltraDNS (2009, 2014) làm cả Amazon và Salesforce bị ảnh hưởng.
 
 ## Thay đổi chính

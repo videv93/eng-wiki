@@ -26,10 +26,10 @@ fulltext: true
   2. Ingester rất stateful (volume WAL cục bộ), vận hành phải cẩn thận.
 
 ## Thay đổi chính
-- Mục tiêu chính: **tách đường đọc khỏi đường ghi**, sự cố ở bên này không ảnh hưởng bên kia, và ingester đơn giản hơn. Chọn **Kafka** làm nền cho Mimir (chuẩn mở, hệ sinh thái lớn).
+- Mục tiêu chính: **tách đường đọc khỏi đường ghi**, incident ở bên này không ảnh hưởng bên kia, và ingester đơn giản hơn. Chọn **Kafka** làm nền cho Mimir (chuẩn mở, hệ sinh thái lớn).
 - Riêng Grafana Cloud: muốn chạy nhiều phần hơn trên **nhiều AZ** cho khách cần SLA cao. Kiến trúc cũ làm được nhưng **phí truyền dữ liệu giữa AZ** khiến chạy diện rộng quá đắt. Kafka tự nó không giải quyết chuyện này.
-- Chọn **WarpStream** (Kafka trên object storage) cho Grafana Cloud: không phí mạng giữa AZ, không đĩa phải quản, stateless, tự scale.
-- Load test cùng WarpStream: ghi **1,5 GiB/s** (đã nén) vào một cụm, đọc với fan-out 4 lần, tổng **7,5 GiB/s**, không gặp nút thắt.
+- Chọn **WarpStream** (Kafka trên object storage) cho Grafana Cloud: không phí network giữa AZ, không đĩa phải quản, stateless, tự scale.
+- Load test cùng WarpStream: ghi **1,5 GiB/s** (đã nén) vào một cluster, đọc với fan-out 4 lần, tổng **7,5 GiB/s**, không gặp nút thắt.
 - Rollout dần cho Grafana Cloud Metrics; khi đủ tin cậy mới đưa lên bản ổn định của Mimir OSS.
 
 ## Vì sao
@@ -38,7 +38,7 @@ fulltext: true
 ## Bài học cho SWE
 - Khi một thành phần vừa nhận ghi vừa phục vụ đọc, query nặng sẽ làm hỏng ghi. Đặt một log bền (Kafka) ở giữa để hai đường scale và hỏng độc lập ([[tach-compute-va-storage]]).
 - WAL cục bộ trên volume làm node thành "thú cưng"; chuyển độ bền ra ngoài (log, object storage) thì node đơn giản lại.
-- Multi-AZ không chỉ là câu hỏi kỹ thuật mà là câu hỏi **chi phí mạng**: replicate giữa AZ có thể đắt tới mức không làm diện rộng được ([[chi-phi-ha-tang]], [[do-tin-cay-va-multi-region]]).
+- Multi-AZ không chỉ là câu hỏi kỹ thuật mà là câu hỏi **chi phí network**: replicate giữa AZ có thể đắt tới mức không làm diện rộng được ([[chi-phi-ha-tang]], [[do-tin-cay-va-multi-region]]).
 - Hạ tầng observability ở quy mô lớn gặp đúng các bài toán của hệ dữ liệu sản phẩm ([[observability-va-monitoring]]).
 
 ## Liên quan

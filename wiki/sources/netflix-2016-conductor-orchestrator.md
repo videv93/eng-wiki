@@ -28,7 +28,7 @@ fulltext: true
 - **Decider** là state machine: mỗi sự kiện (task xong, task lỗi) thì ghép blueprint với trạng thái hiện tại để lên lịch task tiếp theo. Queue task là **dyno-queues trên Dynomite**; lưu trữ Dynomite, index thực thi trên Elasticsearch để tìm kiếm theo input/output.
 - **Worker là hàm stateless, idempotent**, tự **poll** lấy việc. Poll cho phép worker tự điều tiết (backpressure) và autoscale theo độ sâu queue; Conductor có API xem lượng việc chờ của từng loại worker.
 - UI hiện từng workflow: đường đã đi, thời điểm lên lịch/nhận/xong của mỗi task, lý do lỗi, số lần retry, host chạy.
-- Bỏ Amazon SWF vì cần blueprint khai báo thay cho decider viết bằng code, cần UI, API đồng bộ khi cần, index để tìm workflow. Step Functions mới ra có vài tính năng tương tự.
+- Bỏ Amazon SWF vì cần blueprint khai báo thay cho decider viết bằng code, cần UI, synchronous API khi cần, index để tìm workflow. Step Functions mới ra có vài tính năng tương tự.
 - Số liệu: dùng gần một năm, đã điều phối hơn **2,6 triệu process flow (2016)**.
 
 ## Vì sao

@@ -24,7 +24,7 @@ Ba mẫu tiếp theo của team data-streams (Kafka cho hơn 1.400 microservice)
 ## Thay đổi chính
 4. **Schedule and Forget** (job định kỳ phải *cuối cùng* chạy xong):
    - ví dụ gia hạn subscription thanh toán: job scheduler gọi REST endpoint của service Payments Subscriptions. Cách "poll DB thường xuyên tìm gia hạn chưa xong" cần lock lạc quan/bi quan vì hai request có thể cùng gia hạn một user;
-   - thay vào đó, **đẩy request lên Kafka theo key userId**: consumer xử lý tuần tự theo user nên không cần đồng bộ; retry ở consumer nên lịch chạy có thể thưa hơn nhiều.
+   - thay vào đó, **đẩy request lên Kafka theo key userId**: consumer xử lý tuần tự theo user nên không cần sync; retry ở consumer nên lịch chạy có thể thưa hơn nhiều.
    - Cần giữ thứ tự thì dùng **blocking retry** (ngủ theo exponential backoff); lỗi kéo dài thì lag tăng, có dashboard để gỡ chặn và bỏ qua message.
    - Không cần thứ tự thì **non-blocking retry**: mỗi khoảng retry một **retry topic**, header ghi latency trước lần gọi tiếp; hết lượt thì vào **dead-letter queue** chờ người xem. Cơ chế này lấy cảm hứng từ một bài của Uber.
 5. **Events in Transactions** (khi khó làm idempotent):

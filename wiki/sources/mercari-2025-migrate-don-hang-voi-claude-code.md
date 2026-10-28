@@ -35,7 +35,7 @@ fulltext: true
 ## Bài học cho SWE
 - Với hệ cũ không tài liệu, hỏi agent dưới dạng việc có cấu trúc, cho phép câu trả lời "không có", và kiểm lại từng khẳng định.
 - Việc vượt ngữ cảnh làm agent âm thầm hạ chuẩn; cổng review phải đọc code, không chỉ xem pipeline chạy.
-- Một luồng upsert idempotent cho cả đồng bộ trực tiếp và backfill tránh hai đường ghi xung đột.
+- Một luồng upsert idempotent cho cả sync trực tiếp và backfill tránh hai đường ghi xung đột.
 
 ## Liên quan
 - [[coding-agent-trong-engineering]] · [[migration-khong-downtime]]

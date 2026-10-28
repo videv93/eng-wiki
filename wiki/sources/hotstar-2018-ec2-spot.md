@@ -24,7 +24,7 @@ fulltext: true
 ## Thay đổi chính
 - **Service stateless và microservice**: chạy trộn On-Demand và Spot ở production, thiết kế để chịu mất máy. Luật nền: luôn dùng **spot fleet đa dạng loại máy** (ít nhất 3 loại khi dùng 2 AZ, 2 loại khi 3 AZ), không lưu gì trên root volume, đẩy dữ liệu quan trọng lên S3/database đều đặn, gửi log về server log trung tâm (để còn log khi máy đã bị thu hồi), theo dõi thông báo thu hồi.
 - **Máy lớn cho ML/data science**: Spot tiết kiệm đến khoảng 80% (2018).
-- **EMR**: luật vàng là task node luôn chạy Spot (20–60 node tuỳ khối lượng). Cụm chạy lâu thì master và data node On-Demand, task node Spot; cụm tạm (vài phút đến 4 giờ) thì toàn bộ Spot.
+- **EMR**: luật vàng là task node luôn chạy Spot (20–60 node tuỳ khối lượng). Cluster chạy lâu thì master và data node On-Demand, task node Spot; cluster tạm (vài phút đến 4 giờ) thì toàn bộ Spot.
 - **Load test** mô phỏng tải cỡ IPL: hơn 500 máy CPU lớn chạy 4 giờ; Spot tiết kiệm 75–80%.
 
 ## Bài học cho SWE

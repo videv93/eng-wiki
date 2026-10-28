@@ -30,7 +30,7 @@ fulltext: true
 - **Commit:** segment đang chờ được commit theo thời gian hoặc khi người dùng yêu cầu; commit xong thì file bất biến, **cắt queue trên đĩa tới sequence đã commit**, reload searcher. Crash giữa lúc ghi segment thì không phân tích từng trường hợp ghi dở: tạo segment mới và **phát lại queue từ lần commit cuối**.
 
 ## Vì sao
-- Theo Upstash, search nằm trong DB và dùng chung storage nhân bản thì không cần hệ search riêng, không cần đồng bộ hai nơi; index là dữ liệu dẫn xuất có thể dựng lại từ queue ([[ha-tang-tim-kiem]], [[tach-compute-va-storage]]).
+- Theo Upstash, search nằm trong DB và dùng chung storage nhân bản thì không cần hệ search riêng, không cần sync hai nơi; index là dữ liệu dẫn xuất có thể dựng lại từ queue ([[ha-tang-tim-kiem]], [[tach-compute-va-storage]]).
 - Gom tài liệu vào một segment mở rồi commit theo lô, thay vì mỗi tài liệu một segment ([[batching-va-round-trip]]).
 
 ## Bài học cho SWE

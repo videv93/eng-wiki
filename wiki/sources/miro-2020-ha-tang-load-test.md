@@ -16,7 +16,7 @@ fulltext: true
 
 **[[miro]] · 2020 · 2. Tăng trưởng · Độ khó: Cơ bản** — [bài gốc](https://medium.com/miro-engineering/managing-hundreds-of-servers-for-load-testing-autoscaling-custom-monitoring-devops-culture-390fd1c7e699)
 
-> Bài 2; bài 1 (kịch bản thực tế, cụm JMeter, pgreplay): [[miro-2020-load-test-dang-tin]].
+> Bài 2; bài 1 (kịch bản thực tế, cluster JMeter, pgreplay): [[miro-2020-load-test-dang-tin]].
 
 ## Bối cảnh
 - Mỗi lần test dùng khoảng 100 server sinh tải và 150 server chạy service (2020); tất cả phải được tạo, cấu hình, khởi động, xoá.
@@ -33,7 +33,7 @@ fulltext: true
 
 ## Bài học cho SWE
 - "Nếu load test qua dễ dàng, có thể nó viết sai": muốn biết test đúng phải hiểu production, và IaC là cách để team tự hiểu.
-- Dùng load test để kiểm luôn observability: thiếu dữ liệu lúc test là thiếu dữ liệu lúc sự cố.
+- Dùng load test để kiểm luôn observability: thiếu dữ liệu lúc test là thiếu dữ liệu lúc incident.
 
 ## Liên quan
 - [[miro-2020-load-test-dang-tin]] · [[miro-2020-prometheus-ha]]

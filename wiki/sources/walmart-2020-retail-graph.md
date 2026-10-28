@@ -27,7 +27,7 @@ fulltext: true
 - Làm **từng danh mục một** (bắt đầu từ Home & Garden), A/B test với đội gợi ý; đội search ngữ nghĩa đang thử dùng đồ thị cho hiểu query.
 
 ## Vì sao
-- Dữ liệu đối tác không đáng tin nên cần cả luật lẫn model lẫn người duyệt; quy mô catalog buộc chạy batch trên cụm sẵn có rồi đẩy kết quả sang kho đồ thị để phục vụ.
+- Dữ liệu đối tác không đáng tin nên cần cả luật lẫn model lẫn người duyệt; quy mô catalog buộc chạy batch trên cluster sẵn có rồi đẩy kết quả sang kho đồ thị để phục vụ.
 
 ## Bài học cho SWE
 - Khi chưa rõ hình dạng cuối, dựng thành phần như thư viện có nhiều cách gọi (API, UDF batch) để đổi cách triển khai mà không viết lại.

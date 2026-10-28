@@ -16,7 +16,7 @@ fulltext: true
 
 **[[shopify]] · 2022 · 3. Quy mô lớn · Độ khó: Trung bình** — [bài gốc](https://shopify.engineering/caching-without-marshal-part-two-messagepack)
 
-> Phần 2; phần 1 [[shopify-2022-cache-khong-marshal-phan-1]] kể sự cố và lý do.
+> Phần 2; phần 1 [[shopify-2022-cache-khong-marshal-phan-1]] kể incident và lý do.
 
 ## Thay đổi chính
 - **MessagePack từ chối object lạ:** chỉ mã hoá kiểu cơ bản và **extension type** đã đăng ký; object khác ném `NoMethodError` có tham chiếu tới object. Đó là điểm để log xem thứ gì đang bị đưa vào cache.

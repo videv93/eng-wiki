@@ -24,11 +24,11 @@ fulltext: true
 - Rút không gian tham số về hai chiều chính: số message/giây và byte/message. Tăng tải bằng **số producer** cùng tốc độ thay vì chỉnh tốc độ một producer (batching làm khó điều khiển).
 - **Chỉ báo quá tải** lấy luôn từ monitoring production: IO thread idle dưới 20%, ISR thay đổi trên 50% thời gian.
 - Tìm biên bằng **binary search** trên số producer cho từng kích thước message, ghép thành đường biên vùng an toàn.
-- Kết quả: khoảng **60 MB/s mỗi broker** (message ngẫu nhiên để nén không giúp; message lặp ký tự cho giới hạn cao hơn nhiều). Giữ được tới 5 consumer group; nhiều hơn thì mạng nghẽn, trong khi tỉ lệ đọc/ghi thật thấp hơn 5.
+- Kết quả: khoảng **60 MB/s mỗi broker** (message ngẫu nhiên để nén không giúp; message lặp ký tự cho giới hạn cao hơn nhiều). Giữ được tới 5 consumer group; nhiều hơn thì network nghẽn, trong khi tỉ lệ đọc/ghi thật thấp hơn 5.
 - Quy tắc cấp phát: cho phép 20% broker offline thì mỗi broker an toàn khoảng 60 × 0,8 ≈ 50 MB/s.
 
 ## Vì sao
-- Chạy lại cùng bộ test khi đổi phần cứng, mạng, phiên bản Kafka; dùng làm bàn thử tái hiện sự cố.
+- Chạy lại cùng bộ test khi đổi phần cứng, network, phiên bản Kafka; dùng làm bàn thử tái hiện incident.
 
 ## Bài học cho SWE
 - Dùng chính metric cảnh báo của production làm định nghĩa "quá tải" trong load test.

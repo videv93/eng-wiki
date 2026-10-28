@@ -2,7 +2,7 @@
 type: "source"
 company: "Trigger.dev"
 year: 2024
-year_note: "Sự cố ngày 2024-08-15."
+year_note: "Incident ngày 2024-08-15."
 stage: "2. Tăng trưởng"
 difficulty: "Trung bình"
 assessed_by: wiki   # sheet "Roadmap đọc" không có stage/difficulty
@@ -35,7 +35,7 @@ fulltext: true
 ## Bài học cho SWE
 - **Dùng Postgres làm queue** được, cho tới khi vacuum không theo kịp: bảng có tỷ lệ xoá cao biến dead tuple thành nút cổ chai. Cùng họ vấn đề vacuum với Notion và Figma ([[notion-2021-shard-postgres]], [[chon-database-theo-workload]]).
 - Khi đã thử hết cách chẩn đoán, **failover sang máy khác** là một công cụ khôi phục hợp lệ; quyết sớm hơn là đỡ hàng giờ ([[su-co-va-postmortem]]).
-- Hai kho cho cùng một trạng thái (Redis queue, Postgres) sẽ lệch nhau lúc sự cố; cần cơ chế phát hiện và bù.
+- Hai kho cho cùng một trạng thái (Redis queue, Postgres) sẽ lệch nhau lúc incident; cần cơ chế phát hiện và bù.
 
 ## Liên quan
 - [[su-co-va-postmortem]]

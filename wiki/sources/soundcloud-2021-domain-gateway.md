@@ -21,7 +21,7 @@ fulltext: true
   - **BFF** (backend-for-frontend) cho từng ứng dụng;
   - **Value-Added Services (VAS)**: điểm vào chuẩn cho một aggregate lõi như Track, Playlist. VAS lấy trạng thái từ các service *Foundation*, áp luật phân quyền (ví dụ chặn track theo lãnh thổ), gom logic trước đây bị nhân bản ở các BFF;
   - **Foundation**.
-- **Vấn đề:** aggregate ngày càng lớn nên VAS fan-out ngày càng nhiều lời gọi mạng, trong khi mỗi BFF chỉ cần một phần (có tính năng chỉ có trên mobile).
+- **Vấn đề:** aggregate ngày càng lớn nên VAS fan-out ngày càng nhiều network call, trong khi mỗi BFF chỉ cần một phần (có tính năng chỉ có trên mobile).
 
 ## Thay đổi chính
 - **Partial response bằng `FieldMask`**: BFF chỉ định những trường cần, VAS chỉ lấy phần đó. Dùng Twinagle (IDL protobuf theo giao thức Twirp). Đánh đổi: schema aggregate gắn chặt hơn với topology service. Họ cân nhắc GraphQL nhưng không chọn vì chi phí migrate khỏi stack hiện tại.

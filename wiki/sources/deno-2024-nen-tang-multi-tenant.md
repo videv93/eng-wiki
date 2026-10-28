@@ -43,7 +43,7 @@ fulltext: true
 - Vendor dependency vào artifact deploy để chạy lại được y hệt.
 - Cold start là bài toán tiền xử lý (gói sẵn, sắp sẵn, để gần) nhiều hơn là bài toán runtime.
 - Multi-tenant chạy code lạ cần nhiều lớp cách ly và một cơ chế phát hiện/giết ở cuối, không chỉ một lớp sandbox.
-- Đặt cạnh sự cố DDoS năm 2023 ([[deno-2023-deploy-postmortem]]): cách ly giữa deployment đã giữ các tenant khác sống, còn phần tự co giãn cho một deployment bị dội tải thì không theo kịp; ứng dụng đã vendor dependency thì không bị ảnh hưởng, đúng với lý do vendor ở bài này.
+- Đặt cạnh incident DDoS năm 2023 ([[deno-2023-deploy-postmortem]]): cách ly giữa deployment đã giữ các tenant khác sống, còn phần tự co giãn cho một deployment bị dội tải thì không theo kịp; ứng dụng đã vendor dependency thì không bị ảnh hưởng, đúng với lý do vendor ở bài này.
 
 ## Liên quan
 - [[multi-tenancy-va-co-lap-tenant]]

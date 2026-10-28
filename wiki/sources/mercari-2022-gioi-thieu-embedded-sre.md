@@ -24,8 +24,8 @@ fulltext: true
 
 ## Thay đổi chính (mô hình nhúng)
 - **SRE là thực hành, không phải một vai trò cố định:** không tuyển SRE cho từng team (theo Mercari rất khó); thay vào đó cử SRE vào team sản phẩm **tạm thời** rồi luân chuyển, để kiến thức lan dần thành thực hành chung của SWE.
-- **Chọn team** (theo Mercari là quyết định quan trọng nhất): định lượng bằng dashboard toàn hệ (team nhiều sự cố, nhiều alert, error rate cao, ít dùng tính năng nền tảng mới), định tính bằng khảo sát developer và các đợt ra mắt lớn sắp tới; cuối cùng nói chuyện với EM và tech lead để thống nhất kỳ vọng.
-- **Làm việc:** SRE tham gia họp, backlog và **on-call** của team, nhưng chỉ làm việc độ tin cậy, không làm tính năng. Checklist chung: Production Readiness Checklist, backup và khôi phục, observability, on-call và xử lý sự cố, playbook. Mục tiêu đặt bằng OKR: team sản phẩm có KR về độ tin cậy (đặt SLI/SLO và dùng trong quyết định sản phẩm), SRE có KR cho cả hệ (ví dụ playbook chuẩn nhiều team dùng được).
+- **Chọn team** (theo Mercari là quyết định quan trọng nhất): định lượng bằng dashboard toàn hệ (team nhiều incident, nhiều alert, error rate cao, ít dùng tính năng nền tảng mới), định tính bằng khảo sát developer và các đợt ra mắt lớn sắp tới; cuối cùng nói chuyện với EM và tech lead để thống nhất kỳ vọng.
+- **Làm việc:** SRE tham gia họp, backlog và **on-call** của team, nhưng chỉ làm việc độ tin cậy, không làm tính năng. Checklist chung: Production Readiness Checklist, backup và khôi phục, observability, on-call và xử lý incident, playbook. Mục tiêu đặt bằng OKR: team sản phẩm có KR về độ tin cậy (đặt SLI/SLO và dùng trong quyết định sản phẩm), SRE có KR cho cả hệ (ví dụ playbook chuẩn nhiều team dùng được).
 - **Đánh giá:** mỗi quý EM và tech lead chấm qua khảo sát (đánh giá chung, độ tin cậy có cải thiện không, **team có tự tin vận hành khi SRE rời đi không**).
 - **Luân chuyển mỗi hai quý**, đủ để làm quen domain nhưng không để team phụ thuộc; giữa hai lần nhúng có thể có một quý làm việc độ tin cậy cho toàn hệ (ví dụ hệ quản lý playbook).
 - Ví dụ: team search infra (traffic lớn nhất, release nhiều: benchmark chống hồi quy latency, chi phí, SLI/SLO); team **monolith API** đang chuyển từ on-prem lên Google Cloud (đưa về cùng stack monitoring với microservice để tracing liền mạch).
@@ -34,7 +34,7 @@ fulltext: true
 ## Bài học cho SWE
 - Tách platform engineering (công cụ chung) khỏi SRE (áp dụng vào từng service) giúp mỗi bên tập trung; SRE dùng công cụ của Platform và phản hồi lại ([[nen-tang-noi-bo-cho-service]]).
 - Mục tiêu của SRE nhúng là **tự làm mình thừa** ở từng team; đo bằng việc team có tự vận hành được sau khi SRE rời đi ([[mo-hinh-to-chuc-sre]]).
-- Khi ít SRE, chọn team nhúng bằng dữ liệu (sự cố, alert, error rate) cộng với trao đổi trực tiếp.
+- Khi ít SRE, chọn team nhúng bằng dữ liệu (incident, alert, error rate) cộng với trao đổi trực tiếp.
 
 ## Liên quan
 - Cùng công ty: [[mercari-2019-giao-dich-thanh-toan]] · [[mercari-2022-embedded-sre]]

@@ -25,7 +25,7 @@ fulltext: true
 ## Thay đổi chính
 - **Nhiều stack Chef (shard):** instance mới hỏi một bản ghi CNAME có trọng số của Route53 để được gán vào một stack; tách hẳn stack dev và prod. Stack nào hỏng thì dồn máy mới sang stack còn lại.
 - **Hệ quả của việc shard:**
-  - *Tìm hàng xóm:* cookbook dùng Chef search (ví dụ node có role X ở region Y), nay chỉ thấy node trong một stack. Chuyển sang đăng ký service vào **Consul**; nhưng gọi Consul phải qua mạng overlay Nebula, mà Nebula lại do Chef cấu hình (vòng phụ thuộc), nên logic tra cứu phải chạy trong `ruby_block` ở pha converge (kèm `lazy`), không ở pha compile.
+  - *Tìm hàng xóm:* cookbook dùng Chef search (ví dụ node có role X ở region Y), nay chỉ thấy node trong một stack. Chuyển sang đăng ký service vào **Consul**; nhưng gọi Consul phải qua network overlay Nebula, mà Nebula lại do Chef cấu hình (vòng phụ thuộc), nên logic tra cứu phải chạy trong `ruby_block` ở pha converge (kèm `lazy`), không ở pha compile.
   - *Chef làm inventory:* nhiều công cụ dùng Chef làm kho thông tin node; viết **Shearch** (chạy query trên mọi shard rồi gộp) và **Gnife** (thay `knife`), sửa nhiều công cụ nội bộ.
   - *Upload cookbook:* chạy nhiều bản DishPig (mỗi stack một), fan-out qua SNS → nhiều SQS; message tới lệch giờ làm các stack có phiên bản cookbook khác nhau.
 - **Chef Librarian:** mỗi lần merge, GitHub Actions đóng tarball cả repo, đặt phiên bản `YYYYMMDD.TIMESTAMP.0`, đẩy S3; Librarian upload phiên bản mới lên mọi stack nhưng chưa môi trường nào dùng. API cập nhật một môi trường lên một phiên bản, hoặc theo môi trường khác; trạng thái lưu DynamoDB; giao diện xem commit nào ở đâu; app Slack báo người viết khi thay đổi của họ được promote.

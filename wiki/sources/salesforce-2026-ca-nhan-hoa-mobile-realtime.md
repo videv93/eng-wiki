@@ -20,7 +20,7 @@ fulltext: true
 
 ## Bối cảnh
 - Salesforce Personalization đã cá nhân hoá web theo profile; mục tiêu là đưa sang app native mà không thành thêm một kênh tách biệt (khách xem đồ ăn Ý trên web, mở app vài giây sau mà nhận trải nghiệm chung chung).
-- Sáu bài toán cùng lúc: bốn stack (iOS, Android, React Native, Flutter) khác mô hình render, vòng đời, networking, lưu trữ; ghép định danh qua web, email, mobile khi người ẩn danh đăng nhập; tránh race condition, xung đột định danh, lịch sử trùng và lưu profile thừa trên máy; chèn thành phần cá nhân hoá vào màn hình hẹp mà không phá layout, accessibility, điều hướng; quyền riêng tư, consent, mạng chập chờn, chu kỳ phát hành của store; và để marketer đổi chiến dịch mà không cần phát hành app.
+- Sáu bài toán cùng lúc: bốn stack (iOS, Android, React Native, Flutter) khác mô hình render, vòng đời, networking, lưu trữ; ghép định danh qua web, email, mobile khi người ẩn danh đăng nhập; tránh race condition, xung đột định danh, lịch sử trùng và lưu profile thừa trên máy; chèn thành phần cá nhân hoá vào màn hình hẹp mà không phá layout, accessibility, điều hướng; quyền riêng tư, consent, network chập chờn, chu kỳ phát hành của store; và để marketer đổi chiến dịch mà không cần phát hành app.
 
 ## Thay đổi chính
 - **Một mô hình cho bốn stack:** schema, ngữ nghĩa sự kiện, hành vi định danh, fallback và render native thống nhất; React Native và Flutter đi qua **lớp cầu** gọi API native của iOS và Android, nên bề mặt SDK như nhau.

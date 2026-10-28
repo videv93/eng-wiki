@@ -20,12 +20,12 @@ fulltext: true
 
 ## Bối cảnh
 - Core banking chạy trên **mainframe nguyên khối**: chu kỳ release dài, giá mỗi GB và mỗi MIPS cao, scale phải nâng cấp đắt, capacity mua theo đỉnh, phụ thuộc chằng chịt nên khó thử cái mới.
-- Mọi thay đổi trên mainframe phải phân tích một mạng phụ thuộc sâu, nên không thể chuyển hết một lần.
+- Mọi thay đổi trên mainframe phải phân tích một network phụ thuộc sâu, nên không thể chuyển hết một lần.
 
 ## Thay đổi chính
 - **Chọn phần để chuyển trước:** khoảng **80% lưu lượng** của hệ cũ là **đọc giao dịch**. Đích đầu tiên: một hệ trên cloud chỉ phục vụ traffic đọc, được mainframe nạp dữ liệu theo **batch và gần real-time**.
 - **CQRS:** mainframe vẫn giữ mô hình ghi; cloud giữ mô hình đọc riêng (DynamoDB). Cái giá là phải giữ hai mô hình khớp nhau, tức chấp nhận eventual consistency.
-- **Thành phần serverless:** Lambda bắt file giao dịch từ mainframe, theo dõi trạng thái file, đọc và nạp vào DynamoDB, **chỉnh WCU/RCU động**; một hạ tầng messaging giữ hai bên đồng bộ gần real-time; API `getTransactions` mới trên cloud; rồi chuyển traffic của mọi kênh sang.
+- **Thành phần serverless:** Lambda bắt file giao dịch từ mainframe, theo dõi trạng thái file, đọc và nạp vào DynamoDB, **chỉnh WCU/RCU động**; một hạ tầng messaging giữ hai bên sync gần real-time; API `getTransactions` mới trên cloud; rồi chuyển traffic của mọi kênh sang.
 - **Monitoring nghiệp vụ** là công dân hạng nhất: CloudWatch cho log, SNS cho alert, Elastic/Kibana cho dashboard real-time.
 
 ## Vì sao

@@ -37,7 +37,7 @@ fulltext: true
 
 ## Vì sao
 - Theo Figma: tách policy khỏi data loading để người viết luật không lo hiệu năng, người tối ưu engine không lo logic; JSON cho phép một định nghĩa chạy ở mọi ngôn ngữ mà không cần parse AST. Họ cố giữ engine thật đơn giản, vì chỉ như thế mới duy trì được nhiều bản engine.
-- Kết quả theo Figma: gần như hết sự cố và bug do logic lệch giữa Ruby và LiveGraph; support tự gỡ được thắc mắc về quyền.
+- Kết quả theo Figma: gần như hết incident và bug do logic lệch giữa Ruby và LiveGraph; support tự gỡ được thắc mắc về quyền.
 
 ## Bài học cho SWE
 - Hàm `has_access?` phình to là dấu hiệu cần chuyển sang policy rời, có effect deny/allow rõ ràng.

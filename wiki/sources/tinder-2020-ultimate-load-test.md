@@ -24,7 +24,7 @@ fulltext: true
 ## Thay đổi chính
 - **Môi trường test 1/30 production** (cả Kubernetes lẫn Dynamo), cố ý tắt autoscaler của Dynamo để lộ điểm yếu khi tải nhọn. Thêm khả năng tạo tài khoản tự động; JMeter đăng nhập và mô phỏng hành vi, chạy trong pod Kubernetes vì máy local không đủ tải.
 - **Theo lớp:** trước hết test từng service được gọi khi mở app, sửa thứ hỏng đầu tiên (Dynamo throttle, socket treo) rồi chạy lại tới khi chịu 3 lần; sau đó test riêng các service downstream dùng chung, vì test từng module công khai chỉ đẩy vào chúng một phần tải tổng. Kết quả: thêm vài cache, danh sách việc cần làm ở production.
-- **Đội đã có cách riêng thì dùng traffic thật:** đội recommendation vốn rẽ một phần nhỏ request sang cụm Elasticsearch thu nhỏ để thử thuật toán; chỉ cần tăng tỉ lệ rẽ lên quá 3 lần.
+- **Đội đã có cách riêng thì dùng traffic thật:** đội recommendation vốn rẽ một phần nhỏ request sang cluster Elasticsearch thu nhỏ để thử thuật toán; chỉ cần tăng tỉ lệ rẽ lên quá 3 lần.
 - **Tính năng mới không có lịch sử traffic:** đường ghi Dynamo → Dynamo stream → Kafka → cập nhật Elasticsearch phải đủ nhanh để người xem xong được gợi ý người cùng tham gia. Họ gửi request fire-and-forget từ một service lúc mở app (12 call trong 3 phút cho mỗi người) để giả lập người xem, có **kill switch** và tăng dần 1% → 10% → 25% → 100% trong khi theo dõi p50/p90/p99. Kết luận: chịu được mức dự kiến, tới 4 lần thì chậm và cần scale.
 - **Diễn tập cuối:** gửi push thật tới mọi người dùng ở Mỹ trong 5 phút, có kỹ sư nhiều team trực. Vài bảng Dynamo vượt burst capacity và bị throttle; autoscaler Dynamo mất 10 phút để phản ứng, nên cần làm nhanh hơn.
 

@@ -21,7 +21,7 @@ fulltext: true
   - chạy được cả on-prem lẫn cloud, không khoá nhà cung cấp;
   - host đồng nhất, dựng zone tự động;
   - dời năng lực lên cloud qua một nền tảng orchestration duy nhất.
-- **Vướng mắc trên Peloton:** DSW chạy trên cụm riêng theo zone (zone hỏng là sập hẳn); cụm DSW quá tải trong khi cụm khác thừa; NFS mount cần nhóm host riêng.
+- **Vướng mắc trên Peloton:** DSW chạy trên cluster riêng theo zone (zone hỏng là sập hẳn); cluster DSW quá tải trong khi cluster khác thừa; NFS mount cần nhóm host riêng.
 
 ## Thay đổi chính
 - **Phiên DSW mô hình hoá thành Kubernetes Job** thay vì viết CRD riêng (CRD linh hoạt hơn nhưng tốn công duy trì; tầng federation sẵn hỗ trợ Job):
@@ -29,11 +29,11 @@ fulltext: true
   - completions 1.024 (phiên không bao giờ "xong");
   - `restartPolicy: Never` với backoffLimit cao;
   - `hostNetwork` + service mesh; mount secret và danh tính SPIRE.
-- **Federator** (tầng federation cho batch): DSW không gửi thẳng vào cụm nữa mà gửi qua một dịch vụ cấp region.
-  - chọn cụm theo tài nguyên và nhu cầu, nên tải đều hơn;
-  - một cụm hay zone hỏng không làm sập DSW;
-  - thêm, bớt cụm mà team DSW không phải tham gia.
-- **NFS:** Kubernetes của Uber lúc đầu chưa cho cài CSI driver, nên giữ cách mount cũ nhưng áp lên cả cụm, bỏ nhóm host riêng.
+- **Federator** (tầng federation cho batch): DSW không gửi thẳng vào cluster nữa mà gửi qua một dịch vụ cấp region.
+  - chọn cluster theo tài nguyên và nhu cầu, nên tải đều hơn;
+  - một cluster hay zone hỏng không làm sập DSW;
+  - thêm, bớt cluster mà team DSW không phải tham gia.
+- **NFS:** Kubernetes của Uber lúc đầu chưa cho cài CSI driver, nên giữ cách mount cũ nhưng áp lên cả cluster, bỏ nhóm host riêng.
 - **Không làm mất môi trường của user:**
   - chuyển giữa orchestrator buộc restart container (mất bộ nhớ, đĩa cục bộ, package đã cài);
   - Docker checkpoint và volume snapshot không dùng được hoặc không đủ nhanh;
@@ -45,7 +45,7 @@ fulltext: true
 Hàng nghìn phiên tương tác của hơn 2.000 user (bài nhắc khoảng 3.500 phiên) được chuyển mà không có gián đoạn lớn hay khiếu nại. DSW là một trong các workload batch đầu tiên chuyển hẳn sang Kubernetes.
 
 ## Bài học cho SWE
-- **Tầng federation phía trên các cụm** đổi "gửi việc vào cụm X" thành "gửi việc vào region": vừa HA vừa cân tải, và tách team nền tảng khỏi vòng đời cụm ([[nen-tang-noi-bo-cho-service]]).
+- **Tầng federation phía trên các cluster** đổi "gửi việc vào cluster X" thành "gửi việc vào region": vừa HA vừa cân tải, và tách team nền tảng khỏi vòng đời cluster ([[nen-tang-noi-bo-cho-service]]).
 - Migration workload có trạng thái của người dùng: tìm thứ user thật sự đau khi mất (package đã cài) rồi bảo tồn đúng thứ đó, thay vì cố checkpoint cả container ([[migration-khong-downtime]]).
 - Đổi nền tảng thì phải giữ cả công cụ quan sát mà user quen dùng.
 - Cùng mạch "tự xây rồi quay về chuẩn ngành": Peloton → Kubernetes, giống Twitter Gizzard → Vitess.

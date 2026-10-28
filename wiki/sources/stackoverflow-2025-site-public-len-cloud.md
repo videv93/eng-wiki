@@ -19,7 +19,7 @@ fulltext: true
 > Tiếp nối việc chuyển Teams lên Azure ([[stackoverflow-2023-teams-len-azure]], [[stackoverflow-2023-teams-len-azure-phan-2]]). Kết thúc data center: [[stackoverflow-2025-great-unracking]].
 
 ## Bối cảnh
-- Site public (Stack Overflow và mạng Stack Exchange) chạy trên máy chủ vật lý từ đầu: một máy → thêm máy SQL → data center (2010) → thêm CDN. Theo bài, các tối ưu hiệu năng đã cản trở cách làm hiện đại như service độc lập và autonomy của team ([[stackoverflow-2021-best-practices-cham]]).
+- Site public (Stack Overflow và network Stack Exchange) chạy trên server vật lý từ đầu: một máy → thêm máy SQL → data center (2010) → thêm CDN. Theo bài, các tối ưu hiệu năng đã cản trở cách làm hiện đại như service độc lập và autonomy của team ([[stackoverflow-2021-best-practices-cham]]).
 - **Hạn chót cứng: 31/7/2025**, khi hợp đồng data center hết và không gia hạn được vì cơ sở đó đóng cửa.
 - Theo tác giả, phần lớn site public "vẫn được thiết kế quanh việc có một data center": giả định về latency, tên server, hiệu năng. Câu hỏi lớn nhất là "liệu nó có chạy được không".
 
@@ -29,10 +29,10 @@ fulltext: true
   - có **đội chuyên trách** ngay từ đầu (lần Teams chỉ tiến triển khi có người làm toàn thời gian);
   - chia bước nhỏ thay vì big bang;
   - sau khi lên Azure, Teams đã chuyển từ VM Windows/IIS sang **Kubernetes**, nhiều thành phần đã được container hoá sẵn; lần này tránh VM, **trừ SQL Server**.
-- **Load test trước tiên:** vì app có những giả định kiểu "phản hồi trên 30 ms là gây sự cố cho cả site". Chưa từng có load test cho site public. Môi trường test giống production (trừ quy mô và quyền truy cập), không dùng chung dependency, dựng bằng **Terraform**. Lúc đầu tạm chạy trên Kubernetes ở Azure vì hạ tầng GCP chưa xong. Mỗi vòng sửa các chỗ chậm mà ở data center không lộ ra, cho tới khi số request/giây chịu được **vượt xa** mức cần ở data center.
+- **Load test trước tiên:** vì app có những giả định kiểu "phản hồi trên 30 ms là gây incident cho cả site". Chưa từng có load test cho site public. Môi trường test giống production (trừ quy mô và quyền truy cập), không dùng chung dependency, dựng bằng **Terraform**. Lúc đầu tạm chạy trên Kubernetes ở Azure vì hạ tầng GCP chưa xong. Mỗi vòng sửa các chỗ chậm mà ở data center không lộ ra, cho tới khi số request/giây chịu được **vượt xa** mức cần ở data center.
 - **Chọn nền tảng:** ban đầu định dùng Azure (nơi đang chạy Teams và Enterprise), sau chọn **GCP** do quan hệ đối tác với Google. Region **us-central1 (Iowa)**, vì cần loại VM bộ nhớ cực lớn ở hai zone, phải cách xa các region Azure, và đặt ở Mỹ. Chạy multi-zone trong một region.
 - **Thành phần:**
-  - **Kubernetes** cho mọi app; vài app cũ còn dùng .NET Framework, không kịp nâng cấp trước hạn nên chạy trên **cụm Kubernetes Windows**;
+  - **Kubernetes** cho mọi app; vài app cũ còn dùng .NET Framework, không kịp nâng cấp trước hạn nên chạy trên **cluster Kubernetes Windows**;
   - CI chuyển từ TeamCity sang **GitHub Actions**, artifact lưu ở CloudSmith, deploy bằng **Octopus**. Một số service phải deploy cho ba sản phẩm (public trên GCP; Teams multi-tenant và nhiều instance Enterprise single-tenant trên Azure), nên đóng gói script và artifact thành **CNAB** để các team không phải biết chi tiết từng nơi;
   - **SQL Server trên VM riêng:** managed SQL của các cloud không đạt hiệu năng cần. Cần khoảng **1,5 TB RAM** để giữ DB trong bộ nhớ, nên chọn `m3-ultramem-128` (128 vCPU, 3,9 TB) và **tắt một nửa số nhân để giảm phí license**;
   - **Redis:** dùng Memorystore (managed). Memorystore giới hạn số database, nên app đổi từ **mỗi site một database Redis sang tiền tố key** (cách Teams đã làm);
@@ -41,7 +41,7 @@ fulltext: true
 - Kiến trúc mới: Cloudflare → nginx → Kubernetes, cùng SQL Server, Redis và Elastic. Chuyển dần từng service nhỏ nhất trước, rút kinh nghiệm rồi mới bước tiếp.
 
 ## Vì sao
-Theo bài: với hạ tầng phức tạp, PII/GDPR và app gắn chặt vào data center, **"launch mới là 80%"** chứ không phải viết code. Ở data center, môi trường test và production khác nhau nên kết quả test không đáng tin và hay gây sự cố; trên cloud, API và IaC cho phép dựng môi trường giống hệt.
+Theo bài: với hạ tầng phức tạp, PII/GDPR và app gắn chặt vào data center, **"launch mới là 80%"** chứ không phải viết code. Ở data center, môi trường test và production khác nhau nên kết quả test không đáng tin và hay gây incident; trên cloud, API và IaC cho phép dựng môi trường giống hệt.
 
 ## Bài học cho SWE
 - App được tối ưu cho một môi trường cụ thể (latency LAN dưới 1 ms, tên server cố định) mang theo giả định ngầm; load test trên môi trường đích là việc đầu tiên khi chuyển.

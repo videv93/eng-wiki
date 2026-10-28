@@ -18,7 +18,7 @@ fulltext: true
 - **2016:** lợi ích của monolith bắt đầu thua tác hại.
   - Code mong manh: một thay đổi vô hại kéo theo hàng loạt test không liên quan bị hỏng; test khó viết, CI chậm.
   - Phải hiểu quá nhiều mới làm được việc nhỏ: người mới vào team shipping phải hiểu cả đơn hàng, thanh toán…
-- **Microservices bị cân nhắc rồi loại:** nhiều pipeline test/deploy, chi phí hạ tầng mỗi service, gọi qua mạng (latency, độ tin cậy), refactor xuyên service phải phối hợp deploy.
+- **Microservices bị cân nhắc rồi loại:** nhiều pipeline test/deploy, chi phí hạ tầng mỗi service, gọi qua network (latency, độ tin cậy), refactor xuyên service phải phối hợp deploy.
 
 ## Thay đổi chính
 **Modular monolith**: một codebase, một lần deploy, nhưng ranh giới giữa các domain được định nghĩa và tôn trọng. Dự án "Componentization" bắt đầu đầu 2017, sau khi khảo sát developer để có dữ liệu về điểm đau thật.

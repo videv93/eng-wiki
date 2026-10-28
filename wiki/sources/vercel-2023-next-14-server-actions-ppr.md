@@ -20,12 +20,12 @@ fulltext: true
 
 ## Thay đổi chính
 - **Turbopack đổi cách tiến:** thôi viết lại `next dev`, chuyển sang hỗ trợ đủ tính năng trước. Mốc ổn định đo bằng bộ 5.000 test tích hợp của `next dev` (chứa bảy năm sửa lỗi): 90% đã qua, công khai tại areweturboyet.com, 100% mới gọi là stable. Theo Vercel trên vercel.com: khởi động nhanh hơn 53,3%, Fast Refresh nhanh hơn 94,7%.
-- **Server Actions ổn định:** hàm chạy trên server gọi thẳng từ component thay cho API Route tự viết; đổi dữ liệu, render lại và redirect trong một round-trip mạng.
+- **Server Actions ổn định:** hàm chạy trên server gọi thẳng từ component thay cho API Route tự viết; đổi dữ liệu, render lại và redirect trong một network round-trip.
 - **Partial Prerendering (preview):** ranh giới `<Suspense>` quyết định phần nào thuộc shell tĩnh (prerender cả fallback), phần nào động được stream trong cùng response HTTP; không thêm API mới.
 
 ## Bài học cho SWE
 - Dùng một bộ test lịch sử làm tiêu chí "xong" cho bản viết lại thay cho cảm nhận.
-- Gộp mutation và lần render tiếp theo vào một round-trip bớt một lượt chờ mạng cho người dùng ở mạng chậm.
+- Gộp mutation và lần render tiếp theo vào một round-trip bớt một lượt chờ network cho người dùng ở network chậm.
 
 ## Liên quan
 - [[vercel-2023-next-13-4-app-router-stable]] · [[vercel-2024-turbopack-dev-stable]] · [[vercel-2025-next-16-cache-components]]

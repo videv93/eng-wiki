@@ -37,7 +37,7 @@ year_note: "datePublished 2019-05-13 theo metadata bản Wayback; sheet không g
 
 ## Bài học cho SWE
 - Phân loại truy vấn theo **hình dạng** (tra khoá, lọc, facet, tổng hợp) trước khi chọn kho ([[chon-database-theo-workload]]).
-- Nhiều kho cho một lớp đọc thì phải có đường đồng bộ dữ liệu giữa chúng; bài không nói phần này, và đó là phần khó.
+- Nhiều kho cho một lớp đọc thì phải có đường sync dữ liệu giữa chúng; bài không nói phần này, và đó là phần khó.
 - Lựa chọn có ghi rõ chỗ chưa ổn (latency của Azure Search, phân trang của Cosmos) là quyết định trung thực hơn một bảng so sánh "toàn thắng".
 
 ## Liên quan

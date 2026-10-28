@@ -16,10 +16,10 @@ fulltext: true
 
 **[[twitter]] · 2021 · 3. Quy mô lớn · Độ khó: Dễ** — [bài gốc](https://blog.x.com/engineering/en_us/topics/insights/2021/how-we-rolled-out-security-keys-at-twitter)
 
-> Đối chiếu với [[dropbox-2022-su-co-phishing]]: Dropbox chuyển sang WebAuthn **sau** khi OTP bị phishing; Twitter làm trước, sau sự cố tài khoản năm 2020.
+> Đối chiếu với [[dropbox-2022-su-co-phishing]]: Dropbox chuyển sang WebAuthn **sau** khi OTP bị phishing; Twitter làm trước, sau incident tài khoản năm 2020.
 
 ## Bối cảnh
-- Sau sự cố bảo mật năm 2020 (bài nhắc tới, không kể chi tiết), Twitter đẩy nhanh dùng **security key** (FIDO/WebAuthn) cho nhân viên. Khác SMS hay OTP, security key phân biệt được trang thật và trang giả nên chặn được phishing.
+- Sau incident bảo mật năm 2020 (bài nhắc tới, không kể chi tiết), Twitter đẩy nhanh dùng **security key** (FIDO/WebAuthn) cho nhân viên. Khác SMS hay OTP, security key phân biệt được trang thật và trang giả nên chặn được phishing.
 - Hệ nội bộ đang dùng nhiều kiểu 2FA có thể bị phishing; mục tiêu là security key thành **kiểu 2FA duy nhất** trên hệ nội bộ.
 
 ## Thay đổi chính

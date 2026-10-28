@@ -17,7 +17,7 @@ fulltext: true
 **[[linkedin]] · 2009 · 2. Tăng trưởng · Độ khó: Dễ** — [bài gốc](https://blog.linkedin.com/2009/03/20/project-voldemort-scaling-simple-storage-at-linkedin)
 
 ## Bối cảnh
-- LinkedIn bắt đầu bằng một DB lớn và cụm front-end (cộng một đồ thị xã hội trong RAM trên máy riêng). DB được tách thành các service riêng cho profile, search, nhóm, network update, công ty; có read replica nhưng **chưa có cách scale ghi**.
+- LinkedIn bắt đầu bằng một DB lớn và cluster front-end (cộng một đồ thị xã hội trong RAM trên máy riêng). DB được tách thành các service riêng cho profile, search, nhóm, network update, công ty; có read replica nhưng **chưa có cách scale ghi**.
 - Tính năng nhiều ghi như **Who's Viewed My Profile** (ghi nhiều ngang đọc) và dữ liệu tính offline (profile tương tự, tập cặp rất lớn) không vừa mô hình đó.
 
 ## Thay đổi chính

@@ -24,7 +24,7 @@ fulltext: true
 - Không dùng S3mper của Netflix (java agent chặn lời gọi filesystem, không xử lý delete/rename, chặn hụt thì im lặng) hay EMR Consistent View (đang dùng Qubole, thêm chi phí).
 - **Snitch** kế thừa S3AFileSystem, ghi thêm metastore trong DynamoDB: ghi object thì ghi DynamoDB; khi list, object có trong DynamoDB mà S3 chưa trả thì list lại với exponential backoff, quá số lần thì alert; object xoá/đổi tên được đánh dấu và lọc khỏi kết quả list.
 - Hiệu năng: tự gọi API batch của S3 và song song hoá thao tác rời nhau. Throttling DynamoDB không do capacity tổng mà do **hot partition**: mọi object cùng thư mục chung khoá; sửa bằng **salt** từ hash của path + định danh object. Kết quả: thao tác filesystem nhanh hơn một bậc so với S3AFileSystem.
-- **Mọi** thành phần (Hive, Qubole, dedupe) phải dùng Snitch, nếu không metastore lệch và báo sự cố giả; ép bằng `core-site.xml` phát tới mọi cluster cùng jar trong classpath. Chạy hơn một năm, tránh được nhiều lần mất dữ liệu.
+- **Mọi** thành phần (Hive, Qubole, dedupe) phải dùng Snitch, nếu không metastore lệch và báo incident giả; ép bằng `core-site.xml` phát tới mọi cluster cùng jar trong classpath. Chạy hơn một năm, tránh được nhiều lần mất dữ liệu.
 
 ## Vì sao
 - Khi S3 là nguồn sự thật chứ không chỉ là bản sao, list thiếu nghĩa là mất dữ liệu.

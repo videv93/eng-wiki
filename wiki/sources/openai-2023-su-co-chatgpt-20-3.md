@@ -2,7 +2,7 @@
 type: "source"
 company: "OpenAI"
 year: 2023
-year_note: "Sự cố ngày 2023-03-20."
+year_note: "Incident ngày 2023-03-20."
 stage: "3. Quy mô lớn"
 difficulty: "Trung bình"
 assessed_by: wiki   # sheet "Roadmap đọc" không có stage/difficulty
@@ -31,7 +31,7 @@ fulltext: true
 - Gửi bản vá cho maintainer Redis, test kỹ.
 - **Thêm kiểm tra thừa: dữ liệu trả về từ cache phải khớp với user đang hỏi.**
 - Quét log để chắc mỗi tin nhắn chỉ tới đúng user; đối chiếu nhiều nguồn để xác định chính xác người bị ảnh hưởng và thông báo.
-- Thêm logging để phát hiện nếu tái diễn; tăng độ bền và quy mô cụm Redis để giảm lỗi kết nối khi tải cao.
+- Thêm logging để phát hiện nếu tái diễn; tăng độ bền và quy mô cluster Redis để giảm lỗi kết nối khi tải cao.
 - Lịch sử chat được khôi phục, trừ vài giờ.
 
 ## Bài học cho SWE

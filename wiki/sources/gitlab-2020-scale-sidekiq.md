@@ -18,7 +18,7 @@ fulltext: true
 
 ## Bối cảnh
 - GitLab (Rails) xử lý việc nền bằng **Sidekiq** trên Redis. Lịch sử: 2013 mỗi worker class một queue, không ai quản; 2016 gom theo tính năng; 2017 lại mỗi worker class một queue, gom thành nhóm `realtime`, `asap`, `besteffort` để giám sát và giới hạn từng queue. Tác giả Sidekiq khuyên không quá vài queue (M process poll N queue = O(M×N) thao tác/giây lên Redis); GitLab chấp nhận đánh đổi này gần hai năm.
-- Giữa 2019 có nhiều sự cố lớn quanh queue nền: gọi Gitaly n+1 làm queue phình; một user tạo rất nhiều note trên một commit làm chậm queue gửi thông báo; job xử lý pipeline dồn, node pipeline hết CPU, pool pgbouncer của Sidekiq bão hoà.
+- Giữa 2019 có nhiều incident lớn quanh queue nền: gọi Gitaly n+1 làm queue phình; một user tạo rất nhiều note trên một commit làm chậm queue gửi thông báo; job xử lý pipeline dồn, node pipeline hết CPU, pool pgbouncer của Sidekiq bão hoà.
 
 ## Thay đổi chính
 - Trạng thái cũ: quan hệ nhiều-nhiều giữa job và role (một job chạy trên tới ba loại node); **worker thread dành riêng cho từng queue** (một phần tám fleet `realtime` cho `new_note`: dồn job thì phần lớn fleet ngồi chơi, thêm node chỉ thêm một phần tám năng lực); job gấp và job chậm (tới 10 phút) chung một queue.
@@ -29,7 +29,7 @@ fulltext: true
 - Xong chuyển selector cuối 4/2020: fleet Sidekiq từ 49 node/314 CPU xuống **26 node/158 CPU**, utilization đều hơn. Sidekiq Cluster thành mặc định ở bản 13.0 để môi trường dev giống production. Tiếp theo: giảm số queue phải theo dõi.
 
 ## Vì sao
-- Mục tiêu chịu 100 lần traffic lúc đó và để vận hành "không bất ngờ": ai cũng hiểu job chạy ở đâu, vì sao dồn, làm sao giảm; hạ tầng không phải định tuyến job bằng tay theo sự cố.
+- Mục tiêu chịu 100 lần traffic lúc đó và để vận hành "không bất ngờ": ai cũng hiểu job chạy ở đâu, vì sao dồn, làm sao giảm; hạ tầng không phải định tuyến job bằng tay theo incident.
 
 ## Bài học cho SWE
 - Dành thread cố định cho từng queue làm fleet không co giãn được khi một loại job bùng nổ.

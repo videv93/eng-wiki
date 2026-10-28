@@ -32,7 +32,7 @@ fulltext: true
 - **RPC:** HTTP/REST + JSON không có kiểu gây ra những lỗi kiểu "chuỗi rỗng hay null" khi đi qua vài hop. "Server không phải là trình duyệt": nên coi mỗi lời gọi như một lời gọi hàm có kiểu. Đây cũng là lý do chọn Thrift năm 2015 ([[uber-2015-soa]]).
 - **Fan-out:** một service p99 = 1 giây, gọi 100 service thì ~63% request chạm ít nhất một lần 1 giây. Cần **distributed tracing** (Zipkin/OpenTracing, lấy mẫu ~1%) và **truyền context xuyên ngôn ngữ** (user, xác thực, geo-fence), điều Matt tiếc là không làm sớm.
 - **Hiệu năng:** "không cần nhanh, nhưng phải biết mình đang ở đâu": mỗi service nên có một SLA hiệu năng, dashboard chuẩn tự sinh, cùng một định dạng flame graph cho mọi ngôn ngữ.
-- **Logging:** cần log có cấu trúc thống nhất (uber-go/zap), **back-pressure trong logging** (log quá nhiều làm sự cố tệ hơn), và "tính tiền" theo lượng log để mỗi service biết mình đang tạo ra bao nhiêu.
+- **Logging:** cần log có cấu trúc thống nhất (uber-go/zap), **back-pressure trong logging** (log quá nhiều làm incident tệ hơn), và "tính tiền" theo lượng log để mỗi service biết mình đang tạo ra bao nhiêu.
 - **Load test trên production** giờ thấp điểm, phải đánh dấu traffic test xuyên suốt hệ thống (lại là truyền context). Lý tưởng: luôn giữ tải gần đỉnh và lùi dần khi traffic thật tăng.
 - **Failure testing** (kiểu Chaos Monkey) nên là mặc định của production ngay từ đầu, vì thêm vào sau thì gặp kháng cự.
 - **Migration:** "Mọi thứ đều là legacy, ai cũng đang migrate thứ gì đó". Không còn cửa sổ bảo trì, chỉ còn mức downtime chấp nhận được.

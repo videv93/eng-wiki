@@ -2,7 +2,7 @@
 type: "source"
 company: "PlanetScale"
 year: 2025
-year_note: "Sự cố ngày 2025-10-20 (sự cố AWS us-east-1)."
+year_note: "Incident ngày 2025-10-20 (incident AWS us-east-1)."
 stage: "3. Quy mô lớn"
 difficulty: "Nâng cao"
 assessed_by: wiki   # sheet "Roadmap đọc" không có stage/difficulty
@@ -17,7 +17,7 @@ fulltext: true
 **[[planetscale]] · 2025 · 3. Quy mô lớn · Độ khó: Nâng cao** — [bài gốc](https://planetscale.com/blog/aws-us-east-1-incident-2025-10-20)
 
 ## Bối cảnh
-- 20/10/2025, AWS us-east-1 gặp sự cố lớn bắt đầu từ cấu hình DNS sai ở một nhà cung cấp. Sau đó là nhiều giờ thiếu năng lực và mạng chập chờn.
+- 20/10/2025, AWS us-east-1 gặp incident lớn bắt đầu từ cấu hình DNS sai ở một nhà cung cấp. Sau đó là nhiều giờ thiếu năng lực và network chập chờn.
 - PlanetScale (DB managed: Vitess/MySQL, Postgres) thiết kế theo nguyên tắc **cô lập và static stability**: data plane chạy tiếp được khi control plane chết.
 
 ## Diễn biến
@@ -31,18 +31,18 @@ fulltext: true
   - khuyên khách giảm tải (hoãn queue, dừng ETL);
   - **không trả lại máy nào**: dừng việc thay máy cũ hơn 30 ngày, giữ máy trống để dùng lại;
   - **bin-pack vtgate chặt hơn**, chạy gần trần CPU để đủ năng lực cho ngày làm việc ở Mỹ.
-- **Phân vùng mạng một phần (khoảng 14:30–19:30 UTC):** có server DB vẫn ra được Internet nhưng không nói chuyện được với AZ khác. Họ chủ động reparent primary sang AZ khoẻ hoặc cùng AZ với ứng dụng của khách. Sau khi mạng lành, vài process (edge load balancer, vtgate) không tự hồi phục được và phải restart. Đóng sự cố lúc 20:32 UTC.
+- **Network partition một phần (khoảng 14:30–19:30 UTC):** có server DB vẫn ra được Internet nhưng không nói chuyện được với AZ khác. Họ chủ động reparent primary sang AZ khoẻ hoặc cùng AZ với ứng dụng của khách. Sau khi network lành, vài process (edge load balancer, vtgate) không tự hồi phục được và phải restart. Đóng incident lúc 20:32 UTC.
 
 ## Rút ra (theo PlanetScale)
-- **Tách control plane khỏi data plane** là lý do control plane sập mà DB của khách không bị ảnh hưởng. Failover tự động đưa primary về phía đa số của phân vùng mạng.
-- Cần hiểu và chịu được lỗi của **các SaaS mình phụ thuộc** (CI/CD, SSO, hosting web, kênh thông báo sự cố); giảm phụ thuộc lúc chạy vào dịch vụ nội bộ và AWS.
-- **3 AZ chỉ chịu được mất 1 AZ nếu mạng giữa 2 AZ còn lại ổn.** Phân vùng mạng là kiểu lỗi khó suy luận và khó test nhất; us-east-1 có 6 AZ và họ đang xem cách tận dụng.
+- **Tách control plane khỏi data plane** là lý do control plane sập mà DB của khách không bị ảnh hưởng. Failover tự động đưa primary về phía đa số của network partition.
+- Cần hiểu và chịu được lỗi của **các SaaS mình phụ thuộc** (CI/CD, SSO, hosting web, kênh thông báo incident); giảm phụ thuộc lúc chạy vào dịch vụ nội bộ và AWS.
+- **3 AZ chỉ chịu được mất 1 AZ nếu network giữa 2 AZ còn lại ổn.** Network partition là kiểu lỗi khó suy luận và khó test nhất; us-east-1 có 6 AZ và họ đang xem cách tận dụng.
 
 ## Bài học cho SWE
-- **Static stability:** thứ đang chạy phải chạy tiếp mà không cần control plane. Khi đó sự cố control plane chỉ còn là "không đổi được cấu hình".
+- **Static stability:** thứ đang chạy phải chạy tiếp mà không cần control plane. Khi đó incident control plane chỉ còn là "không đổi được cấu hình".
 - Lúc nhà cung cấp thiếu năng lực: **giữ chặt máy đang có**, hoãn việc không cấp bách (backup), xếp chặt hơn. Đây là giảm cầu và giữ cung, giống bài học "tăng cung hay giảm cầu" của Discord ([[su-co-va-postmortem]]).
-- Kênh liên lạc khi sự cố (trang status) không được nằm chung failure domain với hệ thống của mình ([[do-tin-cay-va-multi-region]]).
-- Cùng một sự cố, góc nhìn khác: Render ([[render-2025-song-sot-su-co-aws]]).
+- Kênh liên lạc khi incident (trang status) không được nằm chung failure domain với hệ thống của mình ([[do-tin-cay-va-multi-region]]).
+- Cùng một incident, góc nhìn khác: Render ([[render-2025-song-sot-su-co-aws]]).
 
 ## Liên quan
 - [[su-co-va-postmortem]]

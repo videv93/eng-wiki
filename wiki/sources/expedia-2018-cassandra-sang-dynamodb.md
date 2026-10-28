@@ -24,7 +24,7 @@ Cassandra cho người dùng tự quyết gần như mọi thứ: số replica, 
 | Khía cạnh | Cassandra | DynamoDB |
 |---|---|---|
 | Replica | Tự cấu hình số lượng và vị trí | Cố định 3 replica, mỗi AZ một bản |
-| Consistency | ANY, ONE, QUORUM, ALL cho cả đọc và ghi | Đọc: eventual hoặc strong; ghi luôn đồng bộ tới 2 AZ, bất đồng bộ tới AZ thứ 3 |
+| Consistency | ANY, ONE, QUORUM, ALL cho cả đọc và ghi | Đọc: eventual hoặc strong; ghi luôn sync tới 2 AZ, bất đồng bộ tới AZ thứ 3 |
 | Dữ liệu tăng | Tự lo dung lượng node, thêm node | Tự tách partition (khi đó mỗi partition tối đa 10 GB) |
 | Batch | Nguyên tử | Không nguyên tử, trả về item lỗi để retry |
 | Vận hành | Tự chọn instance, EBS hay ephemeral, compaction, tombstone, VPN đa region | Managed |

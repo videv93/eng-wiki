@@ -27,7 +27,7 @@ fulltext: true
 - **Bài toán O(N²):** hàng chục hệ, mỗi hệ vừa là nguồn vừa là đích; nối từng cặp nghĩa là hai pipeline mỗi hệ và tiến tới O(N²). Cần một kho trung tâm: thêm một hệ chỉ phải nối vào một pipeline.
 - **Kafka** được dựng để ghép ý tưởng messaging với khái niệm log trong DB: đầu tiên làm pipeline trung tâm cho **activity data**, sau mở rộng sang đẩy dữ liệu từ Hadoop ra, monitoring... Hàng trăm loại event (page view, impression, search, gọi service, exception). Năm 2013: **hơn 60 tỷ message ghi/ngày**.
 - Lợi ích kiến trúc: trang job chỉ cần phát event "đã xem job"; Hadoop, chống scrape, analytics cho người đăng, impression cap của recommendation đều tự đọc log, nên code hiển thị không phải biết tới chúng. Log cũng làm buffer để consumer chậm không kéo producer.
-- **Cách scale log:** chia partition (mỗi partition có thứ tự, không có thứ tự toàn cục), batch đọc/ghi, một định dạng nhị phân dùng chung cho bộ nhớ, đĩa và mạng (zero-copy).
+- **Cách scale log:** chia partition (mỗi partition có thứ tự, không có thứ tự toàn cục), batch đọc/ghi, một định dạng nhị phân dùng chung cho bộ nhớ, đĩa và network (zero-copy).
 - **Stream processing:** job batch chạy hằng ngày thường chỉ là tính toán liên tục với cửa sổ một ngày; khi dữ liệu có sẵn dạng log realtime nhiều subscriber, xử lý stream (Samza, Storm) trở nên tự nhiên. State của stream processor là bảng dẫn xuất từ changelog; **log compaction** giữ bản ghi mới nhất mỗi key thay vì xoá theo thời gian.
 - **Luận điểm "unbundled database":** nhìn cả tổ chức như một database phân tán, các hệ truy vấn (Redis, Solr, Hive) là index, còn log là trục dữ liệu, nhất quán và phục hồi.
 

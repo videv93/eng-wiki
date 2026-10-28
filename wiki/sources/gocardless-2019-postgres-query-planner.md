@@ -33,7 +33,7 @@ fulltext: true
 - **Hành động:** tăng statistics target cho cột này; đồng thời đẩy việc thiết kế truy cập dữ liệu cẩn thận hơn để query đơn giản, khó bị planner chọn sai.
 
 ## Vì sao không đặt target tối đa
-- `ANALYZE` lâu hơn; autovacuum chạy `ANALYZE` liên tục và khoá `ACCESS SHARE` có thể chặn `ALTER TABLE` (xem bài lock timeout của GoCardless).
+- `ANALYZE` lâu hơn; autovacuum chạy `ANALYZE` liên tục và lock `ACCESS SHARE` có thể chặn `ALTER TABLE` (xem bài lock timeout của GoCardless).
 - **Nâng major version Postgres xoá hết thống kê**; phải `ANALYZE` toàn bộ trước khi nhận traffic, nên `ANALYZE` càng lâu thì downtime càng dài.
 - Theo GoCardless, ngoài `n_distinct` thì planner chọn tốt với mẫu mặc định; dữ liệu đa dạng hơn nên tách bảng (partition) thay vì vặn thống kê.
 
@@ -41,7 +41,7 @@ fulltext: true
 - Một plan có `ORDER BY ... LIMIT` có thể **lật hiệu năng** chỉ vì một con số thống kê sai; query nhanh hôm qua có thể chậm hôm nay mà code không đổi ([[query-planner-va-hieu-nang-truy-van]]).
 - Giả định "phân bố đều" của planner gãy khi dữ liệu có **tương quan với thứ tự vật lý** (ID tăng dần, ghi theo lô).
 - Thống kê là đầu vào vận hành như cấu hình: cần theo dõi, có ảnh hưởng tới upgrade và migration schema ([[migration-khong-downtime]]).
-- Cách đọc: hiểu query → biết vì sao plan hiện tại tệ → hình dung plan lý tưởng → tìm vì sao planner không chọn nó. Bài này là một sự cố được viết thành bài học kỹ thuật ([[su-co-va-postmortem]]).
+- Cách đọc: hiểu query → biết vì sao plan hiện tại tệ → hình dung plan lý tưởng → tìm vì sao planner không chọn nó. Bài này là một incident được viết thành bài học kỹ thuật ([[su-co-va-postmortem]]).
 
 ## Liên quan
 - [[gocardless-2015-postgres-migration-khong-downtime]] · [[gocardless-2017-incident-postgres]] · [[gocardless-2020-postgres-migration-rails]]

@@ -26,7 +26,7 @@ fulltext: true
   - *Tài khoản lõi:* master (bật Organizations, tạo mọi tài khoản khác), **identity** (nơi duy nhất mọi người đăng nhập, nối AD/SAML), **logging** (nhận CloudTrail, VPC flow log của mọi tài khoản), core services (Jenkins, Terraform Enterprise dùng chung).
   - *Tài khoản team:* mỗi team một tài khoản, **đồng nhất** để tạo và bảo trì bằng cùng một pipeline.
 - **Không tạo IAM user trong tài khoản team:** người dùng assume role từ tài khoản identity, tránh access key sống lâu. Policy của role giới hạn hành động (cấm tạo IAM user), tài nguyên (không được sửa trail CloudTrail, VPC, Lambda giám sát của admin) và điều kiện. SCP bật/tắt dịch vụ theo nhánh của cây tổ chức (sandbox mở rộng, production chỉ dịch vụ đã duyệt).
-- **VPC do pipeline tạo** trong mỗi tài khoản team (không để VPC mặc định, không để team tự tạo): chủ động cấp CIDR không chồng nhau, tự nối mạng công ty qua Direct Connect, peering tới tài khoản core services, bộ subnet chuẩn.
+- **VPC do pipeline tạo** trong mỗi tài khoản team (không để VPC mặc định, không để team tự tạo): chủ động cấp CIDR không chồng nhau, tự nối corporate network qua Direct Connect, peering tới tài khoản core services, bộ subnet chuẩn.
 - **Pipeline tạo tài khoản:** generator Yeoman sinh một project mỗi tài khoản (Terraform cho VPC, role, CloudTrail + Jenkinsfile); ưu tiên Terraform khi có resource gốc (khai báo, idempotent), không thì script Python SDK viết idempotent. Metadata mọi tài khoản ghi vào một bảng DynamoDB để script và Lambda tra cứu.
 
 ## Vì sao

@@ -2,7 +2,7 @@
 type: "source"
 company: "Zillow"
 year: 2015
-year_note: "datePublished 2015-08-07 trong bản Wayback (2018); sự cố bản phát hành 6/5/2015. Ngoài sheet; tìm qua Wayback CDX của zillow.com/engineering/ và zillow.com/tech/."
+year_note: "datePublished 2015-08-07 trong bản Wayback (2018); incident bản phát hành 6/5/2015. Ngoài sheet; tìm qua Wayback CDX của zillow.com/engineering/ và zillow.com/tech/."
 stage: "2. Tăng trưởng"
 difficulty: "Dễ"
 assessed_by: wiki

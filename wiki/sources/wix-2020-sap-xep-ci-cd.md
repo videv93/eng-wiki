@@ -22,7 +22,7 @@ fulltext: true
 
 ## Thay đổi chính
 - **Mô hình phiên bản ba bậc:** commit vào master → build ở dev CI → bản **SNAPSHOT** lưu trong Artifactory; **RC** là promote bản snapshot cuối (copy sang repo RC, đổi số phiên bản thành duy nhất); **GA** là developer cập nhật production lên một RC.
-- **Lifecycle v1:** cổng thông tin CI ghép dữ liệu từ build server, Artifactory, production và New Relic: danh sách build, phiên bản mới nhất ở mỗi bậc, 20 sự kiện production gần nhất (RC/GA/rollback) toàn cục và theo build, biểu đồ hiệu năng; nút Trigger RC và Trigger GA/Rollback. Mọi thao tác production đi qua đây và được ghi lại, nên **dễ tương quan thay đổi với sự cố** và rollback.
+- **Lifecycle v1:** cổng thông tin CI ghép dữ liệu từ build server, Artifactory, production và New Relic: danh sách build, phiên bản mới nhất ở mỗi bậc, 20 sự kiện production gần nhất (RC/GA/rollback) toàn cục và theo build, biểu đồ hiệu năng; nút Trigger RC và Trigger GA/Rollback. Mọi thao tác production đi qua đây và được ghi lại, nên **dễ tương quan thay đổi với incident** và rollback.
 - **Khi lớn lên** thì phải self-service: không quản lý build bằng tay được nữa. Lifecycle bản sau là nhiều microservice nói chuyện qua Kafka và RPC:
   - *Git Event Listener* phát message Kafka cho mỗi commit vào bất kỳ repo nào (service khác ngoài Lifecycle cũng dùng).
   - Plugin TeamCity phát event khi build bắt đầu/xong/lỗi.
@@ -35,7 +35,7 @@ fulltext: true
 - Theo Wix, nối dữ liệu từ build server, kho artifact, production và monitoring thành một bức tranh không phải là sản phẩm phụ của quy trình; phải có hệ thống làm việc đó. Khi có hàng nghìn artifact, một điểm vào duy nhất là điều kiện để developer tự làm việc ở production ([[nen-tang-noi-bo-cho-service]], [[deploy-va-release-an-toan]]).
 
 ## Bài học cho SWE
-- Ghi mọi thao tác promote/deploy/rollback như event có thể truy vấn; đó là thứ giúp trả lời "sự cố này có trùng với thay đổi nào".
+- Ghi mọi thao tác promote/deploy/rollback như event có thể truy vấn; đó là thứ giúp trả lời "incident này có trùng với thay đổi nào".
 - Promote cùng một artifact qua các bậc thay vì build lại cho mỗi bậc.
 - Khi CI phục vụ nhiều nghìn artifact, đổi từ "đội CI cấu hình hộ" sang dữ liệu và thao tác self-service ([[ci-va-build-quy-mo-lon]]).
 

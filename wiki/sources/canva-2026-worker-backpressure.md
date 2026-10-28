@@ -38,15 +38,15 @@ fulltext: true
 
 Mọi thứ chạy **cục bộ trên từng instance**, không có điều phối viên bên ngoài, không thêm network call; chi phí là hai phép tính số học. Về tên gọi: backpressure thường là tín hiệu ngược lên producer, còn worker tự ghìm gần với concurrency-limits của Netflix hơn; họ giữ tên vì từ chối việc ở worker thì tải nằm lại trong queue, thứ "upstream" duy nhất có thể đẩy ngược.
 
-## Kết quả (hai sự cố production, 2026)
-| | Sự cố cloud provider (~4 giờ, lỗi từng đợt) | Quá quota của queue đích (32,5 giờ liên tục) |
+## Kết quả (hai incident production, 2026)
+| | Incident cloud provider (~4 giờ, lỗi từng đợt) | Quá quota của queue đích (32,5 giờ liên tục) |
 |---|---|---|
 | Thành công | 1.610.173 | 63.285.748 |
 | Lỗi | 498 | 1.795.025 lần thử |
 | Đỉnh lỗi toàn fleet | 1,42% (từng instance lên tới 50%) | 3,7% (từng instance tới ~19%) |
 | DLQ tăng | 1 message | 22 message |
 
-Ở sự cố thứ hai, throughput vẫn khoảng 2 triệu message/giờ, cao hơn trước sự cố. Theo ước tính của Canva, không có backpressure thì DLQ ít nhất khoảng 16.000 message. Không ai bị gọi dậy trong cả hai lần.
+Ở incident thứ hai, throughput vẫn khoảng 2 triệu message/giờ, cao hơn trước incident. Theo ước tính của Canva, không có backpressure thì DLQ ít nhất khoảng 16.000 message. Không ai bị gọi dậy trong cả hai lần.
 
 ## Đánh đổi
 - **Mất throughput:** worker chạy sát công suất sẽ cảm thấy rõ.

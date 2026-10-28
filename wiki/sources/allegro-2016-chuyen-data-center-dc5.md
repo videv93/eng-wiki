@@ -25,16 +25,16 @@ fulltext: true
 - **Giữ redundancy ở mọi bước:** lên kế hoạch cùng các team dev để service nào cũng còn bản dự phòng trong lúc dời.
 - **Truyền thông là việc chính:** đại diện 16 team hạ tầng/dev họp hằng ngày, để không ai hỏi "DC5? Migration? Chưa nghe bao giờ".
 - **Dời kết hợp nâng cấp:**
-  - mạng lõi thiết kế lại từ đầu bằng **L3VPN MPLS** để cách ly traffic giữa các khách hàng nội bộ;
+  - network lõi thiết kế lại từ đầu bằng **L3VPN MPLS** để cách ly traffic giữa các khách hàng nội bộ;
   - load balancer chuyển từ Active–Standby sang **Active–Active N+1**;
   - private cloud dựng region OpenStack mới để chuyển hơn 2.000 VM;
   - chỉ còn một hypervisor;
   - bỏ hai disk array đã chạy 8 năm.
 - **Hậu cần:** kiểm kê vật lý từng thiết bị; 30 chuyến xe, mỗi tuần 2 lần; thiết bị chở tới hôm trước thì hôm sau chạy được. Mua mới hơn 200 server và 200 switch.
-- 01:00 ngày 20/4/2015 tắt mạng DC2: không service nào lỗi. Ngày 30/4 phòng rack DC2 đã trống.
+- 01:00 ngày 20/4/2015 tắt network DC2: không service nào lỗi. Ngày 30/4 phòng rack DC2 đã trống.
 
 ## Vì sao (theo Allegro)
-Giá colocation và điện ở DC mới tốt hơn hẳn. Kết quả: chi phí điện **giảm 71%**, colocation **giảm 45%**. Ngoài ra họ tận dụng đợt dời để chuẩn hoá công nghệ. Suốt mấy tháng chỉ có vài sự cố ảnh hưởng nhỏ tới người dùng.
+Giá colocation và điện ở DC mới tốt hơn hẳn. Kết quả: chi phí điện **giảm 71%**, colocation **giảm 45%**. Ngoài ra họ tận dụng đợt dời để chuẩn hoá công nghệ. Suốt mấy tháng chỉ có vài incident ảnh hưởng nhỏ tới người dùng.
 
 ## Bài học cho SWE
 - Dời data center là migration không downtime ở tầng vật lý: nguyên tắc vẫn là **giữ dự phòng ở mọi bước** và cắt từng phần.

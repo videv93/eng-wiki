@@ -30,12 +30,12 @@ fulltext: true
 2. **Snapshot:** khởi động nhanh hơn, nhưng 1 TiB ở 10 GB/s mất 100 giây và không vượt được RAM.
 3. **LSM tree:** snapshot tăng dần, khớp phân cấp bộ nhớ, tách nóng/lạnh; nhưng mất máy thì phải hồi phục từ backup.
 4. **Replicated state machine** (Viewstamped Replication, 1988): failover sang primary mới trong tích tắc, không mất độ bền hay nhất quán; nhưng dựng lại một replica 128 TiB vẫn mất hàng giờ, máy khác hỏng giữa chừng thì có thể mất quorum.
-5. **Sharding ngang:** chia trạng thái cho nhiều RSM. Theo TigerBeetle, sharding gắn chặt network, storage, memory, compute và scale chúng cùng một kiểu; tốt cho storage nhưng **phá cache locality** của giao dịch chéo key, đụng **định luật Amdahl** khi có tranh chấp. Họ dựng thử một cụm ngang khoảng 1 triệu USD/năm và thấy với tranh chấp 10%, thậm chí 1% hay 0%, **một node Postgres còn tốt hơn**.
+5. **Sharding ngang:** chia trạng thái cho nhiều RSM. Theo TigerBeetle, sharding gắn chặt network, storage, memory, compute và scale chúng cùng một kiểu; tốt cho storage nhưng **phá cache locality** của giao dịch chéo key, đụng **định luật Amdahl** khi có tranh chấp. Họ dựng thử một cluster ngang khoảng 1 triệu USD/năm và thấy với tranh chấp 10%, thậm chí 1% hay 0%, **một node Postgres còn tốt hơn**.
 6. **Tách storage và compute** (đẩy hết lên object storage): storage vô hạn, nhưng latency quá cao cho giao dịch.
 7. **Diagonal scaling:** giữ working set nóng trong một **RSM không shard, scale dọc** (máy to, NVMe nhanh); đẩy khoảng 90% dữ liệu lịch sử (các tầng thấp của LSM) xuống **object storage**, scale ngang. RSM được giới hạn (ví dụ 16 TiB) nên **thời gian hồi phục có trần**, tách khỏi tổng dung lượng.
 
 ## Thực hành
-- TigerBeetle (database chỉ cho OLTP, thiết kế cho số nguyên và đếm thay vì chuỗi) mở rộng LSM với connector xuống object storage. Cụm demo: NVMe cục bộ + object storage, nửa petabyte flash.
+- TigerBeetle (database chỉ cho OLTP, thiết kế cho số nguyên và đếm thay vì chuỗi) mở rộng LSM với connector xuống object storage. Cluster demo: NVMe cục bộ + object storage, nửa petabyte flash.
 
 ## Bài học cho SWE
 - Đặt **thời gian hồi phục** làm ràng buộc thiết kế ngang hàng với throughput ([[failover-va-replica]]).

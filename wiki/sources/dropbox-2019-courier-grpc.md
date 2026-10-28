@@ -35,10 +35,10 @@ fulltext: true
 - Framework RPC chung là chỗ đặt cải tiến độ tin cậy cho toàn hạ tầng một lần (deadline, chống quá tải), thay vì mỗi client tự viết backoff và jitter.
 
 ## Bài học cho SWE
-- Theo nhóm tác giả: observability là tính năng; chuẩn hoá giảm tải nhận thức; codegen để giảm boilerplate; **migration tốn thời gian hơn phát triển và chỉ xong khi đã dọn**; gom báo cáo sự cố theo quý để tìm lỗi lặp lại đáng sửa ở tầng RPC.
+- Theo nhóm tác giả: observability là tính năng; chuẩn hoá giảm tải nhận thức; codegen để giảm boilerplate; **migration tốn thời gian hơn phát triển và chỉ xong khi đã dọn**; gom báo cáo incident theo quý để tìm lỗi lặp lại đáng sửa ở tầng RPC.
 - Đóng băng hệ cũ và chỉ thêm tính năng ở hệ mới tạo động lực chuyển mà không cần ép.
 - Queue chờ phải có giới hạn thời gian, không chỉ kích thước; LIFO phục vụ request mới (client còn chờ) trước request cũ (client có thể đã bỏ).
-- TLS nội bộ còn bắt được lỗi phần cứng (CPU, DMA, mạng làm hỏng dữ liệu).
+- TLS nội bộ còn bắt được lỗi phần cứng (CPU, DMA, network làm hỏng dữ liệu).
 
 ## Liên quan
 - [[nen-tang-noi-bo-cho-service]] · [[load-shedding-va-backpressure]] · [[migration-khong-downtime]]

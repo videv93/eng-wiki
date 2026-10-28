@@ -30,8 +30,8 @@ fulltext: true
 
 ## Ba tầng của giải pháp
 - **Tầng truy cập:** route traffic tới đúng unit theo quy tắc chia. Đổi DNS là cách truyền thống nhưng làm đứt giao dịch đang chạy, và tầng dưới không biết traffic đã chuyển, nên lời gọi giữa chừng có thể vẫn ở datacenter cũ. Thay bằng **gắn nhãn request** và truyền nhãn qua microservice để request ở lại trong một unit.
-- **Tầng ứng dụng:** routing service, sinh ID duy nhất toàn cục, quy tắc chia shard; message chưa consume khi chuyển unit phải được đồng bộ sang unit mới.
-- **Tầng dữ liệu:** **chặn ghi (write-prohibition)** khi chuyển: chỉ mở ghi lại ở đích khi dữ liệu đã đồng bộ xong, để tránh ghi lên dữ liệu chưa bắt kịp. Replication yếu thì nhiều nghiệp vụ ghi bị chặn lâu.
+- **Tầng ứng dụng:** routing service, sinh ID duy nhất toàn cục, quy tắc chia shard; message chưa consume khi chuyển unit phải được sync sang unit mới.
+- **Tầng dữ liệu:** **chặn ghi (write-prohibition)** khi chuyển: chỉ mở ghi lại ở đích khi dữ liệu đã sync xong, để tránh ghi lên dữ liệu chưa bắt kịp. Replication yếu thì nhiều nghiệp vụ ghi bị chặn lâu.
 - Mục tiêu "0-5-10" (theo Alibaba): blue-green release theo unit để phòng ngừa; định vị lỗi trong 5 phút; khôi phục trong 10 phút. Có diễn tập chuyển traffic định kỳ qua console.
 
 ## Bài học cho SWE

@@ -24,7 +24,7 @@ fulltext: true
 ## Thay đổi chính
 - **Viết lại bằng Java:** proof-of-concept nhanh hơn 2–3 lần ngay chưa tối ưu. **Thông dịch** cây đánh giá (đủ nhanh, làm nhanh hơn sinh bytecode). **Sinh code lúc compile** cho phân giải overload thay vì reflection (15 ns so với 45 ns mỗi call), từ một file đặc tả hợp đồng kiểu của từng toán tử.
 - **Cây đánh giá lưu bằng ba mảng phẳng** (node, số con, vị trí bắt đầu danh sách con): 60 byte so với 208 byte cho cách cài thông thường và nhanh hơn 2,5 lần nhờ truy cập bộ nhớ tuần tự.
-- **Tránh remote call:** toán tử như `is-student` cần gọi mạng (p99 4 ms so với 50 ns cục bộ); với `and`/`or`, thử các nhánh tính cục bộ trước, nhánh nào trả false thì bỏ hẳn remote call.
+- **Tránh remote call:** toán tử như `is-student` cần network call (p99 4 ms so với 50 ns cục bộ); với `and`/`or`, thử các nhánh tính cục bộ trước, nhánh nào trả false thì bỏ hẳn remote call.
 - **Kiểm tương đương v1/v2:** unit test 80–90% dòng; **bộ sinh test case** từ cấu trúc từng DSL production phủ 99,9% nhánh; rồi chạy **8 tỷ test case** trên Hadoop (4.000 tổ hợp tham số × 2 triệu bộ thuộc tính member) so v1 với v2, phủ 99,9998% nhánh.
 - **Rollout bằng chính A/B test:** phát hành client chứa cả hai engine, một thí nghiệm nội bộ chọn engine; mất **37 vòng và 8 tháng**; giữa chừng mới thấy tầm quan trọng của cache remote call và A/B test ba kiểu cache cùng lúc.
 - Kết quả: nhanh hơn **20 lần** tuần tự (14,7 lần đồng thời), bộ nhớ giảm 10,2 lần, rác tạm giảm 6 lần, không còn GC pause trên 50 ms; trung bình mọi API endpoint nhanh hơn 0,5%, vài service quan trọng nhanh gấp đôi, giải phóng hơn **4 TB** RAM toàn fleet.

@@ -18,7 +18,7 @@ fulltext: true
 
 ## Bối cảnh
 - LIquid ([[linkedin-2020-liquid-phan-1]]) giữ Economic Graph: kết nối giữa member, trường, kỹ năng, công ty, vị trí, việc làm, sự kiện, nhóm. Năm 2023: **270 tỷ cạnh**, **2 triệu query/giây**, dự kiến gấp đôi trong 18 tháng; hơn 930 triệu member; 99,99% availability.
-- Mạng cấp 2 bùng nổ nhanh: 1.000 kết nối, 10 người trong đó có 1.000 kết nối là đã 100.000 người cấp 2.
+- Network cấp 2 bùng nổ nhanh: 1.000 kết nối, 10 người trong đó có 1.000 kết nối là đã 100.000 người cấp 2.
 - **People You May Know (PYMK)** trước đây chạy trên hệ cũ **GAIA**; các bản sớm hơn tính offline, phạm vi hẹp, cập nhật định kỳ.
 
 ## Thay đổi chính

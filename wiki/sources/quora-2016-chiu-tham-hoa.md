@@ -24,11 +24,11 @@ read_via: browser   # Quora chặn crawler; đọc qua trình duyệt ngày 2026
 ## Thay đổi chính
 - **Game Day (12/5/2016):** giả định mọi hạ tầng, dữ liệu và backup production mất vĩnh viễn, rồi dựng một bản Quora độc lập ở **us-west-2** chỉ từ backup đã nhân bản (backup ở us-east-1, bản sao ở us-west-1).
 - **Chuẩn bị:** tách việc thành hai loại.
-  - Việc thật sự không cần trong sự cố thật thì làm trước:
+  - Việc thật sự không cần trong incident thật thì làm trước:
     - kiểm tra script restore không đụng production;
     - xin AWS nâng giới hạn instance;
     - dựng VPC chặn kết nối ra ngoài để bản khôi phục không gửi email hay push.
-  - Việc nào trong sự cố thật vẫn phải làm thì để tới ngày diễn tập mới làm.
+  - Việc nào trong incident thật vẫn phải làm thì để tới ngày diễn tập mới làm.
 - **Thứ tự dựng lại:**
   1. các tầng có trạng thái từ backup mới nhất;
   2. web package generator;
@@ -36,7 +36,7 @@ read_via: browser   # Quora chặn crawler; đọc qua trình duyệt ngày 2026
   4. tạo file history cho Pycache (nếu không có, web server khởi động sẽ dồn tải lên MySQL);
   5. các tầng không trạng thái;
   6. chạy kiểm tra Sentry.
-- **Kết quả:** phục vụ được trang Quora sau **chưa tới 5 giờ**. Theo Quora, sự cố thật có thể chỉ mất khoảng 2 giờ.
+- **Kết quả:** phục vụ được trang Quora sau **chưa tới 5 giờ**. Theo Quora, incident thật có thể chỉ mất khoảng 2 giờ.
   - Thời gian restore: MySQL khoảng 2 giờ, Redis khoảng 30 phút, feed khoảng 1 giờ, HBase khoảng 5 giờ.
   - HBase phục vụ được trong lúc đang restore, nên có thể khôi phục bảng quan trọng trước.
 

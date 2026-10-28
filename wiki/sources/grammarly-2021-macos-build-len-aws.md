@@ -18,7 +18,7 @@ fulltext: true
 
 ## Bối cảnh
 - Hạ tầng Grammarly nằm trên AWS từ lâu, trừ một chỗ: build iOS/macOS, vì Apple bắt phải build trên phần cứng Apple. Họ có một dàn máy Apple đặt tại văn phòng.
-- Làm việc từ xa (2020–2021) làm lộ hai vấn đề: **không scale** (số máy cố định; mua máy giữa lúc phong toả rất khó, rồi phải cài đặt và cấu hình tay) và **hiệu năng** (engineer ở San Francisco phải VPN vào máy ở văn phòng Kyiv, lệch múi giờ, mạng chập chờn).
+- Làm việc từ xa (2020–2021) làm lộ hai vấn đề: **không scale** (số máy cố định; mua máy giữa lúc phong toả rất khó, rồi phải cài đặt và cấu hình tay) và **hiệu năng** (engineer ở San Francisco phải VPN vào máy ở văn phòng Kyiv, lệch múi giờ, network chập chờn).
 - AWS ra EC2 Mac cuối 11/2020; đội Platform của Grammarly bắt đầu chuyển ngay lúc đó, theo họ là một trong những khách hàng đầu tiên.
 
 ## Thay đổi chính
@@ -29,7 +29,7 @@ fulltext: true
 - **Cấp phát:** Terraform AWS provider chưa hỗ trợ Dedicated Host, nên nhúng template CloudFormation trong Terraform (theo họ là cách tạm, sẽ bỏ khi provider hỗ trợ).
 
 ## Kết quả (theo Grammarly)
-- Dựng build server nhanh, mạng tốt hơn (bỏ VPN), phần mềm và tài nguyên chuẩn hoá, scale ngang build server theo số lượng cần. Hướng tiếp: cho team tự khai báo gói phần mềm khi xin instance.
+- Dựng build server nhanh, network tốt hơn (bỏ VPN), phần mềm và tài nguyên chuẩn hoá, scale ngang build server theo số lượng cần. Hướng tiếp: cho team tự khai báo gói phần mềm khi xin instance.
 
 ## Vì sao
 - Dàn build gắn với phần cứng vật lý ở một văn phòng là trạng thái thủ công không nhân bản được; đưa nó về AMI + code cấp phát biến việc thêm runner thành thao tác tự động ([[tu-dong-hoa-van-hanh]], [[ci-va-build-quy-mo-lon]]).

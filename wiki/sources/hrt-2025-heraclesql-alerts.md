@@ -17,7 +17,7 @@ fulltext: true
 **[[hudson-river-trading]] · 2025 · 3. Quy mô lớn · Độ khó: Trung bình** — [bài gốc](https://www.hudsonrivertrading.com/hrtbeat/heraclesql-a-python-dsl-for-writing-alerts/)
 
 ## Bối cảnh
-- Đội Systems Dev của HRT làm công cụ cho các kỹ sư hệ thống, mạng, datacenter. **VictoriaMetrics** là phần quan trọng của stack giám sát (2025); hàng nghìn alert viết bằng MetricsQL (gần như PromQL) trên hàng chục team.
+- Đội Systems Dev của HRT làm công cụ cho các kỹ sư hệ thống, network, datacenter. **VictoriaMetrics** là phần quan trọng của stack giám sát (2025); hàng nghìn alert viết bằng MetricsQL (gần như PromQL) trên hàng chục team.
 - Ba vấn đề khi số team tăng: **trùng lặp** (không chia sẻ được gì giữa các alert; hai team cùng alert dung lượng đĩa với ngưỡng khác phải viết gần như hai alert giống nhau; templating bằng text dễ sai), **khó diễn đạt** khi query phức tạp, và **bẫy ngầm**.
 
 ## Thay đổi chính

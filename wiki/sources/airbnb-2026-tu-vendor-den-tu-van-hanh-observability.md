@@ -25,9 +25,9 @@ fulltext: true
 ## Thay đổi chính
 - **Bản v1 (thất bại):** làm theo lối "leo Everest ngày đầu": chọn service khó nhất (dữ liệu thưa, metric không theo chuẩn của hệ mới) làm đầu tiên, cố bắt chước hành vi hệ cũ để dashboard và alert trông y hệt. Kết quả: mất nhiều thời gian cho service đầu, báo động giả, dashboard lệch giữa hai hệ, phải đào tạo nhiều. Bài học họ rút ra: đừng sửa luôn các pattern dashboard/alert sai trong lúc migrate; tài liệu và đào tạo cho ngôn ngữ query mới là bắt buộc.
 - **Bản v2:**
-  - **Bắt đầu bằng service dễ**, gần với hệ đích: kiểm storage chịu được tải và hành xử thế nào lúc sự cố, làm công cụ dịch dashboard/alert, viết tài liệu, cho một nhóm nhỏ dùng giao diện mới để gom phản hồi UX trước khi mở rộng.
+  - **Bắt đầu bằng service dễ**, gần với hệ đích: kiểm storage chịu được tải và hành xử thế nào lúc incident, làm công cụ dịch dashboard/alert, viết tài liệu, cho một nhóm nhỏ dùng giao diện mới để gom phản hồi UX trước khi mở rộng.
   - **Dịch ý định của query, không dịch từng chữ:** dashboard lâu năm có nhiều query sai (lấy trung bình của p95, cộng tổng latency). Bộ dịch nhận ra ý định (ví dụ có p95) thì bỏ các aggregation chồng lên và trả về query histogram chuẩn. Vì giữ nguyên tên metric cũ (để code và dữ liệu không lệch nhau), không suy được loại metric từ hậu tố `_total` như thường lệ trong Prometheus; họ dựng **metadata engine** trong lớp dịch, quét định kỳ mọi metric và ghi loại bằng một label nội bộ (`otel_metric_type`).
-  - **Không giữ shim ngôn ngữ cũ** sau migration để người dùng học PromQL; kèm công cụ AI có metadata ngữ nghĩa của metric (loại, đơn vị) để sinh PromQL. Theo Airbnb, các việc như chẩn đoán sự cố, tạo dashboard từ vài giờ xuống vài phút.
+  - **Không giữ shim ngôn ngữ cũ** sau migration để người dùng học PromQL; kèm công cụ AI có metadata ngữ nghĩa của metric (loại, đơn vị) để sinh PromQL. Theo Airbnb, các việc như chẩn đoán incident, tạo dashboard từ vài giờ xuống vài phút.
   - **Thay luôn khung alert** dù kế hoạch ban đầu là giữ nguyên: alert viết như code có autocomplete, **backtesting** (alert này lẽ ra đã bắn khi nào trong quá khứ), diff trước khi deploy. Theo Airbnb, việc này làm người dùng thấy giá trị của migration ngoài chi phí, và vì alert tập trung nên công migrate của khách giảm.
 
 ## Vì sao

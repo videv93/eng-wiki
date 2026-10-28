@@ -16,7 +16,7 @@ fulltext: true
 
 **[[render]] · 2026 · 3. Quy mô lớn · Độ khó: Trung bình** — [bài gốc](https://render.com/blog/infrastructure-patterns-for-agentic-applications)
 
-> Bài khái niệm của nhà cung cấp nền tảng, kết thúc bằng giới thiệu Render Workflows (Beta); không kể sự cố hay số liệu production. Mọi nhận định là theo Render.
+> Bài khái niệm của nhà cung cấp nền tảng, kết thúc bằng giới thiệu Render Workflows (Beta); không kể incident hay số liệu production. Mọi nhận định là theo Render.
 
 ## Bối cảnh
 - Cách làm agent đầu tiên thường là bọc model trong một route handler và chờ response. Theo Render, đó là thứ hỏng đầu tiên ở production: agent **chạy lâu** (giờ, có khi ngày), **có trạng thái** (mục tiêu, kế hoạch, kết quả tool, retry, quyết định), và **không tất định** (model chọn bước tiếp lúc chạy; một lần chạy có thể ba bước hay ba mươi). Gắn agent vào một HTTP request là gắn độ tin cậy của ứng dụng vào thời gian chạy của một vòng lặp không tất định.

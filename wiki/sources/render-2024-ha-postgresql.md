@@ -21,7 +21,7 @@ fulltext: true
 - Render PostgreSQL đã có read replica, backup hằng ngày và point-in-time recovery (PITR). Bài này công bố **High Availability (HA)** cho gói Pro trở lên.
 
 ## Thay đổi chính
-- Bật HA thì Render tạo thêm một **standby**: replicate **bất đồng bộ** từ primary, trễ không quá vài giây; cùng region và mạng nhưng **trên phần cứng tách biệt vật lý**; không nhận query.
+- Bật HA thì Render tạo thêm một **standby**: replicate **bất đồng bộ** từ primary, trễ không quá vài giây; cùng region và network nhưng **trên phần cứng tách biệt vật lý**; không nhận query.
 - Control plane thấy primary **không phản hồi 30 giây** thì tự failover: trỏ URL của primary sang standby. Việc đổi mất vài giây; tổng gián đoạn dưới một phút. Instance cũ khoẻ lại thì thành standby mới.
 - Render cũng **chủ động failover khi bảo trì**, để bảo trì chỉ gây gián đoạn dưới một phút.
 - Bật HA cần restart một lần (vài phút), nên làm ngoài giờ.

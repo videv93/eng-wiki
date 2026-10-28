@@ -25,7 +25,7 @@ read_via: browser
 
 ## Thay đổi chính
 - **Bắt đầu đơn giản**: mỗi hội viên một row (row key `CustomerId`), mỗi lượt xem một cột. Ghi nhanh; nhưng row ngày càng rộng nên đọc cả row, đọc theo khoảng thời gian, phân trang đều chậm dần; nhiều SSTable phải đọc, compaction và repair nặng hơn.
-- Thêm **EVCache** trước Cassandra: key `CustomerId`, value là lịch sử nén; mỗi lần ghi kiểm tra cache, trúng thì merge. Cách này chạy tốt nhiều năm; tới 2012 cụm viewing history là một trong các cụm Cassandra riêng lớn nhất ở Netflix, muốn gấp đôi là vào vùng chưa ai thử.
+- Thêm **EVCache** trước Cassandra: key `CustomerId`, value là lịch sử nén; mỗi lần ghi kiểm tra cache, trúng thì merge. Cách này chạy tốt nhiều năm; tới 2012 cluster viewing history là một trong các cluster Cassandra riêng lớn nhất ở Netflix, muốn gấp đôi là vào vùng chưa ai thử.
 - **Thiết kế lại thành Live + Compressed** để chịu tăng trưởng 5 năm:
   - LiveVH: ít bản ghi gần đây, cập nhật thường xuyên, không nén; compaction thường xuyên, `gc_grace_seconds` nhỏ, repair thường xuyên.
   - CompressedVH: bản ghi cũ, nén thành một cột mỗi row; hiếm khi sửa, compaction thủ công, kiểm nhất quán lúc ghi nên bỏ được repair.

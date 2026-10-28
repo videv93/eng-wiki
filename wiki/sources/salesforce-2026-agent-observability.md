@@ -16,10 +16,10 @@ fulltext: true
 
 **[[salesforce]] · 2026 · 3. Quy mô lớn · Độ khó: Trung bình** — [bài gốc](https://engineering.salesforce.com/ai-agent-observability-making-silent-production-failures-visible-and-actionable/)
 
-> Bài phỏng vấn dạng hỏi–đáp (series Engineering Energizers) về một tính năng sản phẩm; không có sơ đồ chi tiết hay số liệu sự cố. Mọi nhận định là theo Salesforce.
+> Bài phỏng vấn dạng hỏi–đáp (series Engineering Energizers) về một tính năng sản phẩm; không có sơ đồ chi tiết hay số liệu incident. Mọi nhận định là theo Salesforce.
 
 ## Bối cảnh
-- Agentforce Health Monitoring (AHM) giúp người dựng agent và người vận hành của khách phát hiện sự cố về khả dụng của agent ở production, điều tra, và định tuyến alert theo quy trình của tổ chức họ.
+- Agentforce Health Monitoring (AHM) giúp người dựng agent và người vận hành của khách phát hiện incident về khả dụng của agent ở production, điều tra, và định tuyến alert theo quy trình của tổ chức họ.
 - Theo Salesforce, metric "xanh" đánh lừa: agent trông khoẻ trong khi request không tới được nó, kết nối upstream hỏng, hay gateway LLM sập làm nó không trả lời; monitoring thông thường không cho người vận hành biết người dùng đã không còn nhận được câu trả lời trọn vẹn.
 
 ## Thay đổi chính
@@ -28,7 +28,7 @@ fulltext: true
 - **Rút ngắn latency alert:** ban đầu khoảng **20 phút** từ sự kiện làm metric vượt ngưỡng tới lúc người quản trị nhận alert. Chuyển ingest của Data 360 sang streaming và đơn giản hoá query để đánh giá alert thường hơn; còn **vài phút**. Mục tiêu điều tra: dưới 120 giây từ lúc bấm link trong alert tới lúc thấy trang phiên liên quan. Theo bài, đủ cho phản hồi bằng người; phản hồi bằng agent sau này sẽ cần gần thời gian thực hơn.
 - **Alert dẫn tới phiên bị ảnh hưởng:** drill-down từ alert tới các phiên lỗi và tới bước, trường liên quan, để thấy nguyên nhân là ngữ cảnh sai, bài kiến thức thiếu, gọi tool lỗi hay flow thiết kế kém. Khách tự định nghĩa metric và alert (ví dụ phiên vượt ngưỡng token).
 - **Phát hiện chất lượng còn dở:** ảo giác, mất ngữ cảnh, grounding kém cần tổ hợp tín hiệu khác nhau theo use case, và mỗi khách định nghĩa "không chấp nhận được" khác nhau; team làm cùng các team sinh tín hiệu và kỹ sư triển khai tại khách để lấy đúng dữ liệu nguồn, việc này vẫn đang tiếp tục.
-- **Hướng tiếp:** vòng đời sự cố gồm phát hiện, báo, chẩn đoán, sửa; AHM mới làm hai bước đầu. Đang thử một agent trả lời "vì sao alert này bắn" và gợi ý cách sửa, rồi tự sửa khi khách duyệt; cân nhắc heartbeat, retry và chuyển cho người mà giữ ngữ cảnh phiên.
+- **Hướng tiếp:** vòng đời incident gồm phát hiện, báo, chẩn đoán, sửa; AHM mới làm hai bước đầu. Đang thử một agent trả lời "vì sao alert này bắn" và gợi ý cách sửa, rồi tự sửa khi khách duyệt; cân nhắc heartbeat, retry và chuyển cho người mà giữ ngữ cảnh phiên.
 
 ## Vì sao
 - Với agent, "process còn sống, request trả 200" không đồng nghĩa người dùng được phục vụ; phải đo từ phía kết quả đầu–cuối.

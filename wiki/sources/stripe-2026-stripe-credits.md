@@ -33,7 +33,7 @@ fulltext: true
 - Mỗi bước sinh cùng loại sự kiện sổ cái mà hệ kế toán, báo cáo, data warehouse đã quen, nên không phải dựng pipeline báo cáo song song.
 
 ## Kết quả (theo Stripe)
-- Một primitive thay cho mớ ưu đãi tiền mặt, điều chỉnh tay và giảm giá; chạy nhiều chương trình (ưu đãi trong hợp đồng, trả trước theo năm, credit cho startup, credit bồi thường sau sự cố) mà mở chương trình mới không cần làm riêng. Có ở hơn 26 nước. Credit do Stripe cấp thành loại dùng nhiều nhất dù ban đầu chỉ định làm cho trả trước.
+- Một primitive thay cho mớ ưu đãi tiền mặt, điều chỉnh tay và giảm giá; chạy nhiều chương trình (ưu đãi trong hợp đồng, trả trước theo năm, credit cho startup, credit bồi thường sau incident) mà mở chương trình mới không cần làm riêng. Có ở hơn 26 nước. Credit do Stripe cấp thành loại dùng nhiều nhất dù ban đầu chỉ định làm cho trả trước.
 
 ## Vì sao
 - Dùng lại primitive đã được kiểm nghiệm của nền tảng tiền (financial account, OMT, sổ cái) được luôn tính audit và tích hợp downstream; phần việc mới chỉ còn logic riêng của credit ([[nen-tang-noi-bo-cho-service]]).

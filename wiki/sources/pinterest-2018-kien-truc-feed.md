@@ -35,7 +35,7 @@ Xây **9 hệ thống mới** để chuyển sang **sinh nội dung lúc đọc*
 - **Rocksplicator:** replication cho RocksDB (từ ghi vào mọi replica sang master-slave) + thư viện route nhận biết AZ để **giảm traffic xuyên AZ** (tốn tiền trên AWS); đặt `TCP_USER_TIMEOUT` để fail nhanh (mặc định TCP có thể mất hơn 10 phút mới báo khi máy bên kia chết); tích hợp Apache Helix để quản lý cluster. Các hệ này chiếm hơn 10% instance AWS của Pinterest.
 - **Tinh chỉnh:**
   - counter service trả hàng chục nghìn số đếm mỗi request với p99 dưới 20ms (RocksDB plain table như hash table trong RAM, float16, tự mã hoá nhị phân);
-  - Scorpion: cache LRU zero-copy, chấm điểm theo lô để dùng SIMD, xếp cây GBDT cho cache CPU, **chặn thundering herd khi cache miss bằng đồng bộ ở mức object**.
+  - Scorpion: cache LRU zero-copy, chấm điểm theo lô để dùng SIMD, xếp cây GBDT cho cache CPU, **chặn thundering herd khi cache miss bằng sync ở mức object**.
 
 ## Bài học cho SWE
 - **Fan-out lúc ghi (sinh sẵn) và sinh lúc đọc là một đánh đổi**: sinh sẵn đọc rẻ, nhưng tốn lưu trữ cho cả user không quay lại và khó thử nghiệm; sinh lúc đọc tươi hơn, linh hoạt hơn, nhưng cần hạ tầng latency cực thấp. Đây là câu trả lời một phần cho câu hỏi "fan-out-on-write hay on-read" trong [[realtime-va-fan-out]].

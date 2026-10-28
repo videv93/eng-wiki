@@ -19,7 +19,7 @@ year_note: "Bài InfoQ ngày 2021-08-31 (bản Wayback sớm nhất cùng ngày)
 > Bài trên InfoQ của Silvia Esparrachiari (Google, 11 năm; Google Cloud SRE) và Betsy Beyer, viết lại từ talk QCon Plus. Theo tác giả, đây là kinh nghiệm cá nhân, **không mô tả một sản phẩm cụ thể của Google**; các tình huống dùng sản phẩm hư cấu "PetPic". Mọi nhận định dưới đây là theo tác giả.
 
 ## Bối cảnh
-- Lộ trình chung: một binary → nhân bản ở nhiều vùng → tách thành microservice (API, Auth, Control, Data, Ops) giao tiếp qua mạng → một phần chạy trên cloud. Mạng trở thành một phần của sản phẩm.
+- Lộ trình chung: một binary → nhân bản ở nhiều vùng → tách thành microservice (API, Auth, Control, Data, Ops) giao tiếp qua network → một phần chạy trên cloud. Network trở thành một phần của sản phẩm.
 - PetPic phục vụ hai vùng (Happytails, Furland), mỗi vùng 100 khách; frontend API riêng từng vùng, **database dùng chung một vùng toàn cục**.
 
 ## Ba tình huống
@@ -36,7 +36,7 @@ year_note: "Bài InfoQ ngày 2021-08-31 (bản Wayback sớm nhất cùng ngày)
 
 **3. Lập SLO**
 - SLO bên ngoài phải tính từ SLO của mọi backend và **mọi hành trình người dùng**. Ops ghi bất đồng bộ nên bỏ khỏi phép tính.
-- Đọc: API 50 ms; nếu ít nhất nửa request cache hit thì p50 = 100 ms là hợp lý; xấu nhất 50 + 10 (miss) + 100 (mạng) + 240 (DB) = **400 ms**.
+- Đọc: API 50 ms; nếu ít nhất nửa request cache hit thì p50 = 100 ms là hợp lý; xấu nhất 50 + 10 (miss) + 100 (network) + 240 (DB) = **400 ms**.
 - Ghi: Control 150–800 ms, Data tới 1.000 ms → xấu nhất gần **2.000 ms**, vượt xa SLO đã đề ra, vì người lập SLO **quên tính trường hợp xấu**. Chặn p99 bằng deadline thì lại sinh lỗi kiểu DB ghi xong sau khi API đã báo hết hạn.
 
 ## Bài học cho SWE

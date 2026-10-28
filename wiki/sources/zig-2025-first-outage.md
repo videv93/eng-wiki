@@ -16,7 +16,7 @@ fulltext: true
 
 **[[zig]] · 2025 · 4. Điều chỉnh · Độ khó: Dễ** — [bài gốc](https://ziglang.org/news/first-outage/)
 
-> Phần tiếp của [[zig-2024-aws-sang-tu-host]]: sự cố đầu tiên sau khi chuyển ziglang.org về một máy tự host.
+> Phần tiếp của [[zig-2024-aws-sang-tu-host]]: incident đầu tiên sau khi chuyển ziglang.org về một máy tự host.
 
 ## Bối cảnh
 - Ngày 2025-09-01, cộng đồng báo ziglang.org chậm và trả HTTP 500. Dashboard cho thấy lượng truyền dữ liệu tăng vọt trong 24 giờ trước.

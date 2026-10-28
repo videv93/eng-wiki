@@ -20,7 +20,7 @@ fulltext: true
 - **QoS thế hệ đầu:** đếm QPS bằng Redis, mỗi caller có một quota tĩnh theo phút, vượt thì trả 429. Đơn giản và đủ dùng khi traffic còn nhỏ, đồng nhất, và tải backend tỷ lệ thuận với số request.
 - **Hai giới hạn lộ ra:**
   - **chênh lệch chi phí:** tra một dòng và quét 100.000 dòng bị tính như nhau;
-  - **lệch truy cập:** quota theo caller không thấy được **hot key**. Một listing nổi tiếng được hàng nghìn caller khác nhau gọi cùng lúc, mỗi caller vẫn trong quota, nhưng tổng lại đè một shard và làm chậm cả cụm.
+  - **lệch truy cập:** quota theo caller không thấy được **hot key**. Một listing nổi tiếng được hàng nghìn caller khác nhau gọi cùng lúc, mỗi caller vẫn trong quota, nhưng tổng lại đè một shard và làm chậm cả cluster.
 
 ## Thay đổi chính
 Mục tiêu đổi từ "không sập" sang **tối đa goodput**: làm được nhiều việc có ích nhất mà không giảm hiệu năng. Họ thêm ba lớp.
@@ -39,7 +39,7 @@ Mục tiêu đổi từ "không sập" sang **tối đa goodput**: làm được
   Trong một buổi diễn tập DDoS cỡ khoảng một triệu QPS nhắm vào vài key, backend gần như không nhận thấy.
 
 ## Bài học (theo Airbnb)
-- Ra mắt sớm phần tạo tác động nhìn thấy được: RU accounting vừa lên đã tự throttle một caller có range scan âm thầm làm chậm cả cụm.
+- Ra mắt sớm phần tạo tác động nhìn thấy được: RU accounting vừa lên đã tự throttle một caller có range scan âm thầm làm chậm cả cluster.
 - **Giữ vòng điều khiển cục bộ** (P², top-k, CoDel đều chạy trong từng dispatcher): scale tuyến tính và vẫn bảo vệ được khi chính control plane bị stress.
 - **Bảo vệ ở hai thang thời gian:** giá RU bắt spike nhỏ; tỷ lệ latency và CoDel bắt suy giảm lớn.
 - Bước tiếp theo: resource group ngay trong DB, tự chỉnh quota theo dữ liệu dùng 30 ngày.

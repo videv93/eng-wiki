@@ -17,8 +17,8 @@ fulltext: true
 **[[linkedin]] · 2020 · 3. Quy mô lớn · Độ khó: Nâng cao** — [bài gốc](https://engineering.linkedin.com/blog/2020/liquid-the-soul-of-a-new-graph-database-part-1)
 
 ## Bối cảnh
-- Theo LinkedIn, giá trị của đồ thị nằm chủ yếu ở **mạng cấp 2**: bạn của bạn, thường ít nhất 50.000 entity (người, trường, công ty). Mạng cấp 1 (vài trăm kết nối) để trong bảng hay KV là đủ; mạng cấp 3 quá lớn và khó hành động.
-- Mạng cấp 2 **không materialize sẵn được**: quá lớn, và mỗi lần ghi phải khuếch đại khoảng 250 lần (một lần cho mỗi kết nối cấp 1). Tính lúc cần thì là join cực thưa, khoảng 250 lookup ngẫu nhiên vào B-tree cỡ terabyte.
+- Theo LinkedIn, giá trị của đồ thị nằm chủ yếu ở **network cấp 2**: bạn của bạn, thường ít nhất 50.000 entity (người, trường, công ty). Network cấp 1 (vài trăm kết nối) để trong bảng hay KV là đủ; network cấp 3 quá lớn và khó hành động.
+- Network cấp 2 **không materialize sẵn được**: quá lớn, và mỗi lần ghi phải khuếch đại khoảng 250 lần (một lần cho mỗi kết nối cấp 1). Tính lúc cần thì là join cực thưa, khoảng 250 lookup ngẫu nhiên vào B-tree cỡ terabyte.
 - LinkedIn đã làm một loạt graph service ngày càng tổng quát: đầu tiên chỉ lưu `(source, dest, score)`, sau thêm loại cạnh (việc làm, học vấn) nhưng cạnh chỉ có 2 đầu số nguyên và 64 bit thuộc tính. LIquid (đội làm bốn năm tới 2020) là hệ tổng quát đầu tiên: một service tự động thay các query viết tay từng cộng thêm vài trăm ms vào thời gian tải trang.
 
 ## Thay đổi chính
@@ -29,7 +29,7 @@ fulltext: true
 - Kết quả trả về là một **subgraph** (tập cạnh); ứng dụng tự dựng thành cấu trúc mình cần.
 
 ## Bài học cho SWE
-- Khi một truy vấn quan trọng (mạng cấp 2) không materialize được vì write amplification, phải làm cho việc tính lúc đọc đủ rẻ: index trong RAM, truy cập cạnh với chi phí như chase con trỏ.
+- Khi một truy vấn quan trọng (network cấp 2) không materialize được vì write amplification, phải làm cho việc tính lúc đọc đủ rẻ: index trong RAM, truy cập cạnh với chi phí như chase con trỏ.
 - Log append-only + offset làm phiên bản là cách lấy snapshot nhất quán rẻ khi chỉ có một writer.
 
 ## Liên quan

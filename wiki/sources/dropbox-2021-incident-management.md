@@ -16,7 +16,7 @@ fulltext: true
 **[[dropbox]] · 2021 · 3. Quy mô lớn · Độ khó: Trung bình** — [bài gốc](https://dropbox.tech/infrastructure/lessons-learned-in-incident-management)
 
 ## Bối cảnh
-- Dropbox cam kết SLA **99,9%** với một số khách hàng (khoảng 43 phút down/tháng), mục tiêu nội bộ **99,95%** (khoảng **21 phút/tháng**, 2021). Muốn giữ ngân sách đó thì phải rút ngắn cả ba pha của một sự cố availability: **phát hiện, chẩn đoán, phục hồi**.
+- Dropbox cam kết SLA **99,9%** với một số khách hàng (khoảng 43 phút down/tháng), mục tiêu nội bộ **99,95%** (khoảng **21 phút/tháng**, 2021). Muốn giữ ngân sách đó thì phải rút ngắn cả ba pha của một incident availability: **phát hiện, chẩn đoán, phục hồi**.
 - Quy trình **SEV**: loại (Availability, Durability, Security…), mức 0–3; vai trò **IMOC** (điều phối, liên lạc), **TLOC** (dẫn kỹ thuật), **BMOC** (phần phi kỹ thuật, status page, khách hàng). Công cụ tự xây **DropSEV**: ai cũng khai báo được, tự tạo kênh Slack, email, ticket Jira và khung postmortem.
 
 ## Thay đổi chính
@@ -35,7 +35,7 @@ fulltext: true
 - Mức SEV theo % availability sai lệch với trải nghiệm thật (tụt nhiều mà khách không thấy, tụt ít mà web không dùng được); bổ sung theo dõi khoảng 20 route web chính.
 
 ## Bài học cho SWE
-- **Giảm quyết định của người trong lúc nước sôi**: tự động khai báo sự cố bớt được vài phút mỗi lần và tránh bỏ sót ([[tu-dong-hoa-van-hanh]]).
+- **Giảm quyết định của người trong lúc nước sôi**: tự động khai báo incident bớt được vài phút mỗi lần và tránh bỏ sót ([[tu-dong-hoa-van-hanh]]).
 - Đặt ngân sách thời gian rồi **liệt kê những kịch bản phục hồi vượt ngân sách** là cách biến SLA thành danh sách việc cụ thể ([[su-co-va-postmortem]]).
 - Quy trình trên giấy và quy trình thực tế lệch nhau dần; phải đo và diễn tập để thấy.
 

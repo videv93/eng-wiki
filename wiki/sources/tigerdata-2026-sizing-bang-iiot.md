@@ -20,7 +20,7 @@ fulltext: true
 
 ## Bối cảnh
 - Một bản đo cảm biến là 20 byte (timestamp, tag ID, float), nhưng nằm trong một bảng truy vấn được thì tốn **95,6 byte**, nên dự án tính 12 TB thành 60 TB. Theo Tiger Data, pilot 50 cảm biến nói rất ít về nhà máy 10.000 tag ở 1 Hz. Hai thói quen gây sai: cộng độ rộng cột (bỏ qua header, padding, lá index), và báo dung lượng theo tháng (che việc mỗi tháng trả cho mọi dòng đã từng nạp).
-- Sửa sai muộn thì đắt: đổi schema là viết lại bảng dưới khoá `ACCESS EXCLUSIVE`; tốc độ viết lại gần như không đổi theo kích thước nên thời gian tỉ lệ với số dòng: **19 giây** cho 10 triệu dòng của pilot, khoảng **hai tuần** cho 631 tỉ dòng dự kiến.
+- Sửa sai muộn thì đắt: đổi schema là viết lại bảng dưới lock `ACCESS EXCLUSIVE`; tốc độ viết lại gần như không đổi theo kích thước nên thời gian tỉ lệ với số dòng: **19 giây** cho 10 triệu dòng của pilot, khoảng **hai tuần** cho 631 tỉ dòng dự kiến.
 
 ## Thay đổi chính (phương pháp)
 - **Bốn đầu vào:** số tag, tần số mẫu (theo tầng cảm biến nhanh nhất), byte mỗi dòng (đo trên bảng thật có index sẽ ship), thời gian giữ.

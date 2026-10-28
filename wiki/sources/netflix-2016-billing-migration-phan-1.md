@@ -29,7 +29,7 @@ fulltext: true
 - **Công cụ để vừa an toàn vừa tuân thủ:** proxy và redirector đẩy dữ liệu ngược về DC để ứng dụng chưa chuyển không bị ảnh hưởng; Spinnaker ghi sự kiện deploy cho audit; Cassandra client có xác thực và audit; **comparator** đối chiếu dữ liệu Cassandra với Oracle theo từng nước qua Hive.
 - **Thử trước bằng dữ liệu sạch:** các nước mới mở được chạy luôn trên một hạ tầng billing "gầy" ở cloud, rồi mới mở rộng cho nước cũ lớn (Mỹ có cả DVD).
 - **Tách luồng người dùng khỏi downtime:** chuyển tích hợp signup/đổi gói sang mô hình **bất đồng bộ** có retry và quản lý trạng thái lạc quan, nên lúc dừng xử lý để chuyển dữ liệu một nước thì thành viên không bị phạt.
-- **Database có kế hoạch riêng:** RDS lúc đó không chứa nổi DB nhiều TB nên chọn **MySQL tự vận hành trên EC2**, master có bản DRBD, read replica ở nhiều region, ETL chạy trên replica. Dữ liệu đang đổi được đồng bộ bằng **Oracle GoldenGate** chạy song song production vài tháng; vài tuần trước khi chuyển, môi trường test chạy hẳn trên MySQL để sửa lỗi sớm.
+- **Database có kế hoạch riêng:** RDS lúc đó không chứa nổi DB nhiều TB nên chọn **MySQL tự vận hành trên EC2**, master có bản DRBD, read replica ở nhiều region, ETL chạy trên replica. Dữ liệu đang đổi được sync bằng **Oracle GoldenGate** chạy song song production vài tháng; vài tuần trước khi chuyển, môi trường test chạy hẳn trên MySQL để sửa lỗi sớm.
 
 ## Vì sao
 - Theo Netflix: hệ cũ không theo kịp tốc độ tăng thành viên và kế hoạch toàn cầu; billing là "mạch sống tài chính" nên ưu tiên đường đi an toàn, chia nhỏ hơn tốc độ.
@@ -38,7 +38,7 @@ fulltext: true
 - Nhìn lại, Netflix nói họ **đánh giá thấp nhu cầu test tự động**: không có cách tốt để test luồng end-to-end, đầu tư sớm thì đã nhanh hơn.
 - Migration là dịp xoá: code chết, bảng không ai cần, tích hợp lỗi thời. Hỏi người dùng dữ liệu thật sự cần gì trước khi chuyển hàng tỷ dòng.
 - Chia theo đơn vị có thể cắt riêng (ở đây là quốc gia) cho phép bắt đầu với phần nhỏ, sạch và lùi lại từng phần.
-- Đổi tích hợp đồng bộ sang bất đồng bộ trước khi migrate biến "downtime của hệ sau" thành "trễ xử lý" mà người dùng không thấy.
+- Đổi tích hợp sync sang bất đồng bộ trước khi migrate biến "downtime của hệ sau" thành "trễ xử lý" mà người dùng không thấy.
 
 ## Liên quan
 - [[migration-khong-downtime]] · [[chon-database-theo-workload]] · [[monolith-va-microservices]]

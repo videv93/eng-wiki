@@ -22,8 +22,8 @@ Tự xây hệ thống lưu trữ block **Magic Pocket** và chuyển nội dung
 - Mùa hè 2013 bắt đầu nghiêm túc, sau một prototype để hiểu workload và phân bố file.
 - **8/2014 "dark launch":** dữ liệu được mirror giữa hai vùng, hệ thống coi như sẵn sàng; vẫn giữ backup thêm 6 tháng cho chắc.
 - **27/2/2015:** lần đầu tiên lưu và phục vụ file hoàn toàn in-house. Mục tiêu tiếp: hơn 500 PB trong 6 tháng.
-- **"BASE Jump" (từ 30/4/2015):** lắp server ở 3 vùng nhanh kịp với luồng dữ liệu, mạng nội bộ đạt đỉnh hơn 0,5 Tbps. Giới hạn thực tế là số rack vừa bến bốc hàng.
-- **7/10/2015:** 90% dữ liệu phục vụ từ hạ tầng riêng, sớm gần 1 tháng so với hạn, không sự cố lớn, không mất dữ liệu.
+- **"BASE Jump" (từ 30/4/2015):** lắp server ở 3 vùng nhanh kịp với luồng dữ liệu, internal network đạt đỉnh hơn 0,5 Tbps. Giới hạn thực tế là số rack vừa bến bốc hàng.
+- **7/10/2015:** 90% dữ liệu phục vụ từ hạ tầng riêng, sớm gần 1 tháng so với hạn, không incident lớn, không mất dữ liệu.
 - Thiết kế cho độ bền dữ liệu năm hơn 99,9999999999% và availability hơn 99,99%; mã hoá khi lưu.
 
 ## Vì sao

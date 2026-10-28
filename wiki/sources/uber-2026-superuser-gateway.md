@@ -17,7 +17,7 @@ fulltext: true
 **[[uber]] · 2026 · 3. Quy mô lớn · Độ khó: Dễ** — [bài gốc](https://www.uber.com/us/en/blog/superuser-gateway-guardrails/)
 
 ## Bối cảnh
-- Data platform của Uber dùng GCS, OCI và HDFS. Một nhóm nhỏ engineer thỉnh thoảng cần quyền superuser để chuyển dữ liệu, sửa quyền, dọn đường dẫn hỏng, gỡ sự cố gấp; chính các lệnh đó có blast radius lớn nhất (một `hdfs dfs -rm -r` hay `chmod -R` sai cờ có thể xoá dataset production hay khoá cả tổ chức khỏi bảng quan trọng).
+- Data platform của Uber dùng GCS, OCI và HDFS. Một nhóm nhỏ engineer thỉnh thoảng cần quyền superuser để chuyển dữ liệu, sửa quyền, dọn đường dẫn hỏng, gỡ incident gấp; chính các lệnh đó có blast radius lớn nhất (một `hdfs dfs -rm -r` hay `chmod -R` sai cờ có thể xoá dataset production hay khoá cả tổ chức khỏi bảng quan trọng).
 - **Luồng cũ:** engineer tự nhận danh tính superuser, chạy lệnh từ CLI trên máy mình, rồi đăng xuất. Không có rào chắn ở mức lệnh; audit log ghi principal superuser chứ không ghi người, muốn biết ai phải đối chiếu log đăng nhập với log lệnh; chạy tại máy nên không có chỗ tập trung để đảm bảo dùng đúng mục đích; không có peer review. Nhưng không thể bỏ hẳn quyền này: on-call cần sửa dữ liệu nhanh.
 
 ## Thay đổi chính

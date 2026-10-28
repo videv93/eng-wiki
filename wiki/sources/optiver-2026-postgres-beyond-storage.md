@@ -17,7 +17,7 @@ fulltext: true
 **[[optiver]] · 2026 · 3. Quy mô lớn · Độ khó: Khó** — [bài gốc](https://optiver.com/insights/technology-blog/pushing-postgres-beyond-storage/)
 
 ## Bối cảnh
-- Một số database của Optiver chứa bảng nhỏ đổi rất thường xuyên, như **cấu hình và dữ liệu giá**, nằm thẳng trên đường đi của các hệ tự động; có thể có hàng nghìn process cần đồng bộ với chúng.
+- Một số database của Optiver chứa bảng nhỏ đổi rất thường xuyên, như **cấu hình và dữ liệu giá**, nằm thẳng trên đường đi của các hệ tự động; có thể có hàng nghìn process cần sync với chúng.
 - Các lựa chọn bị loại (theo Optiver): **polling** gây trễ hoặc tải thừa; **đặt một service trước DB** ép mọi ghi qua một đường và đổi cách mọi người dùng dữ liệu; **thêm một hệ streaming bên cạnh** mang theo một hệ nữa với đảm bảo riêng và khoảng hở giữa lúc ghi và lúc thấy.
 
 ## Thay đổi chính

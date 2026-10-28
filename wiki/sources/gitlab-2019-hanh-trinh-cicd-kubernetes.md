@@ -21,7 +21,7 @@ fulltext: true
   - **feature freeze** từ ngày 7, release ngày 22;
   - dev "panic merge" sát hạn, còn bản sửa lỗi gấp phải chờ.
 - Release manager (luân phiên giữa các dev) làm tay:
-  - đồng bộ nhiều repo;
+  - sync nhiều repo;
   - tạo branch, gắn version;
   - deploy lên GitLab.com rồi publish package cho bản self-managed.
 

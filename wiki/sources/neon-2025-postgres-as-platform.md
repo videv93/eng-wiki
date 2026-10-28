@@ -20,7 +20,7 @@ fulltext: true
 
 ## Ý chính
 - Theo Neon, đội platform thường dựng giàn giáo quanh database (message queue để phát thay đổi, cron đồng bộ schema, webhook báo hệ phía sau). Postgres đã có sẵn đủ thứ để **thay đổi schema thành sự kiện**: DDL là transaction hạng nhất, notification xếp hàng và gửi ngay sau commit.
-- Bài toán ví dụ: SaaS logistics cho khách tự định nghĩa schema thiết bị IoT; mỗi lần thêm loại sensor thì tự sinh SDK TypeScript, đồng bộ sang warehouse, cập nhật dashboard.
+- Bài toán ví dụ: SaaS logistics cho khách tự định nghĩa schema thiết bị IoT; mỗi lần thêm loại sensor thì tự sinh SDK TypeScript, sync sang warehouse, cập nhật dashboard.
 
 ## Ba khối xây dựng
 - **Event trigger:** chạy khi có DDL (`CREATE`, `ALTER`, `DROP`), **trong cùng transaction** với DDL: trigger lỗi thì thay đổi schema rollback.

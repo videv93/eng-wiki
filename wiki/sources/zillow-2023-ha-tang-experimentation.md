@@ -19,11 +19,11 @@ read_via: browser
 
 ## Bối cảnh
 - Giữa 2020, gần **200 triệu** người dùng unique mỗi tháng. Các team dùng **gần một chục** công cụ thí nghiệm mua hoặc tự viết, mỗi cái giải một phần: có nơi gán bucket tốt nhưng PM chờ data scientist **hàng tuần** để có scorecard; có nơi mua công cụ nhưng chỉ đo metric cục bộ, không thấy tác động lên mục tiêu khách hàng hay sang mảng kinh doanh khác.
-- Hạ tầng: hơn **4.000 "application"** (service, pipeline, stream, thư viện), nhiều cái cũ trên hạ tầng dùng chung không tự deploy được. Spark tốn **hơn 15% ngân sách cloud** của nhóm Data/AI cho **hơn 13.000 job**; on-call của team thí nghiệm mất **khoảng một nửa thời gian** cho sự cố cụm (scale, deploy, cấp instance).
+- Hạ tầng: hơn **4.000 "application"** (service, pipeline, stream, thư viện), nhiều cái cũ trên hạ tầng dùng chung không tự deploy được. Spark tốn **hơn 15% ngân sách cloud** của nhóm Data/AI cho **hơn 13.000 job**; on-call của team thí nghiệm mất **khoảng một nửa thời gian** cho cluster incident (scale, deploy, cấp instance).
 
 ## Thay đổi chính
 - Lập team **ZEXP**; chiến lược **lai mua và tự xây**: **mua** phần gán bucket/feature flag (SDK cho mọi ngôn ngữ, team sản phẩm tự onboard, log exposure theo giờ); **tự xây** phần phân tích.
-- **ZGCP** (Zillow Group Container Platform): tạo và quản lý cụm Kubernetes với CI/CD, observability, config/secret, autoscaling, **chi phí theo team**; archetype theo ngôn ngữ để dựng service trong vài phút.
+- **ZGCP** (Zillow Group Container Platform): tạo và quản lý cluster Kubernetes với CI/CD, observability, config/secret, autoscaling, **chi phí theo team**; archetype theo ngôn ngữ để dựng service trong vài phút.
 - **ZACS** (Zillow Analytics Compute Services): Spark trên Kubernetes sau một SDK/API; scheduler **YuniKorn** đặt **giới hạn theo team** để ai cũng có capacity dự đoán được; plugin orchestrator mới nên chuyển job chỉ cần đổi plugin spark-submit; JupyterLab nối ZACS qua SparkMagic.
 - **Streamz**: hơn **2 tỷ event/ngày**; producer tự tạo topic Kafka + bảng data lake đi kèm + job Flink, tất cả bằng Terraform, có chủ sở hữu để quy chi phí và alert; schema Avro gắn với event id để validate. **Data Portal** gom schema registry, data catalog, data contract, cấu hình phát hiện bất thường, metric, job SQL. **Luminaire contracts**: producer và consumer định nghĩa test trên dữ liệu stream/batch, chạy theo lịch, kết quả dùng làm kiểm tra sẵn sàng của dependency.
 - **ZEXPy** (Python/PySpark): interface cho nguồn exposure/metric, checkpoint dữ liệu trung gian theo trial, platform, segment để chạy lại từng phần và debug; chạy local giống hệt production nhờ ZACS. **AB Testing Hub** trên Data Portal: cấu hình, scorecard, cảnh báo SRM, ghi quyết định; **FastAB** là API nguồn sự thật duy nhất cho mọi thí nghiệm, kể cả trạng thái job để tự backfill.
@@ -31,7 +31,7 @@ read_via: browser
 
 ## Vì sao
 - Nền tảng thí nghiệm chỉ tin được khi dữ liệu exposure và event tin được; nên tác giả coi nền tảng compute và dữ liệu chung là điều kiện tiên quyết ([[thu-nghiem-ab-va-experimentation]], [[pipeline-du-lieu-va-analytics]]).
-- Cụm Spark dùng chung cần quota theo team để một team không ăn hết capacity của team khác ([[multi-tenancy-va-co-lap-tenant]]); đường đi chuẩn (archetype, plugin) làm việc chuyển nền tảng gần như miễn phí ([[nen-tang-noi-bo-cho-service]]).
+- Cluster Spark dùng chung cần quota theo team để một team không ăn hết capacity của team khác ([[multi-tenancy-va-co-lap-tenant]]); đường đi chuẩn (archetype, plugin) làm việc chuyển nền tảng gần như miễn phí ([[nen-tang-noi-bo-cho-service]]).
 
 ## Bài học cho SWE
 - Mua phần commodity (gán bucket), tự xây phần khác biệt (phân tích theo metric của doanh nghiệp).

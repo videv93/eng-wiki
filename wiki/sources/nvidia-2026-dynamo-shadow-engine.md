@@ -24,8 +24,8 @@ fulltext: true
 
 ## Thay đổi chính
 - **GPU Memory Service (GMS):** sidecar mỗi GPU sở hữu bộ nhớ vật lý thay cho engine (dựa trên CUDA Virtual Memory Management: bộ nhớ vật lý và địa chỉ ảo có vòng đời riêng, đếm tham chiếu). Engine import handle và map vào địa chỉ ảo của mình một lần lúc khởi động; GMS không nằm trên đường truy cập nên đọc weight không tốn thêm. Hệ quả: weight sống sót khi engine chết, và hai engine trên cùng GPU dùng chung một bản weight. Tích hợp vào vLLM, SGLang, TensorRT-LLM qua một allocator plug-in cho pool weight.
-- **Shadow engine:** một engine thứ hai khởi tạo đầy đủ (context, communicator, CUDA graph, warm-up, map weight qua GMS) rồi "đỗ": giải phóng phần có thể dựng lại, giữ dải địa chỉ của KV cache mà không có bộ nhớ vật lý, chờ khoá. Chi phí thường trực chỉ là context, graph, buffer communicator.
-- **Bầu active bằng `flock`:** một pod gồm hai container engine, sidecar GMS và một file khoá chung. Engine active giữ khoá; khi process chết (shutdown, segfault, `SIGKILL`) kernel tự nhả khoá, shadow lấy khoá, map lại weight, cấp KV cache, đăng ký lại với router. Engine bị treo nhưng process còn sống thì liveness probe của Kubernetes giết nó và rơi vào cùng đường nhả khoá. Container cũ được khởi động lại và trở thành shadow mới.
+- **Shadow engine:** một engine thứ hai khởi tạo đầy đủ (context, communicator, CUDA graph, warm-up, map weight qua GMS) rồi "đỗ": giải phóng phần có thể dựng lại, giữ dải địa chỉ của KV cache mà không có bộ nhớ vật lý, chờ lock. Chi phí thường trực chỉ là context, graph, buffer communicator.
+- **Bầu active bằng `flock`:** một pod gồm hai container engine, sidecar GMS và một file khoá chung. Engine active giữ lock; khi process chết (shutdown, segfault, `SIGKILL`) kernel tự nhả lock, shadow lấy lock, map lại weight, cấp KV cache, đăng ký lại với router. Engine bị treo nhưng process còn sống thì liveness probe của Kubernetes giết nó và rơi vào cùng đường nhả lock. Container cũ được khởi động lại và trở thành shadow mới.
 - **Kế toán bộ nhớ:** weight chỉ một bản, map read-only; KV cache chỉ engine active giữ.
 
 ## Vì sao (số liệu NVIDIA, 2026)

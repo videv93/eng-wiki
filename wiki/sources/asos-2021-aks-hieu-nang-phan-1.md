@@ -31,7 +31,7 @@ fulltext: true
 - Sau phần 1, latency ở percentile cao vẫn chậm hơn Cloud Services khoảng 100 ms.
 
 ## Vì sao
-- Giới hạn mặc định của hạ tầng mới (cổng SNAT mỗi node, vCPU là hyper-thread) không hiện ra trong test nhỏ; chỉ test ở tải đỉnh mới lộ. Cổng kiểm tra trước khi chuyển là thứ giúp migration không thành sự cố ([[migration-khong-downtime]]).
+- Giới hạn mặc định của hạ tầng mới (cổng SNAT mỗi node, vCPU là hyper-thread) không hiện ra trong test nhỏ; chỉ test ở tải đỉnh mới lộ. Cổng kiểm tra trước khi chuyển là thứ giúp migration không thành incident ([[migration-khong-downtime]]).
 - "Cùng số vCPU" không có nghĩa cùng sức tính giữa hai thế hệ máy; so sánh chi phí phải theo core thật ([[chi-phi-ha-tang]]).
 
 ## Bài học cho SWE

@@ -30,7 +30,7 @@ read_via: browser
 - Bảy chiến lược:
   - Chỉ tạo service mới khi có **giá trị sản phẩm hoặc kỹ thuật rõ**; "mười năm nữa vẫn còn monolith cũng được".
   - **Không chia sẻ persistent storage** giữa service: một loại dữ liệu chỉ một service sở hữu; service khác gọi API, nhận sự kiện qua queue, hoặc giữ read replica qua ETL. Ví dụ: service gợi ý không đọc thẳng bảng post trong DynamoDB.
-  - **Tách "xây service" khỏi "chạy service"**: Istio + Envoy sidecar cho mạng, **gRPC** cho giao tiếp, container trên ECS chuyển dần sang Kubernetes, hệ build/deploy riêng BBFD (service khai cổng, lệnh build/test/start, phần còn lại do nền tảng lo).
+  - **Tách "xây service" khỏi "chạy service"**: Istio + Envoy sidecar cho network, **gRPC** cho giao tiếp, container trên ECS chuyển dần sang Kubernetes, hệ build/deploy riêng BBFD (service khai cổng, lệnh build/test/start, phần còn lại do nền tảng lo).
   - Observability **đồng nhất ngay từ đầu**: mỗi service tự có dashboard, alert, log search Datadog; LightStep cho tracing.
   - Không phải service nào cũng viết lại từ đầu: nếu Node.js hợp và code tốt thì **bóc khỏi monolith**.
   - Tôn trọng lỗi: test lỗi là một mục trong checklist service mới.
@@ -44,7 +44,7 @@ read_via: browser
 ## Bài học cho SWE
 - Hỏi "**vì sao bây giờ?**", không chỉ "vì sao" ([[monolith-va-microservices]]).
 - Database dùng chung là cách nhanh nhất để có distributed monolith; quyền sở hữu dữ liệu quan trọng hơn kích thước service.
-- Nền tảng lo mạng, RPC, deploy, observability để team chỉ viết logic ([[nen-tang-noi-bo-cho-service]]).
+- Nền tảng lo network, RPC, deploy, observability để team chỉ viết logic ([[nen-tang-noi-bo-cho-service]]).
 - Monolith module hoá tốt là tiền đề rẻ nhất cho việc tách sau này.
 
 ## Liên quan

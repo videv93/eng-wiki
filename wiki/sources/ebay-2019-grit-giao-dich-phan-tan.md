@@ -20,7 +20,7 @@ fulltext: true
 
 ## Bối cảnh
 - Trong microservices, một ứng dụng gọi nhiều service do nhiều team viết, mỗi service dùng DB riêng. Vẫn có nhu cầu thật về **giao dịch ACID xuyên service**.
-- **2PC** là lựa chọn duy nhất không đòi ứng dụng làm thêm gì, nhưng không hợp với nền tảng scale-out: đường đi dài qua nhiều bên tham gia, và giữ khoá suốt các pha. Cách dùng transaction log do ứng dụng tự thực thi (saga) thì đẩy độ phức tạp sang ứng dụng.
+- **2PC** là lựa chọn duy nhất không đòi ứng dụng làm thêm gì, nhưng không hợp với nền tảng scale-out: đường đi dài qua nhiều bên tham gia, và giữ lock suốt các pha. Cách dùng transaction log do ứng dụng tự thực thi (saga) thì đẩy độ phức tạp sang ứng dụng.
 
 ## Thay đổi chính: protocol GRIT
 Kết hợp **optimistic concurrency control (OCC)**, 2PC và ý tưởng **deterministic database**.

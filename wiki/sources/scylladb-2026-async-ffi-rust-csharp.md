@@ -28,13 +28,13 @@ fulltext: true
 - **Cầu nối async:** C# tạo `TaskCompletionSource`, bọc trong GCHandle, đóng gói cùng hai con trỏ hàm (thành công/thất bại) thành một Task Control Block, gọi sang Rust và nhận về ngay; Rust spawn future trên Tokio, xong thì gọi ngược để hoàn tất Task. Với người dùng chỉ là `await session.ExecuteAsync(...)`.
 - **Bẫy hai runtime:** luồng executor của Tokio chạy luôn phần continuation của C# (vì .NET tối ưu để giảm context switch). .NET tự thêm thread khi phát hiện deadlock, còn Tokio tin task không chặn và có số executor cố định, nên executor có thể **bị đói**. Sửa bằng cờ `RunContinuationsAsynchronously` để đẩy continuation về thread pool của .NET.
 - **Dữ liệu:** kiểu blittable qua miễn phí; slice, string, bool có struct cùng layout ở hai phía (`#[repr(C)]` / `StructLayout`); mọi con trỏ được bọc kiểu mạnh (học từ `argconv.rs` của CPP RS Driver), có static assert kích thước.
-- **Bộ nhớ chéo:** tài nguyên Rust do C# giữ dùng `SafeHandle` (đếm tham chiếu, dọn khi GC hoặc `Dispose`); đối tượng C# đưa cho Rust thì ghim: gọi đồng bộ dùng con trỏ tới tham chiếu trên stack (rẻ), gọi bất đồng bộ dùng GCHandle bọc trong kiểu có `Drop` để tự giải phóng.
+- **Bộ nhớ chéo:** tài nguyên Rust do C# giữ dùng `SafeHandle` (đếm tham chiếu, dọn khi GC hoặc `Dispose`); đối tượng C# đưa cho Rust thì ghim: synchronous call dùng con trỏ tới tham chiếu trên stack (rẻ), gọi bất đồng bộ dùng GCHandle bọc trong kiểu có `Drop` để tự giải phóng.
 
 ## Vì sao
 - Theo ScyllaDB: logic khó (định tuyến theo shard/tablet, pool kết nối, thực thi query) chỉ viết và sửa một lần ở Rust; mỗi ngôn ngữ chỉ còn lớp vỏ. Cái giá là phải tự làm cầu nối an toàn giữa hai runtime có GC và không GC.
 
 ## Bài học cho SWE
-- Gom logic chung vào một lõi và bọc mỏng cho từng ngôn ngữ giảm số codebase phải giữ đồng bộ, nhưng biên FFI thành nơi tập trung rủi ro bộ nhớ và đồng thời.
+- Gom logic chung vào một lõi và bọc mỏng cho từng ngôn ngữ giảm số codebase phải giữ sync, nhưng biên FFI thành nơi tập trung rủi ro bộ nhớ và đồng thời.
 - Hai runtime async có giả định khác nhau về luồng (bị chặn thì có thêm thread hay không); cầu nối phải quyết định code của bên nào chạy trên luồng của bên nào.
 - Công cụ sinh binding tiện lúc đầu nhưng che mất chỗ lỗi; khi hiệu năng và gỡ lỗi quan trọng, một khung tự viết nhỏ, kiểu mạnh có thể rẻ hơn về lâu dài.
 
