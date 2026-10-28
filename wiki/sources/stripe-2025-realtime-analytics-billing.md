@@ -22,7 +22,7 @@ fulltext: true
 - Dashboard của Stripe Billing hiển thị MRR, churn, tỉ lệ chuyển đổi trial... Hệ cũ chạy **batch**, trễ trung bình 24 giờ: trạng thái hiện tại của một subscription được tính lại bằng cách phân tích toàn bộ lịch sử của nó từ đầu, nên không thể chạy đủ thường để gần realtime. Thêm một bước tiền tổng hợp trước khi đưa vào OLAP (Pinot).
 
 ## Thay đổi chính
-- **Pipeline event-driven với Flink:** cập nhật của object subscription và invoice thành sự kiện analytics; Flink giữ lịch sử subscription dạng nén làm **state** và cập nhật tăng dần. Khoản trả 20 USD tháng 6 chỉ được cộng vào sổ trong state, không phải đánh giá lại cùng mọi khoản từ tháng 1. Khởi tạo state cho khách lâu năm (phải phát lại hàng tỉ sự kiện lịch sử) là một thách thức riêng. Độ trễ cập nhật thấp nhất khoảng 15 phút.
+- **Pipeline event-driven với Flink:** cập nhật của object subscription và invoice thành sự kiện analytics; Flink giữ lịch sử subscription dạng nén làm **state** và cập nhật tăng dần. Khoản trả 20 USD tháng 6 chỉ được cộng vào sổ trong state, không phải đánh giá lại cùng mọi khoản từ tháng 1. Khởi tạo state cho khách lâu năm (phải phát lại hàng tỉ sự kiện lịch sử) là một thách thức riêng. Latency cập nhật thấp nhất khoảng 15 phút.
 - **Bỏ tiền tổng hợp nhờ engine mới của Pinot:** engine đa tầng (v2) của Pinot hỗ trợ aggregation theo cửa sổ thời gian, tính MRR theo thời gian lúc query mà không cần tổng hợp offline. Làm cùng maintainer để đưa engine (chưa từng dùng hướng tới user ở quy mô này) vào production. Đa số cập nhật xử lý dưới 1 phút, gần như tất cả có trong 15 phút; query dưới 300 ms.
 - **Khách đổi định nghĩa metric** (ví dụ bỏ coupon một lần khỏi MRR) mà vẫn nhất quán:
   1. Chạy batch tính lại lịch sử theo định nghĩa mới.

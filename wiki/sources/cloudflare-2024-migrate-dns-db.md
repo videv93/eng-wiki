@@ -48,7 +48,7 @@ fulltext: true
 Theo Cloudflare: một DB dùng chung làm tải của DNS ảnh hưởng mọi service khác, và cải tiến ở mức hệ thống đã hết tác dụng.
 
 ## Bài học cho SWE
-- **Trước khi dời dữ liệu, gom mọi truy cập vào một API**, để có điểm kiểm soát cho cutover (giữ request) và cho thay đổi sau này. Cùng ý với gateway của Uber ([[uber-2020-doma]]).
+- **Trước khi dời dữ liệu, gom mọi truy cập vào một API**, để có checkpoint cho cutover (giữ request) và cho thay đổi sau này. Cùng ý với gateway của Uber ([[uber-2020-doma]]).
 - **Tách hai khái niệm gắn chặt** (zone và record) là phần khó nhất, giống việc GitHub gỡ JOIN xuyên domain ([[github-2021-partitioning-mysql]]).
 - CDC tự viết bằng trigger + lô + **audit số lượng hai đầu**: chứng minh được không mất dữ liệu. Có lối thoát (foreign table) cho những thứ bị sót.
 - Cutover vài giây, nhưng chuẩn bị mất nhiều năm.

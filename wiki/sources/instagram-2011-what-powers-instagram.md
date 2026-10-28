@@ -38,7 +38,7 @@ Sau hơn 1 năm ra mắt (12/2011): **14 triệu+ user, 3 kỹ sư**, hơn 100 i
 
 ## Bài học cho SWE
 - Một monolith Django + Postgres + Redis + Memcached đủ cho hàng chục triệu user nếu giữ app stateless và working set trong RAM.
-- **Đẩy việc nặng ra hàng đợi** (chia sẻ mạng xã hội, fan-out) để request chính trả về nhanh.
+- **Đẩy việc nặng ra queue** (chia sẻ mạng xã hội, fan-out) để request chính trả về nhanh.
 - Pool kết nối DB (PgBouncer) là tối ưu rẻ mà hiệu quả lớn.
 
 ## Liên quan

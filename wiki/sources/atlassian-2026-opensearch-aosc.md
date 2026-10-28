@@ -22,7 +22,7 @@ fulltext: true
 - Các lựa chọn có sẵn đều không đủ:
   - `/_reindex` chụp một thời điểm, không thấy ghi đến sau, nên index đích cũ ngay khi xong;
   - `/_split`, `/_shrink` cần **chặn ghi** suốt thao tác;
-  - **ghi kép ở ứng dụng** giữ được online nhưng đẩy cả migration vào code indexer (retry, đối soát, "ghi thành công một bên còn bên kia xung đột version"), khó chắc hai bên bằng nhau (thường chấp nhận lệch khoảng 0,1% số document), bootstrap tốn tài nguyên. Một lệnh API thành dự án vài tuần.
+  - **dual write ở ứng dụng** giữ được online nhưng đẩy cả migration vào code indexer (retry, đối soát, "ghi thành công một bên còn bên kia xung đột version"), khó chắc hai bên bằng nhau (thường chấp nhận lệch khoảng 0,1% số document), bootstrap tốn tài nguyên. Một lệnh API thành dự án vài tuần.
 
 ## Thay đổi chính: AOSC (plugin mã nguồn mở)
 - Lấy mẫu của database: **copy ban đầu + CDC phát lại mọi thay đổi + cutover ngắn**. OpenSearch không có API CDC công khai nhưng có hai khối:
@@ -42,11 +42,11 @@ fulltext: true
 - **Hỏng thì sao:** trước khi đổi alias, nguồn vẫn là sự thật duy nhất, chạy lại là xong. Đổi alias là bước duy nhất không đảo được, chỉ làm sau khi chặn ghi, phát lại cuối và so số document đều qua; quay lui là một migration khác.
 
 ## Vì sao (theo Atlassian)
-Với một team nhỏ, mỗi lần đổi hình index bằng tay (dạy indexer ghi kép, trông backfill, dàn cutover) là một khoản "thuế". Shard và hình index là việc của hạ tầng search, không phải của ứng dụng. Đổi hình index online cũng là nền cho **tự động scale shard** sau này.
+Với một team nhỏ, mỗi lần đổi hình index bằng tay (dạy indexer dual write, trông backfill, dàn cutover) là một khoản "thuế". Shard và hình index là việc của hạ tầng search, không phải của ứng dụng. Đổi hình index online cũng là nền cho **tự động scale shard** sau này.
 
 ## Bài học cho SWE
 - Migration online của mọi kho dữ liệu đều có cùng khung: **backfill, phát lại thay đổi, hội tụ, chặn ngắn, bắt kịp, kiểm, chuyển** ([[migration-khong-downtime]]).
-- Đưa migration vào trong hệ lưu trữ (cạnh shard và log thay đổi) thay vì để ứng dụng ghi kép; ứng dụng chỉ cần retry được lỗi tạm.
+- Đưa migration vào trong hệ lưu trữ (cạnh shard và log thay đổi) thay vì để ứng dụng dual write; ứng dụng chỉ cần retry được lỗi tạm.
 - Resharding một tenant lớn ra index riêng là thao tác thường xuyên, nên phải rẻ ([[sharding-va-tach-database]]).
 - Việc nền trên cụm đang phục vụ phải tự điều tốc theo backpressure (AIMD) và có giới hạn concurrency cứng ([[load-shedding-va-backpressure]]).
 - Thiết kế để mọi bước trước bước cuối đều huỷ được mà không cần dọn.

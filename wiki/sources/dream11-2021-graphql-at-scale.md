@@ -27,7 +27,7 @@ read_via: browser
 - Vấn đề: IPL 2020 (Dream11 là nhà tài trợ chính) đỉnh khoảng 40 triệu request/phút, hơn 5,5 triệu người đồng thời; chung kết dùng **13.000 instance sau 13 load balancer**. GraphQL thành service **đắt nhất** với khoảng cách lớn; CPU và RAM tăng vọt ngẫu nhiên (TTL cache client cùng hết, GC, query nặng); deploy trên đội máy đó phức tạp, gần như không thử nghiệm được. IPL 2021 dự đoán traffic gấp đôi.
 
 ## Thay đổi chính
-- **Đo trước:** môi trường benchmark tổng hợp (mock server giả latency của microservice, client tải tự viết mô phỏng traffic thật). Chỉ số mục tiêu: **thông lượng tối đa với p50 dưới 200 ms**; các query phổ biến chênh nhau từ 50 tới 500 RPS mỗi server. Trên production đo bằng canary và một chỉ số hiệu năng tự định nghĩa (công việc làm được trên tài nguyên).
+- **Đo trước:** môi trường benchmark tổng hợp (mock server giả latency của microservice, client tải tự viết mô phỏng traffic thật). Chỉ số mục tiêu: **throughput tối đa với p50 dưới 200 ms**; các query phổ biến chênh nhau từ 50 tới 500 RPS mỗi server. Trên production đo bằng canary và một chỉ số hiệu năng tự định nghĩa (công việc làm được trên tài nguyên).
 - **Tìm nguyên nhân:** profile CPU lúc cao điểm: khoảng **20% CPU cho GC**, bước validate query tốn đáng kể; công cụ Deoptigate chỉ ra hàm megamorphic V8 không tối ưu được; APM theo query (Datadog) cho biết query nào gọi nhiều và gọi bao nhiêu HTTP.
 - **Kết luận ban đầu:** mạng đã tối ưu, CPU là nút cổ chai, **không có quả ngọt dễ hái**. Chuỗi cải tiến nhỏ:
   - Tăng young generation (`max-semi-space-size` 16 MB → 256 MB, chọn qua load test): CPU production giảm 12%.

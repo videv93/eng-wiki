@@ -27,7 +27,7 @@ fulltext: true
 
 ## Thay đổi chính
 - **Queue ảo trên database:** thứ tự giao nằm trong MySQL (RDS), nên đổi chất lượng dịch vụ hay thứ tự giao chỉ là **một câu SQL**, không phải chép lại hàng TB dữ liệu như với queue (thứ tự trong Kafka do producer chốt).
-- **Mô hình dữ liệu:** bảng `jobs` (payload trung vị 5 KB, tối đa 750 KB; khoá chính KSUID, chỉ một index) và bảng `job_state_transitions`, cả hai **bất biến, chỉ append**; không JOIN giữa các job; tập làm việc nhỏ. Máy trạng thái: chờ lập lịch → đang chạy → thành công / bị loại (400) / chờ retry (timeout, 5xx; backoff luỹ thừa) → quá hạn 4 giờ thì lưu trữ lên S3.
+- **Mô hình dữ liệu:** bảng `jobs` (payload trung vị 5 KB, tối đa 750 KB; khoá chính KSUID, chỉ một index) và bảng `job_state_transitions`, cả hai **bất biến, chỉ append**; không JOIN giữa các job; tập làm việc nhỏ. State machine: chờ lập lịch → đang chạy → thành công / bị loại (400) / chờ retry (timeout, 5xx; backoff luỹ thừa) → quá hạn 4 giờ thì lưu trữ lên S3.
 - **Một người ghi cho mỗi DB:** mỗi **Director** (Go) giữ độc quyền một JobDB qua session Consul, cache toàn bộ job trong RAM và tự lo invalidation không cần phối hợp; chỉ đọc DB khi khôi phục sau lỗi. Lượng ghi áp đảo lượng đọc.
 - **Scale storage theo compute:** 80–300 Director tự scale theo CPU; **JobDB Manager** giữ số DB khớp số Director, có DB dự phòng, và **xoay vòng JobDB khoảng 30 phút một lần** trước khi dữ liệu vượt RAM: sau 30 phút 99,9% event đã xong, một tiến trình nhỏ chuyển các job đang retry sang DB khác rồi **`drop table`** thay cho hàng loạt `DELETE` ngẫu nhiên.
 

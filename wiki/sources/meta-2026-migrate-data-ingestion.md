@@ -49,7 +49,7 @@ fulltext: true
 ## Bài học cho SWE
 - **Reverse shadow** là bước nên có sau shadow: đảo vai để vẫn so được và rollback ngay.
 - Với pipeline có trạng thái nối tiếp (CDC), rủi ro lớn nhất là **lỗi lan truyền**; cần đánh dấu partition hỏng và cơ chế cầm máu.
-- Migration hàng chục nghìn đơn vị cần **máy trạng thái tự động** (tiêu chí → thăng/hạ), giống migrator service của Monzo ([[monzo-2022-argo-rollouts]]).
+- Migration hàng chục nghìn đơn vị cần **state machine tự động** (tiêu chí → thăng/hạ), giống migrator service của Monzo ([[monzo-2022-argo-rollouts]]).
 - Pipeline do từng team sở hữu hợp lúc nhỏ; lớn lên thì gom về một dịch vụ do nền tảng quản lý.
 
 ## Liên quan

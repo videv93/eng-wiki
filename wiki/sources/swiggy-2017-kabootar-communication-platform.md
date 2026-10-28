@@ -27,9 +27,9 @@ read_via: browser
 - **Yêu cầu:** một chỗ cho cả tin giao dịch lẫn marketing với độ ưu tiên khác nhau; fallback và retry; template có ngữ cảnh; lịch gửi; gom template vào **campaign** để đo open rate, CTA và lọc/làm giàu dữ liệu.
 - **Đối tượng MESSAGE tự đủ:** mọi thông tin cần để gửi nằm trong một object không phụ thuộc trạng thái bên ngoài, nên bất kỳ node nào cũng xử lý được. Message đi qua chuỗi service: Event (nhận event, làm giàu ngữ cảnh) → Campaign → Templating (render, nhúng tracking) → Router (chọn kênh, đẩy tới gateway).
 - **Mọi domain là state machine** (event, message, campaign, tracker) được lưu liên tục; message kẹt ở trạng thái chưa kết thúc thì bị nhặt lại giao cho đúng bộ xử lý.
-- **Pull thay vì push giữa các service:** 8 microservice nối nhau qua **RabbitMQ**, vì theo Swiggy gọi HTTP/RPC dạng push với thông lượng cao có thể kéo sập cả hệ. Mỗi service có lớp tích hợp (HTTP hoặc queue, nhận RabbitMQ gửi Kafka được), lớp logic lõi, lớp gửi ra; mô hình theo Enterprise Integration Patterns.
+- **Pull thay vì push giữa các service:** 8 microservice nối nhau qua **RabbitMQ**, vì theo Swiggy gọi HTTP/RPC dạng push với throughput cao có thể kéo sập cả hệ. Mỗi service có lớp tích hợp (HTTP hoặc queue, nhận RabbitMQ gửi Kafka được), lớp logic lõi, lớp gửi ra; mô hình theo Enterprise Integration Patterns.
 - **Nền tảng không biết nghiệp vụ:** service khác gửi event vào; ai cần biết tin đã đi thì đăng ký webhook hoặc queue. Thông tin user lấy qua một dịch vụ tổng hợp riêng (Grand Maester) nơi các team đăng ký API, để không team nào tự thu thập dữ liệu user mình không sở hữu.
-- **Retry/fallback nằm trong message:** ví dụ "T1, thử lại 2 lần, rồi T2, thử lại 2 lần" lưu thành deque `[T1,T1,T1,T2,T2]`; mỗi lần gửi lấy một phần tử; lỗi render thì có thể nhảy thẳng tới template dự phòng. Họ bỏ cách dựng lại trạng thái từ kho lưu trữ vì chậm và đòi DB chịu truy vấn tuỳ ý trên bảng append-only.
+- **Retry/fallback nằm trong message:** ví dụ "T1, retry 2 lần, rồi T2, retry 2 lần" lưu thành deque `[T1,T1,T1,T2,T2]`; mỗi lần gửi lấy một phần tử; lỗi render thì có thể nhảy thẳng tới template dự phòng. Họ bỏ cách dựng lại trạng thái từ kho lưu trữ vì chậm và đòi DB chịu truy vấn tuỳ ý trên bảng append-only.
 - **Scheduler Samay** tách riêng, dựa trên Quartz: đăng ký cron hoặc trigger một lần, báo qua queue/topic/webhook, có chế độ cần ack hoặc không. Đóng gói thành jar nhúng vào mọi microservice: còn một service sống là scheduler còn sống, không tốn tài nguyên riêng.
 - Java 8 + Spring Boot (lớp `swiggy-commons`), MySQL làm kho giao dịch, Elasticsearch cho báo cáo và truy vấn tuỳ ý; báo cáo theo giờ/ngày/tuần/tháng bằng cron mỗi giờ.
 
@@ -42,5 +42,5 @@ read_via: browser
 - Tách bên "biết user" (dịch vụ tổng hợp) khỏi bên "gửi tin" giữ nền tảng chung không dính nghiệp vụ.
 
 ## Liên quan
-- [[slack-2026-xay-lai-notifications]] · [[hotstar-2019-pubsub-50m-ket-noi]] · [[segment-2018-centrifuge]] (hàng đợi giao tin tới đích ngoài)
+- [[slack-2026-xay-lai-notifications]] · [[hotstar-2019-pubsub-50m-ket-noi]] · [[segment-2018-centrifuge]] (queue giao tin tới đích ngoài)
 - [[event-driven-va-message-queue]] · [[nen-tang-noi-bo-cho-service]]

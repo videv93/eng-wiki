@@ -34,7 +34,7 @@ fulltext: true
 - Việc tiếp theo họ nêu: remote execution, profiling, tự phát hiện và loại test flaky.
 
 ## Vì sao
-- Chạy hết target là chi phí cố định trả cho mọi thay đổi, kể cả thay đổi nhỏ; tính tập ảnh hưởng từ đồ thị phụ thuộc đã có sẵn trong Bazel thì cắt được phần đó ([[ci-va-build-quy-mo-lon]]).
+- Chạy hết target là chi phí cố định trả cho mọi thay đổi, kể cả thay đổi nhỏ; tính tập ảnh hưởng từ dependency graph đã có sẵn trong Bazel thì cắt được phần đó ([[ci-va-build-quy-mo-lon]]).
 - CI là nền tảng: giao diện cho developer là file BUILD và vài rule, còn hạ tầng phát hành nằm sau abstraction ([[nen-tang-noi-bo-cho-service]]).
 
 ## Bài học cho SWE

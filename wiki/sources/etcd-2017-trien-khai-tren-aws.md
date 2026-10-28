@@ -19,7 +19,7 @@ fulltext: true
 > Hướng dẫn thiết kế (không phải câu chuyện một công ty), chuyển từ tài liệu cũ của etcd. Giá trị nằm ở các đánh đổi cho một kho đồng thuận mạnh trên cloud; nhận định ghi "theo etcd".
 
 ## Bối cảnh
-- etcd là kho key-value **nhất quán mạnh**, replicate đồng bộ bằng Raft; là nền cho control plane Kubernetes, lock phân tán, config, secret.
+- etcd là kho key-value **strong consistency**, replicate đồng bộ bằng Raft; là nền cho control plane Kubernetes, lock phân tán, config, secret.
 - Vì mọi ghi phải qua quorum, **thêm node làm etcd chậm đi** (leader phải phối hợp với nhiều thành viên hơn). Cách trực tiếp để nhanh hơn là cho mỗi thành viên nhiều disk I/O, mạng, CPU, RAM hơn, tức là scale dọc.
 
 ## Thay đổi chính (các đánh đổi theo etcd)

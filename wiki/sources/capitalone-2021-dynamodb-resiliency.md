@@ -30,7 +30,7 @@ fulltext: true
 - Aurora Global được team thích sớm và đã PoC tốt, nhưng **DynamoDB là lựa chọn duy nhất active-active đa region** nên được chọn.
 
 ## Thay đổi chính
-- **Global Tables** đồng bộ giữa region bằng stream, nhất quán cuối, replication latency khoảng 1 giây (đúng khi tải bình thường, tăng khi tải nặng).
+- **Global Tables** đồng bộ giữa region bằng stream, eventual consistency, replication latency khoảng 1 giây (đúng khi tải bình thường, tăng khi tải nặng).
 - Mô hình NoSQL: thiết kế bảng **theo access pattern**, thường một bảng nhiều loại entity với prefix key (`tri#id`...). Không hợp cho reporting/ad-hoc query; cần stream sang kho khác nếu cần báo cáo.
 - Vướng mắc: DynamoDB không có null/rỗng (dùng cấu trúc đánh dấu null), không có kiểu ngày (lưu chuỗi ISO UTC để sort được). Sửa thiết kế bảng vài lần: dùng composite key + timestamp làm sort key; bỏ filter (gây scan) để dùng query. `ReturnConsumedCapacity` giúp tối ưu.
 - **Chế độ hai database:** ứng dụng đọc/ghi cả DynamoDB và PostgreSQL nhưng **chỉ trả dữ liệu PostgreSQL**. Chạy production vài tuần không lỗi rồi tắt PostgreSQL.
@@ -41,7 +41,7 @@ fulltext: true
 
 ## Bài học cho SWE
 - Ở stack active-active, database single-primary thường là phần **failover chậm nhất**. Muốn bỏ hẳn failover thì phải đổi mô hình dữ liệu ([[failover-va-replica]]).
-- Đổi sang active-active nhất quán cuối nghĩa là chấp nhận xung đột ghi và mất khả năng query linh hoạt ([[chon-database-theo-workload]]).
+- Đổi sang active-active eventual consistency nghĩa là chấp nhận xung đột ghi và mất khả năng query linh hoạt ([[chon-database-theo-workload]]).
 - Dual write với bên cũ làm nguồn sự thật là cách chạy thử kho mới trên traffic thật ([[migration-khong-downtime]]).
 
 ## Liên quan

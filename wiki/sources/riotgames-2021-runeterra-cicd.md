@@ -37,7 +37,7 @@ fulltext: true
 - Chi phí một build hỏng cao (một giờ, chặn cả team) nên phải đẩy kiểm tra sớm xuống nhánh và cô lập môi trường thử.
 
 ## Bài học cho SWE
-- Môi trường tạm theo nhánh cần được **chia sẻ tài nguyên bên dưới** và **tự dọn** theo vòng đời ticket, không thì chính nó làm sập hạ tầng dev ([[nen-tang-noi-bo-cho-service]]).
+- Ephemeral environment theo nhánh cần được **chia sẻ tài nguyên bên dưới** và **tự dọn** theo vòng đời ticket, không thì chính nó làm sập hạ tầng dev ([[nen-tang-noi-bo-cho-service]]).
 - Tách build nhanh để lặp với build đủ để merge, và để hệ thống (không phải kỷ luật) chặn merge khi chưa có build đủ ([[deploy-va-release-an-toan]]).
 - Độ tin cậy của pipeline là tích độ tin cậy các dependency; 50 dịch vụ "99%" cho kết quả tệ.
 - Lỗi nên được khai báo có cấu trúc tại nơi phát sinh, thay vì đoán lại từ log bằng regex.

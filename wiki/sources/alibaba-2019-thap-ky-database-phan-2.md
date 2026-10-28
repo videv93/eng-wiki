@@ -24,7 +24,7 @@ fulltext: true
 - **2016→2017, làm phẳng đường cong 00:00:** dù đã có full-link stress test, năm 2016 đường giao dịch lúc 00:00 vẫn dao động và leo chậm tới đỉnh. Năm 2017 họ thêm **làm ấm** (preheating) mọi thành phần trước giờ mở: làm ấm dữ liệu (DB, cache) và làm ấm ứng dụng. Kết quả là đường cong năm 2017 phẳng.
 - **2017→2018, tách compute khỏi storage:** tranh luận kéo dài trong nội bộ. Lý do quyết định: compute gắn với storage thì dời compute là phải dời dữ liệu, nên không co giãn tối đa được.
   - thử nghiệm trên Ceph (2017), song song với Apsara Distributed File System 2.0;
-  - cần mạng độ trễ thấp: TCP 25 Gbit/s (2017), rồi **RDMA** quy mô lớn (2018).
+  - cần mạng low latency: TCP 25 Gbit/s (2017), rồi **RDMA** quy mô lớn (2018).
 
   Double 11 năm 2018 dùng tách compute/storage trên diện rộng.
 

@@ -35,7 +35,7 @@ fulltext: true
 - Công cụ deploy nên trả lời được câu "cái gì đang chạy ở production, đến từ commit nào" mà không cần ghi chép ngoài; ánh xạ một-một giữa artifact và lần chạy pipeline là cách đơn giản ([[deploy-va-release-an-toan]]).
 - Agent CI tạm thời (pod) tiết kiệm tài nguyên, đổi lại phải giải bài toán cấp secret lúc khởi động; gắn quyền theo service account để mỗi môi trường chỉ thấy secret của mình ([[nen-tang-noi-bo-cho-service]]).
 - Hệ CI/CD là hạ tầng production: cần backup, khôi phục, monitoring như mọi hệ khác, và cấu hình của nó cũng phải là code để dựng lại được.
-- Kiểm tra cấu hình pipeline trước khi merge: một file sai có thể chặn cả hàng đợi thay đổi.
+- Kiểm tra cấu hình pipeline trước khi merge: một file sai có thể chặn cả queue thay đổi.
 
 ## Liên quan
 - [[ci-va-build-quy-mo-lon]]

@@ -30,7 +30,7 @@ fulltext: true
   5. request mã hoá đầu cuối giữa thiết bị và TEE bằng khoá tạm;
   6. model chạy trong confidential VM (CVM), không lưu tin; CVM nói chuyện với nhau bằng cùng loại RA-TLS;
   7. kết quả mã hoá trả về thiết bị.
-- **Mô hình đe doạ:** tài sản là tin nhắn (cùng TCB của CVM, phần cứng, khoá); kẻ tấn công là người trong nội bộ, nhà cung cấp trong chuỗi cung ứng, và user độc hại. Các kịch bản: khai thác bề mặt sản phẩm (zero-day, prompt injection), lấy tin qua log/quan sát, can thiệp CVM lúc boot hay lúc chạy bằng truy cập vật lý.
+- **Threat model:** tài sản là tin nhắn (cùng TCB của CVM, phần cứng, khoá); kẻ tấn công là người trong nội bộ, nhà cung cấp trong chuỗi cung ứng, và user độc hại. Các kịch bản: khai thác bề mặt sản phẩm (zero-day, prompt injection), lấy tin qua log/quan sát, can thiệp CVM lúc boot hay lúc chạy bằng truy cập vật lý.
 - **Biện pháp:**
   - bề mặt vào nhỏ, binary được làm cứng và chạy trong container;
   - **lọc log, chỉ cho xuất các dòng được phép** (như log lỗi), vì observability mâu thuẫn với điện toán bí mật;

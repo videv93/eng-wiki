@@ -19,7 +19,7 @@ fulltext: true
 - **Phân tích trước khi thiết kế:**
   - Truy vấn chia hai loại. *Transactional* (tạo/cập nhật đơn, lấy đơn theo id, đơn đang chạy của một khách) là sống còn. *Analytical* (lịch sử theo nhiều điều kiện, thống kê) thì không sống còn.
   - Giờ cao điểm: QPS ghi gấp 3 lần đọc theo khoá chính; QPS đọc theo khoảng gấp 4 lần.
-- **Mục tiêu:** ổn định (vẫn tạo và hoàn thành được đơn khi một phần hệ thống hỏng); scale và chi phí; **nhất quán mạnh cho OLTP, nhất quán sau cho OLAP**.
+- **Mục tiêu:** ổn định (vẫn tạo và hoàn thành được đơn khi một phần hệ thống hỏng); scale và chi phí; **strong consistency cho OLTP, nhất quán sau cho OLAP**.
 
 ## Thay đổi chính
 - **Hai DB cho hai loại truy vấn:**

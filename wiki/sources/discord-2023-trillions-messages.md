@@ -26,7 +26,7 @@ fulltext: true
 - **Data services bằng Rust** đặt giữa API monolith và DB: khoảng một gRPC endpoint cho mỗi query, cố ý không chứa business logic. Tính năng chính là **request coalescing**: nhiều user đọc cùng một hàng cùng lúc thì chỉ query DB một lần. Phía trước dùng consistent-hash routing theo `channel_id`, để mọi request của một kênh tới cùng một instance và coalescing hiệu quả hơn.
 - **Migration:**
   - Cụm Scylla mới dùng topology "super-disk": Local SSD + RAID mirror sang persistent disk.
-  - Kế hoạch đầu: ghi kép, cắt theo mốc thời gian, chép dữ liệu lịch sử bằng Spark migrator, ước tính **3 tháng**.
+  - Kế hoạch đầu: dual write, cắt theo mốc thời gian, chép dữ liệu lịch sử bằng Spark migrator, ước tính **3 tháng**.
   - Họ viết lại migrator bằng Rust trong một buổi chiều (đọc theo token range, checkpoint bằng SQLite), ước tính còn **9 ngày**, tốc độ tới 3,2 triệu tin/giây. Nhờ vậy bỏ được phương án cắt theo thời gian phức tạp.
   - Kẹt ở 99,9999% vì vài token range chứa tombstone chưa từng được compact; compact xong thì chạy hết.
   - Kiểm chứng tự động: gửi một phần nhỏ lượt đọc tới cả hai DB rồi so sánh. Chuyển primary sang Scylla tháng 5/2022.

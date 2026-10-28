@@ -25,7 +25,7 @@ fulltext: true
 - **Contextual bidding:** mỗi request search quảng cáo, hệ lấy top N listing khớp, dự đoán PC-CVR theo ngữ cảnh (giờ, ngày, nền tảng, loại trang, độ liên quan với query), nhân giá trị đơn hàng kỳ vọng ra giá thầu. Click được đưa ngược làm dữ liệu train.
 - Bản đầu lên production dùng GBDT, sau đó là mạng nơ-ron ba tầng (embedding cho id shop, word embedding cho query/tiêu đề).
 - Đánh giá offline bằng PR AUC (dữ liệu rất lệch, không downsample) rồi mới A/B test online. GBDT so với hệ cũ (2021, theo Etsy): CTR +6,19%, tỉ lệ mua +3,08%, ROAS +7,02%.
-- Điểm PC-CVR lệch phải và đuôi dài nên không dùng trực tiếp làm giá; làm mượt bằng hàm logistic có hai tham số chỉnh sao cho **giá thầu trung bình không đổi** so với hệ cũ, trần 2 USD mỗi click.
+- Điểm PC-CVR lệch phải và long tail nên không dùng trực tiếp làm giá; làm mượt bằng hàm logistic có hai tham số chỉnh sao cho **giá thầu trung bình không đổi** so với hệ cũ, trần 2 USD mỗi click.
 - Hệ chuyển từ dự đoán batch mỗi ngày sang **dự đoán online tới 12.000 lần mỗi giây**.
 
 ## Vì sao

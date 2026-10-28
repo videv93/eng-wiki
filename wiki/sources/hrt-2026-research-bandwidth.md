@@ -18,7 +18,7 @@ fulltext: true
 
 ## Bối cảnh
 - Giao dịch của HRT dựa trên lượng tính toán nghiên cứu khổng lồ: train nhiều loại model trên nhiều năm lịch sử từ các sàn khắp thế giới rồi mô phỏng hành vi của chúng trong vô số kịch bản giao dịch.
-- Xưa kia phần lớn chạy trong một site. Rồi HRT mở rộng storage và compute ra toàn cầu (cả Na Uy); chương trình ngày càng chạy xa dữ liệu, **băng thông WAN** thành ràng buộc. Khi lưu lượng liên site làm nghẽn mạng, họ không biết user hay workflow nào gây ra.
+- Xưa kia phần lớn chạy trong một site. Rồi HRT mở rộng storage và compute ra toàn cầu (cả Na Uy); chương trình ngày càng chạy xa dữ liệu, **bandwidth WAN** thành ràng buộc. Khi lưu lượng liên site làm nghẽn mạng, họ không biết user hay workflow nào gây ra.
 - Sự cố mẫu: một lần training dùng GPU ở Chicago, dữ liệu ở New York, chép qua dịch vụ chuyển dữ liệu liên vùng **DupeDog**; tốc độ chuyển tụt. Log DupeDog không thấy ai mới; cache file phân tán **Cashy** cũng không. Bộ đếm byte của switch cho thấy một nguồn lạ làm bão hoà đường vào Chicago.
 
 ## Thay đổi chính

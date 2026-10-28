@@ -24,12 +24,12 @@ fulltext: true
 - **Auditable Key Directory (AKD):** server duy trì một thư mục **append-only** ánh xạ account → public key, sinh được inclusion proof và key history proof. Mỗi thay đổi kèm audit proof đưa ra kho công khai để bất kỳ ai kiểm rằng lịch sử không bị sửa. Dựa trên CONIKS, SEEMless và Parakeet; thư viện AKD viết bằng Rust và mã nguồn mở, phần lớn thành phần nội bộ cũng bằng Rust.
 - Client chỉ cần tự kiểm với thư mục, không cần hai người phối hợp; là lớp kiểm nhẹ đầu tiên, không thay QR.
 - Xoá account thì xoá public key, nhưng sự kiện "từng có key" vẫn bất biến.
-- **Khối lượng ghi:** hàng chục nghìn lần đổi key mỗi phút (đăng ký, đăng ký lại). Một tiến trình ghi tuần tự không theo kịp, mà thư mục chỉ cho một cập nhật mỗi lần vì mỗi epoch xây trên epoch trước. Họ dựng **hàng đợi phân tán** cho thay đổi đang chờ, gom thành lô rồi commit nguyên tử thành một *epoch*. Lô lớn giảm số thao tác DB và tận dụng các nhánh chung của Merkle tree; đổi lại có độ trễ từ lúc đổi key tới lúc key được công bố. Tần suất phát epoch là tham số chỉnh được.
+- **Khối lượng ghi:** hàng chục nghìn lần đổi key mỗi phút (đăng ký, đăng ký lại). Một tiến trình ghi tuần tự không theo kịp, mà thư mục chỉ cho một cập nhật mỗi lần vì mỗi epoch xây trên epoch trước. Họ dựng **queue phân tán** cho thay đổi đang chờ, gom thành lô rồi commit nguyên tử thành một *epoch*. Lô lớn giảm số thao tác DB và tận dụng các nhánh chung của Merkle tree; đổi lại có latency từ lúc đổi key tới lúc key được công bố. Tần suất phát epoch là tham số chỉnh được.
 - Rollout: AKD chạy cho mọi user; kiểm tự động lên Android trước rồi iOS (sau đã có đủ cả hai).
 
 ## Bài học cho SWE
 - Khi chính nhà vận hành là một mối đe doạ, dùng log append-only kiểm được công khai thay cho "hãy tin chúng tôi".
-- Log append-only có một người ghi là nút thắt tuần tự; gom lô theo epoch là cách lấy throughput, trả bằng độ trễ công bố.
+- Log append-only có một người ghi là nút thắt tuần tự; gom batch theo epoch là cách lấy throughput, trả bằng latency công bố.
 
 ## Liên quan
 - [[ma-hoa-dau-cuoi-va-quyen-rieng-tu]]

@@ -29,7 +29,7 @@ fulltext: true
 - **Mức node (dự phòng):** SSH vào node GKE (quyền cao, xin qua Carrier), vào CoreOS Toolbox, bắt theo IP của pod. Dùng cho vấn đề toàn node (CNI, iptables), nhưng chỉ thấy lưu lượng đã mã hoá. Họ chưa phải dùng trong điều tra thật nhưng đã có sẵn quy trình.
 
 ## Vì sao
-- Công cụ chẩn đoán sâu phải nằm trong tầm của người sở hữu service (self-service) và cân bằng với mô hình quyền tối thiểu; Ephemeral Container cho đúng điểm giữa đó ([[nen-tang-noi-bo-cho-service]], [[xu-ly-su-co-va-on-call]], [[observability-va-monitoring]]).
+- Công cụ chẩn đoán sâu phải nằm trong tầm của người sở hữu service (self-service) và cân bằng với mô hình least privilege; Ephemeral Container cho đúng điểm giữa đó ([[nen-tang-noi-bo-cho-service]], [[xu-ly-su-co-va-on-call]], [[observability-va-monitoring]]).
 
 ## Bài học cho SWE
 - Viết và thử quy trình chẩn đoán trước khi cần nó.

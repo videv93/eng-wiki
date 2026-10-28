@@ -22,7 +22,7 @@ fulltext: true
   - throttling lúc spike, khó vượt 99,99% (mục tiêu 99,999%);
   - giá theo **số shard** (mỗi shard 1 MB/s vào, 2 MB/s ra) nên hoá đơn tăng tuyến tính theo traffic; on-demand quá đắt ở quy mô này;
   - giữ dữ liệu quá 24 giờ phải trả thêm (muốn giữ 7 ngày để replay);
-  - nhiều consumer group chia chung băng thông ra của shard; Enhanced Fan-Out thì đắt.
+  - nhiều consumer group chia chung bandwidth ra của shard; Enhanced Fan-Out thì đắt.
 
 ## Thay đổi chính
 - **Chuyển sang Kafka qua AWS MSK** (managed) để một team platform nhỏ tập trung vào kiến trúc, client library, độ tin cậy.
@@ -37,17 +37,17 @@ fulltext: true
 6. **Scale chậm và không đối xứng:** đĩa chỉ tăng được không giảm được; nâng instance là rolling restart khoảng 15 phút/broker; broker mới không đỡ được topic nóng cho tới khi rebalance (mà rebalance lại thêm tải).
 
 ## Cách họ gia cố
-- Lập kế hoạch năng lực theo **broker nóng nhất**, không theo trung bình cụm; giữ CPU dưới ngưỡng thận trọng; coi headroom là tính năng độ tin cậy, không phải lãng phí.
+- Capacity planning theo **broker nóng nhất**, không theo trung bình cụm; giữ CPU dưới ngưỡng thận trọng; coi headroom là tính năng độ tin cậy, không phải lãng phí.
 - Scale theo bội số AZ; cân lại partition và leader liên tục.
 - Đổi retention như một thao tác production rủi ro: segment lớn hơn, ít hơn; giãn thay đổi; đủ buffer đĩa.
 - **Rate limit và quarantine ở API ingest:** giới hạn động theo tenant, topic, producer, loại traffic; traffic lỗi lặp lại thì đưa sang đường giữ an toàn thay vì retry mãi trên đường nóng.
-- **Client quota của Kafka** (`producer_byte_rate`, `consumer_byte_rate`) để một pipeline cấu hình sai không chiếm hết băng thông broker. Theo Atlassian, quota là **kiểm soát blast radius**, không chỉ là kiểm soát chi phí.
+- **Client quota của Kafka** (`producer_byte_rate`, `consumer_byte_rate`) để một pipeline cấu hình sai không chiếm hết bandwidth broker. Theo Atlassian, quota là **kiểm soát blast radius**, không chỉ là kiểm soát chi phí.
 - **Shard nhiều cụm + runbook failover cluster:** chuyển shard (khoảng 15 phút), song song dựng cụm sạch từ IaC (khoảng 2 giờ), quá ngưỡng thì chuyển hẳn producer và consumer sang. Lối thoát **không phụ thuộc control plane đang hỏng**.
 - **Companion region:** cặp region được duyệt trước trong cùng ranh giới data residency để failover mà không vi phạm cam kết.
 
 ## Bài học cho SWE
 - Dịch vụ managed bỏ được việc vận hành hằng ngày nhưng **không bỏ được giới hạn**; giá theo shard có thể thành lý do rời đi ([[chi-phi-ha-tang]]).
-- Tách lưu trữ nóng/lạnh để giảm chi phí, nhưng phần nóng vẫn phải có chỗ đệm.
+- Tách hot storage/lạnh để giảm chi phí, nhưng phần nóng vẫn phải có chỗ đệm.
 - Kế hoạch phục hồi phải tính trường hợp **control plane của nhà cung cấp không dùng được** ([[do-tin-cay-va-multi-region]]).
 - Rate limit, quota và quarantine là công cụ độ tin cậy, đặt càng gần producer càng tốt ([[load-shedding-va-backpressure]]).
 

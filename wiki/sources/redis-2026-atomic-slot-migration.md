@@ -19,7 +19,7 @@ fulltext: true
 > Bài kỹ thuật của nhà cung cấp về tính năng của Redis Open Source; benchmark do Redis tự chạy. Sheet trỏ bài thông báo Smooth Scaling (Redis Cloud Pro) dựa trên tính năng này.
 
 ## Bối cảnh
-- Redis Cluster chia key vào **16.384 hash slot** (`CRC16(key) mod 16384`, hoặc phần trong `{}`), mỗi node giữ một tập slot. Phải dời slot khi **scale out/in** và khi một key, slot hay node **quá tải** (bộ nhớ, CPU, băng thông).
+- Redis Cluster chia key vào **16.384 hash slot** (`CRC16(key) mod 16384`, hoặc phần trong `{}`), mỗi node giữ một tập slot. Phải dời slot khi **scale out/in** và khi một key, slot hay node **quá tải** (bộ nhớ, CPU, bandwidth).
 - Phát hiện mất cân bằng: `CLUSTER SHARDS`; từ 8.2 có `CLUSTER SLOT-STATS` cho từng slot (số key, CPU µs, byte vào/ra, từ 8.4 thêm bộ nhớ) để tìm slot nóng, slot lạnh.
 
 ## Cách cũ (trước 8.4): dời từng key

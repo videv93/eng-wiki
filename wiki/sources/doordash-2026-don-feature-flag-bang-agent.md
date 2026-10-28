@@ -26,7 +26,7 @@ fulltext: true
 - **Pipeline hai pha, một chốt người** (Google ADK):
   - *Pha 1 (Claude Sonnet làm orchestrator):* đọc ticket, hỏi nền tảng experimentation qua **MCP** lấy UUID, tỉ lệ rollout, giá trị đích, tìm mọi tham chiếu, ra báo cáo đề xuất giá trị đích và file bị ảnh hưởng.
   - *Chốt người:* engineer xác nhận giá trị đích cho từng flag; trường hợp mập mờ (rollout dở, thí nghiệm bỏ) thì người quyết hoàn tất rollout, rollback hay để sau.
-  - *Pha 2 (Claude Opus cho từng flag):* tối đa 4 agent song song mỗi repo, mỗi agent một **git worktree** riêng; thay lời gọi wrapper bằng giá trị đích, rút gọn điều kiện, xoá wrapper và hằng, sửa test; chỉ được mở PR khi build, test, **coverage ≥95% trên dòng đã đổi** (JaCoCo) và lint (Detekt) đều qua; lỗi thì tự chẩn đoán và thử lại; timeout cứng 1 giờ. Gradle chạy `--no-daemon` để các worktree không nhiễm trạng thái của nhau.
+  - *Pha 2 (Claude Opus cho từng flag):* tối đa 4 agent song song mỗi repo, mỗi agent một **git worktree** riêng; thay lời gọi wrapper bằng giá trị đích, rút gọn điều kiện, xoá wrapper và hằng, sửa test; chỉ được mở PR khi build, test, **coverage ≥95% trên dòng đã đổi** (JaCoCo) và lint (Detekt) đều qua; lỗi thì tự chẩn đoán và retry; timeout cứng 1 giờ. Gradle chạy `--no-daemon` để các worktree không nhiễm trạng thái của nhau.
 
 ## Vì sao (kết quả trên 50 flag gần nhất)
 - 45/50 ra PR dùng được, trung bình 4,79 USD và 13,8 phút mỗi flag; 31 merge ngay, 14 cần sửa nhỏ một lần (thiếu coverage, sót biến chết), 5 cần engineer can thiệp.

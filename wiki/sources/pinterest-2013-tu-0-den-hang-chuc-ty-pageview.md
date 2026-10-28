@@ -45,7 +45,7 @@ fulltext: true
 - Theo Pinterest, kiến trúc đúng là khi tăng trưởng giải bằng cách thêm nhiều hơn cùng một thứ ([[sharding-va-tach-database]]).
 - Càng ít di chuyển dữ liệu giữa node càng ổn định; thuật toán đặt dữ liệu đơn giản dễ kiểm chứng hơn cluster manager thông minh ([[chon-database-theo-workload]]).
 - Nhúng vị trí vào ID bỏ được một bước tra cứu, nhưng khoá dữ liệu vào shard mãi mãi ([[sinh-id-phan-tan]]).
-- Migration dữ liệu luôn lâu hơn dự tính; ghi kép và chạy lại script cho tới khi đủ ([[migration-khong-downtime]]).
+- Migration dữ liệu luôn lâu hơn dự tính; dual write và chạy lại script cho tới khi đủ ([[migration-khong-downtime]]).
 
 ## Liên quan
 - [[instagram-2011-sharding-ids]] · [[twitter-2010-snowflake]] · [[pinterest-2018-kien-truc-feed]] · [[pinterest-2020-scale-cache]] · [[stackoverflow-2009-architecture]]

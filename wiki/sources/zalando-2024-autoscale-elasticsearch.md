@@ -34,7 +34,7 @@ fulltext: true
 
 ## Bài học cho SWE
 - Operator nhiều bước phải **bỏ việc dở được khi trạng thái mong muốn đổi**, và phải để lại trạng thái sạch khi bị ngắt hay crash giữa chừng ([[tu-dong-hoa-van-hanh]]).
-- Ràng buộc an toàn (zone awareness) và tự động hoá (scale theo lịch) có thể chặn nhau; cần mô hình hoá cả hai, như cách Stripe coi sửa chữa là tìm đường qua các trạng thái an toàn ([[stripe-2026-tu-sua-fleet-database]]).
+- Guardrail (zone awareness) và tự động hoá (scale theo lịch) có thể chặn nhau; cần mô hình hoá cả hai, như cách Stripe coi sửa chữa là tìm đường qua các trạng thái an toàn ([[stripe-2026-tu-sua-fleet-database]]).
 - Một thay đổi nền (nâng cấp Kubernetes) làm lộ bug đã nằm sẵn; sự cố "tự khỏi" vẫn cần tìm gốc ([[su-co-va-postmortem]]).
 - Sửa tạm phải phủ **mọi** đường gây ra lỗi (cả cronjob phụ).
 

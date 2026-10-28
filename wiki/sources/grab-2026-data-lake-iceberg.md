@@ -19,7 +19,7 @@ fulltext: true
 ## Bối cảnh
 - Data lake của Grab: hàng petabyte, hàng tỉ object trên S3, phục vụ cả metric gần thời gian thực lẫn batch lớn qua hai nền tảng nội bộ (Slide cho batch, Hugo cho ingest từ hệ online). Nhiều năm, phần lớn bảng là **Hive Parquet** quản lý bằng Hive Metastore (HMS) với bố cục theo thư mục.
 - Bốn nút cổ chai khi dữ liệu lớn lên:
-  - **HMS thành điểm lỗi trung tâm**; thời gian lập kế hoạch truy vấn tăng tuyến tính theo số partition do phải liệt kê.
+  - **HMS thành điểm lỗi trung tâm**; thời gian lập query plan tăng tuyến tính theo số partition do phải liệt kê.
   - **File nhỏ**: vài dataset ML trung bình dưới 1 MB/file, hàng nghìn file mỗi partition, làm tăng chi phí API S3 và chậm scan.
   - **Việc tay**: đăng ký partition thủ công; không có ACID (không `UPSERT`/`DELETE`) nên phải làm vòng.
   - **Catalog và storage lệch nhau**: HMS là nguồn sự thật, sửa thẳng trên S3 làm catalog cũ.

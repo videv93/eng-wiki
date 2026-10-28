@@ -27,7 +27,7 @@ fulltext: true
   - hầu như không dùng load balancing hay canary của Kubernetes; dữ liệu đọc từ blob storage.
 
 ## Thay đổi chính
-- **Mạng:** bỏ Flannel, dùng mạng pod native của Azure VMSS (IP alias), đạt băng thông như host. Cụm lớn nhất có thể dùng khoảng 200.000 IP; route-based thì bị giới hạn số route. Đếm lưu lượng nội bộ và Internet theo namespace bằng iptables mangle + exporter.
+- **Mạng:** bỏ Flannel, dùng mạng pod native của Azure VMSS (IP alias), đạt bandwidth như host. Cụm lớn nhất có thể dùng khoảng 200.000 IP; route-based thì bị giới hạn số route. Đếm lưu lượng nội bộ và Internet theo namespace bằng iptables mangle + exporter.
 - **API server và etcd** chạy trên node riêng, ngoài cụm: 5 API server và 5 etcd cho cụm lớn nhất. Mỗi API server dùng tới **70 GB heap**, tăng tuyến tính theo số node.
   - Tải lớn nhất là **WATCH trên Endpoints**: service mà mọi node đều là thành viên (kubelet, node-exporter), thêm hay bớt một node là bắn tới mọi node. Lưu lượng tăng theo **N²**, có lúc 1 GB/s hoặc hơn. EndpointSlices (Kubernetes 1.17) giảm tải khoảng 1.000 lần.
   - Nguyên tắc: cảnh giác mọi request tới API server **tăng theo kích thước cụm**; tránh DaemonSet gọi API server, nếu cần thì qua một lớp cache trung gian.
@@ -38,7 +38,7 @@ fulltext: true
   - chủ động: **"preflight"** chạy test GPU khi node mới vào (node mang taint tới khi qua test), và chạy định kỳ bằng CronJob.
 - **Quota theo team:** service `team-resource-manager` gắn taint theo team, admission webhook gắn toleration theo người gửi job. **"Bóng bay" CPU/GPU:** pod ưu tiên thấp giữ chỗ để autoscaler không xoá node rảnh (họ dùng autoscaler để thay node hỏng), và bị đá ra ngay khi có job thật.
 - **Gang scheduling:** hai thí nghiệm cùng xin 100% cụm thì scheduler mặc định có thể cấp mỗi bên một nửa và cả hai đều kẹt. Họ dùng plugin Coscheduling (Kubernetes 1.18).
-- **Chưa giải:** lưu trữ metric; định hình băng thông Internet của pod.
+- **Chưa giải:** lưu trữ metric; định hình bandwidth Internet của pod.
 
 ## Bài học cho SWE
 - Ở quy mô lớn, **mọi thứ tỷ lệ với N** (WATCH, agent mỗi node, request khi node vào cụm) đều thành bão vào control plane. Tương tự thundering herd ở tầng ứng dụng ([[hot-partition-va-thundering-herd]]).

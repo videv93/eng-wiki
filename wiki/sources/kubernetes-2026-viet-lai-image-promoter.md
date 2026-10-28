@@ -30,7 +30,7 @@ fulltext: true
   - Đọc song song 1.350 registry: pha Plan từ khoảng **20 phút còn 2 phút**.
   - Liệt kê tag hai pha: kiểm tra repo nguồn trước; khoảng 57% image không có chữ ký (promote trước khi bật ký) nên bỏ qua, số lời gọi API giảm khoảng một nửa.
   - Kiểm tra chữ ký trên registry chính trước khi lặp qua mirror: ở trạng thái ổn định giảm việc từ khoảng **17 giờ còn 15 phút**.
-  - **Timeout cho từng request**: từng có kết nối treo chặn pipeline **hơn 9 giờ**; nay mỗi thao tác mạng có timeout và tự thử lại.
+  - **Timeout cho từng request**: từng có kết nối treo chặn pipeline **hơn 9 giờ**; nay mỗi thao tác mạng có timeout và tự retry.
   - Dùng lại kết nối HTTP và trạng thái auth.
 - Tổng: hơn 40 PR, 3 release; thêm hơn 10.000 dòng, xoá hơn 16.000, **code nhỏ đi khoảng 20%** dù có thêm tính năng; đóng 19 issue tồn lâu.
 - **Không đổi gì phía người dùng**: cùng lệnh, cùng flag, cùng manifest YAML, job Prow vẫn chạy suốt quá trình. Bắt được hai regression sớm ở production (một làm mọi image trông như "mất" nên không promote gì; một đặt số luồng mặc định bằng 0, chặn mọi goroutine), sửa trong vài giờ. Chiến lược hai release (engine mới, rồi mới xoá code cũ) cho một đường rollback rõ, dù không phải dùng.

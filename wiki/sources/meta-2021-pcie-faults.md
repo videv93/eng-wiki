@@ -27,7 +27,7 @@ fulltext: true
   - **Link speed/width bị hạ** (chạy 1/2, 1/4, 1/8 mức mong đợi): máy vẫn chạy nên khó thấy nếu không có công cụ tự động; tính tốc độ mong đợi từ khả năng của cả hai đầu link và so với hiện tại. Phần lớn sửa được bằng **cắm lại** linh kiện, nên thử trước khi đánh dấu hỏng.
 - **Quy trình theo bậc:** cắm lại → nếu cùng linh kiện trên cùng máy lỗi lặp lại quá số lần trong một khoảng thời gian sau số lần cắm lại định trước thì tự đánh dấu hỏng và thay → thay linh kiện không được thì thay bo mạch. Có thể giới hạn khắc phục cho trường hợp đã biết (ví dụ chỉ nâng firmware). Khắc phục thất bại đủ nhiều thì **tự tạo ticket sửa** kèm vị trí, model, nhà cung cấp.
 - **Theo dõi xu hướng sửa chữa:** một lần, dữ liệu Scuba chỉ ra lỗi hạ link là do **một bản firmware của một nhà cung cấp**; làm việc với họ để phát hành bản sửa.
-- **Giới hạn tốc độ (rate limit) ở nhiều chỗ** cho khắc phục và sửa chữa, làm lưới an toàn để bug trong code không rút hay huỷ cấp phát hàng loạt máy, gây sự cố.
+- **Rate limiting (rate limit) ở nhiều chỗ** cho khắc phục và sửa chữa, làm lưới an toàn để bug trong code không rút hay huỷ cấp phát hàng loạt máy, gây sự cố.
 - Kết quả theo Meta: đã sửa vài nghìn máy và linh kiện; mỗi tuần phát hiện và khắc phục lỗi PCIe trên hàng trăm máy.
 
 ## Vì sao

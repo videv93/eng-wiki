@@ -38,7 +38,7 @@ fulltext: true
 ## Bài học cho SWE
 - Một hệ thống nóng (ticker) có thể **viết lại nhiều lần** nếu interface ổn định. Viết lại là hoạt động thường xuyên, không phải dự án một lần ([[doi-ngon-ngu-va-runtime]]).
 - Tự host FOSS là một cực của trục build vs buy: rẻ và linh hoạt, đổi lại cần đội đủ năng lực ([[chi-phi-ha-tang]]).
-- Thay đồng bộ điểm-điểm giữa các hệ bằng PubSub làm giảm khớp nối giữa phòng ban ([[realtime-va-fan-out]]).
+- Thay đồng bộ điểm-điểm giữa các hệ bằng PubSub làm giảm coupling giữa phòng ban ([[realtime-va-fan-out]]).
 
 ## Liên quan
 - [[chi-phi-ha-tang]]

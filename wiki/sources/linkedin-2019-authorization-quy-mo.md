@@ -30,7 +30,7 @@ fulltext: true
 - **Hướng tới:** chuyển từ kéo định kỳ sang **đẩy** để thay đổi đến nhanh hơn và bớt traffic giữa client và server.
 
 ## Vì sao
-- Ở hàng chục triệu call mỗi giây, một lần check qua mạng sẽ cộng dồn độ trễ trên toàn site. Đánh đổi là độ trễ lan truyền thay đổi ACL bằng chu kỳ làm mới.
+- Ở hàng chục triệu call mỗi giây, một lần check qua mạng sẽ cộng dồn latency trên toàn site. Đánh đổi là độ trễ lan truyền thay đổi ACL bằng chu kỳ làm mới.
 
 ## Bài học cho SWE
 - Quyết định phân quyền trên đường nóng phải tính bằng dữ liệu đã có trong bộ nhớ; nguồn sự thật tập trung, điểm thực thi phân tán.

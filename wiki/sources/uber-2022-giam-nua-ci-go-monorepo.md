@@ -19,7 +19,7 @@ fulltext: true
 ## Bối cảnh
 - Monorepo Go của Uber build bằng Bazel, hơn 10 triệu target, khoảng 500.000 file. Luồng một thay đổi: review trên Phabricator, CI chạy build + test, rồi **SubmitQueue** áp thay đổi lên HEAD mới nhất và chạy lại trước khi push.
 - **Changed Targets Calculation (CTC):** dựng cây kiểu Merkle (mỗi package băm từ mọi nguồn và đầu vào) trước và sau thay đổi để biết target nào bị ảnh hưởng, trực tiếp lẫn gián tiếp; mất khoảng 5 phút mỗi thay đổi. Thay đổi ảnh hưởng hơn khoảng 10.000 target gọi là **big change** (ví dụ sửa một thư viện nền), kiểm chứng có khi mất **vài giờ**.
-- **Vấn đề hàng đợi:** Conflict Analyzer của SubmitQueue cho các thay đổi không xung đột chạy song song, nhưng big change xung đột với gần như mọi thay đổi sau nó. Khoảng **50 thay đổi mỗi giờ** trong giờ làm việc: một big change một giờ ở đầu hàng là 49 người khác chờ hơn một giờ.
+- **Vấn đề queue:** Conflict Analyzer của SubmitQueue cho các thay đổi không xung đột chạy song song, nhưng big change xung đột với gần như mọi thay đổi sau nó. Khoảng **50 thay đổi mỗi giờ** trong giờ làm việc: một big change một giờ ở đầu hàng là 49 người khác chờ hơn một giờ.
 
 ## Thay đổi chính
 - **Tối ưu SubmitQueue:** đơn giản hoá đồ thị xung đột; cherry-pick lên HEAD ở bước kiểm và đẩy nhánh đó lên remote để các bước sau dùng lại, tránh fetch và patch lại: thời gian push giảm khoảng 65%.
@@ -36,7 +36,7 @@ fulltext: true
 - Với khoảng 50 thay đổi mỗi giờ, một thay đổi ảnh hưởng **toàn repo vẫn land được dưới 15 phút**.
 
 ## Vì sao
-- Thời gian của một thay đổi trong monorepo không chỉ là thời gian build của nó mà còn là thời gian chờ sau những thay đổi xung đột phía trước; big change biến hàng đợi thành tuần tự ([[ci-va-build-quy-mo-lon]]).
+- Thời gian của một thay đổi trong monorepo không chỉ là thời gian build của nó mà còn là thời gian chờ sau những thay đổi xung đột phía trước; big change biến queue thành tuần tự ([[ci-va-build-quy-mo-lon]]).
 - Build tất định theo nội dung cho phép cache cả artifact lẫn kết quả test giữa máy, giữa pipeline, giữa lúc review và lúc land ([[cache-va-invalidation]]).
 
 ## Bài học cho SWE

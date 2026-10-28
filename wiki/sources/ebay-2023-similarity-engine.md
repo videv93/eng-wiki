@@ -17,7 +17,7 @@ fulltext: true
 **[[ebay]] · 2023 · 3. Quy mô lớn · Độ khó: Khó** — [bài gốc](https://tech.ebayinc.com/engineering/ebays-blazingly-fast-billion-scale-vector-similarity-engine/)
 
 ## Bối cảnh
-- eBay (12/2022) có khoảng 134 triệu người dùng và 1,7 tỉ listing đang hoạt động. Tìm kiếm theo từ khoá vấp từ đồng âm, query đuôi dài, ý định người dùng; team CoreAI dựng một engine **ANN** để tìm listing giống nhau theo embedding (tiêu đề, thuộc tính, ảnh) và gợi ý cá nhân hoá theo lịch sử duyệt.
+- eBay (12/2022) có khoảng 134 triệu người dùng và 1,7 tỉ listing đang hoạt động. Tìm kiếm theo từ khoá vấp từ đồng âm, query long tail, ý định người dùng; team CoreAI dựng một engine **ANN** để tìm listing giống nhau theo embedding (tiêu đề, thuộc tính, ảnh) và gợi ý cá nhân hoá theo lịch sử duyệt.
 
 ## Thay đổi chính
 - **Backend ANN cắm được:** HNSW (bản sửa riêng của eBay) và ScaNN (Google, product quantization + phân vùng); hỗ trợ L2, inner product, cosine, Hamming.

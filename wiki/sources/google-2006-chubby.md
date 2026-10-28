@@ -32,7 +32,7 @@ fulltext: true
 
 ## Bài học từ vận hành (theo paper)
 - Cell dùng chung nên phải **cô lập client với nhau**: không có tấn công, nhưng nhầm lẫn và kỳ vọng khác nhau của developer gây hiệu ứng như tấn công. Review trước khi cho client lên production lúc đầu không đủ kỹ.
-- Developer hay viết **vòng retry vô hạn** khi file chưa có, hoặc mở-đóng file liên tục để poll. Thử phạt bằng độ trễ tăng dần với `Open()` lặp lại; cuối cùng **làm cho `Open()` lặp lại rẻ** còn dễ hơn giáo dục.
+- Developer hay viết **vòng retry vô hạn** khi file chưa có, hoặc mở-đóng file liên tục để poll. Thử phạt bằng latency tăng dần với `Open()` lặp lại; cuối cùng **làm cho `Open()` lặp lại rẻ** còn dễ hơn giáo dục.
 - Developer coi Chubby như luôn sẵn sàng: một hệ hàng trăm máy chạy quy trình phục hồi **hàng chục phút** mỗi khi Chubby bầu master mới, khuếch đại một sự cố gấp trăm lần cả về thời gian lẫn số máy. Họ cũng không phân biệt "dịch vụ đang chạy" với "dịch vụ sẵn sàng cho ứng dụng của mình".
 
 ## Bài học cho SWE

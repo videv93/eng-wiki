@@ -25,19 +25,19 @@ fulltext: true
 - **Nguyên tắc schema:**
   - feed phải **đọc trong một lần**, vì latency kết nối Cassandra cao hơn Redis nhiều (theo Zomato khoảng 10–15 lần), không thể đọc hàng trăm key như với Redis;
   - đủ linh hoạt để thêm loại item mới.
-- **Rollout:** 2 data center × 3 node; khoảng 60 triệu key Redis, dự kiến ít nhất gấp đôi khi cấu trúc hoá. Ghi kép vào cả hai; hai phiên bản code, một đọc Cassandra, một đọc Redis.
-- **Thất bại lần đầu:** ghi chỉ đạt khoảng **1.500 lượt/giây** trên 3 node; phải rollback trong vài giờ. Vài ngày sau tìm ra thủ phạm là **EBS**: ổ mạng chia băng thông 10 Gbit với traffic mạng của instance. Chuyển sang ổ đĩa cục bộ của instance thì ổn.
+- **Rollout:** 2 data center × 3 node; khoảng 60 triệu key Redis, dự kiến ít nhất gấp đôi khi cấu trúc hoá. Dual write vào cả hai; hai phiên bản code, một đọc Cassandra, một đọc Redis.
+- **Thất bại lần đầu:** ghi chỉ đạt khoảng **1.500 lượt/giây** trên 3 node; phải rollback trong vài giờ. Vài ngày sau tìm ra thủ phạm là **EBS**: ổ mạng chia bandwidth 10 Gbit với traffic mạng của instance. Chuyển sang ổ đĩa cục bộ của instance thì ổn.
 - Deploy lại dần từng server để kiểm soát throughput. Migrate dữ liệu mất 14 giờ, không downtime.
 
 ## Bài học (theo Zomato)
-- Tránh đọc trong lúc ghi: thông lượng đọc gần như đứng yên, còn ghi thì scale theo số node.
+- Tránh đọc trong lúc ghi: throughput đọc gần như đứng yên, còn ghi thì scale theo số node.
 - Tránh xoá: xoá kéo theo compaction, và trong lúc compaction node gần như vô dụng.
 - EBS dùng mạng nên là nút cổ chai IO; theo dõi GC của JVM (`jstat`) và IO đĩa (`iostat`) khi tải trên khoảng 5.000 thao tác/giây.
 - Thêm node làm cụm ổn định hơn.
 
 ## Bài học cho SWE
 - Đổi từ kho trong RAM sang kho phân tán trên đĩa thì **mẫu truy cập phải đổi theo** (một lần đọc thay vì nhiều key) ([[chon-database-theo-workload]]).
-- Ghi kép + hai phiên bản đọc + **rollback nhanh** là thứ cứu họ khi lần đầu thất bại ([[migration-khong-downtime]]).
+- Dual write + hai phiên bản đọc + **rollback nhanh** là thứ cứu họ khi lần đầu thất bại ([[migration-khong-downtime]]).
 - Nút cổ chai thường nằm ở tầng hạ tầng (EBS), không phải ở DB mới. Cùng bài toán feed với Pinterest và Instagram ([[realtime-va-fan-out]]).
 
 ## Liên quan

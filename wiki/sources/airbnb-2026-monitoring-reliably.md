@@ -28,7 +28,7 @@ fulltext: true
 - **Dead man's switch** để tránh hồi quy vô hạn: một rule luôn bắn khi Prometheus còn scrape đúng; Alertmanager gửi liên tục tới AWS SNS; một alarm CloudWatch đo tốc độ tin đến, **tắt tin thì page on-call**.
 
 ## Bài học cho SWE
-- Vẽ đồ thị phụ thuộc của **chính hệ giám sát**; mọi thành phần chung với hệ được giám sát là một lỗ hổng đúng lúc sự cố ([[observability-va-monitoring]]).
+- Vẽ dependency graph của **chính hệ giám sát**; mọi thành phần chung với hệ được giám sát là một lỗ hổng đúng lúc sự cố ([[observability-va-monitoring]]).
 - Cô lập không nhất thiết là tự làm hết: chọn tách ở tầng mà nền tảng chung không đáp ứng được (mạng), dùng lại nền tảng ở tầng nó đáp ứng được (compute) ([[do-tin-cay-va-multi-region]]).
 - Ở tầng cuối cùng, kiểm tra bằng **tín hiệu phải luôn có**: im lặng mới là cảnh báo.
 

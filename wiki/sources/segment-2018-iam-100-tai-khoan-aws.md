@@ -18,7 +18,7 @@ fulltext: true
 
 ## Bối cảnh
 - Segment bắt đầu trong **một tài khoản AWS**, năm 2017 tách thành dev, stage, prod và "ops". Đầu 2018 họ có vài chục tài khoản và thêm khoảng một tài khoản mỗi 1–2 tuần, hướng tới tài khoản riêng theo team và theo hệ thống.
-- Lý do chia nhỏ tài khoản (theo Segment): cô lập bảo mật giữa các hệ, phục vụ các sáng kiến GDPR, và giới hạn bán kính ảnh hưởng của **rate limit AWS** (mỗi tài khoản có hạn mức riêng).
+- Lý do chia nhỏ tài khoản (theo Segment): cô lập bảo mật giữa các hệ, phục vụ các sáng kiến GDPR, và giới hạn blast radius của **rate limit AWS** (mỗi tài khoản có hạn mức riêng).
 - Cách cũ: nhân viên đăng nhập tài khoản "ops" bằng email, mật khẩu, 2FA, rồi `AssumeRole` sang role `ops-admin` ở dev/stage/prod; mỗi người giữ IAM user key trong keychain qua `aws-vault`, mọi người dùng chung một `~/.aws/config`.
 
 ## Thay đổi chính
@@ -33,8 +33,8 @@ fulltext: true
 - Họ dự kiến khoảng 50 tài khoản cuối 2018 và cho rằng kiến trúc đủ cho hàng trăm tài khoản.
 
 ## Bài học cho SWE
-- Chia tài khoản cloud là một cách giới hạn bán kính ảnh hưởng, cả cho bảo mật lẫn cho rate limit của nhà cung cấp; cái giá là độ phức tạp của quyền truy cập, nên cần gom quyền về một điểm (hub + IdP) trước khi số tài khoản tăng.
-- Gỡ credential dài hạn của người là thay đổi phá vỡ quy trình: muốn được chấp nhận thì công cụ thay thế phải gần như "thả vào là chạy".
+- Chia tài khoản cloud là một cách giới hạn blast radius, cả cho bảo mật lẫn cho rate limit của nhà cung cấp; cái giá là độ phức tạp của quyền truy cập, nên cần gom quyền về một điểm (hub + IdP) trước khi số tài khoản tăng.
+- Gỡ credential dài hạn của người là breaking change quy trình: muốn được chấp nhận thì công cụ thay thế phải gần như "thả vào là chạy".
 - Đối chiếu: năm 2019 Postman vẫn dùng IAM user có key và audit định kỳ ([[postman-2019-audit-aws-iam]]); Segment bỏ hẳn key của người.
 
 ## Liên quan

@@ -28,7 +28,7 @@ fulltext: true
 - **Giao dịch không tương tác:** mọi atomic op gói thành một "túi" gồm: điều kiện (kiểm tra `versionstamp` của key), lệnh ghi (`set`/`delete`), và mutation không xung đột (ví dụ `sum`). Hoàn tất trong 1–2 round-trip, thay vì nhiều lượt như giao dịch tương tác. Giao dịch tương tác qua khoảng cách địa lý thì latency cộng dồn.
 - **Pipeline sequencer → evaluator → writer:**
   - *Sequencer* (một cho mỗi database) cấp **TSN** (số thứ tự giao dịch) tăng đơn điệu từ bộ đếm trong RAM; thứ tự TSN chính là thứ tự tuyến tính hoá.
-  - *Evaluator* xử lý theo lô, dựng **đồ thị luồng dữ liệu** giữa điều kiện, lệnh ghi và mutation (dùng cổng AND/MUX), rồi tính song song tối đa. Kết quả giữ trong RAM để **thực thi suy đoán** cho các lô sau, trước khi nó bền trên đĩa.
+  - *Evaluator* batch processing, dựng **đồ thị luồng dữ liệu** giữa điều kiện, lệnh ghi và mutation (dùng cổng AND/MUX), rồi tính song song tối đa. Kết quả giữ trong RAM để **thực thi suy đoán** cho các lô sau, trước khi nó bền trên đĩa.
   - *Writer* ghi kết quả xuống FoundationDB theo lô, ghi replication log, xếp key hết hạn (TTL).
 - Hiệu ứng của giao dịch chỉ **hiện ra bên ngoài khi đã commit** vào FoundationDB.
 

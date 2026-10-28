@@ -21,7 +21,7 @@ fulltext: true
 - Tách dọc hết tác dụng, vì đơn vị nhỏ nhất của tách dọc là một bảng.
 
 ## Mục tiêu
-Developer bị ảnh hưởng ít nhất; scale-out về sau không phải sửa app; **không backfill đắt**; làm từng bước; **không có migration một chiều** (luôn rollback được); nhất quán mạnh, **không ghi kép**; tận dụng chuyên môn đang có.
+Developer bị ảnh hưởng ít nhất; scale-out về sau không phải sửa app; **không backfill đắt**; làm từng bước; **không có migration một chiều** (luôn rollback được); strong consistency, **không dual write**; tận dụng chuyên môn đang có.
 
 ## Thay đổi chính
 - **Loại CockroachDB, TiDB, Spanner, Vitess và NoSQL:**

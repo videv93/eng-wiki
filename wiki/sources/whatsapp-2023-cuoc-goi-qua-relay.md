@@ -26,12 +26,12 @@ fulltext: true
 - **Protect IP Address in Calls (10/2023):** gọi trực tiếp peer-to-peer cho chất lượng tốt hơn nhưng lộ IP (vùng địa lý, nhà mạng) cho bên kia. Bật tính năng thì mọi cuộc gọi đi qua relay của WhatsApp; cuộc gọi vẫn mã hoá đầu cuối nên relay không nghe được.
 
 ## Vì sao
-- Theo WhatsApp: thêm state machine, firewall, sandbox ở máy nhận đã nhiều lần không đủ chống spyware trong ngành; cắt bớt phần phải xử lý mới thu hẹp được bề mặt tấn công.
+- Theo WhatsApp: thêm state machine, firewall, sandbox ở máy nhận đã nhiều lần không đủ chống spyware trong ngành; cắt bớt phần phải xử lý mới thu hẹp được attack surface.
 
 ## Bài học cho SWE
-- Muốn giảm bề mặt tấn công ở client, đổi giao thức để client không phải xử lý dữ liệu không tin cậy, thay vì chỉ ẩn kết quả ở UI.
+- Muốn giảm attack surface ở client, đổi giao thức để client không phải xử lý dữ liệu không tin cậy, thay vì chỉ ẩn kết quả ở UI.
 - Khi server phải ra quyết định dựa trên quan hệ mà nó không được biết, để client phát token chứng minh quan hệ đó.
-- Peer-to-peer và relay là đánh đổi giữa độ trễ/chi phí và lộ metadata; để user chọn.
+- Peer-to-peer và relay là đánh đổi giữa latency/chi phí và lộ metadata; để user chọn.
 
 ## Liên quan
 - [[ma-hoa-dau-cuoi-va-quyen-rieng-tu]]

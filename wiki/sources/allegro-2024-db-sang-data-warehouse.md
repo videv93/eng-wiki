@@ -38,7 +38,7 @@ fulltext: true
 
 ## Bài học cho SWE
 - Với dữ liệu chỉ thêm, **copy theo khoảng thời gian + load idempotent + đối chiếu số dòng** là pipeline nhỏ nhất mà vẫn chứng minh được không mất dữ liệu ([[pipeline-du-lieu-va-analytics]]).
-- Chọn stream hay batch theo yêu cầu độ tươi và độ đầy đủ, không theo mốt; outbox/CDC đổi độ trễ lấy thêm trạng thái phải lo ([[event-driven-va-message-queue]]).
+- Chọn stream hay batch theo yêu cầu độ tươi và độ đầy đủ, không theo mốt; outbox/CDC đổi latency lấy thêm trạng thái phải lo ([[event-driven-va-message-queue]]).
 - Bảng task có trạng thái biến pipeline thành thứ chạy lại thủ công được cho một khoảng bất kỳ (backfill).
 
 ## Liên quan

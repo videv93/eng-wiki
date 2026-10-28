@@ -25,7 +25,7 @@ fulltext: true
 ## Vì sao bỏ Nomad (theo Fly.io)
 - **Bin packing sai mô hình kinh doanh:** họ cho thuê máy và đã mua dư ở mọi region; bin packing làm vài máy quá tải hút hết việc ("Katamari Damacy"), hàng xóm ồn, trải nghiệm tệ. Spread chỉ đảo điểm số, không đủ cho kế hoạch đặt việc theo địa lý mà họ muốn.
 - **Một cụm toàn cầu:** Nomad muốn nhiều cụm liên bang theo vùng; liên bang đổi ngữ nghĩa (khó rollback một deploy hỏng trên chục region cùng lúc) và giá license.
-- **Scheduling bất đồng bộ:** gửi job, các server đồng thuận, lên kế hoạch, thử lại tới khi được: ổn cho `flyctl deploy`, không dùng được để **scale từ 0 khi một request HTTP đến** (khởi động máy đồng bộ ở đúng region). Autoscaler lấy metric mỗi 15 giây cộng thời gian scheduling nên không hiệu quả. Phần đắt nhất là kéo image, mà scheduler không coi image đã cache là tài nguyên.
+- **Scheduling bất đồng bộ:** gửi job, các server đồng thuận, lên kế hoạch, retry tới khi được: ổn cho `flyctl deploy`, không dùng được để **scale từ 0 khi một request HTTP đến** (khởi động máy đồng bộ ở đúng region). Autoscaler lấy metric mỗi 15 giây cộng thời gian scheduling nên không hiệu quả. Phần đắt nhất là kéo image, mà scheduler không coi image đã cache là tài nguyên.
 - Hành vi "thông minh" phản tác dụng: khi châu Âu mất kết nối tới S3 us-east-1, app chập chờn và Nomad dời chúng sang máy khác.
 
 ## Thay đổi chính: `flyd` (AppsV2)

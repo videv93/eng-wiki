@@ -17,7 +17,7 @@ fulltext: true
 **[[netflix]] · 2022 · 3. Quy mô lớn · Độ khó: Trung bình** — [bài gốc](https://netflixtechblog.com/timestone-netflixs-high-throughput-low-latency-priority-queueing-system-with-built-in-support-1abf249ba95f)
 
 ## Bối cảnh
-- Năm 2018, khi thiết kế Cosmos thay hệ encode media Reloaded, cần hàng đợi ưu tiên giữa ba thành phần (API Optimus, rule engine Plato, lớp serverless Stratum). Yêu cầu:
+- Năm 2018, khi thiết kế Cosmos thay hệ encode media Reloaded, cần priority queue giữa ba thành phần (API Optimus, rule engine Plato, lớp serverless Stratum). Yêu cầu:
   - **Một message chỉ giao cho một worker tại một thời điểm**: việc encode rất tốn và fan-out ra hàng nghìn tác vụ; nếu replica trễ cho worker B lấy message mà A vừa lấy thì phí compute. Loại bỏ giải pháp eventually consistent: cần **linearizable** ở mức queue.
   - **Việc không được song song:** khi Plato đang chạy workflow cho một project, không được lấy thêm yêu cầu của cùng project (rule engine sẽ đánh giá sớm và đẩy workflow vào trạng thái sai).
   - Dequeue và đếm độ sâu theo filter metadata; tự tạo queue khi có message; message lấy được trong vòng 1 giây.
@@ -32,13 +32,13 @@ fulltext: true
 - Đang làm: service truy vấn độ sâu riêng (CQRS); **shard một queue** vì queue nóng chỉ nằm trên một shard Redis và phình to khi thiếu compute; giảm index filter vốn tăng theo O(2^n) số cặp metadata.
 
 ## Vì sao
-- Ràng buộc "một việc một worker" và "không song song theo khoá" đặt vào hàng đợi thì mọi consumer được hưởng, thay vì mỗi consumer tự viết khoá phân tán.
+- Ràng buộc "một việc một worker" và "không song song theo khoá" đặt vào queue thì mọi consumer được hưởng, thay vì mỗi consumer tự viết distributed lock.
 
 ## Bài học cho SWE
-- Với việc tốn kém, nhất quán mạnh ở hàng đợi rẻ hơn compute bị phí do giao trùng.
+- Với việc tốn kém, strong consistency ở queue rẻ hơn compute bị phí do giao trùng.
 - Đặt mọi thứ của một đơn vị (queue) vào một shard cho phép thao tác nguyên tử, đổi lại đơn vị nóng bị giới hạn bởi một shard.
 
 ## Liên quan
 - [[event-driven-va-message-queue]] · [[hot-partition-va-thundering-herd]]
-- Hàng đợi job khác: [[airbnb-2019-dynein-delayed-job-queue]] · [[slack-2017-scale-job-queue]]
+- Job queue khác: [[airbnb-2019-dynein-delayed-job-queue]] · [[slack-2017-scale-job-queue]]
 - Cùng công ty: [[netflix-2021-observability-async-workflow]]

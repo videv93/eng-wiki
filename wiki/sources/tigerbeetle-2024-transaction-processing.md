@@ -24,7 +24,7 @@ fulltext: true
 
 ## Phát hiện: khoá dòng nhân với round-trip
 - Mỗi giao dịch tài chính sinh **10–20 câu SQL** qua lại mạng trong khi **giữ row lock**: đọc số dư hai dòng, giữ khoá, chuyển dữ liệu lên tầng ứng dụng, quyết định đủ tiền hay không ở ngoài database, ghi số dư mới, ghi bản ghi giao dịch.
-- Thêm phần cứng không tăng được thông lượng. Theo tác giả, giới hạn nằm ở **concurrency control**: khoá dòng tương tác với RTT. Ví dụ 2 RTT × 0,5 ms thì khoá bị giữ ít nhất 1 ms, tức tối đa khoảng 1000 giao dịch/giây trên mỗi dòng.
+- Thêm phần cứng không tăng được throughput. Theo tác giả, giới hạn nằm ở **concurrency control**: khoá dòng tương tác với RTT. Ví dụ 2 RTT × 0,5 ms thì khoá bị giữ ít nhất 1 ms, tức tối đa khoảng 1000 giao dịch/giây trên mỗi dòng.
 - Tệ hơn, giống tài khoản "branch" trong benchmark của Gray, doanh nghiệp có hàng chục triệu khách để ghi nợ nhưng chỉ vài **tài khoản nội bộ** để ghi có. Những dòng nóng này bị khoá trong hầu hết giao dịch, **tuần tự hoá** cả hệ và xoá mất lợi ích của scale ngang. OLTP vốn có **tranh chấp nội tại**.
 - Bối cảnh tăng tải: thanh toán tức thời ở Ấn Độ tăng 7000 lần trong 7 năm lên 14 tỉ giao dịch/tháng (số liệu 2024); Pix ở Brazil, FedNow ở Mỹ; năng lượng, game, tính tiền cloud theo giây.
 
@@ -39,7 +39,7 @@ fulltext: true
 - Postgres, MySQL, SQLite (20–30 năm tuổi) tốt cho ứng dụng nhưng, theo TigerBeetle, được thiết kế cho thời kỳ ít giao dịch hơn ba bậc; extension hay stored procedure không gỡ được gốc là khoá giữ qua mạng.
 
 ## Bài học cho SWE
-- Trần thông lượng của giao dịch tương tác trên dòng nóng là `1 / (thời gian giữ khoá)`; thời gian giữ khoá gồm cả RTT tới ứng dụng ([[hot-partition-va-thundering-herd]]).
+- Trần throughput của giao dịch tương tác trên dòng nóng là `1 / (thời gian giữ khoá)`; thời gian giữ khoá gồm cả RTT tới ứng dụng ([[hot-partition-va-thundering-herd]]).
 - Đưa quyết định vào trong database và **gom nhiều giao dịch vào một request** đổi bài toán từ "giảm latency mạng" sang "khấu hao latency mạng" ([[batching-va-round-trip]]).
 - Workload ghi sổ kép có hình riêng (ít dòng nóng, nhiều dòng lạnh); chọn engine theo hình đó thay vì mặc định database đa dụng ([[chon-database-theo-workload]]).
 - So sánh với [[deno-2023-deno-kv-internals]]: giao dịch không tương tác gói điều kiện và lệnh ghi thành một lô, cũng để bỏ round-trip giữa lúc giữ trạng thái.

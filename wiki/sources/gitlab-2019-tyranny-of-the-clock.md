@@ -29,7 +29,7 @@ fulltext: true
 ## Thay đổi chính
 - Tăng `MaxStartups` 50% (150:30:300): lỗi giảm mạnh, CPU không tăng. Lỗi còn lại dồn vào các mốc tròn: đầu giờ, mỗi 30, 15, 10 phút.
 - **Rate limit phiên mới ở HAProxy** (`rate-limit sessions`): kết nối vượt ngưỡng không bị từ chối mà **chờ trên socket**, client chỉ thấy bắt tay chậm hơn. Tính ngưỡng từ bốn đại lượng: số frontend, số backend, `MaxStartups`, và `T` = thời gian một phiên SSH qua được xác thực (ước 2 giây → khoảng 110/giây mỗi frontend). Triển khai xong **không có tác dụng thấy được**.
-- Phát hiện cân bằng tải lệch: HAProxy dùng `balance source` (cùng IP luôn vào cùng backend, không ai nhớ vì sao chọn), một giây có backend nhận 30, backend khác 121 kết nối; CPU các backend lệch 2:1. Đổi sang **`leastconn`** thì đều hẳn.
+- Phát hiện load balancing lệch: HAProxy dùng `balance source` (cùng IP luôn vào cùng backend, không ai nhớ vì sao chọn), một giây có backend nhận 30, backend khác 121 kết nối; CPU các backend lệch 2:1. Đổi sang **`leastconn`** thì đều hẳn.
 - Tăng tiếp `MaxStartups` lên 250 thì lỗi gần như hết; suy ngược ra `T` thực khoảng **2,7–3,4 giây**, dài hơn ước lượng. Sau khi triển khai chính thức `leastconn`, lỗi về 0.
 - Nhìn lại: dấu hiệu nhận diện chính xác là `t_state = SD` và client đọc 0 byte; ở đỉnh vấn đề **khoảng 1,5% kết nối SSH bị rớt**, lớn hơn nhiều so với tưởng ban đầu. Đo sớm thì đã ưu tiên sớm hơn.
 - Giai đoạn xác thực chậm một phần vì tra SSH key qua API nội bộ, mà các worker unicorn trên máy Git bị xếp hàng; việc tối ưu tiếp tục.

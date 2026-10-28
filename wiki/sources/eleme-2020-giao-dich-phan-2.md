@@ -27,9 +27,9 @@ fulltext: true
 - **Shard DB và bảng (9/2015 → 3/2016)**, do team DAL dẫn dắt: **hai chiều, mỗi chiều 120 shard**, định tuyến được theo user ID, merchant ID hoặc order ID; ghi ưu tiên theo user ID. Do thiếu tài nguyên, shard user và shard merchant chạy chung máy.
 - **Các bước:**
   1. quy tắc sinh **order ID mới**;
-  2. ghi kép vào DB và cache, đọc dữ liệu cũ, so sánh;
+  2. dual write vào DB và cache, đọc dữ liệu cũ, so sánh;
   3. sửa SQL không tương thích (sắp xếp xuyên shard, thống kê, query không có khoá shard). Team nghiệp vụ mất nhiều thời gian nhất ở bước này;
-  4. ghi kép, đọc dữ liệu mới;
+  4. dual write, đọc dữ liệu mới;
   5. chuyển hẳn.
 
   Trước Tết 2016 họ còn **archive chỉ giữ đơn 15 ngày** để qua cao điểm. Ngày chuyển (giữa 3/2016), từ 5 giờ sáng toàn hệ thống **chặn ghi khoảng 10 phút**; hôm sau nhập lại đơn 3 tháng gần nhất.
@@ -40,7 +40,7 @@ fulltext: true
 
 ## Bài học cho SWE
 - Shard kéo theo việc **sửa mọi SQL không có khoá shard**; đó mới là phần tốn công của team nghiệp vụ ([[sharding-va-tach-database]]).
-- Ghi kép + so sánh + chuyển đọc rồi chuyển hẳn là khung chuẩn, kể cả khi bước cuối vẫn cần vài phút chặn ghi ([[migration-khong-downtime]]).
+- Dual write + so sánh + chuyển đọc rồi chuyển hẳn là khung chuẩn, kể cả khi bước cuối vẫn cần vài phút chặn ghi ([[migration-khong-downtime]]).
 - **Phát sự kiện, không phát trạng thái**; message mỏng, consumer tự tra thêm, giống cách "gửi ID, không gửi dữ liệu" của Atlassian ([[realtime-va-fan-out]]).
 - Câu hỏi review hữu ích nhất: "Nếu nó hỏng, có hạ cấp được không?"
 

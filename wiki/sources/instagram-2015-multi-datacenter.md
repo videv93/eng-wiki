@@ -36,7 +36,7 @@ Từ 1 lên 3 data center ở Mỹ. Ý chính: **phân biệt dữ liệu global
 Theo Instagram: chịu được mất cả một data center, linh hoạt dung lượng. Không lâu sau khi chuyển xong, Facebook chủ động tắt một data center vào giờ cao điểm (diễn tập thảm hoạ) và user không nhận ra.
 
 ## Bài học cho SWE
-- **Đa vùng phá vỡ giả định "cache cập nhật trực tiếp".** Phải chuyển sang invalidate theo luồng replication.
+- **Multi-region phá vỡ giả định "cache cập nhật trực tiếp".** Phải chuyển sang invalidate theo luồng replication.
 - Sửa một chỗ (invalidate) đẩy tải sang chỗ khác (DB). Phải tính trước và có biện pháp đi kèm (counter, lease).
 - Diễn tập tắt data center thật là cách kiểm chứng duy nhất đáng tin.
 

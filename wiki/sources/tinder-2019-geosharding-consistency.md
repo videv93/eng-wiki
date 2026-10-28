@@ -30,18 +30,18 @@ fulltext: true
   - partition theo key: mọi lệnh ghi của cùng document vào cùng partition;
   - consumer giữ lock trên partition mình đọc, tránh tranh chấp.
   - Theo Tinder, nhiều hệ queue khác chỉ có thứ tự "best-effort", hoặc FIFO nhưng throughput rất thấp.
-- **Đọc nhất quán mạnh từ Elasticsearch:**
+- **Đọc strong consistency từ Elasticsearch:**
   - Elasticsearch là near real-time: lệnh ghi nằm trong buffer bộ nhớ cho tới lần refresh mới tìm thấy được.
   - Reindex API dựa vào chính kỳ vọng đó nên có thể dời bản cũ.
   - Họ dùng **GET + Index**, vì GET mặc định refresh index nếu document còn lệnh ghi chưa refresh. Tốn thêm chút code ứng dụng nhưng hết bất nhất.
-  - Kho ánh xạ nếu eventually consistent cũng phải đọc nhất quán mạnh, nếu không thì ánh xạ trỏ sai shard và các lệnh ghi sau đó hỏng.
+  - Kho ánh xạ nếu eventually consistent cũng phải đọc strong consistency, nếu không thì ánh xạ trỏ sai shard và các lệnh ghi sau đó hỏng.
 - **Chuẩn bị cho lỗi:**
   - **retry** với exponential backoff có jitter;
   - worker đọc Kafka bất đồng bộ thì ít lo latency và có **checkpoint** để chạy tiếp sau khi crash; ghi đồng bộ trong request thì client phải tự retry;
   - **refeed** index tìm kiếm từ kho nguồn sự thật: ngay khi phát hiện thiếu document, hoặc định kỳ bằng job nền. Refeed dày thì tốn tài nguyên, thưa thì bất nhất kéo dài.
 
 ## Vì sao (theo Tinder)
-Shard theo địa lý nghĩa là document phải di chuyển, và mỗi lần di chuyển là một thao tác không nguyên tử trải trên hai kho. Thứ tự ghi cộng với đọc nhất quán mạnh khử được phần lớn bất nhất; phần còn lại do retry và refeed lo.
+Shard theo địa lý nghĩa là document phải di chuyển, và mỗi lần di chuyển là một thao tác không nguyên tử trải trên hai kho. Thứ tự ghi cộng với đọc strong consistency khử được phần lớn bất nhất; phần còn lại do retry và refeed lo.
 
 ## Bài học cho SWE
 - **Khoá shard có thể đổi giá trị** (vị trí user) thì dời giữa shard là việc thường ngày, không phải ngoại lệ. Phải thiết kế thứ tự ghi cho nó.

@@ -22,7 +22,7 @@ fulltext: true
 - **Hiểu workload trước:** đọc rất ngẫu nhiên, tỷ lệ đọc/ghi ~50/50. Ba kiểu server có mẫu truy cập khác hẳn nhau (server voice gần như không nhắn; server riêng tư ít người; server công khai lớn đọc tin trong giờ gần nhất liên tục).
 - **Đặt yêu cầu rồi mới chọn:** scale tuyến tính, tự failover, ít bảo trì, đã được kiểm chứng, latency đoán trước được (cảnh báo khi p95 API > 80ms, không muốn cache tin nhắn trong Redis), không phải blob store, mã nguồn mở. Cassandra là lựa chọn duy nhất thỏa hết.
 - **Mô hình dữ liệu:** khóa chính `((channel_id, bucket), message_id)`. `message_id` là Snowflake (xem [[sinh-id-phan-tan]]) nên sắp được theo thời gian; `bucket` là cửa sổ ~10 ngày để mỗi partition dưới 100MB (khi import đã thấy partition > 100MB gây áp lực GC).
-- **Dark launch:** đọc/ghi kép vào MongoDB và Cassandra, rồi bỏ MongoDB trong vòng một tuần.
+- **Dark launch:** dual read/write vào MongoDB và Cassandra, rồi bỏ MongoDB trong vòng một tuần.
 - Cụm ban đầu: 12 node, replication factor 3, ~1TB nén mỗi node. Ghi dưới 1ms, đọc dưới 5ms.
 
 ## Vì sao

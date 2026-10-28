@@ -26,9 +26,9 @@ Double 11 tạo ra một đỉnh tải cực lớn đúng 00:00, và chính đ�
   1. **2005–2009, database thương mại:** IBM minicomputer, Oracle, storage EMC ("IOE"). Một máy chủ, không có khả năng chịu thảm hoạ.
   2. **2010–2015, mã nguồn mở ("De-IOE"):** middleware phân tán **TDDL**, **AliSQL** (nhánh MySQL), server x86 và SSD thay cho IOE. Nhờ đó họ scale out được, tự thêm tính năng vào kernel (vá **hot row cho tồn kho**, throttle SQL, thread pool), và triển khai **active-active xuyên thành phố**.
   3. **2016 trở đi, tự phát triển:** X-DB, nhắm tới một database phân tán toàn cầu kiểu Spanner. Lý do: hiệu năng đọc/ghi lúc 00:00, chi phí SSD khi dữ liệu nóng và lạnh lẫn với nhau, và phần cứng mới (NVM, RDMA, FPGA).
-- **2012, sự cố:** lúc 00:00, tải lên DB tồn kho vượt năng lực và NIC của DB hàng hoá bị đầy băng thông. Đội chỉ biết chịu trận cho qua đỉnh. Hậu quả là **bán vượt tồn kho** hàng loạt, nhiều team mất hai tuần xử lý. Khi đó chưa có stress test toàn hệ thống; dung lượng ước theo kinh nghiệm của trưởng nhóm.
+- **2012, sự cố:** lúc 00:00, tải lên DB tồn kho vượt năng lực và NIC của DB hàng hoá bị đầy bandwidth. Đội chỉ biết chịu trận cho qua đỉnh. Hậu quả là **bán vượt tồn kho** hàng loạt, nhiều team mất hai tuần xử lý. Khi đó chưa có stress test toàn hệ thống; dung lượng ước theo kinh nghiệm của trưởng nhóm.
 - **2013, hai thay đổi:**
-  - **Hot row tồn kho:** nhiều người cùng trừ tồn kho một sản phẩm, tức là cùng update một dòng dưới row lock. Kernel có hai cách giải, **xếp hàng** và **kiểm soát đồng thời**, cùng một ý: biến tranh chấp hỗn loạn thành hàng đợi có thứ tự.
+  - **Hot row tồn kho:** nhiều người cùng trừ tồn kho một sản phẩm, tức là cùng update một dòng dưới row lock. Kernel có hai cách giải, **xếp hàng** và **kiểm soát đồng thời**, cùng một ý: biến tranh chấp hỗn loạn thành queue có thứ tự.
   - **Full-link stress test trên production** bằng **shadow table**: dữ liệu test ghi vào bảng bóng song song trong hệ thống thật. Gần như đêm nào trước Double 11 cũng chạy. Có lúc ghi sai dữ liệu, ảnh hưởng báo cáo hôm sau, và làm hao tuổi thọ máy, SSD.
 - **Từ 2016, chi phí cho đỉnh tải:**
   - dùng ECS trên public cloud cho Double 11;

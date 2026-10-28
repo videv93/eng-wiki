@@ -26,9 +26,9 @@ fulltext: true
 ## Thay đổi chính
 - **Không bật lại được nhà cung cấp cũ**: hạ tầng chạy hai backend đã gỡ, code đã "mục"; nhà cung cấp đó lại hay lỗi và giới hạn throughput thấp. Họ quyết định backend thứ hai phải **do Cloudflare sở hữu và vận hành**.
 - **Chọn DB thay vì object storage**: yêu cầu là hàng trăm tỷ cặp KV, hàng petabyte, hàng triệu GET/giây, hàng chục nghìn PUT/DELETE/giây; **kích thước trung vị 288 byte**. Với object dưới 1 KB, database hiệu quả và rẻ hơn object storage. Dùng một distributed database đã chạy production (cũng là nền của R2 và Durable Objects), có sẵn chuyên môn và tự động hoá.
-- **Shard nhiều cụm**, mỗi cụm nhân 3, nhất quán mạnh trong shard; nhiều cụm thay vì một cụm khổng lồ để thu nhỏ blast radius.
+- **Shard nhiều cụm**, mỗi cụm nhân 3, strong consistency trong shard; nhiều cụm thay vì một cụm khổng lồ để thu nhỏ blast radius.
 - **KV Storage Proxy (KVSP)**: cho SGW (Storage Gateway Worker) một interface HTTP, lo kết nối nhị phân, xác thực, định tuyến shard; trải namespace qua các cụm bằng consistent hashing để tránh hotspot và noisy neighbor. Object lớn (tới 25 MiB) tự chuyển sang R2.
-- **Ghi đua vào hai backend**, trả thành công khi **bên đầu tiên** xác nhận; bên lỗi được đưa vào hàng đợi đối soát nền.
+- **Ghi đua vào hai backend**, trả thành công khi **bên đầu tiên** xác nhận; bên lỗi được đưa vào queue đối soát nền.
 
 ## Cách triển khai
 1. Ghi nền từ SGW sang backend mới để đo hiệu năng và lỗi dưới tải thật mà không chạm đường đọc.

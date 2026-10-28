@@ -26,11 +26,11 @@ fulltext: true
 3. **Gateway:** khách được yêu cầu kết nối lại. Rate limit cho việc tạo session **chưa được chỉnh lại sau migration** (nhiều pod hơn nên giới hạn theo host cho lọt nhiều hơn), làm gateway ở us-east1-b **hết RAM**, cắt nốt kết nối còn lại trong zone, và tạo thêm một đợt kết nối lại sang zone khác.
 4. **Voice syncers** (15 instance điều phối cuộc gọi tới hơn 25.000 SFU):
    - hàng loạt cuộc gọi bị dừng rồi tạo lại, tạo ra một cơn lũ kết nối HTTPS đi ra;
-   - mọi kết nối mới phải qua **hai supervisor process đơn luồng** (pool Holster và thư viện gun); mỗi supervisor dùng *selective receive*, nên với hàng đợi 100K message thì mỗi lần spawn chậm thêm ~1ms, và đến một lúc **không bao giờ đuổi kịp**;
+   - mọi kết nối mới phải qua **hai supervisor process đơn luồng** (pool Holster và thư viện gun); mỗi supervisor dùng *selective receive*, nên với queue 100K message thì mỗi lần spawn chậm thêm ~1ms, và đến một lúc **không bao giờ đuổi kịp**;
    - kết nối etcd dùng cho service discovery cũng đi qua cùng supervisor, nên instance **không gia hạn đăng ký được và rơi khỏi hash ring** (TTL 60 giây).
 5. **Khôi phục khó:**
-   - restart từng instance thì instance khoẻ lại phải gánh phần dư (làm bản phụ cho instance hỏng), nên hàng đợi đầy lại ngay;
-   - restart cả cụm thì **thundering herd khi khởi động lạnh** (tạo lại hàng triệu cuộc gọi);
+   - restart từng instance thì instance khoẻ lại phải gánh phần dư (làm bản phụ cho instance hỏng), nên queue đầy lại ngay;
+   - restart cả cụm thì **thundering herd khi cold start** (tạo lại hàng triệu cuộc gọi);
    - rate limit tạo syncer ở các service gọi tới thì lỗi thời hoặc chưa đặt; ở guilds nó chỉ giới hạn syncer "điều phối" mà không giới hạn syncer con của từng kênh.
    - Cuối cùng: hạ rate limit, restart từng máy (kiểu "đập chuột"), và **gấp đôi cụm** (15 instance mới, dựng tay bằng Terraform + Salt vì phần A/V chưa lên Kubernetes). Khoẻ hoàn toàn lúc 14:26.
 

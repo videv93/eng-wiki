@@ -21,7 +21,7 @@ fulltext: true
 ## Bối cảnh
 - **Định nghĩa isolation của ANSI SQL-92** dựa trên ba hiện tượng P1 (dirty read), P2 (non-repeatable read), P3 (phantom). Từ 1995 (Berenson và cộng sự) đã biết chúng mơ hồ và thiếu: không có P0 (dirty write), P3 không nói tới update/delete, chặn cả ba vẫn không ra serializable. Bảy lần sửa chuẩn sau đó không đổi.
 - Tài liệu MySQL nói InnoDB có đủ bốn mức của SQL:1992, và ở **Repeatable Read (mức mặc định)** "mọi consistent read trong giao dịch đọc snapshot lập bởi lần đọc đầu". Một ghi chú sâu hơn lại nói snapshot áp cho `SELECT`, "không nhất thiết cho câu lệnh DML", và thay đổi của giao dịch khác "trở nên thấy được" khi giao dịch hiện tại update chúng.
-- Jepsen test MySQL 8.0.34 InnoDB một node và cụm có replica chỉ đọc qua binlog, cùng **AWS RDS MySQL** cấu hình production mặc định; workload list-append (Elle kiểm chu trình phụ thuộc), non-repeatable read, monotonic atomic view; lỗi giả lập: pause, crash, partition, mất dữ liệu chưa fsync (LazyFS).
+- Jepsen test MySQL 8.0.34 InnoDB một node và cụm có read replica qua binlog, cùng **AWS RDS MySQL** cấu hình production mặc định; workload list-append (Elle kiểm chu trình phụ thuộc), non-repeatable read, monotonic atomic view; lỗi giả lập: pause, crash, partition, mất dữ liệu chưa fsync (LazyFS).
 
 ## Thay đổi chính (kết quả)
 - **Repeatable Read cho phép G2-item** (write skew) ngay trên một node khoẻ: 214 chu trình trong 40 giây; Kleppmann (Hermitage) đã báo từ 2014.

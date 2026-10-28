@@ -18,10 +18,10 @@ fulltext: true
 
 ## Bối cảnh
 - Trong GitHub Enterprise Server (bản tự host), search không chỉ là ô tìm kiếm: trang Issues, releases, projects, số đếm issue và PR đều dựa vào nó.
-- Bản HA của GHES theo mẫu **leader/follower**: primary nhận mọi ghi, replica chỉ đọc và sẵn sàng thay thế. Mẫu này ăn sâu vào mọi thao tác vận hành.
+- Bản HA của GHES theo mẫu **leader/follower**: primary nhận mọi ghi, read replica và sẵn sàng thay thế. Mẫu này ăn sâu vào mọi thao tác vận hành.
 - Elasticsearch (bản cũ) không có mô hình primary/replica như vậy, nên GitHub dựng **một cụm Elasticsearch trải qua cả node primary và replica**. Lợi: replication đơn giản, mỗi node tự phục vụ search cục bộ.
 - Hại, theo thời gian lớn hơn lợi: Elasticsearch có thể dời **primary shard** sang node replica. Nếu replica đó được tắt để bảo trì thì GHES **kẹt**: replica chờ Elasticsearch khoẻ mới khởi động, Elasticsearch chờ replica quay lại mới khoẻ. Admin làm sai thứ tự bước bảo trì hay nâng cấp là index hỏng hoặc bị khoá.
-- Nhiều bản phát hành liên tiếp họ thêm kiểm tra sức khoẻ, quy trình sửa trạng thái trôi, thậm chí thử tự viết "search mirroring", nhưng tự làm replication cho nhất quán là quá khó.
+- Nhiều bản phát hành liên tiếp họ thêm health check, quy trình sửa trạng thái trôi, thậm chí thử tự viết "search mirroring", nhưng tự làm replication cho nhất quán là quá khó.
 
 ## Thay đổi chính
 - Dùng **Cross Cluster Replication (CCR)** của Elasticsearch: mỗi node GHES chạy **một cụm Elasticsearch một node, độc lập**; CCR chép dữ liệu từ leader sang follower sau khi đã ghi bền vào segment Lucene. Elasticsearch giờ có đúng mẫu leader/follower của GHES, nên dữ liệu quan trọng không còn rơi vào node chỉ đọc.

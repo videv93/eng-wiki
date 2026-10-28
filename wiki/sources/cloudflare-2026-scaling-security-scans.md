@@ -18,7 +18,7 @@ fulltext: true
 
 ## Bối cảnh
 - Security Insights quét định kỳ mọi account, zone, bản ghi DNS để tìm cấu hình sai. Hai vấn đề: quét **1–2 tuần một lần**, và nhiều account free phải tự bật mới được quét.
-- Muốn quét thường hơn và bật cho mọi account thì thông lượng phải tăng khoảng **10 lần**, từ 10 lên 100 lượt quét/giây. Trong khi đó hệ đã đuối: hàng triệu event tồn đọng, API nội bộ hay timeout, tiến trình crash.
+- Muốn quét thường hơn và bật cho mọi account thì throughput phải tăng khoảng **10 lần**, từ 10 lên 100 lượt quét/giây. Trong khi đó hệ đã đuối: hàng triệu event tồn đọng, API nội bộ hay timeout, tiến trình crash.
 - Kiến trúc: scheduler đẩy message vào **Kafka** → fan-out tới các *checker* (microservice Go, mỗi loại kiểm một thứ, mỗi loại một consumer group) → checker gửi kết quả về API nội bộ → ghi vào **Postgres**.
 
 ## Thay đổi chính
@@ -29,7 +29,7 @@ fulltext: true
 5. **Scheduler rải đều:** scheduler cũ chạy lặp "tìm account có `last_scheduled_at + chu kỳ <= now`, quét account và mọi zone của nó". Hàng trăm nghìn lượt quét có lúc dồn trong vài phút vì nhiều account có `last_scheduled_at` gần nhau; đổi chu kỳ từ 15 xuống 7 ngày thì 53% account đến hạn cùng lúc; account nhiều zone sinh thác quét làm bão hoà partition. Topic Kafka giữ theo thời gian, nên dồn quá nhiều thì message bị xoá trước khi xử lý. Ba sửa đổi: lập lịch **zone độc lập** với account; **ngẫu nhiên hoá** `last_scheduled_at` hiện có; **rate limit thích ứng**, tính lại mỗi nửa giờ từ số account/zone theo gói chia cho chu kỳ quét của gói, nhân một hệ số dự phòng, tối thiểu 1 lượt/giây.
 
 ## Kết quả (2026)
-- Thông lượng mỗi checker (trung bình 7 ngày) tăng hơn 10 lần; đỉnh hơn **120 lượt quét/giây**. API hết timeout, Kafka lag lành.
+- Throughput mỗi checker (trung bình 7 ngày) tăng hơn 10 lần; đỉnh hơn **120 lượt quét/giây**. API hết timeout, Kafka lag lành.
 - Bật quét tự động cho mọi account free; chu kỳ: free 7 ngày, Pro/Business 3 ngày, Enterprise hằng ngày; thêm quét theo yêu cầu.
 
 ## Vì sao
@@ -39,7 +39,7 @@ fulltext: true
 - Kafka là log có thứ tự, không phải queue: độ song song bị giới hạn bởi số partition, và một message chậm chặn cả partition. Xử lý song song trong lô và tách làn theo chi phí là hai cách trước khi thêm partition ([[event-driven-va-message-queue]]).
 - Vòng lặp ghi từng dòng là nút thắt quen thuộc; ghi theo lô, và chọn cơ chế theo kích thước lô ([[batching-va-round-trip]]).
 - Active-active cho tầng không trạng thái nhưng database chỉ ở một nơi thì nửa số request trả RTT xuyên đại dương; tầng gần dữ liệu nên đi theo primary ([[do-tin-cay-va-multi-region]]).
-- Lịch "đến hạn thì chạy" tự tạo đỉnh: đồng bộ ngẫu nhiên giữa các bản ghi, đổi chu kỳ, thác con; rải bằng jitter và giới hạn tốc độ tính từ tổng khối việc ([[hot-partition-va-thundering-herd]]). Cùng mẫu với [[gitlab-2019-tyranny-of-the-clock]].
+- Lịch "đến hạn thì chạy" tự tạo đỉnh: đồng bộ ngẫu nhiên giữa các bản ghi, đổi chu kỳ, thác con; rải bằng jitter và rate limiting tính từ tổng khối việc ([[hot-partition-va-thundering-herd]]). Cùng mẫu với [[gitlab-2019-tyranny-of-the-clock]].
 
 ## Liên quan
 - [[gitlab-2019-tyranny-of-the-clock]] · [[cloudflare-2026-500-tbps-16-nam]]

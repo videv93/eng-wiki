@@ -17,7 +17,7 @@ fulltext: true
 **[[spotify]] · 2022 · 3. Quy mô lớn · Độ khó: Dễ** — [bài gốc](https://engineering.atspotify.com/2022/03/why-we-switched-our-data-orchestration-service/)
 
 ## Bối cảnh
-- Spotify chạy **20.000 pipeline batch mỗi ngày**, định nghĩa trong hơn 1.000 repo, của hơn 300 team (2022). Đa số dựa vào **Luigi** (Python) và **Flo** (Java): workflow là các task phụ thuộc đệ quy, đóng gói cả vào một image Docker, Styx lập lịch và chạy trên GKE; đồ thị phụ thuộc chỉ được khám phá lúc chạy.
+- Spotify chạy **20.000 pipeline batch mỗi ngày**, định nghĩa trong hơn 1.000 repo, của hơn 300 team (2022). Đa số dựa vào **Luigi** (Python) và **Flo** (Java): workflow là các task phụ thuộc đệ quy, đóng gói cả vào một image Docker, Styx lập lịch và chạy trên GKE; dependency graph chỉ được khám phá lúc chạy.
 - Vấn đề của mô hình **thư viện**:
   - Bảo trì hai thư viện cùng chức năng.
   - Phải đẩy bản cập nhật tới mọi user, mà user không nâng phiên bản: khó đưa bản sửa và instrumentation mới tới hơn 1.000 repo; phiên bản phân mảnh.

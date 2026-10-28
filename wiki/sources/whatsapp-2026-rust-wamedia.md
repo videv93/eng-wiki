@@ -26,7 +26,7 @@ fulltext: true
 - Hai trở ngại lớn: kích thước binary tăng vì kéo theo thư viện chuẩn Rust, và hỗ trợ hệ build cho rất nhiều nền tảng; họ chấp nhận đầu tư dài hạn vào cả hai.
 - Kết quả: **160.000 dòng C++** (không tính test) thay bằng **90.000 dòng Rust** (tính cả test); bản Rust nhanh hơn và dùng ít bộ nhớ hơn. Rollout cho mọi user trên Android, iOS, Mac, Web, thiết bị đeo. Theo WhatsApp, đây là đợt triển khai thư viện Rust lớn nhất thế giới mà họ biết: mỗi tháng tới hàng tỉ thiết bị của WhatsApp, Messenger, Instagram.
 - **Kaleidoscope:** bộ kiểm mở rộng dần: cấu trúc không chuẩn trong một số loại file (chống parser differential), dấu hiệu rủi ro ở file đúng chuẩn (PDF có file nhúng hay script), file giả loại khác qua đuôi hay MIME, gắn cờ file nguy hiểm đã biết (file thực thi, app).
-- **Chiến lược chung:** đa số lỗ hổng nghiêm trọng họ công bố đến từ lỗi an toàn bộ nhớ trong C/C++. Ba hướng song song: thiết kế sản phẩm giảm bề mặt tấn công; tăng bảo đảm cho mã C/C++ còn lại (CFI, allocator cứng, API buffer an toàn, đào tạo, phân tích tự động, SLA sửa lỗi); **mặc định ngôn ngữ an toàn bộ nhớ cho mã mới**.
+- **Chiến lược chung:** đa số lỗ hổng nghiêm trọng họ công bố đến từ lỗi an toàn bộ nhớ trong C/C++. Ba hướng song song: thiết kế sản phẩm giảm attack surface; tăng bảo đảm cho mã C/C++ còn lại (CFI, allocator cứng, API buffer an toàn, đào tạo, phân tích tự động, SLA sửa lỗi); **mặc định ngôn ngữ an toàn bộ nhớ cho mã mới**.
 
 ## Bài học cho SWE
 - Thành phần tự xử lý dữ liệu không tin cậy (parser media) là nơi đầu tiên đáng đổi sang ngôn ngữ an toàn bộ nhớ.

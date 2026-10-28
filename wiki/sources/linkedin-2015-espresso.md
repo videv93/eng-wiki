@@ -17,7 +17,7 @@ fulltext: true
 **[[linkedin]] · 2015 · 3. Quy mô lớn · Độ khó: Khó** — [bài gốc](https://engineering.linkedin.com/espresso/introducing-espresso-linkedins-hot-new-distributed-document-store)
 
 ## Bối cảnh
-- Trước Espresso, LinkedIn dùng **Oracle** (dữ liệu chính, nhất quán mạnh) và **Voldemort** (key-value). Phần lớn dữ liệu chính không cần đủ tính năng RDBMS nhưng lại cần đọc-sau-ghi và một **change capture stream có thứ tự theo timeline** cho xử lý nearline/offline.
+- Trước Espresso, LinkedIn dùng **Oracle** (dữ liệu chính, strong consistency) và **Voldemort** (key-value). Phần lớn dữ liệu chính không cần đủ tính năng RDBMS nhưng lại cần đọc-sau-ghi và một **change capture stream có thứ tự theo timeline** cho xử lý nearline/offline.
 - Theo LinkedIn, Oracle gây đau ở: schema evolution bằng `ALTER TABLE` cần DBA; cấp thêm shard là việc tay; failover giữa data center (master/slave) cần DBA và có downtime; phần cứng và license đắt.
 - Năm 2011 team Distributed Data Systems chốt yêu cầu: scale ngang bằng thêm node, đọc-sau-ghi + đọc eventual, secondary index luôn khớp dữ liệu, transaction trong một partition, tự chịu lỗi máy, schema evolution không downtime, change stream, bulk ingest từ Hadoop.
 - Năm 2015: khoảng **30 ứng dụng** (Member Profile, InMail, một phần homepage và mobile), hơn chục cụm, **hàng triệu record/giây** lúc đỉnh, hàng trăm TB dữ liệu gốc.

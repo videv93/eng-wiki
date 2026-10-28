@@ -23,7 +23,7 @@ fulltext: true
 - **Canonical log line:** ngoài log thường, mỗi request (hoặc đơn vị việc) phát thêm **một dòng dài ở cuối** gom mọi thông tin chính: verb, path, status; user và cách xác thực, ID API key; rate limiter cho qua hay không, quota còn lại; tổng thời gian, thời gian trong DB, số query DB, số object VM cấp phát. Một dòng mỗi request mỗi service.
 - Dùng gần như ở mọi service: API chính, mỗi webhook gửi đi, mỗi lần token hoá thẻ trong PCI vault, mỗi lần tải trang Dashboard.
 - **Cài đặt:** middleware có bước sau request; các module trong vòng đời request ghi thông tin vào môi trường request, middleware gom lại khi xong. Ghi trong khối `ensure` để vẫn phát khi có exception; việc dựng dòng log tự bọc `rescue` để lỗi của nó không làm hỏng request, và báo ngay cho người phụ trách.
-- **Hợp đồng ổn định:** tên trường đã thành phản xạ của kỹ sư, nên được chốt bằng **Protocol Buffers**. API gửi bất đồng bộ bản protobuf vào Kafka; consumer gom lô ghi S3; định kỳ nạp vào Presto và Redshift để phân tích nhiều tháng bằng SQL (ví dụ: tỉ lệ phiên bản Go của client).
+- **Hợp đồng ổn định:** tên trường đã thành phản xạ của kỹ sư, nên được chốt bằng **Protocol Buffers**. API gửi bất đồng bộ bản protobuf vào Kafka; consumer gom batch ghi S3; định kỳ nạp vào Presto và Redshift để phân tích nhiều tháng bằng SQL (ví dụ: tỉ lệ phiên bản Go của client).
 - Cùng dữ liệu đó còn nuôi **Developer Dashboard** cho khách (MapReduce trên S3), nhờ schema ổn định.
 
 ## Vì sao

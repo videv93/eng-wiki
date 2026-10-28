@@ -29,7 +29,7 @@ fulltext: true
   - *API riêng:* chuyển message realtime thành lời gọi HTTP tới service nội bộ theo luật nghiệp vụ, deploy độc lập và thường xuyên. Theo bài: "thành phần đơn giản, logic phức tạp".
 - **Bước 4:** chưa có test tự động cho WebSocket nên test tay mọi tính năng; có proof of concept cuối 1/2020.
 - **Bước 5: chuyển dần bằng service bootstrap.** Mọi client gọi "Godserver" lúc khởi động để lấy cấu hình và quyền; nó tăng dần phần traffic sang Bifrost, không cần cập nhật client. Các team chuyển service của mình trong vài tuần.
-- **Bước 6: scale ra, không scale lên:** nhiều máy nhỏ thay vì máy to (client không cần nhiều băng thông, mỗi máy ít kết nối thì vùng ảnh hưởng nhỏ); autoscale theo **load factor** tự định nghĩa kết hợp CPU và bộ nhớ, phi tuyến.
+- **Bước 6: scale ra, không scale lên:** nhiều máy nhỏ thay vì máy to (client không cần nhiều bandwidth, mỗi máy ít kết nối thì vùng ảnh hưởng nhỏ); autoscale theo **load factor** tự định nghĩa kết hợp CPU và bộ nhớ, phi tuyến.
 - Còn lại: Redis broker vẫn là điểm hỏng chung; gateway chịu được khoảng 10 lần mức đồng thời hiện tại; tiếp tục tách Sync.
 
 ## Vì sao
@@ -39,7 +39,7 @@ fulltext: true
 ## Bài học cho SWE
 - Tầng giữ kết nối realtime nên mỏng, ổn định, ít deploy; logic để ở tầng sau có thể deploy tự do.
 - Một service bootstrap mà mọi client gọi lúc khởi động là công cụ rollout dần không cần phát hành client mới.
-- Kết nối bền nhiều mà băng thông thấp: scale bằng nhiều máy nhỏ và metric autoscale riêng.
+- Kết nối bền nhiều mà bandwidth thấp: scale bằng nhiều máy nhỏ và metric autoscale riêng.
 
 ## Liên quan
 - [[migration-khong-downtime]]

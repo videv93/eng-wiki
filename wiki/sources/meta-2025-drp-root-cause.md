@@ -24,7 +24,7 @@ fulltext: true
 ## Thay đổi chính
 - **DrP**: nền tảng để **viết playbook điều tra thành code** (gọi là *analyzer*) bằng một SDK có sẵn thư viện truy cập dữ liệu và thuật toán cô lập vấn đề: phát hiện bất thường, cô lập sự kiện, tương quan time-series, phân tích theo chiều (dimension analysis).
 - Quy trình viết: liệt kê bước điều tra → sinh khung analyzer → code cây quyết định → **nối analyzer** để phân tích service phụ thuộc → xuất kết quả dạng chữ và dạng máy đọc. Analyzer qua code review, có **backtest tự động** gắn vào review.
-- Chạy: tích hợp với alert và công cụ quản lý sự cố, **tự chạy khi alert bắn** nên người trực có kết quả ngay; backend có hàng đợi, worker pool, môi trường chạy chung hoặc cô lập.
+- Chạy: tích hợp với alert và công cụ quản lý sự cố, **tự chạy khi alert bắn** nên người trực có kết quả ngay; backend có queue, worker pool, runtime chung hoặc cô lập.
 - Hậu xử lý: gắn kết quả vào alert, tự tạo task hoặc pull request khắc phục; *DrP Insights* định kỳ xếp hạng nguyên nhân alert hay gặp nhất để chọn việc cải thiện reliability.
 - Quy mô theo Meta (2025): hơn **300 team**, khoảng **2.000 analyzer**, **50.000 lần phân tích/ngày**, chạy production hơn năm năm; MTTR giảm **20–80%**.
 

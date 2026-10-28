@@ -28,7 +28,7 @@ fulltext: true
 - Ngoài giờ trực: sửa dashboard, alert, automation; tư vấn độ tin cậy (kiến trúc, observability, sức khoẻ on-call); cùng các team tìm và sửa rủi ro hệ thống mà sự cố lộ ra; xây công cụ sự cố.
 
 ## Vì sao
-- Theo Netflix: tập trung riêng vào độ tin cậy cho CORE băng thông để vừa chủ động tìm rủi ro vừa phản ứng; **góc nhìn toàn hệ** giúp thấy rủi ro hệ thống đang hình thành; là team trung tâm nên chia sẻ bài học và tư vấn cho cả tổ chức dễ hơn.
+- Theo Netflix: tập trung riêng vào độ tin cậy cho CORE bandwidth để vừa chủ động tìm rủi ro vừa phản ứng; **góc nhìn toàn hệ** giúp thấy rủi ro hệ thống đang hình thành; là team trung tâm nên chia sẻ bài học và tư vấn cho cả tổ chức dễ hơn.
 
 ## Bài học cho SWE
 - "Team tự trực" và "một nhóm trung tâm" không loại trừ nhau: team sở hữu bắt lỗi của service, nhóm trung tâm canh **tín hiệu kinh doanh** và chỉ huy sự cố liên team ([[xu-ly-su-co-va-on-call]]).

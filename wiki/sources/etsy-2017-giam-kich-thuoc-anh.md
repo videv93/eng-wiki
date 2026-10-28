@@ -8,7 +8,7 @@ difficulty: "Trung bình"
 assessed_by: wiki
 roadmap: "3. Vận hành & độ tin cậy"
 url: "https://codeascraft.com/2017/05/30/reducing-image-file-size-at-etsy/"
-tags: "ảnh JPEG, chất lượng nén, SSIM, dssim, tìm nhị phân, CDN, chi phí băng thông, page weight, xử lý lúc upload"
+tags: "ảnh JPEG, chất lượng nén, SSIM, dssim, tìm nhị phân, CDN, chi phí bandwidth, page weight, xử lý lúc upload"
 concepts: ["chi-phi-ha-tang", "kien-truc-frontend"]
 fulltext: true
 ---
@@ -33,7 +33,7 @@ fulltext: true
 
 ## Bài học cho SWE
 - Một hằng số "đủ tốt cho mọi trường hợp" (chất lượng 85) thường là chỗ còn tiền nằm lại; đo theo từng đối tượng bằng thước gần với người dùng.
-- Chuyển chi phí sang lúc ghi (một lần) để tiết kiệm lúc đọc (rất nhiều lần), miễn độ trễ ghi còn trong ngưỡng chấp nhận.
+- Chuyển chi phí sang lúc ghi (một lần) để tiết kiệm lúc đọc (rất nhiều lần), miễn latency ghi còn trong ngưỡng chấp nhận.
 - Theo Etsy, đổi tham số nén cần thử trên đủ loại ảnh và biết cách lùi, kể cả khi phải backfill lại ảnh đã xử lý.
 
 ## Liên quan

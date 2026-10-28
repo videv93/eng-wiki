@@ -28,7 +28,7 @@ fulltext: true
 
 ## Thay đổi chính (sau postmortem)
 - **Argo Rollouts** (theo dõi lỗi lúc deploy và tự rollback): Cloudflare đang chuyển dần các service sang; Tenant Service chưa được chuyển. Nếu đã có thì đợt sập thứ hai đã tự rollback. Việc này được nâng ưu tiên.
-- **Thundering herd khi khởi động lại:** restart Tenant Service khiến mọi dashboard cùng xác thực lại một lúc, bị bug khuếch đại. Họ hotfix bug và thêm **độ trễ ngẫu nhiên (jitter)** cho retry phía dashboard.
+- **Thundering herd khi khởi động lại:** restart Tenant Service khiến mọi dashboard cùng xác thực lại một lúc, bị bug khuếch đại. Họ hotfix bug và thêm **latency ngẫu nhiên (jitter)** cho retry phía dashboard.
 - Cấp thêm nhiều tài nguyên cho Tenant Service; cảnh báo trước khi chạm trần.
 - **Phân biệt request retry với request mới:** lúc sự cố không biết traffic tăng là do retry hay do request mới, trong khi biết được thì sẽ đoán ra ngay là vòng lặp ở dashboard. Dashboard sẽ gửi kèm thông tin này.
 
@@ -37,7 +37,7 @@ fulltext: true
 
 ## Bài học cho SWE
 - **Bug ở client có thể DDoS chính backend của mình.** Retry không có jitter và vòng lặp render là thứ khuếch đại.
-- **Một service nằm trên đường phân quyền** là phụ thuộc cứng của mọi API, nên cần cấp dư và giới hạn tốc độ.
+- **Một service nằm trên đường phân quyền** là phụ thuộc cứng của mọi API, nên cần cấp dư và rate limiting.
 - **Vá trong lúc sự cố có thể làm tệ hơn**; revert thường an toàn hơn. Rollback tự động (Argo Rollouts) giảm được rủi ro này. Cùng công cụ với Monzo ([[monzo-2022-argo-rollouts]]).
 - Giống Discord 2026 ([[discord-2026-voice-outage]]): khôi phục (restart) tạo ra thundering herd mới.
 - Tách control plane khỏi data plane giới hạn được thiệt hại.

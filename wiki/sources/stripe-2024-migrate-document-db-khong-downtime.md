@@ -25,7 +25,7 @@ fulltext: true
 - Yêu cầu: dữ liệu đầy đủ và nhất quán giữa nguồn và đích; **bước then chốt ngắn hơn một lần failover primary có kế hoạch** (vài giây, nằm trong ngân sách retry của ứng dụng); không giới hạn số migration đồng thời; không làm chậm shard nguồn.
 - **Các bước (Coordinator điều phối):**
   1. Đăng ký ý định migrate chunk trong metadata service, dựng index trên shard đích.
-  2. **Bulk import** từ snapshot tại thời điểm T. Gom lô và chỉnh tham số engine không giúp; **sắp dữ liệu theo thuộc tính index phổ biến nhất rồi chèn theo thứ tự** (tận dụng B-tree) tăng throughput ghi **10 lần**.
+  2. **Bulk import** từ snapshot tại thời điểm T. Gom batch và chỉnh tham số engine không giúp; **sắp dữ liệu theo thuộc tính index phổ biến nhất rồi chèn theo thứ tự** (tận dụng B-tree) tăng throughput ghi **10 lần**.
   3. **Replication bất đồng bộ** từ T đọc oplog qua Kafka/S3 (không tốn throughput đọc của shard nguồn, không bị giới hạn kích thước oplog); dừng/tiếp tục từ checkpoint; **hai chiều** (đánh dấu ghi để không lặp vòng) để có thể đưa traffic về nguồn.
   4. Kiểm đầy đủ và đúng bằng so snapshot tại một thời điểm (không đè shard).
   5. **Chuyển traffic bằng versioned gating:** proxy gắn version token vào request; bản vá MongoDB cho shard từ chối request có token cũ. Tăng token trên shard nguồn (mọi đọc/ghi chunk bị từ chối), chờ replication đuổi kịp, cập nhật route và token trong metadata service; proxy lấy route mới. Dưới **2 giây**, request lỗi trong lúc đó thành công khi retry.
@@ -37,7 +37,7 @@ fulltext: true
 
 ## Bài học cho SWE
 - Đặt ngưỡng downtime của cutover bằng thứ ứng dụng đã chịu được (failover, retry) thay vì "zero".
-- Thứ tự chèn theo cấu trúc lưu trữ có thể quan trọng hơn gom lô.
+- Thứ tự chèn theo cấu trúc lưu trữ có thể quan trọng hơn gom batch.
 - Replication hai chiều trong lúc migrate giữ đường lùi; cổng version ở chính shard ngăn ghi lạc khi định tuyến đổi.
 
 ## Liên quan

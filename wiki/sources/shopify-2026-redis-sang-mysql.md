@@ -33,7 +33,7 @@ fulltext: true
   - **thứ tự khoá thống nhất** giữa reserve và claim để hết deadlock vòng;
   - gom truy vấn của giỏ nhiều món bằng `UNION ALL`.
 - **Nút thắt thật là connection, không phải CPU.** Latency ổn, CPU chưa đầy, vậy mà vẫn chạm trần. Họ gắn tag vào mọi câu SQL (`/* conn_tag:checkout_completion */`), ProxySQL đo **thời gian giữ connection theo từng quy trình nghiệp vụ**. Kết quả: các phần khác của luồng checkout giữ connection quá lâu; reservation chỉ là "giọt nước tràn ly". Dọn luồng checkout bỏ được **50% lượt đọc và 33% transaction** trên primary. Tăng InnoDB thread concurrency (cấu hình từ nhiều năm trước, chưa xem lại).
-- **Cutover:** "shadow mode" ghi kép Redis + MySQL, Redis vẫn là nguồn sự thật. So sánh rồi mới chuyển nguồn sự thật sang MySQL; còn kill switch để quay về Redis. Rollout **từng pod**, từ pod ít traffic tới khách lớn nhất ([[shopify-2018-pods]]).
+- **Cutover:** "shadow mode" dual write Redis + MySQL, Redis vẫn là nguồn sự thật. So sánh rồi mới chuyển nguồn sự thật sang MySQL; còn kill switch để quay về Redis. Rollout **từng pod**, từ pod ít traffic tới khách lớn nhất ([[shopify-2018-pods]]).
 
 ## Kết quả
 Đạt mục tiêu throughput ở đỉnh 2025. Trong flash sale, CPU writer dưới 50%, reader dưới 16%.

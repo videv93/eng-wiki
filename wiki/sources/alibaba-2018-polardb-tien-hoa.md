@@ -23,7 +23,7 @@ fulltext: true
 - Các dạng RDS MySQL trước PolarDB (2018):
   - **Bản cơ bản:** tách compute khỏi storage bằng cloud disk nhiều bản sao; dễ migrate, mở rộng đĩa, scale compute, nhưng không có HA.
   - **Bản HA:** active–standby đồng bộ bằng **binlog**, nhiều read-only node; shared-nothing (compute và dữ liệu cùng node); SLA 99,95%.
-  - **Bản tài chính:** Raft cho nhất quán mạnh, phục hồi nhanh.
+  - **Bản tài chính:** Raft cho strong consistency, phục hồi nhanh.
 
 ## Thay đổi chính
 - **PolarDB** đi cùng hướng với Amazon Aurora (2014) nhưng đường khác: **tách compute và storage**, một node ghi + nhiều node chỉ đọc, chung **một bản dữ liệu** trên storage dùng chung.
@@ -32,7 +32,7 @@ fulltext: true
 - **Hạ tầng bên dưới:** mạng tốc độ cao với **RDMA** (zero-copy); chunk server nhiều bản sao, nhất quán bằng **Parallel-Raft** (cho phép commit log không liên tục để tăng song song); file system user-space (không theo đủ POSIX để đơn giản hơn); snapshot copy-on-write + redo log cho restore theo thời điểm; node DB chạy trong Docker.
 
 ## Vì sao
-- Theo Alibaba, đẩy replication xuống tầng thấp (page, redo log) tách được logic và trạng thái ở tầng trên, giảm độ phức tạp; shared storage bỏ việc nhân bản dữ liệu cho mỗi replica.
+- Theo Alibaba, đẩy replication xuống tầng thấp (page, redo log) tách được logic và trạng thái ở tầng trên, giảm độ phức tạp; shared storage bỏ việc data replication cho mỗi replica.
 
 ## Bài học cho SWE
 - Đọc nhiều thì thêm replica; nhưng replica logic (binlog) phải copy cả dữ liệu và trễ. Shared storage biến "thêm replica" thành việc nhẹ ([[scale-doc-truoc]]).

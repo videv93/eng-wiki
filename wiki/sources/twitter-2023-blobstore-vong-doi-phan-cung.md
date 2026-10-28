@@ -27,14 +27,14 @@ read_via: browser
 - **Provisioner** chạy trên mỗi máy **mỗi 24 giờ vào giờ ngẫu nhiên**: kiểm tra máy dựng đúng chưa, format đĩa dữ liệu, chạy Puppet; xong thì chuyển sang managed và đưa vào data center.
 - **Airflow** quét máy chạy firmware/kernel cũ: tắt alert của máy, chuyển sang maintenance, nâng cấp, chuyển về managed, bật lại alert; lỗi thì báo Slack. Nâng cấp hỏng vẫn luôn **trả lease** để không sinh alert sai; phần lỗi để automation khác hoặc người xử lý.
 - **Metric cho mọi công cụ:** đặt thành quy ước của team rằng công cụ mới nào cũng phát metric (số máy đang provision, ở allocated, gửi đi/đang ở repair, vào managed, danh sách máy bị reboot). Thư viện metric không thu được từ cron chạy dưới hai phút, nên họ dùng một tiến trình Python ngắn đẩy qua Scribe daemon tại chỗ.
-- **Tự động gửi máy hỏng đi sửa:** lấy danh sách máy có node hỏng từ mapping service; bỏ máy đang maintenance (có thể đang tắt có lý do) hoặc đã có ticket; chạy `uptime`, timeout hoặc lỗi là máy có vấn đề. Lịch sử trạng thái lưu trong **ZooKeeper**; quá ngưỡng (ví dụ hơn 6 lần/tháng, hơn 3 lần/tuần, hơn 2 lần/ngày) thì rút khỏi cụm, tắt alert, chuyển repair, mở ticket Site Ops, xoá lịch sử; chưa quá thì **reboot** và cắt lịch sử còn một tháng. Tool cũng đếm đĩa chết toàn fleet và **giới hạn tốc độ gửi máy sang Site Ops** theo ưu tiên (số đĩa hỏng): máy chưa tới lượt thì để "chết tại chỗ" tới lần chạy sau; tới lượt thì fail toàn bộ đĩa, rút dữ liệu, gửi đi sửa.
+- **Tự động gửi máy hỏng đi sửa:** lấy danh sách máy có node hỏng từ mapping service; bỏ máy đang maintenance (có thể đang tắt có lý do) hoặc đã có ticket; chạy `uptime`, timeout hoặc lỗi là máy có vấn đề. Lịch sử trạng thái lưu trong **ZooKeeper**; quá ngưỡng (ví dụ hơn 6 lần/tháng, hơn 3 lần/tuần, hơn 2 lần/ngày) thì rút khỏi cụm, tắt alert, chuyển repair, mở ticket Site Ops, xoá lịch sử; chưa quá thì **reboot** và cắt lịch sử còn một tháng. Tool cũng đếm đĩa chết toàn fleet và **rate limiting gửi máy sang Site Ops** theo ưu tiên (số đĩa hỏng): máy chưa tới lượt thì để "chết tại chỗ" tới lần chạy sau; tới lượt thì fail toàn bộ đĩa, rút dữ liệu, gửi đi sửa.
 
 ## Vì sao
 - Không có hot swap đĩa, nên sửa phần cứng đồng nghĩa rút cả máy; làm bằng tay thì vừa tốn công vừa không nhìn thấy được tình trạng. Mô hình trạng thái rõ ràng + automation chuyển trạng thái + metric ở mỗi bước biến đội ngũ phần cứng, SRE và capacity cùng nhìn một bức tranh ([[tu-dong-hoa-van-hanh]], [[observability-va-monitoring]]).
 
 ## Bài học cho SWE
 - Đặt tên trạng thái vòng đời của máy và cho mỗi chuyển trạng thái một chủ (automation hay đội nào).
-- Automation sửa chữa cần giới hạn tốc độ theo năng lực của bên nhận (Site Ops), không chỉ theo số máy hỏng.
+- Automation sửa chữa cần rate limiting theo năng lực của bên nhận (Site Ops), không chỉ theo số máy hỏng.
 - Chạy tác vụ định kỳ trên mỗi máy vào giờ ngẫu nhiên để không dồn tải.
 - Thao tác tự động thất bại vẫn phải trả lại khoá/lease để không sinh alert giả.
 

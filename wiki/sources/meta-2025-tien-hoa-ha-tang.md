@@ -29,12 +29,12 @@ Facebook khởi đầu trên LAMP (Linux, Apache, MySQL, PHP). Đến 2025 phụ
   - Khi ra châu Âu, scale phần mềm "không còn đủ": từ co-lo ở Bay Area sang Ashburn, rồi tự xây DC ở Prineville và Forest City.
 - **Nhiều DC kéo theo hai bài toán:**
   - đưa user tới DC: xây **edge**, đặt máy cạnh từng ISP, peering; đến nay có hàng trăm POP;
-  - nhân bản **toàn bộ stack** ở mỗi DC để trải nghiệm như nhau: cần backbone băng thông cao, đa đường.
+  - nhân bản **toàn bộ stack** ở mỗi DC để trải nghiệm như nhau: cần backbone bandwidth cao, đa đường.
 
   Sau đó từ một toà nhà DC lên **region** gồm nhiều toà.
 - **2010–2020: các ca góc của hệ phân tán.**
   - **Cache consistency:** mỗi region phục vụ một phần user, nên user ở region khác thấy dữ liệu trễ (nhận thông báo được tag ảnh mà không thấy ảnh, tin nhắn sai thứ tự). Họ xây hệ phân phối cache invalidation, rồi một consistency API.
-  - **Quản lý fleet:** Twine (cluster manager hàng triệu máy), Tectonic (file system), ZippyDB (KV nhất quán mạnh), **Shard Manager** (hàng chục triệu shard), Delos (control plane), Service Router (service mesh).
+  - **Quản lý fleet:** Twine (cluster manager hàng triệu máy), Tectonic (file system), ZippyDB (KV strong consistency), **Shard Manager** (hàng chục triệu shard), Delos (control plane), Service Router (service mesh).
   - **Che lỗi phần cứng:** Kraken (load test bằng traffic thật), Taiji (cân tải user ở edge), Maelstrom (rút traffic an toàn khi cả DC gặp thảm hoạ).
 - **2020 trở đi: AI.**
   - Gợi ý video ngắn đòi xếp hạng *toàn bộ* nội dung cho từng người, nên cần GPU.

@@ -21,7 +21,7 @@ fulltext: true
 
 ## Thay đổi chính (những gì đã làm đúng)
 - **Service stateless:** instance nào cũng phục vụ được mọi request; hỏng một máy thì route sang máy khác và tự dựng máy mới.
-- **Dữ liệu có nhiều bản nóng ở nhiều zone:** khi lỗi thì retry ở zone khác hoặc chuyển sang bản dự phòng nóng.
+- **Dữ liệu có nhiều bản nóng ở nhiều zone:** khi lỗi thì retry ở zone khác hoặc chuyển sang bản hot standby.
 - **Graceful degradation**, ba nguyên tắc:
   - *fail fast*: timeout gắt để thành phần lỗi không kéo cả hệ thống;
   - *fallback*: không cá nhân hoá được thì trả kết quả cache (cũ) hoặc kết quả không cá nhân hoá;
@@ -45,7 +45,7 @@ Kết quả: dịch vụ chạy không cần can thiệp, chỉ có tỷ lệ l�
 - Thiết kế cho lỗi từ đầu (stateless, nhiều zone, fallback) thì một sự cố lớn chỉ thành sự cố nhỏ.
 - **Quy trình bằng tay không scale được**: thứ chịu tải tốt khi có 1 region sẽ không đủ khi có hàng chục AZ.
 - Diễn tập chỉ chứng minh được thứ nó mô phỏng: Chaos Monkey không giúp gì khi mất cả zone.
-- Lớp cân bằng tải có thể là điểm yếu ẩn khi tải giữa các zone không đều.
+- Lớp load balancing có thể là điểm yếu ẩn khi tải giữa các zone không đều.
 
 ## Liên quan
 - [[do-tin-cay-va-multi-region]]

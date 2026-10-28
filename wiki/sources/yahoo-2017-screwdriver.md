@@ -33,7 +33,7 @@ fulltext: true
 
 ## Bài học cho SWE
 - Lưu đủ metadata của mỗi lần deploy (SHA + dữ liệu deploy) để rollback chỉ là "chạy lại phiên bản cũ".
-- Môi trường tạm theo PR giúp giữ trunk ship được mà không cần nhánh dài.
+- Ephemeral environment theo PR giúp giữ trunk ship được mà không cần nhánh dài.
 - Khi một cụm CI không đủ, lớp điều phối riêng phía trên cho phép thay engine bên dưới mà không đổi giao diện của developer.
 
 ## Liên quan

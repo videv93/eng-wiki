@@ -8,7 +8,7 @@ difficulty: "Nâng cao"
 assessed_by: wiki
 roadmap: "3. Hệ phân tán & độ tin cậy"
 url: "https://dropbox.tech/infrastructure/meet-bandaid-the-dropbox-service-proxy"
-tags: "Bandaid, reverse proxy, service proxy, Go, hàng đợi LIFO, kernel accept queue, worker pool, weighted traffic, canary, priority dequeue, round robin, least connections N random choices, pinning peer, retry exclusion"
+tags: "Bandaid, reverse proxy, service proxy, Go, queue LIFO, kernel accept queue, worker pool, weighted traffic, canary, priority dequeue, round robin, least connections N random choices, pinning peer, retry exclusion"
 concepts: ["load-shedding-va-backpressure", "nen-tang-noi-bo-cho-service", "deploy-va-release-an-toan"]
 fulltext: true
 ---
@@ -21,20 +21,20 @@ fulltext: true
 - Lý do tự xây theo Dropbox: tích hợp hạ tầng nội bộ, dùng lại thư viện, tự đổi khi cần.
 
 ## Thay đổi chính
-- **Hàng đợi trong user-space, luôn xử lý LIFO.** Khi không quá tải hàng đợi gần rỗng nên LIFO hay FIFO như nhau; khi quá tải, xử lý request mới nhất trước vì request cũ sắp timeout. Request nằm hàng đợi quá timeout thì bị fail luôn.
+- **Queue trong user-space, luôn xử lý LIFO.** Khi không quá tải queue gần rỗng nên LIFO hay FIFO như nhau; khi quá tải, xử lý request mới nhất trước vì request cũ sắp timeout. Request nằm queue quá timeout thì bị fail luôn.
 - **Giữ kernel accept queue rỗng**: Bandaid luôn accept TCP rồi tự xếp hàng. Lý do: client timeout và đóng kết nối bằng FIN khi request còn trong accept queue của kernel; server không biết, vẫn xử lý rồi mới gặp RST khi ghi. Retry dồn thêm kết nối đã chết vào queue.
-- Không khuyến nghị drop khi hàng đợi đầy vì khó phân biệt quá tải với traffic bùng nổ.
+- Không khuyến nghị drop khi queue đầy vì khó phân biệt quá tải với traffic bùng nổ.
 - **Worker pool cố định** để khống chế concurrency tới upstream; số worker quá lớn so với số host khoẻ làm mất tác dụng graceful degradation.
-- Nhiều hàng đợi cho một upstream, mỗi hàng có weight, kích thước, rate limit, priority: dùng cho **canary theo tỉ lệ** (90/10, đổi trong vài giây nhờ hot reload) và **cô lập route quan trọng với route phụ** trên cùng host. Dequeue theo priority có tham số chống starvation.
+- Nhiều queue cho một upstream, mỗi hàng có weight, kích thước, rate limit, priority: dùng cho **canary theo tỉ lệ** (90/10, đổi trong vài giây nhờ hot reload) và **cô lập route quan trọng với route phụ** trên cùng host. Dequeue theo priority có tham số chống starvation.
 - Load balancing: round robin, least connections của N lựa chọn ngẫu nhiên, absolute least connections, pinning peer (mỗi worker gắn một host). Công thức của bài: host chậm 50 lần, chỉ chiếm 5% số host, có thể giữ khoảng 70% capacity khi dùng round robin.
 - Test tổng hợp (100.000 request, 100 worker, 10 backend) trước khi đưa lên production; **loại host đã thử khi retry** giảm tỉ lệ lỗi với 20% host hỏng (trừ pinning peer).
 
 ## Vì sao
-- Theo Dropbox, quản lý kết nối trong hàng đợi của mình cho nhiều quyền kiểm soát hơn để giải phóng tài nguyên backend sớm khi client đã bỏ đi.
+- Theo Dropbox, quản lý kết nối trong queue của mình cho nhiều quyền kiểm soát hơn để giải phóng tài nguyên backend sớm khi client đã bỏ đi.
 
 ## Bài học cho SWE
-- Dưới quá tải, FIFO phục vụ request mà client đã bỏ; LIFO + timeout trong hàng đợi giữ được phần việc còn có ích.
-- Hàng đợi ẩn trong kernel (accept backlog) cũng là hàng đợi cần quản lý.
+- Dưới quá tải, FIFO phục vụ request mà client đã bỏ; LIFO + timeout trong queue giữ được phần việc còn có ích.
+- Queue ẩn trong kernel (accept backlog) cũng là queue cần quản lý.
 - Round robin rất nhạy với vài host chậm; thuật toán dựa trên số kết nối đang mở tự giảm tải cho host chậm.
 
 ## Liên quan

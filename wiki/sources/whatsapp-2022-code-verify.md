@@ -31,7 +31,7 @@ fulltext: true
 - Theo WhatsApp: để web có mức bảo đảm gần với app mobile, và để người có nguy cơ cao yên tâm. Mã nguồn mở để chính extension cũng được cộng đồng kiểm.
 
 ## Bài học cho SWE
-- Với web app, "mã nào đang chạy" là một phần của mô hình đe doạ; mỗi lần deploy cần tạo ra một bằng chứng kiểm được (hash) do bên thứ ba lưu.
+- Với web app, "mã nào đang chạy" là một phần của threat model; mỗi lần deploy cần tạo ra một bằng chứng kiểm được (hash) do bên thứ ba lưu.
 - Muốn chống chính mình (nhà vận hành), nguồn sự thật phải nằm ngoài hạ tầng của mình.
 
 ## Liên quan

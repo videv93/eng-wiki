@@ -25,11 +25,11 @@ fulltext: true
 ## Tiến hoá
 - **Bắt đầu từ ejabberd** (server Jabber mã nguồn mở bằng Erlang): chọn vì mở, dễ bắt đầu, và Erlang hợp với hệ liên lạc lớn. Những năm sau viết lại phần lớn: đổi XMPP sang **giao thức tự phát triển**, tái cấu trúc code, thiết kế lại thành phần lõi, sửa nhiều chỗ trong VM.
 - **Không lưu tin nhắn trên server lâu dài:** tin xếp hàng trên server tới khi client kết nối lại và xác nhận đã nhận; lịch sử chat chỉ nằm trên điện thoại. Media tải lên một HTTP server riêng, tin nhắn chỉ mang link và thumbnail. Danh tính gắn với số điện thoại, theo HighScalability đó là một giới hạn chấp nhận để hệ đơn giản.
-- **Từ 200K tới 2,8 triệu kết nối mỗi máy (2011–2012):** tắc nghẽn đầu tiên ở 425K kết nối: CPU chỉ 35–45% nhưng scheduler bận 95% vì **tranh chấp khoá** trong VM. Sửa vòng một lên hơn 1 triệu, một tháng sau lên 2 triệu, đỉnh **2,8 triệu** (571K gói/giây); thử 3 triệu thì thất bại vì hàng đợi message dồn lại.
+- **Từ 200K tới 2,8 triệu kết nối mỗi máy (2011–2012):** tắc nghẽn đầu tiên ở 425K kết nối: CPU chỉ 35–45% nhưng scheduler bận 95% vì **tranh chấp khoá** trong VM. Sửa vòng một lên hơn 1 triệu, một tháng sau lên 2 triệu, đỉnh **2,8 triệu** (571K gói/giây); thử 3 triệu thì thất bại vì queue message dồn lại.
   - Phần lớn chỗ nghẽn là khoá dùng chung trong VM: khoá time-of-day mà mọi scheduler cùng chạm, bộ cấp phát mseg đơn điểm (tách theo scheduler), bảng check-IO tăng kích thước cộng dồn gây thrash (đổi sang tăng nhân đôi), timer; cộng các chỉnh ở FreeBSD (backport bộ đếm thời gian rẻ và driver card mạng, tăng bảng băm PCB).
-  - Giảm từ hai process Erlang mỗi kết nối xuống một; **tạm dừng GC khi hàng đợi message quá dài** vì GC lúc đó làm hệ mất ổn định; chạy BEAM ở mức ưu tiên real-time để cron không chen vào.
-- **Đo lường:** tự viết `wsar` thu số liệu OS, phần cứng, BEAM (từ mỗi phút xuống **mỗi giây** vì sự kiện trong một phút bị che mất), `pmcstat` cho thấy chỉ 16% thời gian là chạy code Erlang; vá BEAM để có thống kê hàng đợi message theo process ở ba thang suy giảm (1, 10, 100 giây). **Độ dài hàng đợi message** là chỉ số sức khoẻ chính, có alert theo ngưỡng.
-- **Kiểm thử tải:** tải tổng hợp gần như vô dụng ở quy mô này (cần 30 máy để mở đủ cổng cho 1 triệu kết nối, và không tái tạo được hành vi thật theo nước, theo thiết bị, theo sự kiện). Họ **rẽ traffic production** sang hệ riêng cho phần không có tác dụng phụ, rồi dùng chính tải production (đưa một máy vào DNS vài lần để nhận gấp đôi, gấp ba traffic); hot code loading cho phép đổi code dưới tải thật và xem ngay kết quả.
+  - Giảm từ hai process Erlang mỗi kết nối xuống một; **tạm dừng GC khi queue message quá dài** vì GC lúc đó làm hệ mất ổn định; chạy BEAM ở mức ưu tiên real-time để cron không chen vào.
+- **Đo lường:** tự viết `wsar` thu số liệu OS, phần cứng, BEAM (từ mỗi phút xuống **mỗi giây** vì sự kiện trong một phút bị che mất), `pmcstat` cho thấy chỉ 16% thời gian là chạy code Erlang; vá BEAM để có thống kê queue message theo process ở ba thang suy giảm (1, 10, 100 giây). **Độ dài queue message** là chỉ số sức khoẻ chính, có alert theo ngưỡng.
+- **Load testing:** tải tổng hợp gần như vô dụng ở quy mô này (cần 30 máy để mở đủ cổng cho 1 triệu kết nối, và không tái tạo được hành vi thật theo nước, theo thiết bị, theo sự kiện). Họ **rẽ traffic production** sang hệ riêng cho phần không có tác dụng phụ, rồi dùng chính tải production (đưa một máy vào DNS vài lần để nhận gấp đôi, gấp ba traffic); hot code loading cho phép đổi code dưới tải thật và xem ngay kết quả.
 - **Vận hành:** đẩy code gần như mỗi ngày, tránh giờ cao điểm; hot loading cho phép cập nhật không cần restart hay chuyển traffic. Chủ ý **dư phần cứng** cho đỉnh bất thường (một trận bóng đá làm tin gửi đi tăng 35% đúng lúc cao điểm trong ngày); giữ số server ít nhất có thể nhưng để đủ khoảng trống.
 
 ## Vì sao
@@ -37,7 +37,7 @@ fulltext: true
 
 ## Bài học cho SWE
 - Scale dọc tới cùng (một máy giữ hàng triệu kết nối) đi kèm việc đọc và vá cả runtime lẫn kernel; nút thắt thường là khoá dùng chung chứ không phải CPU.
-- Đo ở độ phân giải giây, theo chỉ số gần với công việc thật (độ dài hàng đợi) hơn là CPU.
+- Đo ở độ phân giải giây, theo chỉ số gần với công việc thật (độ dài queue) hơn là CPU.
 - Kiểm thử bằng traffic thật (rẽ nhánh, dồn DNS) khi tải tổng hợp không mô phỏng nổi thế giới thật.
 - Một sản phẩm tập trung, ít tính năng giữ được hệ đơn giản đủ để 32 kỹ sư vận hành.
 

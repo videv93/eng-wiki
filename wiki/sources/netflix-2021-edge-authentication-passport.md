@@ -20,7 +20,7 @@ read_via: browser
 > Medium chặn crawler; đọc toàn văn qua trình duyệt (2026-10-19), raw/ chỉ là placeholder. Bài của đội AIM (Access & Identity Management).
 
 ## Bối cảnh
-- Netflix bắt đầu là website quản lý hàng đợi DVD, rồi thêm streaming, rồi thiết bị (hơn 2.000 loại thiết bị). Mỗi service phục vụ thiết bị phải hiểu **nhiều giao thức và nhiều loại token** (cookie, MSL, token đối tác…) để biết user và thiết bị là ai.
+- Netflix bắt đầu là website quản lý queue DVD, rồi thêm streaming, rồi thiết bị (hơn 2.000 loại thiết bị). Mỗi service phục vụ thiết bị phải hiểu **nhiều giao thức và nhiều loại token** (cookie, MSL, token đối tác…) để biết user và thiết bị là ai.
 - Luồng đăng nhập cũ: Zuul chuyển credential tới API `/login`; API gọi backend xác thực rồi **tạo cookie sâu trong stack** và đẩy ngược lên. Hệ quả: token hợp lệ từ bên ngoài đi qua nhiều tầng, dễ bị log nhầm; tầng trên phải mở token lại và giữ nhiều cấu trúc identity song song dễ lệch nhau.
 - Dữ liệu identity được truyền lung tung: mở token lấy thành chuỗi, qua header context, có khi qua URL parameter, **không có kiểm tra toàn vẹn**.
 - Quy mô (2021): hơn 200 triệu thành viên, hơn 2,5 triệu request/giây, phần lớn cần xác thực; kiến trúc cũ gọi API xác thực cho mỗi request.

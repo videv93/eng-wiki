@@ -42,7 +42,7 @@ Thuật toán cũ vẫn hợp với cụm nhỏ. Bài không có số đo trư�
 Theo Uber: thuật toán rải tự do ổn ở cụm vừa và nhỏ, nhưng khi cụm lớn thì chi phí vận hành và độ tin cậy xấu đi.
 
 ## Bài học cho SWE
-- **Rải đều tối đa không phải lúc nào cũng tốt.** Rải tự do làm đồ thị phụ thuộc dày đặc, nên một lỗi chạm tới cả cụm. Ràng buộc thêm cấu trúc (cell/subcluster) đổi một chút linh hoạt lấy blast radius nhỏ.
+- **Rải đều tối đa không phải lúc nào cũng tốt.** Rải tự do làm dependency graph dày đặc, nên một lỗi chạm tới cả cụm. Ràng buộc thêm cấu trúc (cell/subcluster) đổi một chút linh hoạt lấy blast radius nhỏ.
 - Cùng ý tưởng với pod của Shopify ([[shopify-2018-pods]]), nhưng ở tầng storage thay vì tầng tenant.
 - Tránh di chuyển dữ liệu hai lần; chọn thứ tự di chuyển ngay từ đầu.
 - Giữ interface cũ để nâng cấp chỉ là đổi cấu hình, và để thay đổi được rải dần theo thời gian.
