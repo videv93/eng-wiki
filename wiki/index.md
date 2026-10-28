@@ -184,6 +184,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - [[uber]]: Uber (2015–2026, 40 nguồn)
 - [[upstash]]: Upstash (2026–2026, 4 nguồn)
 - [[v8]]: V8 (Google) (2017–2021, 4 nguồn)
+- [[vercel]]: Vercel (2019–2026, 17 nguồn)
 - [[vitess]]: Vitess (PlanetScale/CNCF) (2015–2026, 6 nguồn)
 - [[walmart]]: Walmart (2017–2020, 5 nguồn)
 - [[warpstream]]: WarpStream (2024–2026, 8 nguồn)
@@ -477,6 +478,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2019 · [[twosigma-2019-metrics-system]]: Building a High-Throughput Metrics System Using Open Source Software
 - 2019 · [[v8-2019-code-caching]]: Code caching for JavaScript developers
 - 2019 · [[v8-2019-performance-cliff-react]]: The story of a V8 performance cliff in React
+- 2019 · [[vercel-2019-webpack-memory]]: Next.js 8 Webpack Memory Improvements
 - 2019 · [[walmart-2019-bcdr-microservices]]: Business Continuity & Disaster Recovery in the Microservices world
 - 2019 · [[walmart-2019-member-transaction-history]]: Member Transaction History: Data Store Selection Journey
 - 2019 · [[yelp-2019-du-doan-thoi-gian-cho]]: Architecting Restaurant Wait Time Predictions
@@ -551,6 +553,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2020 · [[tinder-2020-ultimate-load-test]]: The Ultimate Load Test
 - 2020 · [[trendyol-2020-acceptance-test-tren-ci]]: Acceptance Tests On CI Pipeline
 - 2020 · [[uber-2020-doma]]: Introducing Domain-Oriented Microservice Architecture
+- 2020 · [[vercel-2020-incremental-adoption]]: Incrementally Adopting Next.js
 - 2020 · [[walmart-2020-retail-graph]]: Retail Graph — Walmart's Product Knowledge Graph
 - 2020 · [[wix-2020-6-event-driven-patterns-phan-1]]: 6 Event-Driven Architecture Patterns — Part 1
 - 2020 · [[wix-2020-6-event-driven-patterns-phan-2]]: 6 Event-Driven Architecture Patterns — Part 2
@@ -708,6 +711,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2022 · [[twitter-2022-exabyte-len-gcp]]: Scaling data access by moving an exabyte of data to Google Cloud
 - 2022 · [[twitter-2022-sparrow]]: Twitter Sparrow tackles data storage challenges of scale
 - 2022 · [[uber-2022-giam-nua-ci-go-monorepo]]: How We Halved Go Monorepo CI Build Time
+- 2022 · [[vercel-2022-layouts-rfc]]: Layouts RFC
 - 2022 · [[vitess-2022-cut-over-online-ddl]]: Cut-over logic in vitess schema migrations
 - 2022 · [[vitess-2022-vtorc]]: VTOrc: Vitess-native Orchestrator
 - 2022 · [[whatsapp-2022-code-verify]]: Code Verify: verifying code authenticity on WhatsApp Web
@@ -775,6 +779,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2023 · [[twitter-2023-constraint-management]]: Constraint Management for cluster operation safety and reliability at Twitter
 - 2023 · [[twitter-2023-scale-doc-users-db]]: How we scaled reads on the Twitter Users Database
 - 2023 · [[uber-2023-abac-charter]]: Attribute-Based Access Control at Uber
+- 2023 · [[vercel-2023-bao-mat-server-components-actions]]: How to Think About Security in Next.js
 - 2023 · [[whatsapp-2023-cuoc-goi-qua-relay]]: WhatsApp calls: Enhancing security and privacy
 - 2023 · [[whatsapp-2023-device-verification]]: How WhatsApp's device verification protects your account
 - 2023 · [[whatsapp-2023-key-transparency]]: Deploying key transparency at WhatsApp
@@ -823,6 +828,8 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2024 · [[tigerbeetle-2024-transaction-processing]]: Rediscovering Transaction Processing From History and First Principles
 - 2024 · [[triggerdev-2024-xmin-horizon-vacuum]]: How we stopped xmin horizon blocking Postgres vacuuming
 - 2024 · [[trivago-2024-image-migration-gcp]]: Image Migration to Google Cloud Platform
+- 2024 · [[vercel-2024-hanh-trinh-caching]]: Our Journey with Caching
+- 2024 · [[vercel-2024-turbopack-dev-stable]]: Turbopack Dev is Now Stable
 - 2024 · [[warpstream-2024-billing-theo-usage]]: Anatomy of a serverless usage-based billing system
 - 2024 · [[warpstream-2024-byoc-secure-by-default]]: Secure by default: WarpStream's BYOC deployment model
 - 2024 · [[whatsapp-2024-interoperability-eu]]: Making messaging interoperability with third parties safe for users in Europe
@@ -912,6 +919,8 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2025 · [[uber-2025-compute-len-kubernetes]]: Migrating Large-Scale Interactive Compute Workloads to Kubernetes Without Disruption
 - 2025 · [[uber-2025-giam-chi-phi-ci]]: Slashing CI Costs at Uber
 - 2025 · [[uber-2025-quan-ly-secret-multi-cloud]]: Building Uber's Multi-Cloud Secrets Management Platform to Enhance Security
+- 2025 · [[vercel-2025-composable-caching]]: Composable Caching with Next.js
+- 2025 · [[vercel-2025-cve-2025-66478]]: Security Advisory: CVE-2025-66478
 - 2025 · [[warpstream-2025-chiu-su-co-region]]: No record left behind: How WarpStream can withstand cloud provider regional outages
 - 2025 · [[warpstream-2025-grafana-labs-kien-truc]]: How WarpStream Powers Grafana Labs' Redesigned Architecture
 - 2025 · [[warpstream-2025-robinhood-logging]]: Robinhood Swaps Kafka for WarpStream to Tame Logging Workloads and Costs
@@ -1115,6 +1124,15 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2026 · [[upstash-2026-redis-khi-mat-az]]: How Upstash Keeps Your Redis Up When an Availability Zone Isn't
 - 2026 · [[upstash-2026-redis-search]]: How Upstash Redis Search Works?
 - 2026 · [[upstash-2026-uptime-monitoring]]: How Upstash Monitors Uptime: Every Replica, Every Minute, From Everywhere
+- 2026 · [[vercel-2026-fluid-compute-moi-hinh-dang]]: Compute that takes any shape
+- 2026 · [[vercel-2026-migrate-database-moi-build]]: How we migrated the database behind every Vercel build
+- 2026 · [[vercel-2026-next-16-3-instant-navigations]]: Next.js 16.3: Instant Navigations
+- 2026 · [[vercel-2026-nextjs-across-platforms]]: Next.js Across Platforms: Adapters, OpenNext, and Our Commitments
+- 2026 · [[vercel-2026-sandbox-network-boundary]]: A sandbox without a network boundary is only half a sandbox
+- 2026 · [[vercel-2026-software-factory-ai-sdk]]: Building a software factory for AI SDK
+- 2026 · [[vercel-2026-turbopack-chunking]]: How Turbopack chunks your JavaScript
+- 2026 · [[vercel-2026-turbopack-incremental]]: Inside Turbopack: Building Faster by Building Less
+- 2026 · [[vercel-2026-v0-navigations-instant]]: Making Navigations Instant in v0
 - 2026 · [[vitess-2026-emergency-reparent]]: Hardening EmergencyReparentShard in v25
 - 2026 · [[warpstream-2026-delayed-sequencing]]: The Art of Being Lazy(log): Lower Latency and Higher Availability With Delayed Sequencing
 - 2026 · [[warpstream-2026-orbit-kafka-migration]]: Automatic Apache Kafka Migrations With Orbit

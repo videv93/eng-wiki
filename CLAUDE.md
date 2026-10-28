@@ -89,4 +89,5 @@ Tổng hợp riêng của wiki, không dịch hay tóm một bài; mọi chi ti�
 - Source chưa gắn concept; concept chỉ còn 1 nguồn.
 - Mâu thuẫn giữa các nguồn → ghi vào "Câu hỏi mở", không tự chọn bên.
 - Source có `fulltext: false` → ưu tiên crawl toàn văn rồi ingest lại (thử `--only <slug> --force`; site chặn bot thì đọc qua trình duyệt, ghi `read_via: browser`).
+- Raw có xử lý đặc biệt (bỏ phần trafilatura trích lặp, thiếu khối mã nguồn, chọn một trong hai bản trích…) thì ghi `fulltext_note: "..."` (tuỳ chọn) vào frontmatter của raw; `tools/fetch_urls.py` tự bỏ phần lặp (`undouble`) nhưng không tự ghi note.
 - `stage`, `difficulty`, `tags` lấy theo sheet "Bài chọn lọc", không tự đặt. Nguồn từ "Roadmap đọc" (sheet không có hai cột này) thì wiki tự đánh giá và ghi `assessed_by: wiki` + `roadmap: <giai đoạn đọc>`. Bài không ghi ngày thì ghi `year_note` nói rõ năm lấy từ đâu. Năm trong timeline company phải có trong bài; không rõ thì ghi "(năm không nêu)".
