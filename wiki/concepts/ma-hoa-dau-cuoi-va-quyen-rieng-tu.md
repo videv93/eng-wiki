@@ -6,8 +6,8 @@ sources: [mozilla-2018-firefox-sync-private-by-design, whatsapp-2014-hop-tac-sig
 # Mã hoá đầu cuối và hệ thống mà server không được đọc
 
 ## Bài toán
-Một hệ thống bình thường giả định server thấy hết dữ liệu: server fan-out tin nhắn, lưu bản sao lưu, đồng bộ thiết bị, thu log để vận hành, chạy model, chống lạm dụng. Khi sản phẩm hứa **chính nhà vận hành cũng không đọc được** (mã hoá đầu cuối, E2EE), mỗi việc đó phải làm lại:
-- fan-out, đồng bộ, sao lưu phải chạy trên dữ liệu server không giải mã được;
+Một hệ thống bình thường giả định server thấy hết dữ liệu: server fan-out tin nhắn, lưu bản sao lưu, sync thiết bị, thu log để vận hành, chạy model, chống lạm dụng. Khi sản phẩm hứa **chính nhà vận hành cũng không đọc được** (mã hoá đầu cuối, E2EE), mỗi việc đó phải làm lại:
+- fan-out, sync, sao lưu phải chạy trên dữ liệu server không giải mã được;
 - người dùng cần cách tin rằng public key, mã web, model, phần cứng mà server đưa cho họ là thật, tức phải phòng cả chính server;
 - vận hành vẫn cần metric, chống spam và AI, nhưng không được gắn với danh tính hay nội dung.
 
@@ -29,7 +29,7 @@ Trang này theo dõi cách các hệ (gần như toàn bộ là WhatsApp, cộng
 - **2024 · WhatsApp:** DMA của EU buộc mở cho bên thứ ba. Bên thứ ba nối vào server WhatsApp bằng giao thức của WhatsApp và Signal Protocol; theo Meta, không kiểm soát được client bên kia thì không hứa E2EE như cũ được, và proxy trung gian làm mất tín hiệu chống spam, lộ metadata. [[whatsapp-2024-interoperability-eu]]
 - **2024 · WhatsApp:** IPLS lưu danh bạ mã hoá, ghép hai primitive đã có: HSM vault giữ khoá, AKD chứng minh danh tính thiết bị chính; **Cloudflare ký mỗi epoch** và AKD không cập nhật được nếu thiếu chữ ký. [[whatsapp-2024-ipls-danh-ba]]
 - **2025 · WhatsApp:** Private Processing cho AI trên chat: TEE (CVM, GPU confidential), RA-TLS với số đo đối chiếu ledger bên thứ ba, OHTTP qua relay ngoài và credential ẩn danh để **không nhắm được một user**, stateless, log chỉ theo danh sách trắng. [[whatsapp-2025-private-processing]]
-- **2026 · WhatsApp/Meta:** đội HSM sao lưu chạy replication theo đa số; Messenger nhận khoá đội HSM qua mạng trong gói **Cloudflare ký, Meta ký kèm**, và mỗi lần dựng đội mới sẽ công bố bằng chứng. [[whatsapp-2026-e2ee-backup-hsm]]
+- **2026 · WhatsApp/Meta:** đội HSM sao lưu chạy replication theo đa số; Messenger nhận khoá đội HSM qua network trong gói **Cloudflare ký, Meta ký kèm**, và mỗi lần dựng đội mới sẽ công bố bằng chứng. [[whatsapp-2026-e2ee-backup-hsm]]
 - **2026 · WhatsApp:** Scam Alert chạy model trên máy, không tự báo cáo. Đo chất lượng bằng confidential federated analytics (số đếm gộp trong TEE, differential privacy, client từ chối nếu tham số riêng tư yếu); mỗi bản model đưa lên ledger trước khi phục vụ, client tự chia nhóm A/B để server không nhắm được ai. [[whatsapp-2026-canh-bao-lua-dao]]
 
 ## Các lựa chọn và đánh đổi
@@ -44,10 +44,10 @@ Trang này theo dõi cách các hệ (gần như toàn bộ là WhatsApp, cộng
 | Thêm client lạ | Không vấn đề | Chỉ hứa phần mình kiểm soát ([[whatsapp-2024-interoperability-eu]]) | Lời hứa yếu đi theo đầu yếu nhất |
 
 - **Mặc định hay tuỳ chọn:** WhatsApp bật E2EE mặc định cho tin nhắn từ 2016 ([[whatsapp-2016-e2ee-hoan-tat]]), nhưng sao lưu E2EE, giấu IP, Scam Alert, Private Processing là tuỳ chọn. Mozilla cho rằng tuỳ chọn thì hiếm ai bật, và chấp nhận dẫn xuất từ mật khẩu để có mặc định ([[mozilla-2018-firefox-sync-private-by-design]]).
-- **Gắn cứng hay phân phối qua mạng:** khoá tin cậy gắn trong app đơn giản nhưng buộc thay hạ tầng theo chu kỳ phát hành app; phân phối qua mạng cần chữ ký bên thứ ba ([[whatsapp-2026-e2ee-backup-hsm]]). Model Scam Alert tải qua CDN với cùng lý do ([[whatsapp-2026-canh-bao-lua-dao]]).
+- **Gắn cứng hay phân phối qua network:** khoá tin cậy gắn trong app đơn giản nhưng buộc thay hạ tầng theo chu kỳ phát hành app; phân phối qua network cần chữ ký bên thứ ba ([[whatsapp-2026-e2ee-backup-hsm]]). Model Scam Alert tải qua CDN với cùng lý do ([[whatsapp-2026-canh-bao-lua-dao]]).
 
 ## Quy tắc rút ra
-1. **Thiết kế đường đi của khoá trước:** khoá sinh ở đâu, nằm ở đâu, ai giữ khi user mất máy. Mọi tính năng sau (đồng bộ, sao lưu, danh bạ) đều quay về câu này. [[mozilla-2018-firefox-sync-private-by-design]] [[whatsapp-2021-e2ee-backup]] [[whatsapp-2024-ipls-danh-ba]]
+1. **Thiết kế đường đi của khoá trước:** khoá sinh ở đâu, nằm ở đâu, ai giữ khi user mất máy. Mọi tính năng sau (sync, sao lưu, danh bạ) đều quay về câu này. [[mozilla-2018-firefox-sync-private-by-design]] [[whatsapp-2021-e2ee-backup]] [[whatsapp-2024-ipls-danh-ba]]
 2. **Migration giao thức trên client có pha chặn quay lui:** chạy song song, khoá hạ cấp theo từng cặp khi cả hai sẵn sàng, rồi cho client cũ hết hạn. [[whatsapp-2016-e2ee-hoan-tat]]
 3. **Coi nhà vận hành là một mối đe doạ trong mô hình:** thứ server đưa cho client (public key, mã web, model, binary TEE, khoá HSM) phải có bằng chứng trên log append-only hoặc chữ ký bên thứ ba. [[whatsapp-2023-key-transparency]] [[whatsapp-2022-code-verify]] [[whatsapp-2025-private-processing]] [[whatsapp-2026-canh-bao-lua-dao]]
 4. **Tách "hợp lệ" khỏi "là ai":** token ẩn danh lấy trước qua kênh đã xác thực, dùng sau qua kênh ẩn danh; rate limit theo khoá và theo credential. Đóng gói thành dịch vụ multi-tenant cùng SDK để không đội nào phải tự làm mật mã. [[whatsapp-2021-de-identified-telemetry]] [[meta-2022-anonymous-credential-service]]
@@ -57,8 +57,8 @@ Trang này theo dõi cách các hệ (gần như toàn bộ là WhatsApp, cộng
 
 ## Câu hỏi mở
 - Chi phí vận hành: chưa nguồn nào cho số liệu về chi phí của client fan-out khi số thiết bị tăng, của đội HSM, hay của các phiên TEE so với suy luận thông thường.
-- Observability trong TEE: Private Processing chỉ cho xuất log theo danh sách trắng ([[whatsapp-2025-private-processing]]); chưa có nguồn kể cách debug sự cố production trong điều kiện đó.
-- Kết quả thực tế của interop DMA ([[whatsapp-2024-interoperability-eu]]): bài viết trước khi có bên thứ ba nào kết nối; chưa có nguồn sau về lưu lượng, sự cố, hay phương án proxy có được chọn không.
+- Observability trong TEE: Private Processing chỉ cho xuất log theo danh sách trắng ([[whatsapp-2025-private-processing]]); chưa có nguồn kể cách debug incident production trong điều kiện đó.
+- Kết quả thực tế của interop DMA ([[whatsapp-2024-interoperability-eu]]): bài viết trước khi có bên thứ ba nào kết nối; chưa có nguồn sau về lưu lượng, incident, hay phương án proxy có được chọn không.
 - Server WhatsApp đổi ra sao sau 2014: các nguồn hiện có gần như chỉ kể phía mật mã và client; việc chuyển từ SoftLayer/FreeBSD sang hạ tầng Facebook (Linux, container) chỉ có qua talk hội nghị, chưa có bài blog trong wiki.
 - Firefox Sync và WhatsApp chọn khác nhau về việc server biết danh sách thiết bị: Mozilla chọn biết để user thu hồi thiết bị lạ ([[mozilla-2018-firefox-sync-private-by-design]]); WhatsApp cũng giữ ánh xạ account → thiết bị nhưng thêm security code phủ mọi thiết bị ([[whatsapp-2021-multi-device]]). Chưa nguồn nào so trực tiếp.
 - Liên hệ: [[xac-thuc-va-phan-quyen]] (token, danh tính thiết bị), [[bao-mat-ha-tang-va-secret]] (HSM, chuỗi cung ứng build), [[realtime-va-fan-out]] (client fan-out), [[ha-tang-llm-inference]] (suy luận trong TEE), [[migration-khong-downtime]] (rollout giao thức trên client).

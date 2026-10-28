@@ -69,7 +69,7 @@ Trang này giữ phần **agent làm việc engineering trên code và hạ tầ
 16. **Context về miền lấy từ hệ thật, không từ tài liệu:** tài liệu sàn chỉ nói có message nào, không nói sàn phản ứng ra sao; cho agent công cụ dò hệ thật và test dựng từ traffic đã bắt. [[optiver-2026-agentic-sdlc]]
 
 ## Câu hỏi mở
-- Mọi nguồn đều từ 2026 và đều do chính công ty kể về công cụ của mình; chưa có bài về bảo trì code do agent viết sau một năm, hay sự cố production do thay đổi của agent.
+- Mọi nguồn đều từ 2026 và đều do chính công ty kể về công cụ của mình; chưa có bài về bảo trì code do agent viết sau một năm, hay incident production do thay đổi của agent.
 - Chi phí: Cloudflare (khoảng 1.100 USD cho cả dự án), DoorDash (khoảng 4,79 USD mỗi flag), Salesforce (trần 3 USD cho vòng tự sửa) có số; Meta 2026 chỉ nêu lợi ích (hàng trăm MW, chẩn đoán 10 giờ → 30 phút) mà không nêu chi phí chạy agent. Uber 2026 là nguồn đầu tiên về chi phí ở quy mô cả công ty: người dùng ×7 và request ×9,4 trong nửa năm mà tổng chi ổn định, nhờ đo chi phí theo thừa số và cắt token vô ích; không nêu số tuyệt đối ([[uber-2026-software-factory]]).
 - Review thành nút thắt: Spotify 2026 báo PR tăng 76% ([[spotify-2026-coding-khong-con-la-rang-buoc]]) nhưng chưa nguồn nào đo thời gian chờ review hay chất lượng review khi lượng PR tăng.
 - Tỉ lệ PR của agent được chấp nhận và hồi quy do chính bản sửa của agent: Meta 2026 (sửa tiến hồi quy hiệu năng) không nêu.

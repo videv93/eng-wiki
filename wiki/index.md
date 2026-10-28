@@ -43,14 +43,14 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - [[sharding-va-tach-database]]: Sharding và tách database
 - [[sinh-id-phan-tan]]: Sinh ID phân tán
 - [[stream-processing]]: Stream processing
-- [[su-co-va-postmortem]]: Sự cố và postmortem
+- [[su-co-va-postmortem]]: Incident và postmortem
 - [[tach-compute-va-storage]]: Tách compute khỏi storage
 - [[thu-nghiem-ab-va-experimentation]]: Thử nghiệm A/B và nền tảng experimentation
 - [[tracing-phan-tan]]: Tracing phân tán và log theo request
 - [[tu-dong-hoa-van-hanh]]: Tự động hoá vận hành và auto-remediation
 - [[vector-search-va-index-ann]]: Vector search và index ANN
 - [[xac-thuc-va-phan-quyen]]: Xác thực và phân quyền (authn/authz)
-- [[xu-ly-su-co-va-on-call]]: Xử lý sự cố và on-call
+- [[xu-ly-su-co-va-on-call]]: Xử lý incident và on-call
 
 ## Deep-dives
 - [[tai-do-chinh-he-thong-tao-ra]]: Khi chính hệ thống là đám đông: tải tự gây ra (2006–2026) (trả phí)

@@ -31,13 +31,13 @@ Với một DB quan hệ, `BEGIN … COMMIT` lo hết. Khi dữ liệu bị chia
   - chia giao dịch thành các pha, coordinator là **state machine** (retry hoặc rollback theo chuyển trạng thái);
   - mọi API phía dưới phải nhận **idempotency key**;
   - bù trừ kiểu TCC (giữ chỗ → thực hiện);
-  - **đối soát** đồng bộ và bất đồng bộ;
+  - **đối soát** sync và bất đồng bộ;
   - fault injection bắt buộc cho mọi luồng.
 
   Không dùng XA/2PC vì lo ngại hiệu năng, khả dụng và không áp dụng được cho bên ngoài. [[mercari-2019-giao-dich-thanh-toan]]
 - **2019 · Walmart:** DR cho microservice gặp đúng định lý BAC: không thể vừa availability vừa consistency khi backup cả hệ; chọn về **trạng thái nhất quán gần nhất** bằng Entity Mutation Log + phát lại + consumer idempotent, chấp nhận mất một ít dữ liệu. [[walmart-2019-bcdr-microservices]]
-- **2019 · Airbnb:** Orpheus, thư viện idempotency cho thanh toán SOA (không phải service, để giữ latency thấp): request chia Pre-RPC/RPC/Post-RPC, không gọi mạng trong transaction và không đụng DB trong pha RPC; lỗi chia retryable/non-retryable; lease có hạn trên idempotency key; client giữ key và retry có jitter. Theo Airbnb, nhất quán thanh toán đạt five nines khi khối lượng tăng gấp đôi. [[airbnb-2019-tranh-thanh-toan-kep]]
-- **2019 · Netflix:** Giữ Elasticsearch và kho dẫn xuất đồng bộ với MySQL bằng CDC (DBLog/Delta) thay cho dual write hay transaction phân tán. [[netflix-2019-dblog-cdc]]
+- **2019 · Airbnb:** Orpheus, thư viện idempotency cho thanh toán SOA (không phải service, để giữ latency thấp): request chia Pre-RPC/RPC/Post-RPC, không network call trong transaction và không đụng DB trong pha RPC; lỗi chia retryable/non-retryable; lease có hạn trên idempotency key; client giữ key và retry có jitter. Theo Airbnb, nhất quán thanh toán đạt five nines khi khối lượng tăng gấp đôi. [[airbnb-2019-tranh-thanh-toan-kep]]
+- **2019 · Netflix:** Giữ Elasticsearch và kho dẫn xuất sync với MySQL bằng CDC (DBLog/Delta) thay cho dual write hay transaction phân tán. [[netflix-2019-dblog-cdc]]
 - **2020→2021 · Notion:** shard theo workspace và đưa **mọi bảng nối tới `block`** vào cùng shard, chính để xoá block và cập nhật comment vẫn nằm trong một transaction. [[notion-2021-shard-postgres]]
 - **2020 · Wix:** trong luồng Payments → Checkout → Delivery/Inventory, Checkout phát trùng là giao hai lần; họ dùng **Kafka transaction** gói event mới cùng offset vừa đọc và idempotent producer ở đầu luồng, để cặp consume-produce exactly-once. Chỉ phủ phần nằm trong Kafka. [[wix-2020-6-event-driven-patterns-phan-2]]
 - **2020 · Jepsen (PostgreSQL):** kiểm theo tính chất bằng Elle: "repeatable read" là snapshot isolation (có G2-item), "serializable" không serializable vì bug phát hiện xung đột có từ 2011 khi có insert đồng thời; bộ test chọn tay của PostgreSQL và Hermitage bỏ sót suốt 9 năm. [[jepsen-2020-postgresql-12-3]]
@@ -64,7 +64,7 @@ Với một DB quan hệ, `BEGIN … COMMIT` lo hết. Khi dữ liệu bị chia
 | Thứ tự ghi có chủ đích | Wix (site trước, route sau) | Không cần transaction | Có bản ghi mồ côi; chỉ hợp ca đơn giản |
 | Hạ tầng điều phối (2PC, GRIT) | eBay | Ứng dụng viết như có ACID | Cần tầng điều phối chung; OCC kém khi xung đột nhiều |
 | Saga / TCC + idempotency + đối soát | Mercari | Chạy được với service ngoài, ưu tiên khả dụng | Code khó đọc (state machine), phải test lỗi và đối soát liên tục |
-| Hai kho, chấp nhận lệch rồi phát hiện và bù | Trigger.dev (Redis + Postgres) | Throughput của kho chuyên dụng | Lệch khi sự cố, cần can thiệp |
+| Hai kho, chấp nhận lệch rồi phát hiện và bù | Trigger.dev (Redis + Postgres) | Throughput của kho chuyên dụng | Lệch khi incident, cần can thiệp |
 
 ## Quy tắc rút ra
 1. **Cách rẻ nhất để có distributed transaction là không cần nó:** chọn khoá shard hoặc ranh giới service để những thứ phải nhất quán nằm cùng một nơi (Notion, Figma, Shopify). Xem [[sharding-va-tach-database]].
@@ -78,6 +78,6 @@ Với một DB quan hệ, `BEGIN … COMMIT` lo hết. Khi dữ liệu bị chia
 
 ## Câu hỏi mở
 - **2PC trong production:** đã có Dropbox 2018 (Edgestore, 10 triệu request/giây) ([[dropbox-2018-cross-shard-transactions]]), nhưng chỉ 5–10% transaction là chéo shard và cache đỡ hơn 95% đọc; chưa có nguồn kể 2PC khi phần lớn transaction chéo shard, hay XA giữa các DB khác loại. GRIT chỉ có bài giới thiệu protocol.
-- Saga hay outbox pattern: Clear Street (2018–2020) kể outbox + Debezium ở production nhưng chưa kể sự cố ([[clearstreet-2020-transactional-outbox]]); Zalando 2022 là nguồn production thứ hai: DynamoDB Streams làm outbox, Lambda + DLQ, chấp nhận lệch thứ tự event, nhưng cũng không có số liệu sự cố ([[zalando-2022-transactional-outbox-dynamodb]]); saga vẫn chưa có nguồn. Grammarly 2023 xác nhận dùng transactional outbox trong hệ billing nhưng chỉ liệt kê, không kể cách triển khai hay sự cố ([[grammarly-2023-billing-platform]]).
+- Saga hay outbox pattern: Clear Street (2018–2020) kể outbox + Debezium ở production nhưng chưa kể incident ([[clearstreet-2020-transactional-outbox]]); Zalando 2022 là nguồn production thứ hai: DynamoDB Streams làm outbox, Lambda + DLQ, chấp nhận lệch thứ tự event, nhưng cũng không có số liệu incident ([[zalando-2022-transactional-outbox-dynamodb]]); saga vẫn chưa có nguồn. Grammarly 2023 xác nhận dùng transactional outbox trong hệ billing nhưng chỉ liệt kê, không kể cách triển khai hay incident ([[grammarly-2023-billing-platform]]).
 - Liên hệ: [[monolith-va-microservices]] (tách service sinh ra bài toán này), [[migration-khong-downtime]] (dual write cũng là một dạng giao dịch hai kho).
 - Liên hệ: [[event-driven-va-message-queue]] (event và CDC thay giao dịch xuyên service; outbox: Grammarly 2023 nhắc tên, Clear Street 2020 kể cách làm).

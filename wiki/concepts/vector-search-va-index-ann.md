@@ -7,11 +7,11 @@ sources: [cockroach-2025-cspann-vector-index, memgraph-2026-single-store-vector-
 
 ## Bài toán
 Search ngữ nghĩa, gợi ý và RAG quy về tìm các vector (embedding vài trăm tới vài nghìn chiều) gần một vector query. Vector không có thứ tự tự nhiên, nên B-tree hay inverted index không dùng được; ở quy mô lớn phải dùng index **xấp xỉ** (ANN: HNSW, IVF, cây K-means) và chấp nhận recall dưới 100%. Khi đưa vào production, các nguồn trong wiki gặp ba bài toán lặp lại:
-- **Đặt index ở đâu:** một vector DB riêng phải đồng bộ với DB chính; nhúng vào DB chính thì index giành RAM và phải khớp cơ chế bền vững, chia nhỏ, cô lập sẵn có.
+- **Đặt index ở đâu:** một vector DB riêng phải sync với DB chính; nhúng vào DB chính thì index giành RAM và phải khớp cơ chế bền vững, chia nhỏ, cô lập sẵn có.
 - **Bộ nhớ:** vector 1.536 chiều f32 khoảng 6 KB; hàng triệu vector làm RAM thành nút thắt, nên lượng tử hoá (f16, 1 bit) cộng rerank là chuẩn.
 - **Query có filter** (tenant, ngôn ngữ, quyền): filter cắt đồ thị thành đảo rời hoặc bắt dựng bitset trên mọi tài liệu; chọn lọc trước hay sau tìm vector là một quyết định của planner.
 
-Trang này giữ phần hạ tầng của index vector. Search văn bản (inverted index, cụm Elasticsearch) ở [[ha-tang-tim-kiem]]; chất lượng embedding và ranking bằng ML nằm ngoài phạm vi.
+Trang này giữ phần hạ tầng của index vector. Search văn bản (inverted index, cluster Elasticsearch) ở [[ha-tang-tim-kiem]]; chất lượng embedding và ranking bằng ML nằm ngoài phạm vi.
 
 ## Diễn tiến theo thời gian
 - **2021 · Dropbox:** search ảnh theo nội dung không dựng kho vector riêng: vector điểm theo lớp của classifier (khoảng 8.500 chiều) và query chiếu bằng word vector cùng không gian, rồi **làm thưa** (top 10 của query, top 50 của ảnh) để đi qua inverted index sẵn có của Nautilus; index mỗi ảnh khoảng 80 KB → 500 byte, query đọc 10 posting list như search văn bản. [[dropbox-2021-image-search]]
@@ -47,7 +47,7 @@ Trang này giữ phần hạ tầng của index vector. Search văn bản (inver
 7. **Trước khi thêm kho vector, xét hai đường rẻ hơn:** làm thưa vector (giữ top-k thành phần) để dùng lại inverted index đang có, hoặc tái dùng hệ sẵn có nếu đúng bài toán (trùng ≠ giống); ở quy mô trăm triệu vector đổi liên tục, kho vector có lọc metadata thắng index in-memory về vận hành. [[dropbox-2021-image-search]] [[canva-2025-reverse-image-search]]
 
 ## Câu hỏi mở
-- Các nguồn nhà cung cấp đều tự đo. eBay 2023 là nguồn đầu tiên từ phía người dùng production (kiến trúc, latency, số index, doanh thu) [[ebay-2023-similarity-engine]], và Instacart 2022 là nguồn thứ hai (ANN là nguồn ứng viên bổ sung cho keyword, index rebuild hằng ngày, kèm số A/B) [[instacart-2022-embeddings-search]]; cả hai vẫn chưa nêu chi phí vận hành, recall thật trên traffic hay sự cố. Dropbox 2021 và Canva 2025 thêm hai nguồn production, cũng không nêu recall hay chi phí [[dropbox-2021-image-search]] [[canva-2025-reverse-image-search]].
-- Vector DB riêng (Qdrant) so với index nhúng (Memgraph, CockroachDB, Postgres): chưa có nguồn so sánh trên cùng workload, nhất là chi phí đồng bộ khi dữ liệu đổi. Hai lựa chọn khác ở hai đầu: Dropbox 2021 không dựng kho vector mà làm thưa vector để đi qua inverted index sẵn có; Canva 2025 chọn vector DB bên ngoài thay index in-memory vì RAM và cập nhật realtime, nhưng không nêu chi phí.
+- Các nguồn nhà cung cấp đều tự đo. eBay 2023 là nguồn đầu tiên từ phía người dùng production (kiến trúc, latency, số index, doanh thu) [[ebay-2023-similarity-engine]], và Instacart 2022 là nguồn thứ hai (ANN là nguồn ứng viên bổ sung cho keyword, index rebuild hằng ngày, kèm số A/B) [[instacart-2022-embeddings-search]]; cả hai vẫn chưa nêu chi phí vận hành, recall thật trên traffic hay incident. Dropbox 2021 và Canva 2025 thêm hai nguồn production, cũng không nêu recall hay chi phí [[dropbox-2021-image-search]] [[canva-2025-reverse-image-search]].
+- Vector DB riêng (Qdrant) so với index nhúng (Memgraph, CockroachDB, Postgres): chưa có nguồn so sánh trên cùng workload, nhất là chi phí sync khi dữ liệu đổi. Hai lựa chọn khác ở hai đầu: Dropbox 2021 không dựng kho vector mà làm thưa vector để đi qua inverted index sẵn có; Canva 2025 chọn vector DB bên ngoài thay index in-memory vì RAM và cập nhật realtime, nhưng không nêu chi phí.
 - Filter tương quan với vector (ngôn ngữ, tenant): Elastic chưa đo, Qdrant chỉ có một trường tương quan dễ.
 - Liên hệ: [[ha-tang-tim-kiem]], [[nen-tang-ml]], [[query-planner-va-hieu-nang-truy-van]], [[chon-database-theo-workload]], [[hot-partition-va-thundering-herd]].
