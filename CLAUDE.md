@@ -16,6 +16,7 @@ wiki/
   sources/<slug>.md  # 1 trang / 1 bài nguồn
   companies/<co>.md  # timeline kiến trúc của 1 công ty
   concepts/<c>.md    # 1 pattern / bài toán, xuyên nhiều công ty, theo thời gian
+  deep-dives/<slug>.md  # bài tổng hợp trả phí (mỗi thứ Tư), xuyên nhiều nguồn
 tools/               # script crawl, build
 ```
 
@@ -53,6 +54,21 @@ Frontmatter `type: company`. Mục: Mạch tiến hoá (đoạn văn) · Timelin
 
 ### concepts/<c>.md
 Frontmatter `type: concept`. Mục: Bài toán · Diễn tiến theo thời gian (sắp theo năm, xuyên công ty) · Các lựa chọn và đánh đổi · Quy tắc rút ra · Câu hỏi mở.
+
+### deep-dives/<slug>.md
+```yaml
+---
+type: deep-dive
+is_premium: true
+format: "Bài học xuyên sự cố + lộ trình đọc"   # (tuỳ chọn) dạng bài
+written: 2026-10-28
+stage: "3. Quy mô lớn"
+difficulty: "Nâng cao"      # MỘT giá trị hợp lệ: Cơ bản | Dễ | Trung bình | Khó | Nâng cao
+concepts: [slug-concept, ...]
+sources: [slug-source, ...]
+---
+```
+Tổng hợp riêng của wiki, không dịch hay tóm một bài; mọi chi tiết dẫn `[[source]]`, phần của wiki ghi rõ nhãn "tổng hợp/nhận định/minh hoạ của wiki", cuối trang có bảng ghi công kèm link bài gốc. Phải có ít nhất một link vào từ overview hoặc concept. Index chỉ liệt kê **tiêu đề** (không mô tả, không kết luận) vì index có thể nằm ở phía miễn phí. Site builder: `is_premium: true` không vào sitemap/RSS/feed công khai.
 
 ## Quy trình
 
