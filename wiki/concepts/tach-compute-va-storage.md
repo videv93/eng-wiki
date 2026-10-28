@@ -1,7 +1,7 @@
 ---
 type: concept
 name: Tách compute khỏi storage
-sources: [etcd-2017-trien-khai-tren-aws, alibaba-2019-thap-ky-database-phan-2, alibaba-2018-polardb-tien-hoa, yelp-2020-cassandra-kubernetes-operator, warpstream-2025-grafana-labs-kien-truc, warpstream-2025-robinhood-logging, warpstream-2026-delayed-sequencing, alibaba-2026-rocketmq-ha, github-2026-git-cho-agent, alibaba-2026-kafka-sang-iceberg, neon-2026-restore-theo-branch, anthropic-2026-managed-agents, flyio-2024-tigris-object-storage, duckdb-2026-ducklake-data-inlining, snowflake-2026-adaptive-warehouses, netflix-2014-presto-tren-aws, clickhouse-2024-data-warehouse-mot-nam-sau, duckdb-2026-ben-trong-bang-iceberg, duckdb-2026-ducklake-1-0, memgraph-2026-telemetry-stack, upstash-2026-redis-search, flyio-2025-litestream-revamped, warpstream-2024-byoc-secure-by-default, uber-2026-export-workload-tiet-kiem, zillow-2017-emr-autoscaling-spot, zillow-2018-clickstream-pipeline, hrt-2025-distributed-filesystem-research, janestreet-2026-fuse-storage-backend, discord-2022-super-disk]
+sources: [etcd-2017-trien-khai-tren-aws, alibaba-2019-thap-ky-database-phan-2, alibaba-2018-polardb-tien-hoa, yelp-2020-cassandra-kubernetes-operator, warpstream-2025-grafana-labs-kien-truc, warpstream-2025-robinhood-logging, warpstream-2026-delayed-sequencing, alibaba-2026-rocketmq-ha, github-2026-git-cho-agent, alibaba-2026-kafka-sang-iceberg, neon-2026-restore-theo-branch, anthropic-2026-managed-agents, flyio-2024-tigris-object-storage, duckdb-2026-ducklake-data-inlining, snowflake-2026-adaptive-warehouses, netflix-2014-presto-tren-aws, clickhouse-2024-data-warehouse-mot-nam-sau, duckdb-2026-ben-trong-bang-iceberg, duckdb-2026-ducklake-1-0, memgraph-2026-telemetry-stack, upstash-2026-redis-search, flyio-2025-litestream-revamped, warpstream-2024-byoc-secure-by-default, uber-2026-export-workload-tiet-kiem, zillow-2017-emr-autoscaling-spot, zillow-2018-clickstream-pipeline, hrt-2025-distributed-filesystem-research, janestreet-2026-fuse-storage-backend, discord-2022-super-disk, vercel-2026-fluid-compute-moi-hinh-dang]
 ---
 # Tách compute khỏi storage
 
@@ -45,6 +45,7 @@ Trang này nói về **ranh giới giữa nơi xử lý và nơi giữ dữ li�
 - **2026 · Upstash:** segment Tantivy không nằm trên đĩa cục bộ mà là key trên kho KV được nhân bản, nên index ở một region query được từ region khác. [[upstash-2026-redis-search]]
 - **2026 · Uber:** với lakehouse trên object storage có phân lớp tự động, chi phí phụ thuộc cách dữ liệu bị đụng tới: một mẫu query hẹp chạy lặp trên toàn lịch sử quyết định lớp lưu trữ của cả bảng. [[uber-2026-export-workload-tiet-kiem]]
 - **2026 · Jane Street:** Isilon/VAST chạm trần scale; tự viết object store Depot cho nghiên cứu và FUSE server chỉ đọc bằng OCaml để công cụ POSIX cũ dùng được; ánh xạ tên dài và bundle nhiều đường dẫn sang POSIX, bỏ copy buffer: 30 MiB/s → 1,3 GiB/s. [[janestreet-2026-fuse-storage-backend]]
+- **2026 · Vercel:** Fluid: lưu trữ bền (Drives) đi theo workload thay vì kẹt trên đĩa một máy, để đổi máy bên dưới mà vẫn tiếp tục ở phiên sau; Fluid images dùng snapshot VHS để resume thay vì boot (theo Vercel, máy tuỳ biến sẵn sàng trong mili giây). [[vercel-2026-fluid-compute-moi-hinh-dang]]
 
 ## Các lựa chọn và đánh đổi
 | Câu hỏi | Lựa chọn | Ví dụ | Đánh đổi |
