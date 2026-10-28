@@ -26,7 +26,7 @@ fulltext: true
 - **Đo mà không thấy (confidential federated analytics):** chỉ thu hai loại số đếm (số lần cảnh báo, số lần user tin/chặn) để đo precision và tỉ lệ báo nhầm.
   - Client tự gộp thành số đếm, gửi vào thời điểm ngẫu nhiên, không có định danh thiết bị, thời gian chỉ ở mức thô.
   - Gửi qua OHTTP relay (bỏ IP) và anonymous credential; mở phiên RA-TLS với TEE và đối chiếu mã với ledger bên thứ ba; client **từ chối gửi** nếu tham số riêng tư (ε, δ của differential privacy, ngưỡng k-anonymity) không đạt mức tối thiểu gắn trong app.
-  - Orchestrator TEE stateless gom lô; aggregator TEE cộng dồn vào histogram, bỏ số liệu riêng lẻ, cắt nhóm quá nhỏ, thêm nhiễu, giới hạn số lần công bố để không vượt ngân sách riêng tư. Meta chỉ nhận số gộp có nhiễu.
+  - Orchestrator TEE stateless gom batch; aggregator TEE cộng dồn vào histogram, bỏ số liệu riêng lẻ, cắt nhóm quá nhỏ, thêm nhiễu, giới hạn số lần công bố để không vượt ngân sách riêng tư. Meta chỉ nhận số gộp có nhiễu.
   - Pipeline gộp trong thời gian dài nên định kỳ lưu **checkpoint mã hoá** (khoá không rời TEE) để crash không phải đo lại từ đầu.
   - Nền tảng là hệ PAPAYA của Meta (NSDI 2025).
 - **Không giao model riêng cho một người:** model tải từ CDN để cập nhật không cần bản app mới. Mỗi bản model (kể cả bản thử nghiệm) có manifest chứa SHA-256; digest của manifest do **Cloudflare ký** (Meta không giữ khoá) rồi đưa lên ledger append-only **trước khi** phục vụ ai. Client kiểm chữ ký bằng public key Cloudflare gắn cứng, đối chiếu ledger (kèm kiểm độ mới chống replay), kiểm hash từng asset; sai một bước là không nạp. Yêu cầu tải đi qua OHTTP và credential ẩn danh.

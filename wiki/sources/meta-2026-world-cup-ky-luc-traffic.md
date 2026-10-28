@@ -19,12 +19,12 @@ fulltext: true
 > Bài tổng kết ngắn, ít chi tiết kỹ thuật; nhận định ghi "theo Meta". Liên hệ với [[whatsapp-2014-rick-reed-11000-core]], nơi bóng đá đã được nêu là nguồn đỉnh tải lớn nhất của WhatsApp năm 2014.
 
 ## Bối cảnh
-- World Cup 4 năm một lần là "bài kiểm tra tải có kế hoạch lớn nhất" của Meta. 2026: 48 đội, 104 trận, 39 ngày liên tục có đỉnh.
+- World Cup 4 năm một lần là "bài load testing có kế hoạch lớn nhất" của Meta. 2026: 48 đội, 104 trận, 39 ngày liên tục có đỉnh.
 - **WhatsApp:** hơn **30 triệu tin/giây** trong trận chung kết 19/7 (gấp 1,23 lần đỉnh Giao thừa 2026, kỷ lục mọi thời); kỷ lục trước đó (29 triệu/giây) bị phá 12 ngày trước ở vòng 16 đội. Cửa sổ 5 phút cao nhất giao gần **8,4 tỉ tin**. Messenger, Threads, Instagram Direct: 49 triệu tin/phút lúc đỉnh.
 
 ## Thay đổi chính
 - **Đỉnh theo giờ nghỉ, không theo bóng lăn:** đối chiếu sự kiện trận với egress toàn cầu, đỉnh chia sẻ rơi vào giờ nghỉ uống nước, nghỉ giữa hiệp, hết giờ, trao giải. Lớn nhất là tiếng còi hết thời gian chính thức của trận chung kết: +46% trong khoảng 4 phút, +57% trong khoảng 15 phút ở tiếng còi cuối.
-- **Các lớp tự động:** Taiji cân bằng tải giữa data center, Katran và Proxygen ở L4/L7, cân bằng tải toàn cầu chọn edge, AutoScaling cấp thêm máy.
+- **Các lớp tự động:** Taiji load balancing giữa data center, Katran và Proxygen ở L4/L7, global load balancing chọn edge, AutoScaling cấp thêm máy.
 - **Capacity theo vùng:** đội edge làm việc với ISP hàng tháng trước giải; phần nâng cấp thành capacity vĩnh viễn.
 - **Instagram:** đệm capacity cấp trước ở mọi tầng để đỉnh không phải chờ autoscale (theo Meta là đòn bẩy hiệu quả nhất); **giảm cấp theo quốc gia** cho trận rủi ro cao (bỏ tải nền không quan trọng ở Brazil, Argentina, Ấn Độ, Indonesia, Tây Ban Nha); chặn đỉnh ở tầng phục vụ lan xuống hệ dữ liệu; cảnh báo sớm trước khi chạm ngưỡng. Tất cả nay là runbook dùng lại (Olympic 2028).
 - **WhatsApp:** hơn 100 service nội bộ được load test và chỉnh kích thước trước giải, rồi test lại, chỉnh lại khi nhánh đấu thu hẹp. Hai việc thường làm nhưng lần này **không làm**:

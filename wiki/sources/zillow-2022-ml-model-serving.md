@@ -29,15 +29,15 @@ fulltext: true
   - Request nặng (gần mức timeout 1 phút) làm health/liveness probe tới replica đang bận bị timeout, replica bị giết oan; request khác bị dồn vào replica bận rồi chờ tới timeout.
   - Chi phí cao nên có lợi khi scale về 0 cho model có giờ thấp điểm rõ.
 - **Knative Serving + KServe trên Kubernetes/Istio:** autoscaler trung tâm scale theo **concurrency** hay RPS và scale về 0; **activator** trung tâm giữ request thừa và chỉ gửi tới replica còn chỗ; sidecar **queue-proxy** cạnh mỗi model server làm proxy cho probe (cấu hình TCP probe thay HTTP để ứng dụng không bị ngắt) và làm thêm một lớp đệm; chia traffic và rollout dần. KServe thêm model server cơ sở, gom request (request batching), transformer tách riêng cho tiền/hậu xử lý.
-- **Kết quả, theo Zillow:** so với các giải pháp vendor, p50 và latency đuôi tốt hơn 20–40%; cùng với các tối ưu tài nguyên khác, chi phí phục vụ cùng lượng traffic giảm 20–80%. Deploy qua GitLab CI/CD; Serving SDK nối sẵn vào Datadog, Splunk.
+- **Kết quả, theo Zillow:** so với các giải pháp vendor, p50 và tail latency tốt hơn 20–40%; cùng với các tối ưu tài nguyên khác, chi phí phục vụ cùng lượng traffic giảm 20–80%. Deploy qua GitLab CI/CD; Serving SDK nối sẵn vào Datadog, Splunk.
 
 ## Vì sao
-- Theo Zillow, kiến trúc web hiệu năng cao vốn tối ưu cho I/O-bound; với workload CPU-bound, cân bằng tải hoàn hảo là bất khả, nên cần một lớp ở giữa giữ request thừa thay vì đẩy vào hàng đợi của replica đang bận.
+- Theo Zillow, kiến trúc web hiệu năng cao vốn tối ưu cho I/O-bound; với workload CPU-bound, load balancing hoàn hảo là bất khả, nên cần một lớp ở giữa giữ request thừa thay vì đẩy vào queue của replica đang bận.
 
 ## Bài học cho SWE
 - Chọn tín hiệu autoscale theo bản chất tải: request chênh nhau nhiều thì CPU là tín hiệu nhiễu, concurrency đang bay là tín hiệu gần đúng hơn.
 - Probe đi chung đường với request nặng sẽ nói dối: tách đường probe (proxy, TCP probe) để replica bận không bị giết.
-- Đệm request ở một lớp biết replica nào còn chỗ, thay vì để hàng đợi dồn trong từng replica.
+- Đệm request ở một lớp biết replica nào còn chỗ, thay vì để queue dồn trong từng replica.
 - Trừu tượng cho người dùng nên mượn mô hình họ đã quen (flow batch), không bắt học khái niệm web service.
 
 ## Liên quan

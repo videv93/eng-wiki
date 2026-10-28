@@ -15,7 +15,7 @@ fulltext: true
 
 ## Bối cảnh
 - Segment nhận hàng trăm nghìn event/giây và chuyển tiếp tới hơn 100 loại *destination* (Google Analytics, webhook…).
-- **Bước 1, một hàng đợi chung:** event mới và event retry nằm chung. Một destination chậm thì retry ngập hàng đợi, gây **head-of-line blocking**: mọi destination đều trễ.
+- **Bước 1, một queue chung:** event mới và event retry nằm chung. Một destination chậm thì retry ngập queue, gây **head-of-line blocking**: mọi destination đều trễ.
 - **Bước 2, microservices:** mỗi destination có service + queue riêng, phía trước là router. Lỗi được cô lập, và thiết kế này đã giải đúng bài toán lúc đó.
 - **Bước 3, repo riêng:** chung một repo thì một test hỏng chặn deploy mọi destination, nên tách mỗi destination một repo.
 - **Rồi vỡ:**
@@ -24,9 +24,9 @@ fulltext: true
   - Trung bình thêm 3 destination mỗi tháng, **chi phí vận hành tăng tuyến tính**. Cuối cùng 3 kỹ sư toàn thời gian chủ yếu chỉ giữ cho hệ thống sống.
 
 ## Thay đổi chính
-1. **Centrifuge** thay cho 140+ hàng đợi riêng, đẩy event vào một service duy nhất.
+1. **Centrifuge** thay cho 140+ queue riêng, đẩy event vào một service duy nhất.
 2. **Monorepo**, **một phiên bản cho mỗi dependency** (120 dependency), sửa mọi chỗ vỡ khi nâng cấp.
-3. **Traffic Recorder** (dựa trên yakbak): ghi lại request/response HTTP tới destination ở lần test đầu, các lần sau phát lại. Trước đó test gọi mạng thật nên chập chờn, mỗi destination có thể mất tới 5 phút, cả bộ tới 1 giờ. Sau: **cả 140+ destination chạy trong mili giây**.
+3. **Traffic Recorder** (dựa trên yakbak): ghi lại request/response HTTP tới destination ở lần test đầu, các lần sau phát lại. Trước đó test network call thật nên chập chờn, mỗi destination có thể mất tới 5 phút, cả bộ tới 1 giờ. Sau: **cả 140+ destination chạy trong mili giây**.
 4. Gộp **140+ service thành một**. Một kỹ sư deploy trong vài phút.
 
 ## Kết quả
@@ -41,10 +41,10 @@ fulltext: true
 ## Bài học cho SWE
 - Microservices giải bài toán cô lập lỗi nhưng **cần công cụ test/deploy hàng loạt**; thiếu nó thì năng suất sụp đổ.
 - **Lý do tách ban đầu (cô lập test) hoá ra là lợi ích ảo:** repo riêng làm mọi người không còn động lực sửa test hỏng.
-- Phải xử lý được nguyên nhân gốc (test chập chờn, nhiều phiên bản dependency) thì mới gộp được.
+- Phải xử lý được nguyên nhân gốc (flaky test, nhiều phiên bản dependency) thì mới gộp được.
 - Segment nhấn mạnh: microservices vẫn hợp ở phần khác của hạ tầng họ. Đây là quyết định cho **một** thành phần.
 
 ## Liên quan
 - [[monolith-va-microservices]]
 - [[nen-tang-noi-bo-cho-service]]
-- [[hot-partition-va-thundering-herd]] (retry ngập hàng đợi)
+- [[hot-partition-va-thundering-herd]] (retry ngập queue)

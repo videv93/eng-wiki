@@ -31,14 +31,14 @@ fulltext: true
 - **Đóng băng tính năng mới để dọn nợ kỹ thuật:** chấp nhận trễ tính năng vài tuần đến vài tháng để refactor. Theo Zerodha, nhờ vậy về sau họ ship nhanh hơn đối thủ.
 - **Interface ổn định quan trọng hơn cài đặt:** API nội bộ cần được chăm như API công khai, vì nó cho phép thay hẳn hệ thống bên dưới. API sạch của Kite trở thành **Kite Connect**, một nền tảng "brokerage as a platform" cho công ty khác xây sản phẩm.
 - **Thực dụng hơn hoàn hảo:** ví dụ năm 2020 cơ quan quản lý cho khoảng 4 tuần để đổi toàn bộ quy trình bán cổ phiếu, rồi thêm OTP, rồi đổi hiệu lực uỷ quyền.
-- **"Kết nối bằng cách ngắt kết nối":** mạng API đồng bộ dữ liệu khách giữa nhiều phòng ban được thay bằng **PubSub**. Hệ thống không còn biết nhau, nên thêm, sửa, bỏ một hệ ít gây xáo trộn.
+- **"Kết nối bằng cách ngắt kết nối":** network API sync dữ liệu khách giữa nhiều phòng ban được thay bằng **PubSub**. Hệ thống không còn biết nhau, nên thêm, sửa, bỏ một hệ ít gây xáo trộn.
 - **Tự host phần mềm mã nguồn mở:** tự chạy Postgres, MySQL, ClickHouse, Redis, Kafka, ELK, Sentry, Grafana, GitLab... Theo Zerodha, cách này vừa rẻ (ví dụ hệ ticket hỗ trợ cho hơn 1.000 người dưới 10.000 USD/năm) vừa cho phép đổi nhanh theo quy định. Họ cảnh báo về hoá đơn SaaS tăng dần và bị khoá vào nhà cung cấp.
 - **Hệ thống luôn có lúc sập:** sự kiện chưa từng thấy (giá dầu âm năm 2020, các nghiệp vụ doanh nghiệp phức tạp) phá hệ thống. Họ canh thời gian batch cuối ngày để còn chỗ xử lý.
 
 ## Bài học cho SWE
 - Một hệ thống nóng (ticker) có thể **viết lại nhiều lần** nếu interface ổn định. Viết lại là hoạt động thường xuyên, không phải dự án một lần ([[doi-ngon-ngu-va-runtime]]).
 - Tự host FOSS là một cực của trục build vs buy: rẻ và linh hoạt, đổi lại cần đội đủ năng lực ([[chi-phi-ha-tang]]).
-- Thay đồng bộ điểm-điểm giữa các hệ bằng PubSub làm giảm khớp nối giữa phòng ban ([[realtime-va-fan-out]]).
+- Thay sync điểm-điểm giữa các hệ bằng PubSub làm giảm coupling giữa phòng ban ([[realtime-va-fan-out]]).
 
 ## Liên quan
 - [[chi-phi-ha-tang]]

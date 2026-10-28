@@ -28,11 +28,11 @@ fulltext: true
 ## Thay đổi chính
 - **Railpack** viết lại từ đầu, đổi từ Rust sang **Go** (để dùng thư viện BuildKit). Ba bước: *Analyze* (xem code, quyết định gói, lệnh, lệnh start) → *Plan* (build plan dạng JSON, mỗi bước khai báo rõ đầu vào là bước nào hay image nào) → *Generate* (dựng đồ thị **BuildKit LLB** và frontend riêng).
 - Dockerfile tuyến tính, còn đồ thị BuildKit song song: mỗi lệnh là một stage riêng, kiểm soát chính xác layer đầu vào và cách ghép filesystem cuối. BuildKit đi ngược từ đích, lấy từ cache nếu được.
-- **Cache theo biến thật sự dùng:** Railpack băm giá trị các biến môi trường mà một bước dùng, mount file chứa hash vào đầu vào của bước đó; code và biến dùng không đổi thì trúng cache. Cache dùng chung được giữa các environment.
+- **Cache theo biến thật sự dùng:** Railpack băm giá trị các biến môi trường mà một bước dùng, mount file chứa hash vào đầu vào của bước đó; code và biến dùng không đổi thì cache hit. Cache dùng chung được giữa các environment.
 - **Khoá phụ thuộc** của lần build thành công (dùng Mise để phân giải phiên bản), nên đổi mặc định Node 22 → 24 không làm hỏng build cũ; hỗ trợ `major.minor.patch`. Secret đi qua BuildKit secrets để không lộ trong log hay image.
 
 ## Kết quả (theo Railway)
-- Image nền nhỏ hơn **38% (Node)** và **77% (Python)**; nhiều lần trúng cache hơn. Bản beta lúc ra mắt, đã build cho railway.com.
+- Image nền nhỏ hơn **38% (Node)** và **77% (Python)**; nhiều lần cache hit hơn. Bản beta lúc ra mắt, đã build cho railway.com.
 
 ## Vì sao
 - Khoá cache phải chứa đúng và chỉ những đầu vào ảnh hưởng tới kết quả; một biến thay đổi mỗi lần (deployment ID) đặt sai chỗ làm mất cache của mọi bước sau ([[cache-va-invalidation]], [[ci-va-build-quy-mo-lon]]).

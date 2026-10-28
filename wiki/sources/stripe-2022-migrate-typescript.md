@@ -20,7 +20,7 @@ fulltext: true
 
 ## Bối cảnh
 - Stripe làm front-end lớn từ 2012; năm 2016 dùng sớm **Flow** (type checker của Meta). Engineer khổ với Flow: tốn bộ nhớ tới mức treo laptop, tích hợp editor chậm và không ổn định; TypeScript thành yêu cầu hàng đầu. Cuối 2020 lập đội **JavaScript Infrastructure** ngang hàng.
-- Codebase lớn nhất là **Dashboard**: các thành phần gắn chặt, không có đồ thị phụ thuộc gọn. Chuyển dần nghĩa là developer phải làm việc với cả hai ngôn ngữ cho cùng một việc, cộng một lớp đồng bộ kiểu giữa hai bên.
+- Codebase lớn nhất là **Dashboard**: các thành phần gắn chặt, không có dependency graph gọn. Chuyển dần nghĩa là developer phải làm việc với cả hai ngôn ngữ cho cùng một việc, cộng một lớp sync kiểu giữa hai bên.
 
 ## Thay đổi chính
 - **Chọn chuyển một lần:** học từ Airtable và Zapier (chạy script chuyển đổi trên toàn codebase, merge một commit), lấy codemod của Airtable làm nền.

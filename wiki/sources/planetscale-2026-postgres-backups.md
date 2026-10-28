@@ -33,7 +33,7 @@ fulltext: true
 - Backup không chỉ cần "có", mà cần **restore nhanh** và **không làm hại primary** trong lúc chụp; ba yêu cầu này đẩy dần từ pg_dump sang continuous archiving rồi sang chia nhỏ dữ liệu.
 
 ## Bài học cho SWE
-- Phân biệt backup để migration (logical) với backup để khôi phục thảm hoạ (physical + WAL) ([[failover-va-replica]]).
+- Phân biệt backup để migration (logical) với backup để disaster recovery (physical + WAL) ([[failover-va-replica]]).
 - Một transaction dài là rủi ro vận hành (chặn vacuum, tiến tới wraparound), kể cả transaction chỉ đọc của công cụ backup.
 - Thời gian restore tỉ lệ với cỡ dữ liệu và lượng WAL: chu kỳ backup là núm vặn RTO; khi một máy quá lớn để restore kịp, sharding cũng là giải pháp cho backup ([[sharding-va-tach-database]]).
 - Chụp backup trên node phụ dựng từ backup cũ để không tranh tài nguyên với primary.

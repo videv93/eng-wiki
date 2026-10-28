@@ -21,13 +21,13 @@ fulltext: true
 - **Vấn đề:** hàng trăm pod gateway, mỗi pod khi khởi động kéo **hơn một triệu bản ghi thu hồi** từ MySQL. Mỗi lần deploy thành **một đợt dồn dập vào database**. Tạm chữa bằng nhiều read replica.
 
 ## Thay đổi chính
-- **Không chọn Redis làm cache trung gian:** theo Canva, Redis thường không chạy cấu hình bền vững hoàn toàn, vẫn phải vận hành cụm, và chỉ là **dời vấn đề sang một kho khác** cộng thêm việc giữ nhất quán.
+- **Không chọn Redis làm cache trung gian:** theo Canva, Redis thường không chạy cấu hình bền vững hoàn toàn, vẫn phải vận hành cluster, và chỉ là **dời vấn đề sang một kho khác** cộng thêm việc giữ nhất quán.
 - **Chọn S3:** bền, rẻ, hợp để tải file lớn. Chia cửa sổ trượt 12 giờ thành **khối 30 phút**, mỗi khối một object; tên object chứa thời điểm bắt đầu nên liệt kê theo thứ tự là tìm được các khối cần.
 - **Định dạng nhị phân:** mỗi thu hồi (principal + mốc thời gian đăng nhập, vài bit cờ cho các loại thu hồi khác) gói vào **16 byte**; mỗi khối là **mảng phẳng đã sắp xếp**, tra bằng binary search ngay trên byte tải về, không cần chuyển đổi. Bộ nhớ giảm **87,5%** (8 lần) so với giữ nhiều object Java mỗi bản ghi.
 - **Worker bất đồng bộ** quét DB, lấy lô thu hồi mới, chèn vào khối mới nhất rồi ghi lại lên S3.
-  - Chạy nhiều bản worker để sẵn sàng cao; tránh mất cập nhật bằng **PUT có điều kiện** (optimistic concurrency): chỉ ghi nếu khối chưa đổi từ lúc đọc.
+  - Chạy nhiều bản worker để high availability; tránh mất cập nhật bằng **PUT có điều kiện** (optimistic concurrency): chỉ ghi nếu khối chưa đổi từ lúc đọc.
   - **Bầu leader bằng ZooKeeper chỉ là tối ưu** để bớt xung đột, **không phải cơ chế đúng đắn**: một node có thể dừng tạm lâu rồi tỉnh dậy ghi đè, chỉ có điều kiện PUT chặn được.
-  - Độ phức tạp O(N²) trên lý thuyết, nhưng gom vài trăm bản ghi mỗi lô thì vẫn đạt **hơn 2.000 thu hồi/giây**, dư so với nhu cầu; nút thắt thực tế là latency mạng.
+  - Độ phức tạp O(N²) trên lý thuyết, nhưng gom vài trăm bản ghi mỗi lô thì vẫn đạt **hơn 2.000 thu hồi/giây**, dư so với nhu cầu; nút thắt thực tế là network latency.
 - **Gateway cập nhật liên tục** bằng **GET có điều kiện** (chỉ tải lại khối nếu đã đổi): kể cả 1 triệu thu hồi trong 30 phút cũng chỉ 16 MB, vài lần mỗi phút. Khối cũ hơn 12 giờ thì bỏ.
 - Kết quả: deploy nhanh hơn; **chỉ còn 2 read replica** (để dự phòng); tải DB giờ theo tốc độ ghi và traffic, không còn theo số pod khởi động cùng lúc.
 

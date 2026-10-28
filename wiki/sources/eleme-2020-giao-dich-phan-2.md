@@ -27,20 +27,20 @@ fulltext: true
 - **Shard DB và bảng (9/2015 → 3/2016)**, do team DAL dẫn dắt: **hai chiều, mỗi chiều 120 shard**, định tuyến được theo user ID, merchant ID hoặc order ID; ghi ưu tiên theo user ID. Do thiếu tài nguyên, shard user và shard merchant chạy chung máy.
 - **Các bước:**
   1. quy tắc sinh **order ID mới**;
-  2. ghi kép vào DB và cache, đọc dữ liệu cũ, so sánh;
+  2. dual write vào DB và cache, đọc dữ liệu cũ, so sánh;
   3. sửa SQL không tương thích (sắp xếp xuyên shard, thống kê, query không có khoá shard). Team nghiệp vụ mất nhiều thời gian nhất ở bước này;
-  4. ghi kép, đọc dữ liệu mới;
+  4. dual write, đọc dữ liệu mới;
   5. chuyển hẳn.
 
   Trước Tết 2016 họ còn **archive chỉ giữ đơn 15 ngày** để qua cao điểm. Ngày chuyển (giữa 3/2016), từ 5 giờ sáng toàn hệ thống **chặn ghi khoảng 10 phút**; hôm sau nhập lại đơn 3 tháng gần nhất.
-- **Message broadcast cho đơn hàng (từ 7/2015):** chọn RabbitMQ (cụm 3 broker riêng) vì đội vận hành có kinh nghiệm, dù tác giả thấy RocketMQ hợp hơn cho message có thứ tự.
-  - Lúc release có sự cố do HAProxy ngắt kết nối mà client không xử lý timeout. Họ bật/tắt bằng **công tắc** và tăng dần 5% → 10% → 30%.
-  - **Quy tắc:** phát **sự kiện** chứ không phát **trạng thái**; message chỉ để báo, không để đồng bộ dữ liệu (cần thêm thì gọi API tra ngược); consumer phải idempotent; mỗi queue tối đa 10.000 message tồn.
+- **Message broadcast cho đơn hàng (từ 7/2015):** chọn RabbitMQ (cluster 3 broker riêng) vì đội vận hành có kinh nghiệm, dù tác giả thấy RocketMQ hợp hơn cho message có thứ tự.
+  - Lúc release có incident do HAProxy ngắt kết nối mà client không xử lý timeout. Họ bật/tắt bằng **công tắc** và tăng dần 5% → 10% → 30%.
+  - **Quy tắc:** phát **sự kiện** chứ không phát **trạng thái**; message chỉ để báo, không để sync dữ liệu (cần thêm thì gọi API tra ngược); consumer phải idempotent; mỗi queue tối đa 10.000 message tồn.
 - **Bản thiết kế viết lại bằng Java bị architecture review bác (9/2015).** Câu hỏi của đại diện vận hành: hệ thống có nằm trên đường găng không, và lỗi thì có hạ cấp được không? Nằm trên đường găng mà không hạ cấp được nghĩa là hỏng nó thì hỏng cả công ty. Tác giả về sau đánh giá cao việc bị bác. (Chuyển hẳn sang Java chỉ xong năm 2019.)
 
 ## Bài học cho SWE
 - Shard kéo theo việc **sửa mọi SQL không có khoá shard**; đó mới là phần tốn công của team nghiệp vụ ([[sharding-va-tach-database]]).
-- Ghi kép + so sánh + chuyển đọc rồi chuyển hẳn là khung chuẩn, kể cả khi bước cuối vẫn cần vài phút chặn ghi ([[migration-khong-downtime]]).
+- Dual write + so sánh + chuyển đọc rồi chuyển hẳn là khung chuẩn, kể cả khi bước cuối vẫn cần vài phút chặn ghi ([[migration-khong-downtime]]).
 - **Phát sự kiện, không phát trạng thái**; message mỏng, consumer tự tra thêm, giống cách "gửi ID, không gửi dữ liệu" của Atlassian ([[realtime-va-fan-out]]).
 - Câu hỏi review hữu ích nhất: "Nếu nó hỏng, có hạ cấp được không?"
 

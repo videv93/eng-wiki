@@ -30,7 +30,7 @@ fulltext: true
   5. request mã hoá đầu cuối giữa thiết bị và TEE bằng khoá tạm;
   6. model chạy trong confidential VM (CVM), không lưu tin; CVM nói chuyện với nhau bằng cùng loại RA-TLS;
   7. kết quả mã hoá trả về thiết bị.
-- **Mô hình đe doạ:** tài sản là tin nhắn (cùng TCB của CVM, phần cứng, khoá); kẻ tấn công là người trong nội bộ, nhà cung cấp trong chuỗi cung ứng, và user độc hại. Các kịch bản: khai thác bề mặt sản phẩm (zero-day, prompt injection), lấy tin qua log/quan sát, can thiệp CVM lúc boot hay lúc chạy bằng truy cập vật lý.
+- **Threat model:** tài sản là tin nhắn (cùng TCB của CVM, phần cứng, khoá); kẻ tấn công là người trong nội bộ, nhà cung cấp trong chuỗi cung ứng, và user độc hại. Các kịch bản: khai thác bề mặt sản phẩm (zero-day, prompt injection), lấy tin qua log/quan sát, can thiệp CVM lúc boot hay lúc chạy bằng truy cập vật lý.
 - **Biện pháp:**
   - bề mặt vào nhỏ, binary được làm cứng và chạy trong container;
   - **lọc log, chỉ cho xuất các dòng được phép** (như log lỗi), vì observability mâu thuẫn với điện toán bí mật;
@@ -42,7 +42,7 @@ fulltext: true
 - **Minh bạch:** log trong app các request gửi tới Private Processing; công bố image CVM, một số mã nguồn (gồm mã kiểm attestation), mở bug bounty và sẽ ra whitepaper.
 
 ## Bài học cho SWE
-- Đưa tính toán phía server vào một hệ E2EE cần cả ba lớp: phần cứng cách ly (TEE), mạng ẩn danh (OHTTP + credential ẩn danh), và bằng chứng công khai về mã đang chạy (attestation đối chiếu ledger).
+- Đưa tính toán phía server vào một hệ E2EE cần cả ba lớp: phần cứng cách ly (TEE), network ẩn danh (OHTTP + credential ẩn danh), và bằng chứng công khai về mã đang chạy (attestation đối chiếu ledger).
 - Observability và debug phải được thiết kế lại khi chính người vận hành không được xem dữ liệu: danh sách trắng dòng log thay cho log tự do.
 
 ## Liên quan

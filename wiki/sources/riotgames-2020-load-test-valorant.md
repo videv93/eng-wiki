@@ -41,5 +41,5 @@ fulltext: true
 - Tăng tải theo bậc gấp đôi, sửa hết vấn đề ở mỗi bậc rồi mới lên tiếp.
 
 ## Liên quan
-- [[riotgames-2015-chat-phan-2-servers]] · [[riotgames-2019-fault-injection-testing]] (cùng hướng chuẩn bị ra mắt, bằng tiêm lỗi) · [[dream11-2021-torque-performance-testing]]
+- [[riotgames-2015-chat-phan-2-servers]] · [[riotgames-2019-fault-injection-testing]] (cùng hướng chuẩn bị ra mắt, bằng fault injection) · [[dream11-2021-torque-performance-testing]]
 - [[load-test-va-capacity]] · [[sharding-va-tach-database]]

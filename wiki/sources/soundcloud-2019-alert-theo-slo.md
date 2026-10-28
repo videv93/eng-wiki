@@ -21,7 +21,7 @@ fulltext: true
 - **Triệu chứng hay nguyên nhân:** thời một server LAMP, server chết là site chết. Nay hàng trăm, hàng nghìn server, luôn có vài cái chết mà hệ vẫn chịu được. Alert gọi người dậy (page) phải dựa trên **triệu chứng** ảnh hưởng user, khẩn và làm được gì đó; còn lại là **ticket** xử lý trong giờ làm việc.
 
 ## Thay đổi chính
-- **White-box là chính, black-box là phụ.** Probe Catchpoint mô phỏng cách dùng điển hình chỉ dùng để tính mục tiêu khả dụng tháng/quý/năm, không để page: probe không phải traffic thật (bài test có thể chạy được trong khi bài đang viral thì không), cần rất nhiều probe và thời gian mới thấy được tỉ lệ lỗi thấp và latency đuôi, và không thấy được vấn đề sắp xảy ra.
+- **White-box là chính, black-box là phụ.** Probe Catchpoint mô phỏng cách dùng điển hình chỉ dùng để tính mục tiêu khả dụng tháng/quý/năm, không để page: probe không phải traffic thật (bài test có thể chạy được trong khi bài đang viral thì không), cần rất nhiều probe và thời gian mới thấy được tỉ lệ lỗi thấp và tail latency, và không thấy được vấn đề sắp xảy ra.
 - **"Triệu chứng của người này là nguyên nhân của người kia":** đo ở tầng gọi (white-box của frontend) để biết backend có giữ SLO nội bộ hay không. Chỗ đáng làm nhất là tầng terminator HAProxy ở biên: tỉ lệ 5xx theo từng backend.
 - **Multiwindow, multi-burn-rate:** recording rule tính tỉ lệ lỗi theo 5m, 30m, 1h, 2h, 6h, 1d, 3d; SLO mỗi backend là một recording rule hằng số (đa số 0,1%, có cái 0,2%). Bốn alert:
   - Page: cửa sổ 1h + 5m, burn rate 14,4 (đã tiêu 2% ngân sách tháng), `for` 2 phút.

@@ -2,7 +2,7 @@
 type: "source"
 company: "Segment"
 year: 2018
-year_note: "Bản Wayback sớm nhất 2018-05-23 (trang không ghi ngày); sự cố đối tác được nhắc là ngày 17/3 (2018), một tháng sau khi triển khai đủ. Bài ngoài sheet, lấy để trả lời câu hỏi mở của monolith-va-microservices về Centrifuge."
+year_note: "Bản Wayback sớm nhất 2018-05-23 (trang không ghi ngày); incident đối tác được nhắc là ngày 17/3 (2018), một tháng sau khi triển khai đủ. Bài ngoài sheet, lấy để trả lời câu hỏi mở của monolith-va-microservices về Centrifuge."
 stage: "3. Quy mô lớn"
 difficulty: "Khó"
 assessed_by: wiki
@@ -27,13 +27,13 @@ fulltext: true
 
 ## Thay đổi chính
 - **Queue ảo trên database:** thứ tự giao nằm trong MySQL (RDS), nên đổi chất lượng dịch vụ hay thứ tự giao chỉ là **một câu SQL**, không phải chép lại hàng TB dữ liệu như với queue (thứ tự trong Kafka do producer chốt).
-- **Mô hình dữ liệu:** bảng `jobs` (payload trung vị 5 KB, tối đa 750 KB; khoá chính KSUID, chỉ một index) và bảng `job_state_transitions`, cả hai **bất biến, chỉ append**; không JOIN giữa các job; tập làm việc nhỏ. Máy trạng thái: chờ lập lịch → đang chạy → thành công / bị loại (400) / chờ retry (timeout, 5xx; backoff luỹ thừa) → quá hạn 4 giờ thì lưu trữ lên S3.
+- **Mô hình dữ liệu:** bảng `jobs` (payload trung vị 5 KB, tối đa 750 KB; khoá chính KSUID, chỉ một index) và bảng `job_state_transitions`, cả hai **bất biến, chỉ append**; không JOIN giữa các job; tập làm việc nhỏ. State machine: chờ lập lịch → đang chạy → thành công / bị loại (400) / chờ retry (timeout, 5xx; backoff luỹ thừa) → quá hạn 4 giờ thì lưu trữ lên S3.
 - **Một người ghi cho mỗi DB:** mỗi **Director** (Go) giữ độc quyền một JobDB qua session Consul, cache toàn bộ job trong RAM và tự lo invalidation không cần phối hợp; chỉ đọc DB khi khôi phục sau lỗi. Lượng ghi áp đảo lượng đọc.
 - **Scale storage theo compute:** 80–300 Director tự scale theo CPU; **JobDB Manager** giữ số DB khớp số Director, có DB dự phòng, và **xoay vòng JobDB khoảng 30 phút một lần** trước khi dữ liệu vượt RAM: sau 30 phút 99,9% event đã xong, một tiến trình nhỏ chuyển các job đang retry sang DB khác rồi **`drop table`** thay cho hàng loạt `DELETE` ngẫu nhiên.
 
 ## Kết quả (theo Segment, 2018)
 - 5 kỹ sư, 9 tháng, 50.000 dòng Go; **400.000** HTTP request ra ngoài mỗi giây (load test 2 triệu); **340 tỉ** job trong một tháng. Khoảng **1,5%** dữ liệu chỉ giao được nhờ retry, một nửa số đó cần từ lần thử 3 tới 10.
-- Sự cố thật một tháng sau khi triển khai: một tích hợp phổ biến (bình thường 16.000 request/giây) chỉ còn khoảng 15% thành công trong gần hai giờ. Centrifuge giữ lại khoảng **85 triệu event** trong 90 phút và giao hết trong 30 phút sau đó; không mất dữ liệu, **các tích hợp khác không bị ảnh hưởng**. Họ thừa nhận chiến lược retry còn phải chỉnh: lúc đỉnh đã bắn khoảng 100.000 request/giây vào API của đối tác.
+- Incident thật một tháng sau khi triển khai: một tích hợp phổ biến (bình thường 16.000 request/giây) chỉ còn khoảng 15% thành công trong gần hai giờ. Centrifuge giữ lại khoảng **85 triệu event** trong 90 phút và giao hết trong 30 phút sau đó; không mất dữ liệu, **các tích hợp khác không bị ảnh hưởng**. Họ thừa nhận chiến lược retry còn phải chỉnh: lúc đỉnh đã bắn khoảng 100.000 request/giây vào API của đối tác.
 
 ## Bài học cho SWE
 - Queue chỉ có push/pop; khi cần đổi thứ tự, ưu tiên, hay cô lập theo tenant ở số lượng lớn, một DB làm queue có thể linh hoạt hơn.

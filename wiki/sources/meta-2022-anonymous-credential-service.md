@@ -23,10 +23,10 @@ fulltext: true
 - Xác thực theo user ID là cách chống scraping, spam, DDoS phổ biến; bài toán là giữ được lớp bảo vệ đó mà không cần biết user là ai.
 
 ## Thay đổi chính
-- **ACS (Anonymous Credential Service):** dịch vụ multi-tenant, sẵn sàng cao, cho client xác thực ẩn danh. Giao thức ba pha: setup (lấy public key), cấp token (client làm mù token, server ký, client gỡ mù và tính `shared_secret`), đổi token (gửi token gốc, dữ liệu và HMAC bằng `shared_secret` qua kênh ẩn danh). Token lúc ký và lúc đổi không nối được với nhau.
+- **ACS (Anonymous Credential Service):** dịch vụ multi-tenant, high availability, cho client xác thực ẩn danh. Giao thức ba pha: setup (lấy public key), cấp token (client làm mù token, server ký, client gỡ mù và tính `shared_secret`), đổi token (gửi token gốc, dữ liệu và HMAC bằng `shared_secret` qua kênh ẩn danh). Token lúc ký và lúc đổi không nối được với nhau.
 - **Use case:** DIT của WhatsApp cần **hàng trăm nghìn request/giây** (2022); federated learning là hướng tiềm năng (chống cập nhật model giả mà không biết ai gửi).
-- **Kiến trúc:** service C++ trên Twine (hệ điều phối container của Meta), cân bằng tải toàn cầu, mỗi vùng tự scale theo nhu cầu; API Thrift cho cấp và đổi token.
-- **Cô lập theo use case:** mỗi request ghi tên use case, mỗi use case có khoá riêng, nên token cấp cho use case này không đổi được ở use case khác (ví dụ user Facebook với user Instagram có cơ chế xác thực khác nhau). Xoay khoá định kỳ bằng hạ tầng job bất đồng bộ, khoá cất trong keychain service; một job khác phát public key mới cho client.
+- **Kiến trúc:** service C++ trên Twine (hệ điều phối container của Meta), global load balancing, mỗi vùng tự scale theo nhu cầu; API Thrift cho cấp và đổi token.
+- **Cô lập theo use case:** mỗi request ghi tên use case, mỗi use case có khoá riêng, nên token cấp cho use case này không đổi được ở use case khác (ví dụ user Facebook với user Instagram có cơ chế xác thực khác nhau). Key rotation định kỳ bằng hạ tầng job bất đồng bộ, khoá cất trong keychain service; một job khác phát public key mới cho client.
 
 ## Bài học khi scale (theo Meta)
 - **Chi phí tăng tuyến tính với traffic:** mỗi use case mới lại cần thêm máy theo tỉ lệ 1:1, đúng lúc chuỗi cung ứng server khan hiếm. Cách giải: cho mỗi use case đặt **giới hạn dùng lại credential**; bộ đếm số lần đổi token lưu trên ZippyDB, quá giới hạn thì từ chối. Use case nhạy cảm đặt giới hạn 1 (không dùng lại).

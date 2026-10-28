@@ -35,7 +35,7 @@ fulltext: true
 - Bản vá **Log4j tới 80% backend production trong 9 giờ** (phần chưa được quản lý mất thêm vài ngày).
 - Phiên bản mới của service framework nội bộ tới 70% backend: từ khoảng **200 ngày còn dưới 7 ngày**.
 - Hơn 75% môi trường production được "repave" (build và deploy lại từ source) hằng tuần. Khảo sát: hơn 95% kỹ sư cho rằng chất lượng phần mềm tốt hơn.
-- Còn lại: đuôi dài component không theo chuẩn công nghệ; muốn chuẩn hoá framework hơn nữa vì component càng giống nhau thì thay đổi hàng loạt càng dễ.
+- Còn lại: long tail component không theo chuẩn công nghệ; muốn chuẩn hoá framework hơn nữa vì component càng giống nhau thì thay đổi hàng loạt càng dễ.
 
 ## Vì sao
 - Khi số component tăng nhanh hơn số người, chi phí bảo trì theo từng component vượt quá sức; phải chuyển đơn vị thay đổi từ repo sang cả fleet ([[quan-ly-fleet-va-migrate-code]], [[nen-tang-noi-bo-cho-service]]).

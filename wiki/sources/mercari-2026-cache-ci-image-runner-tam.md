@@ -33,7 +33,7 @@ fulltext: true
 - **Device plugin cho một tài nguyên không có thật:** DaemonSet quảng bá extended resource `mercari.com/runner-quota` tính bằng đúng công thức trên; pod runner xin 1 đơn vị. Scheduler xếp runner chỉ tới mức quota cho phép; hết quota trên mọi node thì autoscaler hiểu là phải thêm node. Race nhỏ (quota cập nhật trễ, kubelet trả `UnexpectedAdmissionError`) được chính DaemonSet xử lý bằng cách xoá pod kẹt để nó xếp lại.
 
 ## Kết quả
-- Kéo image từ 2–3 phút còn **khoảng 12 giây p50, 15 giây p95** (khởi động ấm); pipeline **nhanh hơn 30–40%** kể cả lúc đồng thời cao.
+- Kéo image từ 2–3 phút còn **khoảng 12 giây p50, 15 giây p95** (warm-up); pipeline **nhanh hơn 30–40%** kể cả lúc đồng thời cao.
 - Job đầu tiên trên node mới vẫn phải kéo; giữ một số runner rảnh tối thiểu để có node ấm. Cái giá là vài node chạy nhẹ và mật độ pod mỗi node thấp hơn.
 - Rollback: giữ nguyên runner set DinD cũ; đổi một dòng `runs-on` là quay về.
 

@@ -24,7 +24,7 @@ read_via: browser
 - Nguồn dữ liệu: **event** từ Kafka được log xuống S3; **object** (Pin, board, user) từ DB production.
 
 ## Thay đổi chính
-- **Bốn thành phần:** pipeline batch Hadoop MapReduce tạo một dataset mới mỗi ngày → **HBase** phục vụ với độ trễ thấp → API (có kiểm quyền truy cập) → web app.
+- **Bốn thành phần:** pipeline batch Hadoop MapReduce tạo một dataset mới mỗi ngày → **HBase** phục vụ với low latency → API (có kiểm quyền truy cập) → web app.
 - **Pipeline batch:** xử lý hàng chục TB/ngày, chia thành khoảng **100 job** do Pinball (công cụ workflow nội bộ) quản lý; job "điều kiện" định kỳ kiểm dữ liệu đã có trên S3 thì kích hoạt. Job lỗi không chặn các job độc lập khác. Bốn giai đoạn: trích object và event (song song theo loại event) → gộp theo domain/profile → tìm top item → ghi vào HBase.
 - **Tăng tốc** khi pipeline mất tới **19 giờ** (2014), job viết bằng Hive và Cascading:
   1. job càng đơn giản càng tốt, lưu kết quả trung gian để tái dùng và **chạy tiếp từ checkpoint** khi lỗi;
@@ -40,7 +40,7 @@ read_via: browser
 
 ## Bài học cho SWE
 - Mẫu kinh điển của analytics giai đoạn tăng trưởng: **batch hằng ngày + kho key-value đã gộp sẵn** cho phía đọc ([[pipeline-du-lieu-va-analytics]]).
-- Thiết kế row key theo mẫu đọc (scan liền một biểu đồ) và để phân tán ghi đều (khoá phân tán đứng đầu) ([[hot-partition-va-thundering-herd]]).
+- Thiết kế row key theo mẫu đọc (scan liền một biểu đồ) và để phân tán ghi đều (distributed lock đứng đầu) ([[hot-partition-va-thundering-herd]]).
 - Dữ liệu lệch là vấn đề của cả batch: một khoá to làm một reducer chạy mãi.
 
 ## Liên quan

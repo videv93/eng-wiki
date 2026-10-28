@@ -21,7 +21,7 @@ fulltext: true
 - Phân tích phụ thuộc tĩnh (theo import, theo module) dùng tốt ở các codebase khác của Stripe, nhưng Ruby có metaprogramming, dispatch động, nhánh theo cấu hình, và test phụ thuộc file không phải Ruby (YAML, JSON, template, fixture, file sinh ra). Đoán tĩnh hoặc **chọn thiếu** (bỏ test cần chạy, nguy hiểm) hoặc **chọn thừa** (gần như chạy hết, chậm).
 
 ## Thay đổi chính
-- **Ghi lại thay vì đoán:** đo xem mỗi test **đã mở file nào**, rồi với thay đổi mới, chạy lại test nào từng mở file bị đổi. Đồ thị phụ thuộc mức file tự bắt được phụ thuộc không phải Ruby, và rẻ vì chỉ theo dõi việc mở file, không theo dõi từng dòng chạy.
+- **Ghi lại thay vì đoán:** đo xem mỗi test **đã mở file nào**, rồi với thay đổi mới, chạy lại test nào từng mở file bị đổi. Dependency graph mức file tự bắt được phụ thuộc không phải Ruby, và rẻ vì chỉ theo dõi việc mở file, không theo dõi từng dòng chạy.
 - **`file_access_interceptor`:** thư viện C++ nạp bằng `LD_PRELOAD`, chặn syscall `open` (và các biến thể), ghi "file → scope đang chạy". Test runner đặt scope (thường là file test đang chạy); thư viện **lan sang mọi tiến trình con**. Trong đường chặn `open` chỉ append một bản ghi vào file log riêng của tiến trình; mọi việc đắt (gộp, index, đảo chiều) làm ngoài đường nóng.
 - **Scope phân cấp:** file mở ở root scope là phụ thuộc toàn cục; đổi nó là chạy hết test. Họ coi đó là "hệ thống trung thực về phụ thuộc chung" (ví dụ các primitive được preload cho mọi test).
 - **Selection index:** scheduler của build (sidecar điều phối test trên worker) gom log, đảo thành bản đồ "file → các test cần chạy", lưu bằng **roaring bitmap** (khoảng 3 tỉ điểm dữ liệu) để hợp nhiều file thay đổi nhanh. Kèm **file inventory**: danh sách file và hash (cả file sinh ra, nên không dùng git được), tính bằng `hashdeep`; build mới so hash với inventory của build nền để biết file nào đổi.
@@ -32,7 +32,7 @@ fulltext: true
 - Trung bình chạy khoảng **5%** bộ test (trung vị **0,5%**), tốn dưới 10% compute so với chạy hết; thay đổi thường gặp chỉ cần vài trăm test thay vì 100.000 file test, mà theo Stripe không giảm độ an toàn.
 
 ## Vì sao
-- Ngôn ngữ càng động thì đồ thị phụ thuộc tĩnh càng sai; tín hiệu đo được lúc chạy (mở file) đúng với mọi loại phụ thuộc ([[ci-va-build-quy-mo-lon]]).
+- Ngôn ngữ càng động thì dependency graph tĩnh càng sai; tín hiệu đo được lúc chạy (mở file) đúng với mọi loại phụ thuộc ([[ci-va-build-quy-mo-lon]]).
 - Hạ tầng CI là một nền tảng nội bộ: dữ liệu của build trước được phục vụ cho build sau với độ tin cậy như một dịch vụ ([[nen-tang-noi-bo-cho-service]]).
 
 ## Bài học cho SWE

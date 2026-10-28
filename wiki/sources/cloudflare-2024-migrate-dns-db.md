@@ -35,20 +35,20 @@ fulltext: true
 - **Trigger** ghi trạng thái mới của mỗi hàng (I/U/D) vào bảng log `log_cf_rec`.
 - *Chép ban đầu* theo lô 1 triệu bằng `COPY ... | COPY` (không file trung gian), đếm số hàng ở hai bên sau mỗi lô; có thể tạm dừng hoặc dừng hẳn bằng một file cờ.
 - *Chép thay đổi* theo lô, mỗi bước là một transaction: lấy lô, đánh dấu đã chuyển, xoá khỏi log, ghi bảng tổng kết. Ở DB đích, **chỉ áp bản thay đổi cuối cùng cho mỗi ID** (insert + 30 update thì chỉ còn update cuối). Bảng audit hai bên so số lượng. Chạy mỗi 3 giây trong nhiều tuần trước ngày chuyển.
-- **`cf_migration_manager`**: bảng được API poll để biết DB nào đang active và DB có đang khoá ghi không. Khi khoá, API **giữ request HTTP lại** thay vì trả lỗi. Việc này chỉ làm được vì mọi service đã đi qua gRPC API.
+- **`cf_migration_manager`**: bảng được API poll để biết DB nào đang active và DB có đang lock ghi không. Khi khoá, API **giữ request HTTP lại** thay vì trả lỗi. Việc này chỉ làm được vì mọi service đã đi qua gRPC API.
 
-**Ngày chuyển** (thông báo cửa sổ bảo trì vài giờ cho chắc): giảm chu kỳ chép từ 3s xuống 0,5s → khoá ghi `cfdb` → read-only → chép nốt thay đổi → bật ghi `dnsdb` → báo API. **Tổng không quá 2 giây**; latency API tăng vọt vài phút do backlog rồi trở lại bình thường. Sau đó phát hiện 3 service ít dùng bị sót, được sửa nhanh nhờ foreign table.
+**Ngày chuyển** (thông báo cửa sổ bảo trì vài giờ cho chắc): giảm chu kỳ chép từ 3s xuống 0,5s → lock ghi `cfdb` → read-only → chép nốt thay đổi → bật ghi `dnsdb` → báo API. **Tổng không quá 2 giây**; latency API tăng vọt vài phút do backlog rồi trở lại bình thường. Sau đó phát hiện 3 service ít dùng bị sót, được sửa nhanh nhờ foreign table.
 
 ## Kết quả
 - Tải `cfdb` giảm mạnh, nhường tài nguyên cho service khác.
-- Request/giây vào DNS Records API **tăng hơn gấp đôi** từ đó, mà CPU cả hai cluster dưới 10%; số sự cố liên quan DB giảm rõ.
+- Request/giây vào DNS Records API **tăng hơn gấp đôi** từ đó, mà CPU cả hai cluster dưới 10%; số incident liên quan DB giảm rõ.
 - Team DNS tự chỉnh cấu hình riêng cho cluster (ngưỡng replication lag), đẩy được gần hết lượt đọc sang replica.
 
 ## Vì sao
 Theo Cloudflare: một DB dùng chung làm tải của DNS ảnh hưởng mọi service khác, và cải tiến ở mức hệ thống đã hết tác dụng.
 
 ## Bài học cho SWE
-- **Trước khi dời dữ liệu, gom mọi truy cập vào một API**, để có điểm kiểm soát cho cutover (giữ request) và cho thay đổi sau này. Cùng ý với gateway của Uber ([[uber-2020-doma]]).
+- **Trước khi dời dữ liệu, gom mọi truy cập vào một API**, để có checkpoint cho cutover (giữ request) và cho thay đổi sau này. Cùng ý với gateway của Uber ([[uber-2020-doma]]).
 - **Tách hai khái niệm gắn chặt** (zone và record) là phần khó nhất, giống việc GitHub gỡ JOIN xuyên domain ([[github-2021-partitioning-mysql]]).
 - CDC tự viết bằng trigger + lô + **audit số lượng hai đầu**: chứng minh được không mất dữ liệu. Có lối thoát (foreign table) cho những thứ bị sót.
 - Cutover vài giây, nhưng chuẩn bị mất nhiều năm.

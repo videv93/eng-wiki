@@ -19,7 +19,7 @@ fulltext: true
 ## Bối cảnh
 - Data lake của Grab: hàng petabyte, hàng tỉ object trên S3, phục vụ cả metric gần thời gian thực lẫn batch lớn qua hai nền tảng nội bộ (Slide cho batch, Hugo cho ingest từ hệ online). Nhiều năm, phần lớn bảng là **Hive Parquet** quản lý bằng Hive Metastore (HMS) với bố cục theo thư mục.
 - Bốn nút cổ chai khi dữ liệu lớn lên:
-  - **HMS thành điểm lỗi trung tâm**; thời gian lập kế hoạch truy vấn tăng tuyến tính theo số partition do phải liệt kê.
+  - **HMS thành điểm lỗi trung tâm**; thời gian lập query plan tăng tuyến tính theo số partition do phải liệt kê.
   - **File nhỏ**: vài dataset ML trung bình dưới 1 MB/file, hàng nghìn file mỗi partition, làm tăng chi phí API S3 và chậm scan.
   - **Việc tay**: đăng ký partition thủ công; không có ACID (không `UPSERT`/`DELETE`) nên phải làm vòng.
   - **Catalog và storage lệch nhau**: HMS là nguồn sự thật, sửa thẳng trên S3 làm catalog cũ.
@@ -31,7 +31,7 @@ fulltext: true
   - Bảng vận hành truy vấn nhiều: chi phí API S3 mỗi ngày giảm tới 95% mà không đổi truy vấn (file lớn hơn, bỏ liệt kê object).
   - Dataset phân tích phễu: tài nguyên cluster giảm khoảng một nửa.
 - **UnifiedSparkCatalog** (mở mã nguồn): Spark chỉ có một catalog mặc định, nên khi Iceberg, Delta, Hudi, Hive cùng tồn tại người dùng phải gõ tiền tố theo định dạng, và **mỗi lần một bảng đổi định dạng thì mọi truy vấn hạ nguồn có tiền tố cứng đều hỏng**. Catalog mới đọc metadata từ HMS, nhận diện định dạng, chuyển thao tác sang catalog riêng của định dạng đó (ý tưởng từ Table Redirection của Trino). Tự đặt tên `spark_catalog` để giữ các đường code Hive cũ; khởi tạo lười; thiếu JAR của định dạng nào thì bỏ qua định dạng đó; không thấy bảng thì rơi về catalog gốc.
-- Trục trặc khi rollout: **khoá "zombie"** trong HMS chặn commit do read timeout thấp dưới tải (tăng timeout, chỉnh retry); Spark 3.4 dùng `TIMESTAMP_NTZ` còn Iceberg mặc định `TIMESTAMP_LTZ`, lệch với view Hive cũ (workflow migration riêng, vá Trino); sinh metadata Iceberg phải đọc dữ liệu cũ nên gây **spike chi phí một lần** khi file chuyển tầng lưu trữ S3, nên ưu tiên migration theo tần suất scan và chi phí API thay vì đổi hết.
+- Trục trặc khi rollout: **lock "zombie"** trong HMS chặn commit do read timeout thấp dưới tải (tăng timeout, chỉnh retry); Spark 3.4 dùng `TIMESTAMP_NTZ` còn Iceberg mặc định `TIMESTAMP_LTZ`, lệch với view Hive cũ (workflow migration riêng, vá Trino); sinh metadata Iceberg phải đọc dữ liệu cũ nên gây **spike chi phí một lần** khi file chuyển tầng lưu trữ S3, nên ưu tiên migration theo tần suất scan và chi phí API thay vì đổi hết.
 
 ## Vì sao
 - Bố cục theo thư mục với một metastore trung tâm không scale theo số partition và số file; định dạng bảng giữ metadata cùng dữ liệu bỏ được việc liệt kê và cho ACID.

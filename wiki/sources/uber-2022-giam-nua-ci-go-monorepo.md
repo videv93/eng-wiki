@@ -19,11 +19,11 @@ fulltext: true
 ## Bối cảnh
 - Monorepo Go của Uber build bằng Bazel, hơn 10 triệu target, khoảng 500.000 file. Luồng một thay đổi: review trên Phabricator, CI chạy build + test, rồi **SubmitQueue** áp thay đổi lên HEAD mới nhất và chạy lại trước khi push.
 - **Changed Targets Calculation (CTC):** dựng cây kiểu Merkle (mỗi package băm từ mọi nguồn và đầu vào) trước và sau thay đổi để biết target nào bị ảnh hưởng, trực tiếp lẫn gián tiếp; mất khoảng 5 phút mỗi thay đổi. Thay đổi ảnh hưởng hơn khoảng 10.000 target gọi là **big change** (ví dụ sửa một thư viện nền), kiểm chứng có khi mất **vài giờ**.
-- **Vấn đề hàng đợi:** Conflict Analyzer của SubmitQueue cho các thay đổi không xung đột chạy song song, nhưng big change xung đột với gần như mọi thay đổi sau nó. Khoảng **50 thay đổi mỗi giờ** trong giờ làm việc: một big change một giờ ở đầu hàng là 49 người khác chờ hơn một giờ.
+- **Vấn đề queue:** Conflict Analyzer của SubmitQueue cho các thay đổi không xung đột chạy song song, nhưng big change xung đột với gần như mọi thay đổi sau nó. Khoảng **50 thay đổi mỗi giờ** trong giờ làm việc: một big change một giờ ở đầu hàng là 49 người khác chờ hơn một giờ.
 
 ## Thay đổi chính
 - **Tối ưu SubmitQueue:** đơn giản hoá đồ thị xung đột; cherry-pick lên HEAD ở bước kiểm và đẩy nhánh đó lên remote để các bước sau dùng lại, tránh fetch và patch lại: thời gian push giảm khoảng 65%.
-- **Chặn big change trong giờ làm việc** (làm trong vài ngày, hiệu quả ngay): bị phàn nàn vì thay đổi quan trọng phải chờ; văn phòng trải khắp thế giới nên đổi thành "giờ cao điểm" (chủ yếu giờ Mỹ); big change dễ gây sự cố hơn mà ngoài giờ thì ít người xử lý, nên người ta phải dậy sớm để land (ví dụ nâng compiler Go). Thêm "delayed lands" tự land sau giờ cao điểm. Vẫn chưa đủ: phải kiểm nhanh hơn.
+- **Chặn big change trong giờ làm việc** (làm trong vài ngày, hiệu quả ngay): bị phàn nàn vì thay đổi quan trọng phải chờ; văn phòng trải khắp thế giới nên đổi thành "giờ cao điểm" (chủ yếu giờ Mỹ); big change dễ gây incident hơn mà ngoài giờ thì ít người xử lý, nên người ta phải dậy sớm để land (ví dụ nâng compiler Go). Thêm "delayed lands" tự land sau giờ cao điểm. Vẫn chưa đủ: phải kiểm nhanh hơn.
 - **Song song hoá CI:** bước kiểm phụ thuộc chạy song song với CTC (miễn phí); chia target đã đổi ra nhiều máy. Trên Jenkins (MultiJob cần cây tĩnh) họ khai báo sẵn **50 shard** và bật theo metadata để giả lập sharding động: 10.000 target từ một giờ còn khoảng 10 phút.
 - **Shard theo root target:** chia đều target đã đổi thì target dùng chung bị build lại trên nhiều shard. CTC đổi sang tính **root target** (không target nào phụ thuộc chúng) và chia theo đó, để một cây phụ thuộc nằm trên một shard. Đủ để **bỏ lệnh chặn big change**.
 - **Buildkite, CI động thật:** cấu hình build lúc chạy (không đổi target thì bỏ bước build; ít target thì một shard, nhiều thì chia động). Nhưng mỗi shard một container riêng nghĩa là mỗi shard checkout lại repo và không có cache chung: P95/P99 tốt hơn Jenkins, **P50 và trung bình lại tệ hơn**, vì trong repo 10 triệu target **hầu hết thay đổi là nhỏ** và chi phí dựng môi trường lấn át.
@@ -36,7 +36,7 @@ fulltext: true
 - Với khoảng 50 thay đổi mỗi giờ, một thay đổi ảnh hưởng **toàn repo vẫn land được dưới 15 phút**.
 
 ## Vì sao
-- Thời gian của một thay đổi trong monorepo không chỉ là thời gian build của nó mà còn là thời gian chờ sau những thay đổi xung đột phía trước; big change biến hàng đợi thành tuần tự ([[ci-va-build-quy-mo-lon]]).
+- Thời gian của một thay đổi trong monorepo không chỉ là thời gian build của nó mà còn là thời gian chờ sau những thay đổi xung đột phía trước; big change biến queue thành tuần tự ([[ci-va-build-quy-mo-lon]]).
 - Build tất định theo nội dung cho phép cache cả artifact lẫn kết quả test giữa máy, giữa pipeline, giữa lúc review và lúc land ([[cache-va-invalidation]]).
 
 ## Bài học cho SWE

@@ -25,7 +25,7 @@ read_via: browser
 
 ## Thay đổi chính
 - **Remote configuration:** app hỏi server lấy cấu hình thay vì nướng tham số và cờ vào binary; có thể hẹn giờ đổi cấu hình.
-- **Lever** là đơn vị cấu hình: định danh, kiểu (Boolean, String, Number), giá trị. Mẫu thường dùng: một Boolean Lever làm cổng chính của tính năng, các Lever khác cho tham số (chữ, màu nút, độ trễ trước khi hiện thông báo). Nghĩ về Lever trước khi viết code giúp chọn phần nào đáng thử nghiệm.
+- **Lever** là đơn vị cấu hình: định danh, kiểu (Boolean, String, Number), giá trị. Mẫu thường dùng: một Boolean Lever làm cổng chính của tính năng, các Lever khác cho tham số (chữ, màu nút, latency trước khi hiện thông báo). Nghĩ về Lever trước khi viết code giúp chọn phần nào đáng thử nghiệm.
 - **Config Service** trên từng nền tảng (iOS, Android, Web) xử lý, lưu và cung cấp giá trị; các team nền tảng phối hợp để có cùng tính năng.
 - **Manifest phía client:** client khai báo mọi Lever nó đọc và kiểu của chúng; giá trị server gửi sai kiểu thì bỏ qua; mỗi Lever có giá trị dự phòng khi server không gửi (ví dụ app cũ sau khi backend đã bỏ Lever). Thêm **chính sách khoá** (unlocked, khoá theo session…) quy định khi nào giá trị mới có hiệu lực.
 - **Tách khỏi thí nghiệm:** Config Service không biết "thí nghiệm" là gì; mỗi Lever mang một định danh cho backend biết nó thuộc thí nghiệm nào, định danh này được gắn vào metric của tính năng.

@@ -26,13 +26,13 @@ fulltext: true
 - **Định nghĩa feature bằng SQL** (người làm ML đã quen): một cột là entity ID (driver, passenger, ride), các cột còn lại là feature; có định nghĩa tới vài nghìn dòng SQL. Feature gom theo nhóm (entity type) để quản lý, nhưng **version theo từng feature** để lặp nhanh. Kèm metadata JSON: owner, kiểu dữ liệu, quy tắc kiểm tra, team cần báo khi việc sinh feature hỏng hoặc ra dữ liệu sai.
 - **Nạp:** feature batch chạy job định kỳ bằng Flyte (tần suất đặt theo từng feature), chạy SQL trên warehouse rồi ghi vào Feature Service; feature stream chạy job Flink chạy SQL trên cửa sổ stream.
 - **Ghi và đọc:** gRPC/REST; khi ghi, giá trị được kiểm theo metadata rồi lưu vào **DynamoDB** (mỗi dòng là giá trị mới nhất của một feature), từ đó nhân bản sang **Hive** (cho training) và Elasticsearch. **Redis làm write-through cache** cho cả giá trị lẫn metadata. Người ghi có thể phân tán nên dùng **conditional check của DynamoDB làm optimistic locking**: bản có timestamp mới nhất thắng. Đọc bằng `batch-get`: Redis trước, miss thì DynamoDB, không khoá.
-- **Online–offline parity:** feature định nghĩa một lần, training và serving dùng chung định nghĩa, kiểm tra và biến đổi; nhưng giá trị mà hai bên thấy chỉ **nhất quán sau cùng** vì trễ nhân bản, trong mức chấp nhận được với các ứng dụng của Lyft.
+- **Online–offline parity:** feature định nghĩa một lần, training và serving dùng chung định nghĩa, kiểm tra và biến đổi; nhưng giá trị mà hai bên thấy chỉ **eventual consistency** vì trễ nhân bản, trong mức chấp nhận được với các ứng dụng của Lyft.
 
 ## Vì sao
 - Mỗi model tự lo feature thì cùng một feature bị tính hai cách (một cho train, một cho serving) và lệch nhau; một chỗ định nghĩa duy nhất là cách giữ hai đường khớp.
 
 ## Bài học cho SWE
-- Tách đường ghi (một kho nguồn) khỏi các bản sao theo kiểu đọc (key-value cho tra cứu điểm, warehouse cho quét lịch sử); chấp nhận độ trễ nhân bản và nói rõ nó.
+- Tách đường ghi (một kho nguồn) khỏi các bản sao theo kiểu đọc (key-value cho tra cứu điểm, warehouse cho quét lịch sử); chấp nhận replication lag và nói rõ nó.
 - Nhiều người ghi phân tán vào cùng một khoá thì cần quy tắc thắng rõ ràng (timestamp mới nhất qua conditional write), không để ghi đè ngẫu nhiên.
 - Metadata vận hành (ai báo khi hỏng, quy tắc hợp lệ) đi cùng định nghĩa feature, không nằm riêng ở chỗ khác.
 

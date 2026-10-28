@@ -28,14 +28,14 @@ Giới hạn của các biện pháp này: lượt ghi chiếm phần lớn tả
 
 **2. Loại shard ngang (lúc đó):**
 - Giải pháp managed scale ngang phần lớn không tương thích Postgres.
-- NoSQL hoặc Vitess (MySQL) đòi migration đọc/ghi kép phức tạp, NoSQL còn phải sửa app nhiều.
+- NoSQL hoặc Vitess (MySQL) đòi migration dual read/write phức tạp, NoSQL còn phải sửa app nhiều.
 - NewSQL tương thích Postgres: Figma sẽ thành một trong những cluster lớn nhất, không muốn là khách đầu tiên gặp lỗi scale.
 - Tự host thì đội chưa có kỹ năng.
 
 **3. Chọn tách dọc theo nhóm bảng:**
 - *Chọn bảng theo hai tiêu chí:*
   - **Tác động:** đo average active sessions bằng cách lấy mẫu `pg_stat_activity` mỗi 10ms, gộp theo bảng.
-  - **Mức cô lập:** tách bảng sẽ mất transaction, foreign key, JOIN. Vì Ruby/ActiveRecord quá động để phân tích tĩnh, họ gắn **validator lúc chạy** vào ActiveRecord, gửi thông tin query/transaction về data warehouse rồi tìm nhóm bảng hay đi cùng nhau.
+  - **Isolation level:** tách bảng sẽ mất transaction, foreign key, JOIN. Vì Ruby/ActiveRecord quá động để phân tích tĩnh, họ gắn **validator lúc chạy** vào ActiveRecord, gửi thông tin query/transaction về data warehouse rồi tìm nhóm bảng hay đi cùng nhau.
 - *Mục tiêu migration:* ảnh hưởng availability dưới 1 phút, tự động hoá để lặp lại được, **hoàn tác được**. Không có sẵn công cụ đáp ứng nên tự xây.
 - *Hai pha:*
   - **Tách PgBouncer trước.** Mỗi nhóm bảng có PgBouncer riêng nhưng vẫn trỏ về DB cũ; security group buộc mọi client đi qua PgBouncer. Route sai thì phát hiện được mà chưa hỏng gì.

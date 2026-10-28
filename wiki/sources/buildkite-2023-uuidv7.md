@@ -20,7 +20,7 @@ fulltext: true
 
 ## Bối cảnh
 - Vài năm trước 2023, Buildkite chuẩn hoá **hai định danh** cho mọi bảng: số nguyên tăng dần làm khoá chính (join, khoá ngoại nhanh) và **UUID làm khoá phụ** cho mọi thứ lộ ra ngoài (API, URL; không lộ số liệu nội bộ, khó đoán).
-- Lý do không dùng UUIDv4 làm khoá chính: giá trị ngẫu nhiên nên chèn vào chỗ ngẫu nhiên trong B-tree (**index locality kém**). Sản phẩm của họ hay đọc dữ liệu mới nhất; với ID tuần tự thì dữ liệu mới nằm dồn ở mép phải của index, với ID ngẫu nhiên thì rải khắp nơi, phải đi qua nhiều trang index hơn và cache trúng kém.
+- Lý do không dùng UUIDv4 làm khoá chính: giá trị ngẫu nhiên nên chèn vào chỗ ngẫu nhiên trong B-tree (**index locality kém**). Sản phẩm của họ hay đọc dữ liệu mới nhất; với ID tuần tự thì dữ liệu mới nằm dồn ở mép phải của index, với ID ngẫu nhiên thì rải khắp nơi, phải đi qua nhiều trang index hơn và cache hit kém.
 
 ## Thay đổi chính
 - **2022, thử UUID có thời gian nhưng vẫn mang nhãn v4:** 48 bit đầu (vốn ngẫu nhiên) thành timestamp, giữ nguyên bit version. Khi thử đặt version là 7 thì **hỏng hệ thống của vài khách hàng** vốn kiểm tra UUID mà chưa biết v7, nên phải giữ nhãn v4. Cùng với vài thay đổi khác trong 6 tuần, tốc độ sinh **WAL của DB primary giảm 50%** và write IO giảm tương tự, giúp dựng read replica và làm các migration khác dễ hơn.

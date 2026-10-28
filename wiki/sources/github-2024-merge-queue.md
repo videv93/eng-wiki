@@ -2,7 +2,7 @@
 type: "source"
 company: "GitHub"
 year: 2024
-year_note: "Ngày đăng 2024-03-06 (URL cũ github.blog/2024-03-06-...). Bài ngoài sheet, lấy để trả lời câu hỏi mở về hàng đợi merge."
+year_note: "Ngày đăng 2024-03-06 (URL cũ github.blog/2024-03-06-...). Bài ngoài sheet, lấy để trả lời câu hỏi mở về merge queue."
 stage: "3. Quy mô lớn"
 difficulty: "Trung bình"
 assessed_by: wiki
@@ -24,7 +24,7 @@ fulltext: true
 
 ## Thay đổi chính
 - **Yêu cầu từ 2020:** developer chỉ cần nói "tôi muốn ship" và "tôi chuyển sang việc khác"; PR có vấn đề không được làm chậm tất cả PR khác (**ưu tiên throughput của cả hệ hơn công bằng cho từng PR**); nhất quán và tự động trên mọi repo.
-- **Merge queue:** tự **gom nhóm động** các PR ứng viên, chạy build/test qua GitHub Actions, bảo đảm main không bao giờ trỏ tới commit fail; PR xung đột với nhau bị phát hiện và loại tự động, hàng đợi tự gom lại nhóm. Vào/ra hàng đợi bằng một click.
+- **Merge queue:** tự **gom nhóm động** các PR ứng viên, chạy build/test qua GitHub Actions, bảo đảm main không bao giờ trỏ tới commit fail; PR xung đột với nhau bị phát hiện và loại tự động, queue tự gom lại nhóm. Vào/ra queue bằng một click.
 - **Chuyển dần:** vài repo nhỏ từ giữa 2021, monorepo lớn từ 2022, tới 2023 mọi repo của dịch vụ production. Không thể dừng deploy nhiều ngày, tối đa chặn khoảng một giờ cho một bước chuyển, đôi khi thử và lùi vào sáng sớm trước giờ làm.
 
 ## Kết quả (theo GitHub)
@@ -41,5 +41,5 @@ fulltext: true
 
 ## Liên quan
 - [[github-2021-cai-thien-deploy]] (canary nhiều tầng, cùng hệ deploy)
-- [[rust-2020-ci-sang-github-actions]] (hàng đợi merge tuần tự bors) · [[uber-2022-giam-nua-ci-go-monorepo]]
+- [[rust-2020-ci-sang-github-actions]] (merge queue tuần tự bors) · [[uber-2022-giam-nua-ci-go-monorepo]]
 - [[ci-va-build-quy-mo-lon]] · [[deploy-va-release-an-toan]]

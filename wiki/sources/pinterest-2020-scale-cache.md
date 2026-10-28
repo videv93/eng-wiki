@@ -25,16 +25,16 @@ fulltext: true
   - memcached đơn giản, rất hiệu quả: một r5.2xlarge chịu >100K req/s và hàng chục nghìn kết nối; được coi là service có throughput hiệu quả nhất của Pinterest; TLS và mTLS sẵn có;
   - **mcrouter** (proxy tầng 7, Facebook mở mã năm 2014) chạy như **sidecar** cạnh mỗi service, cho app một endpoint duy nhất, **tách control plane khỏi data plane** (pool server tách khỏi policy routing), có sẵn observability (latency theo percentile, throughput theo client/server, xu hướng theo tiền tố key).
 - **Extstore (flash NVMe):** dung lượng mỗi instance từ ~55 GB (r5.2xlarge) lên **~1,7 TB (i3.2xlarge)** với một phần nhỏ chi phí, mà latency end-to-end không giảm đáng kể. Cùng hướng với Netflix EVCache ([[netflix-2018-evcache-ram-sang-ssd]]).
-- **Sẵn sàng cao:**
-  - tự failover sang một cụm dùng chung khi server chết hoặc chậm, health check chủ động để đưa server trở lại;
+- **High availability:**
+  - tự failover sang một cluster dùng chung khi server chết hoặc chậm, health check chủ động để đưa server trở lại;
   - **replicate xuyên AZ** cho use case quan trọng, mất trọn một AZ vẫn không downtime;
-  - shadow traffic và tiêm lỗi/latency giả lập trên traffic thật.
+  - shadow traffic và fault injection/latency giả lập trên traffic thật.
 - **Sharding:** **consistent hashing** để thêm hoặc bớt server mà hit rate chỉ ảnh hưởng cục bộ. Route theo tiền tố key tới các pool (ưu tiên AZ; L1 RAM → L2 flash).
 
 ## Đánh đổi (Pinterest tự nêu)
 - Proxy trung gian thêm chi phí compute và I/O, nhưng các tính năng nó mang lại xứng đáng.
 - **Cấu hình proxy dùng chung toàn cục:** một thay đổi được áp lên hàng chục nghìn máy cùng lúc (rủi ro rollout), đổi lại mọi client thấy topology nhất quán.
-- ~100 cụm memcached khác nhau: tốn công bảo trì nhưng cô lập được hiệu năng theo use case.
+- ~100 cluster memcached khác nhau: tốn công bảo trì nhưng cô lập được hiệu năng theo use case.
 - **Consistent hashing không giải được hot key**: lượng request bất thường cho vài key vẫn tạo shard nóng.
 
 ## Bài học cho SWE

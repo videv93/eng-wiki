@@ -31,7 +31,7 @@ fulltext: true
 - **Kiến trúc:** RocksDB state backend, **checkpoint tăng dần mỗi 3 phút**; đệm **cả hai** stream nên ghép được cả interaction đến trước bid, tăng tỷ lệ ghép khoảng 0,5%.
 - **Những gì thực sự xảy ra:**
   - Flink managed của AWS dễ bắt đầu nhưng thiếu linh hoạt (chỉ autoscale theo CPU, chỉ Flink v1). Họ chuyển sang tự chạy trên Kubernetes với template nội bộ.
-  - **Interval join** tốn 15–30% CPU chỉ để seek RocksDB (mỗi phần tử một lần seek, hàng đợi timer khoảng 70 triệu mục). Họ viết join riêng bằng `KeyedCoProcessFunction` với point lookup và TTL bằng compaction. Riêng operator join giảm từ 30–60 xuống 10 core, từ 150–300 GB xuống 50 GB RAM.
+  - **Interval join** tốn 15–30% CPU chỉ để seek RocksDB (mỗi phần tử một lần seek, queue timer khoảng 70 triệu mục). Họ viết join riêng bằng `KeyedCoProcessFunction` với point lookup và TTL bằng compaction. Riêng operator join giảm từ 30–60 xuống 10 core, từ 150–300 GB xuống 50 GB RAM.
   - Không còn timer nên state phình; phải tinh chỉnh RocksDB (buffer, compaction, dọn sau rescale, nén).
   - Connector Kinesis không đọc được event gộp theo Protobuf nên phải tự viết. Hai consumer cùng đọc một stream bị lỗi throughput cho tới khi bật Enhanced Fan-Out. Cuối cùng chuyển stream sang Nakadi.
   - **Karpenter evict pod** trong lúc Flink đang tự rescale; phải chặn bằng annotation hoặc PodDisruptionBudget.

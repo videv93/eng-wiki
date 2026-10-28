@@ -30,7 +30,7 @@ fulltext: true
 - Tính giả ngẫu nhiên của VOPRF làm token ở hai bước không nối được với nhau; tính "verifiable" giúp client biết mình không bị đưa khoá độc. Ý tưởng lấy từ Privacy Pass và chữ ký mù.
 
 ## Đánh đổi khi chạy ở quy mô lớn
-- **Đường cong:** chọn EC-VOPRF như Privacy Pass vì có đường chuẩn hoá. Định dùng Ristretto nhưng chuyển sang Curve25519 đã có sẵn trong app cho mã hoá đầu cuối, vì giới hạn kích thước app; bù lại rủi ro tấn công static DH bằng xoay khoá thường xuyên hơn.
+- **Đường cong:** chọn EC-VOPRF như Privacy Pass vì có đường chuẩn hoá. Định dùng Ristretto nhưng chuyển sang Curve25519 đã có sẵn trong app cho mã hoá đầu cuối, vì giới hạn kích thước app; bù lại rủi ro tấn công static DH bằng key rotation thường xuyên hơn.
 - **Không nối được, nhưng vẫn cần gộp:** mỗi client có một định danh giả xoay định kỳ gửi kèm log. Token được dùng lại tối đa **64 lần/ngày** để đa số client cả ngày không phải lấy token mới; đổi lại tính không nối được yếu đi.
 - **Nguy cơ định danh lại:** đo khả năng nối/định danh lại của dữ liệu thu được, báo động khi vượt ngưỡng và ngừng thu loại dữ liệu đó; edge server bỏ IP trước khi tới logging server.
 - **Rate limit khi không biết là ai:** giới hạn số token mỗi client được xin theo từng public key rồi xoay key để token hết hạn; server đếm số lần một credential đã dùng và từ chối khi vượt ngưỡng.
@@ -41,7 +41,7 @@ fulltext: true
 
 ## Bài học cho SWE
 - Có thể tách "client này hợp lệ" khỏi "client này là ai" bằng token ẩn danh lấy trước; xác thực và định danh không nhất thiết đi cùng nhau.
-- Mỗi núm vặn (số lần dùng lại token, tần suất xoay khoá) là đánh đổi trực tiếp giữa quyền riêng tư và chi phí, độ tin cậy.
+- Mỗi núm vặn (số lần dùng lại token, tần suất key rotation) là đánh đổi trực tiếp giữa quyền riêng tư và chi phí, độ tin cậy.
 - Khi không thể rate limit theo user, rate limit theo khoá và theo credential.
 
 ## Liên quan

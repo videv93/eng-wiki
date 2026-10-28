@@ -18,12 +18,12 @@ fulltext: true
 
 ## Bối cảnh
 - Q3 2024: cold start của app Android Allegro lên 6,0 giây (p90), ANR 0,13%, số gỡ cài đặt tăng mạnh, nặng nhất trên máy cũ và yếu. Sau khi khởi tạo bất đồng bộ (Q4 2024), Q1 2025 cold start còn 4,7 giây, ANR 0,08%, gỡ cài giảm 25%: theo Allegro, người dùng gắn chất lượng app với tốc độ khởi động.
-- Nút thắt tiếp theo là **Koin** (DI lúc chạy): đăng ký mọi module và nối đồ thị phụ thuộc trên máy lúc khởi động, có lúc chiếm tới một phần ba cold start. Với gần 500 module Gradle, cách này không scale.
+- Nút thắt tiếp theo là **Koin** (DI lúc chạy): đăng ký mọi module và nối dependency graph trên máy lúc khởi động, có lúc chiếm tới một phần ba cold start. Với gần 500 module Gradle, cách này không scale.
 
 ## Thay đổi chính
-- **Đổi sang Hilt (Dagger):** đồ thị phụ thuộc sinh thành code Kotlin lúc build; lúc chạy chỉ thực thi code đã sinh. Lợi phụ: thiếu module hay khai báo sai thành lỗi build thay vì crash ở máy người dùng. Cái giá: build chậm hơn vì annotation processing, chấp nhận được.
+- **Đổi sang Hilt (Dagger):** dependency graph sinh thành code Kotlin lúc build; lúc chạy chỉ thực thi code đã sinh. Lợi phụ: thiếu module hay khai báo sai thành lỗi build thay vì crash ở máy người dùng. Cái giá: build chậm hơn vì annotation processing, chấp nhận được.
 - **Migrate từng module, giữ tương thích hai chiều:** thứ tự từ dưới lên, lõi trước ("Core First": analytics, networking, deep link, remote config, utils) vì Hilt cần phụ thuộc có sẵn ở phía dưới. Module đã chuyển vẫn có mặt trong Koin dưới dạng **proxy tới Hilt** qua `@EntryPoint`, để module chưa chuyển vẫn dùng được; module Hilt cần thứ còn ở Koin thì dùng lớp keo `KoinComponent` tạm. File Koin không bị xoá, chỉ sửa thành proxy; proxy bị gỡ khi cả vùng phụ thuộc đã chuyển. Mỗi team tự đi theo nhịp riêng.
-- **Skill cho coding agent:** toàn bộ quy trình được viết thành một "skill" (chạy qua GitHub Copilot với Claude Opus 4.6 hoặc Claude Code): mỗi cấu trúc DSL của Koin (factory, single, viewModel, named, binds, scoped…) có ví dụ "Trước/Sau" cụ thể; agent khớp mẫu trong code với "Trước" rồi sinh "Sau". Nguyên tắc: không giả định agent đã biết cách migrate, để kết quả dự đoán được với bất kỳ LLM nào. Bước cuối là build toàn project để xác minh đồ thị phụ thuộc.
+- **Skill cho coding agent:** toàn bộ quy trình được viết thành một "skill" (chạy qua GitHub Copilot với Claude Opus 4.6 hoặc Claude Code): mỗi cấu trúc DSL của Koin (factory, single, viewModel, named, binds, scoped…) có ví dụ "Trước/Sau" cụ thể; agent khớp mẫu trong code với "Trước" rồi sinh "Sau". Nguyên tắc: không giả định agent đã biết cách migrate, để kết quả dự đoán được với bất kỳ LLM nào. Bước cuối là build toàn project để xác minh dependency graph.
 - **Đo bằng thí nghiệm chéo:** mỗi developer migrate một module bằng tay và một module tương đương bằng agent (A làm X tay, Y bằng agent; B ngược lại) để loại khác biệt tay nghề; ghi thời gian chủ động, thời gian agent tự chạy, tổng thời gian.
 
 | Cách | Thời gian developer | Thời gian agent | Tổng |
@@ -44,5 +44,5 @@ fulltext: true
 
 ## Liên quan
 - [[coding-agent-trong-engineering]]
-- [[allegro-2024-tu-dong-migrate-code]] (OpenRewrite cho thay đổi phá vỡ của thư viện nội bộ) · [[spotify-2026-honk-migrate-dataset]] · [[doordash-2026-don-feature-flag-bang-agent]]
+- [[allegro-2024-tu-dong-migrate-code]] (OpenRewrite cho breaking change của thư viện nội bộ) · [[spotify-2026-honk-migrate-dataset]] · [[doordash-2026-don-feature-flag-bang-agent]]
 - [[quan-ly-fleet-va-migrate-code]]

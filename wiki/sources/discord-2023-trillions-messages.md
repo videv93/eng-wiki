@@ -14,10 +14,10 @@ fulltext: true
 **[[discord]] · 2023 · 3. Quy mô lớn · Độ khó: Nâng cao** — [bài gốc](https://discord.com/blog/how-discord-stores-trillions-of-messages)
 
 ## Bối cảnh
-- Tiếp nối [[discord-2017-billions-messages]]. Cụm `cassandra-messages` tăng từ 12 node (2017) lên **177 node, hàng nghìn tỷ tin nhắn** (đầu 2022).
+- Tiếp nối [[discord-2017-billions-messages]]. Cluster `cassandra-messages` tăng từ 12 node (2017) lên **177 node, hàng nghìn tỷ tin nhắn** (đầu 2022).
 - Hệ thống "high-toil": on-call bị gọi liên tục, latency khó đoán, phải cắt bớt các tác vụ bảo trì vì quá đắt.
 - Ba nguồn đau:
-  1. **Hot partition:** partition `(channel, bucket)` của server hàng trăm nghìn người nhận lượng đọc lớn; vì đọc/ghi ở mức quorum, latency của một node lan ra cả cụm.
+  1. **Hot partition:** partition `(channel, bucket)` của server hàng trăm nghìn người nhận lượng đọc lớn; vì đọc/ghi ở mức quorum, latency của một node lan ra cả cluster.
   2. **Compaction tụt hậu:** đọc đắt hơn, latency dây chuyền. Đội vận hành phải làm "gossip dance": rút node ra cho compact, đưa vào lại, lặp lại.
   3. **GC của JVM:** pause gây spike, có lúc phải khởi động lại và trông node bằng tay.
 
@@ -25,8 +25,8 @@ fulltext: true
 - **Đổi engine từng bước:** đến 2020 mọi DB khác đã sang ScyllaDB (tương thích Cassandra, viết bằng C++, không GC, shard-per-core). `cassandra-messages` được để lại cuối cùng để tích luỹ kinh nghiệm vận hành Scylla. Đội ScyllaDB còn phải cải thiện *reverse query*, vốn là trở ngại cuối cùng.
 - **Data services bằng Rust** đặt giữa API monolith và DB: khoảng một gRPC endpoint cho mỗi query, cố ý không chứa business logic. Tính năng chính là **request coalescing**: nhiều user đọc cùng một hàng cùng lúc thì chỉ query DB một lần. Phía trước dùng consistent-hash routing theo `channel_id`, để mọi request của một kênh tới cùng một instance và coalescing hiệu quả hơn.
 - **Migration:**
-  - Cụm Scylla mới dùng topology "super-disk": Local SSD + RAID mirror sang persistent disk.
-  - Kế hoạch đầu: ghi kép, cắt theo mốc thời gian, chép dữ liệu lịch sử bằng Spark migrator, ước tính **3 tháng**.
+  - Cluster Scylla mới dùng topology "super-disk": Local SSD + RAID mirror sang persistent disk.
+  - Kế hoạch đầu: dual write, cắt theo mốc thời gian, chép dữ liệu lịch sử bằng Spark migrator, ước tính **3 tháng**.
   - Họ viết lại migrator bằng Rust trong một buổi chiều (đọc theo token range, checkpoint bằng SQLite), ước tính còn **9 ngày**, tốc độ tới 3,2 triệu tin/giây. Nhờ vậy bỏ được phương án cắt theo thời gian phức tạp.
   - Kẹt ở 99,9999% vì vài token range chứa tombstone chưa từng được compact; compact xong thì chạy hết.
   - Kiểm chứng tự động: gửi một phần nhỏ lượt đọc tới cả hai DB rồi so sánh. Chuyển primary sang Scylla tháng 5/2022.

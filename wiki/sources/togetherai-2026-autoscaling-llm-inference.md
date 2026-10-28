@@ -20,7 +20,7 @@ fulltext: true
 
 ## Bối cảnh
 - Trả tiền theo replica-phút nên phải cân hai kiểu sai: cấp dư (GPU ngồi ở 15% chỉ để chờ đỉnh) và cấp thiếu. Theo bài, LLM serving thoái hoá phi tuyến: replica chạm giới hạn concurrency không "chậm hơn chút" mà bắt đầu xếp hàng, TTFT nhảy từ 200 ms lên 15 giây.
-- Hai giả định của autoscaling cổ điển bị phá: (1) **metric kiểu CPU nói sai về tải**: GPU báo 60% mà hàng đợi của engine đã dồn, vì utilization đo cường độ tính toán chứ không đo áp lực; (2) **cold start vài phút**: xếp lên node GPU, kéo hàng chục GB weight, nạp vào VRAM, warm-up. Không thể scale kịp một đỉnh đã tới, nên phải phản ứng theo tín hiệu *dẫn trước*.
+- Hai giả định của autoscaling cổ điển bị phá: (1) **metric kiểu CPU nói sai về tải**: GPU báo 60% mà queue của engine đã dồn, vì utilization đo cường độ tính toán chứ không đo áp lực; (2) **cold start vài phút**: xếp lên node GPU, kéo hàng chục GB weight, nạp vào VRAM, warm-up. Không thể scale kịp một đỉnh đã tới, nên phải phản ứng theo tín hiệu *dẫn trước*.
 
 ## Thay đổi chính
 - **Vòng điều khiển tỉ lệ:** metric quan sát → số replica mong muốn `ceil(N × observed/target)` → cửa sổ thời gian để giảm dao động → kẹp trong `[min, max]` → xếp GPU.
@@ -31,7 +31,7 @@ fulltext: true
 
 ## Vì sao (thí nghiệm của Together AI, 2026)
 - Qwen3.5-9B, 1×H100 mỗi replica, giới hạn 1–3 replica, cùng một kịch bản tải hình sin 12–48 RPS có hai đỉnh 80 RPS, chạy dưới ba policy.
-- **Chỉ policy `inflight_requests` (target 8) scale.** p95 phía client 3–5 giây, hệ rõ ràng bão hoà, nhưng policy `ttft` p95 300 ms không bao giờ scale vì continuous batching dồn áp lực hàng đợi vào latency *tổng* chứ không vào token đầu đo ở engine; policy `gpu_utilization` 75% cũng không scale vì request ngắn, dồn dập không đẩy GPU qua ngưỡng.
+- **Chỉ policy `inflight_requests` (target 8) scale.** p95 phía client 3–5 giây, hệ rõ ràng bão hoà, nhưng policy `ttft` p95 300 ms không bao giờ scale vì continuous batching dồn áp lực queue vào latency *tổng* chứ không vào token đầu đo ở engine; policy `gpu_utilization` 75% cũng không scale vì request ngắn, dồn dập không đẩy GPU qua ngưỡng.
 - Khi đỡ đỉnh nhanh hơn cold start (ví dụ gấp 10 lần trong 90 giây với cold start 4 phút), theo bài chỉ còn hai cách: `min_replicas` dư sẵn hoặc target cao giữ capacity thừa; đây là câu hỏi về hình dạng capacity cần trả lời trước ngày ra mắt.
 
 ## Bài học cho SWE

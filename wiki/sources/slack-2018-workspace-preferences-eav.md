@@ -27,7 +27,7 @@ fulltext: true
 - **Mô hình EAV** (entity/attribute/value): bảng mới `(workspace_id, pref_name, pref_value JSON)`, mỗi tuỳ chọn một hàng. Đọc một tuỳ chọn không kéo theo phần thừa; thêm tuỳ chọn không cần đổi schema. Đã cân nhắc và loại phương án mỗi tuỳ chọn một cột (đổi schema đắt mỗi lần thêm). Bảng tạo trên Vitess ([[slack-2020-vitess]]).
 - **Migration:**
   - không dùng được công cụ chép bảng có sẵn vì một hàng cũ tách thành nhiều hàng mới;
-  - viết hàm tách; **ghi kép** + script **backfill**, trong vài ngày bảng mới đã đầy đủ.
+  - viết hàm tách; **dual write** + script **backfill**, trong vài ngày bảng mới đã đầy đủ.
 - **Đọc:**
   - *"dark mode"*: đọc cả hai, so sánh, vẫn trả về dữ liệu cũ, đo thời gian đọc bảng mới. Cách này lộ ra một **bug có sẵn từ trước**: hàm khởi tạo nhận workspace theo giá trị thay vì tham chiếu, nên tuỳ chọn ban đầu bị ghi đè;
   - *"light mode"*: trả dữ liệu mới, bật dần bằng feature flag (workspace test → Slack nội bộ → mọi user).
@@ -42,7 +42,7 @@ Theo Slack: một quyết định hợp lý lúc nhỏ (JSON blob) vỡ khi work
 
 ## Bài học cho SWE
 - **Blob gom nhiều thứ vào một hàng nóng** gây hại hai lần: tải đọc lên bảng chung và cache bị invalidate cả khối.
-- Mẫu migration chuẩn ở quy mô nhỏ: ghi kép → backfill → đọc kép so sánh ("dark") → đọc mới bật dần ("light"). Cùng trình tự Slack dùng khi lên Vitess.
+- Mẫu migration chuẩn ở quy mô nhỏ: dual write → backfill → đọc kép so sánh ("dark") → đọc mới bật dần ("light"). Cùng trình tự Slack dùng khi lên Vitess.
 - Đọc kép so sánh còn bắt được **bug không liên quan tới migration**.
 - Việc tái cấu trúc mô hình dữ liệu cũng là dịp dọn nợ (kiểu dữ liệu, tuỳ chọn chết).
 

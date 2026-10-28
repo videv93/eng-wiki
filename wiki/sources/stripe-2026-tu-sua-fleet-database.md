@@ -16,7 +16,7 @@ fulltext: true
 **[[stripe]] · 2026 · 4. Điều chỉnh · Độ khó: Nâng cao** — [bài gốc](https://stripe.dev/blog/how-stripe-uses-graph-search-and-state-machines-to-auto-remediate-a-global-database-fleet)
 
 ## Bối cảnh
-- **Document Database** của Stripe: khoảng **2.000 shard MongoDB**, hơn **40 kiểu bố trí shard** (từ tối ưu chi phí tới HA cho khôi phục thảm hoạ). Năm 2025 xử lý 1,9 nghìn tỷ USD thanh toán.
+- **Document Database** của Stripe: khoảng **2.000 shard MongoDB**, hơn **40 kiểu bố trí shard** (từ tối ưu chi phí tới HA cho disaster recovery). Năm 2025 xử lý 1,9 nghìn tỷ USD thanh toán.
 - Tình huống điển hình: 2 giờ sáng một shard suy giảm (hai node chết, một node chặn việc build index vì cấu hình vote sai). Người trực mất 15 phút sắp xếp thao tác tay, rồi có khi tới 3 giờ chờ rebuild. Chuyện này lặp lại hàng trăm lần mỗi năm.
 - **Tự sửa V1:** state machine cứng, mỗi plugin sửa một lỗi ("sửa vote", "sửa priority", "dựng lại node") chạy theo thứ tự ưu tiên cố định.
   - phụ thuộc ngầm giữa plugin tạo vòng (sửa vote cần không node nào chết, dựng node cần vote đúng);

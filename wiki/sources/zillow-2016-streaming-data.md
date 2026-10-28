@@ -26,10 +26,10 @@ fulltext: true
 - **Đổi cách nghĩ từ bảng sang event stream:** bán một căn nhà là một event giao dịch; có stream giao dịch, tin rao bán, tin cho thuê, tịch biên, khoản vay...
 - **Amazon Kinesis Firehose** (managed) đổ stream vào **S3**, làm "Zillow Data Lake" giữ toàn bộ lịch sử cho Spark và cho các thương hiệu khác trong tập đoàn (Trulia, StreetEasy...).
 - **Kinesis Producer** tự viết: chạy liên tục, gọi stored procedure trên DB để lấy bản ghi theo từng stream, gắn timestamp duy nhất, kiểm Avro schema, đổi sang JSON rồi publish. Có thể sinh bản ghi trùng; **khử trùng ở downstream**.
-- **Chuyển từ bảng sang stream:** lưu trạng thái hiện tại của các hàng đợi DB vào DynamoDB, chạy full extract các bảng, rồi mỗi giây chỉ lấy **phần thay đổi** (mới, sửa, xoá) kể từ checkpoint cuối, lưu checkpoint vào DynamoDB.
+- **Chuyển từ bảng sang stream:** lưu trạng thái hiện tại của các queue DB vào DynamoDB, chạy full extract các bảng, rồi mỗi giây chỉ lấy **phần thay đổi** (mới, sửa, xoá) kể từ checkpoint cuối, lưu checkpoint vào DynamoDB.
 
 ## Vì sao (theo Zillow)
-Cần một kiến trúc scale được, sẵn sàng cao, chịu lỗi, xử lý dữ liệu đa dạng theo thời gian thực; Firehose được chọn vì là dịch vụ tự quản lý.
+Cần một kiến trúc scale được, high availability, chịu lỗi, xử lý dữ liệu đa dạng theo thời gian thực; Firehose được chọn vì là dịch vụ tự quản lý.
 
 ## Bài học cho SWE
 - Hệ cũ không sinh event thì vẫn có thể biến nó thành stream: **full extract + delta có checkpoint**, một dạng CDC tự làm ở mức ứng dụng ([[event-driven-va-message-queue]]).

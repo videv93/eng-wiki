@@ -19,7 +19,7 @@ fulltext: true
 > Bài mô tả giải pháp ở mức khái niệm ("cần chỉnh theo nhu cầu"), không kèm số liệu production.
 
 ## Bối cảnh
-- Chạy truy vấn phân tích nặng trên DB vận hành gây chậm, thậm chí sự cố; chuyển dữ liệu sang data warehouse còn cho phép giữ dữ liệu ngắn hơn ở DB production.
+- Chạy truy vấn phân tích nặng trên DB vận hành gây chậm, thậm chí incident; chuyển dữ liệu sang data warehouse còn cho phép giữ dữ liệu ngắn hơn ở DB production.
 - Ràng buộc: nguồn **PostgreSQL**, đích **BigQuery**; dòng **bất biến** (chỉ thêm, không sửa xoá); GCP **không kết nối thẳng** được tới Postgres (kể cả VPN/Interconnect); trễ tối đa **2 giờ**; **không được mất dòng nào**.
 
 ## Thay đổi chính
@@ -38,7 +38,7 @@ fulltext: true
 
 ## Bài học cho SWE
 - Với dữ liệu chỉ thêm, **copy theo khoảng thời gian + load idempotent + đối chiếu số dòng** là pipeline nhỏ nhất mà vẫn chứng minh được không mất dữ liệu ([[pipeline-du-lieu-va-analytics]]).
-- Chọn stream hay batch theo yêu cầu độ tươi và độ đầy đủ, không theo mốt; outbox/CDC đổi độ trễ lấy thêm trạng thái phải lo ([[event-driven-va-message-queue]]).
+- Chọn stream hay batch theo yêu cầu độ tươi và độ đầy đủ, không theo mốt; outbox/CDC đổi latency lấy thêm trạng thái phải lo ([[event-driven-va-message-queue]]).
 - Bảng task có trạng thái biến pipeline thành thứ chạy lại thủ công được cho một khoảng bất kỳ (backfill).
 
 ## Liên quan

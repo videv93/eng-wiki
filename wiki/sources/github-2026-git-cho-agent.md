@@ -21,7 +21,7 @@ fulltext: true
 ## Bối cảnh
 - **Tải tăng vọt vì agent** (theo GitHub): tổng sự kiện Git từ 218,2 tỉ lên 473,3 tỉ mỗi tháng (9/2025 → 8/2026); push tăng 4,9 lần trong một năm (0,69 → 3,35 tỉ/tháng); 7,38 tỉ commit trong tháng 9/2026, gấp hơn năm lần năm trước; merge PR gần gấp 4; GitHub Actions 3,26 tỉ lần chạy trong tháng 9, gấp hơn 4. Phân bố rất lệch: repo bận nhất nhận khoảng **một tỉ request** trong tháng 8/2026.
 - Các áp lực mới:
-  - Agent commit sau gần mỗi hành động, nên **thời gian một lần push** thành giới hạn tốc độ của agent.
+  - Agent commit sau gần mỗi hành động, nên **thời gian một lần push** thành rate limiting của agent.
   - Hàng nghìn agent trên nhánh riêng trong một repo tạo tốc độ ghi đều đổ về **một điểm** của kiến trúc.
   - Trunk-based, release train, merge queue dồn mọi merge vào **một ref**.
   - Mỗi push nhân thành hàng nghìn lượt đọc (CI, code scanning fetch cùng tip nhánh hàng nghìn lần mỗi phút).
@@ -36,7 +36,7 @@ fulltext: true
 - **Tách storage khỏi compute:** bản có thẩm quyền nằm trong **Azure Blob Storage** (độ bền và replication có sẵn); năng lực đọc đến từ worker nhẹ có cache, nên đỡ được spike đọc (CI fan-out, đội agent, clone lớn) mà không thêm việc cho mỗi push.
 - **Phục hồi nhanh hơn:** mất một worker gần như một lần cache miss, worker mới phục vụ ngay và nạp cache dần, thay vì dựng lại cả bản sao repo.
 - **Capacity theo nhu cầu:** thêm/bớt worker theo traffic thay vì cấp phát cho đỉnh; repo đang bùng nổ (release, đội agent mới) được thêm năng lực tạm.
-- Benchmark nội bộ theo GitHub: thông lượng ghi cao tới **35 lần**, đọc scale độc lập.
+- Benchmark nội bộ theo GitHub: throughput ghi cao tới **35 lần**, đọc scale độc lập.
 
 ## Vì sao
 - Mô hình "mọi bản sao đầy đủ đều là nguồn sự thật và đều phục vụ đọc" ghép độ bền với scale; với tải ghi lớn và đọc fan-out lớn cùng lúc, hai mục tiêu kéo ngược nhau.

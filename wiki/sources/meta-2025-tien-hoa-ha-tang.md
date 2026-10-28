@@ -29,20 +29,20 @@ Facebook khởi đầu trên LAMP (Linux, Apache, MySQL, PHP). Đến 2025 phụ
   - Khi ra châu Âu, scale phần mềm "không còn đủ": từ co-lo ở Bay Area sang Ashburn, rồi tự xây DC ở Prineville và Forest City.
 - **Nhiều DC kéo theo hai bài toán:**
   - đưa user tới DC: xây **edge**, đặt máy cạnh từng ISP, peering; đến nay có hàng trăm POP;
-  - nhân bản **toàn bộ stack** ở mỗi DC để trải nghiệm như nhau: cần backbone băng thông cao, đa đường.
+  - nhân bản **toàn bộ stack** ở mỗi DC để trải nghiệm như nhau: cần backbone bandwidth cao, đa đường.
 
   Sau đó từ một toà nhà DC lên **region** gồm nhiều toà.
 - **2010–2020: các ca góc của hệ phân tán.**
   - **Cache consistency:** mỗi region phục vụ một phần user, nên user ở region khác thấy dữ liệu trễ (nhận thông báo được tag ảnh mà không thấy ảnh, tin nhắn sai thứ tự). Họ xây hệ phân phối cache invalidation, rồi một consistency API.
-  - **Quản lý fleet:** Twine (cluster manager hàng triệu máy), Tectonic (file system), ZippyDB (KV nhất quán mạnh), **Shard Manager** (hàng chục triệu shard), Delos (control plane), Service Router (service mesh).
+  - **Quản lý fleet:** Twine (cluster manager hàng triệu máy), Tectonic (file system), ZippyDB (KV strong consistency), **Shard Manager** (hàng chục triệu shard), Delos (control plane), Service Router (service mesh).
   - **Che lỗi phần cứng:** Kraken (load test bằng traffic thật), Taiji (cân tải user ở edge), Maelstrom (rút traffic an toàn khi cả DC gặp thảm hoạ).
 - **2020 trở đi: AI.**
   - Gợi ý video ngắn đòi xếp hạng *toàn bộ* nội dung cho từng người, nên cần GPU.
-  - Năm 2022, LLM đẩy job training từ 128 lên 2k–4k GPU chạy đồng bộ: một lỗi dừng cả job, khác hẳn web (retry sang máy khác). Theo Meta, tỷ lệ gián đoạn đã giảm khoảng 50 lần.
+  - Năm 2022, LLM đẩy job training từ 128 lên 2k–4k GPU chạy sync: một lỗi dừng cả job, khác hẳn web (retry sang máy khác). Theo Meta, tỷ lệ gián đoạn đã giảm khoảng 50 lần.
   - Cuối 2023 có hai cluster 24k H100; sau đó dọn trống 5 DC production để dựng một cluster 129k H100; cluster kế tiếp 1 GW (Prometheus).
 
 ## Vì sao (theo Meta)
-Mỗi giai đoạn hết đường scale ở một tầng thì xuống tầng dưới: phần mềm, rồi DC, rồi mạng, rồi edge. Thời web, chiến lược là mua phần cứng rẻ, kém tin cậy và dùng phần mềm che lỗi. Với AI, chiến lược đó không còn đúng, vì cluster training là một hệ đồng bộ hiệu năng cao.
+Mỗi giai đoạn hết đường scale ở một tầng thì xuống tầng dưới: phần mềm, rồi DC, rồi network, rồi edge. Thời web, chiến lược là mua phần cứng rẻ, kém tin cậy và dùng phần mềm che lỗi. Với AI, chiến lược đó không còn đúng, vì cluster training là một hệ sync hiệu năng cao.
 
 ## Bài học cho SWE
 - **Chuỗi kinh điển:** DB theo nhóm user → cache → tầng graph/cache chuyên dụng → nhiều DC → region và edge. Xem [[scale-doc-truoc]].

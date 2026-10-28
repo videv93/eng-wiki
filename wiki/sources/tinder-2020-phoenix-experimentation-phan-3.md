@@ -26,7 +26,7 @@ read_via: browser
 ## Thay đổi chính
 - **Hạ rào thêm metric:** metric mới chỉ cần là một rollup viết bằng truy vấn Redshift theo hợp đồng cơ bản; pipeline tự đưa nó tới trang kết quả.
 - **Chống hệ quả của nhiều metric:** nhiều metric dẫn tới chọn lọc kết quả theo định kiến; xử lý bằng hiệu chỉnh so sánh bội trong hệ thống cộng với hướng dẫn quy trình (khai báo trước 2–3 metric thành công trong giả thuyết).
-- **Thông lượng thí nghiệm:** experiment family cho user ở nhiều thí nghiệm song song; phía tính toán gom các metric giống nhau về ngữ nghĩa để xử lý theo lô metric (thay vì theo từng thí nghiệm hay từng metric).
+- **Throughput thí nghiệm:** experiment family cho user ở nhiều thí nghiệm song song; phía tính toán gom các metric giống nhau về ngữ nghĩa để batch processing metric (thay vì theo từng thí nghiệm hay từng metric).
 - **Pipeline batch Spark hằng ngày trên EMR on-demand**, chia ba khối để dễ checkpoint và bảo trì: gán thí nghiệm (giải các loại định danh), metric (từ S3 và Redshift), tổng hợp/thống kê. Hơn **80 job Spark** trong DAG; riêng khối gán thí nghiệm tăng từ 2 lên 25 job vì phải hỗ trợ pre-auth/post-auth và loại bot (bản đầu không có).
 - Lưu trữ chính trên S3, nhập metric từ Redshift sang S3; kết quả xuất sang RDS để phục vụ UI. Điều phối bằng Fireflow (Airflow + lớp service tích hợp EMR, S3, MySQL, Redshift). Theo dõi phân bổ realtime bằng Grafana.
 - **Kết quả:** chuỗi thời gian (xu hướng dài như holdout), thống kê phân bổ (bắt lỗi cấu hình sớm), thống kê tổng hợp (lift, mean, ý nghĩa thống kê so với biến thể tham chiếu chọn được, lọc và chia theo nhóm để thấy hiệu ứng không đồng nhất).

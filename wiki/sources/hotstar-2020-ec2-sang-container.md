@@ -33,7 +33,7 @@ read_via: browser   # Medium chặn crawler; đã đọc toàn văn qua trình d
   - **core image** cho Java, Python, Go đã có sẵn cấu hình môi trường và logging;
   - GoCD (chạy trên Kubernetes) cho CI/CD deploy một click; Vault/Consul cho secret.
 - **Tính năng giá trị nhất: scale theo request** ([[hotstar-2019-traffic-song-than]]).
-- **Việc phải làm khi migrate:** stress test lại từng ứng dụng trong môi trường mới (thread count, heap, kích thước hàng đợi của Java); tinh chỉnh auto-scaling của node và loại instance cho chi phí; scale ngang cả hệ thống monitoring.
+- **Việc phải làm khi migrate:** stress test lại từng ứng dụng trong môi trường mới (thread count, heap, kích thước queue của Java); tinh chỉnh auto-scaling của node và loại instance cho chi phí; scale ngang cả hệ thống monitoring.
 
 ## Kết quả
 - 2019 phục vụ IPL 2019 và World Cup 2019, tới **25 triệu user đồng thời**, trên khoảng 10 cluster Kubernetes tự vận hành.
@@ -42,7 +42,7 @@ read_via: browser   # Medium chặn crawler; đã đọc toàn văn qua trình d
 ## Bài học cho SWE
 - **Cloud vẫn có trần**: giới hạn số máy trong region, throttle API. Đỉnh cực lớn cần khởi động nhanh hơn chứ không chỉ cần thêm máy.
 - Chuyển nền tảng là dịp **chuẩn hoá** (core image, thư viện deploy, logging mặc định), tức là "đường ray" chung. Xem [[nen-tang-noi-bo-cho-service]].
-- Đổi môi trường chạy thì phải tinh chỉnh lại hiệu năng từng ứng dụng.
+- Đổi runtime thì phải tinh chỉnh lại hiệu năng từng ứng dụng.
 
 ## Liên quan
 - [[migration-khong-downtime]]

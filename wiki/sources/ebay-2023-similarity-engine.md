@@ -17,11 +17,11 @@ fulltext: true
 **[[ebay]] · 2023 · 3. Quy mô lớn · Độ khó: Khó** — [bài gốc](https://tech.ebayinc.com/engineering/ebays-blazingly-fast-billion-scale-vector-similarity-engine/)
 
 ## Bối cảnh
-- eBay (12/2022) có khoảng 134 triệu người dùng và 1,7 tỉ listing đang hoạt động. Tìm kiếm theo từ khoá vấp từ đồng âm, query đuôi dài, ý định người dùng; team CoreAI dựng một engine **ANN** để tìm listing giống nhau theo embedding (tiêu đề, thuộc tính, ảnh) và gợi ý cá nhân hoá theo lịch sử duyệt.
+- eBay (12/2022) có khoảng 134 triệu người dùng và 1,7 tỉ listing đang hoạt động. Tìm kiếm theo từ khoá vấp từ đồng âm, query long tail, ý định người dùng; team CoreAI dựng một engine **ANN** để tìm listing giống nhau theo embedding (tiêu đề, thuộc tính, ảnh) và gợi ý cá nhân hoá theo lịch sử duyệt.
 
 ## Thay đổi chính
 - **Backend ANN cắm được:** HNSW (bản sửa riêng của eBay) và ScaNN (Google, product quantization + phân vùng); hỗ trợ L2, inner product, cosine, Hamming.
-- **Index builder phân tán:** dịch vụ ingest ghi yêu cầu dựng vào kho metadata job; scheduler chia việc cho các node builder, node lỗi thì chạy lại chỗ khác; dữ liệu embedding được **chia shard** theo shard key hoặc thuật toán phân cụm, mỗi shard một index HNSW hoặc ScaNN. Shard là đơn vị scale; số shard tự chọn theo kích thước file embedding, và tự chia lại nền với ít dữ liệu di chuyển nhất.
+- **Index builder phân tán:** dịch vụ ingest ghi yêu cầu dựng vào kho metadata job; scheduler chia việc cho các node builder, node lỗi thì chạy lại chỗ khác; dữ liệu embedding được **chia shard** theo shard key hoặc thuật toán clustering, mỗi shard một index HNSW hoặc ScaNN. Shard là đơn vị scale; số shard tự chọn theo kích thước file embedding, và tự chia lại nền với ít dữ liệu di chuyển nhất.
 - **Query node** (C++): thấy index mới trên storage chung theo timestamp thì nạp ngầm vào RAM rồi **hot swap**, không downtime; mỗi shard nhân bản trên nhiều query node ở nhiều cluster để cân tải và chịu lỗi.
 - **Cập nhật gần thời gian thực:** sự kiện thêm/sửa/xoá listing đi qua pipeline NRT, gọi dịch vụ embedding, lưu vào time series DB, stream tới query node cập nhật index hnswlib trong RAM; listing mới tìm được trong vài giây.
 - **Central Control Plane** chỉ là control plane: theo dõi query node vào/ra, phân bổ shard, đưa bảng phân bổ (grid) cho Ingest Gateway; không nằm trên đường phục vụ, nên CCP sập thì ứng dụng chạy tiếp ở chế độ suy giảm với phân bổ hiện có. **Ingest Gateway** gửi query tới mọi shard, gộp và xếp kết quả theo khoảng cách, cân tải giữa các replica của cùng shard.

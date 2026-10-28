@@ -41,7 +41,7 @@ fulltext: true
 
 ## Vì sao
 - Object storage rẻ cho file lớn nhưng đắt cho thao tác nhỏ (mỗi PUT/GET là chi phí cố định và một round-trip). Database thì đã tối ưu hàng chục năm cho đọc/ghi nhỏ. Inline là dùng đúng công cụ cho từng cỡ ghi: nhỏ vào DB, lớn ra Parquet ([[batching-va-round-trip]], [[tach-compute-va-storage]]).
-- Gom lô ở phía server (flush khi đủ) giữ được ngữ nghĩa giao dịch, khác với gom ở phía client ([[pipeline-du-lieu-va-analytics]]).
+- Gom batch ở phía server (flush khi đủ) giữ được ngữ nghĩa giao dịch, khác với gom ở phía client ([[pipeline-du-lieu-va-analytics]]).
 
 ## Bài học cho SWE
 - Khi đẩy stream vào lake, đếm số file và số thao tác object storage mỗi lô, không chỉ số dòng.
