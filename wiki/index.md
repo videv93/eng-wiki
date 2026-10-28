@@ -17,10 +17,10 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - [[doi-ngon-ngu-va-runtime]]: Đổi ngôn ngữ và runtime
 - [[event-driven-va-message-queue]]: Event-driven, message queue và Kafka
 - [[failover-va-replica]]: Failover, replica và dự phòng dữ liệu
-- [[giao-dich-phan-tan]]: Giao dịch phân tán và nhất quán xuyên service
+- [[giao-dich-phan-tan]]: Distributed transaction và nhất quán xuyên service
 - [[ha-tang-llm-inference]]: Hạ tầng phục vụ LLM inference
 - [[ha-tang-tim-kiem]]: Hạ tầng tìm kiếm
-- [[he-thong-do-tre-thap]]: Hệ thống độ trễ thấp (low latency)
+- [[he-thong-do-tre-thap]]: Hệ thống low latency
 - [[hot-partition-va-thundering-herd]]: Hot partition và thundering herd
 - [[kiem-thu-do-tin-cay]]: Kiểm thử độ tin cậy (chaos, fault injection, mô phỏng tất định)
 - [[kien-truc-frontend]]: Kiến trúc frontend
@@ -43,14 +43,14 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - [[sharding-va-tach-database]]: Sharding và tách database
 - [[sinh-id-phan-tan]]: Sinh ID phân tán
 - [[stream-processing]]: Stream processing
-- [[su-co-va-postmortem]]: Sự cố và postmortem
+- [[su-co-va-postmortem]]: Incident và postmortem
 - [[tach-compute-va-storage]]: Tách compute khỏi storage
 - [[thu-nghiem-ab-va-experimentation]]: Thử nghiệm A/B và nền tảng experimentation
 - [[tracing-phan-tan]]: Tracing phân tán và log theo request
 - [[tu-dong-hoa-van-hanh]]: Tự động hoá vận hành và auto-remediation
 - [[vector-search-va-index-ann]]: Vector search và index ANN
 - [[xac-thuc-va-phan-quyen]]: Xác thực và phân quyền (authn/authz)
-- [[xu-ly-su-co-va-on-call]]: Xử lý sự cố và on-call
+- [[xu-ly-su-co-va-on-call]]: Xử lý incident và on-call
 
 ## Deep-dives
 - [[tai-do-chinh-he-thong-tao-ra]]: Khi chính hệ thống là đám đông: tải tự gây ra (2006–2026) (trả phí)

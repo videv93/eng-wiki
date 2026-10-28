@@ -1,13 +1,13 @@
 ---
 type: concept
-name: Hệ thống độ trễ thấp (low latency)
+name: Hệ thống low latency
 sources: [lmax-2011-lmax-architecture, janestreet-2015-lower-latency-gc, janestreet-2026-flex-model-feature-engineering, janestreet-2022-magic-trace, hrt-2022-huge-pages-phan-1, hrt-2022-huge-pages-phan-2, janestreet-2026-message-bus-indexing, optiver-2026-market-data-deep-learning, hrt-2021-verify-custom-hardware, hrt-2026-systemverilog-language-server, janestreet-2025-introducing-oxcaml, optiver-2026-latency-and-iteration]
 ---
-# Hệ thống độ trễ thấp (low latency)
+# Hệ thống low latency
 
 ## Bài toán
 Ở sàn giao dịch và công ty market making, mỗi giao dịch làm thay đổi thị trường cho giao dịch sau, và ai phản ứng chậm hơn thì thua. Yêu cầu không chỉ là latency trung bình thấp mà **latency ổn định ở đuôi**, ở thang micro giây tới nanosecond, kể cả trong những đợt dồn hàng trăm giao dịch trong một micro giây [[lmax-2011-lmax-architecture]]. Ở thang đó, những thứ thường bị bỏ qua thành chi phí chính:
-- **Phối hợp giữa các thread:** lock, hàng đợi, chuyển ngữ cảnh vào kernel làm mất cache.
+- **Phối hợp giữa các thread:** lock, queue, context switch vào kernel làm mất cache.
 - **Bộ nhớ:** GC pause, cấp phát trên đường nóng, trượt TLB, dịch địa chỉ.
 - **Nhánh và cache CPU:** nhánh phụ thuộc dữ liệu thị trường gần như ngẫu nhiên, CPU đoán sai.
 - **Đo lường:** profiler lấy mẫu mỗi 250 µs không thấy được sự kiện dài vài trăm nanosecond.
@@ -15,7 +15,7 @@ sources: [lmax-2011-lmax-architecture, janestreet-2015-lower-latency-gc, janestr
 Trang này gom cách các công ty giao dịch thiết kế và đo đường nóng. Latency ở hệ web thông thường (cache, fan-out, batching) ở [[cache-va-invalidation]], [[batching-va-round-trip]]; GC và đổi runtime nói chung ở [[doi-ngon-ngu-va-runtime]]; hạ tầng nghiên cứu phía sau chiến lược ở [[nghien-cuu-dinh-luong-va-backtest]].
 
 ## Diễn tiến theo thời gian
-- **2011 · LMAX:** (theo LMAX qua lời kể của Martin Fowler) loại bỏ DB giao dịch trung tâm theo kinh nghiệm Betfair; prototype actor model/SEDA cho thấy CPU tốn nhiều thời gian quản lý hàng đợi hơn chạy logic. Kết quả: toàn bộ logic nghiệp vụ **trên một thread trong RAM**, 6 triệu lệnh/giây; độ bền bằng event sourcing (snapshot đêm, ba bản xử lý song song, chuyển trong micro giây); I/O quanh nó qua **Disruptor**, ring buffer không lock theo nguyên tắc một vị trí bộ nhớ chỉ một core ghi ("mechanical sympathy"). Theo LMAX, viết test hiệu năng có ý nghĩa khó hơn viết code production. [[lmax-2011-lmax-architecture]]
+- **2011 · LMAX:** (theo LMAX qua lời kể của Martin Fowler) loại bỏ DB giao dịch trung tâm theo kinh nghiệm Betfair; prototype actor model/SEDA cho thấy CPU tốn nhiều thời gian quản lý queue hơn chạy logic. Kết quả: toàn bộ logic nghiệp vụ **trên một thread trong RAM**, 6 triệu lệnh/giây; độ bền bằng event sourcing (snapshot đêm, ba bản xử lý song song, chuyển trong micro giây); I/O quanh nó qua **Disruptor**, ring buffer không lock theo nguyên tắc một vị trí bộ nhớ chỉ một core ghi ("mechanical sympathy"). Theo LMAX, viết test hiệu năng có ý nghĩa khó hơn viết code production. [[lmax-2011-lmax-architecture]]
 - **2015 · Jane Street:** thay vì pool mọi object, sửa GC của OCaml cùng tác giả của nó: aging, incremental hơn, tách major slice khỏi minor GC, kế toán công việc làm mượt, để **ứng dụng tự lên lịch GC vào lúc rảnh**. Tail latency giảm 3 lần trên một ứng dụng production gần như chưa tune. [[janestreet-2015-lower-latency-gc]]
 - **2019→2026 · Jane Street:** engine feature Flex Model tạo mọi cấu trúc dữ liệu lúc khởi động, đường nóng chỉ đọc/ghi bộ nhớ cấp sẵn, `[@zero_alloc]` do compiler kiểm và test fail nếu cấp phát; bỏ cutoff vì nhánh phụ thuộc dữ liệu thị trường đoán kém; float unboxed nhờ OxCaml giảm tail latency khoảng 25% trong một lần replay. [[janestreet-2026-flex-model-feature-engineering]]
 - **2021 · Jane Street:** sampling profiler vô dụng với hệ phản hồi dưới 250 µs; magic-trace dùng Intel Processor Trace chụp 10 ms trước một hàm được chọn, attach bằng hardware breakpoint, xem từng lần gọi hàm ở thang nanosecond. Tìm ra regression 100 ns do một hàm thôi được inline. [[janestreet-2022-magic-trace]]
@@ -30,7 +30,7 @@ Trang này gom cách các công ty giao dịch thiết kế và đo đường n�
 
 | Trục | Lựa chọn | Ví dụ | Đánh đổi |
 |---|---|---|---|
-| Concurrency | Nhiều thread + hàng đợi (actor, SEDA) | LMAX prototype trước 2011 | Dễ nghĩ; tranh chấp ghi trên hàng đợi, mất cache |
+| Concurrency | Nhiều thread + queue (actor, SEDA) | LMAX prototype trước 2011 | Dễ nghĩ; tranh chấp ghi trên queue, mất cache |
 | | Một thread nghiệp vụ + ring buffer một-người-ghi | LMAX 2011 | Không lock, cache ấm; không được gọi dịch vụ ngoài, không rollback tự động |
 | Bộ nhớ | Pool mọi object, không cấp phát | (Jane Street mô tả là cách thường làm) | Không GC pause; code khó viết, khó suy luận |
 | | Sửa GC để ứng dụng tự lên lịch | Jane Street 2015 | Vẫn cấp phát được; phải sửa runtime |
