@@ -4,7 +4,7 @@ company: "Vercel"
 year: 2025
 url: https://nextjs.org/blog/next-16-1
 fulltext: true
-fulltext_note: "trafilatura trích bài hai lần (bản phẳng + bản có tiêu đề #); giữ bản sau (có cấu trúc), bỏ bản đầu (đợt 58, chọn tay vì undouble() bỏ qua một số bài); bản đầu có vài câu/mục danh sách bị dính chữ mà bản sau thiếu; khối mã nguồn (<pre>) và bảng không có trong bản trích"
+fulltext_note: "trafilatura trích bài hai lần (bản phẳng + bản có tiêu đề #); tools/fetch_urls.py undouble() tự loại bản lặp (đợt 58), không chọn tay; khối mã nguồn (<pre>) và bảng không có trong bản trích"
 ---
 `next dev`is now stable and on by default. Compiler artifacts are stored on disk, leading to significantly faster compile times when restarting your development server, especially in large projects.
 Internal applications at Vercel have been dogfooding this for the past year. To learn more about how we built file system caching for Turbopack, watch Luke Sandberg's talk at Next.js Conf.

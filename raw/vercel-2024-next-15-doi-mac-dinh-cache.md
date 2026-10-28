@@ -4,7 +4,7 @@ company: "Vercel"
 year: 2024
 url: https://nextjs.org/blog/next-15
 fulltext: true
-fulltext_note: "trafilatura trích bài hai lần (bản phẳng + bản có tiêu đề #); giữ bản sau (có cấu trúc), bỏ bản đầu (đợt 58, chọn tay vì undouble() bỏ qua một số bài); bản đầu có vài câu/mục danh sách bị dính chữ mà bản sau thiếu; khối mã nguồn (<pre>) và bảng không có trong bản trích"
+fulltext_note: "trafilatura trích bài hai lần (bản phẳng + bản có tiêu đề #); tools/fetch_urls.py undouble() tự loại bản lặp (đợt 58), không chọn tay; khối mã nguồn (<pre>) và bảng không có trong bản trích"
 ---
 Next.js 15 is officially stable and ready for production. This release builds on the updates from both RC1 and RC2. We've focused heavily on stability while adding some exciting updates we think you'll love. Try Next.js 15 today:
 

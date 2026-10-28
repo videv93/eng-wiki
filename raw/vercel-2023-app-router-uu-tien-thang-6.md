@@ -4,7 +4,7 @@ company: "Vercel"
 year: 2023
 url: https://nextjs.org/blog/june-2023-update
 fulltext: true
-fulltext_note: "trafilatura trích bài hai lần (bản phẳng + bản có tiêu đề #); giữ bản sau (có cấu trúc), bỏ bản đầu (đợt 58, chọn tay vì undouble() bỏ qua một số bài); bản đầu có vài câu/mục danh sách bị dính chữ mà bản sau thiếu; khối mã nguồn (<pre>) và bảng không có trong bản trích"
+fulltext_note: "trafilatura trích bài hai lần (bản phẳng + bản có tiêu đề #); tools/fetch_urls.py undouble() tự loại bản lặp (đợt 58), không chọn tay; khối mã nguồn (<pre>) và bảng không có trong bản trích"
 ---
 The App Router represents a new foundation for the future of Next.js, but we recognize there are opportunities to make the experience better. We'd like to give an update on what our current priorities are.
 

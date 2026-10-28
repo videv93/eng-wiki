@@ -4,7 +4,7 @@ company: "Vercel"
 year: 2022
 url: https://nextjs.org/blog/next-12-2
 fulltext: true
-fulltext_note: "trafilatura trích bài hai lần (bản phẳng + bản có tiêu đề #); giữ bản sau (có cấu trúc), bỏ bản đầu (đợt 58, chọn tay vì undouble() bỏ qua một số bài); bản đầu có vài câu/mục danh sách bị dính chữ mà bản sau thiếu; khối mã nguồn (<pre>) và bảng không có trong bản trích"
+fulltext_note: "trafilatura trích bài hai lần (bản phẳng + bản có tiêu đề #); tools/fetch_urls.py undouble() tự loại bản lặp (đợt 58), không chọn tay; khối mã nguồn (<pre>) và bảng không có trong bản trích"
 ---
 We're excited to announce Middleware is now stable in 12.2 and has an improved API based on feedback from users.
 

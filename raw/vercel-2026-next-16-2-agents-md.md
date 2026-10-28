@@ -4,7 +4,7 @@ company: "Vercel"
 year: 2026
 url: https://nextjs.org/blog/next-16-2-ai
 fulltext: true
-fulltext_note: "trafilatura trích bài hai lần (bản phẳng + bản có tiêu đề #); giữ bản sau (có cấu trúc), bỏ bản đầu (đợt 58, chọn tay vì undouble() bỏ qua một số bài); bản đầu có vài câu/mục danh sách bị dính chữ mà bản sau thiếu; khối mã nguồn (<pre>) và bảng không có trong bản trích"
+fulltext_note: "trafilatura trích bài hai lần (bản phẳng + bản có tiêu đề #); tools/fetch_urls.py undouble() tự loại bản lặp (đợt 58), không chọn tay; khối mã nguồn (<pre>) và bảng không có trong bản trích"
 ---
 Next.js 16.2 includes several improvements designed for AI-assisted development. These changes make it easier for agents to understand your project, debug issues from the terminal, and inspect running apps — all without requiring a browser.
 

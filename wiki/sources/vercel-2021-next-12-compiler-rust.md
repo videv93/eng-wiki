@@ -23,7 +23,8 @@ fulltext: true
 - **Minify bằng SWC (nhanh hơn Terser 7 lần, theo Vercel) để tuỳ chọn** cho tới khi kiểm chứng đủ, vì nó thay một hạ tầng đã dùng nhiều năm.
 - **Middleware:** code chạy trước request (rewrite, redirect, header) trên runtime hạn chế theo Web API, chạy cả ở `next start` lẫn edge.
 - **Output file tracing:** đưa `@vercel/nft` (đã chạy hơn 2 năm trên Vercel) vào framework: mỗi trang/API route có danh sách file cần thiết, thay tuỳ chọn `target` gom mọi phụ thuộc vào bundle; hướng tới output standalone cho image Docker nhỏ.
-- Thử nghiệm: React Server Components, SSR streaming; ES modules ưu tiên hơn CommonJS mặc định.
+- Thử nghiệm: React Server Components, SSR streaming, import ES module qua URL.
+- Mặc định từ 12: ES modules được ưu tiên hơn CommonJS (thử nghiệm từ 11.1); module chỉ có CommonJS vẫn import được.
 
 ## Bài học cho SWE
 - Đổi công cụ build sang ngôn ngữ native vẫn giữ lối thoát: ai có cấu hình cũ thì tự rơi về đường cũ, phần rủi ro (minify) để tuỳ chọn.

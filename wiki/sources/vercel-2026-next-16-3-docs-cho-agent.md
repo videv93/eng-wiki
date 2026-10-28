@@ -19,7 +19,7 @@ fulltext: true
 > Vercel vừa làm framework Next.js vừa bán nền tảng chạy nó; nhận định về sản phẩm của họ trong trang này đều là "theo Vercel". Thông báo phát hành (release note) phần dành cho agent.
 
 ## Thay đổi chính
-- **Một kênh kiến thức thay ba kênh:** `next dev` tự ghi và cập nhật khối trỏ tới tài liệu đóng gói trong `AGENTS.md` (chỉ khi phát hiện agent, giữ nguyên phần ngoài marker, tắt được). Vì tài liệu đã tới agent qua đường đó, Vercel **bỏ các Skill kiến thức** và **bỏ công cụ knowledge base khỏi MCP server**; Skill chỉ còn cho quy trình nhiều bước.
+- **Một kênh kiến thức thay hai kênh:** `next dev` tự ghi và cập nhật khối trỏ tới tài liệu đóng gói trong `AGENTS.md` (chỉ khi phát hiện agent, giữ nguyên phần ngoài marker, tắt được). Vì tài liệu đã tới agent qua đường đó, Vercel **bỏ các Skill kiến thức** và **bỏ công cụ knowledge base khỏi MCP server**; Skill chỉ còn cho quy trình nhiều bước.
 - **MCP gọn lại, thêm công cụ compile:** `get_compilation_issues` cho cả project và `compile_route` cho một route trả lời "code có compile không" từ dev server đang chạy, thay cho chạy `next build` (quá nặng khi đang sửa).
 - **Lỗi viết cho agent:** overlay và terminal (cả `next build`, log CI) hiện menu cách sửa có nhãn; mỗi lỗi có trang riêng mô tả mẫu sửa, đánh đổi giữa các cách và các bẫy hay gặp.
 - **Tài liệu dạng Markdown:** thêm `.md` vào URL hoặc gửi `Accept: text/markdown`; có `llms.txt`.

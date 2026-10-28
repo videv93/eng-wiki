@@ -50,7 +50,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 | 2026 | 4. Điều chỉnh | 16.3 cho agent (release note): next dev tự ghi AGENTS.md, bỏ Skill kiến thức và knowledge base của MCP, thêm công cụ compile, trang lỗi viết cho agent (bài 6/2026). | [[vercel-2026-next-16-3-docs-cho-agent]] |
 | 2026 | 3. Quy mô lớn | Turbopack 16.3 (release note): đẩy cache khỏi RAM khi đã có trên đĩa, cache đĩa cho next build (CI phải giữ .next/cache), React Compiler bản Rust (bài 6/2026). | [[vercel-2026-turbopack-giam-bo-nho]] |
 | 2026 | 3. Quy mô lớn | Vercel Connect GA (thông báo sản phẩm): token xin lúc chạy qua OIDC của deployment, ngắn hạn, hẹp theo bước; webhook không cần signing secret trong app (bài 8/2026). | [[vercel-2026-connect-token-ngan-han]] |
-| 2026 | 4. Điều chỉnh | Backlog issue Next.js: agent nghiên cứu chỉ đọc trong sandbox thay bot đóng theo thời gian; theo Vercel đóng 1.462 issue trong khoảng 3 tuần, có đường mở lại (bài 9/2026). | [[vercel-2026-dong-1500-issue-bang-agent]] |
+| 2026 | 4. Điều chỉnh | Backlog issue Next.js: agent nghiên cứu chỉ đọc trong sandbox thay bot đóng theo thời gian; theo Vercel đóng 1.462 issue trong khoảng 3 tuần (kể cả vài issue đóng ngoài luồng review của agent), có đường mở lại (bài 9/2026). | [[vercel-2026-dong-1500-issue-bang-agent]] |
 
 ## Concept liên quan
 - [[bao-mat-ha-tang-va-secret]]
