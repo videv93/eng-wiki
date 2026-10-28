@@ -135,4 +135,5 @@ Chia dữ liệu và tải ra nhiều máy chỉ hiệu quả khi tải **chia �
 - Liên hệ: [[cache-va-invalidation]] (lease/single-flight, invalidate giữa region, cache như một dịch vụ).
 - Liên hệ: [[load-shedding-va-backpressure]] (rate limit, cắt tải, bulkhead, backpressure: cách điều tiết tải đã dồn).
 - Liên hệ: [[load-test-va-capacity]] (diễn tập đỉnh nhọn do push trước ngày ra mắt: Tinder 2019).
+- Đọc sâu (trả phí): [[tai-do-chinh-he-thong-tao-ra]] (tải do chính hệ thống tạo ra: bảng chẩn đoán, phép tính, mẫu tự audit, lộ trình đọc).
 - Liên hệ: [[multi-tenancy-va-co-lap-tenant]] (noisy neighbor: tenant lớn là hot key ở cấp khách hàng; công bằng theo key, shuffle sharding).

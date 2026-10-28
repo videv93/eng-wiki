@@ -52,6 +52,9 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - [[xac-thuc-va-phan-quyen]]: Xác thực và phân quyền (authn/authz)
 - [[xu-ly-su-co-va-on-call]]: Xử lý sự cố và on-call
 
+## Deep-dives
+- [[tai-do-chinh-he-thong-tao-ra]]: Khi chính hệ thống là đám đông: tải tự gây ra (2006–2026) (trả phí)
+
 ## Companies
 - [[achievers]]: Achievers (2022–2023, 4 nguồn)
 - [[airbnb]]: Airbnb (2011–2026, 20 nguồn)

@@ -12,10 +12,12 @@ def meta(p):
 
 pages = {p.stem: p for p in W.rglob("*.md") if p.name not in ("index.md", "log.md")}
 out = ["# Index", "", "Mục lục wiki. Đọc file này đầu tiên khi query.", "", "- [[overview]]: lộ trình tổng", ""]
-for kind, folder in [("Concepts", "concepts"), ("Companies", "companies")]:
+for kind, folder in [("Concepts", "concepts"), ("Deep-dives", "deep-dives"), ("Companies", "companies")]:
     out.append(f"## {kind}")
     for p in sorted((W / folder).glob("*.md")):
         m = meta(p); extra = m.get("years", "")
+        if folder == "deep-dives":  # index nằm phía miễn phí: chỉ tiêu đề, không mô tả hay kết luận
+            out.append(f"- [[{p.stem}]]: {m['title']} (trả phí)"); continue
         out.append(f"- [[{p.stem}]]: {m['title']}" + (f" ({extra}, {m.get('sources')} nguồn)" if extra else ""))
     out.append("")
 out.append("## Sources (theo năm)")
