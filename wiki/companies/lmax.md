@@ -7,7 +7,7 @@ sources: 1
 # LMAX
 
 ## Mạch tiến hoá
-Sàn giao dịch phái sinh cho nhà đầu tư cá nhân, thuộc Betfair. Nguồn duy nhất trong wiki là bài năm 2011 của Martin Fowler, viết theo lời kể của đội LMAX: sau khi prototype actor model cho thấy CPU bận quản lý hàng đợi hơn chạy logic, họ đưa toàn bộ logic sàn lên một thread trong RAM (6 triệu lệnh/giây), bền nhờ event sourcing và ba bản chạy song song, với I/O xung quanh qua Disruptor, một ring buffer không lock [[lmax-2011-lmax-architecture]].
+Sàn giao dịch phái sinh cho nhà đầu tư cá nhân, thuộc Betfair. Nguồn duy nhất trong wiki là bài năm 2011 của Martin Fowler, viết theo lời kể của đội LMAX: sau khi prototype actor model cho thấy CPU bận quản lý queue hơn chạy logic, họ đưa toàn bộ logic sàn lên một thread trong RAM (6 triệu lệnh/giây), bền nhờ event sourcing và ba bản chạy song song, với I/O xung quanh qua Disruptor, một ring buffer không lock [[lmax-2011-lmax-architecture]].
 
 ## Timeline
 Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).

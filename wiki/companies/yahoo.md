@@ -17,7 +17,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 | 2009 | 2. Tăng trưởng | BookKeeper: log nhân bản theo quorum, ban đầu làm WAL cho HDFS. | [[yahoo-2015-bookkeeper]] |
 | 2015 | 3. Quy mô lớn | Cloud Messaging Service trên BookKeeper: 10 tỷ message/ngày, 250+ server, 25.000 queue. | [[yahoo-2015-bookkeeper]] |
 | 2015 | 3. Quy mô lớn | Khoảng 2.300 node Storm; tự viết benchmark streaming (Kafka → Redis, cửa sổ 10 giây): Storm, Flink latency dưới giây, Spark micro-batch bậc thang. | [[yahoo-2015-streaming-benchmark]] |
-| 2017 | 3. Quy mô lớn | Screwdriver (open source): 25.000 build/ngày, pipeline trong repo, môi trường tạm cho PR, rollback bằng chạy lại trạng thái lưu; từ lớp trên Jenkins sang tự viết. | [[yahoo-2017-screwdriver]] |
+| 2017 | 3. Quy mô lớn | Screwdriver (open source): 25.000 build/ngày, pipeline trong repo, ephemeral environment cho PR, rollback bằng chạy lại trạng thái lưu; từ lớp trên Jenkins sang tự viết. | [[yahoo-2017-screwdriver]] |
 
 ## Concept liên quan
 - [[batching-va-round-trip]]

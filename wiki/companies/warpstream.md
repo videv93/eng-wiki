@@ -16,11 +16,11 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 |---|---|---|---|
 | 2024 | 2. Tăng trưởng | Billing theo usage với Orb: event time series có idempotency key, heartbeat cụm, Proxy gom byte vào/ra hai tầng trong bộ nhớ theo tenant. | [[warpstream-2024-billing-theo-usage]] |
 | 2024 | 3. Quy mô lớn | (Nhà cung cấp) BYOC không cần quyền vào tài khoản khách: agent không trạng thái chỉ cần bucket + outbound. | [[warpstream-2024-byoc-secure-by-default]] |
-| 2025 | 3. Quy mô lớn | Multi-Region Cluster: quorum 3 bucket, control plane đa region nhất quán mạnh, leader theo latency; latency tăng 80–100 ms. | [[warpstream-2025-chiu-su-co-region]] |
+| 2025 | 3. Quy mô lớn | Multi-Region Cluster: quorum 3 bucket, control plane đa region strong consistency, leader theo latency; latency tăng 80–100 ms. | [[warpstream-2025-chiu-su-co-region]] |
 | 2025 | 3. Quy mô lớn | (Bài của Grafana Labs) Mimir tách đường ghi/đọc qua Kafka; Grafana Cloud chọn WarpStream để chạy đa AZ không phí giữa AZ. | [[warpstream-2025-grafana-labs-kien-truc]] |
 | 2025 | 3. Quy mô lớn | (Case study Robinhood) Log từ Kafka trên EBS sang WarpStream: migration hai pha, HPA theo AZ, rẻ hơn 45%. | [[warpstream-2025-robinhood-logging]] |
 | 2025 | 4. Điều chỉnh | (Nhà cung cấp) Schema Linking: reconcile liên tục schema registry nguồn sang WarpStream, giữ nguyên schema ID, control plane chỉ thấy metadata. | [[warpstream-2025-schema-linking]] |
-| 2026 | 4. Điều chỉnh | Orbit Auto Migration: proxy chuyển tiếp produce về cụm Kafka cũ, cutover từng topic bằng máy trạng thái và lease. | [[warpstream-2026-orbit-kafka-migration]] |
+| 2026 | 4. Điều chỉnh | Orbit Auto Migration: proxy chuyển tiếp produce về cụm Kafka cũ, cutover từng topic bằng state machine và lease. | [[warpstream-2026-orbit-kafka-migration]] |
 | 2026 | 4. Điều chỉnh | Lightning Topics (ack trước khi sắp thứ tự, theo LazyLog) và Ripcord Mode (nhận produce khi Control Plane sập). | [[warpstream-2026-delayed-sequencing]] |
 
 ## Concept liên quan

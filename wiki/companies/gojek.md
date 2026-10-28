@@ -7,7 +7,7 @@ sources: 3
 # Gojek
 
 ## Mạch tiến hoá
-Dịch vụ tìm tài xế của Gojek đi từ Postgres (không chịu được vị trí cập nhật liên tục) sang Redis, rồi khi GoFood và Logistics tăng trưởng thì phải scale ngang: đẩy đọc sang replica nhờ lệnh EVAL_RO họ đề xuất cho Redis, chia query geo cho nhiều node, chấp nhận kết quả một phần khi hết timeout [[gojek-2022-geo-search-10x]]. Trước đó, năm 2020, team Engineering Platform mô tả cách theo kịp nhịp nâng cấp Kubernetes mỗi quý trên GKE bằng playbook, luân phiên người và tự động hoá dần [[gojek-2020-nang-cap-kubernetes-gke]]. Cùng năm, đội Data Engineering mô tả cách giám sát hơn một nghìn pipeline Airflow bằng heartbeat và độ trễ lập lịch [[gojek-2020-giam-sat-airflow]].
+Dịch vụ tìm tài xế của Gojek đi từ Postgres (không chịu được vị trí cập nhật liên tục) sang Redis, rồi khi GoFood và Logistics tăng trưởng thì phải scale ngang: đẩy đọc sang replica nhờ lệnh EVAL_RO họ đề xuất cho Redis, chia query geo cho nhiều node, chấp nhận kết quả một phần khi hết timeout [[gojek-2022-geo-search-10x]]. Trước đó, năm 2020, team Engineering Platform mô tả cách theo kịp nhịp nâng cấp Kubernetes mỗi quý trên GKE bằng playbook, luân phiên người và tự động hoá dần [[gojek-2020-nang-cap-kubernetes-gke]]. Cùng năm, đội Data Engineering mô tả cách giám sát hơn một nghìn pipeline Airflow bằng heartbeat và latency lập lịch [[gojek-2020-giam-sat-airflow]].
 
 ## Timeline
 Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).

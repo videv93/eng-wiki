@@ -18,7 +18,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 | 2016 | 3. Quy mô lớn | Deploy trước merge bằng "train" gom tới 15 PR, hay trật bánh, có lần chờ hơn 8 giờ (bài 2024). | [[github-2024-merge-queue]] |
 | 2017 | 4. Điều chỉnh | SDK @octokit/rest: định nghĩa endpoint sinh từ tài liệu mỗi đêm, tách core + plugin, v17 còn 10 dòng (2017–2020, bài 4/2020). | [[github-2020-javascript-sdk-48k-dong]] |
 | 2019 | 3. Quy mô lớn | `mysql1` 950K query/giây; bắt đầu schema domain, query/transaction linter. | [[github-2021-partitioning-mysql]] |
-| 2020 | 3. Quy mô lớn | Developer gấp đôi làm chatops vỡ; deploy dạng máy trạng thái: canary 2% → 20% → 100%, gate 5 phút. | [[github-2021-cai-thien-deploy]] |
+| 2020 | 3. Quy mô lớn | Developer gấp đôi làm chatops vỡ; deploy dạng state machine: canary 2% → 20% → 100%, gate 5 phút. | [[github-2021-cai-thien-deploy]] |
 | 2021 | 3. Quy mô lớn | Dời 130 bảng bận nhất sang cluster riêng (write-cutover vài chục ms); tải mỗi host giảm 50%. | [[github-2021-partitioning-mysql]] |
 | 2021 | 3. Quy mô lớn | Merge queue: gom nhóm động, tự loại PR xung đột; chuyển dần 2021–2023; 2.500 PR/tháng, thời gian chờ −33% (bài 2024). | [[github-2024-merge-queue]] |
 | 2023 | 2. Tăng trưởng | Search của GitHub Docs: từ index trong bộ nhớ Node.js sang Elasticsearch; một query với ma trận boost và độ phổ biến. | [[github-2023-docs-search]] |

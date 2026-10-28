@@ -17,7 +17,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 | 2013 | 4. Điều chỉnh | Đội bảo mật từ gác cổng sang feedback-driven: RFC, security champion; công cụ ownership EC2 (Cloud Inquisitor) lần đầu gây sự cố cho League (bài 2017). | [[riotgames-2017-evolution-of-security]] |
 | 2015 | 3. Quy mô lớn | Server chat: Erlang + C, Mnesia nhân bản, tự lành sau netsplit; khoảng 1 tỷ event/ngày, năm số 9. | [[riotgames-2015-chat-phan-2-servers]] |
 | 2015 | 3. Quy mô lớn | Lưu trữ chat: MySQL (primary/backup/ETL) sang Riak co-locate, CRDT; một nửa người chơi đã chuyển cuối 2015. | [[riotgames-2015-chat-phan-3-persistence]] |
-| 2016 | 3. Quy mô lớn | Test pipeline cho League client update: staging suite cho test không ổn định, ghép plugin mới với bản Last Known Good, test về repo của plugin. | [[riotgames-2016-test-pipeline-league-client]] |
+| 2016 | 3. Quy mô lớn | Test pipeline cho League client update: staging suite cho flaky test, ghép plugin mới với bản Last Known Good, test về repo của plugin. | [[riotgames-2016-test-pipeline-league-client]] |
 | 2018 | 3. Quy mô lớn | Redis của rate limiter vào rCluster sập toàn bộ; fault injection tự động tìm lỗi IP tái dùng và bầu leader treo, rồi chạy 100 test/ngày ở production (bài 2019). | [[riotgames-2019-fault-injection-testing]] |
 | 2020 | 3. Quy mô lớn | VALORANT: harness Go giả lập 2 triệu người chơi mỗi shard; dữ liệu chia theo service rồi 64 bảng theo hash. | [[riotgames-2020-load-test-valorant]] |
 | 2021 | 2. Tăng trưởng | CI/CD của Legends of Runeterra: nhánh phân cấp, môi trường test theo nhánh, build plan theo hash, Iteration vs Merge Readiness; 50 dependency ≈ 60% tin cậy. | [[riotgames-2021-runeterra-cicd]] |

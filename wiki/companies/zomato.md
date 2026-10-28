@@ -14,7 +14,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 
 | Năm | Giai đoạn | Thay đổi | Nguồn |
 |---|---|---|---|
-| 2016 | 2. Tăng trưởng | Feed Redis → Cassandra (2 DC × 3 node, khoảng 60 triệu key); ghi kép; EBS là nút cổ chai. | [[zomato-2016-feed-redis-sang-cassandra]] |
+| 2016 | 2. Tăng trưởng | Feed Redis → Cassandra (2 DC × 3 node, khoảng 60 triệu key); dual write; EBS là nút cổ chai. | [[zomato-2016-feed-redis-sang-cassandra]] |
 
 ## Concept liên quan
 - [[chon-database-theo-workload]]
