@@ -7,7 +7,7 @@ sources: 5
 # Two Sigma
 
 ## Mạch tiến hoá
-Quỹ đầu tư định lượng; blog nghiêng về nền tảng cho researcher. Khoảng 2015, scheduler Cook đưa công bằng và preemption vào một cụm compute dùng chung để job interactive của researcher không phải chờ batch qua đêm [[twosigma-2016-cook-scheduler]]. Giữa 2017 họ ghép Kafka, Logstash, Elasticsearch để đo từng query trên một nền tảng dữ liệu nghiên cứu tới 50.000 query/giây [[twosigma-2019-metrics-system]]; năm 2018 mở mã nguồn Flint, thư viện chuỗi thời gian trên Spark với asof join [[twosigma-2018-flint]]. Năm 2021, migration hạ tầng chuyển từ project manager và bảng tính sang ADMIRE, nơi phạm vi là code và ticket là tự động [[twosigma-2021-admire-migrations]]. Năm 2025, theo Two Sigma, dữ liệu từ hàng nghìn nguồn được quản lý như code: BigQuery, dbt, Terraform, version để replay [[twosigma-2025-data-as-code]].
+Quỹ đầu tư định lượng; blog nghiêng về nền tảng cho researcher. Khoảng 2015, scheduler Cook đưa công bằng và preemption vào một cluster compute dùng chung để job interactive của researcher không phải chờ batch qua đêm [[twosigma-2016-cook-scheduler]]. Giữa 2017 họ ghép Kafka, Logstash, Elasticsearch để đo từng query trên một nền tảng dữ liệu nghiên cứu tới 50.000 query/giây [[twosigma-2019-metrics-system]]; năm 2018 mở mã nguồn Flint, thư viện chuỗi thời gian trên Spark với asof join [[twosigma-2018-flint]]. Năm 2021, migration hạ tầng chuyển từ project manager và bảng tính sang ADMIRE, nơi phạm vi là code và ticket là tự động [[twosigma-2021-admire-migrations]]. Năm 2025, theo Two Sigma, dữ liệu từ hàng nghìn nguồn được quản lý như code: BigQuery, dbt, Terraform, version để replay [[twosigma-2025-data-as-code]].
 
 ## Timeline
 Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).

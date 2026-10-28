@@ -15,8 +15,8 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 | Năm | Giai đoạn | Thay đổi | Nguồn |
 |---|---|---|---|
 | 2019 | 2. Tăng trưởng | Dự đoán thời gian chờ: Spark train, Python + model server Java phục vụ, feature blueprint, dark launch rồi rollout chậm. | [[yelp-2019-du-doan-thoi-gian-cho]] |
-| 2020 | 3. Quy mô lớn | Operator Cassandra trên Kubernetes: reconcile, scale từng pod, khoá etcd giữa region. | [[yelp-2020-cassandra-kubernetes-operator]] |
-| 2021 | 3. Quy mô lớn | Kafka on PaaSTA: broker thành pod với EBS gắn lại được, operator + Cruise Control; dựng cụm nhanh gấp đôi. | [[yelp-2021-kafka-on-paasta-phan-1]] |
+| 2020 | 3. Quy mô lớn | Operator Cassandra trên Kubernetes: reconcile, scale từng pod, etcd lock giữa region. | [[yelp-2020-cassandra-kubernetes-operator]] |
+| 2021 | 3. Quy mô lớn | Kafka on PaaSTA: broker thành pod với EBS gắn lại được, operator + Cruise Control; dựng cluster nhanh gấp đôi. | [[yelp-2021-kafka-on-paasta-phan-1]] |
 | 2021 | 3. Quy mô lớn | Failover hai region: mỗi service luôn đủ container cho 2x traffic, autotuned defaults. | [[yelp-2021-failover-strategy]] |
 | 2022 | 3. Quy mô lớn | Migrate từ EC2: hai đường vào, gấp đôi broker, remove_broker từng cái, rollback bằng git revert Terraform. | [[yelp-2022-kafka-on-paasta-phan-2]] |
 | 2022 | 4. Điều chỉnh | Flow → TypeScript từng package (570 package, 1,4 triệu dòng) từ 2022 tới 2/2026; flowgen làm cầu nối, hạn EoL theo quý (bài 2026). | [[yelp-2026-flow-sang-typescript]] |

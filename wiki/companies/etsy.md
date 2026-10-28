@@ -16,9 +16,9 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 |---|---|---|---|
 | 2010 | 2. Tăng trưởng | Shard MySQL qua ORM tự viết + index DB lưu ánh xạ. | [[etsy-2026-sharding-sang-vitess]] |
 | 2017 | 3. Quy mô lớn | Chất lượng JPEG theo từng ảnh (tìm nhị phân theo SSIM lúc upload): ảnh −25–30%, đỡ chi phí CDN. | [[etsy-2017-giam-kich-thuoc-anh]] |
-| 2017 | 3. Quy mô lớn | memcached/Varnish: consistent hashing Ketama; cache smearing cho key nóng làm bão hoà card mạng. | [[etsy-2017-consistent-hashing-cache-smearing]] |
+| 2017 | 3. Quy mô lớn | memcached/Varnish: consistent hashing Ketama; cache smearing cho key nóng làm bão hoà network card. | [[etsy-2017-consistent-hashing-cache-smearing]] |
 | 2018 | 3. Quy mô lớn | Đưa Vitess vào giữa ORM và MySQL; shard các bảng payments bằng vindex. | [[etsy-2026-sharding-sang-vitess]] |
-| 2020 | 4. Điều chỉnh | Xong chuyển lên GCP; team FinOps dự báo theo chi phí mỗi visit, tối ưu GCS, CPU mới, nén mạng (2023–2024). | [[etsy-2024-du-bao-chi-phi-cloud]] |
+| 2020 | 4. Điều chỉnh | Xong chuyển lên GCP; team FinOps dự báo theo chi phí mỗi visit, tối ưu GCS, CPU mới, nén network (2023–2024). | [[etsy-2024-du-bao-chi-phi-cloud]] |
 | 2020 | 3. Quy mô lớn | Chuyển frontend (hơn 17.000 file JS) sang TypeScript strict từng file, từng team; kiểu API sinh từ OpenAPI (bài 2021). | [[etsy-2021-hanh-trinh-typescript]] |
 | 2020 | 3. Quy mô lớn | Mùa lễ 2020: Slush, báo GCP cận trên, scale day 15+ đội ở 3x traffic; Cyber Monday 1,5 triệu QPS MySQL, deploy giờ cao điểm (bài 2/2021). | [[etsy-2021-chuan-bi-mua-le-2020]] |
 | 2020→2022 | 4. Điều chỉnh | Thanh toán lên Vitess (12/2020–5/2022): 23 bảng, 40 tỉ dòng, 40 shard; shard theo shop_id cho ledger, khoá sẵn có cho payments; giảm 60% tải. | [[etsy-2023-payments-vitess-phan-1]] |

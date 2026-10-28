@@ -25,7 +25,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 | 2018 | 3. Quy mô lớn | Feed sinh lúc đọc: Apiary, Polaris, Aperture, Scorpion, Pixie; chuyển sang C++/RocksDB, Rocksplicator. | [[pinterest-2018-kien-truc-feed]] |
 | 2020 | 3. Quy mô lớn | Cache: hàng nghìn máy, hàng trăm TB, hơn 150M req/s; mcrouter sidecar, extstore, replicate xuyên AZ. | [[pinterest-2020-scale-cache]] |
 | 2020 | 3. Quy mô lớn | CI monorepo Java Optimus: build-collector chọn target bằng Bazel rdeps, release rule riêng, chạy song song; P50 52 → 19 phút (bài 2021). | [[pinterest-2021-ci-nhanh-hon-50]] |
-| 2020 | 3. Quy mô lớn | Sự cố OOM app iOS khi bật HTTP/2: HTTPBodyStream thiếu delegate gặp redirect; endpoint test qua thí nghiệm (bài 2021). | [[pinterest-2021-su-co-oom-ios]] |
+| 2020 | 3. Quy mô lớn | Incident OOM app iOS khi bật HTTP/2: HTTPBodyStream thiếu delegate gặp redirect; endpoint test qua thí nghiệm (bài 2021). | [[pinterest-2021-su-co-oom-ios]] |
 | 2021 | 3. Quy mô lớn | Ads streaming: hai pipeline Kafka Streams hot-hot, Health Monitor, chuyển tự động có grace period. | [[pinterest-2021-ads-streaming-ha]] |
 
 ## Concept liên quan

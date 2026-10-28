@@ -19,7 +19,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 | 2015 | 4. Điều chỉnh | App Kite: Android native (2015) → React Native cho iOS (2017) → viết lại bằng Flutter (2018–2019), đội mobile hai người (bài 1/2022). | [[zerodha-2022-native-react-native-flutter]] |
 | 2020 | 3. Quy mô lớn | Shard DB Console (gần 20 TB) theo năm tài chính bằng postgres_fdw trong dưới 2 giờ; Postgres làm hot cache. | [[zerodha-2021-working-with-postgresql]] |
 | 2020 | 3. Quy mô lớn | Veto: reverse proxy kiểm tra lệnh trước OMS; luật bỏ DSL govaluate sang Go plugin (503 vs 907 ns/op), test đi kèm từng luật, hot reload. | [[zerodha-2020-business-dsl]] |
-| 2020 | 3. Quy mô lớn | Giám sát hạ tầng lai (2 DC + AWS): Prometheus mỗi cụm remote write về VictoriaMetrics, Alertmanager tập trung, rule qua CI. | [[zerodha-2020-monitoring-prometheus]] |
+| 2020 | 3. Quy mô lớn | Giám sát hạ tầng lai (2 DC + AWS): Prometheus mỗi cluster remote write về VictoriaMetrics, Alertmanager tập trung, rule qua CI. | [[zerodha-2020-monitoring-prometheus]] |
 | 2021 | 3. Quy mô lớn | Hơn 1 triệu user đồng thời; ticker và Console viết lại bằng Go; tự host FOSS. | [[zerodha-2021-scale-bang-le-thuong]] |
 
 ## Concept liên quan

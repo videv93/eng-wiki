@@ -14,7 +14,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 
 | Năm | Giai đoạn | Thay đổi | Nguồn |
 |---|---|---|---|
-| 2008 | 4. Điều chỉnh | Forecast nhu cầu: chuỗi thời gian vá theo ngoại lệ → random forest chung (SQRF) → mạng nơ-ron trên quantile loss → MQ-RNN/CNN → MQTransformer 2020 (bài 2021). | [[amazon-2021-lich-su-forecast]] |
+| 2008 | 4. Điều chỉnh | Forecast nhu cầu: chuỗi thời gian vá theo ngoại lệ → random forest chung (SQRF) → neural network trên quantile loss → MQ-RNN/CNN → MQTransformer 2020 (bài 2021). | [[amazon-2021-lich-su-forecast]] |
 | 2014 | 3. Quy mô lớn | Apollo: dịch vụ deploy chung sau khi chuyển sang SOA; rolling update, ngưỡng tự dừng, 50 triệu deploy/12 tháng (năm Apollo ra đời không nêu). | [[amazon-2014-apollo-deployment]] |
 
 ## Concept liên quan
