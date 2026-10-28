@@ -10,7 +10,7 @@ Database quan hệ không chạy SQL theo đúng cách nó được viết. **Qu
 
 Hệ quả cho hệ đang lớn:
 - Một query nhanh hôm qua có thể chậm cả nghìn lần hôm nay **mà không đổi code**, chỉ vì dữ liệu lớn lên hoặc thống kê được tính lại.
-- Plan sai không chỉ làm chậm một query: nó quét hàng chục GB, đẩy dữ liệu nóng khỏi cache, kéo chậm cả DB.
+- Plan sai không chỉ làm chậm một query: nó quét hàng chục GB, đẩy hot data khỏi cache, kéo chậm cả DB.
 - Có index chưa đủ: planner phải *tin* rằng index đó rẻ.
 - Index không miễn phí: **mọi insert trả tiền cho mọi index** (một lần đi cây, một bản ghi WAL), còn chỉ những query dùng nó mới hưởng lợi.
 

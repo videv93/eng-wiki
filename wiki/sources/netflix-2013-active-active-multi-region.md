@@ -23,7 +23,7 @@ fulltext: true
 - Giữa 2013, dự án **Isthmus** đã chống được incident ELB toàn region (bài học từ đêm Giáng sinh 2012). Bước tiếp: active-active đầy đủ giữa us-east-1 và us-west-2, xong trong vài tháng.
 
 ## Thay đổi chính
-- **Điều kiện:** service trên đường gọi của user phải stateless (mọi sao chép trạng thái nằm ở tầng dữ liệu), chỉ dùng tài nguyên trong cùng region (ứng dụng ghi S3 phải ghi vào bucket của từng region), **không có lời gọi xuyên region** trên đường của user; sao chép dữ liệu bất đồng bộ.
+- **Điều kiện:** service trên đường gọi của user phải stateless (mọi sao chép trạng thái nằm ở data layer), chỉ dùng tài nguyên trong cùng region (ứng dụng ghi S3 phải ghi vào bucket của từng region), **không có lời gọi xuyên region** trên đường của user; sao chép dữ liệu bất đồng bộ.
 - **DNS (Denominator):** UltraDNS định tuyến theo vùng địa lý (khoảng 50/50); một lớp Route53 phía sau để đổi traffic nhanh bằng cách chuyển CNAME. Không dùng định tuyến theo latency vì traffic sẽ dịch chuyển khó đoán.
 - **Zuul ở edge:** phát hiện request đi nhầm region (giữ một phiên thiết bị trong một region), chế độ "failover" cho một region, và **trần traffic tối đa**: vượt trần thì trả lỗi ngay, để bảo vệ tầng dưới khi service đang scale lên hoặc cache region còn nguội (thundering herd khi chuyển traffic).
 - **Dữ liệu:** mọi dữ liệu đọc/ghi phục vụ user nằm trong Cassandra nhân bản đa region. Thí nghiệm: ghi 1 triệu bản ghi ở một region, 500 ms sau đọc ở region kia dưới tải production, đọc được hết; theo Netflix, chưa phải test đầy đủ nhưng đủ tin cho use case của họ.
@@ -40,7 +40,7 @@ fulltext: true
 - Bài toán khó hơn: dependency chậm hoặc lỗi **chỉ một phần thời gian**; họ dùng Latency Monkey để tiêm latency và lỗi theo phân phối.
 
 ## Bài học cho SWE
-- Active-active đòi kỷ luật ở tầng ứng dụng: stateless, tài nguyên cục bộ, không gọi xuyên region trên đường nóng; sao chép dồn về tầng dữ liệu.
+- Active-active đòi kỷ luật ở application layer: stateless, tài nguyên cục bộ, không gọi xuyên region trên hot path; sao chép dồn về data layer.
 - Chuyển traffic sang region kia là tự tạo thundering herd lên cache nguội và service chưa scale: cần trần traffic ở edge và chuyển từ từ.
 - Cache đa region có thể giữ đơn giản bằng invalidation xuyên region thay vì sao chép dữ liệu cache.
 - Chỉ tin được failover đã diễn tập ở production, kể cả kịch bản cắt network giữa region.

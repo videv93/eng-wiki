@@ -23,7 +23,7 @@ fulltext: true
   1. hàm dài, nhiều tham số tuỳ chọn; sửa một rule là phải gánh toàn bộ logic quyền của resource đó; bug có thể làm lộ mọi file;
   2. mức quyền là số nguyên phân cấp (100 xem, 300 sửa) nhưng bị vá bằng cờ boolean (`ignore_link_access`…) khác nhau theo resource;
   3. **khoảng 20% tải DB** là từ kiểm tra quyền, đúng lúc DB đang chạm giới hạn; truy vấn và logic dính chặt nên không tối ưu được truy vấn mà không sợ đổi logic;
-  4. **hai nguồn sự thật:** logic phải viết hai lần, ở Sinatra (HTTP) và LiveGraph (API realtime), và hay lệch nhau.
+  4. **hai source of truth:** logic phải viết hai lần, ở Sinatra (HTTP) và LiveGraph (API realtime), và hay lệch nhau.
 
 ## Thay đổi chính
 - **Build thay vì buy:** đã xét Open Policy Agent, Zanzibar, Oso nhưng theo Figma không cái nào giải đúng vấn đề; tự làm DSL, engine đa nền tảng và migrate các rule quan trọng nhất.

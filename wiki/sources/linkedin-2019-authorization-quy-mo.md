@@ -33,7 +33,7 @@ fulltext: true
 - Ở hàng chục triệu call mỗi giây, một lần check qua network sẽ cộng dồn latency trên toàn site. Đánh đổi là độ trễ lan truyền thay đổi ACL bằng chu kỳ làm mới.
 
 ## Bài học cho SWE
-- Quyết định phân quyền trên đường nóng phải tính bằng dữ liệu đã có trong bộ nhớ; nguồn sự thật tập trung, điểm thực thi phân tán.
+- Quyết định phân quyền trên hot path phải tính bằng dữ liệu đã có trong bộ nhớ; source of truth tập trung, điểm thực thi phân tán.
 - Đưa client phân quyền vào khung service mặc định thì phủ được toàn fleet mà không phải đi thuyết phục từng team.
 - Quyền khẩn cấp nên là cơ chế có duyệt và tự hết hạn, không phải cấp tay rồi quên thu hồi.
 

@@ -39,7 +39,7 @@ fulltext: true
 - Câu hỏi không phải "index có làm chậm ghi không" mà là **"index có rải ghi ra không"**: cột đầu có cardinality cao làm cây phình, WAL nhiều và cache kém ([[query-planner-va-hieu-nang-truy-van]]).
 - Có index không có nghĩa planner dùng nó tốt: index không khớp cột đầu vẫn có thể được chọn và gần như không giúp gì.
 - Benchmark ghi trên bảng nhỏ nói dối, vì cả index nằm trong cache. Kích thước test phải theo tỉ lệ bộ nhớ thật.
-- Sau khi thêm hay xoá index, reset counter và đo lại sau một chu kỳ; nếu trần ingest không đổi như dự đoán thì nút thắt nằm ở chỗ khác (flush WAL, autovacuum).
+- Sau khi thêm hay xoá index, reset counter và đo lại sau một chu kỳ; nếu trần ingest không đổi như dự đoán thì bottleneck nằm ở chỗ khác (flush WAL, autovacuum).
 
 ## Liên quan
 - [[tigerdata-2026-chi-phi-mot-insert]] · [[render-2024-postgres-stats]] · [[zerodha-2021-working-with-postgresql]]

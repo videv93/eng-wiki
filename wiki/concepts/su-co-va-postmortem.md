@@ -14,7 +14,7 @@ Nhiều bước ngoặt kiến trúc trong wiki bắt đầu từ một incident
 Phần thiết kế để chịu lỗi (zone, region, bulkhead) nằm ở [[do-tin-cay-va-multi-region]]; phần giới hạn thiệt hại khi deploy nằm ở [[deploy-va-release-an-toan]]; quy trình, vai trò và tổ chức trực (ai được gọi, ai chỉ huy) nằm ở [[xu-ly-su-co-va-on-call]].
 
 ## Diễn tiến theo thời gian
-- **2008 · Netflix:** DB trong data center hỏng dữ liệu, **3 ngày không gửi được DVD**. Kết luận: rời các điểm hỏng đơn lẻ scale dọc, chuyển sang hệ phân tán trên cloud, mất 7 năm. [[netflix-2016-cloud-migration]]
+- **2008 · Netflix:** DB trong data center hỏng dữ liệu, **3 ngày không gửi được DVD**. Kết luận: rời các single point of failure scale dọc, chuyển sang hệ phân tán trên cloud, mất 7 năm. [[netflix-2016-cloud-migration]]
 - **2010 · Twitter:** World Cup 2010 làm Twitter liên tục không truy cập được; tối ưu tại chỗ bị tăng trưởng nuốt chửng. Từ đó họ tách monolith Ruby sang JVM; đến 2013 chịu được đỉnh 143.199 tweet/giây. [[twitter-2013-tweets-per-second]]
 - **2011 · Netflix:** incident AWS US-East (21/4/2011) là bài kiểm tra đầu tiên của kiến trúc cloud. Thứ cứu họ: stateless, 3 zone cùng active, fallback.
   - Thứ chưa tốt: rút khỏi zone lỗi phải làm tay qua từng team; ELB cân theo zone nên máy còn lại trong zone lỗi gánh hết.
@@ -61,7 +61,7 @@ Phần thiết kế để chịu lỗi (zone, region, bulkhead) nằm ở [[do-t
 - **2022 · Mozilla:** GCP âm thầm đổi mặc định load balancer sang bật HTTP/3; một header bị chữ thường hoá cộng một kiểm tra phân biệt hoa thường làm Firefox lặp vô hạn trên socket thread, treo trình duyệt gần 2 giờ. Bài học: không có thay đổi nào của mình không có nghĩa là không có thay đổi; cấu hình để "default" là để bên khác quyết định. [[mozilla-2022-firefox-outage]]
 - **2022 · Dropbox:** phishing giả CircleCI lấy mật khẩu GitHub và OTP từ khoá phần cứng; mất 130 repo có API key; xoay vòng credential, chuyển sang WebAuthn. [[dropbox-2022-su-co-phishing]]
 - **2022 · Slack (2-22-22):** ba thứ đúng riêng lẻ (rollout Consul chậm có chủ đích, control plane cache hiệu quả hơn, query scatter được cache che) gặp nhau lúc cao điểm thành cascading failure; khắc phục bằng throttle boot rồi nới dần, sửa query, đọc replica. Theo Slack, thành phần tốt hơn có thể làm cả hệ kém an toàn hơn. [[slack-2022-su-co-2-22-22]]
-- **2022 · Stack Overflow:** sau nhiều tháng bị DDoS: bổ sung alert cho dấu hiệu tấn công tầng ứng dụng, tự động hoá thao tác lặp lại, viết runbook; chặn Tor gây phản ứng nên thêm bước thông báo cho user vào runbook. [[stackoverflow-2022-ddos]]
+- **2022 · Stack Overflow:** sau nhiều tháng bị DDoS: bổ sung alert cho dấu hiệu tấn công application layer, tự động hoá thao tác lặp lại, viết runbook; chặn Tor gây phản ứng nên thêm bước thông báo cho user vào runbook. [[stackoverflow-2022-ddos]]
 - **2023 · OpenAI:** bug trong redis-py (request bị huỷ giữa chừng làm kết nối trong pool bị "bẩn") khiến cache trả **dữ liệu của user khác**; kích hoạt là một thay đổi làm tăng số request bị huỷ. Khoảng 1,2% thuê bao Plus đang hoạt động có thể bị lộ thông tin thanh toán. Sửa: thêm kiểm tra dữ liệu trả về khớp với user đang hỏi. [[openai-2023-su-co-chatgpt-20-3]]
 - **2023 · Deno:** DDoS vào `deno.com` vượt khả năng tự scale, kéo sập cả **registry module** (`deno.land/x`, `std`) vì chạy chung website, làm lỗi build của người dùng runtime 90 phút. Cô lập giữa các deployment giữ các tenant khác an toàn. [[deno-2023-deploy-postmortem]]
 - **2023 · Dropbox:** URL nhúng trong tài liệu gửi cho vendor kiểm malware bị lộ cho khách trả phí của vendor do lỗi tích hợp (0,5% người dùng Dropbox, 10% DocSend); phát hiện qua bug bounty, dừng gửi, xoá dữ liệu ở vendor, chuyển sang tín hiệu hành vi. [[dropbox-2023-vendor-kiem-link-doc]]
@@ -91,7 +91,7 @@ Phần thiết kế để chịu lỗi (zone, region, bulkhead) nằm ở [[do-t
 - **2025 · Vercel:** Advisory về RCE ở giao thức RSC (theo Vercel cố ý giấu chi tiết kỹ thuật): vá theo nhánh, công cụ nâng cấp tự động, khuyến nghị xoay secret của app đã online khi chưa vá. [[vercel-2025-cve-2025-66478]]
 - **2026 · Discord:** một thay đổi cấu hình thường lệ (scale dọc pod) làm 17% session dừng đột ngột. Từ đó lỗi lan qua nhiều tầng: monitor bùng nổ → gateway hết RAM vì rate limit chưa chỉnh sau migration → supervisor đơn luồng của voice syncer không bao giờ đuổi kịp → rơi khỏi service discovery.
   - Khôi phục khó: restart từng máy thì máy khoẻ bị quá tải, restart cả cluster thì cold start.
-  - Theo Discord: "một đợt tải đủ lớn sẽ tìm ra nút thắt". Tăng cung hay giảm cầu là bài toán kinh tế.
+  - Theo Discord: "một đợt tải đủ lớn sẽ tìm ra bottleneck". Tăng cung hay giảm cầu là bài toán kinh tế.
 
   [[discord-2026-voice-outage]]
 - **2026 · Coinbase:** mất một AZ (hỏng làm lạnh) thành khoảng 8 giờ gián đoạn vì hai lỗi cộng dồn: matching engine Raft dồn trong một placement group (chọn vì latency) mất quorum mà **không có failover tự động** và phải sửa code khẩn trong incident; Kafka managed (MSK) **không bầu lại leader** do lỗi control plane của AWS. [[coinbase-2026-postmortem-thang-5]]

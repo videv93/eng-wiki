@@ -20,7 +20,7 @@ fulltext: true
 
 ## Bối cảnh
 - Alibaba Cloud chạy **hàng nghìn cluster RocketMQ** tách theo tenant. Theo bài, dịch vụ có trạng thái trên cloud muốn ba thứ vốn kéo ngược nhau: **rẻ, hiệu năng ổn định, phục hồi nhanh**.
-- Cấu hình một replica trên cloud disk trong Kubernetes phục hồi mất **vài phút** khi node chết. Cách thường thấy để nhanh hơn là thêm replica dữ liệu ở tầng ứng dụng (tốn gấp đôi, thêm write amplification) hoặc làm node thành stateless (viết lại storage engine, WAL chung, object storage).
+- Cấu hình một replica trên cloud disk trong Kubernetes phục hồi mất **vài phút** khi node chết. Cách thường thấy để nhanh hơn là thêm replica dữ liệu ở application layer (tốn gấp đôi, thêm write amplification) hoặc làm node thành stateless (viết lại storage engine, WAL chung, object storage).
 
 ## Thay đổi chính
 - **Giữ nguyên đường dữ liệu bình thường:** vẫn một replica, file system một node, cloud block storage tự có dự phòng phía storage. Không thêm bản sao dữ liệu nghiệp vụ ở tầng RocketMQ; CommitLog và WAL không đổi; vẫn tương thích bản Apache.
@@ -34,7 +34,7 @@ fulltext: true
 - Theo Alibaba, chỉ thiết kế lại **đường failover** chứ không thay storage engine thì CommitLog, page cache, crash recovery đã chín muồi giữ nguyên; sửa ít vào lõi Broker nên nâng phiên bản cộng đồng rẻ, và tính năng storage sau này không cần làm lại phần HA.
 
 ## Bài học cho SWE
-- Không phải HA nào cũng cần thêm bản sao dữ liệu: nếu tầng storage đã dự phòng, bài toán còn lại là **chuyển quyền ghi an toàn** (fencing) và rút ngắn chuỗi phục hồi ([[failover-va-replica]]).
+- Không phải HA nào cũng cần thêm bản sao dữ liệu: nếu storage layer đã dự phòng, bài toán còn lại là **chuyển quyền ghi an toàn** (fencing) và rút ngắn chuỗi phục hồi ([[failover-va-replica]]).
 - Tín hiệu sức khoẻ nên đo đúng việc quan trọng (còn ghi bền không), không chỉ heartbeat; I/O treo là kiểu lỗi mà liveness bỏ sót.
 - Đánh đổi chi phí: một replica + fence rẻ hơn hai replica, đổi lại phụ thuộc vào tính năng của storage cloud (Multi-Attach, NVMe PR) ([[chi-phi-ha-tang]]).
 

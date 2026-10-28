@@ -19,7 +19,7 @@ fulltext: true
 ## Bối cảnh
 - Mỗi server Discord ("guild") là một process Elixir chạy độc lập, fan-out mỗi hành động tới các process "session", mỗi session đẩy xuống client. Một hành động của user là một chuỗi message giữa các process.
 - Khi một guild không theo kịp hoạt động, on-call xem metric và log (như bảng đồng hồ xe: biết máy nóng, không biết hậu quả), rồi công cụ "guild timings" ghi trong RAM phần trăm thời gian mỗi phút cho từng loại hành động (quá nhiều nên chỉ giữ ngắn, và không thấy ảnh hưởng xuống dưới).
-- Team khác đã có lợi lớn từ tracing. Nhưng tracing thường truyền context qua metadata như header HTTP, còn message passing của Elixir không có lớp metadata tương đương.
+- Team khác đã có lợi lớn từ tracing. Nhưng tracing thường truyền context qua metadata như header HTTP, còn message passing của Elixir không có metadata layer tương đương.
 
 ## Thay đổi chính
 - **Thư viện Transport + Envelope:** bọc message trong một struct có trường `trace_carrier` (context đã serialize). Cung cấp bản thay thế cho `GenServer.call/cast`; phía nhận gọi `handle_message`, hàm này **chấp nhận cả message thường lẫn Envelope** (message thường được bọc thành Envelope rỗng), giải context, gọi handler, rồi gỡ context.

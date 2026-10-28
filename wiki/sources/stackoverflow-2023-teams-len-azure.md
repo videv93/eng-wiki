@@ -50,7 +50,7 @@ Xem phần Bối cảnh. Đáng chú ý: lý do là **tuân thủ và vận hàn
 
 ## Bài học cho SWE
 - **Chia đôi một sản phẩm theo tier ra hai hạ tầng phá trải nghiệm user và tích hợp.** Đôi khi "chuyển tất cả" lại đơn giản hơn "chuyển một phần".
-- Biến bước big-bang thành nhiều bước nhỏ **đảo ngược được** bằng một lớp gián tiếp (ở đây là site cha mới).
+- Biến bước big-bang thành nhiều bước nhỏ **đảo ngược được** bằng một indirection layer (ở đây là site cha mới).
 - Cùng một công ty có thể chọn hai hướng cho hai sản phẩm: site public ở lại on-prem, SaaS doanh nghiệp lên cloud.
 - Nhu cầu bảo mật và tuân thủ (dữ liệu riêng tư, SOC 2) là động lực kiến trúc ngang với scale.
 

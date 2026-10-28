@@ -27,7 +27,7 @@ fulltext: true
 - **Đưa tính toán tới dữ liệu:** index node vừa lưu timeline vừa lọc và chấm điểm relevance tại chỗ, chỉ trả top N về broker.
 - **Over-partition:** 720 partition (chia hết cho nhiều số) để cluster có thể là 40, 45, 60, 80, 360 máy; rebalance bằng cách di chuyển nguyên partition, không tách.
 - **Lưu trữ:** RocksDB (LinkedIn viết JNI binding và đóng góp lại). Timeline là danh sách liên kết các blob có kích thước giới hạn; chèn = tìm nhị phân blob theo metadata rồi read-update-write; blob vượt ngưỡng thì tách.
-- **Cache:** Guava cache bản ghi đã deserialize (deserialize là nút cổ chai), chia nhiều sub-cache để giảm tranh chấp; hai cache "fat" (key có bản ghi, giới hạn theo số bản ghi) và "skinny" (key rỗng, giới hạn theo số key).
+- **Cache:** Guava cache bản ghi đã deserialize (deserialize là bottleneck), chia nhiều sub-cache để giảm tranh chấp; hai cache "fat" (key có bản ghi, giới hạn theo số bản ghi) và "skinny" (key rỗng, giới hạn theo số key).
 - **Schema registry Avro** lưu ngay trong RocksDB của từng node.
 - **Relevance:** sinh code Java tối ưu từ cấu hình transform + hồi quy, nhanh hơn thư viện chấm điểm cũ 15 lần (khoảng 50 µs p99 mỗi bản ghi cho feed mobile).
 - **Ingest bất đồng bộ qua Kafka:** service **Partitioner** đọc stream mọi nội dung rồi ghi lại sang topic có partition khớp partition của index node; cùng một hàm partition dùng cho cả ghi lẫn định tuyến query. Thêm replica = cho thêm node đọc cùng partition Kafka.
@@ -45,7 +45,7 @@ fulltext: true
 
 ## Bài học cho SWE
 - Chọn fan-out-on-read hay on-write không chỉ là bài toán đọc/ghi: nếu thứ tự feed phụ thuộc model hay đổi, materialize sẵn sẽ khoá tốc độ thử nghiệm.
-- Dùng cùng một hàm partition cho đường ghi (Kafka) và đường đọc (broker) thì không cần lớp định tuyến riêng.
+- Dùng cùng một hàm partition cho write path (Kafka) và read path (broker) thì không cần lớp định tuyến riêng.
 - Over-partition từ đầu để rebalance chỉ là di chuyển partition.
 - Scatter-gather chịu tail latency của node chậm nhất: hedged request và giảm tải ở client là phần của thiết kế, không phải tối ưu sau.
 

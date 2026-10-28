@@ -23,7 +23,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 | 2026 | 3. Quy mô lớn | 500 Tbps ở hơn 330 thành phố; chống DDoS tự động bằng XDP/eBPF trên mọi server (chặn 31,4 Tbps năm 2025). | [[cloudflare-2026-500-tbps-16-nam]] |
 | 2026 | 3. Quy mô lớn | Incident DNSSEC của .de: serve stale cầm cự, tắt xác thực riêng cho .de sau gần 3 giờ. | [[cloudflare-2026-dnssec-de-tld]] |
 | 2026 | 3. Quy mô lớn | Security Insights tăng throughput quét hơn 10 lần: consumer Kafka theo lô, làn nhanh/chậm, UNNEST/COPY, API active-passive theo DB, scheduler có jitter và rate limit thích ứng. | [[cloudflare-2026-scaling-security-scans]] |
-| 2026 | 3. Quy mô lớn | Workflows V2: bỏ singleton Account làm điểm nóng, SousChef + Gatekeeper (slot, batch mỗi giây), migrate không downtime. | [[cloudflare-2026-workflows-v2]] |
+| 2026 | 3. Quy mô lớn | Workflows V2: bỏ singleton Account làm hot spot, SousChef + Gatekeeper (slot, batch mỗi giây), migrate không downtime. | [[cloudflare-2026-workflows-v2]] |
 | 2026 | 4. Điều chỉnh | (Thử nghiệm) vinext: cài lại API Next.js trên Vite bằng AI trong một tuần; pre-render theo traffic thật. | [[cloudflare-2026-vinext-nextjs-bang-ai]] |
 
 ## Concept liên quan

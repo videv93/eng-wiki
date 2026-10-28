@@ -19,7 +19,7 @@ fulltext: true
 ## Bối cảnh
 - trivago nhận ảnh khách sạn từ OTA, chuỗi khách sạn, nhà cung cấp nội dung; nhiều pipeline lọc, gắn nhãn (ML), chọn ảnh chính và gallery.
 - **Khởi đầu:** framework PHP nội bộ, RabbitMQ, worker trong data center, **mọi pipeline dùng chung một DB**.
-- **Lần 1 (2018), sang AWS:** input tăng từ khoảng 100 lên gần 150 triệu ảnh; DB chung đã phình và nhiều team khác vẫn coi là nguồn sự thật, nên **chỉ chuyển pipeline consumer**: ảnh lên S3, replicate phần DB liên quan sang AWS qua Kafka + Debezium, đổi PHP sang Python, thêm pipeline sinh ID ảnh mới nhưng phải giữ **bảng ánh xạ ID cũ ↔ mới** vì vài team còn dùng ID cũ. Kết quả là ba phần phải nuôi: pipeline ở data center, pipeline replication, pipeline consumer.
+- **Lần 1 (2018), sang AWS:** input tăng từ khoảng 100 lên gần 150 triệu ảnh; DB chung đã phình và nhiều team khác vẫn coi là source of truth, nên **chỉ chuyển pipeline consumer**: ảnh lên S3, replicate phần DB liên quan sang AWS qua Kafka + Debezium, đổi PHP sang Python, thêm pipeline sinh ID ảnh mới nhưng phải giữ **bảng ánh xạ ID cũ ↔ mới** vì vài team còn dùng ID cũ. Kết quả là ba phần phải nuôi: pipeline ở data center, pipeline replication, pipeline consumer.
 - **Lần 2, sang GCP** (chiến lược thu gọn số nhà cung cấp cloud): chuyển ảnh một lần quá đắt, pipeline gắn với đường dẫn S3, DB replica và ID mới khó chuyển; nên chỉ dời phần xử lý sang GCP, để file ảnh và pipeline ID ở AWS. Sau một thập kỷ, hạ tầng ảnh trải trên **ba môi trường**, khó sửa, khó debug.
 
 ## Thay đổi chính

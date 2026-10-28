@@ -22,7 +22,7 @@ Board của Next-Gen Jira Software **poll mỗi phút** để lấy dữ liệu 
 ## Thay đổi chính
 - **JiRT** (Jira realtime service): một service nhỏ nối luồng event backend sẵn có với frontend.
 - **Nguồn event:** đọc từ **StreamHub**, event bus nội bộ: Kinesis bên trong, at-least-once, mỗi consumer có một SQS queue riêng. Jira vốn đã đẩy event lên đó cho mục đích khác, nên **Jira và StreamHub không phải sửa gì**.
-- **Đẩy tới client:** qua **FPS** (Frontend PubSub), một lớp trừu tượng trên PubNub, có client lib cho web và mobile nên đổi nhà cung cấp được. FPS kiểm tra quyền lúc client subscribe bằng Permissions service.
+- **Đẩy tới client:** qua **FPS** (Frontend PubSub), một abstraction layer trên PubNub, có client lib cho web và mobile nên đổi nhà cung cấp được. FPS kiểm tra quyền lúc client subscribe bằng Permissions service.
 - **Event chỉ mang định danh, không mang nội dung:** quyền có thể đổi giữa lúc subscribe và lúc nhận, nên client phải gọi lại backend để lấy dữ liệu, và lời gọi đó kiểm tra quyền như thường.
 - **Định danh chuẩn hoá:**
   - **ARI** cho tài nguyên, ví dụ `ari:cloud:jira:<cloud_id>:project/<id>`;

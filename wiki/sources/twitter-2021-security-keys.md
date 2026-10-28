@@ -35,7 +35,7 @@ fulltext: true
 
 ## Bài học cho SWE
 - Rollout bắt buộc theo mẫu: bật song song (cho phép) → đo tỉ lệ đăng ký theo người và theo team → hạn chót báo trước → tắt cách cũ. Giống cách đổi mặc định ở hạ tầng.
-- Điểm nghẽn còn lại nằm ở hệ sinh thái: ứng dụng desktop dùng trình duyệt nhúng không hỗ trợ WebAuthn; thay khoá phải đi từng dịch vụ; gom về SSO để giảm số nơi phải đăng ký.
+- Bottleneck còn lại nằm ở hệ sinh thái: ứng dụng desktop dùng trình duyệt nhúng không hỗ trợ WebAuthn; thay khoá phải đi từng dịch vụ; gom về SSO để giảm số nơi phải đăng ký.
 
 ## Liên quan
 - [[dropbox-2022-su-co-phishing]] · [[slack-2023-migrate-imdsv2]] (cùng mẫu cho phép → đo → bắt buộc) · [[netflix-2021-edge-authentication-passport]]

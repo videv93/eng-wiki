@@ -41,7 +41,7 @@ fulltext: true
 - Người ta được đánh giá theo việc sản phẩm, nên on-call bị coi là gánh nặng. Phải gắn on-call vào đánh giá thì mới đổi được thái độ.
 
 ## Bài học cho SWE
-- Lịch trực là dữ liệu về con người và phải sinh tự động từ nguồn sự thật (commit, sơ đồ tổ chức) ([[tu-dong-hoa-van-hanh]]).
+- Lịch trực là dữ liệu về con người và phải sinh tự động từ source of truth (commit, sơ đồ tổ chức) ([[tu-dong-hoa-van-hanh]]).
 - On-call có hiệu quả khi được **tính vào đánh giá** và được dành trọn thời gian; nếu không, việc trực luôn thua việc sản phẩm ([[xu-ly-su-co-va-on-call]]).
 - Đo bằng khảo sát lặp lại; có số trước/sau mới thuyết phục được.
 

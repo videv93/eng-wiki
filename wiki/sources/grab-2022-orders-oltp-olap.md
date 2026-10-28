@@ -23,7 +23,7 @@ fulltext: true
 
 ## Thay đổi chính
 - **Hai DB cho hai loại truy vấn:**
-  - **OLTP = DynamoDB.** Dữ liệu giữ ngắn (3 tháng), là nguồn sự thật cho xử lý đơn.
+  - **OLTP = DynamoDB.** Dữ liệu giữ ngắn (3 tháng), là source of truth cho xử lý đơn.
   - **OLAP = MySQL RDS.** Cùng dữ liệu nhưng giữ lâu hơn.
   - OLAP hỏng không ảnh hưởng giao dịch online.
 - **DynamoDB chi tiết:**

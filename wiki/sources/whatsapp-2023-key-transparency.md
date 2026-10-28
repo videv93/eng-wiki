@@ -29,7 +29,7 @@ fulltext: true
 
 ## Bài học cho SWE
 - Khi chính nhà vận hành là một mối đe doạ, dùng log append-only kiểm được công khai thay cho "hãy tin chúng tôi".
-- Log append-only có một người ghi là nút thắt tuần tự; gom batch theo epoch là cách lấy throughput, trả bằng latency công bố.
+- Log append-only có một người ghi là bottleneck tuần tự; gom batch theo epoch là cách lấy throughput, trả bằng latency công bố.
 
 ## Liên quan
 - [[ma-hoa-dau-cuoi-va-quyen-rieng-tu]]

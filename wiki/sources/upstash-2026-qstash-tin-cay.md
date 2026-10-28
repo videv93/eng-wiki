@@ -32,7 +32,7 @@ fulltext: true
    - Theo Upstash: độ tin cậy không chỉ là retry mà là **cô lập** lỗi.
 3. **Thay hệ con trước khi thành incident:**
    - viết lại **flow control** để hành xử dự đoán được dưới tải;
-   - log từ **SQLite sang Elasticsearch**: **dual write nhiều tuần**, khi hệ mới đủ lịch sử bằng cửa sổ lưu giữ khách mong đợi thì chuyển dần đường đọc, giữ hệ cũ làm dự phòng thêm một thời gian.
+   - log từ **SQLite sang Elasticsearch**: **dual write nhiều tuần**, khi hệ mới đủ lịch sử bằng cửa sổ lưu giữ khách mong đợi thì chuyển dần read path, giữ hệ cũ làm dự phòng thêm một thời gian.
 
 ## Bài học cho SWE
 - Ngưỡng bộ nhớ làm tín hiệu backpressure cho worker kéo việc: dừng kéo khi gần OOM; và phải báo người, vì suy giảm im lặng vẫn là incident ([[load-shedding-va-backpressure]]).

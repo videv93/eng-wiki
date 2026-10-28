@@ -30,7 +30,7 @@ fulltext: true
 - Redis cho home feed chỉ snapshot mỗi 3 giờ, không replication: mất máy thì mất vài giờ dữ liệu, chấp nhận để đơn giản (bình luận dưới bài phản bác rằng điều này chỉ đúng với dữ liệu không có giá trị tiền bạc).
 
 ## Clustering hay sharding
-- **Clustering** (Cassandra, Membase, HBase: dữ liệu tự phân phối, tự di chuyển, node nói chuyện với nhau) theo kinh nghiệm của họ: còn non, phức tạp, ít người biết, nâng cấp đáng sợ, và **thuật toán quản lý cluster là điểm hỏng chung**: bug của nó làm sập mọi node, đã làm họ sập 4 lần. Các ca gặp: rebalance kẹt giữa chừng không có công cụ gỡ; cân bằng sai dồn dữ liệu về một node; **lỗi quyền sở hữu**: một secondary mới tới khoảng 80% thì tự nhận là primary, mất 20% dữ liệu mà không biết là phần nào.
+- **Clustering** (Cassandra, Membase, HBase: dữ liệu tự phân phối, tự di chuyển, node nói chuyện với nhau) theo kinh nghiệm của họ: còn non, phức tạp, ít người biết, nâng cấp đáng sợ, và **thuật toán quản lý cluster là shared point of failure**: bug của nó làm sập mọi node, đã làm họ sập 4 lần. Các ca gặp: rebalance kẹt giữa chừng không có công cụ gỡ; cân bằng sai dồn dữ liệu về một node; **lỗi quyền sở hữu**: một secondary mới tới khoảng 80% thì tự nhận là primary, mất 20% dữ liệu mà không biết là phần nào.
 - **Sharding** (thủ công: dữ liệu không bao giờ di chuyển, node không biết nhau): thắng vì thuật toán đặt dữ liệu chỉ nửa trang code. Đổi lại mất join, mất giao dịch xuyên DB, ràng buộc chuyển lên ứng dụng, báo cáo phải chạy trên mọi shard.
 
 ## Cách shard

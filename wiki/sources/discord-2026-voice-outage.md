@@ -20,7 +20,7 @@ fulltext: true
 - Team Realtime Infrastructure đang **chuyển các service Elixir có trạng thái sang Kubernetes**. Mỗi host chạy hàng nghìn process trong bộ nhớ (guild, presence, call); trước khi tắt một host phải bàn giao hết process sang node khác.
 - Service **sessions**: mỗi thiết bị đang kết nối có một process session; mọi thứ đẩy xuống client qua websocket đều đi qua nó.
 
-## Diễn biến (chuỗi lỗi dây chuyền)
+## Diễn biến (chuỗi cascading failure)
 1. **Thay đổi cấu hình thường lệ:** CPU cuối tuần cao, nên team scale dọc pod (tăng CPU/RAM, giảm số pod). Kubernetes cắt 50% pod ở zone đầu tiên. Một bước kiểm tra an toàn bắt chờ các sự kiện đang chạy, nên **grace period hết trước khi kịp bàn giao**. Kết quả: **17% session toàn Discord bị dừng đột ngột**.
 2. **Monitor bùng nổ:** mỗi session chết gửi một message `:DOWN` tới mọi process đang theo dõi nó.
 3. **Gateway:** khách được yêu cầu kết nối lại. Rate limit cho việc tạo session **chưa được chỉnh lại sau migration** (nhiều pod hơn nên giới hạn theo host cho lọt nhiều hơn), làm gateway ở us-east1-b **hết RAM**, cắt nốt kết nối còn lại trong zone, và tạo thêm một đợt kết nối lại sang zone khác.
@@ -42,13 +42,13 @@ fulltext: true
 - Dài hạn: kiến trúc lại control plane A/V scale ngang qua nhiều region.
 
 ## Vì sao (bài học Discord tự nêu)
-- **"Một đợt tải đủ lớn sẽ tìm ra nút thắt trong hệ thống của bạn."** Các incident trước thì nút thắt là ScyllaDB (sau đó họ thêm circuit breaking tự động ở API); lần này DB ổn, nút thắt dời sang voice.
+- **"Một đợt tải đủ lớn sẽ tìm ra bottleneck trong hệ thống của bạn."** Các incident trước thì bottleneck là ScyllaDB (sau đó họ thêm circuit breaking tự động ở API); lần này DB ổn, bottleneck dời sang voice.
 - Khi gặp giới hạn dung lượng, đó là **bài toán kinh tế**: hoặc **tăng cung** (thêm máy), hoặc **giảm cầu** (rate limit, load shedding). Họ hỏi câu này cả trong lúc xử lý incident lẫn trong postmortem.
 - Biết rõ công cụ của mình: BEAM cho xem mailbox của từng process (Recon), thậm chí hotpatch.
 
 ## Bài học cho SWE
 - **Rate limit phải được chỉnh lại khi topology đổi** (VM → nhiều pod hơn). Giới hạn "theo host" thay đổi ý nghĩa khi số host đổi.
-- **Một process đơn luồng trên đường nóng** (supervisor) là nút thắt ẩn; khi nó tắc, các phụ thuộc không liên quan (service discovery) cũng tắc theo. Đây là mặt trái của mô hình actor mà [[discord-2017-elixir-5m-users]] từng tối ưu.
+- **Một process đơn luồng trên hot path** (supervisor) là bottleneck ẩn; khi nó tắc, các phụ thuộc không liên quan (service discovery) cũng tắc theo. Đây là mặt trái của mô hình actor mà [[discord-2017-elixir-5m-users]] từng tối ưu.
 - **Khôi phục cũng có thể gây ra thundering herd**: restart từng máy thì máy khoẻ bị quá tải, restart cả cluster thì gặp cold start. Cần giảm cầu trước rồi mới tăng cung.
 - Việc migration hạ tầng (Kubernetes) tạo ra các giả định mới (grace period, số pod) phải được kiểm chứng. Xem [[deploy-va-release-an-toan]].
 

@@ -35,7 +35,7 @@ fulltext: true
 ## Vì sao (kết quả hai năm, theo Zalando)
 - Nguyên nhân chính của incident datastore là **cách dùng**, không phải công nghệ hỏng: cấu hình và deploy, capacity và scaling. S3: lỗi cấu hình artifact deploy làm app mất quyền vào bucket → dựng kiểm chứng tự động cho thay đổi IaC, chặn được 25% incident datastore về sau. ElastiCache: lặp lại mẫu CPU 80% làm tăng latency lúc cao điểm → định hướng capacity planning và chọn instance. Các mẫu lặp khác: không có kiểm chứng tự động cho cấu hình/IaC, thay đổi thủ công tuỳ hứng, không progressive delivery cho datastore, đánh giá thấp traffic, scale chậm.
 - Trong 5 năm chỉ vài incident do lỗi của chính công nghệ (driver JDBC, hai bug Postgres: race ở autovacuum launcher bản 12, rò bộ nhớ ở logical replication khi lên 17).
-- Phân tích từ hàng ngày xuống hàng giờ; lộ "điểm nóng ẩn" như cấu hình connection pool, circuit breaker gây lỗi dây chuyền.
+- Phân tích từ hàng ngày xuống hàng giờ; lộ "hot spot ẩn" như cấu hình connection pool, circuit breaker gây cascading failure.
 - **Chỗ AI hụt:** model nhỏ ảo giác tới 40% (từng bịa cả một incident DynamoDB vì chữ DynamoDB có trong tiêu đề playbook được link), prompt chặt + người kiểm còn dưới 15%, model lớn thì gần như hết; *surface attribution error* (gán công nghệ chỉ vì được nhắc tên) vẫn khoảng 10% kể cả với Sonnet 4; không trích được số (GMV, số khách bị ảnh hưởng, thời gian sửa) đáng tin nên dùng dataset incident nội bộ; công nghệ nội bộ (Skipper) phân tích không chấp nhận được. Mỗi tài liệu phải dưới 120 giây để chạy được dữ liệu cả năm: model 27B mất 90–120 giây, pipeline nhiều model nhỏ khoảng 20 + 60 giây (dữ liệu một năm dưới 24 giờ), Sonnet 4 khoảng 30 giây.
 
 ## Bài học cho SWE

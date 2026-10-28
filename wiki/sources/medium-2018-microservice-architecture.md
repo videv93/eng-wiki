@@ -19,7 +19,7 @@ read_via: browser
 
 ## Bối cảnh
 - Medium bắt đầu năm 2012 bằng **một monolith Node.js**; có vài service vệ tinh nhưng chưa có chiến lược.
-- Đầu 2018 chuyển sang microservice một cách có hệ thống, vì monolith thành điểm nghẽn theo bốn cách (theo Medium, xếp theo độ gấp):
+- Đầu 2018 chuyển sang microservice một cách có hệ thống, vì monolith thành bottleneck theo bốn cách (theo Medium, xếp theo độ gấp):
   1. **Hiệu năng:** việc nặng CPU và I/O không hợp Node.js; tối ưu dần trong monolith không hiệu quả.
   2. **Tốc độ phát triển:** mọi người sửa chung một app, sợ thay đổi lớn; một commit xấu chặn deploy của tất cả.
   3. **Scale theo loại việc:** phải scale cả app cho vài tác vụ nặng; đã thử tách loại request ra process Node.js riêng nhưng các "monolith thu nhỏ" vẫn dính nhau.

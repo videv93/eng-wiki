@@ -60,7 +60,7 @@ Với một DB quan hệ, `BEGIN … COMMIT` lo hết. Khi dữ liệu bị chia
 ## Các lựa chọn và đánh đổi
 | Hướng | Ví dụ | Được | Mất |
 |---|---|---|---|
-| Gom dữ liệu liên quan vào cùng DB hoặc shard | Notion (bảng nối tới block), Figma (colo), Shopify (reservation về MySQL) | Transaction cục bộ, đơn giản | Ràng buộc cách chia; một kho có thể thành nút cổ chai |
+| Gom dữ liệu liên quan vào cùng DB hoặc shard | Notion (bảng nối tới block), Figma (colo), Shopify (reservation về MySQL) | Transaction cục bộ, đơn giản | Ràng buộc cách chia; một kho có thể thành bottleneck |
 | Thứ tự ghi có chủ đích | Wix (site trước, route sau) | Không cần transaction | Có bản ghi mồ côi; chỉ hợp ca đơn giản |
 | Hạ tầng điều phối (2PC, GRIT) | eBay | Ứng dụng viết như có ACID | Cần tầng điều phối chung; OCC kém khi xung đột nhiều |
 | Saga / TCC + idempotency + đối soát | Mercari | Chạy được với service ngoài, ưu tiên khả dụng | Code khó đọc (state machine), phải test lỗi và đối soát liên tục |
@@ -73,7 +73,7 @@ Với một DB quan hệ, `BEGIN … COMMIT` lo hết. Khi dữ liệu bị chia
 4. **Tách trạng thái khỏi sự kiện** để ranh giới giữa các hệ rõ ràng (Ele.me).
 5. Hai kho cho cùng một trạng thái (cache/queue cộng DB) là một distributed transaction trá hình; hoặc gom về một chỗ (Shopify), hoặc chuẩn bị cơ chế phát hiện lệch (Trigger.dev). Xem [[chon-database-theo-workload]].
 6. **Idempotency và bù là hai việc khác nhau:** một cho bước chạy hai lần, một cho lần chạy dừng giữa chừng; hành động bù cũng cần idempotent, retry có trần và lối thoát bằng tay. [[render-2026-ha-tang-ung-dung-agent]] (nhà cung cấp, bài khái niệm)
-7. **Thêm ngữ nghĩa giao dịch mạnh vào hệ đang chạy: chứng minh bằng kiểm tính chất trên lịch sử (đồ thị thứ tự), rồi chạy giao thức mới ở chế độ bóng trên traffic thật, với đường ghi cũ vẫn là nguồn sự thật.** Isolation level của DB phải đọc theo định nghĩa hình thức, không theo tên: "repeatable read" của PostgreSQL là snapshot isolation, và "serializable" từng có bug 9 năm mà test chọn tay bỏ sót. [[dropbox-2018-cross-shard-transactions]] [[jepsen-2020-postgresql-12-3]]
+7. **Thêm ngữ nghĩa giao dịch mạnh vào hệ đang chạy: chứng minh bằng kiểm tính chất trên lịch sử (đồ thị thứ tự), rồi chạy giao thức mới ở shadow mode trên traffic thật, với write path cũ vẫn là source of truth.** Isolation level của DB phải đọc theo định nghĩa hình thức, không theo tên: "repeatable read" của PostgreSQL là snapshot isolation, và "serializable" từng có bug 9 năm mà test chọn tay bỏ sót. [[dropbox-2018-cross-shard-transactions]] [[jepsen-2020-postgresql-12-3]]
 8. **Tên mức isolation không cho biết ngữ nghĩa:** "Repeatable Read" của PostgreSQL là Snapshot Isolation, của MySQL InnoDB thì yếu hơn và cho phép lost update; read-modify-write trong giao dịch MySQL mặc định cần `SELECT ... FOR UPDATE` hoặc Serializable. Tham số mặc định của dịch vụ managed (RDS) có thể khác upstream và phá serializability trên replica (Jepsen 2023). [[jepsen-2023-mysql-8-0-34]] [[jepsen-2020-postgresql-12-3]]
 
 ## Câu hỏi mở

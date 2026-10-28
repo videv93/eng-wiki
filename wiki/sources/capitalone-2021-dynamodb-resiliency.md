@@ -36,13 +36,13 @@ fulltext: true
 - **Chế độ hai database:** ứng dụng đọc/ghi cả DynamoDB và PostgreSQL nhưng **chỉ trả dữ liệu PostgreSQL**. Chạy production vài tuần không lỗi rồi tắt PostgreSQL.
 
 ## Kết quả (theo team, 2021)
-- Thời gian failover của ứng dụng giảm **99%**; bỏ hẳn quy trình và script failover cho tầng dữ liệu, vì mỗi region ghi vào bảng của mình.
+- Thời gian failover của ứng dụng giảm **99%**; bỏ hẳn quy trình và script failover cho data layer, vì mỗi region ghi vào bảng của mình.
 - Hiệu năng query bằng hoặc tốt hơn (một phần do thiết kế cũ chưa tối ưu).
 
 ## Bài học cho SWE
 - Ở stack active-active, database single-primary thường là phần **failover chậm nhất**. Muốn bỏ hẳn failover thì phải đổi mô hình dữ liệu ([[failover-va-replica]]).
 - Đổi sang active-active eventual consistency nghĩa là chấp nhận xung đột ghi và mất khả năng query linh hoạt ([[chon-database-theo-workload]]).
-- Dual write với bên cũ làm nguồn sự thật là cách chạy thử kho mới trên traffic thật ([[migration-khong-downtime]]).
+- Dual write với bên cũ làm source of truth là cách chạy thử kho mới trên traffic thật ([[migration-khong-downtime]]).
 
 ## Liên quan
 - [[capitalone-2020-active-active-shared-nothing]]

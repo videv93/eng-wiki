@@ -29,7 +29,7 @@ fulltext: true
 - Khoảng hai tuần làm song song việc khác; phần lớn là gỡ các vấn đề nhỏ (mapping, mã hoá, nội dung trường). API vẫn poll Elasticsearch như trước, nhưng đủ nhanh để log của lần deploy hỏng đã có sẵn khi `flyctl` truy vấn.
 
 ## Vì sao
-- Xử lý log ở nguồn (trên từng máy) bỏ được một tầng tập trung vừa là nút thắt vừa là điểm rơi dữ liệu ([[observability-va-monitoring]]).
+- Xử lý log ở nguồn (trên từng máy) bỏ được một tầng tập trung vừa là bottleneck vừa là điểm rơi dữ liệu ([[observability-va-monitoring]]).
 
 ## Bài học cho SWE
 - Trước khi scale một tầng trung gian, hỏi xem nó có còn cần thiết nếu việc xử lý dời về nguồn.

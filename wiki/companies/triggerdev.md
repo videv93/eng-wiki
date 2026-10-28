@@ -19,7 +19,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 | 2026 | 3. Quy mô lớn | 56 TB, 250 GB/ngày: tách nóng/lạnh, ID mới định tuyến, PgBouncer cutover (lần 1 thất bại, lần 2 thành công). | [[triggerdev-2026-nang-cap-db-56tb]] |
 | 2026 | 3. Quy mô lớn | Incident ClickHouse: nâng cấp managed + giới hạn merge hard-code; tách instance đọc, cảnh báo số part. | [[triggerdev-2026-su-co-runs-list]] |
 | 2026 | 3. Quy mô lớn | Sync Vercel ghi đè biến môi trường bằng chuỗi rỗng (121 tổ chức); khôi phục từ bản sao DB. | [[triggerdev-2026-su-co-vercel-env]] |
-| 2026 | 3. Quy mô lớn | Broker warm start Node.js → Bun: bỏ SQLite trong RAM, dọn đường nóng, binary biên dịch; 5 lần throughput; leak do Promise<Response> không settle. | [[triggerdev-2026-node-sang-bun]] |
+| 2026 | 3. Quy mô lớn | Broker warm start Node.js → Bun: bỏ SQLite trong RAM, dọn hot path, binary biên dịch; 5 lần throughput; leak do Promise<Response> không settle. | [[triggerdev-2026-node-sang-bun]] |
 
 ## Concept liên quan
 - [[chon-database-theo-workload]]

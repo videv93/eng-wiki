@@ -17,7 +17,7 @@ fulltext: true
 **[[linkedin]] · 2017 · 3. Quy mô lớn · Độ khó: Dễ** — [bài gốc](https://engineering.linkedin.com/blog/2017/12/couchbase-ecosystem-at-linkedin)
 
 ## Bối cảnh
-- LinkedIn dùng Couchbase từ **2012**. Năm 2017: **hơn 10 triệu query/giây, hơn 200 cluster** (production, staging, corp), cluster từ 3 tới 72 node. Dùng làm cache backend cho recruiter và jobs, counter cho cơ chế chống tấn công, và cả làm nguồn sự thật cho một số ứng dụng nội bộ.
+- LinkedIn dùng Couchbase từ **2012**. Năm 2017: **hơn 10 triệu query/giây, hơn 200 cluster** (production, staging, corp), cluster từ 3 tới 72 node. Dùng làm cache backend cho recruiter và jobs, counter cho cơ chế chống tấn công, và cả làm source of truth cho một số ứng dụng nội bộ.
 
 ## Thay đổi chính
 - Để số cluster tăng mà vận hành không tăng theo, team Couchbase-SRE dựng một hệ sinh thái quanh nó:

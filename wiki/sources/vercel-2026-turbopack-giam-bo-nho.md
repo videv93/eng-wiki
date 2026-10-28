@@ -25,7 +25,7 @@ fulltext: true
 - **Khác:** React Compiler bản Rust (thử nghiệm; theo Vercel, thử nghiệm sớm cho thấy compile nhanh hơn 20–50% trên app lớn như v0, vì bản Babel chờ tài nguyên chạy JS); gộp nhiều subscription HMR thành một giảm hơn 15% cold start dev server; runtime chỉ gửi phần (WASM, worker) khi app dùng.
 
 ## Bài học cho SWE
-- Cache trên đĩa cho phép coi RAM là tầng cache có thể xoá, chặn bộ nhớ tăng không giới hạn ở tiến trình chạy lâu.
+- Cache trên đĩa cho phép coi RAM là cache layer có thể xoá, chặn bộ nhớ tăng không giới hạn ở tiến trình chạy lâu.
 - Cache build chỉ có ích ở CI khi pipeline giữ lại thư mục cache.
 
 ## Liên quan

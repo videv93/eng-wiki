@@ -22,9 +22,9 @@ fulltext: true
 
 ## Thay đổi chính
 - **Schema từ access pattern:** liệt kê mọi việc mã đã hỏi trạng thái rồi thiết kế lại quanh container (ID là sort key, token lưu dạng hash), thay vì sao chép cấu trúc Redis; ba sorted set theo trạng thái thành một trường status, đếm qua một index nhận biết thời gian, ánh xạ billing có bảng riêng và đọc nhất quán.
-- **Các pha sau flag:** Redis-only → dual write (Redis vẫn là nguồn sự thật) → shadow read (so khớp) → DynamoDB primary → DynamoDB-only. Dashboard theo dõi tỉ lệ khớp, lỗi ghi và latency từng truy vấn; mỗi lệch được truy ra lỗi thật, race hay khác biệt chấp nhận được trước khi sang pha sau.
+- **Các pha sau flag:** Redis-only → dual write (Redis vẫn là source of truth) → shadow read (so khớp) → DynamoDB primary → DynamoDB-only. Dashboard theo dõi tỉ lệ khớp, lỗi ghi và latency từng truy vấn; mỗi lệch được truy ra lỗi thật, race hay khác biệt chấp nhận được trước khi sang pha sau.
 - **Trên đường:** một lần chính tải so sánh hai kho làm build ở một region chết (thiếu index đếm, mỗi lần đếm O(n)), và hạ tầng Redis sập thật cuối tháng 3 khi pool vẫn sống nhờ đã đọc DynamoDB.
-- **Supply loop đình trệ (tháng 4):** vòng nạp lại từng pool kiểm trạng thái trước **mỗi** container được tạo. Ở P95, `getWarmPoolTokenCount` là 1,29 ms trên Redis và 5,13 ms trên DynamoDB (khoảng cách rộng nhất ở P90, khoảng 17 lần); hàng trăm lần kiểm mỗi vòng kéo vòng tới hàng phút. Đó là một N+1 mà Redis đã che giấu, vì pool đứng trước nhu cầu chứ không nằm trên đường request.
+- **Supply loop đình trệ (tháng 4):** vòng nạp lại từng pool kiểm trạng thái trước **mỗi** container được tạo. Ở P95, `getWarmPoolTokenCount` là 1,29 ms trên Redis và 5,13 ms trên DynamoDB (khoảng cách rộng nhất ở P90, khoảng 17 lần); hàng trăm lần kiểm mỗi vòng kéo vòng tới hàng phút. Đó là một N+1 mà Redis đã che giấu, vì pool đứng trước nhu cầu chứ không nằm trên request path.
 - **Sửa:** gom batch (kiểm một lần cho 17 container) bị bỏ vì hằng số 17 mã hoá tỉ lệ latency sẽ trôi theo tải. Bản chạy: các lời gọi cung cấp cho từng pool chạy đồng thời, mỗi lời gọi dùng trạng thái đã thấy gần nhất; chấp nhận tạo thừa vài container khi trạng thái hơi cũ.
 
 ## Vì sao

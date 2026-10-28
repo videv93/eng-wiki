@@ -33,13 +33,13 @@ fulltext: true
 - **Đánh đổi chấp nhận:**
   - p95 ghi ở chặng cuối xuống đĩa *tăng* 10–15% (SMR chậm hơn SSD), nhưng chỉ làm tổng latency ghi end-to-end tăng ~2%;
   - bỏ cache đọc trong RAM cho block mới ghi, nên đọc block mới chậm hơn. p99 không bị ảnh hưởng đáng kể; nếu cần thì thêm lại cache.
-- Bỏ được một điểm hỏng chung, giảm số lần sửa phần cứng, đơn giản hoá thiết kế phần cứng.
+- Bỏ được một shared point of failure, giảm số lần sửa phần cứng, đơn giản hoá thiết kế phần cứng.
 
 ## Vì sao
-Theo Dropbox: một quyết định đúng năm 2017 (SSD để bù cho SMR) đã thành nút thắt và thành điểm hỏng khi mật độ ổ tăng.
+Theo Dropbox: một quyết định đúng năm 2017 (SSD để bù cho SMR) đã thành bottleneck và thành điểm hỏng khi mật độ ổ tăng.
 
 ## Bài học cho SWE
-- **Một thành phần đúng ở mật độ này có thể thành nút thắt ở mật độ khác**: thông số phần cứng thay đổi, kiến trúc phải xem lại.
+- **Một thành phần đúng ở mật độ này có thể thành bottleneck ở mật độ khác**: thông số phần cứng thay đổi, kiến trúc phải xem lại.
 - **Thiết bị cùng đợt, cùng tải sẽ hỏng cùng lúc.** Dư thừa từ các bản giống hệt nhau không phải dư thừa thật.
 - Bỏ bớt một thành phần là một dạng tối ưu: đơn giản hơn, rẻ hơn, ít điểm hỏng hơn.
 - Đo cả latency end-to-end, không chỉ một chặng, để đánh giá đúng đánh đổi.

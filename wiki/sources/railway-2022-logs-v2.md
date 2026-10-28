@@ -30,9 +30,9 @@ fulltext: true
 - Tính năng mới có được nhờ kiến trúc mới: xem log của mọi deployment cũ, lọc theo từ khoá cho cả lịch sử lẫn stream.
 
 ## Bài học cho SWE
-- Đường đọc phụ (xem log) không được đè lên thành phần giữ hệ chạy (Docker daemon); tách nó ra một service riêng ([[nen-tang-noi-bo-cho-service]]).
+- Read path phụ (xem log) không được đè lên thành phần giữ hệ chạy (Docker daemon); tách nó ra một service riêng ([[nen-tang-noi-bo-cho-service]]).
 - Polling định kỳ nhân với số người xem là tải lớn; chuyển sang push/stream ([[realtime-va-fan-out]]).
-- Hai tầng lưu: đĩa cục bộ cho dữ liệu nóng vài giờ, object storage cho lâu dài.
+- Hai tầng lưu: đĩa cục bộ cho hot data vài giờ, object storage cho lâu dài.
 
 ## Liên quan
 - [[nen-tang-noi-bo-cho-service]]

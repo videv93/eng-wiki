@@ -16,7 +16,7 @@ fulltext: true
 **[[pinterest]] · 2020 · 3. Quy mô lớn · Độ khó: Trung bình** — [bài gốc](https://medium.com/pinterest-engineering/scaling-cache-infrastructure-at-pinterest-422d6d294ece)
 
 ## Bối cảnh
-- Tầng cache phân tán nằm gần đáy stack, đứng trước nhiều service và DB, hấp thụ phần lớn traffic backend: **hàng nghìn máy EC2, hàng trăm TB, hơn 150 triệu request/giây lúc cao điểm** (2020).
+- Cache layer phân tán nằm gần đáy stack, đứng trước nhiều service và DB, hấp thụ phần lớn traffic backend: **hàng nghìn máy EC2, hàng trăm TB, hơn 150 triệu request/giây lúc cao điểm** (2020).
 - Mỗi API request fan-out thành một cây RPC qua hàng chục service; kết quả trung gian được cache theo kiểu **lookaside**, giúp giảm latency và giảm dung lượng cần cho các backend đắt.
 - **Lịch sử phía client:** routing/discovery lúc đầu nằm trong thư viện client (dễ vỡ, gắn với việc deploy binary) → một proxy tự xây (thiếu khối dựng sẵn cho high availability) → **mcrouter**.
 

@@ -16,7 +16,7 @@ fulltext: true
 
 **[[cockroach-labs]] · 2026 · 4. Điều chỉnh · Độ khó: Khó** — [bài gốc](https://www.cockroachlabs.com/blog/value-separation-pebble-optimization/)
 
-> Bài của nhà cung cấp về storage engine của chính họ; số liệu do họ tự đo trên benchmark nội bộ, ghi "theo Cockroach Labs". Bài nói về bên trong một database hơn là về tiến hoá hệ thống của người dùng; giữ vì nó cho thấy cách giảm chi phí ở tầng storage khi workload đổi (giá trị lớn, JSONB).
+> Bài của nhà cung cấp về storage engine của chính họ; số liệu do họ tự đo trên benchmark nội bộ, ghi "theo Cockroach Labs". Bài nói về bên trong một database hơn là về tiến hoá hệ thống của người dùng; giữ vì nó cho thấy cách giảm chi phí ở storage layer khi workload đổi (giá trị lớn, JSONB).
 
 ## Bối cảnh
 - CockroachDB ghi KV xuống **Pebble**, một LSM tree: compaction chạy nền liên tục đọc các SSTable, merge theo key, ghi lại. Compaction giảm read amplification nhưng tốn CPU, bandwidth đọc và rất nhiều bandwidth ghi.
@@ -33,7 +33,7 @@ fulltext: true
 - Theo bài, phần lớn độ khó không nằm ở định dạng file mà ở **heuristic khi nào gom lại value** để đọc vẫn nhanh, dung lượng thừa thấp mà vẫn giữ được lợi về write amplification.
 
 ## Bài học cho SWE
-- Một tối ưu ở tầng storage là **đổi chỗ chi phí**: bớt ghi lại (write amplification) đổi lấy thêm một lần đọc gián tiếp và dung lượng thừa; phải có cơ chế chặn cả hai đầu ([[chi-phi-ha-tang]]).
+- Một tối ưu ở storage layer là **đổi chỗ chi phí**: bớt ghi lại (write amplification) đổi lấy thêm một lần đọc gián tiếp và dung lượng thừa; phải có cơ chế chặn cả hai đầu ([[chi-phi-ha-tang]]).
 - Hình dạng dữ liệu quyết định engine nào rẻ: cùng một LSM, workload value lớn và workload value nhỏ có chi phí compaction rất khác ([[chon-database-theo-workload]]).
 - Hành vi ở tầng trên (truy vấn thống kê đọc lịch sử) có thể ăn mất lợi ích của tối ưu ở tầng dưới.
 

@@ -30,7 +30,7 @@ fulltext: true
 - **Network:** bỏ Flannel, dùng network pod native của Azure VMSS (IP alias), đạt bandwidth như host. Cluster lớn nhất có thể dùng khoảng 200.000 IP; route-based thì bị giới hạn số route. Đếm lưu lượng nội bộ và Internet theo namespace bằng iptables mangle + exporter.
 - **API server và etcd** chạy trên node riêng, ngoài cluster: 5 API server và 5 etcd cho cluster lớn nhất. Mỗi API server dùng tới **70 GB heap**, tăng tuyến tính theo số node.
   - Tải lớn nhất là **WATCH trên Endpoints**: service mà mọi node đều là thành viên (kubelet, node-exporter), thêm hay bớt một node là bắn tới mọi node. Lưu lượng tăng theo **N²**, có lúc 1 GB/s hoặc hơn. EndpointSlices (Kubernetes 1.17) giảm tải khoảng 1.000 lần.
-  - Nguyên tắc: cảnh giác mọi request tới API server **tăng theo kích thước cluster**; tránh DaemonSet gọi API server, nếu cần thì qua một lớp cache trung gian.
+  - Nguyên tắc: cảnh giác mọi request tới API server **tăng theo kích thước cluster**; tránh DaemonSet gọi API server, nếu cần thì qua một cache layer trung gian.
   - Thêm hàng trăm node cùng lúc làm quá tải API server; chỉ cần dàn đều vài giây là đỡ.
 - **Prometheus:** quá nhiều metric; OOM do Grafana gọi `/api/v1/series` với truy vấn lấy mọi histogram. Restart thì replay WAL mất nhiều giờ. Đang chuyển sang hệ khác.
 - **Health check:**
@@ -41,7 +41,7 @@ fulltext: true
 - **Chưa giải:** lưu trữ metric; định hình bandwidth Internet của pod.
 
 ## Bài học cho SWE
-- Ở quy mô lớn, **mọi thứ tỷ lệ với N** (WATCH, agent mỗi node, request khi node vào cluster) đều thành bão vào control plane. Tương tự thundering herd ở tầng ứng dụng ([[hot-partition-va-thundering-herd]]).
+- Ở quy mô lớn, **mọi thứ tỷ lệ với N** (WATCH, agent mỗi node, request khi node vào cluster) đều thành bão vào control plane. Tương tự thundering herd ở application layer ([[hot-partition-va-thundering-herd]]).
 - Nền tảng nội bộ phải được thiết kế theo workload thật (batch, gang, GPU), không theo mặc định của công cụ ([[nen-tang-noi-bo-cho-service]]).
 - Kiểm tra phần cứng trước khi nhận việc (preflight) là health check quan trọng khi phần cứng có thể hỏng âm thầm.
 

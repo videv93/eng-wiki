@@ -22,7 +22,7 @@ fulltext: true
 
 ## Thay đổi chính
 - **Code Verify:** extension mã nguồn mở tự kiểm mã JavaScript của WhatsApp Web đang chạy có đúng bản đã công bố không. Mở rộng ý của subresource integrity (vốn chỉ kiểm từng file) ra toàn trang.
-- **Bên thứ ba giữ nguồn sự thật:** WhatsApp đưa hash mật mã của mã WhatsApp Web cho Cloudflare; extension so mã đang chạy với hash trên Cloudflare. Mỗi lần WhatsApp Web cập nhật, hash và extension tự cập nhật theo.
+- **Bên thứ ba giữ source of truth:** WhatsApp đưa hash mật mã của mã WhatsApp Web cho Cloudflare; extension so mã đang chạy với hash trên Cloudflare. Mỗi lần WhatsApp Web cập nhật, hash và extension tự cập nhật theo.
 - Báo hiệu kiểu đèn giao thông: xanh (đã xác minh), cam (cần tải lại hoặc extension khác can thiệp), đỏ (có thể có vấn đề bảo mật).
 - Extension không log gì, không gửi gì về WhatsApp hay Cloudflare; WhatsApp không biết ai đã cài.
 - Mở rộng sang Messenger (8/2022) và Instagram Web (6/2023).
@@ -32,7 +32,7 @@ fulltext: true
 
 ## Bài học cho SWE
 - Với web app, "mã nào đang chạy" là một phần của threat model; mỗi lần deploy cần tạo ra một bằng chứng kiểm được (hash) do bên thứ ba lưu.
-- Muốn chống chính mình (nhà vận hành), nguồn sự thật phải nằm ngoài hạ tầng của mình.
+- Muốn chống chính mình (nhà vận hành), source of truth phải nằm ngoài hạ tầng của mình.
 
 ## Liên quan
 - [[ma-hoa-dau-cuoi-va-quyen-rieng-tu]]

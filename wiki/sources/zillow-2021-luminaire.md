@@ -25,7 +25,7 @@ fulltext: true
 - Hai họ mô hình: **structural** (lag AR/MA, các tần số Fourier nổi bật cho mùa vụ, ngày lễ) cho chuỗi có tín hiệu; **lọc Kalman** đo độ bất định cho chuỗi gần như không có tín hiệu.
 - **Tự chọn cấu hình** (loại mô hình, có cắt theo change point không, có log không, bao nhiêu thành phần Fourier); chỉ chạy lại khi có chuỗi mới hoặc dữ liệu đổi mạnh.
 - Model lưu trong **Postgres** kèm ngày tạo và **hạn dùng** (dữ liệu không dừng nên model cũ dự đoán sai); scoring lấy model mới nhất, ghi kết quả; dịch vụ alert áp ngưỡng do stakeholder đặt.
-- **Tự giám sát:** theo dõi Mass-Volume, Excess-Mass, lỗi train, độ tươi của model, tỉ lệ điểm bất thường (ví dụ phải dưới 5% trong cửa sổ trượt); vi phạm thì tự chỉnh lại cấu hình.
+- **Tự giám sát:** theo dõi Mass-Volume, Excess-Mass, lỗi train, độ tươi của model, tỉ lệ điểm bất thường (ví dụ phải dưới 5% trong sliding window); vi phạm thì tự chỉnh lại cấu hình.
 
 ## Vì sao
 - Một nền tảng chung với mô hình tự cấu hình thay vì mỗi team tự viết luật ngưỡng ([[observability-va-monitoring]], [[nen-tang-ml]]); dùng chính cho chất lượng dữ liệu của pipeline ([[pipeline-du-lieu-va-analytics]]).

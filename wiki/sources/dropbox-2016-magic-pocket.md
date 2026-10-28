@@ -35,7 +35,7 @@ Họ tự viết từ đầu vì cho rằng chưa có giải pháp mã nguồn m
 
 ## Bài học cho SWE
 - **Build vs buy phụ thuộc quy mô.** Dùng cloud để lớn nhanh; chỉ tự xây khi quy mô và workload đặc thù đủ bù chi phí. Dropbox đợi tới khoảng 500 PB.
-- Migration hạ tầng cũng theo mẫu: prototype → dark launch có mirror → cắt chuyển → giữ backup lâu.
+- Migration hạ tầng cũng theo mẫu: prototype → dark launch có mirror → cutover → giữ backup lâu.
 - Bài này là bài mở đầu, ít chi tiết kỹ thuật. Muốn hiểu thiết kế phải đọc các bài tiếp theo trong series Magic Pocket.
 
 ## Liên quan

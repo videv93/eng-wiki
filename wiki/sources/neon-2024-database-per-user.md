@@ -27,7 +27,7 @@ fulltext: true
 
 ## Ý chính
 - Không phải on-premises: nhà cung cấp vẫn vận hành hạ tầng và network (subdomain theo khách, có thể "mang URL riêng"). Bên trong hệ gần như **single-tenant**: không phải định tuyến query tới đúng DB; độ phức tạp dồn sang **provisioning và deploy**.
-- Giới hạn và tính năng cố định trong mỗi bản; nguồn sự thật về bật tính năng nằm ở **catalog database** trung tâm, nhưng được đẩy xuống DB của ứng dụng để không phải gọi về trung tâm ở mỗi request.
+- Giới hạn và tính năng cố định trong mỗi bản; source of truth về bật tính năng nằm ở **catalog database** trung tâm, nhưng được đẩy xuống DB của ứng dụng để không phải gọi về trung tâm ở mỗi request.
 - **Control plane trung tâm** vẫn cần để cấp phát, giám sát, bảo trì và hiển thị **phiên bản đang chạy** của từng khách; cấp phát một khách mới gồm cả pipeline deploy, network (có khi cần khách xin chứng chỉ TLS), observability. Mức tự động hoá tuỳ tần suất có khách mới; ít khách lớn thì tài liệu và quản lý tài khoản còn đủ dùng lâu.
 - **Quản lý phiên bản:** mỗi khách có thể ở phiên bản bất kỳ, bản vá được backport về các dòng cũ. Nên **tuyến tính hoá đường nâng cấp** (1.0.1 lên 1.2.0 phải đi qua dòng 1.1.x) và viết migration **idempotent** (kiểm cột, kiểu, ràng buộc trước khi sửa), để một thay đổi đã có qua bản vá không làm hỏng lần nâng cấp sau.
 

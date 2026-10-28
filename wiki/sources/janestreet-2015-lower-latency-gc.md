@@ -17,7 +17,7 @@ fulltext: true
 **[[jane-street]] · 2015 · 3. Quy mô lớn · Độ khó: Khó** — [bài gốc](https://blog.janestreet.com/building-a-lower-latency-gc/)
 
 ## Bối cảnh
-- GC gây pause không đoán trước, xấu cho hệ giao dịch. Cách thường làm là **pool hết object**, không cấp phát gì trên đường nóng; cách này chạy được nhưng code khó viết và khó suy luận. Jane Street muốn một GC cho phép vẫn cấp phát mà latency vẫn thấp.
+- GC gây pause không đoán trước, xấu cho hệ giao dịch. Cách thường làm là **pool hết object**, không cấp phát gì trên hot path; cách này chạy được nhưng code khó viết và khó suy luận. Jane Street muốn một GC cho phép vẫn cấp phát mà latency vẫn thấp.
 - GC của OCaml vốn khá tốt: major heap thu incremental theo lát, minor heap nhỏ (đo bằng MB, so với 5–10 GiB young generation hay khuyên cho Java). Vấn đề còn lại (theo bài): không có profiling từng pha; *false promotion* (object sắp chết bị đẩy lên major heap vì minor GC đến sai lúc); GC được "lên dây" theo lượng cấp phát chứ không theo thời gian, nên làm việc đúng lúc hệ bận; quét mảng lớn và GC root không incremental; khối lượng major slice tính ngay theo lượng promote của lần trước.
 
 ## Thay đổi chính
@@ -25,7 +25,7 @@ Damien Doligez (tác giả GC của OCaml) làm việc tại Jane Street vài th
 - **Probe** ghi chi tiết từng pha và pha con của GC.
 - **Aging** ở minor heap: object sống qua vài lần minor GC rồi mới được promote.
 - **Incremental hơn:** quét mảng và root có thể ngắt giữa chừng.
-- **Tách major slice khỏi minor GC:** chạy riêng từng loại, vào lúc nào cũng được. Một job ở tầng ứng dụng định kỳ đoán xem hệ có rảnh không rồi tự lên lịch GC (minor chỉ khi minor heap đã lớn hơn ngưỡng để tránh false promotion).
+- **Tách major slice khỏi minor GC:** chạy riêng từng loại, vào lúc nào cũng được. Một job ở application layer định kỳ đoán xem hệ có rảnh không rồi tự lên lịch GC (minor chỉ khi minor heap đã lớn hơn ngưỡng để tránh false promotion).
 - **Kế toán công việc làm mượt:** việc cần làm trải ra *n* slice tới trong một circular buffer; slice do ứng dụng ép chạy được trừ vào bucket đầu.
 - Free list chia theo kích thước (đang làm).
 
@@ -39,5 +39,5 @@ Damien Doligez (tác giả GC của OCaml) làm việc tại Jane Street vài th
 - Đo từng pha trước khi tối ưu.
 
 ## Liên quan
-- [[janestreet-2026-flex-model-feature-engineering]] (đường nóng không cấp phát, `[@zero_alloc]`) · [[janestreet-2022-magic-trace]]
+- [[janestreet-2026-flex-model-feature-engineering]] (hot path không cấp phát, `[@zero_alloc]`) · [[janestreet-2022-magic-trace]]
 - [[he-thong-do-tre-thap]] · [[doi-ngon-ngu-va-runtime]]

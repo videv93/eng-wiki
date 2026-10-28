@@ -26,8 +26,8 @@ fulltext: true
   - **Ngữ cảnh Spark + MLflow** được tiêm vào step, nên cùng định nghĩa step chạy được ở local, trong Jupyter hay ở production.
   - **Lớp thực thi DAG:** đọc phụ thuộc khai báo giữa các step, dựng DAG, chạy theo thứ tự topo, truyền output step trước làm input step sau, log tiến độ và metric vào MLflow ở mỗi step, gửi thông báo Slack nếu cấu hình.
 - **Step = cặp settings + hàm:** loại step định nghĩa bằng schema input/output (step ra dataset nối với step cần dataset, step ra model nối với step cần model), và orchestrator **kiểm schema giữa các step**, nên cấu hình sai lộ ra trong vài giây thay vì sau nhiều giờ train. Đổi cách tiền xử lý, so hai model song song, dùng lại hàm ở batch khác, đổi nguồn dữ liệu giữa dev và prod đều chỉ là đổi cấu hình hoặc tham chiếu hàm.
-- **Kết quả, theo Yelp:** test trở nên khả thi (chạy cả job local với dữ liệu mẫu, unit test từng step, cache input của step nạp dữ liệu làm integration test nhanh hơn); cấu hình là nguồn sự thật duy nhất (tự sinh cờ CLI, autocomplete); mỗi lần train ghi toàn bộ cấu hình vào MLflow nên **chạy lại được từ một file cấu hình**; thông báo Slack chỉ cần vài tham số.
-- Hướng tiếp: step khai báo cho đánh giá, so sánh, giải thích, đăng ký model; lineage làm một lần ở lớp điều phối thì mọi pipeline có ngay mà không phải migrate.
+- **Kết quả, theo Yelp:** test trở nên khả thi (chạy cả job local với dữ liệu mẫu, unit test từng step, cache input của step nạp dữ liệu làm integration test nhanh hơn); cấu hình là source of truth duy nhất (tự sinh cờ CLI, autocomplete); mỗi lần train ghi toàn bộ cấu hình vào MLflow nên **chạy lại được từ một file cấu hình**; thông báo Slack chỉ cần vài tham số.
+- Hướng tiếp: step khai báo cho đánh giá, so sánh, giải thích, đăng ký model; lineage làm một lần ở orchestration layer thì mọi pipeline có ngay mà không phải migrate.
 
 ## Vì sao
 - Theo Yelp, phần lớn workflow train cùng một khuôn (nạp, chuẩn bị, train, đánh giá, giải thích); thứ thay đổi là logic từng bước và tham số, nên khuôn nên do nền tảng giữ.
@@ -36,7 +36,7 @@ fulltext: true
 - Tách logic khỏi môi trường thực thi là điều kiện để test: không chạy được local thì code sẽ không được test.
 - Kiểm hợp đồng giữa các bước ngay lúc khởi tạo, trước khi trả tiền cho cluster.
 - Ghi toàn bộ cấu hình của mỗi lần chạy như một artifact có version thì tái lập là đọc lại một file.
-- Tính năng đặt ở lớp điều phối chung (lineage, thông báo) đến với mọi pipeline mà không cần migrate.
+- Tính năng đặt ở orchestration layer chung (lineage, thông báo) đến với mọi pipeline mà không cần migrate.
 
 ## Liên quan
 - [[nen-tang-ml]]

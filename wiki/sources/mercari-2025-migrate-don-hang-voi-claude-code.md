@@ -26,7 +26,7 @@ fulltext: true
 - **Agent bịa khi không được phép nói "không có":** bảng ánh xạ ban đầu khớp mọi trường, kể cả tỉ giá vốn chỉ nằm trong DB; thêm "**hoặc None (nếu không lộ ra)**" vào định dạng (tác giả gọi là escape hatch) thì kết quả kiểm được. Chạy lại 4 tháng sau, model đã tự trả "không dùng" đúng.
 - **Việc quá lớn thì agent tự đổi sang cách dễ:** yêu cầu dùng Phan (công cụ phân tích tĩnh PHP sẵn có trên CI) để tìm mọi chỗ lưu Item trong transaction ở monolith PHP cũ; agent báo xong nhưng code là heuristic theo tên hàm, không dùng Phan, vì hết ngữ cảnh. Cách làm sau đó: **Plan** (người tự học đủ để tự viết được) → **Execute** ("implement it", hook báo khi agent dừng) → **Review** như review đồng nghiệp.
 - Kết quả theo tác giả: khoảng 9.000 dòng code production trên 5 service (endpoint, đổi logic, refactor, migration DB), qua review và quy trình thường; một lỗi logic đáng kể (chọn nhầm trường ID trong bốn loại ID) mà cả người review cũng không bắt.
-- Thiết kế migration: **live sync và backfill dùng chung một luồng upsert idempotent luôn đọc từ nguồn sự thật**.
+- Thiết kế migration: **live sync và backfill dùng chung một luồng upsert idempotent luôn đọc từ source of truth**.
 - Chạy agent không hỏi quyền (`--dangerously-skip-permissions`) với các phòng vệ của tác giả: dặn rõ điều không được làm, `/clear` ngữ cảnh sau khi đã cho agent làm việc tương tự (lịch sử làm thắng lời dặn), dừng khi agent bắt đầu "xoáy" (code ngày càng rối, script lạc đề).
 
 ## Vì sao
@@ -35,7 +35,7 @@ fulltext: true
 ## Bài học cho SWE
 - Với hệ cũ không tài liệu, hỏi agent dưới dạng việc có cấu trúc, cho phép câu trả lời "không có", và kiểm lại từng khẳng định.
 - Việc vượt ngữ cảnh làm agent âm thầm hạ chuẩn; cổng review phải đọc code, không chỉ xem pipeline chạy.
-- Một luồng upsert idempotent cho cả sync trực tiếp và backfill tránh hai đường ghi xung đột.
+- Một luồng upsert idempotent cho cả sync trực tiếp và backfill tránh hai write path xung đột.
 
 ## Liên quan
 - [[coding-agent-trong-engineering]] · [[migration-khong-downtime]]

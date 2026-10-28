@@ -28,12 +28,12 @@ fulltext: true
 - Mọi thao tác dưới 1 ms nên không cần lo chuyện yield/reduction của scheduler BEAM. Phía Elixir gọi `SortedSet` như một module bình thường. Mã nguồn mở `sorted_set_nif`.
 
 ## Vì sao
-- Giữ logic realtime cốt lõi trong Elixir (đồng thời dễ, an toàn), chỉ hạ xuống Rust đúng cấu trúc dữ liệu nóng mà mô hình bất biến không làm nhanh được.
+- Giữ logic realtime cốt lõi trong Elixir (đồng thời dễ, an toàn), chỉ hạ xuống Rust đúng cấu trúc hot data mà mô hình bất biến không làm nhanh được.
 
 ## Bài học cho SWE
 - Benchmark theo vị trí xấu nhất (đầu, cuối, kích thước lớn), không chỉ trung bình: mỗi lần tối ưu một trường hợp lại sinh trường hợp xấu mới.
 - Native extension trong runtime có GC/scheduler riêng phải ngắn (dưới ngưỡng scheduler) và không được làm crash VM; Rustler đảm bảo phần sau.
-- Đổi ngôn ngữ từng điểm nóng thay vì viết lại cả service.
+- Đổi ngôn ngữ từng hot spot thay vì viết lại cả service.
 
 ## Liên quan
 - [[doi-ngon-ngu-va-runtime]] · [[realtime-va-fan-out]]

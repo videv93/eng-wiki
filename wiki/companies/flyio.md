@@ -18,7 +18,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 | 2020 | 2. Tăng trưởng | Nền tảng ban đầu: proxy Rust + driver Nomad (Firecracker). | [[flyio-2023-tach-scheduler-khoi-orchestrator]] |
 | 2020 | 2. Tăng trưởng | Log: 7 server Graylog tập trung → Vector trên mọi server gửi thẳng Elasticsearch, schema ECS. | [[flyio-2020-logging]] |
 | 2021 | 2. Tăng trưởng | fly pg create: cluster Postgres 2 node với Stolon + Consul; sau đó HAProxy định tuyến theo health check, Consul đặt gần primary, backup bằng snapshot volume. | [[flyio-2022-fly-postgres]] |
-| 2023 | 4. Điều chỉnh | Bỏ Nomad: orchestrator `flyd` kiểu thị trường, mỗi worker là nguồn sự thật (BoltDB), trạng thái toàn hệ qua Corrosion, chính sách đẩy ra client. | [[flyio-2023-tach-scheduler-khoi-orchestrator]] |
+| 2023 | 4. Điều chỉnh | Bỏ Nomad: orchestrator `flyd` kiểu thị trường, mỗi worker là source of truth (BoltDB), trạng thái toàn hệ qua Corrosion, chính sách đẩy ra client. | [[flyio-2023-tach-scheduler-khoi-orchestrator]] |
 | 2023 | 3. Quy mô lớn | Fly Kubernetes: K3s (kine/SQLite) + Virtual Kubelet trên một Fly Machine, mỗi Pod là một Machine; K8s làm lớp reconcile trên Machines API có thể thất bại. | [[flyio-2023-fly-kubernetes]] |
 | 2024 | 2. Tăng trưởng | Object storage qua đối tác Tigris: S3-compatible, FoundationDB cho metadata, NVMe làm cache, phân phối object tới region có nhu cầu. | [[flyio-2024-tigris-object-storage]] |
 | 2024 | 3. Quy mô lớn | Macaroon thay OAuth2: token thu hẹp bằng caveat, caveat bên thứ ba cho SSO, dịch vụ xác minh cách ly, service token khoá vào máy. | [[flyio-2024-macaroons]] |

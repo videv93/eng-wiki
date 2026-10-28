@@ -23,7 +23,7 @@ fulltext: true
 
 ## Thay đổi chính
 - **Venice**, kế nhiệm Voldemort Read-Only, phục vụ cả batch lẫn stream trong một hệ: hỗ trợ kiểu lambda, chỉ batch, hoặc chỉ stream (kappa).
-- **Đường ghi đi qua Kafka:** dữ liệu từ Hadoop hoặc Samza được đẩy vào Kafka; storage node không nhận ghi online mà tự **ingest bất đồng bộ từ Kafka**. Đường đọc: router stateless chuyển request tới đúng node nhờ theo dõi bảng partition (vai *spectator* của Helix).
+- **Write path đi qua Kafka:** dữ liệu từ Hadoop hoặc Samza được đẩy vào Kafka; storage node không nhận ghi online mà tự **ingest bất đồng bộ từ Kafka**. Read path: router stateless chuyển request tới đúng node nhờ theo dõi bảng partition (vai *spectator* của Helix).
 - Mỗi **store-version** ứng 1:1 với một topic Kafka và một resource Helix; mỗi partition Venice ứng với một partition Kafka. Controller tính số partition theo kích thước dataset.
 - **State model năm trạng thái:** OFFLINE → BOOTSTRAP (đang đọc Kafka, chưa phục vụ) → ONLINE; lỗi thì ERROR; DROPPED khi dọn. Helix bảo đảm replica cùng partition không chung máy và rải đều.
 - **Chịu lỗi:** controller leader/standby, dựng lại context từ ZooKeeper; node chết thì Helix dời partition, nhưng dùng **delayed rebalance** để incident ngắn không gây dời dữ liệu lớn; vì node luôn bootstrap từ Kafka nên phục hồi được **kể cả khi mất mọi replica**.

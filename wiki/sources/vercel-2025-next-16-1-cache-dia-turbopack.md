@@ -21,7 +21,7 @@ fulltext: true
 ## Thay đổi chính
 - **Cache đĩa của Turbopack cho `next dev` ổn định và bật mặc định:** artifact của compiler lưu xuống đĩa nên khởi động lại dev server compile nhanh hơn nhiều ở project lớn. Các app nội bộ của Vercel đã dùng thử khoảng một năm; bước tiếp là cache cho `next build`.
 - **`serverExternalPackages` cho phụ thuộc bắc cầu:** trước đó muốn không bundle một gói mà thư viện mình dùng phụ thuộc vào (ví dụ `sqlite`) thì phải thêm nó vào `package.json` của chính mình, lộ chi tiết nội bộ và có thể gây xung đột phiên bản; nay Turbopack tự xử lý.
-- Bundle Analyzer thử nghiệm cho cả bundle server và client; bộ cài nhỏ đi khoảng 20 MB nhờ đơn giản hoá lớp cache đĩa.
+- Bundle Analyzer thử nghiệm cho cả bundle server và client; bộ cài nhỏ đi khoảng 20 MB nhờ đơn giản hoá cache layer đĩa.
 
 ## Bài học cho SWE
 - Cache bền của công cụ build đi theo lộ trình: dùng nội bộ lâu, bật cho dev, rồi mới cho build production.

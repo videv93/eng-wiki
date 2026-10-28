@@ -30,13 +30,13 @@ fulltext: true
 - **Kết quả:** 20.000 cập nhật run/giây lúc đỉnh, hơn 500 GB insert Postgres mỗi ngày, dưới 100 ms tới trình duyệt.
 
 ## Vì sao
-- Dữ liệu đã phải bền trong Postgres; dùng chính WAL làm luồng thay đổi giữ một nguồn sự thật, không cần hệ thông báo riêng, và cho phép subscribe sau sự kiện ([[event-driven-va-message-queue]]).
+- Dữ liệu đã phải bền trong Postgres; dùng chính WAL làm luồng thay đổi giữ một source of truth, không cần hệ thông báo riêng, và cho phép subscribe sau sự kiện ([[event-driven-va-message-queue]]).
 - Postgres lo ghi, tầng sync lo fan-out tới trình duyệt ([[realtime-va-fan-out]]).
 
 ## Bài học cho SWE
 - Realtime không đồng nghĩa với WebSocket: long poll trên luồng thay đổi có con trỏ đơn giản hơn và tự có khả năng bắt kịp.
 - Mọi tham số của "subscription" phải ổn định (không phụ thuộc thời điểm render), nếu không phía server tạo trạng thái vô hạn.
-- Đẩy kiểm quyền vào token ký sẵn để đường nóng không chạm DB.
+- Đẩy kiểm quyền vào token ký sẵn để hot path không chạm DB.
 
 ## Liên quan
 - [[triggerdev-2024-xmin-horizon-vacuum]] · [[triggerdev-2026-nang-cap-db-56tb]] · [[hotstar-2019-pubsub-50m-ket-noi]] · [[neon-2025-postgres-as-platform]]

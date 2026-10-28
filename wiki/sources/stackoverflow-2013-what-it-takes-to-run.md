@@ -31,7 +31,7 @@ Nick Craver mô tả Stack Overflow là chạy *"with scale" nhưng không "at s
 - **Phần cứng thực sự cần** (bỏ phần dư thừa, giữ hiệu năng): 2 SQL Server (Stack Overflow một máy, mọi site khác một máy, và theo tác giả gộp vào một máy vẫn còn dư), 2 web server ("có thể 3"), 1 Redis, 1 tag engine, 1 Elasticsearch, 1 load balancer, 1 network.
 - **Scale up:** SQL Server 384 GB RAM và 1,8 TB SSD; Redis 96 GB; Elasticsearch 196 GB; tag engine dùng CPU nhanh nhất mua được; web server bình thường (32 GB, 2 CPU 4 nhân).
 - **Lưu trữ:** khoảng 2 TB dữ liệu SQL, toàn bộ trên SSD. Thời gian ghi trung bình "0 ms", tức dưới đơn vị đo được. SAN chỉ dùng cho VM phụ trợ; nếu SAN chết, các site vẫn chạy.
-- **Tỉ lệ đọc/ghi trên đĩa của DB là 40:60** (ghi nhiều hơn đọc), vì DB nằm gọn trong RAM và có 2 tầng cache phía trước nên gần như mọi lần đọc không chạm tới đĩa.
+- **Tỉ lệ đọc/ghi trên đĩa của DB là 40:60** (ghi nhiều hơn đọc), vì DB nằm gọn trong RAM và có 2 cache layer phía trước nên gần như mọi lần đọc không chạm tới đĩa.
 - **Hiệu năng trang:** Question/Show (29,7 triệu hit/ngày) render trung bình **28 ms**, mục tiêu dưới 50 ms; trang chủ 65 ms, bị coi là "rất chậm" và đang được sửa.
 - **Đo mọi request:** thời gian xử lý của mọi request đều được ghi lại. Theo tác giả, thiếu số liệu như vậy thì không biết dựa vào đâu để ra quyết định.
 

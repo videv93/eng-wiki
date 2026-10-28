@@ -25,7 +25,7 @@ fulltext: true
 - Đi từ đồ thị object trong bộ nhớ (cách ứng dụng MVC vẫn làm) và lý do OODB thất bại thập niên 1990: không có ngôn ngữ query khai báo, snapshot nhất quán quá đắt khi vượt một máy, schema theo kế thừa khó tiến hoá.
 - **Cạnh tổng quát là bộ ba chuỗi** `(subject, predicate, object)`, ví dụ `("urn:author:1234", "wrote", "urn:book:4567")`; định danh bền là chuỗi do người dùng cấp, DB ánh xạ sang số nội bộ. Chỉ có một schema nên không có bài toán schema evolution.
 - **Một writer, cấu trúc wait-free:** mọi cạnh được append vào một **graph log**; offset trong log đóng vai trò thời gian ảo. Mỗi đỉnh trong index là một mini-log các cạnh liên quan, kèm offset. Query chọn một offset rồi đọc lùi, bỏ cạnh mới hơn: nhất quán "tính đến offset X" mà không cần khoá hay compare-and-swap. Xoá là append tombstone.
-- Theo bài, một writer không phải nút cổ chai vì dữ liệu do con người tạo ra thay đổi ở tốc độ con người.
+- Theo bài, một writer không phải bottleneck vì dữ liệu do con người tạo ra thay đổi ở tốc độ con người.
 - Kết quả trả về là một **subgraph** (tập cạnh); ứng dụng tự dựng thành cấu trúc mình cần.
 
 ## Bài học cho SWE

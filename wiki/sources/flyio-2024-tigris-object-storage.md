@@ -25,7 +25,7 @@ fulltext: true
 
 ## Kiến trúc của Tigris (theo bài)
 - Mỗi region của Fly.io chạy cluster **FoundationDB** dự phòng để theo dõi object (metadata).
-- **NVMe volume** của Fly.io là tầng cache byte thô đầu tiên.
+- **NVMe volume** của Fly.io là cache layer byte thô đầu tiên.
 - Một hệ queue theo mô hình **QuiCK** của Apple phân phối dữ liệu tới nhiều replica, tới region đang có nhu cầu, và tới object store bên thứ ba như S3.
 - Object dưới khoảng **128 KB** thành toàn cầu ngay, mặc định. Có định tuyến giữa region trong tầng phân phối, bảo đảm nhất quán, purge tức thì, relay region; theo bài, đây là bộ công cụ để dựng CDN chứ không phải một CDN cache.
 - API tương thích S3: `fly storage create` tiêm sẵn biến môi trường cho thư viện AWS; không đổi code.

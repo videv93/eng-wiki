@@ -37,7 +37,7 @@ read_via: browser
 ## Bài học cho SWE
 - Hệ có **trạng thái gắn với nơi chạy** (workflow, session dài) không cutover bằng đổi endpoint; mẫu chung là cho cái cũ chạy hết ở chỗ cũ và **định tuyến cái mới** bằng quyết định tất định ([[migration-khong-downtime]]).
 - Một **pha trung gian tự vận hành** để luyện quy trình trên traffic thật giảm rủi ro khi bước tiếp theo phụ thuộc vendor.
-- Cluster dùng chung giúp áp dụng nhanh lúc đầu rồi thành điểm nghẽn về hiệu năng, vận hành và blast radius; chuyển sang dịch vụ managed là một lựa chọn build vs buy ([[nen-tang-noi-bo-cho-service]]).
+- Cluster dùng chung giúp áp dụng nhanh lúc đầu rồi thành bottleneck về hiệu năng, vận hành và blast radius; chuyển sang dịch vụ managed là một lựa chọn build vs buy ([[nen-tang-noi-bo-cho-service]]).
 - Đặt seam vào **thư viện client dùng chung** là cách cho hàng trăm team tự chuyển theo lịch của mình.
 
 ## Liên quan

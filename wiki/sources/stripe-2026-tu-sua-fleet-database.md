@@ -29,7 +29,7 @@ fulltext: true
 - **Đổi câu hỏi:** thay vì "lỗi nào quan trọng nhất cần sửa ngay" (tham lam, cục bộ), hỏi "**chuỗi thao tác nào đưa shard về trạng thái khoẻ mà không bao giờ vi phạm bất biến an toàn**". Đó là bài toán **tìm đường trên đồ thị**.
   - **Đỉnh:** trạng thái shard (vote, priority, hidden của từng node; oplog; phân bố region).
   - **Cạnh:** thao tác nguyên tử (thêm/bớt vote, ẩn node, dựng lại node, đổi kích thước oplog).
-  - **Đích:** trạng thái khai báo trong nguồn sự thật.
+  - **Đích:** trạng thái khai báo trong source of truth.
   - **Trạng thái cấm:** số vote chẵn, thiểu số node vote khoẻ, priority 1 mà vote 0...
 - **BFS** tìm chuỗi ngắn nhất. Ví dụ ba lỗi cùng lúc mà V1 kẹt thì BFS tìm được thứ tự an toàn (sửa vote trước để giữ quorum, rồi dựng node).
 - **Mô phỏng bằng chính code thật:** các bước sửa là workflow Temporal (durable execution, chạy tiếp được sau deploy hay crash). Họ thêm interface `CommonContext` có hai bản: Temporal thật và bản mô phỏng trong bộ nhớ, nên **thứ mô phỏng chính là thứ sẽ chạy**. Mô phỏng hàng trăm chuyển trạng thái mỗi giây thay vì vài phút I/O cho mỗi bước.

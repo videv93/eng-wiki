@@ -32,7 +32,7 @@ fulltext: true
 
 ## Bài học cho SWE
 - **Pull thay vì push** là backpressure tự nhiên: worker chỉ nhận việc khi rảnh, bộ điều phối không cần biết sức chứa của từng worker ([[load-shedding-va-backpressure]]).
-- Với việc có phụ thuộc, thứ tự trong cùng mức cũng quan trọng: ưu tiên việc đang chặn nhiều việc khác (giống đường găng trong lập lịch).
+- Với việc có phụ thuộc, thứ tự trong cùng mức cũng quan trọng: ưu tiên việc đang chặn nhiều việc khác (giống critical path trong lập lịch).
 - Chi phí khởi động mỗi việc (lập lịch job, tải dependency) có thể lớn hơn chính việc; worker sống lâu và giữ cache cục bộ thắng worker dùng một lần.
 - Theo eBay, mẫu "service trung tâm giữ queue + worker kéo việc" dùng lại được cho chạy test tích hợp phân tán hay thu thập dữ liệu nhiều kênh; đây là công cụ nền tảng phục vụ một cuộc migrate hệ build ([[nen-tang-noi-bo-cho-service]]).
 

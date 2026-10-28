@@ -7,7 +7,7 @@ sources: 3
 # Memgraph
 
 ## Mạch tiến hoá
-Memgraph là công ty graph database. Năm 2026 họ bỏ colocation tự giữ máy cho CI và benchmark sang thuê Hetzner, chi phí giảm khoảng một nửa; CI chạy trên vCPU dùng chung, benchmark trên bare metal để giảm nhiễu [[memgraph-2026-chuyen-sang-hetzner]]. Cùng năm, telemetry sản phẩm được dựng quanh S3 làm nguồn sự thật, gom thành Parquet hằng đêm và query trong ClickHouse bằng cột JSON [[memgraph-2026-telemetry-stack]]. Vector index được đặt trong cùng storage engine với đồ thị thay vì một kho riêng, và bản 3.8.0 giảm khoảng hai phần ba RAM của nó [[memgraph-2026-single-store-vector-index]].
+Memgraph là công ty graph database. Năm 2026 họ bỏ colocation tự giữ máy cho CI và benchmark sang thuê Hetzner, chi phí giảm khoảng một nửa; CI chạy trên vCPU dùng chung, benchmark trên bare metal để giảm nhiễu [[memgraph-2026-chuyen-sang-hetzner]]. Cùng năm, telemetry sản phẩm được dựng quanh S3 làm source of truth, gom thành Parquet hằng đêm và query trong ClickHouse bằng cột JSON [[memgraph-2026-telemetry-stack]]. Vector index được đặt trong cùng storage engine với đồ thị thay vì một kho riêng, và bản 3.8.0 giảm khoảng hai phần ba RAM của nó [[memgraph-2026-single-store-vector-index]].
 
 ## Timeline
 Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).

@@ -28,7 +28,7 @@ fulltext: true
 - Hudi Table Service lo backfill sắp xếp, dựng index, sắp xếp tăng dần. Hướng tiếp: Z-order cho bảng có nhiều cột predicate khác nhau; tự phát hiện mẫu truy cập "kim đáy bể" và chỉ chạy tối ưu bố cục khi lợi đủ bù chi phí.
 
 ## Vì sao
-- Chi phí lưu trữ cloud phụ thuộc vào cách dữ liệu bị đụng tới chứ không chỉ vào dung lượng; một query nhỏ mà chạy lặp trên toàn lịch sử có thể quyết định lớp lưu trữ của cả bảng.
+- Chi phí lưu trữ cloud phụ thuộc vào cách dữ liệu bị đụng tới chứ không chỉ vào dung lượng; một query nhỏ mà chạy lặp trên toàn lịch sử có thể quyết định storage layer của cả bảng.
 
 ## Bài học cho SWE
 - Mẫu truy cập quyết định chi phí: phân biệt quét rộng trên dữ liệu gần với tra hẹp trên toàn lịch sử.

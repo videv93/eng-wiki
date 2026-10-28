@@ -33,7 +33,7 @@ fulltext: true
 - Thư viện chạy trong mọi request của 500 service: tối ưu nhỏ ở đây nhân lên toàn fleet, và chi phí ngôn ngữ ít người biết là rủi ro bảo trì.
 
 ## Bài học cho SWE
-- Với thư viện nằm trên đường nóng của cả công ty, bộ nhớ và rác tạm quan trọng như tốc độ.
+- Với thư viện nằm trên hot path của cả công ty, bộ nhớ và rác tạm quan trọng như tốc độ.
 - Viết lại một bộ thông dịch thì chứng minh tương đương bằng test sinh tự động từ dữ liệu production, không chỉ test viết tay.
 - Hệ thí nghiệm có sẵn là công cụ rollout tốt nhất cho chính nó.
 

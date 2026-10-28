@@ -20,7 +20,7 @@ fulltext: true
 - Mỗi cuộc gọi hay tin nhắn đi qua các trạng thái **in-flight** (đổ chuông, đang gọi, xếp hàng), rồi thành bản ghi **post-flight** để lưu lâu dài và phân tích. Trước đây cả hai nằm chung một cluster MySQL.
 - **Ba vấn đề:**
   - **Tối ưu cho mọi thứ là không tối ưu cho gì:** in-flight cần ghi nhiều, post-flight cần đọc nhiều mà không sửa;
-  - **DB dùng chung bị nhiều client truy cập trực tiếp:** thành điểm hỏng chung, khó biết lỗi của ai, mọi client gắn chặt vào công nghệ lưu trữ;
+  - **DB dùng chung bị nhiều client truy cập trực tiếp:** thành shared point of failure, khó biết lỗi của ai, mọi client gắn chặt vào công nghệ lưu trữ;
   - **giới hạn scale dọc:** dữ liệu gần chạm giới hạn một node; replication đơn luồng của slave bị trễ quá ngưỡng nhất quán.
 
 ## Thay đổi chính

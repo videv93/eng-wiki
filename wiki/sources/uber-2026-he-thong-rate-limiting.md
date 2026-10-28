@@ -21,7 +21,7 @@ fulltext: true
 - Theo Uber, counter tập trung kiểu Redis không scale tới hàng trăm nghìn host ở nhiều region (mỗi request một lượt đọc/ghi từ xa, khó nhất quán giữa region, cần hàng trăm cluster Redis); sync counter định kỳ thì dữ liệu cũ và phản ứng chậm với đỉnh đột ngột.
 
 ## Thay đổi chính
-- **Global Rate Limiter (GRL) trong service mesh:** mọi request được xét trước khi tới đích, không phụ thuộc ngôn ngữ, không cần sửa code của service đích. Ba tầng: **client** trong data plane của mesh quyết định tại chỗ và báo số request mỗi giây của từng host; **aggregator** mỗi zone gộp mức dùng; **controller** mỗi region/toàn cầu tính mức dùng tổng và đẩy chỉ thị xuống. Quyết định nằm ở đường nóng tại chỗ, phối hợp toàn cục trong vài giây; control plane mất thì client **fail open**.
+- **Global Rate Limiter (GRL) trong service mesh:** mọi request được xét trước khi tới đích, không phụ thuộc ngôn ngữ, không cần sửa code của service đích. Ba tầng: **client** trong data plane của mesh quyết định tại chỗ và báo số request mỗi giây của từng host; **aggregator** mỗi zone gộp mức dùng; **controller** mỗi region/toàn cầu tính mức dùng tổng và đẩy chỉ thị xuống. Quyết định nằm ở hot path tại chỗ, phối hợp toàn cục trong vài giây; control plane mất thì client **fail open**.
 - **Từ token bucket sang drop theo tỉ lệ:** bản đầu dùng token bucket ở mỗi proxy (tốc độ nạp token theo tỉ lệ tải cục bộ so với tải toàn cục, giữ token dư tới 10–20 giây cho đợt bùng). Ở production: không chia công bằng khi số caller vượt limit, và host có traffic bùng bắt đầu drop sớm trong khi tổng tải vẫn dưới limit. Thêm **drop-by-ratio**: khi tải tổng của một caller vượt limit, mọi instance của caller đó drop ngẫu nhiên theo `drop_ratio = (actual − limit) / actual` (vượt 1,5 lần thì drop khoảng 33%). Sau đó bỏ hẳn token bucket, còn một mô hình: control plane tính tỉ lệ drop mỗi giây, client chỉ lấy mẫu ngẫu nhiên. Đánh đổi: quyết định trễ tối đa 2–3 giây so với traffic thật; theo Uber hầu như không đáng kể, trừ đợt bùng rất ngắn và rất cao, và chấp nhận được hơn là drop oan khi cả hệ còn dư.
 - **Cấu hình:** bucket theo caller, procedure hoặc cả hai; phạm vi toàn cầu, region hoặc zone; chế độ deny hoặc **shadow** (chỉ quan sát).
 - **Kết quả, theo Uber:** bỏ limiter Redis ở một service lớn làm request dồn về bucket latency thấp; P50 giảm khoảng 1 ms, P90 giảm hàng chục ms, P99.5 từ vài trăm ms xuống hàng chục ms (tới 90%); giải phóng nhiều instance Redis. GRL chặn quá tải lúc đỉnh, failover và retry storm, và là công cụ của playbook incident (áp limit có mục tiêu lên caller hay procedure trong vài giây, không deploy). Quy mô: khoảng 80 triệu request/giây qua hơn 1.100 service.
@@ -32,7 +32,7 @@ fulltext: true
 
 ## Bài học cho SWE
 - Đặt bảo vệ quá tải ở lớp hạ tầng chung (mesh) thì mọi service có nó, kể cả service không ai nghĩ tới.
-- Tách đường nóng (lấy mẫu ngẫu nhiên tại chỗ) khỏi phần tính toán (control plane mỗi giây); chấp nhận trễ vài giây để không có network hop mỗi request.
+- Tách hot path (lấy mẫu ngẫu nhiên tại chỗ) khỏi phần tính toán (control plane mỗi giây); chấp nhận trễ vài giây để không có network hop mỗi request.
 - Drop theo tỉ lệ trên toàn bộ instance của caller công bằng hơn token theo từng host.
 - Limit tĩnh sẽ lỗi thời; sinh limit từ traffic thật và chạy shadow trước khi chặn.
 - Control plane hỏng thì fail open, để công cụ bảo vệ không tự gây incident.

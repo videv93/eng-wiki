@@ -21,7 +21,7 @@ Allegro (sàn thương mại điện tử Ba Lan) ra đời năm 1999: 3 develop
 ## Thay đổi chính (4 giai đoạn)
 1. **~2005, scale bằng tự xây:**
    - hơn 100 web server, chuyển DB sang Oracle;
-   - tự viết bằng C/C++ nhiều tầng cache, connection pool, cả search engine.
+   - tự viết bằng C/C++ nhiều cache layer, connection pool, cả search engine.
 
    *Ưu:* mua được vài năm mà không cần cuộc cách network nào, ít phụ thuộc giải pháp enterprise. *Nhược:* bỏ qua open source, tốn thời gian lẽ ra dùng cho tính năng.
 2. **2008–2009, framework "tự chế" trong cùng repo:**

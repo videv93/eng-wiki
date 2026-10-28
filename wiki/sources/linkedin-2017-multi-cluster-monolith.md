@@ -16,7 +16,7 @@ fulltext: true
 **[[linkedin]] · 2017 · 3. Quy mô lớn · Độ khó: Trung bình** — [bài gốc](https://engineering.linkedin.com/blog/2017/11/improving-resiliency-and-stability-of-a-large-scale-api)
 
 ## Bối cảnh
-- **Voyager-API**: tầng API cho web và mobile của LinkedIn, ra đời từ chiến lược "mobile-first". Hai nguyên tắc thiết kế:
+- **Voyager-API**: API layer cho web và mobile của LinkedIn, ra đời từ chiến lược "mobile-first". Hai nguyên tắc thiết kế:
   - *cross-platform*: mọi nền tảng dùng chung endpoint;
   - *all-encompassing*: **một service cho mọi product vertical** (mỗi vertical là một nhóm tính năng do một team sở hữu).
 - Lợi ích: tái dùng code và schema, không phải phối hợp phiên bản; hơn 400 kỹ sư lặp nhanh.

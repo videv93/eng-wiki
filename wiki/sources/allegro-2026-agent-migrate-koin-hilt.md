@@ -18,7 +18,7 @@ fulltext: true
 
 ## Bối cảnh
 - Q3 2024: cold start của app Android Allegro lên 6,0 giây (p90), ANR 0,13%, số gỡ cài đặt tăng mạnh, nặng nhất trên máy cũ và yếu. Sau khi khởi tạo bất đồng bộ (Q4 2024), Q1 2025 cold start còn 4,7 giây, ANR 0,08%, gỡ cài giảm 25%: theo Allegro, người dùng gắn chất lượng app với tốc độ khởi động.
-- Nút thắt tiếp theo là **Koin** (DI lúc chạy): đăng ký mọi module và nối dependency graph trên máy lúc khởi động, có lúc chiếm tới một phần ba cold start. Với gần 500 module Gradle, cách này không scale.
+- Bottleneck tiếp theo là **Koin** (DI lúc chạy): đăng ký mọi module và nối dependency graph trên máy lúc khởi động, có lúc chiếm tới một phần ba cold start. Với gần 500 module Gradle, cách này không scale.
 
 ## Thay đổi chính
 - **Đổi sang Hilt (Dagger):** dependency graph sinh thành code Kotlin lúc build; lúc chạy chỉ thực thi code đã sinh. Lợi phụ: thiếu module hay khai báo sai thành lỗi build thay vì crash ở máy người dùng. Cái giá: build chậm hơn vì annotation processing, chấp nhận được.

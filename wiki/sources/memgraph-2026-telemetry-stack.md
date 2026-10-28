@@ -22,7 +22,7 @@ fulltext: true
 - Memgraph (graph database) chạy ở nhiều môi trường, từ máy dev tới production lớn. Cách làm đơn giản lúc đầu không còn đủ khi lượng, độ đa dạng và tầm quan trọng của telemetry tăng; họ cần nạp nhanh, giữ lâu, phân tích linh hoạt mà **không phải lập một đội nền tảng riêng**.
 
 ## Thay đổi chính
-- **Đường nạp:** event qua HTTPS, đi Cloudflare → Elastic IP → EC2 chạy NGINX làm lớp nạp đơn giản → API trên **Lambda** (chịu đỉnh khi có release mà không cấp sẵn năng lực) → kiểm tra nhẹ rồi ghi **nguyên request JSON lên S3**. S3 là nguồn sự thật; lifecycle rule tự xoá request thô chưa gom sau một thời gian.
+- **Đường nạp:** event qua HTTPS, đi Cloudflare → Elastic IP → EC2 chạy NGINX làm lớp nạp đơn giản → API trên **Lambda** (chịu đỉnh khi có release mà không cấp sẵn năng lực) → kiểm tra nhẹ rồi ghi **nguyên request JSON lên S3**. S3 là source of truth; lifecycle rule tự xoá request thô chưa gom sau một thời gian.
 - **Gom chứ không biến đổi:** job **AWS Glue** hằng đêm gom hàng trăm nghìn request nhỏ thành file **Parquet theo ngày**, gần như giữ nguyên JSON. Mục đích chính là bỏ vấn đề nhiều file nhỏ và nén.
 - **ClickHouse kéo từ S3:** nạp file Parquet đã gom; vì dữ liệu bền nằm ở S3, có thể dựng lại ClickHouse ở bất cứ đâu mà không mất lịch sử, đổi định nghĩa bảng hay thêm bảng dẫn xuất mà không phải phát lại lưu lượng nạp. Phần lớn dữ liệu nằm trong **cột JSON**; trường hay query thì thêm **type hint** cho đường dẫn đó. Giữ khoảng **hai năm** bằng TTL, cũ hơn vẫn còn ở S3.
 - **Grafana** query thẳng ClickHouse: dashboard theo xu hướng tổng hợp (tính năng được dùng, môi trường triển khai, thay đổi sau release), không theo từng người dùng hay từng bản cài.
@@ -32,7 +32,7 @@ fulltext: true
 - Request nhỏ, nhiều thì gom một lần mỗi đêm thành file lớn để mọi bước sau rẻ ([[batching-va-round-trip]]).
 
 ## Bài học cho SWE
-- Giữ dữ liệu thô bất biến trên object storage làm nguồn sự thật; kho phân tích là thứ dựng lại được.
+- Giữ dữ liệu thô bất biến trên object storage làm source of truth; kho phân tích là thứ dựng lại được.
 - Bước gom có thể tách khỏi bước biến đổi; gom sớm, biến đổi muộn (lúc query hoặc bằng bảng dẫn xuất).
 - Cột JSON + type hint cho đường dẫn nóng là điểm giữa giữa schema cứng và không schema.
 

@@ -20,7 +20,7 @@ fulltext: true
 
 ## Bối cảnh
 - Khoảng đầu 2019, ở mốc 12.000 user online đồng thời, Miro bắt đầu dựng hạ tầng load test; ba tháng sau bản test đầu tiên ra đời, và **đúng lúc đó production chạm giới hạn, sập hai giờ**. Incident đẩy họ từ test thỉnh thoảng sang hạ tầng load test thường trực.
-- Trong 12 tháng tiếp theo, user đồng thời tăng từ 12.000 lên 100.000 (2020); không biết khối nào sẽ thành nút thắt, khối nào scale tuyến tính.
+- Trong 12 tháng tiếp theo, user đồng thời tăng từ 12.000 lên 100.000 (2020); không biết khối nào sẽ thành bottleneck, khối nào scale tuyến tính.
 
 ## Thay đổi chính
 - **Một test lớn, thực tế, thay vì test từng khối:** vẽ sơ đồ mọi server và viết test cho từng tương tác sẽ mất nhiều tháng. Thay vào đó dựng một cluster có cấu trúc giống production nhưng mạnh hơn, chạy virtual user mô phỏng hoạt động thật. Nhược điểm duy nhất: đắt.
@@ -36,7 +36,7 @@ fulltext: true
 
 ## Bài học cho SWE
 - Hiệu chỉnh kịch bản tải theo metric server, không theo analytics sử dụng: cái cần giống là tải lên hệ thống.
-- Code tuỳ biến trong công cụ sinh tải có thể thành nút thắt: khi đó bạn đang test JMeter chứ không phải sản phẩm.
+- Code tuỳ biến trong công cụ sinh tải có thể thành bottleneck: khi đó bạn đang test JMeter chứ không phải sản phẩm.
 - Một test lớn và thực tế là tài sản tái dùng: từ nó sinh ra test DB bằng replay và test thoái hoá cho mỗi release.
 
 ## Liên quan

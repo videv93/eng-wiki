@@ -36,5 +36,5 @@ fulltext: true
 - Kiểm chứng thuật toán lập lịch bằng replay trace production trong simulator trước khi bật.
 
 ## Liên quan
-- [[twosigma-2019-metrics-system]] · [[hrt-2025-distributed-filesystem-research]] (noisy neighbor ở tầng lưu trữ) · [[optiver-2025-research-at-scale]]
+- [[twosigma-2019-metrics-system]] · [[hrt-2025-distributed-filesystem-research]] (noisy neighbor ở storage layer) · [[optiver-2025-research-at-scale]]
 - [[nghien-cuu-dinh-luong-va-backtest]] · [[multi-tenancy-va-co-lap-tenant]]

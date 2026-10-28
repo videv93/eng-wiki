@@ -19,7 +19,7 @@ fulltext: true
 > Bài mang tính quan điểm về cách làm việc với coding agent; số liệu tự đo và chính Coinbase nêu giới hạn của chúng.
 
 ## Bối cảnh
-- Đầu 2026 mọi engineer Coinbase có Cursor, Copilot, OpenCode, Claude Code. Agent viết nhanh nhưng quy trình vẫn tuần tự: một branch, một terminal, một việc; agent làm thì người chờ; đổi việc thì stash, đổi branch, mất ngữ cảnh. Theo Coinbase, nút cổ chai đã chuyển từ tốc độ viết code sang số việc một người điều phối được cùng lúc.
+- Đầu 2026 mọi engineer Coinbase có Cursor, Copilot, OpenCode, Claude Code. Agent viết nhanh nhưng quy trình vẫn tuần tự: một branch, một terminal, một việc; agent làm thì người chờ; đổi việc thì stash, đổi branch, mất ngữ cảnh. Theo Coinbase, bottleneck đã chuyển từ tốc độ viết code sang số việc một người điều phối được cùng lúc.
 
 ## Thay đổi chính
 - **Mux:** công cụ nội bộ chạy nhiều agent song song, ý tưởng tối giản: **mỗi agent một git worktree, một branch, một terminal**, không xung đột, không stash. Bắt đầu là dự án phụ của một engineer, chia sẻ trong một kênh Slack, không có chiến dịch triển khai; người dùng đóng góp plugin tích hợp hạ tầng nội bộ (đẩy việc sang fleet agent trên cloud, deploy qua Codeflow, quy trình review riêng của team).

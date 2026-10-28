@@ -25,7 +25,7 @@ fulltext: true
 - Bắt đầu 8 server EC2, mỗi server một MySQL, **master-master** sang máy backup; production chỉ đọc/ghi master ("đừng bao giờ đọc slave trong production").
 - **4.096 shard ảo** là database `db00000…` phân theo dải trên máy vật lý; bảng cấu hình dải → host nằm trong ZooKeeper. Dữ liệu vào shard nào thì ở đó mãi; thêm capacity bằng chuyển cả shard sang máy mới (nhân bản rồi chia đôi dải), mở dải shard mới, hoặc nâng máy.
 - **ID 64 bit** = shard ID 16 bit + type 10 bit + local ID 36 bit (auto-increment trong shard), 2 bit dự trữ: ID tự chỉ chỗ dữ liệu, không cần dịch vụ sinh ID.
-- **Bảng object** (local_id, JSON blob); sửa bằng read-modify-write trong transaction `SELECT ... FOR UPDATE`. **Bảng mapping** một chiều (from, to, sequence) nằm ở shard của `from`; join làm ở tầng ứng dụng, cache mapping trong Redis và object trong memcache.
+- **Bảng object** (local_id, JSON blob); sửa bằng read-modify-write trong transaction `SELECT ... FOR UPDATE`. **Bảng mapping** một chiều (from, to, sequence) nằm ở shard của `from`; join làm ở application layer, cache mapping trong Redis và object trong memcache.
 - Không cần ALTER: thêm field bằng sửa JSON schema ở service (theo bài, khoảng một lần ALTER trong ba năm). **Mod shard** (md5 % 4096) cho tra theo khoá ngoài như Facebook ID, IP, email.
 - Không dùng auto-failover; script promote slave. Hệ thống không bảo đảm A, I, C đầy đủ; chuyển dữ liệu cũ sang phải chạy đi chạy lại tới khi phần sót gần bằng 0.
 

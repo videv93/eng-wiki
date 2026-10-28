@@ -24,7 +24,7 @@ fulltext: true
 - **Sharding + remote read:** hai loại instance. *Shard* chỉ lo scrape và ingest, nhiều shard hợp lại thành bộ dữ liệu đầy đủ. *Query node* không scrape gì, chỉ đọc remote từ các shard và chạy query, recording rule, alert.
 - **Recording rule cực lớn** (ví dụ CPU của cả cluster nghiên cứu, mà ngay cả query tức thời cũng timeout): mỗi shard chạy rule trên phần dữ liệu của mình, gắn nhãn tạm `shard`; query node tổng hợp lại và bỏ nhãn.
 - **HA:** mỗi server có bản đôi; Consul giữ pool cho query node và cho từng cặp shard, health check tự loại host chết. Thêm storage chịu hỏng ổ, snapshot từ xa.
-- **Đọc remote đồng thời:** query ban đầu chậm hơn đọc local; HRT đề xuất và cùng cộng đồng làm tính năng đọc nhiều nguồn remote song song (upstream). Giờ nút cổ chai là shard trả chậm nhất.
+- **Đọc remote đồng thời:** query ban đầu chậm hơn đọc local; HRT đề xuất và cùng cộng đồng làm tính năng đọc nhiều nguồn remote song song (upstream). Giờ bottleneck là shard trả chậm nhất.
 
 ## Vì sao
 - Ingest scale theo số server thay vì theo tài nguyên còn lại của một máy: câu hỏi chuyển từ "nâng phần cứng được không" sang "rack server mới ở đâu", thêm server không gây downtime.

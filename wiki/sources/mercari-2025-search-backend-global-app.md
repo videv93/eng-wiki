@@ -28,7 +28,7 @@ fulltext: true
 - **Thiết kế backend mới**, sửa các điểm tác giả thấy sai ở hệ cũ:
   - API theo data model, không cố tổng quát hoá (một endpoint "search Product").
   - **Cơ chế plugin** móc vào tiền xử lý và hậu xử lý query, thay cho rất nhiều `if` rải trong code search Nhật.
-  - Tách lớp trừu tượng khỏi phần cài đặt engine để chạy được cả VAIS:C lẫn Elasticsearch; theo tác giả vẫn sẽ làm vậy kể cả không có yêu cầu này vì engine (nhất là vector) thay đổi liên tục.
+  - Tách abstraction layer khỏi phần cài đặt engine để chạy được cả VAIS:C lẫn Elasticsearch; theo tác giả vẫn sẽ làm vậy kể cả không có yêu cầu này vì engine (nhất là vector) thay đổi liên tục.
   - BFF có chỗ cố định: ở hệ microservice cũ, đội search không biết ai gọi API search rồi đưa cho khách.
 - **Mở rộng nền tảng search:** product owner muốn dùng lại các tính năng search của Nhật. EaaS chỉ cung cấp Elasticsearch, không chịu trách nhiệm tái sử dụng tính năng trên nó (đội quảng cáo trước đó cũng tưởng dùng EaaS là có chất lượng search như Nhật). Kết quả sau nhiều thảo luận: dựng **một lớp mới trên EaaS** tách dần từng tính năng tái sử dụng được, với hai nguyên tắc: nền tảng không hạn chế quá mức phần mềm mã nguồn mở bên dưới; mỗi domain dùng được độc lập, mở cho đóng góp qua plugin để tránh "chính trị" ưu tiên. Hiện search Global App chạy lai VAIS:C và lớp mới trên EaaS.
 
@@ -37,7 +37,7 @@ fulltext: true
 - Nền tảng chỉ cấp engine thì không tạo ra tính năng dùng lại được; tính năng nằm trong service của một sản phẩm thì sản phẩm khác không lấy được.
 
 ## Bài học cho SWE
-- Managed để ra nhanh, kèm điều kiện chuyển (traffic, chi phí) và lớp trừu tượng engine ngay từ đầu.
+- Managed để ra nhanh, kèm điều kiện chuyển (traffic, chi phí) và abstraction layer engine ngay từ đầu.
 - Nền tảng hạ tầng (engine-as-a-service) khác nền tảng tính năng; nếu không ai sở hữu lớp tính năng dùng chung, mỗi sản phẩm mới phải dựng lại hoặc đi mượn code.
 - Plugin hook cho query thay cho `if` theo trường hợp là mẫu quen của search (Elasticsearch, Solr, Galene).
 

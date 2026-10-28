@@ -19,7 +19,7 @@ fulltext: true
 > Bài giới thiệu sản phẩm nội bộ (về sau open source); kiến trúc được hẹn ở bài sau. Giá trị chính ở cách phân loại metadata và hai đánh đổi.
 
 ## Bối cảnh
-- Ở Lyft, data scientist và research scientist lẽ ra dành phần lớn thời gian làm model và đưa lên production, nhưng mất nhiều thời gian cho **tìm dữ liệu**: dữ liệu có tồn tại không, ở đâu, đâu là nguồn sự thật, có quyền truy cập không, ai sở hữu, ai hay dùng, có việc sẵn để dùng lại không, có tin được không.
+- Ở Lyft, data scientist và research scientist lẽ ra dành phần lớn thời gian làm model và đưa lên production, nhưng mất nhiều thời gian cho **tìm dữ liệu**: dữ liệu có tồn tại không, ở đâu, đâu là source of truth, có quyền truy cập không, ai sở hữu, ai hay dùng, có việc sẵn để dùng lại không, có tin được không.
 
 ## Thay đổi chính
 - **Metadata theo "ABC"** (mượn từ paper Ground): *Application context* (tồn tại, mô tả, ngữ nghĩa, tag), *Behavior* (ai tạo, ai dùng, sở hữu, lineage), *Change* (schema tiến hoá, ETL tạo ra nó). Đối tượng được mô tả: bảng trong kho (Hive, Presto, MySQL, S3), dashboard, event/schema, stream (Kafka, Kinesis), job xử lý, và cả **con người** (team, dữ liệu hay dùng).

@@ -22,7 +22,7 @@ fulltext: true
 - Parse + compile JavaScript chiếm phần đáng kể thời gian khởi động trang. Code cache lưu kết quả (bytecode) để lần sau bỏ qua bước đó.
 
 ## Thay đổi chính
-- **Hai tầng cache:**
+- **Hai cache layer:**
   - **Isolate cache** trong bộ nhớ của V8: hashtable khoá theo **nội dung mã nguồn**, chỉ trong một process (gần như "cùng site, cùng tab"). Rẻ, "best effort", theo V8 đạt khoảng **80% hit** ngoài thực tế.
   - **Cache trên đĩa** do Chrome (Blink) quản lý, gắn vào HTTP resource cache sẵn có, khoá theo **URL script**: lần tải đầu (cold) chỉ lưu file; lần hai (warm) compile rồi đính bytecode làm metadata của file trong cache; lần ba (hot) deserialize, bỏ qua compile.
 - Code cache chỉ serialize **sau khi script chạy xong**, để gồm cả hàm compile lười trong lúc chạy.

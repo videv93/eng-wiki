@@ -24,7 +24,7 @@ fulltext: true
 
 ## Thay đổi chính
 - **Tách frontend và backend:** `Logger` là API gọi, `Handler` là interface backend. Có sẵn `TextHandler` (`key=value`) và `JSONHandler`; ai cũng viết được handler, kể cả handler bọc handler khác. Mục tiêu không phải thay thư viện bên thứ ba mà cho chúng **nói chung một backend** (đã có handler cho zap, logr, hclog).
-- **Hiệu năng theo dữ liệu thật:** khảo sát code mã nguồn mở trên module proxy, hơn 95% lời gọi log có từ 5 thuộc tính trở xuống, phần lớn thuộc vài kiểu phổ biến; benchmark cho đúng các ca đó; phần lợi lớn nhất đến từ **giảm cấp phát bộ nhớ**. `Handler.Enabled` cho bỏ sớm sự kiện không cần; `WithAttrs`/`WithGroup` cho format trước thuộc tính gắn bằng `Logger.With` một lần thay vì mỗi lần gọi; `LogAttrs` + `Attr` cho đường nóng.
+- **Hiệu năng theo dữ liệu thật:** khảo sát code mã nguồn mở trên module proxy, hơn 95% lời gọi log có từ 5 thuộc tính trở xuống, phần lớn thuộc vài kiểu phổ biến; benchmark cho đúng các ca đó; phần lợi lớn nhất đến từ **giảm cấp phát bộ nhớ**. `Handler.Enabled` cho bỏ sớm sự kiện không cần; `WithAttrs`/`WithGroup` cho format trước thuộc tính gắn bằng `Logger.With` một lần thay vì mỗi lần gọi; `LogAttrs` + `Attr` cho hot path.
 - **Context:** một bộ hàm nhận `context.Context` để handler lấy trace ID; hủy context không chặn việc ghi log.
 - **Quy trình thiết kế:** 4/2022 quyết định thử; 8/2022 công bố bản thử nghiệm và GitHub discussion (khoảng 300 bình luận trong hai tháng); proposal chính thức hơn 800 bình luận; chấp nhận 15/3/2023; phát hành cùng Go 1.21 ngày 8/8/2023. Bỏ tính năng gắn logger vào context vì gây tranh cãi (phụ thuộc ngầm); giữ cú pháp key-value xen kẽ cho nhẹ dù nhiều người phản đối, thêm `vet` check để bắt lỗi thiếu key/value.
 

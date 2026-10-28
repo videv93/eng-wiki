@@ -18,7 +18,7 @@ fulltext: true
 > Bài **khái niệm**, kể qua một tình huống giả định (công ty "Acme Widgets"), không phải một hệ thống cụ thể của CapitalOne. Nhận định là "theo tác giả CapitalOne".
 
 ## Bối cảnh
-Một DB sập kéo theo nhiều service; CTO hỏi "năm 2020 rồi, sao không chạy DB active-active?". Bài giải thích vì sao **active-active shared-nothing (AASN)** ở tầng DB, tức là hai bản DB ở hai vùng, cùng nhận ghi, nhân bản hai chiều, không chia sẻ gì, hiếm khi chỉ là bật một tuỳ chọn.
+Một DB sập kéo theo nhiều service; CTO hỏi "năm 2020 rồi, sao không chạy DB active-active?". Bài giải thích vì sao **active-active shared-nothing (AASN)** ở DB layer, tức là hai bản DB ở hai vùng, cùng nhận ghi, nhân bản hai chiều, không chia sẻ gì, hiếm khi chỉ là bật một tuỳ chọn.
 
 ## Nội dung chính
 - **AASN khác high availability:** HA có thể đạt bằng hot standby ở vùng khác (active/passive). Theo tác giả, AASN thường bị nhầm với HA.
@@ -34,7 +34,7 @@ Một DB sập kéo theo nhiều service; CTO hỏi "năm 2020 rồi, sao không
   5. như mẫu 4 nhưng ghi qua bộ đệm. Mẫu này không bảo đảm thứ tự, chỉ hợp với cache hoặc dữ liệu tham chiếu, **không bao giờ** dùng cho System of Record.
 
 ## Bài học cho SWE
-- **Active-active ở tầng DB là quyết định của ứng dụng**, không phải của DB: phải biết bản ghi nào có thể bị sửa ở hai nơi và chấp nhận mất thay đổi nào ([[do-tin-cay-va-multi-region]]).
+- **Active-active ở DB layer là quyết định của ứng dụng**, không phải của DB: phải biết bản ghi nào có thể bị sửa ở hai nơi và chấp nhận mất thay đổi nào ([[do-tin-cay-va-multi-region]]).
 - Phân loại kho dữ liệu (system of record hay cache, session) trước khi chọn mô hình nhân bản ([[chon-database-theo-workload]]).
 - So với thực tế trong wiki: Goldman Sachs chọn active/passive cho DB quan hệ ([[goldmansachs-2021-multi-region-rds-aurora]]); WarpStream "active-active nhưng một leader" ([[warpstream-2025-chiu-su-co-region]]). Cả hai đều né xung đột ghi.
 

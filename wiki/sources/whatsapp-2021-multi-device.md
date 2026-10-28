@@ -17,7 +17,7 @@ fulltext: true
 **[[whatsapp]] · 2021 · 4. Điều chỉnh · Độ khó: Khó** — [bài gốc](https://engineering.fb.com/2021/07/14/security/whatsapp-multi-device/)
 
 ## Bối cảnh
-- Trước 2021, WhatsApp Web, macOS, Windows, Portal chỉ là **gương của điện thoại**: điện thoại là nguồn sự thật cho mọi dữ liệu và là thiết bị duy nhất mã hoá tin gửi người khác hay bắt đầu cuộc gọi; thiết bị phụ giữ kết nối bảo mật tới điện thoại rồi hiển thị lại.
+- Trước 2021, WhatsApp Web, macOS, Windows, Portal chỉ là **gương của điện thoại**: điện thoại là source of truth cho mọi dữ liệu và là thiết bị duy nhất mã hoá tin gửi người khác hay bắt đầu cuộc gọi; thiết bị phụ giữ kết nối bảo mật tới điện thoại rồi hiển thị lại.
 - Cách này dễ sync và an toàn, nhưng kém tin cậy: thiết bị phụ chậm và hay mất kết nối khi điện thoại network yếu, sắp hết pin hay bị hệ điều hành tắt app; chỉ dùng được một thiết bị phụ cùng lúc.
 
 ## Thay đổi chính
@@ -31,7 +31,7 @@ fulltext: true
 - Rollout: beta giới hạn, user có thể tham gia và rút ra.
 
 ## Vì sao
-- Theo WhatsApp: người dùng đòi trải nghiệm nhiều thiết bị thật nhiều năm; kiến trúc "điện thoại là nguồn sự thật" là giới hạn độ tin cậy của mọi thiết bị phụ.
+- Theo WhatsApp: người dùng đòi trải nghiệm nhiều thiết bị thật nhiều năm; kiến trúc "điện thoại là source of truth" là giới hạn độ tin cậy của mọi thiết bị phụ.
 
 ## Bài học cho SWE
 - Khi server không được đọc dữ liệu, fan-out phải dời về client (mã hoá N lần), và chi phí đó tăng theo số thiết bị chứ không theo số người.

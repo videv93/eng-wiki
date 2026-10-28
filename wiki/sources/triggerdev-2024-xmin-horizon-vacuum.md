@@ -33,7 +33,7 @@ fulltext: true
 - Queue trên Redis cho throughput cao và concurrency theo tenant, nhưng khó nhất quán với Postgres; cần bảo đảm giao dịch mạnh hơn giữa hai bên.
 
 ## Bài học cho SWE
-- **Dùng Postgres làm queue** được, cho tới khi vacuum không theo kịp: bảng có tỷ lệ xoá cao biến dead tuple thành nút cổ chai. Cùng họ vấn đề vacuum với Notion và Figma ([[notion-2021-shard-postgres]], [[chon-database-theo-workload]]).
+- **Dùng Postgres làm queue** được, cho tới khi vacuum không theo kịp: bảng có tỷ lệ xoá cao biến dead tuple thành bottleneck. Cùng họ vấn đề vacuum với Notion và Figma ([[notion-2021-shard-postgres]], [[chon-database-theo-workload]]).
 - Khi đã thử hết cách chẩn đoán, **failover sang máy khác** là một công cụ khôi phục hợp lệ; quyết sớm hơn là đỡ hàng giờ ([[su-co-va-postmortem]]).
 - Hai kho cho cùng một trạng thái (Redis queue, Postgres) sẽ lệch nhau lúc incident; cần cơ chế phát hiện và bù.
 

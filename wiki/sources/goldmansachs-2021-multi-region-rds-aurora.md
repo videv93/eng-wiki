@@ -50,7 +50,7 @@ Yêu cầu tuân thủ đòi khả năng chạy tiếp khi mất region. DB quan
 - **Đa region cho DB quan hệ** thường là active/passive với replication bất đồng bộ: phải chọn giữa mất dữ liệu (RPO) và latency ghi. Xem [[do-tin-cay-va-multi-region]].
 - Công cụ failover **không được phụ thuộc region đang hỏng hay pipeline deploy**.
 - Đừng quên **trạng thái phụ trợ**: secret, DNS, trạng thái IaC cũng phải theo DB sang region mới.
-- Lớp gián tiếp (CNAME theo region) để ứng dụng không phải biết DB nào đang là primary, giống VIP/PgBouncer của GoCardless ([[gocardless-2017-incident-postgres]]).
+- Indirection layer (CNAME theo region) để ứng dụng không phải biết DB nào đang là primary, giống VIP/PgBouncer của GoCardless ([[gocardless-2017-incident-postgres]]).
 
 ## Liên quan
 - [[do-tin-cay-va-multi-region]]

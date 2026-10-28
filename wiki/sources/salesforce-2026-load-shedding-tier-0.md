@@ -20,12 +20,12 @@ fulltext: true
 
 ## Bối cảnh
 - **Cloud Atlas** là kho dữ liệu định danh phân tán toàn cầu phía sau phần lớn việc xác thực của Salesforce: mỗi lần đăng nhập, mỗi lần kiểm token đều cần nó. Mục tiêu **five nines** (khoảng 5 phút downtime mỗi năm), dữ liệu trải nhiều region.
-- Xác thực nằm ở "cửa trước": identity chậm thì service phụ thuộc chờ, request xếp hàng, upstream retry, retry lại thêm tải. Quá tải cục bộ thành **lỗi dây chuyền**.
+- Xác thực nằm ở "cửa trước": identity chậm thì service phụ thuộc chờ, request xếp hàng, upstream retry, retry lại thêm tải. Quá tải cục bộ thành **cascading failure**.
 - Workload tự động hoá và **agent** dồn theo đợt, khó đoán hơn nhiều so với người đăng nhập.
 - **Mô hình cũ: rate limit theo từng instance.** Ổn khi hạ tầng tĩnh; khi bật autoscaling thì giới hạn của mỗi server lỗi thời mỗi lần thêm bớt instance, và mỗi server chỉ thấy tải của nó, không thấy tổng tải của khách trên cả fleet. Server bận từ chối request trong khi chỗ khác còn dư. Hệ multi-tenant nên một khách tăng đột biến ảnh hưởng khách khác (noisy neighbor). Chỉnh ngưỡng không chữa được, vì kiến trúc đang bảo vệ từng server chứ không bảo vệ cả service.
 
 ## Thay đổi chính
-- Loại **rate limit tập trung**: thêm một phụ thuộc vào đường request, có thể thành chính nút thắt nó định ngăn. Nguyên tắc: cơ chế bảo vệ không được thành một điểm hỏng mới.
+- Loại **rate limit tập trung**: thêm một phụ thuộc vào request path, có thể thành chính bottleneck nó định ngăn. Nguyên tắc: cơ chế bảo vệ không được thành một điểm hỏng mới.
 - **Load shedding thông minh:** đo **thời gian chờ trong queue** làm tín hiệu áp lực sớm (latency tăng trước khi request lỗi), tự tăng throttle theo áp lực, **bỏ việc ưu tiên thấp trước**, giữ request tương tác như đăng nhập.
 - **Quota toàn cục không cần coordinator:** các server đo mức dùng của từng khách và chia sẻ với nhau, mỗi server tự quyết throttle. Thích nghi khi fleet scale lên xuống, chặn một tenant ồn chiếm phần năng lực chung.
 

@@ -31,7 +31,7 @@ fulltext: true
 
 **Phục hồi**
 - **"Luật 20 phút"**: đánh giá rủi ro hằng quý, hỏi mỗi team "kịch bản nào của hệ bạn cần hơn 20 phút để giảm thiểu?". Ví dụ đã sửa: deploy monolith backend hơn 20 phút → tối ưu xuống dưới 20 và diễn tập định kỳ; promote replica database chậm khi mất nhiều primary trong một rack → tăng đa dạng rack; thay đổi experiment/feature gate khó tìm và không rollback được → thêm owner, khả năng rollback, playbook.
-- Một nguồn sự thật cho SLA; **tracing tính trọng số** của mỗi service trên đường găng, vượt ngưỡng thì phải đạt yêu cầu vận hành chặt hơn.
+- Một source of truth cho SLA; **tracing tính trọng số** của mỗi service trên critical path, vượt ngưỡng thì phải đạt yêu cầu vận hành chặt hơn.
 - Mức SEV theo % availability sai lệch với trải nghiệm thật (tụt nhiều mà khách không thấy, tụt ít mà web không dùng được); bổ sung theo dõi khoảng 20 route web chính.
 
 ## Bài học cho SWE

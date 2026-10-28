@@ -24,7 +24,7 @@ read_via: browser   # Medium chặn crawler; đã đọc toàn văn qua trình d
 - **Ba phương án đã cân nhắc:**
   - ID sinh trong app (UUID, Mongo ObjectId): độc lập, nhưng ≥96 bit, UUID ngẫu nhiên không sắp được.
   - Dịch vụ riêng như [[twitter-2010-snowflake]]: 64 bit, sắp được, nhưng thêm ZooKeeper + service phải vận hành.
-  - Ticket server kiểu Flickr: đơn giản, nhưng có thể thành nút thắt ghi; dùng nhiều DB thì mất thứ tự thời gian.
+  - Ticket server kiểu Flickr: đơn giản, nhưng có thể thành bottleneck ghi; dùng nhiều DB thì mất thứ tự thời gian.
 - **Giải pháp:** hàng nghìn **shard logic** ánh xạ trong code vào ít shard vật lý. Mỗi shard logic là một **schema Postgres**. Khi cần thêm máy, chỉ việc dời shard logic sang máy mới, không phải chia lại dữ liệu.
 - **ID 64 bit sinh trong Postgres bằng PL/pgSQL:** 41 bit thời gian (ms, epoch riêng, đủ ~41 năm) + 13 bit shard logic + 10 bit sequence (mod 1024), tức 1024 ID mỗi shard mỗi ms. ID trả về app bằng `RETURNING`.
 

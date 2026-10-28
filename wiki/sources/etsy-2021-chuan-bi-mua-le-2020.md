@@ -22,7 +22,7 @@ fulltext: true
 ## Thay đổi chính
 - **Slush** (hơn mười năm, không phải đóng băng hoàn toàn): vài tuần mùa lễ hạn chế deploy thay đổi có thể làm phiền người bán, đội hỗ trợ hoặc hạ tầng; thay đổi cần thiết vẫn được đẩy nhưng chuẩn chuẩn bị và thông báo cao hơn. Theo Etsy, "capacity" cũng là sức của người bán và nhân viên.
 - **Capacity planning** dù đã lên GCP từ 2018: dựa trên xu hướng lịch sử, báo trước cho GCP ước lượng cận trên nhiều tuần để có đúng loại máy đúng vùng. Mô hình traffic theo "số ngày tới Cyber Monday" để so năm này với năm trước khi Thanksgiving dời ngày.
-- **Scale day** đầu 10/2020: tác giả vốn hoài nghi load test toàn site (hệ thống được làm an toàn để test thường khác production), nhưng vẫn tổ chức game day với hơn 15 đội: mỗi đội xin quota GCP trước đầu tháng 9, nâng capacity cho 3 lần traffic tháng 8, rồi replay request chồng lên traffic thật, tăng dần và theo dõi latency, lỗi, bão hoà. Kết quả: xác nhận quota, xác nhận công cụ scale (Terraform, GKE, instance group, Chef) chạy đúng, lộ nút thắt cấu hình ở vài cluster Memcache và relay StatsD.
+- **Scale day** đầu 10/2020: tác giả vốn hoài nghi load test toàn site (hệ thống được làm an toàn để test thường khác production), nhưng vẫn tổ chức game day với hơn 15 đội: mỗi đội xin quota GCP trước đầu tháng 9, nâng capacity cho 3 lần traffic tháng 8, rồi replay request chồng lên traffic thật, tăng dần và theo dõi latency, lỗi, bão hoà. Kết quả: xác nhận quota, xác nhận công cụ scale (Terraform, GKE, instance group, Chef) chạy đúng, lộ bottleneck cấu hình ở vài cluster Memcache và relay StatsD.
 - Cyber Monday 2020: MySQL shard đỉnh khoảng 1,5 triệu query/giây, Memcache hơn 20 triệu request/giây, cluster API HTTP nội bộ hơn 300.000 request/giây. Vẫn deploy một thay đổi nhỏ (báo chậm giao hàng của bưu điện) vào giờ cao điểm, biên dịch lại toàn bộ code trên hơn 1.000 host, không có incident.
 
 ## Vì sao
@@ -30,7 +30,7 @@ fulltext: true
 
 ## Bài học cho SWE
 - Quota cloud là một phần của capacity: xin sớm, ước lượng cận trên.
-- Load test toàn site hữu ích nhất để kiểm quota và công cụ scale, và để lộ nút thắt cấu hình, chứ không phải chứng minh chính xác mức tải chịu được.
+- Load test toàn site hữu ích nhất để kiểm quota và công cụ scale, và để lộ bottleneck cấu hình, chứ không phải chứng minh chính xác mức tải chịu được.
 - Giảm tốc độ thay đổi mùa cao điểm nhưng giữ khả năng deploy an toàn khi thật cần.
 
 ## Liên quan

@@ -23,7 +23,7 @@ fulltext: true
 
 ## Thay đổi chính
 - Mô hình mới: kênh có ba lựa chọn (mọi tin, mention, tắt), push bật/tắt riêng, cài đặt nâng cao cho người dùng chuyên sâu.
-- **Migrate hàng triệu user mà không sửa dữ liệu cũ ở DB:** thấy chuyển "off" thành "mentions" ở tầng DB là quá rủi ro cho tương thích ngược và rollback. Thay vào đó:
+- **Migrate hàng triệu user mà không sửa dữ liệu cũ ở DB:** thấy chuyển "off" thành "mentions" ở DB layer là quá rủi ro cho tương thích ngược và rollback. Thay vào đó:
   - Thêm preference mới `desktop_push_enabled`, là thứ duy nhất quyết định có push trên desktop hay không. Vì nó chưa từng tồn tại nên **backfill** được cho mọi user dựa trên việc họ có đặt "off" hay không, không ảnh hưởng trải nghiệm hiện tại.
   - **Diễn giải lúc đọc:** "off" cũ được đọc như "mentions" + push tắt, đúng với hành vi thực tế của nó.
 - Bài học migration và rollback theo bài:

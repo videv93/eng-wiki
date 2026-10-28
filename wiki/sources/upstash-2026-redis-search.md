@@ -35,7 +35,7 @@ fulltext: true
 
 ## Bài học cho SWE
 - Ghi việc dẫn xuất vào log bền trước khi trả lời, xử lý bất đồng bộ sau, và giữ log tới khi kết quả đã commit; phục hồi = phát lại.
-- Một thư viện có lớp trừu tượng storage tốt (Directory) cho phép đặt nó lên hạ tầng bền sẵn có.
+- Một thư viện có abstraction layer storage tốt (Directory) cho phép đặt nó lên hạ tầng bền sẵn có.
 - Mô hình thread mặc định của thư viện có thể không hợp với multi-tenant; fork tối thiểu thay vì viết lại.
 
 ## Liên quan

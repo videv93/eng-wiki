@@ -18,7 +18,7 @@ Sau khi tách monolith thành microservices, Grab gặp bài toán mới: tăng 
 
 ## Thay đổi chính
 **Grab-Kit**: framework dựng microservice Go, lấy cảm hứng từ Go-Kit nhưng thêm **sinh code tự động**. Phát hành 11/2017.
-- **File `.proto` là nguồn sự thật duy nhất:** `grab-kit create <service>` sinh file proto, từ đó sinh boilerplate, DTO và binding protobuf.
+- **File `.proto` là source of truth duy nhất:** `grab-kit create <service>` sinh file proto, từ đó sinh boilerplate, DTO và binding protobuf.
 - **Middleware chung cho mọi client:** logging, circuit breaker, stats, panic recovery, profiling, caching. Metric và log có sẵn; ở chế độ dev tự bật CPU profile và trace cho từng endpoint.
 - **Dashboard tự sinh:** mỗi thư viện khai báo metric trong `metrics.yaml`; lệnh `grab-kit dash` gọi API DataDog để tạo hoặc cập nhật dashboard cho service và các phụ thuộc phía trên.
 - Có sẵn: xác thực/phân quyền, throttling, load balancing phía client.

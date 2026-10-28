@@ -22,7 +22,7 @@ fulltext: true
   - team có nhân lực thì tự biến đổi dữ liệu rồi phát lại;
   - team không có thì dựa vào bản của người khác (ví dụ Presentation API).
 
-  Kết quả là **nhiều nguồn sự thật cạnh tranh nhau**, giống trò "tam sao thất bản", và không truy được nguồn gốc thuộc tính.
+  Kết quả là **nhiều source of truth cạnh tranh nhau**, giống trò "tam sao thất bản", và không truy được nguồn gốc thuộc tính.
 - **Offer** (merchant bán một product với giá và tồn kho):
   - một pipeline nhiều tầng gộp event Product, Price, Stock;
   - hơn 90% payload là dữ liệu product không đổi, đi kèm mỗi lần giá hay tồn kho đổi;
@@ -57,7 +57,7 @@ fulltext: true
 Theo Zalando (2025): hàng triệu request mỗi giây, p99 dưới 10 ms cho GET đơn (payload JSON khoảng 1.000 dòng). Càng tải cao thì càng nhanh, vì nhiều catalogue nằm trong cache hơn.
 
 ## Bài học cho SWE
-- **"Chỉ có event, không có read API"** đẩy chi phí phục vụ dữ liệu sang mọi team và sinh nhiều nguồn sự thật. Event để phát thay đổi; còn đọc thì cần một API chủ sở hữu.
+- **"Chỉ có event, không có read API"** đẩy chi phí phục vụ dữ liệu sang mọi team và sinh nhiều source of truth. Event để phát thay đổi; còn đọc thì cần một API chủ sở hữu.
 - Gộp dữ liệu hay đổi (giá, tồn kho) với dữ liệu ít đổi (product) vào cùng một event là lãng phí và gây trễ.
 - Consistent hashing kèm bounded load là cách cache hot key mà không tạo hot pod ([[hot-partition-va-thundering-herd]]).
 - Migration hàng trăm team: phục vụ cả định dạng cũ trong một thời hạn, thay vì bắt mọi team đổi trước.

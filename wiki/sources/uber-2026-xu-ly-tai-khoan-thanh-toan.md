@@ -23,7 +23,7 @@ fulltext: true
 
 ## Thay đổi chính
 - **Gom batch để khấu hao round-trip**, trong cửa sổ **250 ms** (giới hạn mềm 1 giây cho thao tác real-time như giữ tiền thẻ). Đã loại: batch qua Kafka (trễ phía client và consumer 1–2 giây là bình thường), stream có thứ tự toàn cục (quá phức tạp, phải compaction thường), **chia một tài khoản thành nhiều dòng DynamoDB** (phá khái niệm một số dư, khó phát hiện tài khoản nóng), đặt service gần kho (chỉ được 2–3 lần, cần 10 lần).
-- **Ba service:** Batch Creator nhận thao tác qua RPC, gom theo tài khoản vào lô có hạn thời gian bằng script Lua nguyên tử trên **Redis**, đẩy task vào queue Redis, trả kết quả cho client từ cache kết quả trên Redis. Batch Process: các processor ở **nhiều zone tranh nhau** nhận task, **đọc tài khoản một lần, áp mọi thao tác trong bộ nhớ, ghi một lần** bằng optimistic locking (tranh nhau nhưng chỉ một lần thành công); audit log tạm được lưu trước, ghi xong thì chuyển thành vĩnh viễn. Batch Post-Processing ghi UAC vào DB giao dịch và publish **bất đồng bộ**, ngoài đường găng.
+- **Ba service:** Batch Creator nhận thao tác qua RPC, gom theo tài khoản vào lô có hạn thời gian bằng script Lua nguyên tử trên **Redis**, đẩy task vào queue Redis, trả kết quả cho client từ cache kết quả trên Redis. Batch Process: các processor ở **nhiều zone tranh nhau** nhận task, **đọc tài khoản một lần, áp mọi thao tác trong bộ nhớ, ghi một lần** bằng optimistic locking (tranh nhau nhưng chỉ một lần thành công); audit log tạm được lưu trước, ghi xong thì chuyển thành vĩnh viễn. Batch Post-Processing ghi UAC vào DB giao dịch và publish **bất đồng bộ**, ngoài critical path.
 - **Kết quả:** trên 30 thao tác/giây/tài khoản, latency hiệu dụng 8–20 ms mỗi thao tác trong lô, cả lô khoảng 400–650 ms; việc trước mất 21–24 giờ nay xong trong vài phút.
 - **Hai trở ngại khi phát triển:** các máy không đồng ý về giờ nên **instance Redis giữ lô là nguồn thời gian duy nhất** cho ranh giới lô; audit log truyền thống làm bản ghi tài khoản vượt giới hạn kích thước khi cập nhật dày, nên làm định dạng **MicroUAC** dưới 100 byte vẫn đủ đảm bảo idempotency (phát hiện từ thử nghiệm production).
 - **Chịu lỗi:** lỗi của từng thao tác được cô lập; Redis sập thì tạm không phục vụ nhưng không hỏng dữ liệu; audit dùng Redis cho tốc độ và Docstore cho độ bền; processor nhiều zone (tên zone làm ID executor) giảm hỏng lô khi một zone sập hay lúc deploy.
@@ -35,7 +35,7 @@ fulltext: true
 ## Bài học cho SWE
 - Khi hot key không chia được, gom các thao tác trên nó vào một lần đọc và một lần ghi.
 - Chọn cửa sổ gom theo ngân sách latency của thao tác nhạy nhất, không theo throughput tối đa.
-- Đưa việc tuân thủ (audit) ra khỏi đường găng nhưng giữ trạng thái tạm để không mất.
+- Đưa việc tuân thủ (audit) ra khỏi critical path nhưng giữ trạng thái tạm để không mất.
 - Ranh giới theo thời gian trong hệ phân tán cần một nguồn giờ duy nhất.
 - Shadow + so trạng thái cuối giữa hai hệ là cổng cho hệ tiền; khuếch đại shadow để tìm trần.
 

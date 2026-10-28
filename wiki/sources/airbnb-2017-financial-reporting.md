@@ -28,7 +28,7 @@ fulltext: true
   - Từ đó sinh **subledger** theo **kế toán kép**: mỗi bút toán có thời điểm, số tiền, loại tiền, ghi nợ/có, tài khoản; tiền không tự xuất hiện hay biến mất.
 - Một vòng đời chung cho mọi sản phẩm: hợp đồng tạo kỳ vọng (phải thu từ khách, phải trả tương lai cho host) → dòng tiền → dịch vụ hoàn thành (ghi nhận doanh thu) → chi trả.
 - Sửa đơn (khách thêm ngày) xử lý bằng **unbook rồi rebook** toàn bộ thay vì tính phần chênh: đơn giản hơn khi sửa chồng sửa và khi backfill.
-- Kết quả (3/2017): chạy đêm 4–5 giờ, scale ngang; một nguồn sự thật để điều tra lệch số; unit test cho từng handler + integration test + smoke test (luật dữ liệu phải thoả, vi phạm thì ghi log xử lý).
+- Kết quả (3/2017): chạy đêm 4–5 giờ, scale ngang; một source of truth để điều tra lệch số; unit test cho từng handler + integration test + smoke test (luật dữ liệu phải thoả, vi phạm thì ghi log xử lý).
 - Hướng tới: hệ tài chính tiêu thụ event do các hệ khác phát ra thay vì đọc audit row.
 
 ## Vì sao

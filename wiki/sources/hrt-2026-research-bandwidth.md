@@ -23,7 +23,7 @@ fulltext: true
 
 ## Thay đổi chính
 - Researcher được tự do chọn công cụ, nên không thể bắt 100% lưu lượng WAN đi qua một dịch vụ có log. Cần ghi nhận ở tầng kernel.
-- **eBPF hook vào `tcp_recvmsg`/`tcp_sendmsg`:** mọi đường đọc/ghi TCP (read, recvmsg…) đều qua đây; lấy PID để quy cho user. Verifier của eBPF chứng minh tĩnh tính an toàn trước khi nạp.
+- **eBPF hook vào `tcp_recvmsg`/`tcp_sendmsg`:** mọi read/write path TCP (read, recvmsg…) đều qua đây; lấy PID để quy cho user. Verifier của eBPF chứng minh tĩnh tính an toàn trước khi nạp.
 - **Đếm trong kernel thay vì xuất từng sự kiện:** BPF map giữ tổng byte theo (pid, IP/port hai đầu), bộ đếm riêng mỗi CPU để tránh tranh chấp; mỗi phút kéo lên userspace, ghép metadata process (user, chương trình, workflow), downsample bằng priority sampling, đẩy vào nền tảng analytics (Iceberg + ClickHouse).
 - **NFS phá vỡ việc quy kết:** lưu lượng hiện ra là của `root` qua worker kernel `xprtiod`. Hook `vfs_read` thì đếm thừa vì cache; cuối cùng phải trace các hàm NFS cấp thấp thật sự fetch dữ liệu (kể cả mmap, async I/O) và nối process khởi tạo với lần truyền.
 - **Thủ phạm:** lỗi cấu hình. Hàng nghìn job ở Chicago đọc một file lớn ở New York; lẽ ra phải nạp vào Cashy ở Chicago một lần, nhưng tất cả trỏ thẳng vào filer New York, file bị gửi qua nước Mỹ hàng nghìn lần; cache của filer còn làm việc này nhanh hơn.

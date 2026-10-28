@@ -20,7 +20,7 @@ fulltext: true
 ## Bối cảnh
 - **Mô hình cũ (khoảng 50 engineer):** một nhóm trực tuyến đầu gồm **primary** và **shadow**. Nhóm này nhận mọi alert, tự sửa hoặc tìm team có thể sửa; sau lưng là các nhóm chuyên gia làm điểm leo thang (ví dụ một hệ thanh toán cụ thể).
 - Khi lên hơn 100 engineer (rồi **150+**), mô hình bắt đầu kẹt:
-  - lịch primary trở thành **điểm nghẽn giữa alert và team có đủ bối cảnh** để sửa;
+  - lịch primary trở thành **bottleneck giữa alert và team có đủ bối cảnh** để sửa;
   - team Platform trực primary trong giờ hành chính, chịu áp lực ngày càng lớn;
   - tổ chức phụ thuộc vào **hai, ba người** cho on-call chạy được;
   - mỗi service quan trọng mới lại phải huấn luyện người trực primary, nên **ngưỡng vào lịch primary tăng gần như hằng tuần**, khó tuyển đủ người.

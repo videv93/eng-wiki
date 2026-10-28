@@ -23,7 +23,7 @@ fulltext: true
 
 ## Ba kiểu sử dụng (theo ClickHouse)
 - **Migrate online một lần:** khách đã chạy analytics trên TimescaleDB, khi dữ liệu lớn lên thì phải tinh chỉnh nhiều; chuyển sang ClickHouse.
-- **Migrate từng bước:** ứng dụng phức tạp nên dời từng workload, **dời phần đọc trước rồi mới dời đường ghi**; CDC giữ hai bên sync với latency vài giây trong suốt thời gian chuyển.
+- **Migrate từng bước:** ứng dụng phức tạp nên dời từng workload, **dời phần đọc trước rồi mới dời write path**; CDC giữ hai bên sync với latency vài giây trong suốt thời gian chuyển.
 - **Cùng tồn tại:** TimescaleDB giữ giao dịch/time-series, ClickHouse phục vụ analytics; CDC là cầu nối lâu dài.
 
 ## Thay đổi chính

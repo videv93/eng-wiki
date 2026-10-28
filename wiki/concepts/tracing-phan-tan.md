@@ -9,7 +9,7 @@ sources: [linkedin-2015-real-time-distributed-tracing, pinterest-2017-distribute
 Khi một request đi qua hàng chục service, metric của từng service cho biết *có* chậm, log của từng service cho biết từng mảnh; không cái nào trả lời "request này chậm vì đâu" hay "trang này tốn bao nhiêu". Tracing phân tán ghép các mảnh của cùng một request thành một cây span nhờ **trace context** truyền theo mọi lời gọi. Theo Salesforce 2019, metric là thông tin về mọi sự kiện qua một điểm, còn trace là về một sự kiện qua nhiều điểm ([[salesforce-2019-monitoring-microservices]]).
 
 Ba bài toán con xuất hiện ở mọi nguồn:
-- **Truyền context:** mọi tầng phải chuyển tiếp trace ID, nên tracing chỉ phủ được nhanh ở chỗ có framework dùng chung ([[pinterest-2017-distributed-tracing]]), và khó ở chỗ giao tiếp không có lớp metadata (message passing của Elixir, [[discord-2026-tracing-elixir]]).
+- **Truyền context:** mọi tầng phải chuyển tiếp trace ID, nên tracing chỉ phủ được nhanh ở chỗ có framework dùng chung ([[pinterest-2017-distributed-tracing]]), và khó ở chỗ giao tiếp không có metadata layer (message passing của Elixir, [[discord-2026-tracing-elixir]]).
 - **Lấy mẫu:** ghi span tốn CPU và lưu trace tốn tiền, nên chỉ trace 0,3–1% request; nhưng lấy mẫu theo request không hợp với fan-out lớn.
 - **Kho lưu và truy vấn:** ngay cả ở 1% mẫu, hệ lớn sinh hàng trăm TB span mỗi ngày ([[clickhouse-2026-linkedin-tracing-sang-metric]]).
 

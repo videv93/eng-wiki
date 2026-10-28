@@ -20,7 +20,7 @@ fulltext: true
 - Một data warehouse của mảng Delivery có hơn **16.000 dataset Hive, 10 PB** của nhiều domain nằm trong **một database Hive** do một team trung tâm sở hữu. Từng giúp onboard và tìm dữ liệu dễ, nhưng khi lớn thì thành gánh nặng:
   - Chung số phận: metadata hỏng hay tải tăng vọt do một team gây ra lan sang cả database, ảnh hưởng workload tier-1 không liên quan.
   - Noisy neighbor: dataset ad-hoc không giới hạn tranh chung Metastore, HDFS, quota compute.
-  - Nút thắt vận hành: mọi việc ở mức database (ACL, sửa DDL, TTL, lineage, xử lý incident) đều qua một team, một lịch on-call.
+  - Bottleneck vận hành: mọi việc ở mức database (ACL, sửa DDL, TTL, lineage, xử lý incident) đều qua một team, một lịch on-call.
   - Khó áp quy tắc chất lượng theo domain, theo dõi ownership, đặt ngưỡng alert.
   - **ACL mở:** hầu hết team và service có quyền đọc/ghi rộng, trái nguyên tắc least privilege.
 - Dataset là nền của ML (gợi ý, định giá), báo cáo tài chính cho merchant, dashboard điều hành, báo cáo tuân thủ; mỗi dataset có hàng nghìn consumer, nên migration không được làm gián đoạn.
@@ -34,11 +34,11 @@ fulltext: true
 - **Kết quả:** hàng nghìn dataset đã migrate, hơn 7 triệu lượt sync HMS; dọn dataset cũ không migrate tiết kiệm hơn 1 PB HDFS.
 
 ## Vì sao
-- Lớp metadata tách khỏi dữ liệu vật lý cho phép đổi "dataset nằm ở đâu" bằng một thao tác metadata, nên migration là bài toán sync metadata chứ không phải sync PB dữ liệu.
+- Metadata layer tách khỏi dữ liệu vật lý cho phép đổi "dataset nằm ở đâu" bằng một thao tác metadata, nên migration là bài toán sync metadata chứ không phải sync PB dữ liệu.
 
 ## Bài học cho SWE
 - Một kho chung cho mọi team là chung số phận, chung quota và chung ACL rộng; tách theo domain đồng thời sửa cả ba.
-- Nếu có lớp gián tiếp (con trỏ, metadata), migrate bằng cách đổi con trỏ sau một lần copy, thay vì chạy hai hệ song song.
+- Nếu có indirection layer (con trỏ, metadata), migrate bằng cách đổi con trỏ sau một lần copy, thay vì chạy hai hệ song song.
 - Giữ con trỏ backup để rollback rẻ; kiểm dữ liệu khớp trước khi lật.
 - Sync real-time cần lưới đỡ batch định kỳ; hai chiều, bản mới nhất thắng, và alert khi trạng thái lệch kỳ vọng.
 

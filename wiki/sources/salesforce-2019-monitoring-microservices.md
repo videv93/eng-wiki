@@ -22,7 +22,7 @@ fulltext: true
 
 ## Thay đổi chính
 - **Từ trên xuống:** định nghĩa khả dụng ở mức sản phẩm (khách kết nối được và các chức năng chính chạy), rồi mới suy ra cần đo gì ở service. Đi ngược từ service lên gần như không làm được vì mỗi service một kiểu.
-- **Luồng sync:** khả dụng khi percentile cao của thời gian phản hồi dưới ngưỡng và còn đủ capacity. Capacity không đo trực tiếp được ở mức sản phẩm; dùng tín hiệu **concurrency tăng mà request rate không tăng** nghĩa là có service đang thành nút cổ chai.
+- **Luồng sync:** khả dụng khi percentile cao của thời gian phản hồi dưới ngưỡng và còn đủ capacity. Capacity không đo trực tiếp được ở mức sản phẩm; dùng tín hiệu **concurrency tăng mà request rate không tăng** nghĩa là có service đang thành bottleneck.
 - **Luồng ETL:** khả dụng khi khách tạo được job mới, còn chỗ lưu kết quả, và **các job giống nhau mất thời gian giống nhau**. Metric throughput khó so khi thời gian xử lý tuỳ nội dung bản ghi, và không có tín hiệu khi không có job.
 - **Synthetic transaction:** chạy định kỳ job ETL và truy vấn mẫu có hồ sơ biết trước, khi traffic thật thưa hoặc dồn từng đợt; kiêm luôn kiểm tra kết nối từ nhiều nơi.
 - **Metric ở service** chia ba nhóm: phục vụ chỉ số khả dụng, phục vụ capacity/bão hoà, và trạng thái nội bộ để debug.

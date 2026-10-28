@@ -19,7 +19,7 @@ fulltext: true
 > Phần 2 của hồi ký. Phần 1: [[alibaba-2019-thap-ky-tien-hoa-database]].
 
 ## Thay đổi chính
-- **2016, giám sát:** hệ giám sát DB thành nút cổ chai khi số DB tăng: độ chi tiết chỉ 1 phút, sau tối ưu mới được 10 giây. Bộ phận bảo mật lại đòi thu **toàn bộ câu SQL** để phân tích realtime. Họ dựng lại cả hệ giám sát (giám sát theo giây, thu toàn bộ SQL ngay trong Double 11). Dữ liệu đó sau thành nền cho chẩn đoán tự động (CloudDBA) và TSDB.
+- **2016, giám sát:** hệ giám sát DB thành bottleneck khi số DB tăng: độ chi tiết chỉ 1 phút, sau tối ưu mới được 10 giây. Bộ phận bảo mật lại đòi thu **toàn bộ câu SQL** để phân tích realtime. Họ dựng lại cả hệ giám sát (giám sát theo giây, thu toàn bộ SQL ngay trong Double 11). Dữ liệu đó sau thành nền cho chẩn đoán tự động (CloudDBA) và TSDB.
 - **2016, hot key ở cache Tair:** một key trong cache chỉ nằm trên một máy, nên lượng truy cập tập trung dịp Double 11 vượt CPU và NIC của một máy. Họ phát triển **băm hot key ra cả cluster** (hotspot hash). Năm 2017 việc này giữ mọi cluster dưới ngưỡng an toàn; theo tác giả, không có nó nhiều cluster Tair đã gặp incident. Người dùng cũng muốn DB có giao diện KV hiệu năng cao, nhất quán với giao diện SQL.
 - **2016→2017, làm phẳng đường cong 00:00:** dù đã có full-link stress test, năm 2016 đường giao dịch lúc 00:00 vẫn dao động và leo chậm tới đỉnh. Năm 2017 họ thêm **làm ấm** (preheating) mọi thành phần trước giờ mở: làm ấm dữ liệu (DB, cache) và làm ấm ứng dụng. Kết quả là đường cong năm 2017 phẳng.
 - **2017→2018, tách compute khỏi storage:** tranh luận kéo dài trong nội bộ. Lý do quyết định: compute gắn với storage thì dời compute là phải dời dữ liệu, nên không co giãn tối đa được.

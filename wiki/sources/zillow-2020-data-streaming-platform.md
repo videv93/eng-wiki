@@ -32,7 +32,7 @@ Ba cách đưa dữ liệu vào data lake S3 trước đó, đều có vấn đ�
 
 ## Vì sao
 - Ingestion tự phát làm dữ liệu không nhất quán và vi phạm chính sách; một API chung đặt schema, quản trị và lưu trữ ở một chỗ ([[nen-tang-noi-bo-cho-service]], [[pipeline-du-lieu-va-analytics]]).
-- Tách stream producer/consumer để consumer lạ không làm nghẽn đường ghi ([[event-driven-va-message-queue]]).
+- Tách stream producer/consumer để consumer lạ không làm nghẽn write path ([[event-driven-va-message-queue]]).
 
 ## Bài học cho SWE
 - Đừng để team ML kéo dữ liệu từ DB của team khác; để chủ dữ liệu phát event có schema.

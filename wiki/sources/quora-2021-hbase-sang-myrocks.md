@@ -30,7 +30,7 @@ read_via: browser   # Quora chặn crawler; đã đọc toàn văn qua trình du
   - *check-and-set*: cột `cas_version` cùng hàng với giá trị để cập nhật nguyên tử.
 - **"dataservice"** (gRPC) làm trung gian cho client C++.
 - **Bulk load:** MyRocks không nhập được file SST, nên Spark sinh CSV rồi `LOAD DATA`. Để việc nạp không làm chậm lượt đọc: không dùng replication cho bulk load mà **nạp lần lượt vào từng host** trong partition, xoay thứ tự host để luôn đọc từ một host không đang nạp; khoá bằng ZooKeeper để không nạp đồng thời nhiều bảng; bảng `load_data_status` dùng khi khôi phục host.
-- **Quy trình migrate mỗi bảng:** dual write → backfill bằng `INSERT IGNORE` (không đè dữ liệu dual write) → **shadow read ~5%** so sánh, log chỗ lệch → cắt sang MyRocks làm nguồn sự thật (vẫn dual write và đọc bóng HBase để quay lại được) → sau một thời gian mới xoá bảng HBase. Bảng đầu tiên giữ HBase thêm 6 tháng cho chắc.
+- **Quy trình migrate mỗi bảng:** dual write → backfill bằng `INSERT IGNORE` (không đè dữ liệu dual write) → **shadow read ~5%** so sánh, log chỗ lệch → cắt sang MyRocks làm source of truth (vẫn dual write và shadow read HBase để quay lại được) → sau một thời gian mới xoá bảng HBase. Bảng đầu tiên giữ HBase thêm 6 tháng cho chắc.
 - **Tinh chỉnh:**
   - một bảng thông báo lưu cả danh sách vào một cột (đọc–sửa–ghi lại cả danh sách, ghi vài TB/ngày cho một bảng vài chục GB), tách mỗi phần tử một cột thì giảm write amplification vài bậc độ lớn; một bảng khác thì làm ngược lại (gộp danh sách) nên bulk load nhanh gấp ~8 lần;
   - `IN (...)` thay cho chuỗi `OR`; truy vấn theo khoảng thay cho danh sách IN dài (CPU ~25% → ~15%);
@@ -43,7 +43,7 @@ read_via: browser   # Quora chặn crawler; đã đọc toàn văn qua trình du
 
 ## Bài học cho SWE
 - **Giảm số loại kho dữ liệu là một lý do chính đáng** để migrate: chia sẻ kiến thức và công cụ quan trọng ngang hiệu năng. Cùng tinh thần "chuyên môn vận hành là tài sản" trong [[chon-database-theo-workload]].
-- Mẫu dual write → backfill → đọc bóng → cắt → giữ đường lui là mẫu chung ([[slack-2020-vitess]], [[shopify-2026-redis-sang-mysql]]).
+- Mẫu dual write → backfill → shadow read → cắt → giữ đường lui là mẫu chung ([[slack-2020-vitess]], [[shopify-2026-redis-sang-mysql]]).
 - **Mô hình dữ liệu quyết định write amplification**: cùng một dạng dữ liệu (danh sách) có thể cần lưu ngược nhau tuỳ cách dùng.
 
 ## Liên quan

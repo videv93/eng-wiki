@@ -31,7 +31,7 @@ fulltext: true
 
 ## Vì sao
 - Ở quy mô hàng chục nghìn service, framework chung là nơi tối ưu một lần có lợi cho mọi team; bọc một framework bên ngoài thì bị giới hạn bởi kiến trúc của nó ([[nen-tang-noi-bo-cho-service]]).
-- Đổi tầng network (Netpoll thay `net/http`) là cách lấy hiệu năng mà vẫn ở lại Go ([[doi-ngon-ngu-va-runtime]]).
+- Đổi network layer (Netpoll thay `net/http`) là cách lấy hiệu năng mà vẫn ở lại Go ([[doi-ngon-ngu-va-runtime]]).
 - Cái giá: không dùng `net` chuẩn nên phải tự làm lại phần hệ sinh thái (CORS, trace, metrics, reverse proxy, session).
 
 ## Bài học cho SWE

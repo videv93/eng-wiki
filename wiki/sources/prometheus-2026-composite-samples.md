@@ -30,7 +30,7 @@ fulltext: true
 ## Diễn tiến
 - **Native histogram** đưa vào TSDB mẫu phức hợp đầu tiên (bucket thưa, hàm mũ, lưu nguyên tử). Lúc đó ý kiến chung là dừng ở đó, chờ người dùng tự chuyển, nhưng chuyển cần sửa PromQL, bucket, client, và phần mềm cũ có thể không bao giờ chuyển, nên mô hình cổ điển sẽ phải giữ hàng chục năm.
 - **2024:** NHCB (native histogram với custom bucket) lưu histogram cổ điển dạng phức hợp, theo bài **hiệu quả hơn ít nhất 30%** với tính năng tương đương. Hai vướng mắc: **gộp** từ dạng cổ điển sang NHCB lúc scrape tốn kém, và gần như không làm được với dữ liệu đẩy tới (các bucket có thể đi qua các shard remote write khác nhau); **cách đọc** đổi (`histogram_quantile(0.9, sum(foo))` thay cho `sum(foo_bucket) by (le)`), phá quy tắc "thấy gì query nấy" và ảnh hưởng federation, remote read, remote write.
-- **Hướng đi (2026):** về lâu dài toàn bộ tầng lưu trữ dùng mẫu phức hợp, nhưng người dùng chuyển được phần lưu trữ (ví dụ bật lúc scrape) **mà không làm hỏng phía đọc**, để bỏ được mô hình cổ điển sớm:
+- **Hướng đi (2026):** về lâu dài toàn bộ storage layer dùng mẫu phức hợp, nhưng người dùng chuyển được phần lưu trữ (ví dụ bật lúc scrape) **mà không làm hỏng phía đọc**, để bỏ được mô hình cổ điển sớm:
   1. Bàn thêm native summary và stateset.
   2. **OpenMetrics 2.0**: giá trị phức hợp ngay trong định dạng text, giải bài toán gộp; mặc định vẫn trải ra dạng cổ điển lúc scrape nên chưa phá gì.
   3. **Remote Write 2.0** chở histogram dạng native (vẫn hỗ trợ dạng cũ).

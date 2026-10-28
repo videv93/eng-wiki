@@ -28,12 +28,12 @@ fulltext: true
 - **Kết quả, theo Uber:** báo cáo mới từ nhiều tuần còn **dưới hai ngày**; làm được report builder dạng pivot và API cho bên thứ ba; DAL đã mở rộng ra ngoài Ads. Hướng tiếp: thêm connector DB, request bất đồng bộ cho dữ liệu lớn, decorator làm điểm mở rộng có kiểm soát.
 
 ## Vì sao
-- Mượn cách lập trình: một lớp trừu tượng giấu chi tiết hiện thực sau interface đơn giản thì consumer và producer giảm phụ thuộc, producer đổi mô hình dữ liệu mà không làm vỡ consumer.
+- Mượn cách lập trình: một abstraction layer giấu chi tiết hiện thực sau interface đơn giản thì consumer và producer giảm phụ thuộc, producer đổi mô hình dữ liệu mà không làm vỡ consumer.
 
 ## Bài học cho SWE
 - Tách interface của dữ liệu (bảng logic) khỏi nơi lưu (bảng vật lý) để producer tiến hoá được mô hình.
 - Ghi metadata về độ tươi và thời gian giữ của từng bảng thì máy tự chọn được bảng nào cho khoảng nào.
-- Lớp trừu tượng gom logic "lấy ở đâu" vào một chỗ, thay vì rải trong mỗi báo cáo.
+- Abstraction layer gom logic "lấy ở đâu" vào một chỗ, thay vì rải trong mỗi báo cáo.
 
 ## Liên quan
 - [[pipeline-du-lieu-va-analytics]]

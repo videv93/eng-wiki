@@ -23,12 +23,12 @@ fulltext: true
 ## Thay đổi chính
 - **2019:** bắt đầu thay thế ở văn phòng Hồng Kông, nơi đau nhất: châu Á có nhiều thị trường, mỗi nơi một cơ quan quản lý, sàn có thể đổi cả hệ giao dịch trong một cuối tuần.
 - Mất khoảng 2,5 năm vì cố thay tất cả một lần. Cuối 2021 thu hẹp còn **một chiến lược đơn giản ở một thị trường**, chạy live đầu 2022; thêm khoảng một năm để đội toàn cầu thay những instance quan trọng nhất của hệ cũ.
-- **Mục tiêu thiết kế:** tách tính feature khỏi code khớp lệnh; feature là mảnh code nhỏ ghép được, định nghĩa ở đúng một chỗ; nhanh, nghĩa là không cấp phát trên đường nóng.
+- **Mục tiêu thiết kế:** tách tính feature khỏi code khớp lệnh; feature là mảnh code nhỏ ghép được, định nghĩa ở đúng một chỗ; nhanh, nghĩa là không cấp phát trên hot path.
 - **Không dùng Incremental** (thư viện tính toán incremental của chính họ): Incremental làm việc với *giá trị hiện tại* và dựa vào gộp cập nhật và cutoff, nên hai giao dịch cùng giá 100 sẽ mất một cái khỏi bộ đệm. Feature lại cần *lịch sử sự kiện*. Theo Ron Minsky, "lịch sử dễ xử lý khi giới hạn tính động": Flex Model bỏ khả năng đổi đồ thị khi đang chạy để giữ lịch sử trong đồ thị.
 - Mỗi feature tách thành **event handler** (chạy ở mọi sự kiện liên quan, cập nhật state) và **eval** (chỉ chạy khi cần giá trị).
 - **Engine đời đầu** viết theo một chiến lược: chỉ phản ứng với cập nhật sổ lệnh, nhóm feature và thứ tự chạy hard-code (tới mức có hàm tên `run_feature_provider_on_book_event_and_evaluate_execution_dependencies_and_always_evaluate_feature_providers`). Không thêm được timer, message từ process khác, nguồn dữ liệu khác.
 - **Engine viết lại:** mỗi feature khai báo một handler cho mỗi loại sự kiện nó quan tâm và các giá trị nó đọc. Lúc khởi động, **planner** dựng kế hoạch cụ thể cho mỗi loại sự kiện (danh sách eval và handler có thứ tự theo phụ thuộc). Logic khớp lệnh chỉ còn là một feature nữa. Không dùng cutoff vì nhánh `if` phụ thuộc dữ liệu thị trường gần như ngẫu nhiên, CPU đoán nhánh kém. Team thêm loại sự kiện mới trong thư viện thường, không chạm core.
-- **Hiệu năng:** mọi cấu trúc dữ liệu và callback tạo lúc khởi động; đường nóng chỉ đọc/ghi bộ nhớ cấp sẵn, có annotation `[@zero_alloc]` do compiler kiểm và test fail nếu cấp phát. Float unboxed nhờ OxCaml (nhánh compiler của họ): tail latency giảm khoảng **25%** trong một lần replay thử. Đang thử sinh code cho cả kế hoạch thành một hàm thẳng lúc khởi động.
+- **Hiệu năng:** mọi cấu trúc dữ liệu và callback tạo lúc khởi động; hot path chỉ đọc/ghi bộ nhớ cấp sẵn, có annotation `[@zero_alloc]` do compiler kiểm và test fail nếu cấp phát. Float unboxed nhờ OxCaml (nhánh compiler của họ): tail latency giảm khoảng **25%** trong một lần replay thử. Đang thử sinh code cho cả kế hoạch thành một hàm thẳng lúc khởi động.
 
 ## Vì sao
 - Code feature giống nhau chạy cả live lẫn lịch sử, nên kết quả training và production dễ khớp.

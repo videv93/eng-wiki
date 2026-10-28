@@ -21,7 +21,7 @@ fulltext: true
 ## Bối cảnh
 - **Mua hộ xuyên biên giới** từ 2019 qua đối tác (khách nước ngoài đặt trên site đối tác, đối tác mua trên Mercari); GMV tăng 15 lần trong 3 năm. Năm 2024 mở cho khách Đài Loan, Hồng Kông tạo tài khoản trực tiếp trên web Mercari Nhật. Nhưng hệ Nhật giả định **một tiền tệ, một ngôn ngữ**; tính năng xuyên biên giới được đắp lên trên.
 - **Các lần ra nước ngoài trước:** Mỹ và Anh bắt đầu bằng cùng codebase deploy riêng từng nước (dữ liệu tách), rồi code đầy `if` theo nước và quyết định chậm vì phải thống nhất giữa các nước; cuối cùng **fork** thành hệ độc lập. Fork làm được vì lúc đó còn là monolith. Hệ quả: mỗi nước mới là một hệ mới, tính năng trùng lặp, mỗi nền tảng một đội riêng.
-- **Lịch sử backend:** monolith → từ khoảng 2017, tổ chức lớn nhanh, lỗi một phần làm sập cả dịch vụ, hệ on-prem thành nút thắt, nên chuyển sang microservices + cloud theo **strangler pattern** (gateway đứng trước, cắt từng chức năng ra service, chuyển dần traffic). Hơn 100 service đã lên cloud. Song song là các nền tảng dùng chung (ID, thanh toán Merpay, marketing).
+- **Lịch sử backend:** monolith → từ khoảng 2017, tổ chức lớn nhanh, lỗi một phần làm sập cả dịch vụ, hệ on-prem thành bottleneck, nên chuyển sang microservices + cloud theo **strangler pattern** (gateway đứng trước, cắt từng chức năng ra service, chuyển dần traffic). Hơn 100 service đã lên cloud. Song song là các nền tảng dùng chung (ID, thanh toán Merpay, marketing).
 
 ## Thay đổi chính
 - **Tự đánh giá năm 2025:**
@@ -41,7 +41,7 @@ fulltext: true
 - Theo tác giả, gốc của chi phí vận hành microservices là để mỗi service quá tự do; lần sau nên chọn module lớn hơn trong một codebase.
 
 ## Bài học cho SWE
-- Strangler pattern dừng ở tầng API mà không chuyển dữ liệu thì phần khó nhất vẫn ở lại monolith; bắt đầu từ lõi gắn chặt nhất, không phải từ phần dễ cắt.
+- Strangler pattern dừng ở API layer mà không chuyển dữ liệu thì phần khó nhất vẫn ở lại monolith; bắt đầu từ lõi gắn chặt nhất, không phải từ phần dễ cắt.
 - Microservices không có chuẩn chung về cấu trúc thì chi phí nằm ở sự khác biệt giữa các service, không ở từng service.
 - Một nền tảng cho nhiều thị trường phải giả định "nhiều" ngay từ đầu; thêm cái thứ hai sau là đắt nhất.
 

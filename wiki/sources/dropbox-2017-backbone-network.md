@@ -32,7 +32,7 @@ Theo Dropbox: kéo dữ liệu từ cloud về nhà nghĩa là tự gánh luôn 
 
 ## Bài học cho SWE
 - **Build thay vì buy kéo theo cả chuỗi việc phụ:** rời S3 thì phải tự xây cả backbone, edge, quang học.
-- **Tách traffic theo loại** (user và nội bộ) cả ở mức kiến trúc lẫn ưu tiên. Đây là bulkhead ở tầng network.
+- **Tách traffic theo loại** (user và nội bộ) cả ở mức kiến trúc lẫn ưu tiên. Đây là bulkhead ở network layer.
 - Khi thiết kế cũ chạm trần, có lúc tái kiến trúc rẻ hơn tiếp tục nhân bản theo chiều ngang.
 - Bài dày thuật ngữ network; với SWE ứng dụng, giá trị chính là tư duy ưu tiên traffic và tách tầng.
 

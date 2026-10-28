@@ -35,7 +35,7 @@ fulltext: true
 
 ## Bài học cho SWE
 - Phát job sau commit (`after_commit`, outbox), và job đọc từ nguồn không trễ khi cần dữ liệu vừa ghi.
-- Index dẫn xuất cần job đối chiếu định kỳ với nguồn sự thật, vừa sửa vừa báo.
+- Index dẫn xuất cần job đối chiếu định kỳ với source of truth, vừa sửa vừa báo.
 - Ghi kèm version/phản hồi của hệ đích vào log sự kiện để thấy thứ tự ghi.
 
 ## Liên quan

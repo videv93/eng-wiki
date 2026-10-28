@@ -20,7 +20,7 @@ fulltext: true
 
 ## Bối cảnh
 - Sau khoảng mười năm tăng trưởng (ride hailing, giao đồ ăn, tài chính), Grab đã vượt xa mức một data warehouse do một nhóm trung tâm quản lý. Các team ưu tiên tính năng, việc bảo trì dữ liệu bị đẩy xuống sau.
-- Vấn đề theo Grab: không rõ ai sở hữu dữ liệu; không tin pipeline có sẵn nên mỗi team **tự dựng pipeline trùng** để có thứ mình kiểm soát; nhóm Data Engineering trung tâm thành nút cổ chai; bên sản xuất không biết ai đang dùng dữ liệu của mình nên thay đổi phía trên làm gãy pipeline quan trọng; không có một nguồn sự thật.
+- Vấn đề theo Grab: không rõ ai sở hữu dữ liệu; không tin pipeline có sẵn nên mỗi team **tự dựng pipeline trùng** để có thứ mình kiểm soát; nhóm Data Engineering trung tâm thành bottleneck; bên sản xuất không biết ai đang dùng dữ liệu của mình nên thay đổi phía trên làm gãy pipeline quan trọng; không có một source of truth.
 - Năm 2024, Grab khởi động data mesh, đặt tên **Signals Marketplace**.
 
 ## Thay đổi chính

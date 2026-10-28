@@ -27,10 +27,10 @@ fulltext: true
 - **Game day:** chọn một kịch bản từ bộ test mà không báo trước cho team; team phải chẩn đoán và đưa hệ về trong SLO; cập nhật runbook theo.
 
 ## Vì sao (kết quả)
-- *Kiến trúc:* giả lập dependency ngoài hỏng lộ ra một đường cho traffic độc hại lọt vào im lặng, dẫn tới xem lại cách tích hợp; lỗi DB cho thấy cần lớp cache.
+- *Kiến trúc:* giả lập dependency ngoài hỏng lộ ra một đường cho traffic độc hại lọt vào im lặng, dẫn tới xem lại cách tích hợp; lỗi DB cho thấy cần cache layer.
 - *Observability và capacity:* health check 30 giây làm phát hiện node chết chậm, tỉ lệ lỗi 0,14%; rút ngắn còn 0,07%. Một instance mất kết nối làm lỗi tăng 10% vì load balancer kiểm sức khoẻ không đủ chặt. Test tải bằng k6 cho thấy cấu hình scale-up kém; sửa xong thời gian scale-up cải thiện 50% (theo bài).
 - *Runbook:* đường leo thang và liên hệ của dependency ngoài chưa được ghi; runbook lỗi thời làm tăng MTTR.
-- Còn tìm ra phụ thuộc lúc khởi động không chủ ý và điểm hỏng đơn.
+- Còn tìm ra phụ thuộc lúc khởi động không chủ ý và single point of failure.
 
 ## Bài học cho SWE
 - Đưa resilience test vào pipeline biến nó từ sự kiện hiếm thành kiểm tra liên tục; quyền gây lỗi nên ngắn hạn và có audit.

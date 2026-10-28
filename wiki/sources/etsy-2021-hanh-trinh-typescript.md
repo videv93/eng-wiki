@@ -36,7 +36,7 @@ fulltext: true
 
 ## Bài học cho SWE
 - Ranh giới rõ ("file `.ts` thì tin được") giúp từng engineer tự cải thiện mà không phải hỏi ai.
-- Sinh kiểu từ nguồn sự thật sẵn có (OpenAPI của API) cho độ phủ lớn nhất với ít công sức nhất.
+- Sinh kiểu từ source of truth sẵn có (OpenAPI của API) cho độ phủ lớn nhất với ít công sức nhất.
 - Chậm của công cụ (editor, typecheck) cần được đo bằng trace như chậm của production; một kiểu xấu có thể làm chậm cả CI.
 
 ## Liên quan

@@ -21,7 +21,7 @@ fulltext: true
 ## Bối cảnh
 - LMAX là sàn giao dịch phái sinh cho nhà đầu tư cá nhân (công ty mẹ là Betfair). Sàn cần latency thấp vì mỗi giao dịch làm thay đổi thị trường cho giao dịch sau; bán lẻ thì thêm nhiều người dùng. Phần lớn hoạt động đến từ market maker; lúc biến động, một công cụ có thể nhận hàng trăm cập nhật mỗi giây, có những đợt dồn hàng trăm giao dịch trong một micro giây.
 - **Loại bỏ cách truyền thống** (nhiều session phối hợp qua một DB giao dịch): theo kinh nghiệm Betfair, giữ hiệu năng cho một DB cực nóng đã đòi nhiều "hành động trái tự nhiên", không đủ cho latency của sàn.
-- **Thử concurrency tường minh trước:** prototype sàn theo actor model/SEDA. Đo hiệu năng thấy CPU tốn nhiều thời gian quản lý queue hơn chạy logic; queue là nút cổ chai.
+- **Thử concurrency tường minh trước:** prototype sàn theo actor model/SEDA. Đo hiệu năng thấy CPU tốn nhiều thời gian quản lý queue hơn chạy logic; queue là bottleneck.
 
 ## Thay đổi chính
 - **Business Logic Processor (BLP):** toàn bộ logic nghiệp vụ (mọi giao dịch, mọi khách, mọi thị trường) chạy **trên một thread**, hoàn toàn trong RAM, không DB. Benchmark: 6 triệu lệnh/giây trên một server Nehalem hai socket. Không có ORM, không transaction.
@@ -38,7 +38,7 @@ fulltext: true
 
 ## Bài học cho SWE
 - Trước khi song song hoá, thử xem một thread được giải phóng khỏi chi phí phối hợp chạy nhanh tới đâu.
-- Working set vừa RAM + event sourcing giải quyết độ bền mà không cần DB trên đường nóng; replay event cũng là công cụ debug.
+- Working set vừa RAM + event sourcing giải quyết độ bền mà không cần DB trên hot path; replay event cũng là công cụ debug.
 - Đo, đừng suy đoán: actor model bị loại nhờ prototype và benchmark chứ không nhờ lý thuyết.
 
 ## Liên quan

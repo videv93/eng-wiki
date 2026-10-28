@@ -35,7 +35,7 @@ fulltext: true
 - Credential mạnh nằm ở một dịch vụ, không nằm trên máy người: đó là điều kiện để mọi rào chắn khác không bị đi vòng.
 - Đối xử với lệnh vận hành nguy hiểm như thay đổi code: PR, CI, người thứ hai duyệt, lịch sử.
 - Ghi lại người khởi tạo chứ không chỉ tài khoản chung.
-- Giữ đường nhanh cho thao tác chỉ đọc để rào chắn không bị ghét bỏ.
+- Giữ fast path cho thao tác chỉ đọc để rào chắn không bị ghét bỏ.
 
 ## Liên quan
 - [[xac-thuc-va-phan-quyen]] · [[bao-mat-ha-tang-va-secret]]

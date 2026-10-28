@@ -30,7 +30,7 @@ fulltext: true
 
 ## Vì sao
 - Theo Spotify, các khoản đầu tư nhiều năm (Fleet Management, Backstage, chuẩn hoá) là thứ làm agent dùng được ở quy mô lớn, không phải model.
-- Hệ quả: 76% PR nhiều hơn phải review; nút thắt chuyển từ viết code sang quyết định của người (automerge cái an toàn, dồn review vào chỗ quan trọng, lập kế hoạch lại).
+- Hệ quả: 76% PR nhiều hơn phải review; bottleneck chuyển từ viết code sang quyết định của người (automerge cái an toàn, dồn review vào chỗ quan trọng, lập kế hoạch lại).
 
 ## Bài học cho SWE
 - Chuẩn hoá stack và lint/chuẩn tự động là hạ tầng cho agent: cùng một vòng phản hồi phục vụ người lẫn máy.

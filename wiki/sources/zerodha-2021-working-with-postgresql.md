@@ -18,7 +18,7 @@ fulltext: true
 
 ## Bối cảnh
 - Các database của **Console** (báo cáo, lịch sử giao dịch) tự host trên EC2: hàng trăm tỷ dòng, **gần 20 TB, 4 node shard** (2021). HA bằng failover replica đơn giản; backup bằng snapshot đĩa AWS.
-- Workload đặc biệt: **99% lượt ghi diễn ra ban đêm** (quy trình EOD đối soát dữ liệu từ sở giao dịch), hàng chục triệu dòng mới mỗi ngày. Ngoài giờ giao dịch và ngày nghỉ gần như không có user. Cao điểm 40–50.000 query/giây dù đã có lớp cache phía trước.
+- Workload đặc biệt: **99% lượt ghi diễn ra ban đêm** (quy trình EOD đối soát dữ liệu từ sở giao dịch), hàng chục triệu dòng mới mỗi ngày. Ngoài giờ giao dịch và ngày nghỉ gần như không có user. Cao điểm 40–50.000 query/giây dù đã có cache layer phía trước.
 - Nhiều năm chỉ chạy **một cặp master-replica** (32 core, 64 GB RAM) chứa hàng tỷ dòng, tới khi dữ liệu tăng vọt; chuyển sang nhiều shard đầu năm 2020.
 
 ## Thay đổi chính
@@ -30,7 +30,7 @@ fulltext: true
 - **Postgres làm hot cache (`sql-jobber`):** thay vì Redis (khó lọc/sắp xếp hàng chục loại báo cáo, RAM tăng mãi), mỗi query tới DB lớn ghi kết quả vào **một bảng mới trong một Postgres cache**. Mọi thao tác lọc/sort sau đó chạy trên bảng này. Job queue còn **giới hạn số query đánh vào DB lớn**. Cuối ngày cache có hàng chục triệu bảng; **xoá và tạo lại mỗi đêm**. Cache DB tắt `fsync`, WAL, replication; `work_mem` thấp.
 
 ## Vì sao (theo Zerodha)
-- Một shard duy nhất sẽ dẫn tới: vacuum và import đêm chậm không chịu nổi (đã thấy dấu hiệu); DB quá lớn để hồi phục sau crash/restart; dữ liệu năm cũ ít dùng vẫn chiếm tài nguyên như dữ liệu nóng.
+- Một shard duy nhất sẽ dẫn tới: vacuum và import đêm chậm không chịu nổi (đã thấy dấu hiệu); DB quá lớn để hồi phục sau crash/restart; dữ liệu năm cũ ít dùng vẫn chiếm tài nguyên như hot data.
 - "97,42%" vấn đề RDBMS là do index và vacuum kém; dữ liệu chưa vượt vài TB thì chưa cần multi-shard. Theo tác giả, Postgres ổn định từ 2013, nâng 9→12 không lỗi, trong khi MySQL từng gây lỗi nhất quán, corruption, rò bộ nhớ (ý kiến của Zerodha).
 
 ## Bài học cho SWE

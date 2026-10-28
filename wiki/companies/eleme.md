@@ -18,7 +18,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 | 2015 | 2. Tăng trưởng | Tách Zeus: module → proxy + registry chuyển traffic → tách repo → tách config → deploy riêng (3/2016). | [[eleme-2020-tien-hoa-he-thong-giao-dich]] |
 | 2015 | 2. Tăng trưởng | Shard DB đơn hàng 2 chiều × 120 shard (9/2015 → 3/2016, 10 phút chặn ghi); message broadcast bằng RabbitMQ; bản viết lại bị architecture review bác. | [[eleme-2020-giao-dich-phan-2]] |
 | 2016 | 2. Tăng trưởng | Team test; Robot Framework + Jenkins; performance test Locust; diễn tập lỗi Kennel tìm ra timeout và cân tải sai. | [[eleme-2020-giao-dich-phan-3]] |
-| 2016 | 3. Quy mô lớn | Nút cổ chai dời sang Redis: cache API polling vô dụng làm đầy cluster mới; pipeline cập nhật cache hỏng không ai biết. | [[eleme-2020-giao-dich-phan-4]] |
+| 2016 | 3. Quy mô lớn | Bottleneck dời sang Redis: cache API polling vô dụng làm đầy cluster mới; pipeline cập nhật cache hỏng không ai biết. | [[eleme-2020-giao-dich-phan-4]] |
 | 2016 | 3. Quy mô lớn | Incident RabbitMQ dùng chung (client sai prefetch) → cluster riêng 7 node cho đơn hàng; hệ đơn hàng ảo bảng cơ bản + mở rộng. | [[eleme-2020-giao-dich-phan-5]] |
 | 2016 | 4. Điều chỉnh | Tách giao dịch thuận/nghịch (và team); gộp ToB/ToD sai lầm vào dữ liệu mở rộng; tác giả: một nửa tiến hoá do incident. | [[eleme-2020-giao-dich-phan-6]] |
 

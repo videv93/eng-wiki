@@ -19,7 +19,7 @@ fulltext: true
 > Vercel vừa làm framework Next.js vừa bán nền tảng chạy nó; nhận định về sản phẩm của họ trong trang này đều là "theo Vercel". Bài giải thích hướng đi, chưa phải tính năng ổn định.
 
 ## Bối cảnh
-- Theo Vercel, nút thắt frontend phổ biến nhất là waterfall client-server. App Router đưa fetch về server (Server Components, một round-trip), nhưng server đôi khi phải dynamic; Partial Prerendering ra đời để giữ cả tốc độ tải đầu lẫn dữ liệu động.
+- Theo Vercel, bottleneck frontend phổ biến nhất là waterfall client-server. App Router đưa fetch về server (Server Components, một round-trip), nhưng server đôi khi phải dynamic; Partial Prerendering ra đời để giữ cả tốc độ tải đầu lẫn dữ liệu động.
 - Cái giá nằm ở cache: `fetch()` mặc định bị cache nên prototype và app rất động khó chịu; truy cập DB không qua `fetch()` thì không có công cụ kiểm soát; `unstable_cache()` kém tiện, nên phải thêm cấu hình cấp segment (`dynamic`, `revalidate`...) làm lối thoát.
 
 ## Thay đổi chính

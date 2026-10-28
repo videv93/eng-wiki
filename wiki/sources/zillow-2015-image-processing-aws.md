@@ -36,7 +36,7 @@ fulltext: true
 
 ## Bài học cho SWE
 - Một queue chung cho nhiều nguồn có tốc độ khác nhau là công thức của head-of-line blocking.
-- Tầng tính toán phía sau cache phải chịu được lúc cache lạnh, hoặc phải bỏ hẳn việc tính lúc đọc.
+- Tầng tính toán phía sau cache phải chịu được lúc cold cache, hoặc phải bỏ hẳn việc tính lúc đọc.
 - Autoscale và alert nên dựa vào tín hiệu công việc (độ dài queue, latency end-to-end), không chỉ CPU.
 
 ## Liên quan

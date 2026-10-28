@@ -19,7 +19,7 @@ fulltext: true
 ## Bối cảnh
 - Miro Developer Platform 2.0 (REST API công khai) ra mắt năm trước đó; đội muốn nâng chất lượng và tính nhất quán của API bằng cách làm **design-first**: thiết kế API (file OpenAPI, OAS) trước khi cài đặt.
 - Trước đây OAS **sinh từ code** bằng annotation trên controller/model. Cách đó từng giúp bỏ việc viết tài liệu tay, nhưng theo Miro rất chắp vá, và bản API đầu không theo chuẩn OpenAPI (endpoint xung đột, model quá phức tạp).
-- Đổi nguồn sự thật sang file OAS viết tay thì mất bảo đảm cũ: khi OAS sinh từ code, ít nhất endpoint được mô tả là có thật; giờ không gì cho biết OAS khớp với API đang chạy.
+- Đổi source of truth sang file OAS viết tay thì mất bảo đảm cũ: khi OAS sinh từ code, ít nhất endpoint được mô tả là có thật; giờ không gì cho biết OAS khớp với API đang chạy.
 
 ## Thay đổi chính
 - **Bỏ ý tưởng tái dùng test end-to-end:** thêm kiểm schema vào e2e vẫn dựa vào con người (endpoint mới không có test, tham số mới ngoài đường quan trọng không được cập nhật, API thử nghiệm chưa có test). Viết bộ test riêng cho việc khớp OAS thì cùng lỗi và làm lại việc.
@@ -33,7 +33,7 @@ fulltext: true
 - Khi tài liệu là hợp đồng với khách bên ngoài, độ lệch giữa tài liệu và API là lỗi sản phẩm; kiểm bằng test sinh tự động không phụ thuộc việc ai đó nhớ viết test.
 
 ## Bài học cho SWE
-- Đổi nguồn sự thật (code → đặc tả) thì phải dựng lại cơ chế kiểm tra mà nguồn cũ cho miễn phí.
+- Đổi source of truth (code → đặc tả) thì phải dựng lại cơ chế kiểm tra mà nguồn cũ cho miễn phí.
 - Test sinh từ đặc tả phủ mọi endpoint theo định nghĩa; phần khó là thứ tự và dữ liệu, giải bằng dependency graph thay vì luật sắp xếp cố định.
 - Cùng hướng "đặc tả làm bộ test": Cloudflare dùng test suite của Next.js làm đặc tả cho bản viết lại ([[cloudflare-2026-vinext-nextjs-bang-ai]]); Stripe dùng đầu vào lịch sử ([[stripe-2026-test-microservice-bang-spark-phan-1]]).
 

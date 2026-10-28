@@ -22,7 +22,7 @@ fulltext: true
 
 ## Bài toán
 - Synchronous write sang datacenter xa thì latency phụ thuộc WAN và độ sẵn sàng tổng giảm (thêm DB xa, thêm đường network). Nên dùng **replication bất đồng bộ** (ví dụ Distributed Availability Groups của SQL Server). Messaging không replicate, vì khâu trạng thái broker với trạng thái DB rất khó; dùng DB để phát lại message.
-- Với microservice, **mỗi DB replicate độc lập**, nên ở bên dự phòng, ảnh chụp chung của nhiều DB tại một thời điểm **có thể không nhất quán**. Ba kiểu lỗi: tham chiếu gãy (service A trỏ tới thực thể service B chưa có), split brain giữa view tổng hợp và nguồn sự thật ("thấy trên trang tìm kiếm, mở chi tiết thì 404"), tham chiếu treo (con có, cha không).
+- Với microservice, **mỗi DB replicate độc lập**, nên ở bên dự phòng, ảnh chụp chung của nhiều DB tại một thời điểm **có thể không nhất quán**. Ba kiểu lỗi: tham chiếu gãy (service A trỏ tới thực thể service B chưa có), split brain giữa view tổng hợp và source of truth ("thấy trên trang tìm kiếm, mở chi tiết thì 404"), tham chiếu treo (con có, cha không).
 - Bài dẫn **định lý BAC** (Pardon, Pautasso, Zimmermann): khi backup cả một kiến trúc microservice, không thể có cùng lúc availability và consistency. Theo tác giả, mất bớt dữ liệu mà về **trạng thái nhất quán gần nhất** còn tốt hơn trạng thái không nhất quán.
 
 ## Thay đổi chính
@@ -33,7 +33,7 @@ fulltext: true
 - Kết quả theo Walmart: quy trình failover mất vài phút nhưng **RPO và RTO cảm nhận gần như tức thì** vì app vẫn chạy. Tối ưu chi phí: thay active-passive bằng **ghép cặp Ring**, mỗi Ring vừa chạy thật vừa là dự phòng của cặp mình.
 
 ## Bài học cho SWE
-- Replication bất đồng bộ của từng database **không cho bạn một điểm phục hồi chung** cho cả hệ microservice; cần cơ chế ở tầng ứng dụng (log thay đổi + phát lại + idempotent) ([[giao-dich-phan-tan]]).
+- Replication bất đồng bộ của từng database **không cho bạn một điểm phục hồi chung** cho cả hệ microservice; cần cơ chế ở application layer (log thay đổi + phát lại + idempotent) ([[giao-dich-phan-tan]]).
 - DR không chỉ là DB và DNS; client chịu được gián đoạn thì RTO người dùng thấy nhỏ hơn RTO thật ([[do-tin-cay-va-multi-region]]).
 - Cửa sổ phát lại phải phủ replication lag tối đa; đây là cách biến RPO thành một tham số ([[failover-va-replica]]).
 

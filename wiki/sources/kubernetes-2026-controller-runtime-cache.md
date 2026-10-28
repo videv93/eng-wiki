@@ -42,7 +42,7 @@ fulltext: true
 - Các cần gạt: giới hạn namespace; **selector lúc nạp cache** (đẩy lọc về server, tiết kiệm cả network); **metadata-only** (`PartialObjectMetadata`) khi chỉ cần label/annotation, với Secret có thể giảm bộ nhớ một bậc; **Transform** bỏ trường nặng (riêng `managedFields` đã đáng kể); tắt cache cho một loại và đọc thẳng server (`APIReader`), đổi bộ nhớ lấy request network và chi phí giải mã.
 
 ## Bài học cho SWE
-- "Đọc từ bản sao cục bộ được cập nhật bằng luồng thay đổi" là cách đỡ tải đọc cho một nguồn sự thật duy nhất; cái giá là **dữ liệu có thể cũ** và **bộ nhớ ở mỗi client** ([[cache-va-invalidation]], [[scale-doc-truoc]]).
+- "Đọc từ bản sao cục bộ được cập nhật bằng luồng thay đổi" là cách đỡ tải đọc cho một source of truth duy nhất; cái giá là **dữ liệu có thể cũ** và **bộ nhớ ở mỗi client** ([[cache-va-invalidation]], [[scale-doc-truoc]]).
 - Snapshot + luồng từ đúng version, có đường relist khi tụt quá xa: đây là mẫu chung cho mọi cache được đẩy cập nhật (giống CDC vào index search).
 - Queue theo key có gộp biến bão sự kiện thành ít việc; logic phải hội tụ về trạng thái mong muốn thay vì xử lý từng sự kiện.
 - Cache cục bộ không có index chỉ dời chi phí từ network sang CPU; bộ nhớ của cache phải được giới hạn chủ động.

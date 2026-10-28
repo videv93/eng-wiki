@@ -23,7 +23,7 @@ fulltext: true
 ## Diễn biến
 - Một ngày Chủ nhật, một cluster (phục vụ hai thị trường lớn nhất) CPU tăng vọt, query từ ms thành giây, user thấy trang kết quả rỗng hoặc filter báo 0 sản phẩm. Không có deploy, không đổi cấu hình, traffic đọc và ghi không tăng. Các cluster khác bình thường, tức **cô lập theo nhóm thị trường đã hoạt động**.
 - Playbook đầu tiên (cache lâu hơn, tắt request không thiết yếu, hạ ngưỡng ngắt query dài, scale coordinator và data node) **không đỡ chút nào**.
-- Thí nghiệm: **tách hai thị trường** ra hai cluster bằng node allocation. Cùng lúc cắt tải: giảm số replica (để ít shard phải dời), **dừng hẳn ingestion**, ở tầng ứng dụng dùng các tầng presentation làm control plane: tắt call không thiết yếu, giảm số query song song mỗi request, giảm tỉ lệ request đi qua các tích hợp ML và quảng cáo nặng, quay về xếp hạng đơn giản.
+- Thí nghiệm: **tách hai thị trường** ra hai cluster bằng node allocation. Cùng lúc cắt tải: giảm số replica (để ít shard phải dời), **dừng hẳn ingestion**, ở application layer dùng các tầng presentation làm control plane: tắt call không thiết yếu, giảm số query song song mỗi request, giảm tỉ lệ request đi qua các tích hợp ML và quảng cáo nặng, quay về xếp hạng đơn giản.
 - Tách xong thì chứng minh được lỗi nằm ở query của **một thị trường**. Cluster tự hồi vào buổi tối, nhưng team vẫn đào tiếp: trace trong Lightstep cho thấy **một ứng dụng nội bộ gửi gấp 50 lần bình thường**, khớp đúng thời gian incident.
 
 ## Nguyên nhân

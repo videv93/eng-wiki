@@ -28,13 +28,13 @@ fulltext: true
 - **Control plane hợp nhất:** tự onboard tenant khi phát hiện service mới; chỉ lộ ra vài giới hạn (ví dụ giới hạn series) và **suy ra các giới hạn khác** (tốc độ ingest, burst) từ đó, thay cho hàng loạt bước tay và tham số không ai biết chỉnh cái nào.
 - **Kiểm chứng bằng shadow cluster nhận traffic production** lộ ra: thành phần ghi/đọc mất ổn định khi series active tăng đột biến và thiếu guardrail query; compaction trễ với tenant lớn làm query lịch sử chậm và tốn tài nguyên; query lớn (hơn 5.000 series hoặc hơn 500 MB dữ liệu) chậm; cluster có vấn đề thì **mọi tenant "bay mù"**.
 - **Một cluster cho chắc trước:** benchmark thành phần ghi để định cỡ và đặt giới hạn mỗi replica (tốc độ ingest, request đang bay); giới hạn series mỗi tenant với lookback một tháng. Đọc: query sharding để san tải worker, giới hạn series/chunk mỗi query theo tenant, **tách đường đánh giá alert khỏi query ad hoc** (dashboard, CI), autoscale thành phần đọc; compaction của tenant lớn chia shard, mỗi worker tối đa 8 triệu series. Thành phần stateful chạy **zone-aware trên 3 zone**.
-- **Rồi nhiều cluster:** cluster chuyên cho workload đặc thù (compute, mesh) và nhiều cluster ứng dụng; rollout theo thứ tự quan trọng: test/nội bộ → cluster ứng dụng → cluster hạ tầng, để đạt hơn 99,9% availability. Công cụ ánh xạ tenant → cluster làm nguồn sự thật; rollout StatefulSet đa AZ bằng operator (thay quy trình tay mất nhiều ngày, bớt trôi cấu hình); **Promxy** (có thêm native histogram, tối ưu fan-out) cho query và alert xuyên cluster.
+- **Rồi nhiều cluster:** cluster chuyên cho workload đặc thù (compute, mesh) và nhiều cluster ứng dụng; rollout theo thứ tự quan trọng: test/nội bộ → cluster ứng dụng → cluster hạ tầng, để đạt hơn 99,9% availability. Công cụ ánh xạ tenant → cluster làm source of truth; rollout StatefulSet đa AZ bằng operator (thay quy trình tay mất nhiều ngày, bớt trôi cấu hình); **Promxy** (có thêm native histogram, tối ưu fan-out) cho query và alert xuyên cluster.
 
 ## Vì sao
 - Theo Airbnb: tin cậy thật cần nghĩ lại tenancy, failure domain và phụ thuộc từ đầu đến cuối; nguyên tắc là cô lập, tự động hoá, guardrail, và đường riêng cho tín hiệu quan trọng.
 
 ## Bài học cho SWE
-- **Query cross-cluster đắt gấp 5–10 lần** query trong một cluster; vài query đắt đủ làm hỏng đọc trên nhiều cluster, nên Airbnb phải gom lại tenant theo mẫu đọc nóng. Chia cluster để giảm blast radius thì phải trả giá ở đường đọc chéo.
+- **Query cross-cluster đắt gấp 5–10 lần** query trong một cluster; vài query đắt đủ làm hỏng đọc trên nhiều cluster, nên Airbnb phải gom lại tenant theo mẫu đọc nóng. Chia cluster để giảm blast radius thì phải trả giá ở read path chéo.
 - Đặt khoá tenant theo thứ ổn định (service) thay cho thứ hay đổi (team).
 - Lộ ít núm, suy ra phần còn lại; người vận hành không phải biết hàng chục tham số.
 - Cluster tự điều chỉnh được thì thêm/thay cluster rẻ: "cattle, not pets".

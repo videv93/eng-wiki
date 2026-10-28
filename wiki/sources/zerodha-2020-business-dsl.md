@@ -28,7 +28,7 @@ fulltext: true
 - **Quy trình:** dashboard có editor; server *validation* build và chạy test của luật, trả log build đầy đủ nếu lỗi; server *compiler* sync luật, biên dịch, đẩy plugin lên Veto production và gọi hot reload. Cả hai chạy trên một cluster K8s nội bộ.
 
 ## Vì sao
-- Theo Zerodha, DSL "thông minh" thành nút thắt về khả năng dùng khi luật nghiệp vụ phức tạp dần; một ngôn ngữ đơn giản như Go lại dễ học với người vận hành hơn một DSL tự chế, và developer mở rộng được thoải mái.
+- Theo Zerodha, DSL "thông minh" thành bottleneck về khả năng dùng khi luật nghiệp vụ phức tạp dần; một ngôn ngữ đơn giản như Go lại dễ học với người vận hành hơn một DSL tự chế, và developer mở rộng được thoải mái.
 - Test đi kèm từng luật thay cho việc developer duyệt từng thay đổi, nên đội nghiệp vụ tự phát hành luật mà vẫn có lưới an toàn.
 
 ## Bài học cho SWE

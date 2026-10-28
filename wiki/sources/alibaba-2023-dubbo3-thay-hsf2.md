@@ -34,7 +34,7 @@ fulltext: true
 - Dùng chung một framework mã nguồn mở thay cho nhiều hệ tự xây (HSF, hệ của Ele.me) giúp các công ty con nói chuyện được với nhau ([[migration-khong-downtime]]).
 
 ## Bài học cho SWE
-- Ở quy mô lớn, chi phí của service discovery (đẩy địa chỉ) có thể thành nút thắt lúc đỉnh; xem lại đơn vị đăng ký.
+- Ở quy mô lớn, chi phí của service discovery (đẩy địa chỉ) có thể thành bottleneck lúc đỉnh; xem lại đơn vị đăng ký.
 - Hội tụ framework nội bộ về một chuẩn chung là dự án nhiều năm, đi qua từng công ty con.
 
 ## Liên quan

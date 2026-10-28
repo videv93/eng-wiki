@@ -33,7 +33,7 @@ fulltext: true
 
 ## Bài học cho SWE
 - Đừng dùng `LIKE '%…%'` trên bảng lớn; cần inverted index.
-- Index tìm kiếm có chi phí nền (merge, tombstone) phải lập lịch ngoài đường ghi.
+- Index tìm kiếm có chi phí nền (merge, tombstone) phải lập lịch ngoài write path.
 - Hiểu cách index lưu xoá (tombstone) để dự đoán dung lượng khi dữ liệu thay đổi nhiều.
 
 ## Liên quan

@@ -23,7 +23,7 @@ fulltext: true
 
 ## Thay đổi chính
 - **DLQ Explorer**, mục tiêu là xem và cứu task chết dễ như mọi bề mặt production khác, **không thêm pipeline dữ liệu mới**.
-- **Tầng dữ liệu:** Athena với partition projection ngay trên bucket S3 có sẵn; mỗi cell một external table (`dead_tasks_{cellId}`) trong Glue database theo region, partition theo ngày và giờ để cắt bớt dữ liệu trước khi quét. Không dựng index phụ hay ETL. Mỗi region một Athena workgroup và bucket kết quả riêng. Phần khó nhất là IAM/KMS chạy nhất quán giữa môi trường và region, không thiếu quyền mà cũng không thừa.
+- **Data layer:** Athena với partition projection ngay trên bucket S3 có sẵn; mỗi cell một external table (`dead_tasks_{cellId}`) trong Glue database theo region, partition theo ngày và giờ để cắt bớt dữ liệu trước khi quét. Không dựng index phụ hay ETL. Mỗi region một Athena workgroup và bucket kết quả riêng. Phần khó nhất là IAM/KMS chạy nhất quán giữa môi trường và region, không thiếu quyền mà cũng không thừa.
 - **Tầng query:** bắt buộc chọn cell, môi trường, khoảng thời gian; lọc tuỳ chọn theo tên event (prefix), workspace ID, text tự do. Áp partition pruning trước mọi bộ lọc để query luôn có giới hạn. Có tổng hợp theo mẫu lỗi và số dòng chính xác, theo đúng cách debug: nhìn rộng, tìm mẫu, rồi thu hẹp.
 - **Tầng phục hồi:** chọn task rồi **Re-enqueue**, bắt buộc nhập lý do; handler dùng lại helper `retryDeadTasks()` có sẵn, stream task từ S3 và gửi theo batch vào **overflow SQS queue của cell**. Mọi lần re-enqueue được ghi lại (ai, cell nào, loại event, lý do) để biết task đã retry chưa và làm vết kiểm toán cho task có side effect.
 

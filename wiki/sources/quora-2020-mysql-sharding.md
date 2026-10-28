@@ -39,7 +39,7 @@ read_via: browser
 ## Bài học cho SWE
 - Vertical sharding mua được vài năm; horizontal sharding chỉ cần cho số ít bảng lớn.
 - Shadow read/write trước cutover và replay ngược sau cutover cho đường lùi; dark write làm lệch dữ liệu nên phải copy lại.
-- API truy vấn có cấu trúc (không phải SQL text) là điều kiện thuận lợi để thêm sharding vào tầng ứng dụng.
+- API truy vấn có cấu trúc (không phải SQL text) là điều kiện thuận lợi để thêm sharding vào application layer.
 
 ## Liên quan
 - [[sharding-va-tach-database]] · [[migration-khong-downtime]] · [[chi-phi-ha-tang]]

@@ -35,7 +35,7 @@ fulltext: true
 - Giai đoạn xác thực chậm một phần vì tra SSH key qua API nội bộ, mà các worker unicorn trên máy Git bị xếp hàng; việc tối ưu tiếp tục.
 
 ## Bài học (theo GitLab)
-- Hệ phức tạp có nhiều đòn bẩy cho cùng một nút thắt, mỗi cái có đánh đổi riêng; ước lượng sai một đại lượng (`T`) làm cả phép tính sai.
+- Hệ phức tạp có nhiều đòn bẩy cho cùng một bottleneck, mỗi cái có đánh đổi riêng; ước lượng sai một đại lượng (`T`) làm cả phép tính sai.
 - Cần **cảnh báo trên chính dấu hiệu lỗi** trong log HAProxy, vì đáng ra nó không bao giờ xảy ra.
 - Lời khuyên cho người dùng dịch vụ tập trung: **thêm sleep ngẫu nhiên** (khoảng 30 giây) hoặc chọn phút ngẫu nhiên trong giờ cho job định kỳ.
 

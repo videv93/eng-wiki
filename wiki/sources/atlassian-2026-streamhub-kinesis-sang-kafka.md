@@ -26,7 +26,7 @@ fulltext: true
 
 ## Thay đổi chính
 - **Chuyển sang Kafka qua AWS MSK** (managed) để một team platform nhỏ tập trung vào kiến trúc, client library, độ tin cậy.
-- **Tiered Storage:** tầng local (EBS) chỉ giữ **5 phút** dữ liệu nóng; segment đã đóng đẩy bất đồng bộ lên S3, giữ 7 ngày. Consumer đã trễ quá 5 phút thì chịu thêm vài trăm ms là chấp nhận được. Giảm mạnh chi phí và backfill không còn tranh IOPS với consumer realtime.
+- **Tiered Storage:** tầng local (EBS) chỉ giữ **5 phút** hot data; segment đã đóng đẩy bất đồng bộ lên S3, giữ 7 ngày. Consumer đã trễ quá 5 phút thì chịu thêm vài trăm ms là chấp nhận được. Giảm mạnh chi phí và backfill không còn tranh IOPS với consumer realtime.
 
 ## Những gì vỡ ở quy mô này
 1. **Giới hạn network của broker** quan trọng hơn CPU: replication, fan-out, relay xuyên region, retry, copy lên S3 đều cộng vào. Broker nhỏ nhận dữ liệu nhanh hơn tốc độ nó replicate và offload được, nên đĩa local đầy dần.
@@ -40,7 +40,7 @@ fulltext: true
 - Capacity planning theo **broker nóng nhất**, không theo trung bình cluster; giữ CPU dưới ngưỡng thận trọng; coi headroom là tính năng độ tin cậy, không phải lãng phí.
 - Scale theo bội số AZ; cân lại partition và leader liên tục.
 - Đổi retention như một thao tác production rủi ro: segment lớn hơn, ít hơn; giãn thay đổi; đủ buffer đĩa.
-- **Rate limit và quarantine ở API ingest:** giới hạn động theo tenant, topic, producer, loại traffic; traffic lỗi lặp lại thì đưa sang đường giữ an toàn thay vì retry mãi trên đường nóng.
+- **Rate limit và quarantine ở API ingest:** giới hạn động theo tenant, topic, producer, loại traffic; traffic lỗi lặp lại thì đưa sang đường giữ an toàn thay vì retry mãi trên hot path.
 - **Client quota của Kafka** (`producer_byte_rate`, `consumer_byte_rate`) để một pipeline cấu hình sai không chiếm hết bandwidth broker. Theo Atlassian, quota là **kiểm soát blast radius**, không chỉ là kiểm soát chi phí.
 - **Shard nhiều cluster + runbook failover cluster:** chuyển shard (khoảng 15 phút), song song dựng cluster sạch từ IaC (khoảng 2 giờ), quá ngưỡng thì chuyển hẳn producer và consumer sang. Lối thoát **không phụ thuộc control plane đang hỏng**.
 - **Companion region:** cặp region được duyệt trước trong cùng ranh giới data residency để failover mà không vi phạm cam kết.

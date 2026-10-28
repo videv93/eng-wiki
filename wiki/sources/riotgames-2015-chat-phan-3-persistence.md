@@ -26,12 +26,12 @@ fulltext: true
   - **schema migration** ngày càng đắt, thường cần hàng giờ downtime chat theo lịch.
 
 ## Lựa chọn
-Đã xét: shard MySQL ở tầng ứng dụng, MySQL Cluster, Cassandra, Riak. Theo Riot: hai phương án MySQL khó hồi phục nhanh khi synchronous replication gặp lỗi; Cassandra khả thi nhưng áp ràng buộc schema họ muốn tránh; chọn **Riak** (KV, AP theo CAP, scale ngang tuyến tính).
+Đã xét: shard MySQL ở application layer, MySQL Cluster, Cassandra, Riak. Theo Riot: hai phương án MySQL khó hồi phục nhanh khi synchronous replication gặp lỗi; Cassandra khả thi nhưng áp ràng buộc schema họ muốn tránh; chọn **Riak** (KV, AP theo CAP, scale ngang tuyến tính).
 
 ## Thay đổi chính
 - **Đặt Riak trên chính máy chat** để rollout nhanh toàn cầu, không phải mua và dựng server mới (cấu hình bằng Chef). Chat server ưu tiên nối Riak cục bộ, tự nối lại node khác nếu mất kết nối, cân kết nối khi topology đổi.
 - Backend LevelDB, cho phép nhiều version của một object (`allow_mult = true`, `last_write_wins = false`); replication factor 3–5 tuỳ độ quan trọng (danh sách bạn cao hơn tin offline).
-- **CRDT ở tầng ứng dụng thay cho khoá/2PC:** roster lưu kèm **mutation log**; khi có sibling (hai server cùng sửa danh sách bạn của một người), lần đọc sau gộp log một cách xác định. Ví dụ hai lời mời kết bạn đồng thời đều còn.
+- **CRDT ở application layer thay cho khoá/2PC:** roster lưu kèm **mutation log**; khi có sibling (hai server cùng sửa danh sách bạn của một người), lần đọc sau gộp log một cách xác định. Ví dụ hai lời mời kết bạn đồng thời đều còn.
 - Object mã hoá CRDT → JSON → nén: p95 kích thước từ khoảng 100 kB xuống khoảng **10 kB** (object trên 1 MB và "sibling explosion" từng gây downtime).
 - Cluster Riak backup sync bằng Multi Data Center Replication, snapshot định kỳ; snapshot production còn dùng cho load test sát thực tế.
 

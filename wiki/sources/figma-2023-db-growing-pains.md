@@ -57,7 +57,7 @@ Theo Figma: giảm rủi ro bất ổn mà không hy sinh độ tin cậy ("khô
 
 ## Bài học cho SWE
 - **Đo theo bảng** (AAS) để biết tách gì có tác động nhất.
-- **Chèn một lớp proxy rồi tách nó trước dữ liệu**, nhờ vậy lỗi routing lộ ra khi vẫn còn an toàn.
+- **Chèn một proxy layer rồi tách nó trước dữ liệu**, nhờ vậy lỗi routing lộ ra khi vẫn còn an toàn.
 - **Thiết kế rollback từ đầu** (replication ngược).
 - Hiểu nguyên nhân chậm (index cập nhật từng hàng) thay vì chấp nhận nó.
 - Giới hạn tự nhận: số DB tăng làm routing ở client phức tạp, nên họ thêm query routing service. Bảng tỷ hàng vẫn sẽ chạm trần, dẫn tới shard ngang: [[figma-2024-horizontal-sharding]].

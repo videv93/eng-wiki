@@ -46,7 +46,7 @@ fulltext: true
 
 ## Bài học cho SWE
 - **Failover tự động là một hệ thống cũng phải được kiểm thử bằng lỗi thật.** Cùng bài học với Netflix 2011: diễn tập chỉ chứng minh thứ nó mô phỏng ([[netflix-2011-bai-hoc-aws-outage]]).
-- **Lớp gián tiếp (PgBouncer + VIP) cho phép tạm dừng traffic** trong lúc đổi primary, giống Figma ([[figma-2023-db-growing-pains]]).
+- **Indirection layer (PgBouncer + VIP) cho phép tạm dừng traffic** trong lúc đổi primary, giống Figma ([[figma-2023-db-growing-pains]]).
 - Build vs buy cho DB phụ thuộc vào hạ tầng còn lại (latency từ bare-metal). Xem [[chi-phi-ha-tang]].
 
 ## Liên quan

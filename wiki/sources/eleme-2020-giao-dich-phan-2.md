@@ -36,7 +36,7 @@ fulltext: true
 - **Message broadcast cho đơn hàng (từ 7/2015):** chọn RabbitMQ (cluster 3 broker riêng) vì đội vận hành có kinh nghiệm, dù tác giả thấy RocketMQ hợp hơn cho message có thứ tự.
   - Lúc release có incident do HAProxy ngắt kết nối mà client không xử lý timeout. Họ bật/tắt bằng **công tắc** và tăng dần 5% → 10% → 30%.
   - **Quy tắc:** phát **sự kiện** chứ không phát **trạng thái**; message chỉ để báo, không để sync dữ liệu (cần thêm thì gọi API tra ngược); consumer phải idempotent; mỗi queue tối đa 10.000 message tồn.
-- **Bản thiết kế viết lại bằng Java bị architecture review bác (9/2015).** Câu hỏi của đại diện vận hành: hệ thống có nằm trên đường găng không, và lỗi thì có hạ cấp được không? Nằm trên đường găng mà không hạ cấp được nghĩa là hỏng nó thì hỏng cả công ty. Tác giả về sau đánh giá cao việc bị bác. (Chuyển hẳn sang Java chỉ xong năm 2019.)
+- **Bản thiết kế viết lại bằng Java bị architecture review bác (9/2015).** Câu hỏi của đại diện vận hành: hệ thống có nằm trên critical path không, và lỗi thì có hạ cấp được không? Nằm trên critical path mà không hạ cấp được nghĩa là hỏng nó thì hỏng cả công ty. Tác giả về sau đánh giá cao việc bị bác. (Chuyển hẳn sang Java chỉ xong năm 2019.)
 
 ## Bài học cho SWE
 - Shard kéo theo việc **sửa mọi SQL không có khoá shard**; đó mới là phần tốn công của team nghiệp vụ ([[sharding-va-tach-database]]).

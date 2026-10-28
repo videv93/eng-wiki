@@ -18,7 +18,7 @@ fulltext: true
 
 ## Bối cảnh
 - **Stream** của SoundCloud: các event (thời điểm, ai làm, làm gì) từ những người mình follow, xếp mới nhất trước.
-- Cách đang chạy là **fan-out on write** trên Cassandra: mỗi user một row làm "inbox"; ai đó repost thì chèn event vào inbox của mọi follower. Đọc nhanh, nhưng theo SoundCloud: càng nhiều follower thì ghi càng lâu, lưu trữ tăng theo bậc hai với số user và mật độ follow, đổi social graph thì gần như không cập nhật nổi ở tầng dữ liệu. Những ràng buộc đó bắt đầu cản việc thử tính năng mới cho stream.
+- Cách đang chạy là **fan-out on write** trên Cassandra: mỗi user một row làm "inbox"; ai đó repost thì chèn event vào inbox của mọi follower. Đọc nhanh, nhưng theo SoundCloud: càng nhiều follower thì ghi càng lâu, lưu trữ tăng theo bậc hai với số user và mật độ follow, đổi social graph thì gần như không cập nhật nổi ở data layer. Những ràng buộc đó bắt đầu cản việc thử tính năng mới cho stream.
 
 ## Thay đổi chính
 - Đổi mô hình sang **fan-in on read**: mỗi hành động chỉ là **một lần append vào outbox** của người làm; khi xem stream thì đọc các event mới nhất từ outbox của mọi người mình follow rồi merge. Ghi nhanh, lưu ít, stream luôn phản ánh graph hiện tại.

@@ -36,7 +36,7 @@ fulltext: true
 Cùng các bảng đó giờ nằm trên nhiều cluster, tổng 1,2 triệu query/giây (traffic vẫn tăng), nhưng **tải trung bình mỗi host giảm một nửa**; số incident liên quan DB giảm rõ.
 
 ## Vì sao
-Theo GitHub: tăng trưởng và availability. Một cluster dùng chung là điểm hỏng chung của mọi tính năng lõi.
+Theo GitHub: tăng trưởng và availability. Một cluster dùng chung là shared point of failure của mọi tính năng lõi.
 
 ## Bài học cho SWE
 - **Tách logic trước, tách vật lý sau.** Linter biến các phụ thuộc ẩn thành backlog nhìn thấy được.

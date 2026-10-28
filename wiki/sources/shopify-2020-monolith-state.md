@@ -23,7 +23,7 @@ fulltext: true
   - Họ chuyển sang tìm chỗ developer *muốn* sửa nhưng thấy quá khó, rồi tăng khả năng cho họ.
 - **Phong trào từ dưới lên:** Architecture Guild (~400 thành viên, 54 buổi gặp), embed và pair với các team, Developer Handbook. Theo tác giả, nếu làm lại sẽ lập guild ngay từ đầu.
 - **Kiến trúc toàn diện, theo cặp thuộc tính:**
-  - *Đóng gói + dependency graph đơn giản:* đồ thị lúc đầu dày tới mức mỗi component phụ thuộc hơn một nửa số component khác, đầy vòng. Public interface mà không gỡ phụ thuộc chỉ là một lớp gián tiếp thêm vào. Cách sửa: inversion of control (pub/sub qua `ActiveSupport::Notifications`), làm `Shop` gần như rỗng, chia layer (Platform → Supporting → Frontend).
+  - *Đóng gói + dependency graph đơn giản:* đồ thị lúc đầu dày tới mức mỗi component phụ thuộc hơn một nửa số component khác, đầy vòng. Public interface mà không gỡ phụ thuộc chỉ là một indirection layer thêm vào. Cách sửa: inversion of control (pub/sub qua `ActiveSupport::Notifications`), làm `Shop` gần như rỗng, chia layer (Platform → Supporting → Frontend).
   - *Loose coupling + high cohesion:* đo bằng **change locality**, tức code thay đổi cùng nhau thì nằm cùng nhau; theo dõi số component mỗi PR chạm vào. Ưu tiên cohesion theo chức năng hơn cohesion theo bảng dữ liệu (thói quen Rails).
   - SOLID ở mức class là nền cho thiết kế tốt ở mức component.
 - **Công cụ:**

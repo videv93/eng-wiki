@@ -32,7 +32,7 @@ fulltext: true
 
 ## Bài học cho SWE
 - Trước khi dựng tracing, một dòng log tổng hợp cho mỗi request mỗi service đã trả lời được phần lớn câu hỏi khi điều tra ([[tracing-phan-tan]]).
-- Đường ghi telemetry không được làm hỏng request, nhưng lỗi của nó phải được báo ngay.
+- Write path telemetry không được làm hỏng request, nhưng lỗi của nó phải được báo ngay.
 - Khi dữ liệu vận hành bắt đầu được dùng cho analytics và sản phẩm, chốt schema bằng hợp đồng (protobuf) và gửi bất đồng bộ.
 
 ## Liên quan

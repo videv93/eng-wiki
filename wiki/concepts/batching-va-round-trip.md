@@ -6,12 +6,12 @@ sources: [booking-2015-slave-group-commit, yahoo-2015-streaming-benchmark, deno-
 # Batching và khấu hao round-trip
 
 ## Bài toán
-Nhiều nút thắt không nằm ở việc mỗi thao tác tốn bao nhiêu công, mà ở **chi phí cố định trả cho mỗi thao tác**: một network round-trip, một lần fsync, một PUT lên object storage, một syscall, một transaction. Khi chi phí cố định lớn hơn phần việc thật, thêm máy hay thêm luồng không giúp mấy; cách hiệu quả là **gom nhiều việc vào một lần trả**.
+Nhiều bottleneck không nằm ở việc mỗi thao tác tốn bao nhiêu công, mà ở **chi phí cố định trả cho mỗi thao tác**: một network round-trip, một lần fsync, một PUT lên object storage, một syscall, một transaction. Khi chi phí cố định lớn hơn phần việc thật, thêm máy hay thêm luồng không giúp mấy; cách hiệu quả là **gom nhiều việc vào một lần trả**.
 
 Ba dạng hay gặp trong wiki:
-- **Round-trip trong lúc giữ tài nguyên:** giao dịch tương tác giữ row lock qua nhiều lượt network, nên trần của một dòng nóng là `1 / thời gian giữ khoá` ([[tigerbeetle-2024-transaction-processing]]).
+- **Round-trip trong lúc giữ tài nguyên:** giao dịch tương tác giữ row lock qua nhiều lượt network, nên trần của một hot row là `1 / thời gian giữ khoá` ([[tigerbeetle-2024-transaction-processing]]).
 - **Vòng lặp từng phần tử:** ghi từng dòng, dời từng key, mỗi cái một round-trip ([[cloudflare-2026-scaling-security-scans]], [[redis-2026-atomic-slot-migration]]).
-- **Lớp bền đắt mỗi lần gọi:** fsync qua network disk, PUT object storage, I/O nhỏ trên NVMe ([[booking-2015-slave-group-commit]], [[warpstream-2026-delayed-sequencing]], [[scylladb-2026-storage-io-pitfalls]]).
+- **Durable layer đắt mỗi lần gọi:** fsync qua network disk, PUT object storage, I/O nhỏ trên NVMe ([[booking-2015-slave-group-commit]], [[warpstream-2026-delayed-sequencing]], [[scylladb-2026-storage-io-pitfalls]]).
 
 Cái giá của gom batch luôn là **latency** (chờ cho đủ lô), **lượng việc phải làm lại khi lỗi** giữa lô, và độ phức tạp khi lô gặp phụ thuộc. Trang này nói về đánh đổi đó. Backpressure như cơ chế điều tiết nằm ở [[load-shedding-va-backpressure]]; micro-batch như kiến trúc pipeline nằm ở [[pipeline-du-lieu-va-analytics]].
 
@@ -55,9 +55,9 @@ Cái giá của gom batch luôn là **latency** (chờ cho đủ lô), **lượn
 ## Các lựa chọn và đánh đổi
 | Câu hỏi | Lựa chọn | Ví dụ | Đánh đổi |
 |---|---|---|---|
-| Gom ở đâu | Phía client/ứng dụng (lô request) | Cloudflare 2026 (`UNNEST`/`COPY`), TigerBeetle 2024 (8000 giao dịch/request) | Gỡ nút thắt mà không đổi hạ tầng; ứng dụng phải biết lô và xử lý lỗi một phần |
+| Gom ở đâu | Phía client/ứng dụng (lô request) | Cloudflare 2026 (`UNNEST`/`COPY`), TigerBeetle 2024 (8000 giao dịch/request) | Gỡ bottleneck mà không đổi hạ tầng; ứng dụng phải biết lô và xử lý lỗi một phần |
 | | Trong engine (group commit) | Booking 2015, Deno KV 2023 | Trong suốt với ứng dụng; cần cơ chế chờ có giới hạn và thả sớm khi gặp phụ thuộc |
-| | Ở tầng lưu trữ bền | WarpStream 2025–2026, Alibaba 2026 | Rẻ hơn mỗi byte, ít file nhỏ; latency trăm ms, cần lớp metadata riêng |
+| | Ở durable layer | WarpStream 2025–2026, Alibaba 2026 | Rẻ hơn mỗi byte, ít file nhỏ; latency trăm ms, cần metadata layer riêng |
 | Lô lớn bao nhiêu | Theo thời gian chờ tối đa | WarpStream 250 ms, Booking 40 ms | Latency có trần; lô nhỏ khi tải thấp |
 | | Theo kích thước đích | WarpStream 4 MB, Alibaba 32/64 MB, ScyllaDB 128K | Hiệu quả ổn định; tải thấp thì chờ lâu, nên thường kết hợp với thời gian |
 | | Chọn cơ chế theo kích thước | Cloudflare (`UNNEST` dưới ngưỡng, `COPY` trên ngưỡng) | Tốt cả hai đầu; thêm một nhánh code phải kiểm thử |
@@ -66,16 +66,16 @@ Cái giá của gom batch luôn là **latency** (chờ cho đủ lô), **lượn
 | | Micro-batch | Spark Streaming (Yahoo 2015) | Throughput cao; latency bậc thang, khó chọn độ dài batch |
 
 ## Quy tắc rút ra
-1. **Tìm chi phí cố định trước khi thêm máy:** đếm số round-trip, fsync, PUT, transaction trên mỗi đơn vị việc. Vòng lặp ghi từng dòng (Cloudflare 2026) hay dời từng key (Redis 2026) thường là nút thắt lớn nhất.
-2. **Lock giữ qua network là trần cứng:** với dòng nóng, throughput tối đa là nghịch đảo thời gian giữ lock; đưa quyết định vào gần dữ liệu và gom nhiều giao dịch vào một request (TigerBeetle 2024, Deno 2023). Liên hệ [[hot-partition-va-thundering-herd]].
+1. **Tìm chi phí cố định trước khi thêm máy:** đếm số round-trip, fsync, PUT, transaction trên mỗi đơn vị việc. Vòng lặp ghi từng dòng (Cloudflare 2026) hay dời từng key (Redis 2026) thường là bottleneck lớn nhất.
+2. **Lock giữ qua network là trần cứng:** với hot row, throughput tối đa là nghịch đảo thời gian giữ lock; đưa quyết định vào gần dữ liệu và gom nhiều giao dịch vào một request (TigerBeetle 2024, Deno 2023). Liên hệ [[hot-partition-va-thundering-herd]].
 3. **Mọi lô cần một trần thời gian:** gom theo kích thước mà không có thời gian chờ tối đa thì latency vô hạn khi tải thấp (WarpStream, Booking).
 4. **Cơ chế chờ phải thả sớm khi chờ vô ích:** gặp phụ thuộc mà vẫn chờ thì pipeline đứng (MariaDB 10.0.16, Booking 2015).
 5. **Kích thước lô bị chặn bởi latency chấp nhận được của workload:** log chịu 0,45 giây (Robinhood 2025), Kafka cho giao dịch thì không (WarpStream 2026). Chọn theo workload, không theo mặc định.
 6. **Gom batch dời chi phí sang chỗ khác:** lỗi giữa lô thì làm lại nhiều hơn (Cloudflare 2026); file nhỏ nếu không gom thì dồn sang compaction (Alibaba 2026); metadata commit thành phần lớn latency khi lô nhỏ (WarpStream 2026).
 7. **Lô lớn cần đủ việc đang bay:** request lớn mà gửi một cái một lúc vẫn không bão hoà thiết bị; tính độ sâu queue theo Little's Law và chỉnh lại khi đổi phần cứng (ScyllaDB 2026).
 8. **Đặt ghi nhỏ vào tầng rẻ cho ghi nhỏ, rồi đổ ra tầng rẻ cho file lớn:** database catalog trước, Parquet trên object storage sau (DuckLake 2026); gom ở phía server giữ được giao dịch, gom ở phía client thì không. [[duckdb-2026-ducklake-data-inlining]]
-9. **Gom số đo ở đường nóng theo khoá ổn định (tenant) trước khi gửi**, để số event tỉ lệ với số khách chứ không với lưu lượng; chọn rõ hướng sai số cho phần đang gom trong bộ nhớ (WarpStream 2024: tính thiếu). [[warpstream-2024-billing-theo-usage]]
-10. **Dùng lại kết nối là batching ở tầng network:** keep-alive trả DNS, NAT, handshake một lần cho nhiều request; trên Kubernetes nó còn giảm áp lực lên conntrack và cổng SNAT (ASOS 2021: latency giảm một nửa). [[asos-2021-aks-hieu-nang-phan-2]]
+9. **Gom số đo ở hot path theo khoá ổn định (tenant) trước khi gửi**, để số event tỉ lệ với số khách chứ không với lưu lượng; chọn rõ hướng sai số cho phần đang gom trong bộ nhớ (WarpStream 2024: tính thiếu). [[warpstream-2024-billing-theo-usage]]
+10. **Dùng lại kết nối là batching ở network layer:** keep-alive trả DNS, NAT, handshake một lần cho nhiều request; trên Kubernetes nó còn giảm áp lực lên conntrack và cổng SNAT (ASOS 2021: latency giảm một nửa). [[asos-2021-aks-hieu-nang-phan-2]]
 
 ## Câu hỏi mở
 - Chưa có nguồn đo **tail latency** của group commit hay batch theo thời gian ở production dưới tải dao động (khi tải thấp, lô chờ hết trần thời gian).

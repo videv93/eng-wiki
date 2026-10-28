@@ -37,7 +37,7 @@ fulltext: true
 ## Bài học cho SWE
 - Redundancy N nhà cung cấp chỉ đúng khi mọi site cùng thiết kế; site cũ là nơi giả định sai còn sót lại ([[do-tin-cay-va-multi-region]]).
 - Trước một thao tác giảm thiểu trong incident, kiểm tra "sau thao tác này còn lại gì" ([[su-co-va-postmortem]]).
-- **Fallback âm thầm sang đường chậm** tệ hơn lỗi rõ ràng: nó biến incident 20 phút thành 2 giờ suy giảm khó thấy.
+- **Fallback âm thầm sang slow path** tệ hơn lỗi rõ ràng: nó biến incident 20 phút thành 2 giờ suy giảm khó thấy.
 - Trạng thái học được (route của kết nối, địa chỉ peer) cần được kiểm lại định kỳ, không chỉ khi topology đổi.
 
 ## Liên quan

@@ -32,7 +32,7 @@ fulltext: true
 
 ## Bài học cho SWE
 - HA tự động đem theo một phụ thuộc mới (kho đồng thuận); đưa nó ra khỏi đường đi nóng và đặt gần dữ liệu ([[do-tin-cay-va-multi-region]]).
-- Nguồn sự thật về vai trò nên là chính node, không phải bản sao trạng thái ở nơi khác.
+- Source of truth về vai trò nên là chính node, không phải bản sao trạng thái ở nơi khác.
 - Theo Fly.io: làm "Postgres" thực chất là làm nền tảng; mỗi tính năng (volume, snapshot, health check) phục vụ được mọi app ([[nen-tang-noi-bo-cho-service]]).
 
 ## Liên quan

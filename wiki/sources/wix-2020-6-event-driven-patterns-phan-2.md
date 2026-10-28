@@ -36,7 +36,7 @@ Ba mẫu tiếp theo của team data-streams (Kafka cho hơn 1.400 microservice)
    - khi bộ đếm bằng tổng thì callback báo user qua websocket. Theo tác giả, Kafka Streams (`groupBy`, `count`, `filter`) hợp tự nhiên với bài toán này, nhưng Wix dùng hạ tầng producer/consumer sẵn có vì ít xâm lấn hơn.
 
 ## Vì sao (theo Wix)
-Event-driven bớt code mẫu (poll, lock), bền hơn (ít lỗi dây chuyền), giảm coupling (producer không cần biết ai đọc), scale bằng thêm partition và instance.
+Event-driven bớt code mẫu (poll, lock), bền hơn (ít cascading failure), giảm coupling (producer không cần biết ai đọc), scale bằng thêm partition và instance.
 
 ## Bài học cho SWE
 - **Partition theo key thay cho lock**: mọi việc của một thực thể xử lý tuần tự trên một partition ([[event-driven-va-message-queue]]).

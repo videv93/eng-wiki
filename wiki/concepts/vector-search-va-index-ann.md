@@ -8,7 +8,7 @@ sources: [cockroach-2025-cspann-vector-index, memgraph-2026-single-store-vector-
 ## Bài toán
 Search ngữ nghĩa, gợi ý và RAG quy về tìm các vector (embedding vài trăm tới vài nghìn chiều) gần một vector query. Vector không có thứ tự tự nhiên, nên B-tree hay inverted index không dùng được; ở quy mô lớn phải dùng index **xấp xỉ** (ANN: HNSW, IVF, cây K-means) và chấp nhận recall dưới 100%. Khi đưa vào production, các nguồn trong wiki gặp ba bài toán lặp lại:
 - **Đặt index ở đâu:** một vector DB riêng phải sync với DB chính; nhúng vào DB chính thì index giành RAM và phải khớp cơ chế bền vững, chia nhỏ, cô lập sẵn có.
-- **Bộ nhớ:** vector 1.536 chiều f32 khoảng 6 KB; hàng triệu vector làm RAM thành nút thắt, nên lượng tử hoá (f16, 1 bit) cộng rerank là chuẩn.
+- **Bộ nhớ:** vector 1.536 chiều f32 khoảng 6 KB; hàng triệu vector làm RAM thành bottleneck, nên lượng tử hoá (f16, 1 bit) cộng rerank là chuẩn.
 - **Query có filter** (tenant, ngôn ngữ, quyền): filter cắt đồ thị thành đảo rời hoặc bắt dựng bitset trên mọi tài liệu; chọn lọc trước hay sau tìm vector là một quyết định của planner.
 
 Trang này giữ phần hạ tầng của index vector. Search văn bản (inverted index, cluster Elasticsearch) ở [[ha-tang-tim-kiem]]; chất lượng embedding và ranking bằng ML nằm ngoài phạm vi.
@@ -41,7 +41,7 @@ Trang này giữ phần hạ tầng của index vector. Search văn bản (inver
 1. **Query vector có filter là một bài toán planner:** ước tính độ chọn lọc từ thống kê rẻ, chọn đường (lọc trước, lọc sau, quét payload index), và có đường lùi đúng đắn khi ước tính sai. [[elastic-2026-knn-filter-post-filtering]] [[qdrant-2026-filtered-vector-search-acorn]] Xem [[query-planner-va-hieu-nang-truy-van]].
 2. **Đo recall theo từng hình dạng filter,** không bằng một con số tổng: lỗ hổng nằm ở giá trị phổ biến và tổ hợp AND. [[qdrant-2026-filtered-vector-search-acorn]]
 3. **Nhúng index vào DB thì thiết kế cho nó khớp đơn vị chia nhỏ và cơ chế bền vững sẵn có,** và trả giá bằng tài nguyên chung; tối ưu bộ nhớ là điều kiện chứ không phải tối ưu sau. [[cockroach-2025-cspann-vector-index]] [[memgraph-2026-single-store-vector-index]]
-4. **Khi phép so khoảng cách đã nhanh, nút thắt dời sang phần còn lại** (dựng filter, đọc vector để rerank). [[elastic-2026-knn-filter-post-filtering]] Xem mẫu 28 "đo từng phần trước khi tối ưu" trong overview.
+4. **Khi phép so khoảng cách đã nhanh, bottleneck dời sang phần còn lại** (dựng filter, đọc vector để rerank). [[elastic-2026-knn-filter-post-filtering]] Xem mẫu 28 "đo từng phần trước khi tối ưu" trong overview.
 5. **Filter chặt làm tìm xấp xỉ thoái hoá thành vét cạn:** đặt trần số bước và có đường lùi rẻ hơn (brute-force trên tập ứng viên nhỏ); đây là cùng ý "đường lùi đúng đắn" của quy tắc 1 nhưng từ phía người dùng production. [[ebay-2023-similarity-engine]]
 6. **Dựng index ngoài, phát hành bằng hot swap, vá bằng luồng cập nhật gần thời gian thực;** control plane phân bổ shard đứng ngoài đường phục vụ để sập vẫn chạy được với phân bổ cũ. [[ebay-2023-similarity-engine]]
 7. **Trước khi thêm kho vector, xét hai đường rẻ hơn:** làm thưa vector (giữ top-k thành phần) để dùng lại inverted index đang có, hoặc tái dùng hệ sẵn có nếu đúng bài toán (trùng ≠ giống); ở quy mô trăm triệu vector đổi liên tục, kho vector có lọc metadata thắng index in-memory về vận hành. [[dropbox-2021-image-search]] [[canva-2025-reverse-image-search]]

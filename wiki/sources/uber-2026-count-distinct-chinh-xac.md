@@ -19,7 +19,7 @@ fulltext: true
 ## Bối cảnh
 - Một lớp metric (user hoạt động theo tháng, giữ chân theo quý) phải tính **chính xác** và là **non-rollup**: không ghép được từ số theo ngày (một user hoạt động thứ Hai và thứ Tư chỉ tính một lần trong tuần). Theo quý, phải giữ cùng lúc hơn **3,6 tỉ UUID**. HyperLogLog sai 1–5%, không chấp nhận được với metric dùng cho báo cáo tài chính.
 - **Hai cách cũ đều hỏng một cách tất định:**
-  - **Bitmap-32** (RoaringBitmap trên số 32-bit) cần **từ điển toàn cục** ánh xạ UUID → số thứ tự: một điểm hỏng chung (hỏng hay trễ nhân bản là sai mọi job đang chạy), và các job song song sinh số trùng nhau nên backfill phải chạy tuần tự; backfill hai năm mất hơn 20 ngày.
+  - **Bitmap-32** (RoaringBitmap trên số 32-bit) cần **từ điển toàn cục** ánh xạ UUID → số thứ tự: một shared point of failure (hỏng hay trễ nhân bản là sai mọi job đang chạy), và các job song song sinh số trùng nhau nên backfill phải chạy tuần tự; backfill hai năm mất hơn 20 ngày.
   - **Bitmap-64** (Roaring64Bitmap, hash UUID thẳng ra 64-bit, không cần từ điển) nhưng hợp đồng UDAF của Hive/Spark bắt trạng thái gộp trả về là **một `byte[]`**, bị JVM chặn ở khoảng **2 GB** (`Integer.MAX_VALUE`). Mốc đó vỡ ở khoảng **179 triệu** ID; với 3,6 tỉ, job `OutOfMemoryError` ở mọi lần chạy, không cấu hình nào cứu được.
 
 ## Thay đổi chính

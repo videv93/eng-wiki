@@ -29,7 +29,7 @@ fulltext: true
 
 ## Vì sao
 - Benchmark (app 33 route, so với Next.js 16.1.6, chỉ đo build và bundle): build nhanh 1,6 lần với Vite 7/Rollup, 4,4 lần với Vite 8/Rolldown; bundle client gzip nhỏ hơn khoảng 57%. Một site chính phủ (CIO.gov) đã chạy ở production.
-- Theo Cloudflare, việc này khả thi vì bốn điều cùng đúng: API mục tiêu được tài liệu hoá kỹ, có test suite lớn để kiểm chứng máy móc, nền tảng build tốt (Vite), và model đủ sức giữ cả kiến trúc trong ngữ cảnh. Họ cho rằng nhiều lớp trừu tượng tồn tại chỉ để giúp con người quản lý độ phức tạp, và một số sẽ không còn cần thiết; đây là nhận định của Cloudflare.
+- Theo Cloudflare, việc này khả thi vì bốn điều cùng đúng: API mục tiêu được tài liệu hoá kỹ, có test suite lớn để kiểm chứng máy móc, nền tảng build tốt (Vite), và model đủ sức giữ cả kiến trúc trong ngữ cảnh. Họ cho rằng nhiều abstraction layer tồn tại chỉ để giúp con người quản lý độ phức tạp, và một số sẽ không còn cần thiết; đây là nhận định của Cloudflare.
 
 ## Bài học cho SWE
 - Viết lại một hệ có bề mặt API lớn khả thi hơn khi có test suite của bản gốc làm đặc tả; test là thứ biến "AI viết code" thành "AI viết code đã kiểm chứng".

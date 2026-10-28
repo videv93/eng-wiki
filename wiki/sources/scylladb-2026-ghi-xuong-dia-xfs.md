@@ -46,7 +46,7 @@ fulltext: true
 ## Bài học cho SWE
 - Benchmark phải giống workload thật ở chỗ quan trọng: song song từ mọi shard cùng lúc, ghi vào file mới chứ không ghi đè, chạy đủ lâu.
 - Ghi lại các giả thuyết sai cùng lý do bác bỏ; nhiều cái "rất hợp lý" vẫn sai khi đo.
-- Script cài đặt là một phần của hiệu năng: tham số filesystem chọn từ thời phần cứng cũ có thể thành nút thắt trên phần cứng mới ([[chi-phi-ha-tang]]).
+- Script cài đặt là một phần của hiệu năng: tham số filesystem chọn từ thời phần cứng cũ có thể thành bottleneck trên phần cứng mới ([[chi-phi-ha-tang]]).
 - Nhà cung cấp phần cứng/cloud có thể không sửa lỗi (firmware) vì tương thích ngược; hãy chuẩn bị đường lách ở phía mình.
 
 ## Liên quan

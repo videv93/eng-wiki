@@ -19,7 +19,7 @@ fulltext: true
 > Bài nhà cung cấp; dự án sinh viên (Đại học Warsaw) hợp tác với ScyllaDB. Benchmark do chính họ chạy trên cluster nhỏ (3 node i3.xlarge); mọi con số là theo ScyllaDB.
 
 ## Bối cảnh
-- **Alternator** là API tương thích DynamoDB của ScyllaDB. Dev Rust trước đó dùng SDK DynamoDB chuẩn của AWS. SDK đó thiết kế cho **dịch vụ managed sau một endpoint duy nhất** (AWS tự định tuyến phía sau), nên khi trỏ vào ScyllaDB thì mọi request rơi vào một node: node đó quá tải và thành điểm hỏng chung, các node khác ngồi chơi.
+- **Alternator** là API tương thích DynamoDB của ScyllaDB. Dev Rust trước đó dùng SDK DynamoDB chuẩn của AWS. SDK đó thiết kế cho **dịch vụ managed sau một endpoint duy nhất** (AWS tự định tuyến phía sau), nên khi trỏ vào ScyllaDB thì mọi request rơi vào một node: node đó quá tải và thành shared point of failure, các node khác ngồi chơi.
 - Driver cho Java, Python, Go đã giải quyết cùng một cách: giữ API của SDK, học topology cluster ở dưới, định tuyến mỗi request tới một node phục vụ được. Rust là ngôn ngữ tiếp theo.
 
 ## Thay đổi chính
@@ -43,7 +43,7 @@ fulltext: true
 ## Bài học cho SWE
 - Tương thích API không có nghĩa tương đương hiệu năng: kiểm cả các giả định ngầm của client (một endpoint, header, retry).
 - Chọn chiến lược định tuyến theo workload: round-robin cho tải đều, affinity theo key cho giao dịch tranh chấp trên key nóng.
-- Trước khi kết luận DB là nút thắt, kiểm máy sinh tải: công cụ benchmark nghẽn CPU sẽ báo sai cả throughput lẫn latency. Đo latency phải tính coordinated omission.
+- Trước khi kết luận DB là bottleneck, kiểm máy sinh tải: công cụ benchmark nghẽn CPU sẽ báo sai cả throughput lẫn latency. Đo latency phải tính coordinated omission.
 - Bọc SDK chính thức thay vì viết lại giúp migrate rẻ (đổi import và cấu hình).
 
 ## Liên quan

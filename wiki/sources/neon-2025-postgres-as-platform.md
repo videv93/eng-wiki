@@ -35,7 +35,7 @@ fulltext: true
 - Phần Neon: event trigger chạy với role kế thừa `neon_superuser`; thử trigger trên **branch** copy-on-write trước khi lên production; scale-to-zero thì phải giữ một kết nối hoặc tắt auto-suspend cho listener production.
 
 ## Bài học cho SWE
-- Outbox là cách ghép "thay đổi trạng thái" với "phát sự kiện" vào cùng một transaction; tín hiệu nhanh (NOTIFY) chỉ là gợi ý đánh thức, nguồn sự thật là bảng ([[event-driven-va-message-queue]]).
+- Outbox là cách ghép "thay đổi trạng thái" với "phát sự kiện" vào cùng một transaction; tín hiệu nhanh (NOTIFY) chỉ là gợi ý đánh thức, source of truth là bảng ([[event-driven-va-message-queue]]).
 - Hệ phản ứng với sự kiện của chính nó phải chặn vòng phản hồi do mình gây ra.
 - So với [[allegro-2024-db-sang-data-warehouse]]: Allegro bỏ outbox + CDC cho pipeline analytics vì, theo Allegro, lỗi kết nối hay consumer gây mất hoặc trùng; ở đây outbox dùng cho automation nội bộ, nơi at-least-once và phát lại là đủ.
 
