@@ -4,3 +4,6 @@ __pycache__/
 .DS_Store
 .obsidian/workspace.json
 .obsidian/workspace-mobile.json
+
+# Toàn văn bài gốc (bản quyền của tác giả): chỉ giữ cục bộ, không đưa lên Git
+raw/
