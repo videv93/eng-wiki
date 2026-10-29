@@ -20,7 +20,7 @@ fulltext: true
 
 ## Bối cảnh
 - **Aria** là message bus nội bộ low latency, có thứ tự chặt và bảo đảm tin cậy, làm nền cho các team khác dựng hệ chịu lỗi (xem index của Aria ở [[janestreet-2026-message-bus-indexing]]). Càng nhiều team dùng, mỗi tuần không incident càng thành nghĩa vụ, trong khi hệ vẫn phải lớn và phức tạp thêm.
-- Bộ test đã có, lớn dần một cách tự nhiên: unit test; integration test trên **lớp network mô phỏng** (trễ, rơi gói, điều khiển thời gian); quickcheck sinh thứ tự sự kiện ngẫu nhiên; **version skew test** giữa client mới và server cũ và ngược lại; fuzz bằng AFL biến byte thành chuỗi cập nhật trạng thái; lab test hiệu năng hằng đêm; chaos test ở staging (tải giả, restart ngẫu nhiên).
+- Bộ test đã có, lớn dần một cách tự nhiên: unit test; integration test trên **network layer mô phỏng** (trễ, rơi gói, điều khiển thời gian); quickcheck sinh thứ tự sự kiện ngẫu nhiên; **version skew test** giữa client mới và server cũ và ngược lại; fuzz bằng AFL biến byte thành chuỗi cập nhật trạng thái; lab test hiệu năng hằng đêm; chaos test ở staging (tải giả, restart ngẫu nhiên).
 - Theo tác giả, network mô phỏng là phần quý nhất: test nhanh, tất định, ít mock, chạy hết trong mỗi build mà không flaky. Incident production hiếm dù deploy hằng tuần. Nhưng bug lọt qua luôn là kiểu "khó thế thì chẳng ai nghĩ ra để test".
 
 ## Thay đổi chính
@@ -33,10 +33,10 @@ fulltext: true
 
 ## Vì sao
 - Test viết tay, kể cả quickcheck và fuzz, bị giới hạn trong môi trường nhân tạo người viết dựng ra; chaos test thì "mới chạm bề mặt" không gian trạng thái.
-- Theo tác giả, có Antithesis team dám nhận dự án tham vọng hơn. Bước tiếp: một object store phân tán đang phát triển, các hệ không có lớp network/thời gian mock được (dùng phần mềm bên ngoài), và làm nguồn phản hồi cho coding agent.
+- Theo tác giả, có Antithesis team dám nhận dự án tham vọng hơn. Bước tiếp: một object store phân tán đang phát triển, các hệ không có network layer/thời gian mock được (dùng phần mềm bên ngoài), và làm nguồn phản hồi cho coding agent.
 
 ## Bài học cho SWE
-- Mô phỏng tất định trong process (lớp network giả) và mô phỏng cả hệ dưới hypervisor bổ sung cho nhau: cái đầu rẻ, chạy mỗi build; cái sau tìm tổ hợp không ai nghĩ tới.
+- Mô phỏng tất định trong process (network layer giả) và mô phỏng cả hệ dưới hypervisor bổ sung cho nhau: cái đầu rẻ, chạy mỗi build; cái sau tìm tổ hợp không ai nghĩ tới.
 - Tái dùng code cũ cho ngữ cảnh mới (phục vụ vùng khác) làm lộ giả định ngầm mà cơ chế khác (service discovery) từng che. Đổi đường gọi là phải test lại giả định.
 - Chạy hằng đêm với revision mới nhất giúp khoanh bug vào thay đổi gần đây.
 

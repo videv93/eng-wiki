@@ -32,10 +32,10 @@ fulltext: true
 - **Rest.li:** API thời SOA giả định Java RPC, không đồng nhất giữa team và dính chặt tầng giao diện. Rest.li là API REST theo data model, JSON qua HTTP, cho phép client không phải Java; D2 (Dynamic Discovery) làm load balancing phía client và service discovery. Năm 2015 có **hơn 975 resource, hơn 100 tỷ call Rest.li/ngày**.
 - **Super block:** fan-out lớn (trang profile gọi hàng trăm service phía dưới) được gom thành nhóm service backend có một API truy cập duy nhất, do một team tối ưu.
 - **Multi-data center:** đầu tiên phục vụ public profile từ hai data center (Los Angeles, Chicago), rồi mọi service phải xử lý replication, callback từ nhiều nguồn và **ghim người dùng vào data center gần**. Espresso hỗ trợ master/master. Năm 2015: ba data center chính và các PoP.
-- Còn lại: Samza, Espresso, Voldemort, Pinot; workflow offline Hadoop + Voldemort tính sẵn People You May Know; client template, BigPipe, Play (non-blocking); nhiều lớp proxy Apache Traffic Server và HAProxy.
+- Còn lại: Samza, Espresso, Voldemort, Pinot; workflow offline Hadoop + Voldemort tính sẵn People You May Know; client template, BigPipe, Play (non-blocking); nhiều proxy layer Apache Traffic Server và HAProxy.
 
 ## Vì sao
-- Mỗi bước sinh ra từ nút thắt cụ thể: profile DB quá tải → replica; Leo khó release → SOA; pipeline nhân bản → Kafka; API không đồng nhất → Rest.li; fan-out mất kiểm soát → super block; một data center là single point of failure → multi-DC.
+- Mỗi bước sinh ra từ bottleneck cụ thể: profile DB quá tải → replica; Leo khó release → SOA; pipeline nhân bản → Kafka; API không đồng nhất → Rest.li; fan-out mất kiểm soát → super block; một data center là single point of failure → multi-DC.
 
 ## Bài học cho SWE
 - Service đầu tiên nên tách là phần có **profile tải khác hẳn** monolith (graph trong bộ nhớ), không phải phần dễ tách nhất.

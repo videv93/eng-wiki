@@ -35,7 +35,7 @@ fulltext: true
 Theo Dropbox: giảm chi phí mỗi exabyte, giảm điện, mục tiêu bền vững. Đây là lợi thế chỉ có được khi tự sở hữu phần cứng.
 
 ## Bài học cho SWE
-- **Mật độ tăng thì nút thắt dời chỗ**: từ dung lượng sang IOPS/TB, tốc độ sửa dữ liệu qua network, độ rung. Cùng mạch với [[dropbox-2022-magic-pocket-bo-ssd-cache]].
+- **Mật độ tăng thì bottleneck dời chỗ**: từ dung lượng sang IOPS/TB, tốc độ sửa dữ liệu qua network, độ rung. Cùng mạch với [[dropbox-2022-magic-pocket-bo-ssd-cache]].
 - Kiểm thử ở quy mô lớn mới lộ ra những bug chỉ xuất hiện sau nhiều giờ chạy hoặc trên nhiều ổ.
 - Đây là mặt "lợi" của build vs buy: tối ưu sâu tới tận phần cứng, điều không làm được trên S3 ([[dropbox-2016-magic-pocket]]).
 

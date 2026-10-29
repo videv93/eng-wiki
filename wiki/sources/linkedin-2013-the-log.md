@@ -20,7 +20,7 @@ fulltext: true
 
 ## Bối cảnh
 - Khoảng 2007 LinkedIn bắt đầu chạm giới hạn của **một database tập trung**, chuyển sang một danh mục hệ phân tán chuyên biệt: search, social graph, Voldemort (key-value), Espresso (document), recommendation, OLAP, Hadoop, Teradata, inGraphs.
-- Hạ tầng log sớm nhất là **Databus**: lớp cache log trên các bảng Oracle cũ, để nhiều hệ (graph, search index) subscribe thay đổi DB.
+- Hạ tầng log sớm nhất là **Databus**: cache layer log trên các bảng Oracle cũ, để nhiều hệ (graph, search index) subscribe thay đổi DB.
 - Khoảng 2008, sau khi ra Voldemort, tác giả dựng Hadoop để chạy recommendation. Dự tính vài tuần cho việc đưa dữ liệu vào/ra, thực tế việc chép dữ liệu chiếm phần lớn công sức: lấy dữ liệu nhanh từ Oracle là "nghệ thuật đen", data warehouse đã xử lý không đảo ngược được nên phải đi thẳng vào DB nguồn và file log; mỗi nguồn mới cần cấu hình riêng và hay hỏng; pipeline hỏng thì Hadoop "chạy thuật toán hay trên dữ liệu xấu".
 
 ## Thay đổi chính

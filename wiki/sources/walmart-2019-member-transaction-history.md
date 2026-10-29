@@ -19,7 +19,7 @@ year_note: "datePublished 2019-05-13 theo metadata bản Wayback; sheet không g
 > Bài ngắn, mô tả lựa chọn lúc thiết kế; không có số liệu tải hay kết quả vận hành.
 
 ## Bối cảnh
-- **Member Transaction History (MTH)** là **lớp đọc** đa kênh cho đơn hàng của club (Sam's Club) và online: nguồn sự thật duy nhất để tra cứu và sửa đơn, với một mô hình đơn hàng chuẩn.
+- **Member Transaction History (MTH)** là **lớp đọc** đa kênh cho đơn hàng của club (Sam's Club) và online: source of truth duy nhất để tra cứu và sửa đơn, với một mô hình đơn hàng chuẩn.
 - Truy vấn cần hỗ trợ: theo orderID; theo số điện thoại/email; theo membershipID + khoảng ngày/mã hàng; theo điện thoại/email + trạng thái + ngày; **đếm đơn** theo người dùng/khoảng ngày.
 
 ## Thay đổi chính: chia truy vấn thành bốn nhóm, mỗi nhóm một kho (Azure)

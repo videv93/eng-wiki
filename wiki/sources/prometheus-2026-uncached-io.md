@@ -29,12 +29,12 @@ fulltext: true
 - Việc còn lại: phủ thêm index và WAL; thêm test (chạy toàn bộ test TSDB với build tag ép direct I/O, có ý tưởng kiểm chứng hình thức rằng writer không vi phạm căn lề); thử `RWF_DONTCACHE` (kernel 6.14, đi qua page cache nhưng bỏ page ngay sau đó, không cần căn lề).
 
 ## Vì sao
-- Bộ nhớ dễ đoán hơn, ít đẩy dữ liệu nóng (mà query cần) ra khỏi cache dùng chung; có thể giảm CPU cho việc cấp phát và thu hồi page cache.
+- Bộ nhớ dễ đoán hơn, ít đẩy hot data (mà query cần) ra khỏi cache dùng chung; có thể giảm CPU cho việc cấp phát và thu hồi page cache.
 
 ## Bài học cho SWE
-- Page cache là tài nguyên dùng chung: ghi dữ liệu lạnh qua cache đẩy dữ liệu nóng ra ngoài. Với dữ liệu ghi một lần ít đọc lại, bỏ qua cache có thể đúng hơn.
+- Page cache là tài nguyên dùng chung: ghi cold data qua cache đẩy hot data ra ngoài. Với dữ liệu ghi một lần ít đọc lại, bỏ qua cache có thể đúng hơn.
 - Số đo bộ nhớ của container cần hiểu rõ phần nào thu hồi được; giới hạn đặt theo số sai sẽ gây OOMKill hoặc lãng phí ([[observability-va-monitoring]]).
-- Tối ưu cấp thấp (direct I/O) có ràng buộc khắt khe; đặt sau feature flag, có điều kiện "không thoái lui" đo được, và mở rộng dần từng đường ghi.
+- Tối ưu cấp thấp (direct I/O) có ràng buộc khắt khe; đặt sau feature flag, có điều kiện "không thoái lui" đo được, và mở rộng dần từng write path.
 
 ## Liên quan
 - [[prometheus-2019-remote-read-streaming]] · [[miro-2020-prometheus-ha]] · [[warpstream-2025-grafana-labs-kien-truc]]

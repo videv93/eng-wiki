@@ -20,7 +20,7 @@ fulltext: true
 
 ## Bối cảnh
 - Inngest từng chuyển **từ Vite sang Next.js** "trong chưa tới một ngày", dùng App Router từ bản beta và React Server Components (RSC) với lời hứa bỏ được màn hình trống và network waterfall của SPA.
-- Theo tác giả, Next.js tối ưu cho đội frontend chuyên trách. Ở một đội nhỏ mà ai cũng kiêm nhiều việc, `"use client"`/`"use server"`, nhiều tầng API cache, ranh giới mờ giữa RSC và client component là chi phí nhận thức cộng dồn.
+- Theo tác giả, Next.js tối ưu cho đội frontend chuyên trách. Ở một đội nhỏ mà ai cũng kiêm nhiều việc, `"use client"`/`"use server"`, nhiều API layer cache, ranh giới mờ giữa RSC và client component là chi phí nhận thức cộng dồn.
 
 ## Thay đổi chính
 - **Thử cứu trước:** lùi khỏi RSC, ưu tiên client component; dễ chịu hơn một thời gian rồi chậm lại: **load trang đầu tiên lúc dev 10–12 giây** trở lên. Nâng cấp Next.js, dùng công cụ profiling của Vercel: không đỡ. Thử **Turbopack hai lần** (mỗi lần phải nâng dependency và refactor; dev dùng Turbopack nhưng production vẫn Webpack nên hai môi trường khác nhau): chỉ bớt vài giây.

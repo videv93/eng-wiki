@@ -35,7 +35,7 @@ read_via: browser
 ## Bài học cho SWE
 - LLM tổng quát không thay được mô hình học trên phân phối dữ liệu riêng của bạn; đo trước khi chọn.
 - Token hoá thuộc tính thay ID để mô hình tổng quát cho item mới.
-- Contention luồng giữa nhiều process có thể là nút thắt lớn hơn bản thân mô hình.
+- Contention luồng giữa nhiều process có thể là bottleneck lớn hơn bản thân mô hình.
 
 ## Liên quan
 - [[zillow-2025-user-memory]] · [[zillow-2024-next-best-action]] · [[zillow-2024-fair-housing-guardrail-llm]]

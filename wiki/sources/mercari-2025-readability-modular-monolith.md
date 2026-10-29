@@ -25,7 +25,7 @@ fulltext: true
 - **Đội readability** lập từ đầu dự án (kiến trúc sư, SRE, backend; Nhật và Ấn Độ): review PR phức tạp, giữ guideline code/PR trong repo GitHub, viết kiểm tra tự động trên CI, workshop, họp hai tuần một lần, cải tiến theo metric (số PR merge mỗi người mỗi tuần, thời gian từ mở tới merge PR).
 - **Khi lượng PR tăng vì thêm người và vì AI agent**, đội không review hết được nữa:
   - Claude **phân loại PR theo độ phức tạp và kích thước**, gắn nhãn, gợi ý tách PR; review tự động theo guideline trong repo.
-  - **Review của đội readability không bắt buộc**: một code owner duyệt là merge được, nên đội không thành nút thắt; PR phức tạp đã merge thì đội **review sau** để tìm mẫu mới hay thư viện cần thêm.
+  - **Review của đội readability không bắt buộc**: một code owner duyệt là merge được, nên đội không thành bottleneck; PR phức tạp đã merge thì đội **review sau** để tìm mẫu mới hay thư viện cần thêm.
   - Quy tắc kiểm được bằng máy đưa vào CI, ví dụ guideline thiết kế schema PostgreSQL (soạn cùng Database Reliability Engineer) viết thành plugin SQLFluff.
 - **Truyền feature flag trong modular monolith:** Experiment Platform quản lý assignment theo khách; client mobile/web lấy một lần rồi cache, backend thì mỗi request một khách nên phải gọi API mỗi lần. Một request vào BFF kéo theo nhiều module; nếu mỗi module tự gọi Experiment Platform thì latency cộng dồn.
   - Chỉ **BFF gọi Experiment Platform một lần**; client interceptor của mỗi module đưa assignment vào **gRPC metadata**, server interceptor ở module dưới đọc ra và đặt vào `context.Context`; code nghiệp vụ đọc từ context nên thêm chỗ dùng flag không phải đổi chữ ký hàm.

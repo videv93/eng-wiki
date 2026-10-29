@@ -19,7 +19,7 @@ fulltext: true
 ## Bối cảnh
 - Wix (2022): hơn **500 tỷ HTTP request** và **30 tỷ event Kafka** mỗi ngày, hơn **2.500 microservice** ở nhiều data center.
 - Nhiều team tự viết thư viện cache nửa vời, mỗi nhóm một kiểu; team Data Streams nhận làm một giải pháp chung.
-- Yêu cầu: p99 khoảng 10 ms cho put/get hai tầng; **nhất quán (cuối cùng) giữa các region**; dung lượng không thành nút thắt; chịu được 10–100 lần traffic.
+- Yêu cầu: p99 khoảng 10 ms cho put/get hai tầng; **nhất quán (cuối cùng) giữa các region**; dung lượng không thành bottleneck; chịu được 10–100 lần traffic.
 - Không dùng Redis/Memcached vì bảng có thể tới hàng TB và dữ liệu cần sống lâu không TTL (ví dụ object quyền của một app), không hợp với kho trong RAM.
 
 ## Lần 1: Kafka compact topic (thất bại)

@@ -19,7 +19,7 @@ fulltext: true
 > Phần 4/6. Trước: [[eleme-2020-giao-dich-phan-3]]; sau: [[eleme-2020-giao-dich-phan-5]].
 
 ## Bối cảnh
-Sau khi shard (đầu 2016), nút cổ chai dời từ DB sang **Redis** (khoảng 6/2016). Twemproxy và Codis gặp nhiều vấn đề, nên Ele.me tự viết proxy Redis **corvus** có đủ metric (bộ nhớ, kết nối, hit rate, số key). Code dùng Redis cho ba việc: cache (bảng, API), distributed lock, sinh số thứ tự cho merchant.
+Sau khi shard (đầu 2016), bottleneck dời từ DB sang **Redis** (khoảng 6/2016). Twemproxy và Codis gặp nhiều vấn đề, nên Ele.me tự viết proxy Redis **corvus** có đủ metric (bộ nhớ, kết nối, hit rate, số key). Code dùng Redis cho ba việc: cache (bảng, API), distributed lock, sinh số thứ tự cho merchant.
 
 ## Thay đổi chính
 - **Chuyển cluster cache thì "sốc":** cluster cũ 55 GB, cluster mới 100 GB đầy sau khoảng 10 phút. Nghĩa là cluster cũ thực ra đã quá tải từ trước, chỉ bị che đi nhờ chính sách thu hồi bộ nhớ khác.

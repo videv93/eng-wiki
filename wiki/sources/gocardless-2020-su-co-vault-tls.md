@@ -35,7 +35,7 @@ fulltext: true
 - **Giảm blast radius:** envconsul chỉ nạp secret lúc khởi động container, **không quản lý process con** nữa. Mất kết nối Vault (kể cả network partition) sẽ không giết app đang chạy.
 
 ## Bài học cho SWE
-- **Thành phần ai cũng phụ thuộc là điểm hỏng chung**, giống Tenant Service của Cloudflare ([[cloudflare-2025-outage-dashboard-api]]). Phụ thuộc lúc khởi động khác hẳn phụ thuộc lúc chạy: chỉ cái sau mới giết được app đang khoẻ.
+- **Thành phần ai cũng phụ thuộc là shared point of failure**, giống Tenant Service của Cloudflare ([[cloudflare-2025-outage-dashboard-api]]). Phụ thuộc lúc khởi động khác hẳn phụ thuộc lúc chạy: chỉ cái sau mới giết được app đang khoẻ.
 - Gia hạn tự động chưa đủ: thành phần dùng chứng chỉ phải **nạp lại** được; cần đo chứng chỉ thật đang được phục vụ, không chỉ chứng chỉ trong kho.
 - Tắt retry để "dễ đoán" có thể biến lỗi tạm thời thành lỗi chết người.
 - Chẩn đoán vội theo giả định ("chứng chỉ hết hạn thì tạo lại") làm chậm khôi phục ([[su-co-va-postmortem]]). Cùng họ incident chứng chỉ: Mozilla 2019 ([[mozilla-2019-su-co-add-ons-chung-chi]]).

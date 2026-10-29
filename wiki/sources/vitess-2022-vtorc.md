@@ -30,7 +30,7 @@ fulltext: true
 - UI sẽ gộp vào VTAdmin; hướng tới xử lý cả lỗi của VTTablet chứ không chỉ MySQL.
 
 ## Bài học cho SWE
-- Công cụ failover đặt **bên trong** hệ, đọc trạng thái mong muốn từ một nguồn sự thật, đơn giản và ít bug hơn công cụ tổng quát gắn từ ngoài ([[failover-va-replica]]).
+- Công cụ failover đặt **bên trong** hệ, đọc trạng thái mong muốn từ một source of truth, đơn giản và ít bug hơn công cụ tổng quát gắn từ ngoài ([[failover-va-replica]]).
 - Nhiều instance tự động hoá cùng một cluster cần **một khoá chung** để chỉ một bên hành động, cùng ý với etcd lock của Yelp ([[yelp-2020-cassandra-kubernetes-operator]], [[tu-dong-hoa-van-hanh]]).
 - Automation không nên "sửa" một node đang cố ý ở trạng thái lạ (backup); nó cần thấy ngữ cảnh đó.
 

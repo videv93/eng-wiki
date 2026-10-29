@@ -35,7 +35,7 @@ fulltext: true
 ## Bài học cho SWE
 - Dùng một lõi phân tán đã kiểm chứng và tự xây lớp ngữ nghĩa ở trên. Inngest 2026 cũng chọn FoundationDB làm lõi ([[chon-database-theo-workload]]).
 - Thiết kế API giao dịch theo latency: với hệ đa region, **giao dịch không tương tác** (gửi một lần cả điều kiện lẫn lệnh) rẻ hơn nhiều so với giao dịch tương tác ([[giao-dich-phan-tan]]).
-- Một sequencer trung tâm không nhất thiết là nút thắt nếu nó chỉ làm việc rẻ nhất (tăng bộ đếm), phần nặng thì song song hoá ở chỗ khác.
+- Một sequencer trung tâm không nhất thiết là bottleneck nếu nó chỉ làm việc rẻ nhất (tăng bộ đếm), phần nặng thì song song hoá ở chỗ khác.
 - Thực thi suy đoán đổi độ phức tạp lấy throughput khi có tranh chấp trên cùng key.
 
 ## Liên quan

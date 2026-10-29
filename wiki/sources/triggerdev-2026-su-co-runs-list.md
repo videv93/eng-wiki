@@ -16,7 +16,7 @@ fulltext: true
 **[[triggerdev]] · 2026 · 3. Quy mô lớn · Độ khó: Khó** — [bài gốc](https://trigger.dev/blog/incident-report-jun-30-2026)
 
 ## Bối cảnh
-- Trigger.dev tách hai đường: **thực thi run** (Postgres là nguồn sự thật + Redis cho queue) và **giao diện quan sát** (runs list, logs, traces) chạy trên **ClickHouse**. ClickHouse chỉ trả danh sách run ID khớp bộ lọc; chi tiết run luôn đọc từ Postgres.
+- Trigger.dev tách hai đường: **thực thi run** (Postgres là source of truth + Redis cho queue) và **giao diện quan sát** (runs list, logs, traces) chạy trên **ClickHouse**. ClickHouse chỉ trả danh sách run ID khớp bộ lọc; chi tiết run luôn đọc từ Postgres.
 - Task `output`, `error` và span attributes được lưu trong cột **`JSON`** của ClickHouse. Mỗi task trả về một hình dạng khác nhau, nên tổng schema của cột rất lớn.
 
 ## Chuỗi sự kiện
@@ -43,7 +43,7 @@ fulltext: true
 - **Giới hạn chi phí query và rate limit** trên runs list để một caller không khuếch đại incident cho mọi người.
 
 ## Bài học cho SWE
-- Tách đường thực thi khỏi đường quan sát là lý do incident này không mất dữ liệu. Nguồn sự thật nằm ở Postgres, ClickHouse chỉ là bản phân tích.
+- Tách đường thực thi khỏi đường quan sát là lý do incident này không mất dữ liệu. Source of truth nằm ở Postgres, ClickHouse chỉ là bản phân tích.
 - Một bản sửa triệu chứng có thể gỡ một lớp bảo vệ không ai biết là đang chịu lực ([[su-co-va-postmortem]]).
 - **Nâng cấp managed tự động** là một thay đổi production mà mình không kiểm soát.
 - Query đọc nặng (`FINAL`) tranh tài nguyên với việc dọn dẹp nền tạo ra vòng phản hồi; tách đọc ra replica riêng là cách cắt vòng ([[scale-doc-truoc]]).

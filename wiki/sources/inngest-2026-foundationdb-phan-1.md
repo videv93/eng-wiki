@@ -44,7 +44,7 @@ Quy trình chung họ nêu: hiểu yêu cầu và nguồn gốc của chúng, l�
 - ACID và **ghi xuống đĩa khi commit** nên giải luôn khoảng trống về độ bền;
 - dữ liệu trên đĩa nên backlog 10 hay 10 triệu item không còn là vấn đề RAM; tenant bão hoà không kéo sập cả cluster;
 - đa luồng, scale ngang bằng cách thêm phần cứng;
-- đường đọc tách khỏi đường ghi, nên đọc cho quan sát không tranh với ghi;
+- read path tách khỏi write path, nên đọc cho quan sát không tranh với ghi;
 - đã được kiểm chứng ở quy mô lớn hơn nhiều (Apple CloudKit, metadata của Snowflake). Họ tham khảo paper CloudKit, QuiCK.
 - Đánh đổi: mô hình vận hành khác hẳn họ Redis, có đường cong học riêng.
 

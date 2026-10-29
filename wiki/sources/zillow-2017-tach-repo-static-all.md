@@ -31,7 +31,7 @@ fulltext: true
 
 ## Vì sao
 - Repo và gói deploy chung buộc mọi team đi chung lịch phát hành và chung rủi ro rollback; tách theo tính năng trả lại quyền ship độc lập ([[monolith-va-microservices]], [[ci-va-build-quy-mo-lon]]).
-- Lớp gián tiếp (loader theo tên module) làm việc dời file gần như không phải sửa code gọi ([[kien-truc-frontend]]).
+- Indirection layer (loader theo tên module) làm việc dời file gần như không phải sửa code gọi ([[kien-truc-frontend]]).
 
 ## Bài học cho SWE
 - Tách theo tính năng, giữ phụ thuộc một chiều, và có test tự động bắt phụ thuộc vòng mới.

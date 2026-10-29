@@ -42,8 +42,8 @@ Theo Slack: một quyết định hợp lý lúc nhỏ (JSON blob) vỡ khi work
 
 ## Bài học cho SWE
 - **Blob gom nhiều thứ vào một hàng nóng** gây hại hai lần: tải đọc lên bảng chung và cache bị invalidate cả khối.
-- Mẫu migration chuẩn ở quy mô nhỏ: dual write → backfill → đọc kép so sánh ("dark") → đọc mới bật dần ("light"). Cùng trình tự Slack dùng khi lên Vitess.
-- Đọc kép so sánh còn bắt được **bug không liên quan tới migration**.
+- Mẫu migration chuẩn ở quy mô nhỏ: dual write → backfill → dual read so sánh ("dark") → đọc mới bật dần ("light"). Cùng trình tự Slack dùng khi lên Vitess.
+- Dual read so sánh còn bắt được **bug không liên quan tới migration**.
 - Việc tái cấu trúc mô hình dữ liệu cũng là dịp dọn nợ (kiểu dữ liệu, tuỳ chọn chết).
 
 ## Liên quan

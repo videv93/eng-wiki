@@ -17,7 +17,7 @@ fulltext: true
 **[[walmart]] · 2020 · 3. Quy mô lớn · Độ khó: Trung bình** — [bài gốc](https://medium.com/walmartlabs/retail-graph-walmarts-product-knowledge-graph-6ef7357963bc)
 
 ## Bối cảnh
-- Catalog thương mại điện tử lấy dữ liệu từ seller và nhà cung cấp; dữ liệu hay thiếu, đôi khi sai, và **không có một nguồn sự thật duy nhất**. Thông tin hữu ích nằm lẫn trong tiêu đề và mô tả.
+- Catalog thương mại điện tử lấy dữ liệu từ seller và nhà cung cấp; dữ liệu hay thiếu, đôi khi sai, và **không có một source of truth duy nhất**. Thông tin hữu ích nằm lẫn trong tiêu đề và mô tả.
 
 ## Thay đổi chính
 - **Đồ thị hai phía** sản phẩm ↔ thực thể (khái niệm cụ thể như thuộc tính, trừu tượng như "hợp cho trẻ em"), bắt đầu từ taxonomy sẵn có; thêm quan hệ sản phẩm ↔ sản phẩm (thay thế, bổ sung).

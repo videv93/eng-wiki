@@ -29,13 +29,13 @@ fulltext: true
 - **Vấn đề khi rollout:** AM bị OOM (stress test để tìm cấu hình bộ nhớ); submit nhanh hơn làm YARN báo "Queue Full", nên thêm **circuit breaker** tạm dừng submit mới cho tới khi retry thành công; tốc độ copy cao ăn network bandwidth; Copy Listing chạy trong pha setup của AM có lúc quá 10 phút trong khi heartbeat tới Resource Manager chỉ bắt đầu sau setup, làm AM bị coi là chết, nên dời sang setup của output committer (sau khi heartbeat đã chạy).
 
 ## Vì sao
-- Distcp scale tốt phần copy dữ liệu nhưng làm phần lập kế hoạch ở phía client dùng chung; khi số job tăng 37 lần, phần nhỏ đó thành nút thắt.
+- Distcp scale tốt phần copy dữ liệu nhưng làm phần lập kế hoạch ở phía client dùng chung; khi số job tăng 37 lần, phần nhỏ đó thành bottleneck.
 
 ## Bài học cho SWE
 - Đổi kiến trúc để tiết kiệm (active-passive) dồn tải vào một đường duy nhất (nhân bản DR); tính tải mới đó trước khi đổi.
-- Tìm nút thắt bằng thread dump: một khoá trong client dùng chung có thể là trần của cả hệ.
+- Tìm bottleneck bằng thread dump: một khoá trong client dùng chung có thể là trần của cả hệ.
 - Với việc nhỏ, chi phí dựng môi trường (container, JVM) lấn át việc thật; gom vào tiến trình đã có.
-- Bỏ một nút thắt sẽ đẩy tải xuống hạ nguồn (YARN queue); chuẩn bị circuit breaker trước.
+- Bỏ một bottleneck sẽ đẩy tải xuống hạ nguồn (YARN queue); chuẩn bị circuit breaker trước.
 - Việc dài trong pha khởi tạo có thể làm trễ heartbeat và bị coi là chết.
 
 ## Liên quan

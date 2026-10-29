@@ -39,7 +39,7 @@ read_via: browser
 ## Bài học cho SWE
 - Cách lạc quan (chạy hết, xung đột thì làm lại) thường thắng cách bảo thủ (chỉ chạy cái được chứng minh an toàn) khi xung đột hiếm, nhưng cần sẵn cơ chế phát hiện và làm lại ([[failover-va-replica]]).
 - Một kỹ thuật có thể thắng vì lý do khác với lý do thiết kế: ở đây song song thắng nhờ **prefetch IO**, không nhờ dùng thêm CPU.
-- Thói quen của ứng dụng (DDL liên tục, `CREATE TABLE IF NOT EXISTS` mỗi lần) có thể là nút thắt của replication; đếm từ binlog để tìm.
+- Thói quen của ứng dụng (DDL liên tục, `CREATE TABLE IF NOT EXISTS` mỗi lần) có thể là bottleneck của replication; đếm từ binlog để tìm.
 - Công ty đóng góp ngược cho cộng đồng: Booking mở bug và yêu cầu tính năng (thống kê các lần pipeline bị tắc) từ kết quả đo.
 
 ## Liên quan

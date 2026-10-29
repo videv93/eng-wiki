@@ -31,7 +31,7 @@ fulltext: true
 - Theo Zalando: đối tác tự chủ thay vì phụ thuộc Zalando để tích hợp; AWS làm deploy phiên bản mới dễ hơn và dễ scale; Scala/Akka hợp với hệ bất đồng bộ, phân tán.
 
 ## Bài học cho SWE
-- Tích hợp chỉ có backend buộc mọi việc của đối tác đi qua người nội bộ; mở API + giao diện tự phục vụ là cách bỏ nút thắt đó.
+- Tích hợp chỉ có backend buộc mọi việc của đối tác đi qua người nội bộ; mở API + giao diện tự phục vụ là cách bỏ bottleneck đó.
 - Làm lại một hệ tích hợp thường đi cùng đợt chuyển kiến trúc lớn của công ty (ở đây là monolith → microservice).
 
 ## Liên quan

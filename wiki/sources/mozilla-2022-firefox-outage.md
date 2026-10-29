@@ -22,7 +22,7 @@ fulltext: true
 ## Diễn biến
 - Crash report tăng vọt, nhiều báo cáo trình duyệt treo. Team thấy client treo trong một request network, nhưng tìm mãi "thay đổi kích hoạt" mà không thấy: không ship update, không đổi cấu hình.
 - Nghi một thay đổi "vô hình" của cloud; log cho thấy load balancer của Telemetry đang phục vụ HTTP/3. Tắt HTTP/3 tường minh lúc 09:12 UTC: user hết treo (gần 2 giờ ảnh hưởng toàn cầu).
-- Gốc: thành phần Rust network call qua thư viện `viaduct`, vốn **chữ thường hoá header**. Kiểm tra `Content-Length` ở tầng API của Necko không phân biệt hoa thường, còn code HTTP/3 cấp thấp **có phân biệt**, nên không thấy header, coi request đã xong trong khi body chưa gửi, và **lặp vô hạn**. Mọi request đi qua một socket thread, nên cả trình duyệt mất network. Telemetry là thành phần Rust duy nhất đặt `Content-Length`, nên tắt telemetry cũng "chữa" được dù lỗi không nằm ở telemetry.
+- Gốc: thành phần Rust network call qua thư viện `viaduct`, vốn **chữ thường hoá header**. Kiểm tra `Content-Length` ở API layer của Necko không phân biệt hoa thường, còn code HTTP/3 cấp thấp **có phân biệt**, nên không thấy header, coi request đã xong trong khi body chưa gửi, và **lặp vô hạn**. Mọi request đi qua một socket thread, nên cả trình duyệt mất network. Telemetry là thành phần Rust duy nhất đặt `Content-Length`, nên tắt telemetry cũng "chữa" được dù lỗi không nằm ở telemetry.
 - Các service quan trọng như update có cờ `beConservative` cấm công nghệ thử nghiệm (HTTP/3), nên không bị.
 
 ## Bài học (theo Mozilla)

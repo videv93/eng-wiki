@@ -29,7 +29,7 @@ fulltext: true
 - Kết quả: mốc hero nhanh hơn **67%** (mục tiêu 25%).
 
 ## Vì sao
-- Đo theo thứ người dùng thấy, rồi dồn tối ưu vào đường găng của đúng thứ đó ([[kien-truc-frontend]]).
+- Đo theo thứ người dùng thấy, rồi dồn tối ưu vào critical path của đúng thứ đó ([[kien-truc-frontend]]).
 
 ## Bài học cho SWE
 - Chọn một chỉ số cảm nhận cụ thể cho từng trang trước khi tối ưu.

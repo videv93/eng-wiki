@@ -24,7 +24,7 @@ fulltext: true
 - Không có sản phẩm sẵn đáp ứng, nên tự xây.
 
 ## Thay đổi chính
-- **Nguồn sự thật là cluster Redis bền:** mọi ghi (kể cả dequeue vì đổi trạng thái) vào transaction log trước khi trả lời. Mỗi queue là một sorted set xếp theo ưu tiên; message và cấu hình queue là hash; mọi cấu trúc của một queue (kể cả index phụ trong bộ nhớ cho dequeue theo filter) nằm **cùng một shard** nhờ hash tag. Gần như mọi thao tác là **Lua script** (Redis chạy nguyên tử). Mọi API đổi trạng thái là idempotent.
+- **Source of truth là cluster Redis bền:** mọi ghi (kể cả dequeue vì đổi trạng thái) vào transaction log trước khi trả lời. Mỗi queue là một sorted set xếp theo ưu tiên; message và cấu hình queue là hash; mọi cấu trúc của một queue (kể cả index phụ trong bộ nhớ cho dequeue theo filter) nằm **cùng một shard** nhờ hash tag. Gần như mọi thao tác là **Lua script** (Redis chạy nguyên tử). Mọi API đổi trạng thái là idempotent.
 - **Index phụ cho quan sát:** sau khi Redis trả lời, đồng thời trả cho client và phát event sang Kafka; hai job Flink cập nhật index "hiện tại" và "lịch sử" trên Elasticsearch (best-effort, thứ tự theo bộ đếm version của message).
 - **Mô hình:** ưu tiên là số nguyên (thường là Unix timestamp ms, ưu tiên cao thì trừ bội số khoảng 10 năm), dequeue **earliest-deadline-first**; sáu trạng thái (invisible, pending, running, completed, canceled, errored); worker lấy kèm **lease**, gia hạn hoặc complete trong lease, hết lease thì message lấy lại được và mất một lần thử, hết lượt thử thì errored.
 - **Exclusive queue:** queue gắn một exclusive lock (ví dụ `project`); mọi message phải có khoá đó; **mỗi giá trị khoá tối đa một consumer** tại một thời điểm. Consumer không phải tự khoá hay phối hợp.

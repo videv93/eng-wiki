@@ -26,7 +26,7 @@ fulltext: true
 ## Thay đổi chính
 - **Dùng metric, quan sát mọi lỗi:** đổi tầm nhìn từng lỗi riêng lấy độ hội tụ nhanh. Đặt middleware trong **yarpc** (thư viện RPC của Uber cho Go, nay cả Java): middleware inbound gán một ID request (bộ đếm nguyên tử trong bộ nhớ) vào `context`; ứng dụng truyền cùng context khi gọi hạ nguồn; middleware outbound đọc ID đó, nên **mỗi lời gọi ra được gắn đúng với request vào đã kích nó**. Một `RequestTracker` dùng chung bộ nhớ giữa hai middleware giữ `IngressLog` (service + endpoint đang xử lý) và danh sách `EgressLog` (service, endpoint đích, có lỗi không). Kết thúc request là có bức tranh đủ: request vào và mọi lời gọi ra.
 - **Mô hình xác suất:** với mỗi cạnh, `Pc` = số request mà callee lỗi **và** caller cũng lỗi, chia cho số request mà callee lỗi. `Pc ≥ 0,8` là fail-close, `≤ 0,2` là fail-open, ở giữa là chưa rõ. Phân loại đường đi suy từ phân loại các cạnh.
-- **Retry:** không cho retry trong tầng ứng dụng; retry nằm ở một middleware outbound **sau** middleware phân tích, nên khi phân tích thấy kết quả thì mọi lần retry đã xong.
+- **Retry:** không cho retry trong application layer; retry nằm ở một middleware outbound **sau** middleware phân tích, nên khi phân tích thấy kết quả thì mọi lần retry đã xong.
 - **Kết quả:** đã lập danh mục phụ thuộc của mọi API quan trọng; phần lớn bất thường fail-close trên mesh đã được đánh chỉ mục, làm hàng rào chống hồi quy cho Failover Architecture 2.0; là nền cho cơ chế chống retry storm.
 
 ## Vì sao

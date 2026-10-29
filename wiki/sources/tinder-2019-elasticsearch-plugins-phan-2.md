@@ -20,7 +20,7 @@ fulltext: true
 
 ## Bối cảnh
 - Mỗi query gợi ý phải gửi kèm **danh sách bỏ qua** (người đã xem gần đây, đã match), dùng `terms` query. Với người dùng rất tích cực, danh sách này dài.
-- Test hiệu năng: latency tăng rõ theo kích thước danh sách; trong mọi thành phần của query, đây là nút cổ chai lớn nhất. Cắt ngắn danh sách thì user thấy lại gợi ý cũ, nên bị loại.
+- Test hiệu năng: latency tăng rõ theo kích thước danh sách; trong mọi thành phần của query, đây là bottleneck lớn nhất. Cắt ngắn danh sách thì user thấy lại gợi ý cũ, nên bị loại.
 
 ## Thay đổi chính
 - **Gửi danh sách đã nén** (serialize) thay cho `terms`, giải nén trong ES.
@@ -34,7 +34,7 @@ fulltext: true
 - Lucene/ES không được thiết kế cho `terms` filter rất lớn; đẩy logic lọc vào hàm chấm điểm trên data node vừa bỏ được filter đắt vừa giữ đúng nghiệp vụ.
 
 ## Bài học cho SWE
-- Tìm nút cổ chai bằng cách bỏ từng thành phần của query rồi đo, trước khi tối ưu ([[ha-tang-tim-kiem]]).
+- Tìm bottleneck bằng cách bỏ từng thành phần của query rồi đo, trước khi tối ưu ([[ha-tang-tim-kiem]]).
 - Cấu trúc xác suất (Bloom) chỉ dùng khi sai số chấp nhận được về nghiệp vụ; ở đây bỏ nhầm người là lỗi sản phẩm.
 - Tối ưu một query nóng trả về headroom cho cả cluster, tức hoãn được việc mua thêm máy ([[chi-phi-ha-tang]]).
 - Nền tảng nạp code nóng ở phần 1 là thứ làm vòng thử nhanh này khả thi.

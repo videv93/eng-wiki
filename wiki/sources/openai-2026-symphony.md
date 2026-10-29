@@ -20,7 +20,7 @@ fulltext: true
 
 ## Bối cảnh
 - Sáu tháng trước bài này, một team ở OpenAI quyết định repo của một công cụ nội bộ **không có dòng code nào do người viết**, mọi thứ do Codex sinh ra; họ dựng repo thân thiện với agent, đầu tư mạnh vào test tự động và guardrail.
-- Nút thắt tiếp theo là **sự chú ý của người**: mỗi engineer mở vài phiên Codex, giao việc, review, chỉnh hướng; quá ba tới năm phiên thì context switch làm năng suất tụt, quên phiên nào làm gì, phải nhảy giữa terminal để đẩy agent đi tiếp, gỡ việc dài bị kẹt giữa chừng.
+- Bottleneck tiếp theo là **sự chú ý của người**: mỗi engineer mở vài phiên Codex, giao việc, review, chỉnh hướng; quá ba tới năm phiên thì context switch làm năng suất tụt, quên phiên nào làm gì, phải nhảy giữa terminal để đẩy agent đi tiếp, gỡ việc dài bị kẹt giữa chừng.
 
 ## Thay đổi chính
 - **Lấy issue tracker làm control plane:** Symphony theo dõi board Linear; mỗi issue đang mở ứng với một workspace agent riêng; mỗi task đang hoạt động luôn có một agent chạy tới khi xong; agent sập hay kẹt thì Symphony khởi động lại. Trạng thái ticket là state machine của workflow (tới **Merging** là gần chắc vào được nhánh chính).
@@ -35,7 +35,7 @@ fulltext: true
 - Theo OpenAI, phiên và PR chỉ là phương tiện; công việc vốn được tổ chức theo đầu việc (issue, milestone), nên đặt điều phối ở đó thì người không phải giám sát từng phiên.
 
 ## Bài học cho SWE
-- Khi máy làm nhanh, nút thắt dời sang sự chú ý của người; thiết kế lại để người duyệt kết quả theo đầu việc thay vì cầm lái từng phiên.
+- Khi máy làm nhanh, bottleneck dời sang sự chú ý của người; thiết kế lại để người duyệt kết quả theo đầu việc thay vì cầm lái từng phiên.
 - Một vòng điều khiển "mỗi việc mở luôn có một tác nhân đang chạy" (như reconcile của Kubernetes) đơn giản hơn một hệ giám sát phức tạp.
 - Thất bại của agent là tín hiệu thiếu guardrail hoặc tài liệu; sửa hệ chứ không sửa tay kết quả.
 - Quy trình ngầm của team cần được viết ra để agent theo được; lợi phụ là người mới cũng theo được.
@@ -44,4 +44,4 @@ fulltext: true
 ## Liên quan
 - [[coding-agent-trong-engineering]]
 - Cùng công ty: [[openai-2021-kubernetes-7500-node]] · [[openai-2024-su-co-12-12]]
-- Cùng bài toán: [[coinbase-2026-mux-concurrency]] (chạy nhiều agent song song) · [[spotify-2026-coding-khong-con-la-rang-buoc]] (PR tăng, review thành nút thắt) · [[github-2026-git-cho-agent]]
+- Cùng bài toán: [[coinbase-2026-mux-concurrency]] (chạy nhiều agent song song) · [[spotify-2026-coding-khong-con-la-rang-buoc]] (PR tăng, review thành bottleneck) · [[github-2026-git-cho-agent]]

@@ -17,12 +17,12 @@ fulltext: true
 
 ## Bối cảnh
 - Bài của trưởng nhóm infra mới (7 tháng, trước đó ở Google và Dropbox). Mục đích: kể infra đang chuyển từ "đơn giản nhưng tốn công vận hành" của một startup sang hệ thống trưởng thành hơn.
-- Figma = "Google Docs cho thiết kế": mỗi file có URL riêng, là nguồn sự thật; **multiplayer** cho nhiều người sửa cùng lúc, với file chứa hình phức tạp và ảnh lớn.
+- Figma = "Google Docs cho thiết kế": mỗi file có URL riêng, là source of truth; **multiplayer** cho nhiều người sửa cùng lúc, với file chứa hình phức tạp và ảnh lớn.
 - **Một file thiết kế được gán cho đúng một instance của service Multiplayer.**
 
 ## Thay đổi chính (các dự án "Infrastructure 2.0")
 - **Tải dữ liệu theo nhu cầu:** khi mở file, app nạp trước mọi shared component của user. Cách này ổn với vài nghìn phần tử nhưng quá tải khi gần 10.000 (các tổ chức lớn). Theo Figma, việc sửa đòi hỏi thiết kế lại cả tương tác client–server và trải nghiệm, không chỉ tăng tốc backend.
-- **Scale database:** "điều khiến người ta sốc nhất": Figma chạy trên **một DB instance**, máy mạnh nhất của AWS, theo nguyên tắc KISS. Họ đã gần chạm trần và cho rằng cần một tầng DB **scale ngang**.
+- **Scale database:** "điều khiến người ta sốc nhất": Figma chạy trên **một DB instance**, máy mạnh nhất của AWS, theo nguyên tắc KISS. Họ đã gần chạm trần và cho rằng cần một DB layer **scale ngang**.
 - **Người dùng quốc tế:** hơn 80% WAU ở ngoài Mỹ, trong khi data center ở Oregon. Bước 1: đặt proxy gần user. Bước 2: thử đặt instance Multiplayer gần user, nghĩa là phải chọn data center tốt nhất cho từng file.
 - **LiveGraph:** DB realtime theo schema, lấy cảm hứng từ GraphQL. Client đăng ký một query và nhận push khi kết quả thay đổi (đã lọc theo quyền), thay cho việc mỗi tính năng phải tự xây backend + frontend riêng.
 

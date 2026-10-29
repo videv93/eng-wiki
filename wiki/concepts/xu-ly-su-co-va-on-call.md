@@ -15,7 +15,7 @@ Khi hệ còn nhỏ, vài người biết hết mọi thứ; có lỗi thì ngư
 Trang này nói về **quy trình, vai trò, công cụ và tổ chức trực**. Nội dung và bài học của từng incident nằm ở [[su-co-va-postmortem]]; tự động hoá thao tác vận hành nói chung nằm ở [[tu-dong-hoa-van-hanh]].
 
 ## Diễn tiến theo thời gian
-- **2015→2017 · LinkedIn:** NOC escalate tay không theo kịp số alert → Iris (escalation plan nhiều bước, theo mức ưu tiên, người nhận tự chọn kênh, role tra động) + Oncall (lịch trực, nguồn sự thật cho role). Tự động hoá làm mất lớp gộp alert ngầm của NOC; theo LinkedIn, cách sửa thật là gom và chỉnh lại alert. [[linkedin-2017-iris-oncall]]
+- **2015→2017 · LinkedIn:** NOC escalate tay không theo kịp số alert → Iris (escalation plan nhiều bước, theo mức ưu tiên, người nhận tự chọn kênh, role tra động) + Oncall (lịch trực, source of truth cho role). Tự động hoá làm mất lớp gộp alert ngầm của NOC; theo LinkedIn, cách sửa thật là gom và chỉnh lại alert. [[linkedin-2017-iris-oncall]]
 - **2017 · Booking.com:** bộ phận gần 2.000 người tự deploy 24/7. Nguyên tắc **"escalations are cheap"**: không chắc thì cứ gọi nhóm phản ứng nhanh, chống quá tải bằng **quyền tự rời đi**. Vai trò: Incident Leader chỉ điều phối và giao việc, Comms lo liên lạc. Khôi phục cho khách trước, tìm nguyên nhân sau. [[booking-2017-incidents-day-after]]
 - **2017 · LinkedIn:** Project STAR* sửa lịch trực của app flagship (hơn 600 engineer, khoảng 10.400 commit/quý). Danh sách trực **sinh tự động từ commit** (từ 5 commit/tháng), xếp trước 60 ngày, nhắc ở 4/2/1 tuần, có lịch shadow cho người mới; nhận xét về người trực gửi tới manager trực tiếp để **on-call được tính vào đánh giá**; tuần trực là 100% thời gian. "Việc thường ngày cản trở việc trực": 84% → 9% (theo khảo sát của LinkedIn). [[linkedin-2018-project-star-on-call]]
 - **2017 · Airbnb:** không có đội vận hành, mỗi team tự trực; alert viết bằng Ruby DSL trong repo (**Interferon**), sinh theo inventory host với metadata sở hữu nên một alert chung định tuyến tới chủ của từng role; peer review, kiểm cú pháp ở pre-commit, dry-run hiện delta, sync với Datadog mỗi giờ (dùng từ cuối 2014). [[airbnb-2017-alerting-framework]]
@@ -75,7 +75,7 @@ Trang này nói về **quy trình, vai trò, công cụ và tổ chức trực**
 2. **Hạ chi phí của việc báo động** khi tổ chức lớn lên; chống quá tải bằng quyền rời đi chứ không bằng ngưỡng cao (Booking 2017; tự khai báo SEV ở Dropbox 2021).
 3. **Định tuyến alert tới team sở hữu** khi số service vượt khả năng hiểu của một nhóm trực chung; giữ một nhóm chỉ huy chung cho incident lớn (Monzo 2021).
 4. **Tra người trực là bài toán dữ liệu:** danh mục service → team → lịch trực phải có sẵn và đúng, nếu không thì incident "một lỗi, hàng trăm chủ" không xử lý nổi (Airbnb, Log4j 2021).
-5. **Lịch trực phải tự động sinh từ nguồn sự thật** (commit, sơ đồ tổ chức), báo sớm và xác nhận; danh sách làm tay luôn cũ (LinkedIn 2017).
+5. **Lịch trực phải tự động sinh từ source of truth** (commit, sơ đồ tổ chức), báo sớm và xác nhận; danh sách làm tay luôn cũ (LinkedIn 2017).
 6. **On-call phải được tính vào đánh giá và được dành thời gian**, nếu không nó luôn thua việc sản phẩm (LinkedIn 2017; nghỉ bù, giảm việc trong tuần trực ở Monzo 2021).
 7. **Đừng để các bước nằm trong trí nhớ người đang chịu áp lực:** bot nhắc status page, gom timeline, nhắc hạn action item (Shopify 2018, Airbnb 2022).
 8. **Định nghĩa "incident" và "xong incident" trước khi mua công cụ:** thế nào là incident và mức nghiêm trọng (PayPal 2021); xong là khi khách thấy xong, không phải khi dashboard nội bộ đẹp (Upstash 2026).

@@ -37,7 +37,7 @@ fulltext: true
 ## Bài học cho SWE
 - Đơn vị đăng ký trong service discovery quyết định số thay đổi mỗi lần deploy; khi tách service đã ổn định, gộp về đơn vị thô hơn giảm tải registry cấp bậc độ lớn.
 - Nâng cấp cơ chế lõi trong một hệ có hàng nghìn ứng dụng phải có lớp tương thích để client cũ và mới cùng chạy (ở đây là metadata center), không bắt mọi team đổi cùng lúc.
-- Không có một kiểu mesh cho mọi nơi: sidecar cho phần rìa, proxyless cho đường nóng.
+- Không có một kiểu mesh cho mọi nơi: sidecar cho phần rìa, proxyless cho hot path.
 
 ## Liên quan
 - [[nen-tang-noi-bo-cho-service]] · [[migration-khong-downtime]]

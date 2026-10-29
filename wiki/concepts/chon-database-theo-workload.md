@@ -66,7 +66,7 @@ Không có database tốt nhất, chỉ có database hợp với mẫu đọc/gh
 - **2021 · Wix:** Cassandra tự quản (partition theo chatroom bị hot spot, phải thêm secondary index và materialized view, ít người biết vận hành) → DynamoDB. Theo Wix: hiểu dữ liệu trước, gác công nghệ quen sang một bên. [[wix-2021-3-cach-migrate-db]]
 - **2021 · CapitalOne:** đổi PostgreSQL sang DynamoDB chỉ vì một thuộc tính (active-active đa region); trả giá bằng thiết kế bảng theo access pattern, không có null và kiểu ngày, kém cho reporting. [[capitalone-2021-dynamodb-resiliency]]
 - **2021 · Zerodha:** workload ghi theo đợt (99% ghi ban đêm) cho phép **tắt autovacuum** và tự vacuum theo cron, bỏ foreign key và ID tự tăng, denormalize để tránh JOIN trên bảng tỷ dòng; theo Zerodha, phần lớn vấn đề RDBMS là index và vacuum chứ không phải thiếu database phân tán. [[zerodha-2021-working-with-postgresql]]
-- **2021 · PayPal:** quan hệ giữa tài khoản quá lớn để duyệt bằng DB quan hệ; vendor và dự án mã nguồn mở graph không đạt scale/latency nên tự xây graph DB real-time: Gremlin làm ngôn ngữ query, tầng lưu trữ viết lại trên Aerospike, tách ba tầng real-time / interactive / analytics theo latency [[paypal-2021-graph-database-chong-gian-lan]]
+- **2021 · PayPal:** quan hệ giữa tài khoản quá lớn để duyệt bằng DB quan hệ; vendor và dự án mã nguồn mở graph không đạt scale/latency nên tự xây graph DB real-time: Gremlin làm ngôn ngữ query, storage layer viết lại trên Aerospike, tách ba tầng real-time / interactive / analytics theo latency [[paypal-2021-graph-database-chong-gian-lan]]
 - **2022 · Grab:** từ synchronous write vào DynamoDB + Aurora và giữ mãi, sang **tách OLTP/OLAP**:
   - DynamoDB cho đơn đang chạy (GSI dạng sparse, TTL 3 tháng, adaptive capacity cho hot key);
   - MySQL RDS cho lịch sử (partition theo tháng, giữ 6 tháng);
@@ -79,7 +79,7 @@ Không có database tốt nhất, chỉ có database hợp với mẫu đọc/gh
 - **2023 · Twitter:** bỏ framework tự xây Gizzard, chuyển sang MySQL + Vitess vì SLO và chi phí bảo trì. [[twitter-2023-scale-doc-users-db]]
 - **2023 · Deno:** Deno KV xây trên **FoundationDB** (sharding, replication, serializable đã kiểm chứng) và tự thêm transaction layer cho cấu hình theo tenant, kiểu dữ liệu JS, giao dịch không tương tác. [[deno-2023-deno-kv-internals]]
 - **2024 · Figma:** loại CockroachDB, TiDB, Spanner, Vitess và NoSQL. *Theo Figma*: mô hình quan hệ phức tạp, chuyên môn RDS Postgres tích luỹ nhiều năm, chỉ còn vài tháng đường băng. Họ hẹn đánh giá lại NewSQL khi có thời gian. [[figma-2024-horizontal-sharding]]
-- **2024→2026 · Inngest (vì sao đổi):** viết tiêu chí trước (đúng trong điều kiện thật, scale ngang, cách ly noisy neighbor, vận hành rẻ, **quay lui được giữa rollout**) rồi mới so. Chọn FoundationDB vì ACID ghi xuống đĩa, đa luồng, đường đọc tách khỏi đường ghi, đã kiểm chứng ở Apple và Snowflake. [[inngest-2026-foundationdb-phan-1]]
+- **2024→2026 · Inngest (vì sao đổi):** viết tiêu chí trước (đúng trong điều kiện thật, scale ngang, cách ly noisy neighbor, vận hành rẻ, **quay lui được giữa rollout**) rồi mới so. Chọn FoundationDB vì ACID ghi xuống đĩa, đa luồng, read path tách khỏi write path, đã kiểm chứng ở Apple và Snowflake. [[inngest-2026-foundationdb-phan-1]]
 - **2024 · Trigger.dev:** dùng Postgres làm job queue (Graphile Worker) được, tới khi vacuum không theo kịp bảng có tỷ lệ xoá cao. Năm 2026 họ rời Aurora sang Postgres trên NVMe cục bộ (PlanetScale Metal), vì trên ổ network vacuum tranh I/O với production và đổi tham số phải reboot cả cluster. [[triggerdev-2024-xmin-horizon-vacuum]] [[triggerdev-2026-nang-cap-db-56tb]]
 - **2024 · TigerBeetle:** theo TigerBeetle, database đa dụng (Postgres, MySQL, SQLite) không scale được workload ghi sổ kép vì row lock giữ qua round-trip tới ứng dụng; họ dựng database riêng với debit/credit là primitive, 8000 giao dịch mỗi request, chạy trong deterministic simulator. Đây là lập luận của nhà cung cấp, chưa có so sánh trên cùng workload. [[tigerbeetle-2024-transaction-processing]]
 - **2025 · Shopify:** chiều ngược với "dùng kho chuyên dụng cho tốc độ": đưa reservation từ Redis về MySQL để có ACID với sổ tồn kho, nhờ `SKIP LOCKED` (trước đây không làm được). Theo Shopify, DB đang có có thể đủ cho loại mutex với throughput cao. [[shopify-2026-redis-sang-mysql]]
@@ -91,7 +91,7 @@ Không có database tốt nhất, chỉ có database hợp với mẫu đọc/gh
 - **2026 · Inngest:** queue từ Valkey (RAM, thao tác đơn luồng) sang **FoundationDB** (transaction, trên đĩa): backlog lớn không còn là "khẩn cấp về bộ nhớ", nhiều executor lấy việc song song được. [[inngest-2026-migrate-foundationdb]]
 - **2026 · PlanetScale (nhà cung cấp):** trục **shard tường minh hay tự động**: theo họ, Spanner, CockroachDB, Yugabyte giấu khoá shard nhưng khó đoán vị trí dữ liệu và latency, và không phải Postgres thật. [[planetscale-2026-lich-su-shard-postgres]]
 - **2026 · TigerBeetle:** lập luận cho database **chỉ làm OLTP** (debit/credit, số nguyên thay vì chuỗi), working set nóng trong một replicated state machine scale dọc, dữ liệu lịch sử trên object storage ("diagonal scaling"). Bài của nhà cung cấp. [[tigerbeetle-2026-trillion-transactions]]
-- **2026 · GitHub:** thay mô hình N bản repo trên đĩa cục bộ bằng **object storage (Azure Blob)** làm lớp bền, compute tối ưu cho throughput và latency; mất một worker chỉ như cache miss thay vì dựng lại bản sao. [[github-2026-git-cho-agent]]
+- **2026 · GitHub:** thay mô hình N bản repo trên đĩa cục bộ bằng **object storage (Azure Blob)** làm durable layer, compute tối ưu cho throughput và latency; mất một worker chỉ như cache miss thay vì dựng lại bản sao. [[github-2026-git-cho-agent]]
 - **2026 · ScyllaDB:** API tương thích DynamoDB không đủ: SDK của AWS giả định một endpoint managed nên dồn mọi request vào một node ScyllaDB. Driver Rust mới học topology và cân tải phía client, throughput cao hơn khoảng 58% (theo ScyllaDB, cluster 3 node). [[scylladb-2026-rust-driver-dynamodb]]
 - **2026 · Memgraph (nhà cung cấp):** vector index nhúng trong graph DB thay cho vector store riêng: chung snapshot/WAL, khoá là con trỏ đỉnh, một bản vector; đánh đổi là giành RAM với đồ thị (bản 3.8.0 giảm 66–76% RAM so với bản trước). [[memgraph-2026-single-store-vector-index]]
 - **2026 · Vercel:** Trạng thái cần bền (ánh xạ build → deployment dùng để tính tiền) nằm trong Redis chạy như cache; chuyển sang DynamoDB vì scale theo yêu cầu, TTL native, không quản lý kết nối, chấp nhận latency cao hơn; schema dựng từ access pattern với container làm trung tâm. [[vercel-2026-migrate-database-moi-build]]
@@ -99,7 +99,7 @@ Không có database tốt nhất, chỉ có database hợp với mẫu đọc/gh
 ## Các lựa chọn và đánh đổi
 | Lựa chọn | Ví dụ | Hợp khi | Cái giá |
 |---|---|---|---|
-| Giữ DB quan hệ, thêm tầng shard | Instagram, Figma, (Slack, GitHub ở [[sharding-va-tach-database]]) | Mô hình quan hệ phức tạp, có chuyên môn sẵn | Tự xây hoặc tự vá tầng proxy |
+| Giữ DB quan hệ, thêm tầng shard | Instagram, Figma, (Slack, GitHub ở [[sharding-va-tach-database]]) | Mô hình quan hệ phức tạp, có chuyên môn sẵn | Tự xây hoặc tự vá proxy layer |
 | NoSQL phân tán | Discord (Cassandra/Scylla), Grab (DynamoDB) | Truy cập theo khoá rõ ràng, ghi nhiều | Phải mô hình theo partition key; eventual consistency |
 | Tách OLTP/OLAP | Grab 2022 | Hai mẫu truy vấn khác hẳn nhau | Pipeline sync, nhất quán sau |
 | Đổi engine cùng họ | Postgres → MySQL (Uber), Cassandra → Scylla (Discord) | Engine cũ có hạn chế cụ thể, đo được | Migration lớn |
@@ -108,14 +108,14 @@ Không có database tốt nhất, chỉ có database hợp với mẫu đọc/gh
 ## Quy tắc rút ra
 1. **Phân tích mẫu truy vấn và traffic, viết yêu cầu, rồi mới chọn DB** (Discord 2017, Grab 2022).
 2. Lựa chọn "để ra sản phẩm nhanh" là hợp lệ nếu biết mình đang vay nợ và có đường thoát (Discord với MongoDB).
-3. Tách đường ghi nóng khỏi đường phân tích khi một DB không tối ưu được cả hai (Grab).
+3. Tách write path nóng khỏi đường phân tích khi một DB không tối ưu được cả hai (Grab).
 4. **Chuyên môn vận hành là tài sản.** Figma và Slack ở lại với engine quen thuộc vì lý do này.
 5. Build vs buy phụ thuộc quy mô: dùng cloud khi còn nhỏ; tự xây chỉ khi quy mô và workload đặc thù đủ bù chi phí (Dropbox ~500 PB).
 6. **Đổi DB không tự giải quyết vấn đề truy cập.** Discord nói hot partition vẫn có thể xảy ra trên Scylla nên thêm data service phía trên.
 7. Lý do đổi DB của một công ty là đánh đổi trong bối cảnh của họ, không phải phán quyết về engine (Uber).
 8. Retention là quyết định kiến trúc: giữ mọi thứ mãi mãi tốn tiền (Grab).
 9. **Xem lại quyết định cũ khi engine tiến bộ.** Shopify đưa reservation từ Redis về MySQL nhờ `SKIP LOCKED`, điều không làm được 5 năm trước; Twitter thay Gizzard tự xây bằng Vitess.
-10. **Kho chuyên dụng cho tốc độ có thể làm mất tính nguyên tử** với nguồn sự thật (Shopify: Redis và sổ tồn kho trên MySQL không cùng transaction).
+10. **Kho chuyên dụng cho tốc độ có thể làm mất tính nguyên tử** với source of truth (Shopify: Redis và sổ tồn kho trên MySQL không cùng transaction).
 11. **Giảm số loại kho dữ liệu là lý do chính đáng để migrate** (Quora HBase → MyRocks để dùng chung kiến thức và công cụ với MySQL; Shopify gom về MySQL).
 12. **Database tính theo capacity đặt trước hợp tải đều; tải đột biến không đoán được độ lớn thì cân nhắc hệ khác** (Expedia 2016 rời DynamoDB sang Aurora). Giới hạn này thuộc về mô hình tính tiền thời đó, nên kiểm lại với phiên bản hiện tại. [[expedia-2016-aws-data-pipeline]]
 

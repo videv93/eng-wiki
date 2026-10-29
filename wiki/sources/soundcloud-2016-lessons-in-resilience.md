@@ -21,9 +21,9 @@ fulltext: true
 - **Circuit breaker v1**: ba trạng thái Closed → Open (sau *n* lỗi liên tiếp, chặn mọi request trong một thời gian cố định) → Half-Open (cho một request thử). Hệ quả: **một lỗi** có thể là yếu tố quyết định mở mạch, chặn mọi request tới service đó; người dùng chịu trải nghiệm kém, và phải **restart client bằng tay** để reset trạng thái.
 
 ## Những câu hỏi khi chạy tải cao
-- Dự đoán sức khoẻ chính xác hơn bằng **cửa sổ trượt và tỉ lệ thành công**, thay cho *n* lỗi liên tiếp?
+- Dự đoán sức khoẻ chính xác hơn bằng **sliding window và tỉ lệ thành công**, thay cho *n* lỗi liên tiếp?
 - Một vài instance hỏng (ví dụ một vùng network trong data center) trong khi đa số khoẻ: có công bằng khi **chặn cả service**?
-- Service vẫn sống nhưng trả 5xx liên tục: client có dùng thông tin tầng ứng dụng để quyết định không?
+- Service vẫn sống nhưng trả 5xx liên tục: client có dùng thông tin application layer để quyết định không?
 
 ## Thay đổi chính
 Ghép các module có sẵn của Finagle thành chính sách cho client:

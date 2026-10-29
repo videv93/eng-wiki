@@ -38,5 +38,5 @@ fulltext: true
 
 ## Liên quan
 - [[cache-va-invalidation]] · [[scale-doc-truoc]]
-- Cùng tầng metadata: [[dropbox-2018-cross-shard-transactions]]
+- Cùng metadata layer: [[dropbox-2018-cross-shard-transactions]]
 - Cache consistency ở Meta: [[meta-2022-cache-made-consistent]]

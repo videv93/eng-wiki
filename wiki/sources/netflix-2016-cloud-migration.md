@@ -14,7 +14,7 @@ fulltext: true
 **[[netflix]] · 2016 · 3. Quy mô lớn · Độ khó: Dễ** — [bài gốc](https://about.netflix.com/en/news/completing-the-netflix-cloud-migration)
 
 ## Bối cảnh
-- **8/2008:** database bị hỏng dữ liệu nghiêm trọng, **3 ngày không gửi được DVD**. Netflix kết luận phải rời các điểm hỏng đơn lẻ scale dọc (DB quan hệ trong data center) để sang hệ phân tán, scale ngang trên cloud (AWS).
+- **8/2008:** database bị hỏng dữ liệu nghiêm trọng, **3 ngày không gửi được DVD**. Netflix kết luận phải rời các single point of failure scale dọc (DB quan hệ trong data center) để sang hệ phân tán, scale ngang trên cloud (AWS).
 - Trước 2015, phần lớn hệ thống (mọi service phục vụ khách) đã lên cloud. Phần còn lại là billing và dữ liệu khách hàng/nhân viên, vốn cần một con đường an toàn và bền vững riêng.
 - **1/2016:** tắt phần data center cuối cùng của dịch vụ streaming, sau 7 năm.
 

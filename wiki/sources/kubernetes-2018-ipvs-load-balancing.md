@@ -21,7 +21,7 @@ fulltext: true
 ## Bối cảnh
 - **kube-proxy** chạy trên mỗi node, biến Service (một IP ảo) thành việc chuyển gói tới các pod phía sau. Trước đó có hai chế độ: userspace (cũ) và **iptables** (mặc định).
 - iptables được thiết kế cho **firewall**, luật nằm thành **danh sách** trong kernel. Theo bài, nó khó lên tới hàng chục nghìn Service.
-- Kubernetes đã hỗ trợ 5.000 node từ bản 1.6, nhưng kube-proxy dùng iptables lại là nút cổ chai để thật sự chạy cluster cỡ đó. Ví dụ trong bài: cluster 5.000 node, 2.000 Service NodePort, mỗi Service 10 pod thì mỗi worker có ít nhất **20.000 luật iptables**, kernel rất bận.
+- Kubernetes đã hỗ trợ 5.000 node từ bản 1.6, nhưng kube-proxy dùng iptables lại là bottleneck để thật sự chạy cluster cỡ đó. Ví dụ trong bài: cluster 5.000 node, 2.000 Service NodePort, mỗi Service 10 pod thì mỗi worker có ít nhất **20.000 luật iptables**, kernel rất bận.
 
 ## Thay đổi chính
 - Chế độ **IPVS** (IP Virtual Server, load balancer tầng 4 trong kernel Linux, một phần của LVS) lên GA ở 1.11: bật bằng `--proxy-mode=ipvs`.

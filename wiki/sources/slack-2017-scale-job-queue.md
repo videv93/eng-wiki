@@ -27,16 +27,16 @@ fulltext: true
 - **Kafkagate** (Go, không trạng thái): app PHP/Hack POST HTTP, Kafkagate giữ kết nối tới broker. **Ưu tiên sẵn sàng hơn nhất quán**: chỉ chờ leader ack (rủi ro nhỏ mất job nếu broker chết trước khi replicate); synchronous write để trả lỗi rõ ràng; định tuyến ưu tiên Kafkagate cùng AZ (giảm latency và phí giữa AZ, vẫn failover được).
 - **JQRelay** (Go, không trạng thái): mỗi topic một relay nhờ khoá Consul; chỉ tiến offset Kafka khi đã ghi được vào Redis, Redis lỗi thì thử mãi; lỗi riêng của job thì đẩy lại Kafka thay vì vứt hay chặn cả queue; **rate limit ghi vào Redis** cấu hình qua Consul watch. Bẫy: bộ mã hoá JSON của Go (escape `<`, `>`, `&`) và PHP (escape `/`) cho chuỗi khác nhau.
 - Cluster Kafka: 16 broker, mỗi topic 32 partition, RF 3, giữ 2 ngày, replication theo AZ, bật unclean leader election. Load test để sizing có headroom; test lỗi (kill một, hai broker cùng AZ, cả ba để ép unclean leader, restart cluster).
-- **Rollout:** dual write vào Redis và Kafka, JQRelay ở **chế độ bóng** (đọc rồi bỏ); đếm và so số job qua từng chặng; **heartbeat canary** mỗi phút cho mọi partition (50 cluster Redis, 1.600 partition) có alert theo luồng và thời gian; bật nội bộ vài tuần rồi bật dần theo loại job.
+- **Rollout:** dual write vào Redis và Kafka, JQRelay ở **shadow mode** (đọc rồi bỏ); đếm và so số job qua từng chặng; **heartbeat canary** mỗi phút cho mọi partition (50 cluster Redis, 1.600 partition) có alert theo luồng và thời gian; bật nội bộ vài tuần rồi bật dần theo loại job.
 - Kết quả: khi enqueue nhanh hơn dequeue, job dồn vào Kafka bền thay vì làm Redis cạn bộ nhớ; chỉnh rate limit của JQRelay theo tốc độ dequeue hoặc tạm dừng đẩy vào Redis.
 
 ## Vì sao
-- Kho trong bộ nhớ làm queue thì dồn ứ biến thành incident; thêm một bộ đệm bền ở phía trước và một van điều tiết là đủ để giải quyết điểm nghẽn nghiêm trọng nhất mà không viết lại.
+- Kho trong bộ nhớ làm queue thì dồn ứ biến thành incident; thêm một bộ đệm bền ở phía trước và một van điều tiết là đủ để giải quyết bottleneck nghiêm trọng nhất mà không viết lại.
 
 ## Bài học cho SWE
 - Kiểm xem thao tác phục hồi (dequeue) có cần chính tài nguyên đang cạn không; nếu cần thì hệ không tự thoát được.
 - Thêm worker để tăng capacity có thể làm nghẽn nặng hơn nếu worker tạo tải lên chính chỗ nghẽn (poll).
-- Đổi kiến trúc queue bằng một lớp chèn vào giữa, dual write, chế độ bóng và canary nhịp tim.
+- Đổi kiến trúc queue bằng một lớp chèn vào giữa, dual write, shadow mode và canary nhịp tim.
 
 ## Liên quan
 - [[event-driven-va-message-queue]] · [[load-shedding-va-backpressure]] · [[migration-khong-downtime]]

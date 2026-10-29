@@ -42,7 +42,7 @@ fulltext: true
 - Scheduler và autoscaler chỉ hiểu tài nguyên chúng đếm được. Biến ràng buộc thành một tài nguyên (device plugin) thì cả hai cùng thấy ([[tu-dong-hoa-van-hanh]]).
 
 ## Bài học cho SWE
-- Đo từng phần trước khi tối ưu: tải nhanh hơn 80% chỉ cho 15% vì nút thắt là giải nén.
+- Đo từng phần trước khi tối ưu: tải nhanh hơn 80% chỉ cho 15% vì bottleneck là giải nén.
 - Cẩn thận với cơ chế bỏ qua scheduler (`nodeName`): chạy được ở tải thấp, gãy khi node đầy.
 - Khi nền tảng không biểu diễn được ý định của mình, tìm cách dịch ý định sang thứ nó đã quản lý (extended resource) thay vì viết scheduler riêng ([[nen-tang-noi-bo-cho-service]]).
 - Giữ đường lui một dòng cấu hình khi đổi hạ tầng CI.

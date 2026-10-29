@@ -22,7 +22,7 @@ fulltext: true
 Team data-streams của Wix lo hạ tầng event-driven trên Kafka cho **hơn 1.400 microservice** (2020). Bài là ba mẫu dùng thực tế ở Wix, mỗi mẫu một use case.
 
 ## Thay đổi chính
-1. **Consume and Project** (cho service "phổ biến" thành nút thắt):
+1. **Consume and Project** (cho service "phổ biến" thành bottleneck):
    - service *MetaSite* giữ metadata của mọi site (phiên bản, chủ, app đã cài) và nhận **hơn 1 triệu request/phút** từ nhiều team (Stores, Bookings, Restaurants...); API của nó gánh quá nhiều mối quan tâm của client;
    - stream mọi object metadata (tạo, sửa) lên một topic Kafka; tính nhất quán có được nhờ ghi DB bên trong consumer, hoặc dùng CDC (Debezium);
    - một service **chỉ ghi** consume topic, lấy riêng phần "Installed Apps" rồi ghi vào DB của nó (một materialized view); một service **chỉ đọc** phục vụ đúng loại request đó.
@@ -36,7 +36,7 @@ Team data-streams của Wix lo hạ tầng event-driven trên Kafka cho **hơn 1
    - lợi thế so với Redis AOF: consumer khác cũng subscribe được thay đổi. Ví dụ Bookings nghe topic "các nước được hỗ trợ" của Business Manager để tự thêm múi giờ vào topic của mình, rồi Wix Events nghe tiếp topic múi giờ.
 
 ## Vì sao (theo Wix)
-Đọc tách khỏi ghi theo kiểu eventually consistent để gỡ nút thắt mà không bắt service gốc gánh mọi kiểu truy vấn; luồng dài chạy bằng event để bền khi restart và không cần trạng thái ở front-end.
+Đọc tách khỏi ghi theo kiểu eventually consistent để gỡ bottleneck mà không bắt service gốc gánh mọi kiểu truy vấn; luồng dài chạy bằng event để bền khi restart và không cần trạng thái ở front-end.
 
 ## Bài học cho SWE
 - Service bị đọc dồn: **phát thay đổi lên log rồi dựng view đọc riêng cho từng nhu cầu** (CQRS); một dạng của scale đọc ([[scale-doc-truoc]]).

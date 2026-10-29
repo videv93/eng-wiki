@@ -19,7 +19,7 @@ fulltext: true
 > Bài của engineer YouTube giới thiệu Vitess 2.0 (khi đó còn alpha) chạy trên Kubernetes, kèm walkthrough resharding. Phần về YouTube là theo Vitess; benchmark là sơ bộ.
 
 ## Bối cảnh
-- Vitess ra đời ở **YouTube** để scale MySQL (theo bài tháng 3/2015 cùng tác giả: metadata cho hàng tỉ lượt xem mỗi ngày, 300 giờ video mới mỗi phút), giấu độ phức tạp của sharding khỏi tầng ứng dụng. Con đường quen thuộc: thêm replica để đọc → shard để ghi → pool replica riêng cho batch và backup → nhân bản sang nhiều data center.
+- Vitess ra đời ở **YouTube** để scale MySQL (theo bài tháng 3/2015 cùng tác giả: metadata cho hàng tỉ lượt xem mỗi ngày, 300 giờ video mới mỗi phút), giấu độ phức tạp của sharding khỏi application layer. Con đường quen thuộc: thêm replica để đọc → shard để ghi → pool replica riêng cho batch và backup → nhân bản sang nhiều data center.
 - Mục tiêu năm 2015: làm cho scale datastore có trạng thái trên Kubernetes **đơn giản như scale app server stateless**.
 - Theo bài, sharding là "thuốc đắng" (dẫn Asana): làm phức tạp logic ứng dụng và nhân việc quản trị; nhưng trên cloud thì càng cần, vì một node chỉ lớn được tới mức nào đó.
 
@@ -41,7 +41,7 @@ fulltext: true
 ## Bài học cho SWE
 - Băm khoá vào một không gian lớn rồi chia **khoảng** cho shard làm resharding thành chia đôi khoảng, không phải băm lại mọi thứ ([[sharding-va-tach-database]]).
 - Mẫu resharding online: snapshot → replication có lọc → kiểm tra → cutover ngắn bằng cách tắt ghi bên cũ và chờ bên mới bắt kịp; cùng khung với nhiều migration khác trong wiki ([[migration-khong-downtime]]).
-- Tầng proxy định tuyến (vtgate) là thứ làm cho thay đổi topology trong suốt với ứng dụng.
+- Proxy layer định tuyến (vtgate) là thứ làm cho thay đổi topology trong suốt với ứng dụng.
 
 ## Liên quan
 - Cùng công ty: [[vitess-2022-cut-over-online-ddl]] · [[vitess-2022-vtorc]] · [[vitess-2026-emergency-reparent]]

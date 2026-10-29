@@ -19,7 +19,7 @@ fulltext: true
 > Bài giới thiệu sản phẩm của nhà cung cấp, nửa đầu là lịch sử RDBMS nói chung; không có số liệu đo. Mọi nhận định ghi "theo Alibaba". Hai bài sau về PolarDB: [[alibaba-2025-polardb-smooth-switchover]], [[alibaba-2026-polardb-x-ha]].
 
 ## Bối cảnh
-- Theo Alibaba, khi user, dữ liệu, service trên cloud tăng, RDS liên tục gặp vấn đề về backup, hiệu năng, migration, nâng cấp, read-only instance, dung lượng đĩa, trễ binlog; gốc phần lớn là **nút cổ chai I/O** (lưu trữ và network).
+- Theo Alibaba, khi user, dữ liệu, service trên cloud tăng, RDS liên tục gặp vấn đề về backup, hiệu năng, migration, nâng cấp, read-only instance, dung lượng đĩa, trễ binlog; gốc phần lớn là **bottleneck I/O** (lưu trữ và network).
 - Các dạng RDS MySQL trước PolarDB (2018):
   - **Bản cơ bản:** tách compute khỏi storage bằng cloud disk nhiều bản sao; dễ migrate, mở rộng đĩa, scale compute, nhưng không có HA.
   - **Bản HA:** active–standby sync bằng **binlog**, nhiều read-only node; shared-nothing (compute và dữ liệu cùng node); SLA 99,95%.

@@ -14,7 +14,7 @@ fulltext: true
 **[[discord]] · 2020 · 3. Quy mô lớn · Độ khó: Trung bình** — [bài gốc](https://discord.com/blog/why-discord-is-switching-from-go-to-rust)
 
 ## Bối cảnh
-- Service **Read States** ghi nhận kênh/tin nào mỗi user đã đọc. Nó nằm trên đường nóng: mỗi lần kết nối, gửi tin hoặc đọc tin đều gọi tới.
+- Service **Read States** ghi nhận kênh/tin nào mỗi user đã đọc. Nó nằm trên hot path: mỗi lần kết nối, gửi tin hoặc đọc tin đều gọi tới.
 - Có hàng tỷ Read State (một cho mỗi user × kênh). Mỗi server giữ LRU cache hàng chục triệu Read State, hàng trăm nghìn lượt cập nhật cache/giây, phía sau là Cassandra với hàng chục nghìn lượt ghi/giây.
 - Bản Go (1.9.2; đã thử 1.8–1.10) nhanh phần lớn thời gian, nhưng **cứ khoảng 2 phút lại có spike** latency và CPU.
 
@@ -26,7 +26,7 @@ fulltext: true
 - Thả lên một canary node, sửa vài edge case, rồi rollout toàn bộ. Sau đó **tăng cache lên 8 triệu Read State** (điều Go không cho phép); latency trung bình xuống mức micro giây.
 
 ## Vì sao
-Theo Discord: điểm nghẽn nằm ở mô hình bộ nhớ và GC của Go, không phải ở code. Ngay cả bản Rust chỉ tối ưu sơ bộ cũng đã hơn bản Go tinh chỉnh kỹ; sau khi profile, bản Rust tốt hơn ở mọi chỉ số (latency, CPU, bộ nhớ).
+Theo Discord: bottleneck nằm ở mô hình bộ nhớ và GC của Go, không phải ở code. Ngay cả bản Rust chỉ tối ưu sơ bộ cũng đã hơn bản Go tinh chỉnh kỹ; sau khi profile, bản Rust tốt hơn ở mọi chỉ số (latency, CPU, bộ nhớ).
 
 ## Bài học cho SWE
 - **Đi tới tận nguyên nhân gốc** (đọc source runtime Go) trước khi quyết định viết lại.

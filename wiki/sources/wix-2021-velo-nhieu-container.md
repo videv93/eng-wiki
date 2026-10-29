@@ -33,7 +33,7 @@ fulltext: true
 ## Bài học cho SWE
 - Pool tài nguyên ấm + gắn tạm theo tenant là điểm giữa giữa cold start và giữ máy cho từng tenant.
 - Với nhiều scheduler không phối hợp, tăng từng bước một và chấp nhận thừa nhỏ dễ hơn phối hợp chặt.
-- Tách việc scale khỏi đường request chính để không làm chậm request.
+- Tách việc scale khỏi request path chính để không làm chậm request.
 
 ## Liên quan
 - [[multi-tenancy-va-co-lap-tenant]]

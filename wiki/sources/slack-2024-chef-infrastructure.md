@@ -20,7 +20,7 @@ fulltext: true
 
 ## Bối cảnh
 - Slack quản lý **hàng chục nghìn instance EC2** (Vitess, worker Kubernetes, nhiều thành phần ứng dụng), đa số Ubuntu, một phần Amazon Linux, cấu hình bằng Chef.
-- Thời đầu: **một stack Chef** (EC2 + ALB + RDS + OpenSearch), scale lên và ra theo nhu cầu; ba môi trường Sandbox, Dev, Prod trên cùng stack. Cookbook nội bộ upload đè cùng phiên bản, nên **mọi môi trường nhận thay đổi cùng lúc** mỗi giờ: một thay đổi hỏng có thể làm hỏng mọi lần chạy Chef và mọi lần dựng máy mới; stack Chef là điểm hỏng chung.
+- Thời đầu: **một stack Chef** (EC2 + ALB + RDS + OpenSearch), scale lên và ra theo nhu cầu; ba môi trường Sandbox, Dev, Prod trên cùng stack. Cookbook nội bộ upload đè cùng phiên bản, nên **mọi môi trường nhận thay đổi cùng lúc** mỗi giờ: một thay đổi hỏng có thể làm hỏng mọi lần chạy Chef và mọi lần dựng máy mới; stack Chef là shared point of failure.
 
 ## Thay đổi chính
 - **Nhiều stack Chef (shard):** instance mới hỏi một bản ghi CNAME có trọng số của Route53 để được gán vào một stack; tách hẳn stack dev và prod. Stack nào hỏng thì dồn máy mới sang stack còn lại.

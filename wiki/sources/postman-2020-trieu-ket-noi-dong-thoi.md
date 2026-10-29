@@ -30,7 +30,7 @@ fulltext: true
 - **Bước 4:** chưa có test tự động cho WebSocket nên test tay mọi tính năng; có proof of concept cuối 1/2020.
 - **Bước 5: chuyển dần bằng service bootstrap.** Mọi client gọi "Godserver" lúc khởi động để lấy cấu hình và quyền; nó tăng dần phần traffic sang Bifrost, không cần cập nhật client. Các team chuyển service của mình trong vài tuần.
 - **Bước 6: scale ra, không scale lên:** nhiều máy nhỏ thay vì máy to (client không cần nhiều bandwidth, mỗi máy ít kết nối thì vùng ảnh hưởng nhỏ); autoscale theo **load factor** tự định nghĩa kết hợp CPU và bộ nhớ, phi tuyến.
-- Còn lại: Redis broker vẫn là điểm hỏng chung; gateway chịu được khoảng 10 lần mức đồng thời hiện tại; tiếp tục tách Sync.
+- Còn lại: Redis broker vẫn là shared point of failure; gateway chịu được khoảng 10 lần mức đồng thời hiện tại; tiếp tục tách Sync.
 
 ## Vì sao
 - Giữ kết nối bền chung process với logic hay deploy thì mỗi lần deploy là một đợt thundering herd tự gây ra; tách lớp giữ kết nối (ít đổi) khỏi lớp logic (đổi thường xuyên) bỏ được nguyên nhân ([[hot-partition-va-thundering-herd]], [[realtime-va-fan-out]]).

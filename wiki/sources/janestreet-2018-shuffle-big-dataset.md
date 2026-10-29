@@ -26,7 +26,7 @@ fulltext: true
 - **Xáo trộn hai lượt:** lượt 1 đọc tuần tự, ghi mỗi mẫu vào một trong M "đống" (file) chọn ngẫu nhiên; lượt 2 xáo từng đống trong RAM rồi nối lại. Tương đương sắp theo một số ngẫu nhiên (radix theo đống, phần còn lại trong đống), nên không lệch.
 - Đống quá cỡ: chọn kích thước có dư (kỳ vọng + 6 độ lệch chuẩn), hiếm khi vượt thì làm lại từ đầu; làm lại không gây lệch vì kích thước các đống độc lập với hoán vị.
 - Thực tế: lượt 1 chạy song song trên nhiều file đầu vào và **gộp vào bước tiền xử lý** (ghi ra nhiều đống thay vì một file), nên gần như miễn phí; lượt 2 làm lười lúc nạp đống để train, có thể vừa train đống này vừa nạp đống sau.
-- Giữ đống chưa xáo cho phép duy trì một cửa sổ trượt Y năm: mỗi đống là ring buffer theo thời gian, dữ liệu mới vào thì bỏ dữ liệu cũ.
+- Giữ đống chưa xáo cho phép duy trì một sliding window Y năm: mỗi đống là ring buffer theo thời gian, dữ liệu mới vào thì bỏ dữ liệu cũ.
 - Số đo (2018): 220 triệu mẫu × 9 kB, 2 TB chưa nén, 320 GB nén HDF5 (4 file × 80 GB). Đọc ngẫu nhiên 394.000 µs/mẫu, tức khoảng 2,75 năm cho một lượt; đọc tuần tự theo khối 120 µs/mẫu, 7,3 giờ một lượt; cả quy trình hai lượt khoảng một ngày, **nhanh khoảng 1.000 lần**. Kể cả SSD cục bộ không nén, tuần tự vẫn nhanh 48 lần.
 
 ## Vì sao

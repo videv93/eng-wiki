@@ -30,14 +30,14 @@ fulltext: true
 
 ## Thay đổi chính: `flyd` (AppsV2)
 - **Mô hình thị trường thay vì bộ cấp phát:** yêu cầu là lệnh mua, worker là người bán, orchestrator là sàn. Khớp được thì chạy, không thì **thất bại ngay** (như lệnh immediate-or-cancel); không có trạng thái pending chờ "chỗ nào cũng được", không tự đổi sang region gần đó.
-- **`flyd` trên mỗi worker là nguồn sự thật của máy đó:** BoltDB dạng log append-only các thao tác; mọi việc là một state machine (tạo máy, xoá volume...) có biểu diễn trong code và trong DB; khởi động lại thì chạy tiếp từ chỗ dở; không cache, mọi thứ đọc từ đĩa khi cần.
-- **Không đồng thuận:** các `flyd` trong một region không chia sẻ trạng thái. Bức tranh toàn hệ là một view SQLite do **Corrosion** sinh (gossip SWIM, viết bằng Rust): theo Fly.io, khi mỗi máy tự là nguồn sự thật thì đây là bài toán replication chứ không phải đồng thuận.
+- **`flyd` trên mỗi worker là source of truth của máy đó:** BoltDB dạng log append-only các thao tác; mọi việc là một state machine (tạo máy, xoá volume...) có biểu diễn trong code và trong DB; khởi động lại thì chạy tiếp từ chỗ dở; không cache, mọi thứ đọc từ đĩa khi cần.
+- **Không đồng thuận:** các `flyd` trong một region không chia sẻ trạng thái. Bức tranh toàn hệ là một view SQLite do **Corrosion** sinh (gossip SWIM, viết bằng Rust): theo Fly.io, khi mỗi máy tự là source of truth thì đây là bài toán replication chứ không phải đồng thuận.
 - **`flaps`:** proxy không giữ trạng thái gần người gọi; tìm worker trong region qua Corrosion, hỏi năng lực từng `flyd` (qua network WireGuard), xếp hạng best-fit bằng nội suy tuyến tính theo mức dùng tài nguyên.
 - **Đẩy chính sách ra client** (end-to-end argument): `flyd` tự khởi động lại VM chết; còn deploy nhiều region, rollback, máy dự phòng thì do `flyctl` lo (deploy tạo sẵn máy dự phòng trên worker khác, chỉ chạy một; worker chết thì `fly-proxy` báo khởi động máy dự phòng).
 
 ## Bài học cho SWE
 - Scheduler mặc định tối ưu cho người sở hữu cluster (ít máy nhất); nhà cung cấp nền tảng có mục tiêu khác (dùng đều máy đã mua), nên chính sách đặt việc là lõi sản phẩm, không nên giao cho bin packer chung ([[nen-tang-noi-bo-cho-service]]).
-- Khi mỗi worker là nguồn sự thật của chính nó, không cần đồng thuận toàn cluster; chỉ cần phát tán trạng thái cho bên đọc.
+- Khi mỗi worker là source of truth của chính nó, không cần đồng thuận toàn cluster; chỉ cần phát tán trạng thái cho bên đọc.
 - Thất bại nhanh và sync dễ xây hệ phía trên hơn là "sẽ cố gắng" bất đồng bộ; tự động dời việc khi có tín hiệu lỗi có thể làm incident tệ hơn ([[tu-dong-hoa-van-hanh]]).
 
 ## Liên quan

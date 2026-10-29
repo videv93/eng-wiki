@@ -20,7 +20,7 @@ fulltext: true
 
 ## Bối cảnh
 - Two Sigma dựa vào **hàng nghìn nguồn dữ liệu**. Khi một số nền tảng giao dịch scale, data scientist phải chờ lâu mới có dataset mới; dữ liệu nguồn ngoài hay đổi schema bất ngờ, giao trễ, lỗi chất lượng lan xuống dưới.
-- Cách cũ dựa vào **snapshot database** để tái tạo và di chuyển dữ liệu, gây nút cổ chai và tốn công bảo trì; hạ tầng phân mảnh.
+- Cách cũ dựa vào **snapshot database** để tái tạo và di chuyển dữ liệu, gây bottleneck và tốn công bảo trì; hạ tầng phân mảnh.
 
 ## Thay đổi chính
 - **Chuyển sang BigQuery:** bỏ hạ tầng phân mảnh, scale tự động; trọng tâm chuyển từ quản lý hạ tầng sang dựng dataset tập trung sẵn cho phân tích.

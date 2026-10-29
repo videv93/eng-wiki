@@ -31,12 +31,12 @@ fulltext: true
 - **Tối ưu 3, tách weight ra khỏi checkpoint** bằng GPU Memory Service: checkpoint CRIU của gpt-oss-120b từ 129 GiB còn 6,7 GiB, weight 74 GiB nằm ở artifact riêng, khôi phục song song qua kênh nhanh hơn (GPUDirect Storage, RDMA/NVLink). Thử với weight trải trên 8 SSD NVMe cục bộ: restore dưới 5 giây, thời gian khởi động gpt-oss-120b giảm 21 lần (theo NVIDIA).
 
 ## Vì sao
-- Chưa tối ưu thì với model lớn restore còn chậm hơn cold start, mất ý nghĩa; nút thắt chuyển dần từ kích thước artifact sang tốc độ copy của CRIU, rồi sang việc weight phải đi tuần tự qua RAM host trước khi lên GPU.
+- Chưa tối ưu thì với model lớn restore còn chậm hơn cold start, mất ý nghĩa; bottleneck chuyển dần từ kích thước artifact sang tốc độ copy của CRIU, rồi sang việc weight phải đi tuần tự qua RAM host trước khi lên GPU.
 
 ## Bài học cho SWE
 - Checkpoint/restore cần ứng dụng hợp tác: dừng ở trạng thái không có kết nối ra ngoài, và dựng lại kết nối sau restore.
 - Đừng lưu thứ có thể dựng lại rẻ (KV cache trống); tách thứ lớn và bất biến (weight) khỏi trạng thái process để đi kênh riêng.
-- Đo từng đoạn rồi mới tối ưu: mỗi lần gỡ một nút thắt thì nút thắt tiếp theo lộ ra (cùng mẫu với [[mercari-2026-cache-ci-image-runner-tam]], [[scylladb-2026-storage-io-pitfalls]]).
+- Đo từng đoạn rồi mới tối ưu: mỗi lần gỡ một bottleneck thì bottleneck tiếp theo lộ ra (cùng mẫu với [[mercari-2026-cache-ci-image-runner-tam]], [[scylladb-2026-storage-io-pitfalls]]).
 
 ## Liên quan
 - [[nvidia-2026-dynamo-shadow-engine]] · [[togetherai-2026-autoscaling-llm-inference]] · [[deno-2024-nen-tang-multi-tenant]]

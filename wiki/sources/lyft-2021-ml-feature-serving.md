@@ -32,7 +32,7 @@ fulltext: true
 - Mỗi model tự lo feature thì cùng một feature bị tính hai cách (một cho train, một cho serving) và lệch nhau; một chỗ định nghĩa duy nhất là cách giữ hai đường khớp.
 
 ## Bài học cho SWE
-- Tách đường ghi (một kho nguồn) khỏi các bản sao theo kiểu đọc (key-value cho tra cứu điểm, warehouse cho quét lịch sử); chấp nhận replication lag và nói rõ nó.
+- Tách write path (một kho nguồn) khỏi các bản sao theo kiểu đọc (key-value cho tra cứu điểm, warehouse cho quét lịch sử); chấp nhận replication lag và nói rõ nó.
 - Nhiều người ghi phân tán vào cùng một khoá thì cần quy tắc thắng rõ ràng (timestamp mới nhất qua conditional write), không để ghi đè ngẫu nhiên.
 - Metadata vận hành (ai báo khi hỏng, quy tắc hợp lệ) đi cùng định nghĩa feature, không nằm riêng ở chỗ khác.
 

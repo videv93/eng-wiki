@@ -31,14 +31,14 @@ fulltext: true
 ## Vì sao không bị ảnh hưởng (theo Redpanda, có thừa nhận thiên kiến nhìn lại)
 - Cluster **không đẩy metadata hay dịch vụ quan trọng ra ngoài**: mọi thứ để đọc ghi, quản lý topic, ACL nằm cùng chỗ (một binary). Kiến trúc **cell-based** được đưa thành nguyên tắc sản phẩm. Theo Redpanda, các sản phẩm có metadata tập trung và kiến trúc diskless thì chịu toàn bộ sức nặng của incident (so sánh: [[warpstream-2025-chiu-su-co-region]] đặt metadata ở DynamoDB/Spanner).
 - Dữ liệu chính trên **NVMe cục bộ**, dữ liệu cũ đẩy bất đồng bộ lên tiered storage; replication factor bắt buộc ít nhất 3; Kafka API, Schema Registry, HTTP Proxy đều dư thừa.
-- Đường găng chỉ có VPC, compute, đĩa gắn trực tiếp (trừ khi bật Private Service Connect).
+- Critical path chỉ có VPC, compute, đĩa gắn trực tiếp (trừ khi bật Private Service Connect).
 - Chừa dung lượng đĩa trống và dung lượng cache có thể thu hồi khi cần.
 - Chaos test và load test liên tục; chứng nhận throughput từng tier trên từng cloud; rollout theo pha có vòng phản hồi (dừng khi thấy lỗi phía người dùng).
 - Mất hai năm sau khi ra mắt mới dám cam kết SLA 99,99%; cluster multi-AZ thiết kế cho SLO ít nhất 99,999%.
 - Năm trước đã chuyển sang observability tự host vì quy mô và chi phí; nếu còn dựa hết vào bên thứ ba thì đã mất khả năng tìm log toàn fleet.
 
 ## Bài học cho SWE
-- **Đếm dependency trên đường găng**: mỗi dịch vụ ngoài (metadata, control plane, alerting) là một cách để incident của người khác thành incident của mình ([[do-tin-cay-va-multi-region]]).
+- **Đếm dependency trên critical path**: mỗi dịch vụ ngoài (metadata, control plane, alerting) là một cách để incident của người khác thành incident của mình ([[do-tin-cay-va-multi-region]]).
 - Cảnh báo cũng là dependency: có đường thứ hai để biết hệ đang thế nào khi alerting hỏng ([[su-co-va-postmortem]]).
 - Mở incident sớm ở mức thấp để điều phối, thay vì chờ chắc chắn có ảnh hưởng.
 - Incident dây chuyền (GCP → Cloudflare → vendor marketplace) có thể chạm mình qua đường không ngờ.

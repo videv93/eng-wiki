@@ -35,7 +35,7 @@ read_via: browser
 ## Vì sao
 - Blue/green dùng một lần giúp thực thi chính sách tuổi máy 30 ngày: mục tiêu 98% instance dưới 30 ngày tuổi.
 - Đợt tăng 20 lần cuối 2017: theo Coinbase, ứng dụng chỉ cần đổi cấu hình (instance lớn hơn, `min/max`, policy scale theo CPU) là chịu được.
-- Giới hạn người deploy làm chậm mọi người, tạo nút cổ chai, tăng lỗi deploy và theo Coinbase còn kém an toàn hơn; kiểm soát chuyển sang review + guardrail trong deployer.
+- Giới hạn người deploy làm chậm mọi người, tạo bottleneck, tăng lỗi deploy và theo Coinbase còn kém an toàn hơn; kiểm soát chuyển sang review + guardrail trong deployer.
 
 ## Bài học cho SWE
 - Deployer là hạ tầng nhạy cảm: nó cần quyền rộng nên chính nó phải bị giới hạn (ai gọi, được dùng tài nguyên nào, chống replay) và để lại audit.

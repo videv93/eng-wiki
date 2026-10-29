@@ -28,7 +28,7 @@ fulltext: true
 - **Deploy = thay máy:** build AMI mới rồi rollout qua **Gondola** (bộ điều phối deploy toàn cục) theo stage, có kiểm metric tự dừng hoặc tự rollback. ASG dùng Instance Refresh; worker Kubernetes dùng Karpenter; executor riêng cho nhu cầu đặc biệt. Artifact deploy gồm AMI + artifact Chef có phiên bản theo commit.
 - **Ngoại lệ có kiểm soát:** sửa khẩn trên máy đang chạy qua SSM chạy recipe Chef, rồi máy đó phải được thay. Secret vẫn cập nhật động (Consul Template từ Vault): "bán bất biến".
 - **Reaper:** thay instance khi bị đánh dấu "tainted" (tín hiệu từ công cụ bảo mật, sự kiện EC2, hoặc **có người SSH vào máy production**) hoặc khi quá tuổi tối đa. Có rate limit theo service/region/AZ và một "nút đỏ" (object trong S3) dừng toàn bộ Reaper khi có incident.
-- **Peekaboo:** inventory gần realtime từ sự kiện cloud và metadata (EventBridge, OpenSearch, Lambda), thay cho việc dùng Chef Server làm nguồn sự thật; thấy cả instance không thuộc Shipyard.
+- **Peekaboo:** inventory gần realtime từ sự kiện cloud và metadata (EventBridge, OpenSearch, Lambda), thay cho việc dùng Chef Server làm source of truth; thấy cả instance không thuộc Shipyard.
 - **Ship Quick:** test bake + provision trên hạ tầng thật trước khi merge, qua đội worker tạm (hai đội: Ubuntu trần để test slack-zero, slack-zero để test cookbook service).
 - Chạy tốt cho service sống ngắn; thử thách tiếp theo là instance sống lâu không thay nhanh được (node dữ liệu, GitHub Enterprise, Jira).
 

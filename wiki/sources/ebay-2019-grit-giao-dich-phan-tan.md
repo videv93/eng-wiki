@@ -38,7 +38,7 @@ Kết hợp **optimistic concurrency control (OCC)**, 2PC và ý tưởng **dete
 ## Bài học cho SWE
 - Hai trường phái giao dịch xuyên service: **hạ tầng lo** (2PC, GRIT) hay **ứng dụng lo** (saga, TCC, bù trừ như Mercari, [[mercari-2019-giao-dich-thanh-toan]]). Hạ tầng lo thì ứng dụng đơn giản nhưng cần một tầng điều phối chung ([[giao-dich-phan-tan]]).
 - Tách **quyết định commit** (nhanh, trên log) khỏi **áp dữ liệu** (chậm, bất đồng bộ), giống cách replication áp log.
-- OCC thắng khi xung đột hiếm; với điểm nóng (hot row) thì kém, như bài toán tồn kho ở [[alibaba-2019-thap-ky-tien-hoa-database]].
+- OCC thắng khi xung đột hiếm; với hot spot (hot row) thì kém, như bài toán tồn kho ở [[alibaba-2019-thap-ky-tien-hoa-database]].
 
 ## Liên quan
 - [[giao-dich-phan-tan]]

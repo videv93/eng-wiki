@@ -29,7 +29,7 @@ year_note: "Bài InfoQ ngày 2021-08-31 (bản Wayback sớm nhất cùng ngày)
 - Bài học: **tăng số khách khác với tăng mức tương tác**; hành vi khác nhau theo vùng. Thử nghiệm ở mọi vùng, và cho backend đủ thời gian cấp tài nguyên (mua máy, lắp đặt).
 
 **2. Cô lập lỗi**
-- DB toàn cục là điểm hỏng chung: thay đổi ở vùng này làm hỏng vùng kia.
+- DB toàn cục là shared point of failure: thay đổi ở vùng này làm hỏng vùng kia.
 - **Cache cục bộ có giới hạn** ở từng vùng: giảm latency và tải DB, kích thước theo traffic vùng, và **trả dữ liệu cũ khi backend hỏng** (xuống cấp nhẹ nhàng). Đổi lại: độ tươi, nhất quán giữa các cache; service không được phụ thuộc vào cache mới phục vụ được.
 - Thành phần Control (kiểm duyệt ảnh bằng ML) giới hạn 500/1.000 thread cho việc kiểm duyệt, nhưng một khách tải ảnh hàng loạt làm 500 thread đó **ăn hết CPU và RAM**, cả hai vùng chậm. Cách sửa: mỗi vùng một instance Control riêng.
 - Theo tác giả: **chạy trên cloud nhiều vùng không tự động là cô lập**; một service nhiều vùng vẫn có thể hành xử như service toàn cục. Service stateless dễ cô lập; DB khó hơn, có thể đọc cục bộ qua cache và chấp nhận nhất quán chậm giữa vùng.

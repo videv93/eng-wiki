@@ -2,7 +2,7 @@
 type: "source"
 company: "Stack Overflow"
 year: 2023
-year_note: "Ngày đăng 2023-09-05 (URL bài); pha 2 cắt chuyển ngày 2023-03-11. Phần tiếp của series, ngoài Roadmap đọc (sheet 'Tất cả bài')."
+year_note: "Ngày đăng 2023-09-05 (URL bài); pha 2 cutover ngày 2023-03-11. Phần tiếp của series, ngoài Roadmap đọc (sheet 'Tất cả bài')."
 stage: "4. Điều chỉnh"
 difficulty: "Khó"
 assessed_by: wiki
@@ -24,7 +24,7 @@ Sau pha 1, Teams đã chạy ở `stackoverflowteams.com` nhưng mới tách "b�
 ## Thay đổi chính
 - **Pha 2: tách hạ tầng ngay trong data center.**
   - Dựng môi trường Teams độc lập ở dev, deploy bằng **Octopus Deploy** (bỏ dần TeamCity).
-  - Viết **kịch bản 27 bước** (cấu hình IIS, chép DB `Sites` sang TFZ, tắt code Teams ở DMZ, deploy app vào TFZ, đổi load balancer) và **tập dượt trên dev**. Lần tập đầu dự kiến 1 giờ, sau 4 giờ thì bỏ: câu hỏi mới mất 5 phút mới hiện trên trang tổng quan, vì **sai tiền tố key Redis** dùng để báo cho TagEngine có câu hỏi mới. Sửa rồi tập lại. Cắt chuyển thật ngày 11/3/2023 không có incident.
+  - Viết **kịch bản 27 bước** (cấu hình IIS, chép DB `Sites` sang TFZ, tắt code Teams ở DMZ, deploy app vào TFZ, đổi load balancer) và **tập dượt trên dev**. Lần tập đầu dự kiến 1 giờ, sau 4 giờ thì bỏ: câu hỏi mới mất 5 phút mới hiện trên trang tổng quan, vì **sai tiền tố key Redis** dùng để báo cho TagEngine có câu hỏi mới. Sửa rồi tập lại. Cutover thật ngày 11/3/2023 không có incident.
 - **Pha 3: dựng read replica trên Azure, chọn lift-and-shift** để không đổi cùng lúc cả hạ tầng lẫn ứng dụng:
   - **Web:** ảnh VM dựng bằng **Packer** (gồm bản vá OS, IIS, .NET, chứng chỉ), chạy trên **VM Scale Set**. Ảnh là bất biến: cập nhật OS thì tạo VM mới rồi xoá VM cũ; nhờ đó bỏ được công cụ vá nội bộ Patcher, Ansible và Puppet. App thì **không** bake vào ảnh, vì build ảnh mất vài giờ còn deploy app mất vài phút.
   - Production có 4 VM 32 nhân, 128 GB RAM (nhiều RAM vì cache và TagServer). Mỗi VM chạy 6 app: web, API v2/v3, Scheduler, TeamsDbApi, StackMail, TagServer.
@@ -45,7 +45,7 @@ Theo bài: lift-and-shift để giảm rủi ro, hiện đại hoá sau khi đã
 - Muốn bỏ VM, chuyển app sang container (đã có AKS cho Elastic). Theo [[stackoverflow-2025-site-public-len-cloud]], sau đó họ chuyển hết lên Kubernetes.
 
 ## Bài học cho SWE
-- Tập dượt kịch bản cắt chuyển trên dev cho tới khi trơn tru; lỗi cấu hình nhỏ (tiền tố key) chỉ lộ ra khi tập.
+- Tập dượt kịch bản cutover trên dev cho tới khi trơn tru; lỗi cấu hình nhỏ (tiền tố key) chỉ lộ ra khi tập.
 - Sync dữ liệu bằng cách mở rộng cluster replica sang nơi mới rồi failover là mẫu chung, nhưng latency giữa hai nơi có thể làm failover tự động thất bại; cần sẵn phương án ép.
 - Ảnh bất biến cho OS nhưng deploy app riêng là thoả hiệp giữa tính bất biến và tốc độ.
 - Cách cô lập tenant (một alias mỗi tenant) có thể chạm giới hạn ẩn của hệ bên dưới khi số tenant lớn.

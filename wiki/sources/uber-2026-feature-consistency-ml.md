@@ -34,7 +34,7 @@ fulltext: true
 - Hai đường tính feature độc lập (online và offline) sẽ lệch nhau theo những cách nhỏ không ai thấy; ghi lại đúng thứ đã phục vụ là cách bỏ hẳn một đường.
 
 ## Bài học cho SWE
-- Ghi lại input thật của quyết định thay vì tính lại ở offline: nguồn sự thật duy nhất cho train.
+- Ghi lại input thật của quyết định thay vì tính lại ở offline: source of truth duy nhất cho train.
 - Ở quy mô lớn, tên trường dài và trường thừa là chi phí bandwidth; ánh xạ sang ID và chỉ gửi phần cần.
 - Lọc dữ liệu theo giá trị dùng về sau (chỉ ứng viên đã thành impression) trước khi lưu.
 - State của stream join phải được thiết kế (xoá sớm, chỉ giữ metadata), không để mặc định phình.

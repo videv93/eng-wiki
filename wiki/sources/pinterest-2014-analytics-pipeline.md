@@ -28,7 +28,7 @@ read_via: browser
 - **Pipeline batch:** xử lý hàng chục TB/ngày, chia thành khoảng **100 job** do Pinball (công cụ workflow nội bộ) quản lý; job "điều kiện" định kỳ kiểm dữ liệu đã có trên S3 thì kích hoạt. Job lỗi không chặn các job độc lập khác. Bốn giai đoạn: trích object và event (song song theo loại event) → gộp theo domain/profile → tìm top item → ghi vào HBase.
 - **Tăng tốc** khi pipeline mất tới **19 giờ** (2014), job viết bằng Hive và Cascading:
   1. job càng đơn giản càng tốt, lưu kết quả trung gian để tái dùng và **chạy tiếp từ checkpoint** khi lỗi;
-  2. giảm kích thước dữ liệu (I/O đĩa là nút cổ chai): job trích chung, chỉ giữ trường cần;
+  2. giảm kích thước dữ liệu (I/O đĩa là bottleneck): job trích chung, chỉ giữ trường cần;
   3. tránh `ORDER BY`; dùng `CLUSTER BY` + priority queue khi chỉ cần top N;
   4. **dữ liệu lệch** (vài profile/domain chiếm phần lớn) làm reducer không đều: nghiên cứu phân phối và cắt bớt bản ghi gần như không thể lọt vào kết quả;
   5. cân nhắc log thêm dữ liệu thay vì join; nếu phải join thì map join, bucket join;

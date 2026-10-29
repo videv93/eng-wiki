@@ -26,7 +26,7 @@ read_via: browser
 - **ZGCP** (Zillow Group Container Platform): tạo và quản lý cluster Kubernetes với CI/CD, observability, config/secret, autoscaling, **chi phí theo team**; archetype theo ngôn ngữ để dựng service trong vài phút.
 - **ZACS** (Zillow Analytics Compute Services): Spark trên Kubernetes sau một SDK/API; scheduler **YuniKorn** đặt **giới hạn theo team** để ai cũng có capacity dự đoán được; plugin orchestrator mới nên chuyển job chỉ cần đổi plugin spark-submit; JupyterLab nối ZACS qua SparkMagic.
 - **Streamz**: hơn **2 tỷ event/ngày**; producer tự tạo topic Kafka + bảng data lake đi kèm + job Flink, tất cả bằng Terraform, có chủ sở hữu để quy chi phí và alert; schema Avro gắn với event id để validate. **Data Portal** gom schema registry, data catalog, data contract, cấu hình phát hiện bất thường, metric, job SQL. **Luminaire contracts**: producer và consumer định nghĩa test trên dữ liệu stream/batch, chạy theo lịch, kết quả dùng làm kiểm tra sẵn sàng của dependency.
-- **ZEXPy** (Python/PySpark): interface cho nguồn exposure/metric, checkpoint dữ liệu trung gian theo trial, platform, segment để chạy lại từng phần và debug; chạy local giống hệt production nhờ ZACS. **AB Testing Hub** trên Data Portal: cấu hình, scorecard, cảnh báo SRM, ghi quyết định; **FastAB** là API nguồn sự thật duy nhất cho mọi thí nghiệm, kể cả trạng thái job để tự backfill.
+- **ZEXPy** (Python/PySpark): interface cho nguồn exposure/metric, checkpoint dữ liệu trung gian theo trial, platform, segment để chạy lại từng phần và debug; chạy local giống hệt production nhờ ZACS. **AB Testing Hub** trên Data Portal: cấu hình, scorecard, cảnh báo SRM, ghi quyết định; **FastAB** là API source of truth duy nhất cho mọi thí nghiệm, kể cả trạng thái job để tự backfill.
 - Kết quả trong 2 năm: số thí nghiệm **gấp 3**, tiết kiệm chi phí và thời gian (theo Zillow, không nêu số).
 
 ## Vì sao
@@ -35,7 +35,7 @@ read_via: browser
 
 ## Bài học cho SWE
 - Mua phần commodity (gán bucket), tự xây phần khác biệt (phân tích theo metric của doanh nghiệp).
-- Một API nguồn sự thật cho mọi thí nghiệm cho phép meta-analysis và học từ thí nghiệm cũ.
+- Một API source of truth cho mọi thí nghiệm cho phép meta-analysis và học từ thí nghiệm cũ.
 - Checkpoint từng stage của pipeline phân tích để chạy lại từng phần thay vì cả ngày dữ liệu.
 
 ## Liên quan

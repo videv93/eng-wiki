@@ -21,7 +21,7 @@ fulltext: true
 - **Ví dụ:** trả 1.000 yên = 600 yên điểm (service nội bộ A) + 400 yên thẻ (service ngoài), cộng 1.000 yên cho merchant (service nội bộ B), rồi gửi thông báo. Mỗi bước có thể timeout, và khi đó **không biết bước đó đã chạy hay chưa**. Ví dụ timeout ở bước thẻ: điểm đã bị trừ, nhưng không biết thẻ đã bị trừ chưa. Commit DB cục bộ thất bại ở cuối thì mất luôn ID giao dịch.
 - **XA/2PC** lo ngại về hiệu năng và khả dụng, và không áp dụng được cho service bên ngoài. Họ theo hướng **BASE** (eventual consistency, ưu tiên khả dụng), như eBay (2008) và Alipay với TCC.
 
-## Cách làm của PaymentService (ở tầng ứng dụng, không dùng distributed transaction của DB)
+## Cách làm của PaymentService (ở application layer, không dùng distributed transaction của DB)
 - **Chia giao dịch thành các pha**, ghi lại pha hiện tại. ID giao dịch nội bộ được **chốt thành một pha riêng trước mọi thao tác**. Độ mịn của pha chọn theo mức dễ retry và rollback; thao tác gọi service khác thường là một pha riêng, kèm journal log.
 - **Coordinator là một state machine:** mỗi pha có trạng thái, xử lý và chuyển trạng thái (Created → Paid / Failed → Refunded). Lỗi ở pha nào thì retry hoặc rollback theo chuyển trạng thái đã định nghĩa.
   - Lợi: bắt người viết nghĩ về phân pha từ đầu; dễ có cơ chế tự phục hồi chung.

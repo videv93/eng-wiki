@@ -31,7 +31,7 @@ fulltext: true
 - **Phát hành theo bậc:** live sync bắt đầu với **một shop**; index nhưng mặc định loại sản phẩm shop khỏi kết quả search; bật hiển thị qua feature flag cho người dùng nội bộ; rồi thêm shop vào whitelist bằng cấu hình. Historical sync chạy giờ thấp điểm, từ shop ít sản phẩm tới shop nhiều, chỉnh RPS theo capacity của cả service phụ thuộc, retry phần lỗi.
 
 ## Vì sao
-- Dữ liệu trong event có thể cũ hoặc thiếu; đọc lại từ nguồn sự thật đổi lấy độ đầy đủ, với giá là phụ thuộc vào API của hệ khác (cần retry, rate limit, xuống cấp nhẹ nhàng).
+- Dữ liệu trong event có thể cũ hoặc thiếu; đọc lại từ source of truth đổi lấy độ đầy đủ, với giá là phụ thuộc vào API của hệ khác (cần retry, rate limit, xuống cấp nhẹ nhàng).
 
 ## Bài học cho SWE
 - Hai đường (stream cho cái mới, batch cho cái cũ và để sửa) qua cùng một chỗ ghi, có bộ theo dõi chống trùng và chống sai thứ tự.

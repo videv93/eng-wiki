@@ -54,7 +54,7 @@ fulltext: true
 - Cache 2 tầng (RAM + Redis) cùng pub/sub để xoá bản trong RAM là mẫu đơn giản cho một web tier vài chục máy.
 - Phục vụ dữ liệu cũ trong khi refresh, cộng với khoá theo key để gộp các lần miss, chống được thundering herd khi cache hết hạn.
 - Trước khi cache, ước lượng tỉ lệ hit theo số biến thể; cache có hit thấp có thể làm hệ chậm đi.
-- Đặt cache sao cho không có nó hệ vẫn chạy được (Redis không phải nguồn sự thật của thứ gì), nhưng vẫn phải tập chạy khi không có nó.
+- Đặt cache sao cho không có nó hệ vẫn chạy được (Redis không phải source of truth của thứ gì), nhưng vẫn phải tập chạy khi không có nó.
 
 ## Liên quan
 - [[cache-va-invalidation]]

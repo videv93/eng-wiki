@@ -36,7 +36,7 @@ fulltext: true
 - Bộ nhớ: `maximum_table_memory` vượt thì chặn ghi, đọc vẫn chạy.
 
 ## Vì sao
-- Mỗi lựa chọn đi ra từ hai giả định: dữ liệu nằm trong RAM và cần thực thi SQL thật nhanh. Bỏ đĩa khỏi đường đọc thì nút thắt chuyển sang tranh chấp CPU và chi phí diễn giải query ([[chon-database-theo-workload]]).
+- Mỗi lựa chọn đi ra từ hai giả định: dữ liệu nằm trong RAM và cần thực thi SQL thật nhanh. Bỏ đĩa khỏi read path thì bottleneck chuyển sang tranh chấp CPU và chi phí diễn giải query ([[chon-database-theo-workload]]).
 - Đĩa chỉ còn dùng cho ghi tuần tự theo nhóm, nên group commit là cách lấy throughput ghi ([[batching-va-round-trip]]).
 
 ## Bài học cho SWE

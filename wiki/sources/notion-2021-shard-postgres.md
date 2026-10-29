@@ -22,11 +22,11 @@ fulltext: true
 - Theo Notion, scale dọc bằng nút "Resize Instance" không bền: hiệu năng và các tiến trình bảo trì xuống cấp trước khi chạm trần phần cứng.
 
 ## Thay đổi chính
-- **Shard ở tầng ứng dụng**, không dùng Citus hay Vitess, vì muốn kiểm soát cách phân bố dữ liệu và không muốn logic cluster "mờ". Họ cũng đã cân nhắc và loại DynamoDB (quá rủi ro) và Postgres trên NVMe bare-metal (tốn công backup và replication).
+- **Shard ở application layer**, không dùng Citus hay Vitess, vì muốn kiểm soát cách phân bố dữ liệu và không muốn logic cluster "mờ". Họ cũng đã cân nhắc và loại DynamoDB (quá rủi ro) và Postgres trên NVMe bare-metal (tốn công backup và replication).
 - **Shard gì:** bảng `block` cùng **mọi bảng nối tới block qua khoá ngoại** (space, discussion, comment...). Lý do: nếu block và comment nằm khác DB thì xoá block không còn nằm trong một transaction.
 - **Khoá shard: workspace ID.** Mỗi block thuộc đúng một workspace, và user thường chỉ truy vấn trong một workspace, nên tránh được phần lớn join xuyên shard.
 - **Dung lượng (dự phóng 2 năm):** cần ít nhất 60K IOPS; mỗi bảng tối đa 500 GB, mỗi DB vật lý tối đa 10 TB. Họ chọn **480 shard logic trên 32 DB vật lý** (mỗi shard là một Postgres schema, 15 schema mỗi DB). 480 chia hết cho rất nhiều số, nên có thể đi 32 → 40 → 48 host thay vì phải gấp đôi như 512.
-- **Bảng riêng cho mỗi schema** thay vì partitioned table, để chỉ có **một nguồn sự thật** cho định tuyến workspace → shard, nằm trong ứng dụng.
+- **Bảng riêng cho mỗi schema** thay vì partitioned table, để chỉ có **một source of truth** cho định tuyến workspace → shard, nằm trong ứng dụng.
 - **Migration:**
   1. **Dual write qua audit log:** ghi mọi thay đổi vào một bảng audit, một script catch-up áp sang shard. Logical replication không theo kịp lượng ghi vào `block` ở bước snapshot ban đầu. Họ chuẩn bị sẵn **audit log ngược** để quay về monolith.
   2. **Backfill:** khoảng 3 ngày trên máy 96 CPU, **so version bản ghi** để không ghi đè dữ liệu mới hơn.
@@ -35,7 +35,7 @@ fulltext: true
 
 ## Bài học (Notion tự nêu)
 - **Shard sớm hơn:** chờ tới khi DB quá tải nên mọi thao tác migration phải rất tiết kiệm. Không backfill được cột workspace ID vào DB cũ (sẽ thêm tải), không dùng được logical replication.
-- **Nhắm tới không downtime:** nút cổ chai là throughput của script catch-up. Thêm một tuần tối ưu để catch-up dưới 30 giây thì đã có thể chuyển ở load balancer mà không downtime.
+- **Nhắm tới không downtime:** bottleneck là throughput của script catch-up. Thêm một tuần tối ưu để catch-up dưới 30 giây thì đã có thể chuyển ở load balancer mà không downtime.
 - **Gộp khoá:** bảng shard giờ dùng khoá kép (`id`, `space_id`), nên phải truyền `space_id` khắp ứng dụng. Đã full scan thì nên gộp thành một khoá mới.
 - Chú thích của Notion: shard quá sớm có thể **khoá cứng mô hình sản phẩm**, ví dụ shard theo user rồi sản phẩm chuyển sang theo team.
 

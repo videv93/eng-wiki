@@ -31,8 +31,8 @@ fulltext: true
 - **Ghi đua vào hai backend**, trả thành công khi **bên đầu tiên** xác nhận; bên lỗi được đưa vào queue đối soát nền.
 
 ## Cách triển khai
-1. Ghi nền từ SGW sang backend mới để đo hiệu năng và lỗi dưới tải thật mà không chạm đường đọc.
-2. Copy dữ liệu cũ sang qua KVSP. Từ đây có thể **failover tay trong vài phút**: điểm hỏng đơn đã được gỡ.
+1. Ghi nền từ SGW sang backend mới để đo hiệu năng và lỗi dưới tải thật mà không chạm read path.
+2. Copy dữ liệu cũ sang qua KVSP. Từ đây có thể **failover tay trong vài phút**: single point of failure đã được gỡ.
 3. Bật active-active cho namespace nội bộ trước, tăng rất chậm, so sánh kết quả hai backend **sau khi đã trả response** cho user nên không thêm latency.
 4. Phát hiện hồi quy **read-your-own-write** trong cùng PoP (không có trong tài liệu nhưng khách đã dựa vào), rollback tạm. Dựng framework test đối kháng (đọc ghi xen kẽ dày trên vài key từ nhiều nơi) để đo tỉ lệ vi phạm, thiết kế lại cách điền và invalidate cache rồi mới bật lại.
 

@@ -35,7 +35,7 @@ fulltext: true
 - Gom nhiều PR khấu hao chi phí deploy và kiểm tra, nhưng gom thủ công (train) để một PR xấu kéo cả nhóm. Tự động gom, tự loại phần xung đột giữ được lợi ích của batch mà không mất throughput.
 
 ## Bài học cho SWE
-- Khi số thay đổi tăng, quy trình tuần tự hoặc gom thủ công thành nút thắt; đo cả thời gian chờ lẫn mức hài lòng của developer.
+- Khi số thay đổi tăng, quy trình tuần tự hoặc gom thủ công thành bottleneck; đo cả thời gian chờ lẫn mức hài lòng của developer.
 - Chọn rõ ưu tiên: throughput toàn hệ hay công bằng cho từng thay đổi.
 - Thay hệ deploy đang dùng hằng ngày phải đi từng pha, không có cửa sổ dừng dài.
 

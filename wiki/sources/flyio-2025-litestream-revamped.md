@@ -31,7 +31,7 @@ fulltext: true
 
 ## Bài học cho SWE
 - Ghi log trang thô thì đơn giản nhưng khôi phục chậm; log theo transaction có compaction giữ thời gian khôi phục có trần.
-- Tính năng mới của tầng lưu trữ (conditional write) có thể thay một hệ đồng thuận riêng (Consul) cho bài toán một leader.
+- Tính năng mới của storage layer (conditional write) có thể thay một hệ đồng thuận riêng (Consul) cho bài toán một leader.
 - Công cụ dễ triển khai thắng công cụ mạnh hơn nhưng đòi thêm hạ tầng.
 
 ## Liên quan

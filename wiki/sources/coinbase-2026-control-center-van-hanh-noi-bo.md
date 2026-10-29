@@ -45,7 +45,7 @@ read_via: browser
 - Thuộc tính không được phép thoái lui (authorization, audit, rate limit) nên là bước bắt buộc trong đường đi của request, không phải thứ từng handler tự nhớ làm.
 - Quyền gắn với việc đang làm và tự hết hạn thay cho danh sách quyền thường trực.
 - Tách đề xuất khỏi thực thi cho thao tác nhạy cảm: một mẫu cho cả phê duyệt, idempotency và audit.
-- Platform tập trung tránh thành nút cổ chai bằng cách để phần mở rộng phổ biến là đổi cấu hình, phần hiếm là một công thức cố định.
+- Platform tập trung tránh thành bottleneck bằng cách để phần mở rộng phổ biến là đổi cấu hình, phần hiếm là một công thức cố định.
 
 ## Liên quan
 - [[coinbase-2026-temporal-cloud]] · [[coinbase-2018-odin-deployer]] · [[linkedin-2019-authorization-quy-mo]] · [[uber-2023-abac-charter]] · [[clickhouse-2023-internal-data-warehouse]] (quyền khẩn cấp tự hết hạn)

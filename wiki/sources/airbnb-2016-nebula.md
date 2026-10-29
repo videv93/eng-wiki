@@ -32,7 +32,7 @@ fulltext: true
 - Theo Airbnb, không muốn xây thêm một storage vật lý; trừu tượng hoá để có thể đổi DynamoDB sang HBase mà ứng dụng không biết.
 
 ## Bài học cho SWE
-- Tách đường ghi realtime (delta) khỏi đường dữ liệu lớn (snapshot tĩnh) và ghép ở lúc đọc là cách có cả latency thấp lẫn thao tác hàng loạt rẻ.
+- Tách write path realtime (delta) khỏi đường dữ liệu lớn (snapshot tĩnh) và ghép ở lúc đọc là cách có cả latency thấp lẫn thao tác hàng loạt rẻ.
 - Index/dữ liệu dẫn xuất build offline và deploy như artifact thì rollback và scale-out dễ.
 
 ## Liên quan

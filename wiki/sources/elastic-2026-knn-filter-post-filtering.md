@@ -36,12 +36,12 @@ fulltext: true
 - **Giới hạn họ tự nêu:** filter trong benchmark gần như độc lập với vector (chưa đo filter tương quan mạnh); nhiều segment làm lợi thế nhỏ đi. Hướng tiếp: ước tính tốt hơn bằng thống kê trường hoặc lấy mẫu, phát hiện tương quan trước, chọn theo chi phí của loại filter chứ không chỉ độ chọn lọc, quyết định theo từng segment.
 
 ## Vì sao
-- Theo Elastic, sau khi phép so khoảng cách đã được tối ưu (lượng tử hoá, SIMD), nút thắt của query vector có filter chuyển sang việc dựng filter; cải tiến đáng giá là nhận ra filter không cần chạy trên 10 triệu tài liệu để trả lời câu hỏi về 10.
+- Theo Elastic, sau khi phép so khoảng cách đã được tối ưu (lượng tử hoá, SIMD), bottleneck của query vector có filter chuyển sang việc dựng filter; cải tiến đáng giá là nhận ra filter không cần chạy trên 10 triệu tài liệu để trả lời câu hỏi về 10.
 
 ## Bài học cho SWE
 - Đây là một **query planner** thu nhỏ: ước tính độ chọn lọc từ thống kê rẻ, chọn kế hoạch, và có đường lùi đúng đắn khi ước tính sai.
 - Đặt ngưỡng xác suất (trung bình + Z·độ lệch) thay vì trung bình khi cần "đủ k với xác suất cao".
-- Khi tối ưu thứ đắt nhất, nút thắt dời sang chỗ trước đây không ai đo.
+- Khi tối ưu thứ đắt nhất, bottleneck dời sang chỗ trước đây không ai đo.
 
 ## Liên quan
 - [[qdrant-2026-filtered-vector-search-acorn]] (cùng bài toán, sửa ở đồ thị) · [[cockroach-2025-cspann-vector-index]] (filter ngoài cột tiền tố chưa dùng được index) · [[render-2024-postgres-stats]]

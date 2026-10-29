@@ -23,7 +23,7 @@ fulltext: true
 
 ## Thay đổi chính
 - **Index theo topic partition** (mọi topic chung hai đoạn tiền tố, ví dụ `app/codestore`), vì một instance có gần một triệu topic, index từng topic không khả thi. Khi client xin message, Aria merge n-đường các index bằng min-heap để dựng lại luồng đúng thứ tự.
-- Viết công cụ benchmark nhiều kịch bản recovery trước; profiling thấy min-heap là nút cổ chai. Cho agent dựng năm bản heap và profile qua đêm; `fast_heap_unboxed` nhanh gấp 2 lần.
+- Viết công cụ benchmark nhiều kịch bản recovery trước; profiling thấy min-heap là bottleneck. Cho agent dựng năm bản heap và profile qua đêm; `fast_heap_unboxed` nhanh gấp 2 lần.
 - **Block pool dùng chung** (mỗi block 1.024 entry) thay vì ring buffer riêng cho mỗi index: message nhỏ nhất 32 byte, nếu cấp theo trường hợp xấu nhất thì mỗi index tới 2 GB. Block được thu hồi khi mọi message trong nó đã rời ring buffer.
 - **Chia subtree store thích ứng:** trên đĩa, heuristic cũ tách store theo ba đoạn đầu của topic, nên một topic 2,72 GB nằm chung store với topic 10 MB. Thuật toán mới (clustering tham lam + binary search theo khối lượng message từng topic) cho topic lớn store riêng, gộp các topic nhỏ. Người dùng không còn phải hiểu chi tiết nội bộ khi đặt tên topic.
 - Kiểm chứng bằng expect test, property-based test (chia cây ngẫu nhiên, nội dung và thứ tự message không đổi), chạy trong Antithesis, và một "bầy" agent soát code.

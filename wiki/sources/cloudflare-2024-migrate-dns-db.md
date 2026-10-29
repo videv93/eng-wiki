@@ -25,7 +25,7 @@ fulltext: true
 **Chuẩn bị (nhiều năm):**
 - *Tách "zone" khỏi "DNS record"*: hai khái niệm vốn gắn chặt, nhưng zone đã thành nơi chứa cấu hình của nhiều sản phẩm khác, nên chỉ dời record.
 - **Chặn truy cập trực tiếp vào DB**: hơn 20 service viết bằng 5 ngôn ngữ chuyển sang dùng một **gRPC API nội bộ** cho DNS record. Team DNS kiểm soát được ai đọc gì, với tốc độ nào; rate limit và cache được.
-- Logic trước đây nằm ở mức SQL (kiểm tra giới hạn số record của zone, audit) được chuyển lên tầng ứng dụng.
+- Logic trước đây nằm ở mức SQL (kiểm tra giới hạn số record của zone, audit) được chuyển lên application layer.
 
 **Yêu cầu migration:** không mất dữ liệu và **chứng minh được** là không mất; downtime dưới 1 phút; **chuyển được hai chiều** (để rollback); partition bảng mới theo `mod(zone_id, n)`; DB cũ vẫn đọc được dữ liệu đã dời (qua foreign table, làm lối thoát khẩn cấp); tại mỗi thời điểm chỉ một DB được ghi. Họ loại pgLogical vì lo hiệu năng và khả năng audit.
 

@@ -20,7 +20,7 @@ fulltext: true
 - **Vì sao test là chưa đủ:** đọc code cũ dễ sót logic; có phần không có test; ứng dụng quan trọng nên không được downtime.
 
 ## Thay đổi chính
-**Parallel Run** (theo Sam Newman): gọi cả hai bản cài đặt, so sánh kết quả, nhưng chỉ một bên là nguồn sự thật (bên cũ) cho tới khi bên mới đáng tin.
+**Parallel Run** (theo Sam Newman): gọi cả hai bản cài đặt, so sánh kết quả, nhưng chỉ một bên là source of truth (bên cũ) cho tới khi bên mới đáng tin.
 - **Luồng:**
   1. Monolith trả lời client ngay (không làm chậm user);
   2. sau đó POST bản sao request + response sang endpoint `/consistency-checks` của service mới, nhận ngay **202** (xử lý bất đồng bộ, monolith không phải chờ);

@@ -26,7 +26,7 @@ fulltext: true
 ## Thay đổi chính
 - **Partial response bằng `FieldMask`**: BFF chỉ định những trường cần, VAS chỉ lấy phần đó. Dùng Twinagle (IDL protobuf theo giao thức Twirp). Đánh đổi: schema aggregate gắn chặt hơn với topology service. Họ cân nhắc GraphQL nhưng không chọn vì chi phí migrate khỏi stack hiện tại.
 - **Thêm command (thao tác ghi) vào VAS**: tải, like, repost track. Ví dụ "like": service Likes chỉ lưu liên kết, không biết phân quyền track, nên kiểm tra quyền đặt ở Tracks VAS rồi mới gọi Likes. Tách **query/command** theo tinh thần CQRS: đọc và ghi có thể dựa trên các service và kho khác nhau mà phía trên không cần biết.
-- **Domain Gateway:** một entity (track) được dùng ở nhiều domain với mẫu truy cập và phân quyền khác nhau (Consumer và Creator, hai team khác nhau). Thay vì một VAS ôm mọi thứ (dễ thành điểm nghẽn và dính chặt), mỗi domain có **một gateway riêng** trên cùng tầng Foundation, đóng vai anti-corruption layer.
+- **Domain Gateway:** một entity (track) được dùng ở nhiều domain với mẫu truy cập và phân quyền khác nhau (Consumer và Creator, hai team khác nhau). Thay vì một VAS ôm mọi thứ (dễ thành bottleneck và dính chặt), mỗi domain có **một gateway riêng** trên cùng tầng Foundation, đóng vai anti-corruption layer.
 - Theo SoundCloud, đổi lại là **chấp nhận một mức nhân bản** để có tự chủ và khả năng scale. Hợp khi các domain có mẫu truy cập rất khác nhau, hoặc team khó phối hợp (khác múi giờ).
 
 ## Vì sao

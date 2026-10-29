@@ -18,7 +18,7 @@ fulltext: true
 
 ## Bối cảnh
 - Mọi app Rails ở Doximity nói chuyện với Kafka qua gem nội bộ `dox-messaging`, vốn bọc **ruby-kafka**: API thân thiện hơn, ép best practice, mặc định hợp với use case của họ.
-- Khi dùng Kafka nhiều hơn: nút thắt ở service phía sau consumer, ruby-kafka chậm ra tính năng, và nhất là **heartbeat chạy chung thread với xử lý**. Heartbeat chỉ gửi khi consumer poll, tức là khi mọi message trước đã xử lý xong; quá hạn heartbeat thì cả consumer group rebalance. Xử lý chậm làm rebalance lặp liên tục: **"rebalancing storm"**, mọi xử lý đứng lại.
+- Khi dùng Kafka nhiều hơn: bottleneck ở service phía sau consumer, ruby-kafka chậm ra tính năng, và nhất là **heartbeat chạy chung thread với xử lý**. Heartbeat chỉ gửi khi consumer poll, tức là khi mọi message trước đã xử lý xong; quá hạn heartbeat thì cả consumer group rebalance. Xử lý chậm làm rebalance lặp liên tục: **"rebalancing storm"**, mọi xử lý đứng lại.
 - Thêm consumer (tới bằng số partition) gần như không giúp, thường còn tệ hơn: càng nhiều consumer càng dễ có một cái quá hạn heartbeat.
 
 ## Thay đổi chính

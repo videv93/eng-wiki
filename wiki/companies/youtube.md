@@ -7,7 +7,7 @@ sources: 1
 # YouTube
 
 ## Mạch tiến hoá
-Nguồn duy nhất trong wiki là bản tóm tắt của HighScalability (2007) cho một talk của YouTube, nguồn thứ cấp với số liệu 2006–2007: 100 triệu lượt xem/ngày với một nhóm rất nhỏ, vòng lặp tìm và sửa nút thắt nhiều lần mỗi ngày. Video phổ biến lên CDN, video long tail phục vụ từ colo nơi cache ít tác dụng; thumbnail nhiều file nhỏ khó hơn video và được chuyển sang BigTable; database đi từ master + read slave sang shard theo user, giảm 30% phần cứng [[youtube-2007-highscalability-kien-truc]].
+Nguồn duy nhất trong wiki là bản tóm tắt của HighScalability (2007) cho một talk của YouTube, nguồn thứ cấp với số liệu 2006–2007: 100 triệu lượt xem/ngày với một nhóm rất nhỏ, vòng lặp tìm và sửa bottleneck nhiều lần mỗi ngày. Video phổ biến lên CDN, video long tail phục vụ từ colo nơi cache ít tác dụng; thumbnail nhiều file nhỏ khó hơn video và được chuyển sang BigTable; database đi từ master + read slave sang shard theo user, giảm 30% phần cứng [[youtube-2007-highscalability-kien-truc]].
 
 ## Timeline
 Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).

@@ -31,7 +31,7 @@ fulltext: true
 - **Cải thiện factory thành việc chính:** mỗi lượt chạy kết thúc ở một trong bốn trạng thái: success, flawed (sửa prompt, ngữ cảnh, thêm eval), blocked (thiếu credential, dịch vụ, phụ thuộc, cần cung cấp), manual (ranh giới cố ý, xem có nên bỏ không). Chỉ success mới ship.
 
 ## Bài học cho SWE
-- Nút thắt là sự chú ý của người duyệt; thiết kế agent để giảm công duyệt (bằng chứng, chấm rủi ro) có lợi hơn chỉ tăng số PR sinh ra.
+- Bottleneck là sự chú ý của người duyệt; thiết kế agent để giảm công duyệt (bằng chứng, chấm rủi ro) có lợi hơn chỉ tăng số PR sinh ra.
 - Chia agent theo việc nhỏ có eval riêng dễ kiểm hơn một agent đa năng.
 - Khi factory chạy trên input công khai, sandbox, secret tối thiểu và kiểm soát network là tiền đề, không phải tính năng thêm.
 

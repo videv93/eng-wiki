@@ -38,7 +38,7 @@ fulltext: true
 - **Chuẩn bị cho lỗi:**
   - **retry** với exponential backoff có jitter;
   - worker đọc Kafka bất đồng bộ thì ít lo latency và có **checkpoint** để chạy tiếp sau khi crash; synchronous write trong request thì client phải tự retry;
-  - **refeed** index tìm kiếm từ kho nguồn sự thật: ngay khi phát hiện thiếu document, hoặc định kỳ bằng job nền. Refeed dày thì tốn tài nguyên, thưa thì bất nhất kéo dài.
+  - **refeed** index tìm kiếm từ kho source of truth: ngay khi phát hiện thiếu document, hoặc định kỳ bằng job nền. Refeed dày thì tốn tài nguyên, thưa thì bất nhất kéo dài.
 
 ## Vì sao (theo Tinder)
 Shard theo địa lý nghĩa là document phải di chuyển, và mỗi lần di chuyển là một thao tác không nguyên tử trải trên hai kho. Thứ tự ghi cộng với đọc strong consistency khử được phần lớn bất nhất; phần còn lại do retry và refeed lo.
@@ -46,7 +46,7 @@ Shard theo địa lý nghĩa là document phải di chuyển, và mỗi lần di
 ## Bài học cho SWE
 - **Khoá shard có thể đổi giá trị** (vị trí user) thì dời giữa shard là việc thường ngày, không phải ngoại lệ. Phải thiết kế thứ tự ghi cho nó.
 - Ghi tuần tự theo key bằng partition của log (Kafka) là cách phổ biến để có thứ tự mà không cần lock toàn cục.
-- Search index nên coi là **dữ liệu dẫn xuất** dựng lại được từ nguồn sự thật (refeed).
+- Search index nên coi là **dữ liệu dẫn xuất** dựng lại được từ source of truth (refeed).
 - Retry phải có jitter, nếu không sẽ thành retry storm (xem [[hot-partition-va-thundering-herd]]).
 
 ## Liên quan

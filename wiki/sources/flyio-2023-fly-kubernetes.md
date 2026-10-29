@@ -21,7 +21,7 @@ fulltext: true
 ## Bối cảnh
 - Fly.io chạy container dưới dạng microVM (Firecracker) trên máy tự đặt ở hàng chục region. Lúc đầu dùng **Nomad**, kèm proxy Anycast tự viết bằng Rust và private network WireGuard/IPv6 trên eBPF.
 - Theo Fly.io, đặc trưng của orchestrator "chuẩn" là **scheduler toàn cục** biết chỗ trống trên mọi máy. Với **hơn 200.000 ứng dụng** trên mọi châu lục (2023), latency ánh sáng làm việc giữ một bức tranh toàn cục chính xác trở nên khó. Thêm nữa, scheduler muốn bin-packing tối ưu nên có khi đặt app ở Rio khi khách xin São Paulo.
-- Họ đã thay đồng thuận toàn cục bằng **trạng thái cục bộ trên mỗi máy** (mỗi máy là nguồn sự thật cho app trên nó) và một "scheduler" kiểu thị trường đấu giá tài nguyên trong region. Lời gọi Fly Machines API có thể **thất bại** chứ không tự đi tìm chỗ khác như Nomad hay K8s.
+- Họ đã thay đồng thuận toàn cục bằng **trạng thái cục bộ trên mỗi máy** (mỗi máy là source of truth cho app trên nó) và một "scheduler" kiểu thị trường đấu giá tài nguyên trong region. Lời gọi Fly Machines API có thể **thất bại** chứ không tự đi tìm chỗ khác như Nomad hay K8s.
 
 ## Thay đổi chính
 - Phần "tìm chỗ khác, retry" được tách khỏi orchestrator và giao cho thành phần phía trên: thường là CLI `flyctl`, nhưng ai cũng có thể dựng orchestrator riêng trên API.

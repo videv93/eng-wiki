@@ -33,7 +33,7 @@ read_via: browser
 - **Hai kiểu policy:** kiểu xét toàn bộ cấu hình (thêm policy mới là lộ mọi vi phạm cũ, xử lý bằng *waiver* theo resource ID + policy ID) và kiểu chỉ xét thay đổi trong PR (mở cổng 22 thì cần chủ sở hữu được chỉ định gõ `atlantis approve`; lần plan sau không báo lại).
 
 ## Vì sao
-- Theo Loveholidays: một đội hạ tầng duyệt mọi PR không scale và biến thành nút cổ chai, khiến người ta nhờ làm hộ thay vì tự làm; đưa tuân thủ vào pipeline giữ được self-serve mà vẫn thấy hạ tầng nào đang được tạo. Atlantis đã chạy production khoảng một năm lúc viết bài.
+- Theo Loveholidays: một đội hạ tầng duyệt mọi PR không scale và biến thành bottleneck, khiến người ta nhờ làm hộ thay vì tự làm; đưa tuân thủ vào pipeline giữ được self-serve mà vẫn thấy hạ tầng nào đang được tạo. Atlantis đã chạy production khoảng một năm lúc viết bài.
 
 ## Bài học cho SWE
 - Cổng tuân thủ nên chạy trên kết quả đã tính (plan) chứ không trên mã nguồn, vì đó mới là thứ sẽ được áp dụng.

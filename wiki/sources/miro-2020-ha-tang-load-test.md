@@ -25,7 +25,7 @@ fulltext: true
 - **Dùng cùng công cụ với production:** Terraform tạo/xoá môi trường, Ansible cấu hình và khởi động, script Python tự viết để scale theo tải; cả quy trình gói trong sáu lệnh.
 - **Autoscale trong test giống production:** board server và API server tự scale (ví dụ 4 lúc đầu, tới 40 ở đỉnh), chỉ thêm server khi server hiện có đã đầy (ví dụ CPU 50%). Lợi ích phụ: test cho biết cần bao nhiêu capacity cho mức user **production chưa từng gặp**.
 - **Monitoring của test = monitoring của production** (ELK, Prometheus, Grafana, cùng metric): khỏi dựng hệ mới, và đồng thời kiểm chính monitoring: nếu lúc test thiếu dữ liệu để phân tích một vấn đề thì khi vấn đề đó xảy ra ở production cũng sẽ thiếu.
-- **Báo cáo chuẩn hoá ở một chỗ:** đặc tả môi trường, kịch bản dạng đọc được, kết quả cho cả dev lẫn quản lý, biểu đồ nút thắt; tự sinh qua API công khai của chính Miro để so sánh giữa các lần chạy.
+- **Báo cáo chuẩn hoá ở một chỗ:** đặc tả môi trường, kịch bản dạng đọc được, kết quả cho cả dev lẫn quản lý, biểu đồ bottleneck; tự sinh qua API công khai của chính Miro để so sánh giữa các lần chạy.
 - **IaC để team tự viết load test:** khi đội dev tăng nhanh, không còn ai nắm cả sơ đồ production và tài liệu lỗi thời, nên team không thiết kế được test. Code hạ tầng thay tài liệu; test DB ở bài 1 được chuyển thành script dựng môi trường trong bảy phút trên một tài khoản AWS trống. Dùng OpenStack thay AWS khi được để tiết kiệm.
 
 ## Vì sao

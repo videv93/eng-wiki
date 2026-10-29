@@ -21,7 +21,7 @@ fulltext: true
 - Theo LinkedIn, release Apache không có bước test quy mô vì test quy mô đắt và nhiều dev không có cluster lớn. Cluster Hadoop của họ từ hàng trăm lên hàng nghìn node, hàng trăm nghìn ứng dụng mỗi ngày, nhu cầu gần gấp đôi mỗi năm.
 
 ## Thay đổi chính
-- Thu bài toán về **NameNode** (giữ toàn bộ metadata, điểm nghẽn khi cluster lớn). Ba yếu tố: số DataNode, số và cấu trúc object (file, block), và workload client.
+- Thu bài toán về **NameNode** (giữ toàn bộ metadata, bottleneck khi cluster lớn). Ba yếu tố: số DataNode, số và cấu trúc object (file, block), và workload client.
 - **Dynamometer** là ứng dụng YARN gồm ba phần:
   - **Hạ tầng giả lập:** một NameNode thật nạp **FsImage của production**; nhiều DataNode giả mỗi máy (`SimulatedFSDataset`, chỉ có metadata block, không có dữ liệu), nhận block theo FsImage đã chia.
   - **Workload:** phát lại **audit log** của NameNode production bằng job MapReduce chỉ có map, chia audit log theo IP nguồn để giữ thứ tự các request liên quan; có thể phát nhanh hơn để dự đoán tải tương lai.
@@ -33,7 +33,7 @@ fulltext: true
 - Lỗi quy mô chỉ hiện ở quy mô thật và workload thật; benchmark tổng hợp (NNThroughputBenchmark, TestDFSIO, SLG) không tái hiện được namespace và chuỗi thao tác của production.
 
 ## Bài học cho SWE
-- Khi điểm nghẽn là một thành phần trung tâm, giả lập đúng thành phần đó với metadata và workload thật, còn phần còn lại làm giả rẻ.
+- Khi bottleneck là một thành phần trung tâm, giả lập đúng thành phần đó với metadata và workload thật, còn phần còn lại làm giả rẻ.
 - Phát lại audit log là cách có workload thật mà không cần người dùng thật làm chuột bạch.
 - Mở rộng cluster cũng là một thay đổi rủi ro cần test, nhất là khi chi phí thao tác tăng theo kích thước cluster.
 

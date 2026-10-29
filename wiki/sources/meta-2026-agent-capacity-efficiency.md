@@ -18,7 +18,7 @@ fulltext: true
 
 ## Bối cảnh
 - Với code phục vụ hơn 3 tỉ người, hồi quy hiệu năng 0,1% đã là lượng điện đáng kể. Chương trình Capacity Efficiency của Meta có hai mặt: **tấn công** (tìm cơ hội tối ưu code đang chạy) và **phòng thủ** (phát hiện hồi quy trong production, truy về PR gây ra, giảm nhẹ).
-- FBDetect phát hiện hồi quy nhỏ tới 0,005% trong môi trường nhiễu và bắt hàng nghìn hồi quy mỗi tuần; truy nguyên nhân về PR bằng kỹ thuật truyền thống (tương quan hàm bị hồi quy với PR gần đây). Nút thắt còn lại là **thời gian của engineer** để xử lý: hồi quy thường bị revert (chậm phát triển) hoặc bị bỏ qua (tốn tài nguyên).
+- FBDetect phát hiện hồi quy nhỏ tới 0,005% trong môi trường nhiễu và bắt hàng nghìn hồi quy mỗi tuần; truy nguyên nhân về PR bằng kỹ thuật truyền thống (tương quan hàm bị hồi quy với PR gần đây). Bottleneck còn lại là **thời gian của engineer** để xử lý: hồi quy thường bị revert (chậm phát triển) hoặc bị bỏ qua (tốn tài nguyên).
 
 ## Thay đổi chính
 - **Nhận ra hai bài toán cùng cấu trúc** (gom ngữ cảnh → áp kiến thức chuyên môn → tạo bản sửa), nên làm **một nền tảng** thay vì hai hệ AI:

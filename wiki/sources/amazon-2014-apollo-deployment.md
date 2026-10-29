@@ -19,7 +19,7 @@ fulltext: true
 > Bài ngắn của CTO Amazon, viết nhân dịp ra mắt AWS CodeDeploy (có phần quảng bá). Sheet trỏ tới bài ZDNet tóm tắt; wiki dùng bài gốc. Bài không nêu năm Apollo ra đời ("nhiều năm trước").
 
 ## Bối cảnh
-- Khi chuyển sang **service-oriented architecture**, Amazon tách phần mềm thành nhiều service nhỏ và tổ chức thành các team nhỏ tự chủ, mỗi team sở hữu cả phát triển lẫn vận hành một service. Team ra tính năng nhanh hơn, nhưng **deploy thành nút cổ chai**: các bước tay làm chậm release và gây lỗi do con người.
+- Khi chuyển sang **service-oriented architecture**, Amazon tách phần mềm thành nhiều service nhỏ và tổ chức thành các team nhỏ tự chủ, mỗi team sở hữu cả phát triển lẫn vận hành một service. Team ra tính năng nhanh hơn, nhưng **deploy thành bottleneck**: các bước tay làm chậm release và gây lỗi do con người.
 - Nhiều team tự tự động hoá deploy, nhưng việc này khó hơn tưởng: deploy lên một máy thì dễ (SSH, chạy script), còn ứng dụng của Amazon chạy trên **đội máy lớn qua nhiều data center**, không được downtime, nên phải xếp thứ tự cập nhật khi máy đang nhận traffic và xử lý đúng mọi kiểu lỗi.
 
 ## Thay đổi chính
@@ -36,7 +36,7 @@ fulltext: true
 - Kiến trúc nhiều service nhỏ chỉ nhanh khi deploy rẻ và an toàn; logic deploy an toàn trên fleet lớn đủ khó để đáng làm một lần ở nền tảng chung.
 
 ## Bài học cho SWE
-- Microservice và team tự chủ đẩy nút cổ chai sang deploy; đầu tư nền tảng deploy chung đi cùng với việc tách service ([[nen-tang-noi-bo-cho-service]]).
+- Microservice và team tự chủ đẩy bottleneck sang deploy; đầu tư nền tảng deploy chung đi cùng với việc tách service ([[nen-tang-noi-bo-cho-service]]).
 - Các thành phần cơ bản của deploy an toàn trên fleet đã có từ trước 2014: rolling theo phần, chia đều theo vùng lỗi, **ngưỡng tự dừng**, ưu tiên sửa máy lỗi khi rollback ([[deploy-va-release-an-toan]]).
 - Ghi lại trạng thái deploy theo từng máy để trả lời "đang chạy bản nào ở đâu" khi điều tra incident.
 

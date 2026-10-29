@@ -28,7 +28,7 @@ fulltext: true
   - **Quá nhiều thành phần nhỏ mở mã nguồn**: sở hữu phân mảnh qua nhiều tổ chức, khó giữ chúng chạy cùng nhau.
 
 ## Thay đổi chính (Galene)
-- Giữ Lucene chỉ làm tầng index; **bỏ hết** Sensei, Search Content Store, Zoie và các thành phần khác. Galene là **một framework thống nhất**, không tách nhỏ để mở mã nguồn riêng.
+- Giữ Lucene chỉ làm index layer; **bỏ hết** Sensei, Search Content Store, Zoie và các thành phần khác. Galene là **một framework thống nhất**, không tách nhỏ để mở mã nguồn riêng.
 - **Đường query:** Federator (viết lại query bằng plugin rewriter: sửa chính tả, từ đồng nghĩa, cá nhân hoá theo đồ thị) → nhiều vertical (member, job, company) → Broker của mỗi vertical (viết lại thêm, fan-out tới Searcher, gộp hoặc rerank) → Searcher trên **một shard** (retrieve, chấm điểm bằng plugin scorer). Federator và Broker là cùng một hệ với plugin khác nhau; blend nhiều vertical ở Federator.
 - **Dựng index offline trên Hadoop** bằng chuỗi MapReduce (làm giàu dữ liệu bằng thuật toán relevance, rồi template dựng index và data model).
 - **Static rank** tính offline, sắp entity theo độ quan trọng trong mọi posting list, để **dừng sớm** (early termination) khi đủ kết quả, dành CPU cho scorer phức tạp hơn.

@@ -30,7 +30,7 @@ fulltext: true
 - **Nhất quán giữa replica:** ClickHouse mặc định eventual consistency, insert xong chưa chắc mọi replica có dữ liệu, bước ELT sau có thể đọc thiếu. Họ chạy mọi insert với `insert_quorum=3` (cluster có 3 node), **không dùng `auto`**: khi một node đang nâng cấp, thà insert lỗi (`TOO_FEW_LIVE_REPLICAS`) rồi Airflow retry còn hơn để node vừa khởi động lại thiếu dữ liệu một lúc.
 - **DAG:** cân nhắc nhiều DAG phụ thuộc nhau, nhưng dataset của Airflow không cho đổi tên giữa các lượt chạy và trigger thì thành "ác mộng phụ thuộc". Chọn: DAG riêng cho mỗi lượt nguồn → S3, và **một DAG chính rất lớn** làm mọi transform.
 - **Hạ tầng:** Airflow và Superset trong Docker trên EC2, sync qua Redis, metadata trong RDS Postgres. Hai môi trường (Preprod, Prod) ở hai region, Preprod giữ nhất quán để chuyển sang được khi Prod hỏng; thay đổi đi qua PR vào Preprod rồi PR Preprod → Prod.
-- **Phân quyền ở tầng DB, không ở BI:** Google Groups ánh xạ sang role trong ClickHouse qua một bảng quyền (DB, bảng, cột, filter dòng); script dựng lại user/role và cấp quyền `WITH REPLACE OPTION` để xoá mọi quyền cấp tay. Superset thay user DB bằng user đang đăng nhập (`DB_CONNECTION_MUTATOR`).
+- **Phân quyền ở DB layer, không ở BI:** Google Groups ánh xạ sang role trong ClickHouse qua một bảng quyền (DB, bảng, cột, filter dòng); script dựng lại user/role và cấp quyền `WITH REPLACE OPTION` để xoá mọi quyền cấp tay. Superset thay user DB bằng user đang đăng nhập (`DB_CONNECTION_MUTATOR`).
 - **GDPR:** không cần UPDATE/DELETE; chèn bản mới đã che dữ liệu cá nhân, `ReplacingMergeTree` giữ bản cuối, rồi `OPTIMIZE ... FINAL`; phần tăng mới join với danh sách ID đã xoá để tự che.
 
 ## Kết quả (2023)
@@ -40,7 +40,7 @@ fulltext: true
 
 ## Vì sao
 - Batch theo giờ + nạp lại toàn bộ khi có update rẻ hơn CDC nhiều khi dữ liệu nhỏ và chỉ cần độ tươi theo giờ ([[pipeline-du-lieu-va-analytics]]).
-- Idempotent ở tầng lưu trữ (giữ bản cuối theo khoá) làm cho retry của bộ điều phối an toàn, nên chấp nhận được insert lỗi khi thiếu quorum ([[failover-va-replica]]).
+- Idempotent ở storage layer (giữ bản cuối theo khoá) làm cho retry của bộ điều phối an toàn, nên chấp nhận được insert lỗi khi thiếu quorum ([[failover-va-replica]]).
 
 ## Bài học cho SWE
 - Eventual consistency giữa replica là vấn đề thật cho pipeline nhiều bước "ghi xong rồi đọc ngay"; chọn quorum cố định (lỗi rõ ràng) hơn là quorum tự giảm (âm thầm thiếu dữ liệu).

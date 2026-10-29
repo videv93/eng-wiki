@@ -37,7 +37,7 @@ read_via: browser
 
 ## Bài học cho SWE
 - Với client không tự cập nhật được, cấu hình từ xa là cơ chế rollback chính; nhưng client và server lệch phiên bản là trạng thái bình thường, nên client cần manifest kiểu và giá trị mặc định. Cùng bài toán "hai phiên bản luôn cùng chạy" ở [[shopify-2022-cache-khong-marshal-phan-1]].
-- Gắn đo lường vào chính đường đọc cấu hình làm dữ liệu thí nghiệm đúng mà không phụ thuộc kỷ luật của từng team.
+- Gắn đo lường vào chính read path cấu hình làm dữ liệu thí nghiệm đúng mà không phụ thuộc kỷ luật của từng team.
 
 ## Liên quan
 - [[thu-nghiem-ab-va-experimentation]]

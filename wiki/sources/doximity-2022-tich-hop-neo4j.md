@@ -29,7 +29,7 @@ fulltext: true
 - Dùng UUID thay ID tự tăng khi dữ liệu qua ranh giới ứng dụng.
 
 ## Vì sao
-- Kho thứ hai cho một workload riêng (đồ thị) không được làm hỏng đường ghi chính; đưa nó ra sau một queue biến lỗi của kho phụ thành latency.
+- Kho thứ hai cho một workload riêng (đồ thị) không được làm hỏng write path chính; đưa nó ra sau một queue biến lỗi của kho phụ thành latency.
 
 ## Bài học cho SWE
 - Thêm DB chuyên dụng cạnh DB chính: ghi qua event, đọc trực tiếp, và chấp nhận nhất quán trễ một cách tường minh.

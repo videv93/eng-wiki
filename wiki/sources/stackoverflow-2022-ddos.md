@@ -17,10 +17,10 @@ fulltext: true
 **[[stack-overflow]] · 2022 · 3. Quy mô lớn · Độ khó: Trung bình** — [bài gốc](https://stackoverflow.blog/2022/05/16/stack-under-attack-what-we-learned-about-handling-ddos-attacks/)
 
 ## Bối cảnh
-Trong vài tháng trước 5/2022, Stack Overflow liên tục bị DDoS theo hai kiểu: **tầng ứng dụng** nhắm vào API, và **dồn lưu lượng** nhắm vào site chính. Đến lúc viết bài, nhiều đợt chỉ còn thấy trong log và dashboard.
+Trong vài tháng trước 5/2022, Stack Overflow liên tục bị DDoS theo hai kiểu: **application layer** nhắm vào API, và **dồn lưu lượng** nhắm vào site chính. Đến lúc viết bài, nhiều đợt chỉ còn thấy trong log và dashboard.
 
 ## Thay đổi chính
-- **Tấn công tầng ứng dụng:**
+- **Tấn công application layer:**
   - một botnet rất lớn gọi một **query rất đắt**, đẩy vài server backend lên 100% CPU. Mỗi IP chỉ gửi vài request (có IP chỉ hai), nên **rate limit theo IP vô dụng**;
   - đội viết bộ lọc theo dấu hiệu của request; lúc đầu chặn quá tay, sau tinh chỉnh dần;
   - kẻ tấn công đổi sang trang user với số trang cực lớn và tăng dần số trang để tránh bị chặn, cùng khai thác một điểm yếu ở chỗ khác. Lại thêm bộ lọc.
@@ -34,7 +34,7 @@ Trong vài tháng trước 5/2022, Stack Overflow liên tục bị DDoS theo hai
   - lưu lượng: chặn URL lạ (dấu `/` thừa, `POST` tới path không có), chặn IP độc hại dù có chút traffic hợp lệ đi chung ("chặn một ít traffic tốt vẫn hơn sập với mọi người"), tự động hoá blocklist, dùng **tarpit** để làm chậm botnet.
 
 ## Vì sao
-Theo bài: DDoS đi kèm với thành công trên Internet. Bị tấn công liên tục cho thấy rõ thao tác nào lặp lại để tự động hoá, và chỗ nào monitoring còn thiếu (tấn công tầng ứng dụng có dấu hiệu sớm mà trước đó không có alert).
+Theo bài: DDoS đi kèm với thành công trên Internet. Bị tấn công liên tục cho thấy rõ thao tác nào lặp lại để tự động hoá, và chỗ nào monitoring còn thiếu (tấn công application layer có dấu hiệu sớm mà trước đó không có alert).
 
 ## Bài học cho SWE
 - Endpoint đắt mà ai cũng gọi được là attack surface; giới hạn kích thước trang và độ sâu phân trang là phòng thủ chứ không chỉ là UX.

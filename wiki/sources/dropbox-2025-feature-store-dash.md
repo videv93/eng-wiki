@@ -23,7 +23,7 @@ fulltext: true
 
 ## Thay đổi chính
 - **Chọn Feast** sau khi xét Feast, Hopsworks, Featureform, Feathr, Databricks, Tecton: tách định nghĩa feature khỏi hạ tầng (engineer ML chỉ viết biến đổi PySpark), và có adapter DynamoDB, nhờ đó cắm được **Dynovault**, kho tương thích DynamoDB tự làm của Dropbox. Dynovault đặt cạnh workload inference trên hạ tầng hybrid cloud, không đi qua internet công cộng, latency phía client khoảng **20 ms**.
-- **Viết lại đường phục vụ online bằng Go:** bản đầu dùng SDK Python của Feast; profiling cho thấy parse JSON nặng CPU và GIL là nút thắt khi concurrency cao; chạy nhiều process đỡ tạm nhưng thêm chi phí điều phối. Bản Go (goroutine, bộ nhớ chung, parse JSON nhanh hơn) phục vụ hàng nghìn request/giây, chỉ thêm khoảng 5–10 ms trên latency của Dynovault, **p95 khoảng 25–35 ms**.
+- **Viết lại đường phục vụ online bằng Go:** bản đầu dùng SDK Python của Feast; profiling cho thấy parse JSON nặng CPU và GIL là bottleneck khi concurrency cao; chạy nhiều process đỡ tạm nhưng thêm chi phí điều phối. Bản Go (goroutine, bộ nhớ chung, parse JSON nhanh hơn) phục vụ hàng nghìn request/giây, chỉ thêm khoảng 5–10 ms trên latency của Dynovault, **p95 khoảng 25–35 ms**.
 - **Nạp theo ba đường:**
   - Batch cho biến đổi lớn trên kiến trúc medallion, kèm **phát hiện thay đổi** để chỉ ghi bản ghi đã đổi: số bản ghi ghi mỗi lần chạy từ hàng trăm triệu xuống **dưới một triệu**, thời gian cập nhật từ hơn một giờ xuống **dưới năm phút**. Cơ sở: chỉ khoảng **1–5% giá trị feature đổi trong một cửa sổ 15 phút** thông thường.
   - Streaming cho tín hiệu nhanh (hoạt động cộng tác, tương tác nội dung).

@@ -22,7 +22,7 @@ fulltext: true
 
 ## Thay đổi chính
 - **DNS:** domain của khách và domain CDN host trên Route 53, quản lý qua API và UI riêng.
-- **Hai tầng cache:** một nhóm server Varnish tự autoscale đứng trước; mỗi site được gán cho một server Varnish, và **khi site đổi gì thì xoá cả domain** khỏi server đó. Varnish bỏ hết cookie để tăng tỉ lệ hit; hai tính năng cần cookie (bài viết có mật khẩu, tự điền bình luận) được làm lại bằng query string hoặc bỏ. Tầng sau là Memcached cho các request lọt qua Varnish, và code riêng cũng gọi `wp_cache_*`.
+- **Hai cache layer:** một nhóm server Varnish tự autoscale đứng trước; mỗi site được gán cho một server Varnish, và **khi site đổi gì thì xoá cả domain** khỏi server đó. Varnish bỏ hết cookie để tăng tỉ lệ hit; hai tính năng cần cookie (bài viết có mật khẩu, tự điền bình luận) được làm lại bằng query string hoặc bỏ. Tầng sau là Memcached cho các request lọt qua Varnish, và code riêng cũng gọi `wp_cache_*`.
 - **App server** PHP autoscale theo tải.
 - **Chia DB theo khách:** plugin HyperDB + thư viện Flexihash, **consistent hashing** (MD5) chọn DB server cho từng khách, để thêm server mới chỉ phải dời một phần nhỏ khách.
 - **mod_pagespeed** tự minify, gộp request và viết lại URL tài nguyên tĩnh sang CloudFront với cache 1 năm, nên app server chỉ còn phục vụ PHP.

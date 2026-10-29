@@ -19,7 +19,7 @@ fulltext: true
 > Bài ngoài sheet. Một trong số ít postmortem công khai về **mất dữ liệu production thật**, do chính GitLab viết (CEO đứng tên xin lỗi).
 
 ## Bối cảnh
-- Đầu 2017, GitLab.com chạy **một primary + một secondary hot standby** PostgreSQL; secondary chỉ để failover, mọi tải dồn vào primary. Primary đã là điểm hỏng chung trong vài incident trước (bloat, polling của CI giữ khoá hàng).
+- Đầu 2017, GitLab.com chạy **một primary + một secondary hot standby** PostgreSQL; secondary chỉ để failover, mọi tải dồn vào primary. Primary đã là shared point of failure trong vài incident trước (bloat, polling của CI giữ khoá hàng).
 - Năm cơ chế "dự phòng": `pg_dump` hằng ngày lên S3, LVM snapshot hằng ngày (dùng để chép production sang staging), snapshot đĩa Azure (chỉ bật cho máy NFS, không cho DB), và replication (chỉ để failover, không phải DR).
 
 ## Chuyện gì đã xảy ra

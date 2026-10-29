@@ -39,7 +39,7 @@ fulltext: true
 Theo Airbnb: cân bằng giữa nhất quán (nguyên tắc tập trung) và linh hoạt theo domain (hướng dẫn phi tập trung).
 
 ## Bài học cho SWE
-- **Câu hỏi "tách hay gộp" xuất hiện ở cả tầng dữ liệu**, không chỉ ở service. Câu trả lời tuỳ domain: khái niệm xuyên suốt (thanh toán, tin nhắn) thì gộp, khái niệm đặc thù thì tách. Cùng tinh thần với [[monolith-va-microservices]].
+- **Câu hỏi "tách hay gộp" xuất hiện ở cả data layer**, không chỉ ở service. Câu trả lời tuỳ domain: khái niệm xuyên suốt (thanh toán, tin nhắn) thì gộp, khái niệm đặc thù thì tách. Cùng tinh thần với [[monolith-va-microservices]].
 - **Cấm mô hình lai** để tránh trạng thái "nửa nọ nửa kia" khó hiểu về sau.
 - Mô hình dữ liệu tối ưu cho online khác mô hình tối ưu cho phân tích. Cùng ý với OLTP/OLAP của Grab ([[grab-2022-orders-oltp-olap]]).
 - Đây là bài về data warehouse, ít liên quan tới scale hệ thống online.

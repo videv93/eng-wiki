@@ -29,7 +29,7 @@ So với 11/2013: thêm 61 triệu request/ngày mà thời gian xử lý ASP.Ne
 - **Service tier:** tag engine và API nội bộ chạy 3 bản thay vì 9, vì việc nặng (tải lại bài và tag mỗi 2 phút) không cần lặp trên mọi web server.
 - **Cache 2 tầng:** L1 là HTTP cache trong process, L2 là Redis (dữ liệu dạng Protobuf). Miss cả hai thì lấy từ nguồn và ghi vào cả hai. Pub/sub của Redis dùng để xoá L1 trên các server khác. Redis ~160 tỷ op/tháng mà **mỗi instance dưới 2% CPU**.
 - **Websocket:** ~500.000 kết nối đồng thời lúc cao điểm, chạy ngay trên web tier, thay polling. Vấn đề họ gặp: cạn ephemeral port và file handle ở load balancer.
-- **SQL Server là nguồn sự thật duy nhất:** 2 cluster AlwaysOn, mỗi cluster 1 master (gánh gần hết tải) + 1 replica ở New York + 1 replica ở Colorado (DR), replicate bất đồng bộ. Máy 384–768GB RAM, SSD PCIe. Dùng SQL đơn giản qua **Dapper** (micro-ORM tự viết); chỉ còn 1 stored procedure.
+- **SQL Server là source of truth duy nhất:** 2 cluster AlwaysOn, mỗi cluster 1 master (gánh gần hết tải) + 1 replica ở New York + 1 replica ở Colorado (DR), replicate bất đồng bộ. Máy 384–768GB RAM, SSD PCIe. Dùng SQL đơn giản qua **Dapper** (micro-ORM tự viết); chỉ còn 1 stored procedure.
 - **Elasticsearch** cho tìm kiếm, vì CPU của SQL Server đắt; index tăng dần bằng `ROWVERSION`.
 
 ## Vì sao

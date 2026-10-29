@@ -7,7 +7,7 @@ sources: 2
 # Snowflake
 
 ## Mạch tiến hoá
-Nguồn đầu tiên của Snowflake trong wiki là bài về đường ghi của Adaptive Warehouses (2026): micro-partition bất biến làm sửa nhỏ thành viết lại lớn, nên họ ghi delta + bitmap, dùng lại thống kê cột, rồi chồng I/O với CPU khi chờ I/O lộ ra; một MERGE từ 6 phút 28 giây còn 28 giây, theo Snowflake có phần nhờ phần cứng mới [[snowflake-2026-adaptive-warehouses]]. Một bài khác cùng năm mô tả optimizer mượn feedback thực thi giữa các truy vấn có chung mảnh plan [[snowflake-2026-optima-planning]].
+Nguồn đầu tiên của Snowflake trong wiki là bài về write path của Adaptive Warehouses (2026): micro-partition bất biến làm sửa nhỏ thành viết lại lớn, nên họ ghi delta + bitmap, dùng lại thống kê cột, rồi chồng I/O với CPU khi chờ I/O lộ ra; một MERGE từ 6 phút 28 giây còn 28 giây, theo Snowflake có phần nhờ phần cứng mới [[snowflake-2026-adaptive-warehouses]]. Một bài khác cùng năm mô tả optimizer mượn feedback thực thi giữa các truy vấn có chung mảnh plan [[snowflake-2026-optima-planning]].
 
 ## Timeline
 Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).

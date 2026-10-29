@@ -36,7 +36,7 @@ fulltext: true
 - Theo đội WhatsApp, số server nhỏ so với số user phần lớn là nhờ Erlang (mô hình process, khả năng mở rộng SMP gần tuyến tính: 85% CPU trên máy 24 luồng cả ngày). HighScalability lưu ý chính lượng patch và tinh chỉnh khổng lồ làm nhận định này bớt chắc. Facebook Chat cũng viết bằng Erlang năm 2009 nhưng sau bỏ vì khó tuyển người.
 
 ## Bài học cho SWE
-- Scale dọc tới cùng (một máy giữ hàng triệu kết nối) đi kèm việc đọc và vá cả runtime lẫn kernel; nút thắt thường là lock dùng chung chứ không phải CPU.
+- Scale dọc tới cùng (một máy giữ hàng triệu kết nối) đi kèm việc đọc và vá cả runtime lẫn kernel; bottleneck thường là lock dùng chung chứ không phải CPU.
 - Đo ở độ phân giải giây, theo chỉ số gần với công việc thật (độ dài queue) hơn là CPU.
 - Kiểm thử bằng traffic thật (rẽ nhánh, dồn DNS) khi tải tổng hợp không mô phỏng nổi thế giới thật.
 - Một sản phẩm tập trung, ít tính năng giữ được hệ đơn giản đủ để 32 kỹ sư vận hành.

@@ -34,7 +34,7 @@ fulltext: true
 - Phát hiện bug riêng: 1.1.1.1 trả mã lỗi EDE 22 (No Reachable Authority) thay vì EDE 6 (DNSSEC Bogus), che mất nguyên nhân thật. Sẽ sửa.
 
 ## Bài học cho SWE
-- Phụ thuộc theo cấp bậc (TLD) là điểm lỗi chung mà không kiến trúc phía dưới nào tránh được; chỉ giảm được tác động ([[do-tin-cay-va-multi-region]]).
+- Phụ thuộc theo cấp bậc (TLD) là shared point of failure mà không kiến trúc phía dưới nào tránh được; chỉ giảm được tác động ([[do-tin-cay-va-multi-region]]).
 - **Serve stale** là một chế độ suy giảm có chủ đích: dữ liệu cũ tốt hơn lỗi, nhưng chỉ khi biết rõ đang trả dữ liệu cũ ([[cache-va-invalidation]]).
 - Cần sẵn một **công tắc tắt kiểm tra an toàn có phạm vi hẹp** cho lúc chính kiểm tra đó gây incident, kèm tiêu chí rõ khi nào được bật.
 - Mã lỗi sai làm chậm chẩn đoán cho mọi người ở hạ nguồn ([[su-co-va-postmortem]]).

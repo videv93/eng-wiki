@@ -31,7 +31,7 @@ fulltext: true
 
 ## Bài học cho SWE
 - Khi storage đã chia sẻ và có thao tác nguyên tử, **lease + fence trên chính storage** thay được dịch vụ đồng thuận riêng để chọn primary ([[failover-va-replica]]).
-- Failover "mượt" gồm ba lớp: phát hiện đúng, bên hot standby sẵn, và tầng proxy giữ phiên/giao dịch; thiếu lớp cuối thì ứng dụng vẫn thấy lỗi.
+- Failover "mượt" gồm ba lớp: phát hiện đúng, bên hot standby sẵn, và proxy layer giữ phiên/giao dịch; thiếu lớp cuối thì ứng dụng vẫn thấy lỗi.
 - Mỗi mức DR nhiều zone/region là một điểm khác nhau trên trục chi phí – RPO – RTO ([[do-tin-cay-va-multi-region]]).
 
 ## Liên quan

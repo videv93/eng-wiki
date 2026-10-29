@@ -36,7 +36,7 @@ Theo Instagram: hiểu và tận dụng tính năng của DB đang dùng giúp s
 ## Bài học cho SWE
 - **Tối ưu trong DB đang dùng trước khi đổi DB.** Hơn 100 lần tải với cùng Postgres.
 - Index nhỏ hơn thì working set vừa RAM hơn, cùng nguyên tắc với [[instagram-2011-what-powers-instagram]].
-- Transaction không cần thiết cũng giữ connection. Shopify 13 năm sau tìm ra cùng loại nút thắt ở quy mô lớn hơn ([[shopify-2026-redis-sang-mysql]]).
+- Transaction không cần thiết cũng giữ connection. Shopify 13 năm sau tìm ra cùng loại bottleneck ở quy mô lớn hơn ([[shopify-2026-redis-sang-mysql]]).
 - Đối chiếu với Uber 2016 ([[uber-2016-postgres-sang-mysql]]): Instagram dùng pg_reorg để xử lý phân mảnh do MVCC, một vấn đề Uber cũng nêu, nhưng Instagram chọn sống chung với nó thay vì đổi DB.
 
 ## Liên quan

@@ -17,7 +17,7 @@ fulltext: true
 **[[yelp]] · 2026 · 3. Quy mô lớn · Độ khó: Trung bình** — [bài gốc](https://engineeringblog.yelp.com/2026/05/optimizing-our-build-times-by-migrating-from-webpack-to-rspack.html)
 
 ## Bối cảnh
-- Monorepo front-end của Yelp lớn dần, tốc độ của **Webpack** thành nút thắt dù họ đã tối ưu alias và thử cache trên CI. Có nhiều bundler mới (Vite, Parcel, Rspack); Yelp chọn **Rspack** vì tương thích cấu hình Webpack: nhiều năm công cụ xây trên Webpack khó chép sang một cấu hình hoàn toàn khác như Vite.
+- Monorepo front-end của Yelp lớn dần, tốc độ của **Webpack** thành bottleneck dù họ đã tối ưu alias và thử cache trên CI. Có nhiều bundler mới (Vite, Parcel, Rspack); Yelp chọn **Rspack** vì tương thích cấu hình Webpack: nhiều năm công cụ xây trên Webpack khó chép sang một cấu hình hoàn toàn khác như Vite.
 
 ## Thay đổi chính
 - **Plugin tự viết** chỉ cần đổi vài lời gọi API sang bản tương thích Rspack, không phải viết lại.

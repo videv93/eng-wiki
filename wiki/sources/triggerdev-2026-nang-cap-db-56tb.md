@@ -43,9 +43,9 @@ fulltext: true
 - Tiếp theo: tách DB cho run đang chạy và run đã xong, partition theo ngày để có thời hạn lưu.
 
 ## Bài học cho SWE
-- **Tách nóng/lạnh để khỏi phải dời dữ liệu lạnh:** dữ liệu mới vào DB mới, dữ liệu cũ ở lại, định tuyến bằng ID. Cùng ý với Etsy (vindex lai, không dời dữ liệu) và Twilio (tách theo vòng đời) ([[sharding-va-tach-database]]).
+- **Tách nóng/lạnh để khỏi phải dời cold data:** dữ liệu mới vào DB mới, dữ liệu cũ ở lại, định tuyến bằng ID. Cùng ý với Etsy (vindex lai, không dời dữ liệu) và Twilio (tách theo vòng đời) ([[sharding-va-tach-database]]).
 - Mẫu cutover với **pooler tạm dừng kết nối + `finally` quay về** là cách làm chuẩn, như GoCardless và Vitess ([[migration-khong-downtime]]).
-- Thu quyền ghi của DB cũ là cách rẻ để tìm đường ghi bị quên.
+- Thu quyền ghi của DB cũ là cách rẻ để tìm write path bị quên.
 - Lý do đổi nhà cung cấp DB ở đây là I/O và vận hành (vacuum tranh I/O trên ổ network, reboot khi đổi tham số), không phải tính năng ([[chon-database-theo-workload]]).
 
 ## Liên quan

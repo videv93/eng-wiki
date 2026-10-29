@@ -31,7 +31,7 @@ fulltext: true
 - Tự nhận giới hạn: governance chưa phong phú bằng vài framework mở khác; phía client chưa nhanh bằng phía server; một số benchmark bên ngoài thấy Kitex "bình thường" vì kịch bản không khớp. Cộng đồng đòi Protobuf nên sẽ tối ưu cho Protobuf.
 
 ## Vì sao
-- Theo ByteDance, phần lớn framework Go phổ biến không hỗ trợ Thrift (giao thức nội bộ chính), và quy mô cần tối ưu sâu cả chuỗi gọi; framework cũ thì không đổi nổi tầng network và codec.
+- Theo ByteDance, phần lớn framework Go phổ biến không hỗ trợ Thrift (giao thức nội bộ chính), và quy mô cần tối ưu sâu cả chuỗi gọi; framework cũ thì không đổi nổi network layer và codec.
 
 ## Bài học cho SWE
 - Framework RPC là nền tảng nội bộ: khi nó gắn chặt với một giao thức và một mô hình network thì mọi cải tiến bị chặn; tách lớp (network, codec, governance) để thay từng phần ([[nen-tang-noi-bo-cho-service]]).

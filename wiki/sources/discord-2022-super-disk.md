@@ -33,7 +33,7 @@ fulltext: true
 ## Bài học cho SWE
 - Latency đĩa trên cloud khác hẳn data center vật lý; theo Discord, đó lẽ ra phải là mối quan tâm từ đầu khi triển khai DB.
 - Liệt kê lại yêu cầu và bỏ những thứ không thật cần (resize nóng, latency ghi) mới mở ra thiết kế ghép.
-- Đường cache phải xử lý được lỗi của chính tầng cache (bad sector), nếu không cache biến thành điểm hỏng mới.
+- Đường cache phải xử lý được lỗi của chính cache layer (bad sector), nếu không cache biến thành điểm hỏng mới.
 
 ## Liên quan
 - [[tach-compute-va-storage]] · [[chon-database-theo-workload]]

@@ -26,7 +26,7 @@ Chuyển các cluster Kafka đang chạy từ EC2 sang Kubernetes (PaaSTA) mà *
 | Cân bằng cluster | thuật toán rebalance trong kafka-utils | Cruise Control |
 | Tự đặt số partition | cron job (Puppet) | job Tron |
 
-Nhiều hệ nội bộ đọc file `kafka_discovery`; họ chỉ đổi `broker_list` trỏ sang điểm vào của mesh để giữ tương thích, và nhân dịp bỏ Puppet làm nguồn sự thật.
+Nhiều hệ nội bộ đọc file `kafka_discovery`; họ chỉ đổi `broker_list` trỏ sang điểm vào của mesh để giữ tương thích, và nhân dịp bỏ Puppet làm source of truth.
 
 ## Các bước
 1. Dựng load balancer trên mesh cho mỗi cluster, quảng bá cả broker EC2: client có **hai đường vào**; xoá cache discovery cũ.

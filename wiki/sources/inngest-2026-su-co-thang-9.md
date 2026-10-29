@@ -36,7 +36,7 @@ Yếu tố 3 và 4 biến một job chậm thành incident toàn nền tảng c�
 ## Khắc phục
 - Kill switch dừng xoá từ marketplace; yêu cầu xoá vẫn ghi thành event nội bộ có ID xác định để đối soát sau.
 - Chuyển sang **soft delete**, chỉ gỡ vài bản ghi unique cản việc cài lại.
-- Hard delete còn lại thì **ra khỏi đường request**, chia lô, rate limit, **khử trùng** để yêu cầu lặp không chồng lên nhau.
+- Hard delete còn lại thì **ra khỏi request path**, chia lô, rate limit, **khử trùng** để yêu cầu lặp không chồng lên nhau.
 - Tung bản giảm thiểu vào hệ đang yên, để fix và đợt tái phát không chồng nhau làm mất tín hiệu.
 - **Headroom và cô lập trong PgBouncer** để một workload không ăn hết kết nối của workload khác; tìm cách xả pool bão hoà chủ động.
 - Cảnh báo theo số khoá và thời gian client chờ, trước khi pool cạn.

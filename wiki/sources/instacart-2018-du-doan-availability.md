@@ -23,7 +23,7 @@ fulltext: true
 
 ## Thay đổi chính
 - Bài toán phân loại: mỗi món đã đặt là một mẫu, nhãn là shopper có tìm thấy không. Model XGBoost với feature theo món (tỉ lệ tìm thấy lịch sử, thời gian từ lần không tìm thấy gần nhất), theo thời gian, và **mean encoding** cho các mã có cardinality rất cao (sản phẩm hàng triệu, cửa hàng hàng chục nghìn): thay mã bằng tỉ lệ tìm thấy lịch sử của nhóm đó. Feature quan trọng nhất: tỉ lệ tìm thấy của sản phẩm gốc gộp theo vùng; nó cũng giúp món ít bán.
-- **Nút thắt là chấm điểm, không phải train:** chấm **200 triệu món mỗi 60 phút**, khoảng 130 feature mỗi món. Tối ưu: tính feature phức tạp trong warehouse Snowflake thay vì Python, cache feature ít đổi, tối ưu chuyển dữ liệu từ warehouse sang máy AWS, song song hoá code chấm điểm Python, ghi điểm vào bảng Postgres nhanh hơn.
+- **Bottleneck là chấm điểm, không phải train:** chấm **200 triệu món mỗi 60 phút**, khoảng 130 feature mỗi món. Tối ưu: tính feature phức tạp trong warehouse Snowflake thay vì Python, cache feature ít đổi, tối ưu chuyển dữ liệu từ warehouse sang máy AWS, song song hoá code chấm điểm Python, ghi điểm vào bảng Postgres nhanh hơn.
 - Điểm dùng để ẩn món khó còn hàng trong search và định tuyến shopper tới cửa hàng có hàng.
 
 ## Vì sao

@@ -169,7 +169,7 @@ Cách đọc: bước 1 và 4 cho thấy tải dựa vào **số instance** và 
 | 7 | Có nút giảm cầu hẹp (throttle theo loại request, vùng, phiên) đã thử trước khi cần? | Nút tồn tại, đã diễn tập | [[slack-2022-su-co-2-22-22]], [[canva-2024-su-co-api-gateway]] |
 | 8 | Request retry và lý do request có được đánh dấu để tách khỏi request mới? | Header hoặc nhãn trong log | [[cloudflare-2025-outage-dashboard-api]], [[monzo-2023-giam-tai-khi-spike]] |
 
-Cách đọc gợi ý (của wiki, chỉ là hướng dẫn thô): đếm số câu chấm 0 và số câu chấm 2, đừng cộng tổng. Còn câu chấm 0 thì sửa trước, bắt đầu từ câu nằm trên đường request nhiều người dùng nhất. Hết câu 0 nhưng còn câu chấm 1 thì việc tiếp theo là chuyển từ "biết" sang "đã đo và có giới hạn". Chỉ khi cả 8 câu đều 2 mới coi là đã tự kiểm xong, và nên làm lại khi số instance, topology hay chu kỳ deploy đổi.
+Cách đọc gợi ý (của wiki, chỉ là hướng dẫn thô): đếm số câu chấm 0 và số câu chấm 2, đừng cộng tổng. Còn câu chấm 0 thì sửa trước, bắt đầu từ câu nằm trên request path nhiều người dùng nhất. Hết câu 0 nhưng còn câu chấm 1 thì việc tiếp theo là chuyển từ "biết" sang "đã đo và có giới hạn". Chỉ khi cả 8 câu đều 2 mới coi là đã tự kiểm xong, và nên làm lại khi số instance, topology hay chu kỳ deploy đổi.
 
 ## 10. Lộ trình đọc
 
@@ -199,7 +199,7 @@ Thứ tự gợi ý của wiki, từ dễ nhận ra tới khó. Mỗi bước c�
 ## Câu hỏi mở
 
 - Có nguồn nào **đo trước** tải tự gây ra (ví dụ một bài load test chuyên cho kịch bản "deploy toàn bộ" hay "restart cả cluster") thay vì phát hiện qua incident? [[load-test-va-capacity]] có diễn tập đỉnh do push, nhưng chưa thấy nguồn cho deploy hay phục hồi.
-- Quyền sở hữu lỗi kiểu Uber cần phân tích phụ thuộc trên đường request. Với hệ nhỏ hơn không có service mesh, cách đơn giản nhất đạt được "chỉ một tầng retry" là gì? Chưa có nguồn so sánh.
+- Quyền sở hữu lỗi kiểu Uber cần phân tích phụ thuộc trên request path. Với hệ nhỏ hơn không có service mesh, cách đơn giản nhất đạt được "chỉ một tầng retry" là gì? Chưa có nguồn so sánh.
 - Jitter phá đồng bộ nhưng không giảm tổng lượng (Slack 2022). Ranh giới giữa "rải đều là đủ" và "phải cắt bớt" nằm ở đâu? Các nguồn hiện chỉ trả lời theo từng trường hợp.
 
 ## Liên hệ

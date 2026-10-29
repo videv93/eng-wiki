@@ -27,7 +27,7 @@ fulltext: true
 - **Nhu cầu bên ngoài khác nhu cầu nội bộ:** người ngoài dùng Protobuf/gRPC nhiều hơn Thrift, nên họ viết lại code sinh cho Protobuf (Fastpb: ghi nhanh hơn khoảng 68%, ít cấp phát hơn khoảng 84% so với thư viện chính thức, theo họ) và tối ưu đường gRPC (trước đó ít dùng nội bộ, ở concurrency thấp còn thua gRPC chính thức). Thêm **proxyless xDS** để nối thẳng Istio, không cần Envoy sidecar; generic call JSON/Protobuf cho gateway (thực hiện ở phía gọi để không bắt mọi ngôn ngữ phía server phải hỗ trợ); retry theo kết quả và theo từng method; validator theo annotation trong IDL; **Frugal**, codec Thrift dùng JIT, không cần sinh code codec (IDL phức tạp sinh hàng chục nghìn dòng).
 
 ## Vì sao
-- Framework nội bộ viết nhanh lúc đầu (Kite) sẽ thành nút thắt khi số service tăng; thay thế bằng một framework có điểm mở rộng rõ ràng thì về sau mới tách được phần dùng chung khỏi phần gắn với hạ tầng công ty ([[nen-tang-noi-bo-cho-service]], [[monolith-va-microservices]]).
+- Framework nội bộ viết nhanh lúc đầu (Kite) sẽ thành bottleneck khi số service tăng; thay thế bằng một framework có điểm mở rộng rõ ràng thì về sau mới tách được phần dùng chung khỏi phần gắn với hạ tầng công ty ([[nen-tang-noi-bo-cho-service]], [[monolith-va-microservices]]).
 - Theo ByteDance, giữ một codebase cho cả trong và ngoài là cách chứng minh đây không phải "dự án KPI"; giá phải trả là phần thư viện nền phải mở trước ([[doi-ngon-ngu-va-runtime]]).
 
 ## Bài học cho SWE

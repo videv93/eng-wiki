@@ -23,7 +23,7 @@ fulltext: true
 ## Thay đổi chính
 - **Query mẫu:** lấy một transition theo `payout_id`, `ORDER BY id`, `LIMIT 1`, join `payments`. Có index trên `payout_id`.
 - **Hình dạng dữ liệu:** khoảng 20% transition có `payout_id`, mỗi payout khoảng 20 transition; với 350 triệu dòng thì có khoảng 3,5 triệu `payout_id` khác nhau.
-- **Plan bị chọn:** nested loop đi theo **primary key** (đã đúng thứ tự `id`), lọc `payout_id`, hy vọng gặp dòng khớp sớm rồi dừng. Vì payout mới có `id` nằm ở cuối, thực tế phải quét khoảng 17,5 triệu dòng (khoảng 20 GB), còn đẩy dữ liệu nóng khỏi page cache.
+- **Plan bị chọn:** nested loop đi theo **primary key** (đã đúng thứ tự `id`), lọc `payout_id`, hy vọng gặp dòng khớp sớm rồi dừng. Vì payout mới có `id` nằm ở cuối, thực tế phải quét khoảng 17,5 triệu dòng (khoảng 20 GB), còn đẩy hot data khỏi page cache.
 - **Vì sao planner chọn vậy:** `pg_stats` báo `n_distinct = 25.650` cho `payout_id` thay vì khoảng 3,5 triệu (sai hai bậc), nên planner ước mỗi payout có khoảng 2.600 dòng thay vì 20. Trong code planner (`create_limit_path`), plan đã đúng thứ tự được **giảm chi phí theo tỉ lệ `LIMIT / số dòng ước tính`**; ước tính càng lớn thì plan quét PK trông càng rẻ.
 - **Plan lẽ ra nên có:** dùng index `payout_id` lấy khoảng 20 dòng, sort trong bộ nhớ, lấy dòng đầu.
 - **Xử lý tức thời:** chạy lại `ANALYZE` vài lần cho tới khi plan tốt lên. Phải chạy nhiều lần là dấu hiệu của vấn đề sâu hơn.

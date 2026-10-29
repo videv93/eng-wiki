@@ -151,5 +151,63 @@ class SevenCommonWords(unittest.TestCase):
         self.assertEqual("key rotation", fixed("xoay khoá"))
 
 
+class LayersPathsAndCalques(unittest.TestCase):
+    """Vị quyết định 28/10 (vòng 2): lớp/tầng X = X layer, đường nóng/găng/đọc/ghi = hot/critical/read/write path và các calque khác."""
+
+    def test_durable_and_serving_layer(self):
+        self.assertEqual("Tách durable layer khỏi read serving layer.", fixed("Tách lớp bền khỏi lớp phục vụ đọc."))
+        self.assertEqual("durable layer (object storage) và serving layer", fixed("lớp bền (object storage) và tầng phục vụ"))
+        self.assertEqual("Durable layer đắt mỗi lần gọi.", fixed("Lớp bền đắt mỗi lần gọi."))
+        self.assertEqual("ở durable layer", fixed("ở tầng lưu trữ bền"))
+
+    def test_other_layers(self):
+        self.assertEqual("Sharding ở application layer, cache layer và DB layer.", fixed("Sharding ở tầng ứng dụng, tầng cache và tầng DB."))
+        self.assertEqual("Một abstraction layer và indirection layer.", fixed("Một lớp trừu tượng và lớp gián tiếp."))
+        self.assertEqual("Application layer: routing", fixed("Tầng ứng dụng: routing"))  # đầu câu viết hoa
+
+    def test_ha_tang_is_not_a_layer(self):
+        for s in ["hạ tầng phục vụ LLM", "hạ tầng ứng dụng agent", "hạ tầng dữ liệu của Grab", "đặt lên hạ tầng bền sẵn có", "hạ tầng cache dùng chung"]:
+            self.assertEqual([], hits(s), s)
+            self.assertTrue(hits(s, review=True), s)  # hiện trong review-report (mơ hồ)
+
+    def test_phan_tang_is_tiering_not_layer(self):
+        for s in ["phân tầng dữ liệu theo độ nóng", "phân tầng lưu trữ theo giá", "đa tầng cache"]:
+            self.assertEqual([], hits(s), s)
+
+    def test_storage_tier_is_left(self):
+        for s in ["Tầng lưu trữ rẻ hơn mà vẫn đạt SLA", "chuyển tầng lưu trữ S3 theo độ nóng"]:
+            self.assertEqual([], hits(s), s)
+
+    def test_paths(self):
+        self.assertEqual("Telemetry không được đè lên hot path.", fixed("Telemetry không được đè lên đường nóng."))
+        self.assertEqual("Hot path sạch", fixed("Đường nóng sạch"))
+        self.assertEqual("Thu nhỏ critical path của push", fixed("Thu nhỏ đường găng của push"))
+        self.assertEqual("Tách write path khỏi read path.", fixed("Tách đường ghi khỏi đường đọc."))
+        self.assertEqual("Mimir tách read/write path qua Kafka", fixed("Mimir tách đường đọc/ghi qua Kafka"))
+        self.assertEqual("ngoài request path", fixed("ngoài đường request"))
+        self.assertEqual("Một slow path quét lại", fixed("Một đường chậm quét lại"))
+
+    def test_path_false_positives(self):
+        for s in ["đường dẫn tới file", "đường cong chi phí", "đường lùi về primary", "đường dự phòng cùng nhà cung cấp",
+                  "API sẵn có là đường nhanh nhất để có tool", "đường ray cũ", "đường tắt không ai thấy"]:
+            self.assertEqual([], hits(s), s)
+        self.assertTrue(hits("đường lùi về primary", review=True))
+        self.assertEqual("Giữ fast path cho thao tác chỉ đọc", fixed("Giữ đường nhanh cho thao tác chỉ đọc"))
+
+    def test_calques(self):
+        self.assertEqual("deploy thành bottleneck; ba bottleneck cùng lúc; gỡ bottleneck", fixed("deploy thành nút cổ chai; ba nút thắt cùng lúc; gỡ điểm nghẽn"))
+        self.assertEqual("S3 là source of truth", fixed("S3 là nguồn sự thật"))
+        self.assertEqual("shared point of failure và single point of failure", fixed("điểm hỏng chung và điểm hỏng đơn"))
+        self.assertEqual("chuỗi cascading failure", fixed("chuỗi lỗi dây chuyền"))
+        self.assertEqual("hot row, hot data, cold data, cold cache", fixed("dòng nóng, dữ liệu nóng, dữ liệu lạnh, cache lạnh"))
+        self.assertEqual("chạy ở shadow mode, dual read, cutover", fixed("chạy ở chế độ bóng, đọc kép, cắt chuyển"))
+        self.assertEqual("sliding window 12 giờ", fixed("cửa sổ trượt 12 giờ"))
+
+    def test_review_only_calques(self):
+        for s in ["thêm một điểm hỏng", "mặt phẳng trải nghiệm", "mẫu hình để dễ bảo trì", "khả năng chịu lỗi", "lớp bọc Gin", "tầng giữa", "lớp bảo vệ"]:
+            self.assertEqual([], hits(s), s)
+            self.assertTrue(hits(s, review=True), s)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=1)

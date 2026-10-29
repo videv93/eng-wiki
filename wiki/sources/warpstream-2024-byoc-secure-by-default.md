@@ -25,7 +25,7 @@ fulltext: true
 ## Thay đổi chính
 - **BYOC không cần quyền truy cập:** Agent của WarpStream chỉ cần quyền vào một bucket object storage và một kết nối outbound tới control plane; không IAM role hay policy rộng nào cấp cho nhà cung cấp.
 - Có được nhờ kiến trúc zero-disk: tách compute khỏi storage **và tách dữ liệu khỏi metadata**. Agent là compute không trạng thái (không bầu leader, không rebalance partition, không resize đĩa), scale như web server.
-- **Chia trách nhiệm:** nhà cung cấp cloud lo storage, khách lo compute không trạng thái (có Terraform provider, Helm chart), WarpStream Cloud lo lớp metadata/consensus. Chỉ metadata đi sang phía WarpStream; dữ liệu thô không rời môi trường khách.
+- **Chia trách nhiệm:** nhà cung cấp cloud lo storage, khách lo compute không trạng thái (có Terraform provider, Helm chart), WarpStream Cloud lo metadata layer/consensus. Chỉ metadata đi sang phía WarpStream; dữ liệu thô không rời môi trường khách.
 
 ## Vì sao
 - Theo WarpStream: kể cả khi tài khoản cloud của họ bị chiếm hoặc họ bị cơ quan nhà nước yêu cầu, họ cũng không có đường vào dữ liệu khách; có khách chạy production trên AWS GovCloud.

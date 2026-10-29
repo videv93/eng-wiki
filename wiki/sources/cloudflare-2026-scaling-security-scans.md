@@ -37,7 +37,7 @@ fulltext: true
 
 ## Bài học cho SWE
 - Kafka là log có thứ tự, không phải queue: độ song song bị giới hạn bởi số partition, và một message chậm chặn cả partition. Xử lý song song trong lô và tách làn theo chi phí là hai cách trước khi thêm partition ([[event-driven-va-message-queue]]).
-- Vòng lặp ghi từng dòng là nút thắt quen thuộc; ghi theo lô, và chọn cơ chế theo kích thước lô ([[batching-va-round-trip]]).
+- Vòng lặp ghi từng dòng là bottleneck quen thuộc; ghi theo lô, và chọn cơ chế theo kích thước lô ([[batching-va-round-trip]]).
 - Active-active cho tầng không trạng thái nhưng database chỉ ở một nơi thì nửa số request trả RTT xuyên đại dương; tầng gần dữ liệu nên đi theo primary ([[do-tin-cay-va-multi-region]]).
 - Lịch "đến hạn thì chạy" tự tạo đỉnh: sync ngẫu nhiên giữa các bản ghi, đổi chu kỳ, thác con; rải bằng jitter và rate limiting tính từ tổng khối việc ([[hot-partition-va-thundering-herd]]). Cùng mẫu với [[gitlab-2019-tyranny-of-the-clock]].
 

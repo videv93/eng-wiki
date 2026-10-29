@@ -63,7 +63,7 @@ Trang này nói về thay đổi code và cấu hình trên nhiều repo. Migrat
 11. **Tách "bỏ công cụ cũ" khỏi "sửa hết lỗi":** suppression có đếm (Stripe 37.000) hoặc chỉ cho phần đuôi (Yelp khoảng 2.000) để migration kết thúc trong thời hạn. [[stripe-2022-migrate-typescript]] [[yelp-2026-flow-sang-typescript]]
 12. **Khi tiến độ tự nguyện chững lại, dùng dependency graph để chọn thứ tự và hạn chót theo quý**; phần đuôi thường do đội nền tảng tự làm. [[yelp-2026-flow-sang-typescript]]
 13. **Migration trong suốt: đổi engine, giữ interface** (cùng đường dẫn file sinh, cùng tên kiểu) để đội làm migration gánh hết độ phức tạp; bản vá cho công cụ bên ngoài thì đẩy ngược lên upstream thay vì giữ fork (Yelp 2026 GraphQL Codegen). [[yelp-2026-graphql-codegen]]
-14. **Khi migration đổi ngôn ngữ của con người chứ không chỉ của code, rollout theo team với đào tạo là đường găng:** chuẩn bị công cụ và kiểu cho thư viện chung trước, mở cho từng team đã học xong (commit hook theo safelist), review mọi PR giai đoạn đầu (Etsy 2021). [[etsy-2021-hanh-trinh-typescript]]
+14. **Khi migration đổi ngôn ngữ của con người chứ không chỉ của code, rollout theo team với đào tạo là critical path:** chuẩn bị công cụ và kiểu cho thư viện chung trước, mở cho từng team đã học xong (commit hook theo safelist), review mọi PR giai đoạn đầu (Etsy 2021). [[etsy-2021-hanh-trinh-typescript]]
 15. **Migration theo đơn vị có phụ thuộc (file, module) đi theo thứ tự đồ thị:** phá vòng phụ thuộc trước, allowlist khi phần đã chuyển còn nhỏ, đổi sang denylist khi phần chưa chuyển còn nhỏ để mặc định của code mới đổi theo. [[figma-2020-strict-null-checks]] Cùng họ với ratchet của [[notion-2025-ratcheting-eslint]].
 
 ## Câu hỏi mở

@@ -24,7 +24,7 @@ fulltext: true
 ## Thay đổi chính
 - **Tạm thời:** dừng mirroring ngay khi bản vá được merge, bật lại khi release xong. Hết rò, nhưng "dừng thế giới": fork Security tụt lại, dễ xung đột giữa tính năng mới và bản vá. Phương án ẩn SHA khỏi trang Help bị loại vì chỉ là che giấu.
 - **Nguyên nhân gốc:** một staff engineer nhận ra branch dùng `fetch` còn tag thì dùng `ls-remote` (chỉ liệt kê ref, không tải object). Dùng `ls-remote` cho cả branch thì commit của mirror không còn nằm trên đĩa repo công khai.
-- **Đổi thận trọng vì mirroring là đường găng:**
+- **Đổi thận trọng vì mirroring là critical path:**
   1. *Thí nghiệm:* giữ nguyên hành vi cũ, khi bật feature flag thì **lấy thêm** thông tin bằng `ls-remote`, so với kết quả cũ, log khác biệt. Chạy trên GitLab.com khoảng một tháng, không có khác biệt lớn.
   2. *Tách hai đường theo flag:* tắt là đường cũ, bật là đường mới; bật và theo dõi hai tuần.
   3. Bản self-managed phát hành với flag **bật mặc định** (dễ lùi nếu hỏng), rồi xoá flag và đường cũ.
@@ -36,7 +36,7 @@ fulltext: true
 ## Bài học cho SWE
 - Một thao tác "chỉ để so sánh" (`fetch`) có thể có tác dụng phụ bảo mật: dữ liệu riêng tư bị kéo sang nơi công khai.
 - Khi so hai ảnh chụp trạng thái lấy ở hai thời điểm, thứ tự lấy quyết định có race hay không: lấy cái chậm hoặc cái ít đổi trước.
-- Mẫu đổi hành vi an toàn: chạy bóng và so (shadow) → flag tách đường → bật mặc định có đường lùi → xoá code cũ.
+- Mẫu đổi hành vi an toàn: shadow run và so (shadow) → flag tách đường → bật mặc định có đường lùi → xoá code cũ.
 
 ## Liên quan
 - [[gitlab-2019-tyranny-of-the-clock]] · [[stripe-2026-test-microservice-bang-spark-phan-2]] (so bản cũ và mới trên dữ liệu thật) · [[rust-2026-miri-cache-lo-secret]] (rò qua hạ tầng phụ)

@@ -24,7 +24,7 @@ fulltext: true
 
 ## Thay đổi chính
 - **Thế hệ 1, monolith + crawler:** frontend nối thẳng một DB (MySQL/Postgres), một search index (Elasticsearch), có thể thêm graph (Neo4j); crawler chạy mỗi ngày kéo metadata từ nguồn. Dựng nhanh, một team làm được. Yếu điểm: crawler giòn (firewall, credential đổi), tải dồn từng đợt làm sập nguồn (và crawler luôn bị tắt trước), metadata cũ. Theo LinkedIn: WhereHows bản 2016, Amundsen, Lexikon (Spotify), Artifact (Shopify), Dataportal (Airbnb).
-- **Thế hệ 2, service có push API:** nguồn đẩy metadata theo schema (hợp đồng rõ), cho phép dùng metadata bằng chương trình (ví dụ Gobblin tự xoá dữ liệu theo yêu cầu "quyền được quên" dựa trên tag trong catalog). Yếu điểm: **không có change log** nên khó dựng lại index và không làm được hệ phản ứng; team trung tâm sở hữu model và mọi thứ nên thành nút thắt (team data quality ở LinkedIn từng tự dựng UI và store riêng). WhereHows đã đi từ thế hệ 1 sang 2.
+- **Thế hệ 2, service có push API:** nguồn đẩy metadata theo schema (hợp đồng rõ), cho phép dùng metadata bằng chương trình (ví dụ Gobblin tự xoá dữ liệu theo yêu cầu "quyền được quên" dựa trên tag trong catalog). Yếu điểm: **không có change log** nên khó dựng lại index và không làm được hệ phản ứng; team trung tâm sở hữu model và mọi thứ nên thành bottleneck (team data quality ở LinkedIn từng tự dựng UI và store riêng). WhereHows đã đi từ thế hệ 1 sang 2.
 - **Thế hệ 3, metadata event-sourced:** mọi thay đổi (qua stream hoặc CRUD) sinh **metadata changelog**, từ đó tự động dựng các store và index (search, graph, data lake, OLAP) như một "database tách rời"; lỗi index thì dựng lại từ log. Model mở rộng được theo domain: các team tự thêm *aspect* có kiểu mạnh mà không chờ team trung tâm. DataHub ở LinkedIn: hơn 10 triệu change event/ngày, hơn 5 triệu entity và quan hệ được index. Theo LinkedIn: Atlas, Egeria, Uber Databook, DataHub thuộc thế hệ này. Đổi lại nhiều thành phần phải vận hành.
 
 ## Vì sao
@@ -32,7 +32,7 @@ fulltext: true
 
 ## Bài học cho SWE
 - Một kho dùng chung mà không có change log thì mọi hệ phía sau phải poll hoặc chờ ETL đêm.
-- Team nền tảng giữ cả model lẫn dịch vụ sẽ thành nút thắt; tách quyền định nghĩa model ra theo domain.
+- Team nền tảng giữ cả model lẫn dịch vụ sẽ thành bottleneck; tách quyền định nghĩa model ra theo domain.
 
 ## Liên quan
 - [[linkedin-2019-datahub]] · [[linkedin-2013-the-log]] (cùng luận điểm log ở trung tâm) · [[lyft-2019-amundsen]] (được xếp vào thế hệ 1)

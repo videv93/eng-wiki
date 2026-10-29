@@ -17,7 +17,7 @@ fulltext: true
 **[[uber]] · 2026 · 4. Điều chỉnh · Độ khó: Trung bình** — [bài gốc](https://www.uber.com/us/en/blog/modernizing-artifact-storage/)
 
 ## Bối cảnh
-- Mọi build ở Uber (monorepo Go, Java, web, Android, iOS, Python và hàng nghìn microrepo) phụ thuộc hàng trăm tới hàng nghìn artifact. Hơn mười năm, một nền tảng artifact của bên thứ ba **tự host ở hai data center** nằm trên đường găng của build: GeoDNS đưa client tới DC gần nhất; thiếu artifact thì hỏi DC kia rồi lưu lại; nhân bản đẩy bất đồng bộ khi ghi, cộng cron vét những gì sót; DC hỏng thì GeoDNS chuyển traffic.
+- Mọi build ở Uber (monorepo Go, Java, web, Android, iOS, Python và hàng nghìn microrepo) phụ thuộc hàng trăm tới hàng nghìn artifact. Hơn mười năm, một nền tảng artifact của bên thứ ba **tự host ở hai data center** nằm trên critical path của build: GeoDNS đưa client tới DC gần nhất; thiếu artifact thì hỏi DC kia rồi lưu lại; nhân bản đẩy bất đồng bộ khi ghi, cộng cron vét những gì sót; DC hỏng thì GeoDNS chuyển traffic.
 - **Vấn đề khi lớn lên:** đĩa mỗi node có hạn, đầy là không ghi được hoặc không đạt replication factor (đọc chậm vì I/O), phải rebalance tay mất hàng giờ tới hàng ngày, có lúc làm hệ gần như không dùng được, có rủi ro mất dữ liệu; nhân bản lỗi âm thầm nên artifact có thể chỉ nằm trên một node (cron phát hiện và báo); đĩa gắn liền nên hỏng phần cứng là phải sơ tán hàng trăm TB bằng script, có lúc không sơ tán được; nâng cấp phần mềm cần migration schema nhiều TB và nhiều bước tay, có thể mất cả cluster.
 
 ## Thay đổi chính
@@ -29,7 +29,7 @@ fulltext: true
 - **Bài học từ production:** công cụ build và retry dùng nhiều **Range request**, không cache 206 thì tải lại cả artifact lớn; một phần rất nhỏ artifact trên 8 GB chiếm tỉ lệ egress lớn; cần cache cục bộ trên node cho đợt bùng; có dấu hiệu **thundering herd** quanh artifact nóng lúc đỉnh build, đang làm request coalescing và backpressure.
 
 ## Vì sao
-- Tự host kho có trạng thái trên đĩa gắn liền làm mọi incident đĩa, node, nâng cấp thành việc tay rủi ro cao; dịch vụ quản lý bỏ rủi ro đó nhưng đổi sang chi phí theo byte tải, nên cần một lớp chặn lượt tải lặp mà không đánh mất nguồn sự thật.
+- Tự host kho có trạng thái trên đĩa gắn liền làm mọi incident đĩa, node, nâng cấp thành việc tay rủi ro cao; dịch vụ quản lý bỏ rủi ro đó nhưng đổi sang chi phí theo byte tải, nên cần một lớp chặn lượt tải lặp mà không đánh mất source of truth.
 
 ## Bài học cho SWE
 - Chuyển từ tự host sang dịch vụ cloud đổi chi phí vận hành thành chi phí theo lưu lượng; tính egress trước.

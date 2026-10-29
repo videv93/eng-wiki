@@ -37,5 +37,5 @@ fulltext: true
 - Đối chiếu: Segment 2018 đi xa hơn, bỏ hẳn IAM user có key cho người và cấp quyền tạm qua IdP ([[segment-2018-iam-100-tai-khoan-aws]]); với mô hình còn key dài hạn như Postman, xoay vòng và audit định kỳ là lớp bảo vệ chính.
 
 ## Liên quan
-- [[postman-2020-trieu-ket-noi-dong-thoi]] · [[segment-2018-iam-100-tai-khoan-aws]] · [[clickhouse-2023-internal-data-warehouse]] (cấp lại quyền từ nguồn sự thật mỗi lần chạy)
+- [[postman-2020-trieu-ket-noi-dong-thoi]] · [[segment-2018-iam-100-tai-khoan-aws]] · [[clickhouse-2023-internal-data-warehouse]] (cấp lại quyền từ source of truth mỗi lần chạy)
 - [[bao-mat-ha-tang-va-secret]] · [[xac-thuc-va-phan-quyen]]

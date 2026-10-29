@@ -23,7 +23,7 @@ fulltext: true
 - **Ưu:** scale được; một shard sập chỉ mất 1/1000 traffic.
 - **Nhược:**
   - scale ngang làm tay, phức tạp, mất **nhiều tháng**;
-  - **index DB là điểm hỏng chung**: nó sập là sập cả site, và số incident tăng theo thời gian;
+  - **index DB là shared point of failure**: nó sập là sập cả site, và số incident tăng theo thời gian;
   - developer phải hiểu và tự quản lý sharding.
 
 ## Thay đổi chính
@@ -48,7 +48,7 @@ Mất **5 năm, ~2.500 PR, ~6.000 query**.
 Theo Etsy: số incident do index DB tăng, scale bằng tay quá chậm, và sharding làm khó developer.
 
 ## Bài học cho SWE
-- **Tầng sharding tự xây thường giấu một điểm hỏng chung** (bảng tra cứu shard). Đổi sang **thuật toán** (hash) thì bỏ được bảng tra.
+- **Tầng sharding tự xây thường giấu một shared point of failure** (bảng tra cứu shard). Đổi sang **thuật toán** (hash) thì bỏ được bảng tra.
 - **Thay cơ chế route mà không dời dữ liệu**: dùng vindex lai cho dữ liệu cũ và mới. Tách "đổi cách tìm" khỏi "đổi chỗ để".
 - Transaction là thứ làm các thay đổi "từng bảng một" dính lại thành một khối lớn.
 - Scatter query vừa là sức mạnh vừa là mối nguy, nên mặc định phải tắt. Xem thêm Figma DBProxy ([[figma-2024-horizontal-sharding]]).

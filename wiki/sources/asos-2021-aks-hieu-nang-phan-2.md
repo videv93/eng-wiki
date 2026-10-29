@@ -34,7 +34,7 @@ fulltext: true
 
 ## Vì sao
 - Tail latency đến từ những chi phí cố định cho mỗi kết nối ra ngoài (DNS, NAT, handshake) bị nhân lên bởi mặc định của nền tảng; dùng lại kết nối là cách gỡ nhiều nhất vì nó trả chi phí đó một lần cho nhiều request ([[batching-va-round-trip]]).
-- Đổi nền tảng chạy làm lộ hành vi của tầng network mà ứng dụng không hề đổi; phải đo ở tải thật trước khi chuyển ([[migration-khong-downtime]]).
+- Đổi nền tảng chạy làm lộ hành vi của network layer mà ứng dụng không hề đổi; phải đo ở tải thật trước khi chuyển ([[migration-khong-downtime]]).
 
 ## Bài học cho SWE
 - Thấy timeout đều đặn 5 giây trên Kubernetes thì nghĩ tới DNS và conntrack trước.

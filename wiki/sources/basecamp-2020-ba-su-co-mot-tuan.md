@@ -27,7 +27,7 @@ fulltext: true
 - **2/9 (15 phút):** LB primary ở Virginia crash lần nữa, failover sang secondary, rồi secondary cũng crash và lùi về primary, lặp lại lỗi sync router; chat chậm hàng giờ sau đó.
 
 ## Vì sao
-- Ba lỗi hiếm chồng lên nhau trong 5 ngày; theo Basecamp, thứ làm họ bất ngờ là chuỗi hỏng dây chuyền lộ ra độ mong manh và đường phục hồi khó, chứ không phải từng lỗi riêng.
+- Ba lỗi hiếm chồng lên nhau trong 5 ngày; theo Basecamp, thứ làm họ bất ngờ là chuỗi cascading failure lộ ra độ mong manh và đường phục hồi khó, chứ không phải từng lỗi riêng.
 - Kế hoạch: sửa bug LB với vendor, **thay hardware LB** (đang chạy gần quá tải), đi lại đường network để có đa dạng tuyến thật, xem xét **chuyển sang software LB** (thay mới trong vài phút thay vì chờ phần cứng vài ngày) và phi tập trung kiến trúc LB.
 
 ## Bài học cho SWE

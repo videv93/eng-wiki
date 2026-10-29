@@ -30,9 +30,9 @@ fulltext: true
 - **Áp rule mới trong 1–2 giây:** rule được ghi thành tham số Postgres không cần restart, đẩy vào `postgresql.conf` trên mọi replica; mỗi worker nạp lại trước query tiếp theo. Dùng file cấu hình thay vì gửi qua SQL vì lúc cần rule gấp nhất (CPU 100%, hết worker) thì **có thể không mở nổi kết nối mới**.
 
 ## Bài học cho SWE
-- Load shedding ở tầng database: chặn **trước khi tốn tài nguyên**, theo budget có burst và chia sẻ dài hạn ([[load-shedding-va-backpressure]]).
+- Load shedding ở database layer: chặn **trước khi tốn tài nguyên**, theo budget có burst và chia sẻ dài hạn ([[load-shedding-va-backpressure]]).
 - Không cần ước lượng chi phí chính xác tuyệt đối; tự hiệu chỉnh theo thực tế từng pattern là đủ.
-- Cấu trúc dữ liệu cho đường nóng nên tránh tác vụ định kỳ và chỉ lưu trạng thái khác mặc định.
+- Cấu trúc dữ liệu cho hot path nên tránh tác vụ định kỳ và chỉ lưu trạng thái khác mặc định.
 - **Kênh điều khiển phải sống được khi data plane quá tải**: đừng gửi lệnh cứu hộ qua chính đường đang nghẽn.
 
 ## Liên quan

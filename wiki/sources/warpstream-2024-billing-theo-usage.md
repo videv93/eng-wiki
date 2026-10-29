@@ -31,7 +31,7 @@ fulltext: true
 - Theo WarpStream, dùng Orb giúp làm xong trong vài ngày thay vì vài tuần hay vài tháng tự viết metering, rating, invoicing.
 
 ## Vì sao
-- Đo ở đường nóng phải gom trước khi gửi, nếu không chính việc đo thành tải lớn nhất; gom theo khoá ổn định (tenant) thì số event tỉ lệ với số khách, không với lưu lượng ([[batching-va-round-trip]]).
+- Đo ở hot path phải gom trước khi gửi, nếu không chính việc đo thành tải lớn nhất; gom theo khoá ổn định (tenant) thì số event tỉ lệ với số khách, không với lưu lượng ([[batching-va-round-trip]]).
 - Thiết kế cho phép gửi lại (idempotency key) làm tiến trình đo không cần chính xác tuyệt đối về trạng thái; chọn hướng sai số an toàn (tính thiếu) cho phần không bền ([[chi-phi-ha-tang]]).
 
 ## Bài học cho SWE

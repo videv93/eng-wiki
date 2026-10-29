@@ -18,11 +18,11 @@ fulltext: true
 
 ## Bối cảnh
 - Data lake của Grab: hàng petabyte, hàng tỉ object trên S3, phục vụ cả metric gần thời gian thực lẫn batch lớn qua hai nền tảng nội bộ (Slide cho batch, Hugo cho ingest từ hệ online). Nhiều năm, phần lớn bảng là **Hive Parquet** quản lý bằng Hive Metastore (HMS) với bố cục theo thư mục.
-- Bốn nút cổ chai khi dữ liệu lớn lên:
+- Bốn bottleneck khi dữ liệu lớn lên:
   - **HMS thành điểm lỗi trung tâm**; thời gian lập query plan tăng tuyến tính theo số partition do phải liệt kê.
   - **File nhỏ**: vài dataset ML trung bình dưới 1 MB/file, hàng nghìn file mỗi partition, làm tăng chi phí API S3 và chậm scan.
   - **Việc tay**: đăng ký partition thủ công; không có ACID (không `UPSERT`/`DELETE`) nên phải làm vòng.
-  - **Catalog và storage lệch nhau**: HMS là nguồn sự thật, sửa thẳng trên S3 làm catalog cũ.
+  - **Catalog và storage lệch nhau**: HMS là source of truth, sửa thẳng trên S3 làm catalog cũ.
 
 ## Thay đổi chính
 - Chọn **Apache Iceberg** làm định dạng mặc định (theo Grab vì quản trị cộng đồng, tương thích engine, linh hoạt lâu dài), nhưng vẫn muốn giữ khả năng không phụ thuộc định dạng.
@@ -39,7 +39,7 @@ fulltext: true
 ## Bài học cho SWE
 - Migration định dạng dữ liệu nên chọn bảng theo giá trị và chi phí, không đổi tất cả cùng lúc ([[migration-khong-downtime]]).
 - Khi hai định dạng phải sống chung lâu, đặt một **lớp chuyển hướng** để người dùng không phải biết bảng đang ở định dạng nào; migration không làm vỡ truy vấn hạ nguồn.
-- Tính cả chi phí một lần của chính migration (đọc lại dữ liệu lạnh) vào kế hoạch ([[chi-phi-ha-tang]]).
+- Tính cả chi phí một lần của chính migration (đọc lại cold data) vào kế hoạch ([[chi-phi-ha-tang]]).
 - Cùng hướng với Meta 2026: thay nền tảng dữ liệu dần dần, giữ giao diện cho người dùng ([[meta-2026-migrate-data-ingestion]]).
 
 ## Liên quan

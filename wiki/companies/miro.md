@@ -7,7 +7,7 @@ sources: 4
 # Miro
 
 ## Mạch tiến hoá
-Năm 2020 Miro mô tả cách làm HA cho Prometheus bằng hai bản giống hệt cùng scrape, chia nhiều nhóm nhỏ theo phần hạ tầng, và tách lưu dài hạn sang VictoriaMetrics trên đĩa cloud rẻ [[miro-2020-prometheus-ha]]. Khi user đồng thời tăng từ 12.000 lên 100.000 (2019–2020), Miro dựng hạ tầng load test trên bản sao lớn hơn production, kịch bản lấy từ metric thật [[miro-2020-load-test-dang-tin]], dùng cùng công cụ hạ tầng và monitoring với production [[miro-2020-ha-tang-load-test]]. Năm 2023, khi đổi nguồn sự thật của API công khai sang file OpenAPI viết tay, Miro sinh test từ chính đặc tả để kiểm API khớp tài liệu [[miro-2023-contract-testing-tu-openapi]].
+Năm 2020 Miro mô tả cách làm HA cho Prometheus bằng hai bản giống hệt cùng scrape, chia nhiều nhóm nhỏ theo phần hạ tầng, và tách lưu dài hạn sang VictoriaMetrics trên đĩa cloud rẻ [[miro-2020-prometheus-ha]]. Khi user đồng thời tăng từ 12.000 lên 100.000 (2019–2020), Miro dựng hạ tầng load test trên bản sao lớn hơn production, kịch bản lấy từ metric thật [[miro-2020-load-test-dang-tin]], dùng cùng công cụ hạ tầng và monitoring với production [[miro-2020-ha-tang-load-test]]. Năm 2023, khi đổi source of truth của API công khai sang file OpenAPI viết tay, Miro sinh test từ chính đặc tả để kiểm API khớp tài liệu [[miro-2023-contract-testing-tu-openapi]].
 
 ## Timeline
 Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).

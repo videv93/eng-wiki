@@ -27,7 +27,7 @@ read_via: browser
 ## Bài toán ở Booking
 - Triển khai điển hình: master M, các slave trong cùng DC, và một **intermediate master M1 ở DC xa** cùng slave của nó. Để sống sót khi máy M1 hỏng, database của M1 nằm trên **đĩa dùng chung** (DRBD hoặc SAN/iSCSI), nên M1 phải bật độ bền cao (`sync_binlog = 1`, `innodb_flush_log_at_trx_commit = 1`).
 - Độ bền cao trên slave đơn luồng nghĩa là mỗi transaction cần sync binlog và sync redo log. Một lần sync tốn khoảng 1 ms (network round-trip tới đĩa), nên trần là khoảng **500 (hoặc 1000) transaction/giây**. Các slave lá thì không bị vì đĩa cục bộ có write cache có pin trên RAID controller và có thể nới độ bền.
-- Hệ quả: M1 là nút thắt, và mỗi đợt ghi dồn trên M làm DC xa bị trễ replication.
+- Hệ quả: M1 là bottleneck, và mỗi đợt ghi dồn trên M làm DC xa bị trễ replication.
 
 ## Thử nghiệm
 - A là master production (MySQL 5.6) → B là intermediate master MariaDB 10.0.16 đơn luồng → C là slave MariaDB 10.0.16 bật binlog, `log-slave-updates`, độ bền cao, đĩa cục bộ có write cache.

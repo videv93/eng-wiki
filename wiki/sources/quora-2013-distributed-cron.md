@@ -32,9 +32,9 @@ read_via: browser
 - Kết quả: tin cậy (máy chết thì máy khác nhận), an toàn (job cô lập trong process riêng), đều giờ (mọi job một tần suất bắt đầu cùng lúc), scale bằng cách thêm máy cài package worker.
 
 ## Bài học cho SWE
-- Cron trên một máy là điểm hỏng đơn và là trần năng lực; chuyển sang **worker đối xứng giữ chỗ job trong một kho chung** ([[nen-tang-noi-bo-cho-service]]).
+- Cron trên một máy là single point of failure và là trần năng lực; chuyển sang **worker đối xứng giữ chỗ job trong một kho chung** ([[nen-tang-noi-bo-cho-service]]).
 - Dùng cập nhật nguyên tử trong DB làm khoá cho "mỗi chu kỳ chạy đúng một lần" thay vì khoá cục bộ trên máy.
-- Tự lành cần biết khi nào một job "mồ côi" và đặt lại trạng thái; trạng thái tạm nên dựng lại được từ nguồn sự thật trong code ([[tu-dong-hoa-van-hanh]]).
+- Tự lành cần biết khi nào một job "mồ côi" và đặt lại trạng thái; trạng thái tạm nên dựng lại được từ source of truth trong code ([[tu-dong-hoa-van-hanh]]).
 
 ## Liên quan
 - [[tu-dong-hoa-van-hanh]]

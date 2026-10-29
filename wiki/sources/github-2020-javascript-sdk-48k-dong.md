@@ -29,7 +29,7 @@ fulltext: true
 - Mục tiêu đầu là bảo trì được (định nghĩa luôn đủ, không phụ thuộc người nhớ), sau là **decomposable**: trình duyệt quan tâm kích thước bundle nên người dùng phải chọn được thư viện cấp thấp thay vì một khối chứa mọi endpoint, mọi cách xác thực.
 
 ## Bài học cho SWE
-- Thứ phải khớp với một nguồn sự thật (tài liệu API) thì sinh ra từ nguồn đó theo lịch, đừng bảo trì tay.
+- Thứ phải khớp với một source of truth (tài liệu API) thì sinh ra từ nguồn đó theo lịch, đừng bảo trì tay.
 - Tách thư viện nguyên khối theo đường: plugin nội bộ trước, dùng đủ lâu, rồi mới công bố API và tách package; lõi mới nằm cạnh cái cũ cho tới khi sẵn sàng.
 - Viết lại mọi dòng an toàn nhờ chạy test của bản cũ trên bản mới, rồi mới dọn test.
 

@@ -32,7 +32,7 @@ fulltext: true
   | Horizontal | lo RAM của service, CPU+RAM của envoy | theo CPU của container service |
 
   Envoy luôn được scale tự động, trong suốt với service owner; cả hai container tự tăng RAM khi bị OOM kill.
-- **Vòng đời điển hình:** service mới chạy Vertical với 3 replica, nhiều service chỉ cần 10 millicore mỗi replica; VPA tự nâng request khi service làm nhiều hơn; khi vào đường găng hoặc tải dao động (ví dụ luồng mở app) thì chuyển Horizontal. Đang làm "mode trigger" để chuyển chế độ tự động.
+- **Vòng đời điển hình:** service mới chạy Vertical với 3 replica, nhiều service chỉ cần 10 millicore mỗi replica; VPA tự nâng request khi service làm nhiều hơn; khi vào critical path hoặc tải dao động (ví dụ luồng mở app) thì chuyển Horizontal. Đang làm "mode trigger" để chuyển chế độ tự động.
 
 ## Những gì không suôn sẻ
 1. **Evict không có rate limit:** chạy VPA ở chế độ Off để kiểm gợi ý, bật Auto thì **hàng nghìn pod bị evict liên tiếp**. Monzo đóng góp bản sửa cho phép cấu hình rate limit eviction.

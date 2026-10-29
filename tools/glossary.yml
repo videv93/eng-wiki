@@ -319,7 +319,7 @@
   bad_vi: ["suy giảm êm -> graceful degradation", "suy giảm nhẹ nhàng -> graceful degradation", "xuống cấp có kiểm soát -> graceful degradation"]
 - term: "single point of failure"
   status: keep_english
-  bad_vi: ["điểm lỗi duy nhất -> single point of failure", "điểm hỏng duy nhất -> single point of failure", "điểm thất bại đơn -> single point of failure"]
+  bad_vi: ["điểm lỗi duy nhất -> single point of failure", "điểm hỏng duy nhất -> single point of failure", "điểm thất bại đơn -> single point of failure", "điểm hỏng đơn lẻ -> single point of failure", "điểm hỏng đơn -> single point of failure", "điểm lỗi đơn lẻ -> single point of failure", "điểm lỗi đơn -> single point of failure"]
 - term: "control plane"
   status: keep_english
   bad_vi: ["mặt phẳng điều khiển -> control plane"]
@@ -1333,7 +1333,7 @@
   note: "Mơ hồ, có thể là nghĩa thường; không tự sửa. "
 - term: "blast radius"
   status: review
-  bad_vi: ["phạm vi ảnh hưởng"]
+  bad_vi: ["phạm vi ảnh hưởng", "vùng ảnh hưởng"]
   note: "Mơ hồ, có thể là nghĩa thường; không tự sửa. \"phạm vi ảnh hưởng\" thường dùng nghĩa thường; xem lại ngữ cảnh"
 - term: "control plane"
   status: review
@@ -1342,10 +1342,6 @@
 - term: "control plane"
   status: review
   bad_vi: ["lớp điều khiển"]
-  note: "Mơ hồ, có thể là nghĩa thường; không tự sửa. "
-- term: "data plane"
-  status: review
-  bad_vi: ["tầng dữ liệu"]
   note: "Mơ hồ, có thể là nghĩa thường; không tự sửa. "
 - term: "sharding"
   status: review
@@ -1550,3 +1546,219 @@
   no_after: ["cache", "shard", "chính", "phụ", "ngoại", "ký", "công khai", "bí mật", "riêng", "giải mã", "mã hoá", "phân vùng", "partition", "tenant", "kép", "dẫn xuất", "api", "đội", "hash", "băm", "học", "đọc định", "phần cứng", "dữ liệu"]
   no_line: ["hsm", "mã hoá", "giải mã", "mật khẩu", "e2ee", "chữ ký", "public key", "private key", "passkey", "webauthn", "otp", "tls"]
   note: "Vị quyết định 28/10: \"khoá\" nghĩa lock/mutex giữ lock. \"khoá\" nghĩa key (khoá chính, khoá mã hoá, khoá cache, shard key) và \"khoá học\", \"mở khoá\" vẫn để mơ hồ (không sửa)."
+
+# === Lớp/tầng, đường (path) và các calque kỹ thuật (Vị quyết định 28/10, vòng 2) ===
+# "lớp/tầng X" là layer (hoặc tier) của hệ thống: viết "X layer". "hạ tầng X" (infrastructure) không phải layer: no_before "hạ" để không đụng vào.
+- term: "durable layer"
+  status: keep_english
+  bad_vi: ["lớp lưu trữ bền", "tầng lưu trữ bền", "lớp bền vững", "lớp độ bền", "tầng độ bền", "lớp bền", "tầng bền"]
+  no_before: ["hạ", "phân", "đa"]
+  note: "Vị quyết định 28/10: \"lớp bền\" (tầng lưu trữ giữ dữ liệu bền: object storage, block storage, durable log; đối lập với compute/serving) giữ durable layer. \"hạ tầng bền\" là infrastructure nên để mơ hồ."
+- term: "serving layer"
+  status: keep_english
+  bad_vi: ["lớp phục vụ đọc -> read serving layer", "tầng phục vụ đọc -> read serving layer", "lớp phục vụ", "tầng phục vụ"]
+  no_before: ["hạ", "phân", "đa"]
+  note: "Vị quyết định 28/10: lớp phục vụ giữ serving layer. \"hạ tầng phục vụ\" (serving infrastructure) không phải layer nên để mơ hồ."
+- term: "cache layer"
+  status: keep_english
+  bad_vi: ["lớp bộ nhớ đệm", "tầng bộ nhớ đệm", "lớp cache", "tầng cache"]
+  no_before: ["hạ", "phân", "đa"]
+  note: ""hạ tầng X" là infrastructure, không phải layer; nằm trong mục mơ hồ."
+- term: "storage layer"
+  status: keep_english
+  bad_vi: ["lớp lưu trữ", "tầng lưu trữ", "lớp storage", "tầng storage"]
+  no_before: ["hạ", "phân", "đa"]
+  no_after: ["rẻ", "nóng", "lạnh", "ấm", "s3"]
+  note: ""hạ tầng X" là infrastructure, không phải layer; nằm trong mục mơ hồ. \"tầng lưu trữ rẻ/nóng/lạnh\" là storage tier (nhiệt độ/giá): để mơ hồ."
+- term: "data layer"
+  status: keep_english
+  bad_vi: ["lớp dữ liệu", "tầng dữ liệu"]
+  no_before: ["hạ", "phân", "đa"]
+  note: ""hạ tầng X" là infrastructure, không phải layer; nằm trong mục mơ hồ."
+- term: "application layer"
+  status: keep_english
+  bad_vi: ["lớp ứng dụng", "tầng ứng dụng"]
+  no_before: ["hạ", "phân", "đa"]
+  note: ""hạ tầng X" là infrastructure, không phải layer; nằm trong mục mơ hồ."
+- term: "network layer"
+  status: keep_english
+  bad_vi: ["lớp network", "tầng network"]
+  no_before: ["hạ", "phân", "đa"]
+  note: ""hạ tầng X" là infrastructure, không phải layer; nằm trong mục mơ hồ. \"tầng mạng\" nằm ở mục mạng (mơ hồ)."
+- term: "DB layer"
+  status: keep_english
+  bad_vi: ["lớp database -> database layer", "tầng database -> database layer", "lớp db", "tầng db"]
+  no_before: ["hạ", "phân", "đa"]
+  note: ""hạ tầng X" là infrastructure, không phải layer; nằm trong mục mơ hồ."
+- term: "proxy layer"
+  status: keep_english
+  bad_vi: ["lớp proxy", "tầng proxy"]
+  no_before: ["hạ", "phân", "đa"]
+  note: ""hạ tầng X" là infrastructure, không phải layer; nằm trong mục mơ hồ."
+- term: "API layer"
+  status: keep_english
+  bad_vi: ["lớp api", "tầng api"]
+  no_before: ["hạ", "phân", "đa"]
+  note: ""hạ tầng X" là infrastructure, không phải layer; nằm trong mục mơ hồ."
+- term: "metadata layer"
+  status: keep_english
+  bad_vi: ["lớp metadata", "tầng metadata"]
+  no_before: ["hạ", "phân", "đa"]
+  note: ""hạ tầng X" là infrastructure, không phải layer; nằm trong mục mơ hồ."
+- term: "index layer"
+  status: keep_english
+  bad_vi: ["lớp index", "tầng index"]
+  no_before: ["hạ", "phân", "đa"]
+  note: ""hạ tầng X" là infrastructure, không phải layer; nằm trong mục mơ hồ."
+- term: "abstraction layer"
+  status: keep_english
+  bad_vi: ["lớp trừu tượng", "tầng trừu tượng"]
+  no_before: ["hạ", "phân", "đa"]
+  note: ""hạ tầng X" là infrastructure, không phải layer; nằm trong mục mơ hồ."
+- term: "orchestration layer"
+  status: keep_english
+  bad_vi: ["lớp điều phối"]
+  no_before: ["hạ", "phân", "đa"]
+  note: ""hạ tầng X" là infrastructure, không phải layer; nằm trong mục mơ hồ. \"tầng điều phối\" (có chỗ nghĩa coordination) nằm ở mục review."
+- term: "indirection layer"
+  status: keep_english
+  bad_vi: ["lớp gián tiếp", "tầng gián tiếp"]
+  no_before: ["hạ", "phân", "đa"]
+  note: ""hạ tầng X" là infrastructure, không phải layer; nằm trong mục mơ hồ."
+- term: "hot path"
+  status: keep_english
+  bad_vi: ["đường nóng"]
+  note: "Vị quyết định 28/10 (vòng 2): \"đường nóng\" giữ hot path."
+- term: "critical path"
+  status: keep_english
+  bad_vi: ["đường găng", "đường tới hạn"]
+- term: "read path"
+  status: keep_english
+  bad_vi: ["đường đọc/ghi -> read/write path", "đường ghi/đọc -> write/read path", "đường đọc"]
+- term: "write path"
+  status: keep_english
+  bad_vi: ["đường ghi"]
+- term: "slow path"
+  status: keep_english
+  bad_vi: ["đường chậm"]
+- term: "fast path"
+  status: keep_english
+  bad_vi: ["đường nhanh"]
+  no_after: ["nhất"]
+  note: "\"đường nhanh nhất\" thường là nghĩa bóng (the fastest route): để mơ hồ."
+- term: "request path"
+  status: keep_english
+  bad_vi: ["đường request"]
+- term: "shared point of failure"
+  status: keep_english
+  bad_vi: ["điểm hỏng chung", "điểm lỗi chung", "điểm hỏng dùng chung"]
+  note: "\"điểm hỏng\" đứng riêng nằm ở mục review (point of failure)."
+- term: "bottleneck"
+  status: keep_english
+  bad_vi: ["nút thắt cổ chai", "nút cổ chai", "điểm nghẽn", "nút thắt", "cổ chai"]
+  note: "\"nút thắt\" trong wiki luôn là bottleneck."
+- term: "cascading failure"
+  status: keep_english
+  bad_vi: ["lỗi dây chuyền", "hỏng dây chuyền", "sự cố dây chuyền", "lỗi liên hoàn", "hỏng liên hoàn"]
+- term: "hot row"
+  status: keep_english
+  bad_vi: ["dòng nóng", "dòng lạnh -> cold row"]
+- term: "hot spot"
+  status: keep_english
+  bad_vi: ["điểm nóng"]
+- term: "hot data"
+  status: keep_english
+  bad_vi: ["dữ liệu nóng"]
+- term: "cold data"
+  status: keep_english
+  bad_vi: ["dữ liệu lạnh"]
+- term: "cold cache"
+  status: keep_english
+  bad_vi: ["cache lạnh"]
+- term: "shadow mode"
+  status: keep_english
+  bad_vi: ["chế độ bóng"]
+- term: "shadow run"
+  status: keep_english
+  bad_vi: ["chạy bóng"]
+- term: "shadow read"
+  status: keep_english
+  bad_vi: ["đọc bóng"]
+- term: "dual read"
+  status: keep_english
+  bad_vi: ["đọc kép"]
+- term: "cutover"
+  status: keep_english
+  bad_vi: ["cắt chuyển"]
+- term: "sliding window"
+  status: keep_english
+  bad_vi: ["cửa sổ trượt"]
+- term: "source of truth"
+  status: keep_english
+  bad_vi: ["nguồn sự thật", "nguồn chân lý"]
+
+# --- review (vòng 2): gợi ý, không đổi, chờ Vị ---
+- term: "wrapper"
+  status: review
+  bad_vi: ["lớp bọc"]
+  note: "Mơ hồ hoặc chưa chốt: không tự sửa. \"lớp bọc\" thường là wrapper nhưng cũng là nghĩa thường."
+- term: "buffer layer"
+  status: review
+  bad_vi: ["lớp đệm", "tầng đệm"]
+  note: "Mơ hồ hoặc chưa chốt: không tự sửa. \"lớp đệm\" có thể là buffer, cache hay lớp giảm xóc."
+- term: "middle tier"
+  status: review
+  bad_vi: ["tầng giữa", "tầng trung gian"]
+  note: "Mơ hồ hoặc chưa chốt: không tự sửa. "
+- term: "guard layer"
+  status: review
+  bad_vi: ["lớp bảo vệ", "tầng bảo vệ"]
+  note: "Mơ hồ hoặc chưa chốt: không tự sửa. \"lớp bảo vệ\" thường là nghĩa thường (lớp an toàn)."
+- term: "foundation layer"
+  status: review
+  bad_vi: ["tầng nền", "lớp nền"]
+  note: "Mơ hồ hoặc chưa chốt: không tự sửa. "
+- term: "orchestration layer"
+  status: review
+  bad_vi: ["tầng điều phối"]
+  note: "Mơ hồ hoặc chưa chốt: không tự sửa. Có chỗ là coordination layer (giao dịch phân tán)."
+- term: "fallback path"
+  status: review
+  bad_vi: ["đường lùi", "đường lui", "đường quay", "đường dự phòng"]
+  note: "Mơ hồ hoặc chưa chốt: không tự sửa. Có chỗ là rollback path, có chỗ là fallback; chưa chốt từ nào."
+- term: "recovery path"
+  status: review
+  bad_vi: ["đường phục hồi"]
+  note: "Mơ hồ hoặc chưa chốt: không tự sửa. "
+- term: "call path"
+  status: review
+  bad_vi: ["đường gọi"]
+  note: "Mơ hồ hoặc chưa chốt: không tự sửa. "
+- term: "ingestion path"
+  status: review
+  bad_vi: ["đường nạp"]
+  note: "Mơ hồ hoặc chưa chốt: không tự sửa. "
+- term: "entry point"
+  status: review
+  bad_vi: ["đường vào", "điểm vào"]
+  note: "Mơ hồ hoặc chưa chốt: không tự sửa. "
+- term: "point of failure"
+  status: review
+  bad_vi: ["điểm hỏng"]
+  note: "Mơ hồ hoặc chưa chốt: không tự sửa. \"điểm hỏng chung\" và \"điểm hỏng đơn\" đã được sửa."
+- term: "plane"
+  status: review
+  bad_vi: ["mặt phẳng"]
+  note: "Mơ hồ hoặc chưa chốt: không tự sửa. \"mặt phẳng điều khiển/dữ liệu\" đã được sửa; còn \"mặt phẳng\" đứng riêng (3 chỗ)."
+- term: "pattern"
+  status: review
+  bad_vi: ["mẫu hình"]
+  note: "Mơ hồ hoặc chưa chốt: không tự sửa. "
+- term: "fault tolerance"
+  status: review
+  bad_vi: ["chịu lỗi", "khả năng chịu lỗi"]
+  note: "Mơ hồ hoặc chưa chốt: không tự sửa. Vừa danh từ vừa tính từ (fault-tolerant)."
+- term: "error propagation"
+  status: review
+  bad_vi: ["lỗi lan", "lan truyền lỗi"]
+  note: "Mơ hồ hoặc chưa chốt: không tự sửa. "

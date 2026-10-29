@@ -34,7 +34,7 @@ fulltext: true
 
 ## Bài học cho SWE
 - Cấu hình mặc định của broker và client phải được kiểm cùng nhau; client bật idempotence không có nghĩa server làm theo.
-- Đừng giả định transaction Kafka là transaction kiểu database; xác định bất biến ở tầng ứng dụng và test nó.
+- Đừng giả định transaction Kafka là transaction kiểu database; xác định bất biến ở application layer và test nó.
 - Tắt auto-commit, `auto.offset.reset=earliest`, replication ≥ 3 cho metadata nội bộ là các cấu hình Jepsen khuyến nghị.
 
 ## Liên quan

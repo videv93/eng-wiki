@@ -35,7 +35,7 @@ fulltext: true
 
 ## Vì sao
 - Model đĩa là đầu vào của bộ điều tiết. Đo sai thì điều tiết sai, và sai theo hướng phí tiền: trả cho máy lớn nhưng dùng như máy nhỏ ([[chi-phi-ha-tang]]).
-- Bộ điều tiết (token bucket, fair queue) có thể tự trở thành nút thắt khi giá trị mặc định ngầm định một trần mà không ai nghĩ tới ([[load-shedding-va-backpressure]]).
+- Bộ điều tiết (token bucket, fair queue) có thể tự trở thành bottleneck khi giá trị mặc định ngầm định một trần mà không ai nghĩ tới ([[load-shedding-va-backpressure]]).
 
 ## Bài học cho SWE
 - Khi "máy to hơn không nhanh hơn", so với một công cụ chuẩn (`fio`) để biết lỗi nằm ở phía mình hay phía phần cứng.

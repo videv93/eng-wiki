@@ -31,7 +31,7 @@ fulltext: true
 - **Metadata chặn I/O:** file lớn dần thì XFS phải cấp extent (B-tree, mutex), cập nhật inode, flush metadata, cập nhật ctime. `RWF_NOWAIT` không đủ khi metadata đang xếp hàng: lệnh ghi bị đẩy sang worker thread thay vì reactor, thêm context switch và latency spike. Biết trước kích thước thì `fallocate()` hoặc rẻ hơn là `ftruncate()` (Seastar có `sloppy_size`: chạm giới hạn thì nhân đôi kích thước bằng truncate).
 - Xoá dữ liệu cũng đắt: trên NVMe đời cũ, TRIM tích trong filesystem có lúc xả một lượt, làm controller quá tải.
 
-## Tầng ứng dụng
+## Application layer
 - **Little's Law:** độ sâu queue = throughput × latency. Đĩa 14,5 GB/s với request 128K là khoảng 113 nghìn request/giây; latency 1 ms thì cần ít nhất 113 request đang bay. Tune cho 40 request đồng thời rồi nâng đĩa nhanh hơn thì dùng phí đĩa mới; quá nhiều thì controller (có năng lực tính hạn chế) bão hoà và latency vọt.
 - Tăng song song thì throughput tăng, latency gần như phẳng; tới lúc đĩa bão hoà thì throughput đứng và latency tăng gần tuyến tính. Điểm gãy đó là điểm cần tìm.
 - ScyllaDB biểu diễn song song bằng số shard (một shard mỗi core) và số fiber; **IO Scheduler** điều tiết số request gửi xuống theo **mục tiêu latency** và năng lực đỉnh đo được của đĩa. Theo bài, tải thật khó khớp với một mô hình tĩnh, nên cần scheduler có giới hạn latency.
@@ -41,7 +41,7 @@ fulltext: true
 - Đừng tin thông số phần cứng tự báo; đo chéo, và đo đủ lâu. Một số đo sai lan vào cấu hình điều tiết thì cả hệ chạy dưới khả năng mà không lỗi gì ([[chi-phi-ha-tang]]).
 - Request lớn hơn và đủ request đang bay để khấu hao chi phí cố định mỗi I/O; nhưng kích thước lô bị chặn bởi latency chấp nhận được ([[batching-va-round-trip]]).
 - Đẩy tải xuống thiết bị nên đi qua bộ điều tiết có mục tiêu latency, như backpressure ở tầng I/O ([[load-shedding-va-backpressure]]).
-- Ba tầng (đĩa, filesystem, ứng dụng) đều có "đơn vị tối ưu" riêng; nút thắt hay nằm ở chỗ chúng lệch nhau, như mẫu "trần ghi nằm ở chỗ ít ai nhìn" ([[tigerdata-2026-chi-phi-mot-insert]], [[prometheus-2026-uncached-io]]).
+- Ba tầng (đĩa, filesystem, ứng dụng) đều có "đơn vị tối ưu" riêng; bottleneck hay nằm ở chỗ chúng lệch nhau, như mẫu "trần ghi nằm ở chỗ ít ai nhìn" ([[tigerdata-2026-chi-phi-mot-insert]], [[prometheus-2026-uncached-io]]).
 
 ## Liên quan
 - [[scylladb-2026-bigger-instances-khong-scale]] · [[scylladb-2026-ghi-xuong-dia-xfs]] · [[scylladb-2026-integrated-gauges-io]]

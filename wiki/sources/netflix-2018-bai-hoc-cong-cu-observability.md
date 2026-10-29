@@ -34,7 +34,7 @@ fulltext: true
 ## Bài học cho SWE
 - Trước khi mở rộng kho log, hỏi xem có thể lọc trên luồng và chỉ lưu thứ khớp hay không.
 - Cho ứng dụng gắn định danh nghiệp vụ vào trace để gom nhiều request thành một câu chuyện.
-- Elasticsearch tiện lúc đầu nhưng đường ghi có thể thành nút thắt khi tốc độ ghi tăng; khi đã biết khoá đọc, kho khoá–giá trị rẻ hơn về latency.
+- Elasticsearch tiện lúc đầu nhưng write path có thể thành bottleneck khi tốc độ ghi tăng; khi đã biết khoá đọc, kho khoá–giá trị rẻ hơn về latency.
 
 ## Liên quan
 - [[netflix-2021-observability-async-workflow]] (ba năm sau, cùng hướng gom theo khái niệm nghiệp vụ) · [[netflix-2018-evcache-ram-sang-ssd]] · [[pinterest-2017-distributed-tracing]]

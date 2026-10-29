@@ -43,5 +43,5 @@ fulltext: true
 
 ## Liên quan
 - [[kiem-thu-do-tin-cay]]
-- [[openai-2021-kubernetes-7500-node]] (API server và etcd là điểm nghẽn ở cluster lớn) · [[openai-2023-su-co-chatgpt-20-3]]
+- [[openai-2021-kubernetes-7500-node]] (API server và etcd là bottleneck ở cluster lớn) · [[openai-2023-su-co-chatgpt-20-3]]
 - [[su-co-va-postmortem]] · [[deploy-va-release-an-toan]] · [[hot-partition-va-thundering-herd]]

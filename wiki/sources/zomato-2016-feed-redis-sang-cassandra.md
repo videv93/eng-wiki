@@ -32,13 +32,13 @@ fulltext: true
 ## Bài học (theo Zomato)
 - Tránh đọc trong lúc ghi: throughput đọc gần như đứng yên, còn ghi thì scale theo số node.
 - Tránh xoá: xoá kéo theo compaction, và trong lúc compaction node gần như vô dụng.
-- EBS dùng network nên là nút cổ chai IO; theo dõi GC của JVM (`jstat`) và IO đĩa (`iostat`) khi tải trên khoảng 5.000 thao tác/giây.
+- EBS dùng network nên là bottleneck IO; theo dõi GC của JVM (`jstat`) và IO đĩa (`iostat`) khi tải trên khoảng 5.000 thao tác/giây.
 - Thêm node làm cluster ổn định hơn.
 
 ## Bài học cho SWE
 - Đổi từ kho trong RAM sang kho phân tán trên đĩa thì **mẫu truy cập phải đổi theo** (một lần đọc thay vì nhiều key) ([[chon-database-theo-workload]]).
 - Dual write + hai phiên bản đọc + **rollback nhanh** là thứ cứu họ khi lần đầu thất bại ([[migration-khong-downtime]]).
-- Nút cổ chai thường nằm ở tầng hạ tầng (EBS), không phải ở DB mới. Cùng bài toán feed với Pinterest và Instagram ([[realtime-va-fan-out]]).
+- Bottleneck thường nằm ở tầng hạ tầng (EBS), không phải ở DB mới. Cùng bài toán feed với Pinterest và Instagram ([[realtime-va-fan-out]]).
 
 ## Liên quan
 - [[chon-database-theo-workload]]

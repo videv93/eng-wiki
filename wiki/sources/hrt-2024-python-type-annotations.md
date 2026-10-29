@@ -20,7 +20,7 @@ fulltext: true
 
 ## Bối cảnh
 - Hàng triệu dòng Python của hàng trăm developer trong khoảng mười năm; giao dịch ở hơn 200 thị trường nên code phải đổi thường xuyên theo luật.
-- Lớp ngoài (CLI, GUI, process kích hoạt theo sự kiện cho trader, kỹ sư, vận hành) dựa trên lớp trong là **logic nghiệp vụ dùng chung**, một nguồn sự thật duy nhất. Ví dụ "ngày làm việc kế tiếp của NASDAQ là ngày nào" cần tra một DB lịch thị trường phải bảo trì liên tục.
+- Lớp ngoài (CLI, GUI, process kích hoạt theo sự kiện cho trader, kỹ sư, vận hành) dựa trên lớp trong là **logic nghiệp vụ dùng chung**, một source of truth duy nhất. Ví dụ "ngày làm việc kế tiếp của NASDAQ là ngày nào" cần tra một DB lịch thị trường phải bảo trì liên tục.
 - Đổi một chút logic dùng chung có thể ảnh hưởng nhiều hệ; kiểm tay thì chậm và dễ sai, tài liệu không tự sync với code, test chỉ phủ kịch bản đã viết.
 
 ## Thay đổi chính
