@@ -4261,6 +4261,72 @@
   ],
   "vercel-2026-nextjs-cho-agent": [
    "coding-agent-trong-engineering"
+  ],
+  "meta-2010-outage-config-error": [
+   "su-co-va-postmortem",
+   "hot-partition-va-thundering-herd"
+  ],
+  "meta-2020-shard-manager": [
+   "sharding-va-tach-database",
+   "nen-tang-noi-bo-cho-service"
+  ],
+  "meta-2014-link-imbalance-metastable": [
+   "su-co-va-postmortem",
+   "hot-partition-va-thundering-herd"
+  ],
+  "meta-2021-mysql-8": [
+   "migration-khong-downtime",
+   "quan-ly-fleet-va-migrate-code"
+  ],
+  "meta-2013-presto": [
+   "pipeline-du-lieu-va-analytics"
+  ],
+  "meta-2021-zippydb": [
+   "chon-database-theo-workload",
+   "sharding-va-tach-database",
+   "multi-tenancy-va-co-lap-tenant"
+  ],
+  "meta-2019-twine": [
+   "nen-tang-noi-bo-cho-service",
+   "chi-phi-ha-tang"
+  ],
+  "meta-2013-tao": [
+   "chon-database-theo-workload",
+   "cache-va-invalidation",
+   "sharding-va-tach-database"
+  ],
+  "meta-2014-data-center-fabric": [
+   "do-tin-cay-va-multi-region",
+   "tu-dong-hoa-van-hanh"
+  ],
+  "meta-2009-haystack-luu-tru-anh": [
+   "chon-database-theo-workload"
+  ],
+  "meta-2019-delos": [
+   "failover-va-replica",
+   "migration-khong-downtime"
+  ],
+  "meta-2021-outage-4-thang-10": [
+   "su-co-va-postmortem",
+   "do-tin-cay-va-multi-region",
+   "kiem-thu-do-tin-cay"
+  ],
+  "meta-2018-messenger-storage": [
+   "migration-khong-downtime",
+   "chon-database-theo-workload"
+  ],
+  "meta-2017-innodb-sang-myrocks": [
+   "migration-khong-downtime",
+   "chon-database-theo-workload",
+   "chi-phi-ha-tang"
+  ],
+  "meta-2023-mysql-raft": [
+   "failover-va-replica",
+   "tu-dong-hoa-van-hanh"
+  ],
+  "meta-2013-wormhole-pubsub": [
+   "event-driven-va-message-queue",
+   "cache-va-invalidation"
   ]
  },
  "url_slug": {
@@ -5221,7 +5287,23 @@
   "https://nextjs.org/blog/next-16-3-ai-improvements": "vercel-2026-next-16-3-docs-cho-agent",
   "https://nextjs.org/blog/next-16-3-turbopack": "vercel-2026-turbopack-giam-bo-nho",
   "https://vercel.com/blog/the-end-of-credential-sprawl-for-agents": "vercel-2026-connect-token-ngan-han",
-  "https://nextjs.org/blog/how-we-closed-1500-github-issues": "vercel-2026-dong-1500-issue-bang-agent"
+  "https://nextjs.org/blog/how-we-closed-1500-github-issues": "vercel-2026-dong-1500-issue-bang-agent",
+  "https://engineering.fb.com/2010/09/23/uncategorized/more-details-on-today-s-outage/": "meta-2010-outage-config-error",
+  "https://engineering.fb.com/2014/11/14/production-engineering/solving-the-mystery-of-link-imbalance-a-metastable-failure-state-at-scale/": "meta-2014-link-imbalance-metastable",
+  "https://engineering.fb.com/2021/10/05/networking-traffic/outage-details/": "meta-2021-outage-4-thang-10",
+  "https://engineering.fb.com/2009/04/30/core-infra/needle-in-a-haystack-efficient-storage-of-billions-of-photos/": "meta-2009-haystack-luu-tru-anh",
+  "https://engineering.fb.com/2013/06/25/core-infra/tao-the-power-of-the-graph/": "meta-2013-tao",
+  "https://engineering.fb.com/2013/06/13/core-infra/wormhole-pub-sub-system-moving-data-through-space-and-time/": "meta-2013-wormhole-pubsub",
+  "https://engineering.fb.com/2014/11/14/production-engineering/introducing-data-center-fabric-the-next-generation-facebook-data-center-network/": "meta-2014-data-center-fabric",
+  "https://engineering.fb.com/2017/09/25/core-infra/migrating-a-database-from-innodb-to-myrocks/": "meta-2017-innodb-sang-myrocks",
+  "https://engineering.fb.com/2019/06/06/data-center-engineering/delos/": "meta-2019-delos",
+  "https://engineering.fb.com/2019/06/06/data-center-engineering/twine/": "meta-2019-twine",
+  "https://engineering.fb.com/2020/08/24/production-engineering/scaling-services-with-shard-manager/": "meta-2020-shard-manager",
+  "https://engineering.fb.com/2021/08/06/core-infra/zippydb/": "meta-2021-zippydb",
+  "https://engineering.fb.com/2023/05/16/data-infrastructure/mysql-raft-meta/": "meta-2023-mysql-raft",
+  "https://engineering.fb.com/2021/07/22/data-infrastructure/mysql/": "meta-2021-mysql-8",
+  "https://engineering.fb.com/2018/06/26/core-infra/migrating-messenger-storage-to-optimize-performance/": "meta-2018-messenger-storage",
+  "https://engineering.fb.com/2013/11/06/core-infra/presto-interacting-with-petabytes-of-data-at-facebook/": "meta-2013-presto"
  },
  "skipped": {
   "https://engineering.zalando.com/posts/2016/07/scaling-our-tech-organization-and-architecture.html": "chỉ là link video talk, không có nội dung",
@@ -5416,6 +5498,7 @@
   "https://replicate.com/blog/compare-image-editing-models": "so sánh model sửa ảnh của bên thứ ba bằng ảnh mẫu; đã đọc đầu bài",
   "https://replicate.com/blog/fine-tune-video": "hướng dẫn hoặc bài thực hành/giới thiệu model (tutorial, không phải engineering hệ thống); loại theo tiêu đề và độ dài, chỉ tải để đếm từ, chưa đọc kỹ",
   "https://nextjs.org/blog/nextjs-security-update-october-14-2026": "advisory bảo mật (danh sách CVE + phiên bản vá, không nêu cơ chế hay thay đổi hệ thống); đã đọc toàn bài (đợt 58)",
-  "https://nextjs.org/blog/building-app-like-experiences-with-nextjs-16-3": "hướng dẫn qua bốn app demo cho tính năng 16.3 (Instant Navigations, đã có ở vercel-2026-next-16-3-instant-navigations); đã đọc đầu bài và các mục (đợt 58)"
+  "https://nextjs.org/blog/building-app-like-experiences-with-nextjs-16-3": "hướng dẫn qua bốn app demo cho tính năng 16.3 (Instant Navigations, đã có ở vercel-2026-next-16-3-instant-navigations); đã đọc đầu bài và các mục (đợt 58)",
+  "https://engineering.fb.com/2021/10/04/networking-traffic/outage/": "bản tin ngắn đăng trong ngày sự cố (4/10/2021), ý chính nằm ở bài \"More details about the October 4 outage\" (đợt 59)"
  }
 }

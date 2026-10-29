@@ -127,7 +127,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - [[memgraph]]: Memgraph (2026–2026, 3 nguồn)
 - [[memsql]]: MemSQL (SingleStore) (2012–2012, 1 nguồn)
 - [[mercari]]: Mercari (2019–2026, 25 nguồn)
-- [[meta]]: Meta (2013–2026, 13 nguồn)
+- [[meta]]: Meta (2009–2026, 29 nguồn)
 - [[microsoft]]: Microsoft (2021–2021, 1 nguồn)
 - [[miro]]: Miro (2020–2023, 4 nguồn)
 - [[monzo]]: Monzo (2019–2024, 9 nguồn)
@@ -205,7 +205,9 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2007 · [[plentyoffish-2007-highscalability-kien-truc]]: PlentyOfFish Architecture
 - 2007 · [[youtube-2007-highscalability-kien-truc]]: YouTube Architecture
 - 2009 · [[linkedin-2009-voldemort-phan-1]]: Project Voldemort: Scaling Simple Storage at LinkedIn
+- 2009 · [[meta-2009-haystack-luu-tru-anh]]: Needle in a haystack: efficient storage of billions of photos (2009)
 - 2009 · [[stackoverflow-2009-architecture]]: Stack Overflow Architecture (2009)
+- 2010 · [[meta-2010-outage-config-error]]: More Details on Today's Outage (2010)
 - 2010 · [[twitter-2010-snowflake]]: Announcing Snowflake
 - 2011 · [[airbnb-2011-aws-outage]]: When The Cloud Gets Dark — How Amazon's Outage Affected Airbnb
 - 2011 · [[instagram-2011-sharding-ids]]: Sharding & IDs at Instagram
@@ -226,6 +228,9 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2013 · [[linkedin-2013-restli]]: Rest.li: RESTful Service Architecture at Scale
 - 2013 · [[linkedin-2013-the-log]]: The Log: What every software engineer should know about real-time data's unifying abstraction
 - 2013 · [[meta-2013-graph-search]]: Under the Hood: Building out the infrastructure for Graph Search
+- 2013 · [[meta-2013-presto]]: Presto: interacting with petabytes of data at Facebook (2013)
+- 2013 · [[meta-2013-tao]]: TAO: the power of the graph (2013)
+- 2013 · [[meta-2013-wormhole-pubsub]]: Wormhole pub/sub system (2013)
 - 2013 · [[netflix-2013-active-active-multi-region]]: Active-Active for Multi-Regional Resiliency
 - 2013 · [[netflix-2013-scryer-predictive-autoscaling]]: Scryer: Netflix's Predictive Auto Scaling Engine
 - 2013 · [[pinterest-2013-tu-0-den-hang-chuc-ty-pageview]]: Scaling Pinterest - From 0 To 10s Of Billions Of Page Views A Month In Two Years
@@ -242,6 +247,8 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2014 · [[linkedin-2014-network-distribution]]: Maximizing Our Publishing Platform Reach with Network Distribution
 - 2014 · [[linkedin-2014-pinot]]: Real-time Analytics at Massive Scale with Pinot
 - 2014 · [[linkedin-2014-questioning-lambda]]: Questioning the Lambda Architecture
+- 2014 · [[meta-2014-data-center-fabric]]: Introducing data center fabric: the next-generation Facebook data center network (2014)
+- 2014 · [[meta-2014-link-imbalance-metastable]]: Solving the mystery of link imbalance: a metastable failure state at scale (2014)
 - 2014 · [[meta-2014-mysql-gtid]]: Lessons from Deploying MySQL GTID at Scale
 - 2014 · [[netflix-2014-presto-tren-aws]]: Using Presto in our Big Data Platform on AWS
 - 2014 · [[pinterest-2014-analytics-pipeline]]: Behind the Pins: Building Analytics
@@ -335,6 +342,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2017 · [[linkedin-2017-multi-cluster-monolith]]: Improving Resiliency and Stability of a Large-scale Monolithic API Service
 - 2017 · [[linkedin-2017-project-waterbear]]: Resilience Engineering at LinkedIn with Project Waterbear
 - 2017 · [[linkedin-2017-venice-helix]]: Building Venice with Apache Helix
+- 2017 · [[meta-2017-innodb-sang-myrocks]]: Migrating a database from InnoDB to MyRocks (2017)
 - 2017 · [[pinterest-2017-distributed-tracing]]: Distributed tracing at Pinterest with new open source tools
 - 2017 · [[riotgames-2017-evolution-of-security]]: The Evolution of Security at Riot
 - 2017 · [[salesforce-2017-log-pipeline]]: Our Journey to a Near Perfect Log Pipeline
@@ -381,6 +389,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2018 · [[linkedin-2018-software-dependency]]: Managing Software Dependency at Scale
 - 2018 · [[lyft-2018-fraud-shallow-sang-deep]]: From shallow to deep learning in fraud
 - 2018 · [[medium-2018-microservice-architecture]]: Microservice Architecture at Medium
+- 2018 · [[meta-2018-messenger-storage]]: Migrating Messenger storage to optimize performance (2018)
 - 2018 · [[meta-2018-predictive-test-selection]]: Predictive test selection
 - 2018 · [[mozilla-2018-firefox-sync-private-by-design]]: Private by Design: How we built Firefox Sync
 - 2018 · [[netflix-2018-bai-hoc-cong-cu-observability]]: Lessons from Building Observability Tools at Netflix
@@ -452,6 +461,8 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2019 · [[linkedin-2019-thirdeye-smart-alerts]]: Smart alerts in ThirdEye, LinkedIn's real-time monitoring platform
 - 2019 · [[lyft-2019-amundsen]]: Amundsen — Lyft's data discovery & metadata engine
 - 2019 · [[mercari-2019-giao-dich-thanh-toan]]: Payment Transaction Management in Microservices
+- 2019 · [[meta-2019-delos]]: Delos: simple, flexible storage for the Facebook control plane (2019)
+- 2019 · [[meta-2019-twine]]: Efficient, reliable cluster management at scale with Twine (2019)
 - 2019 · [[monzo-2019-quan-ly-secret]]: How our security team handle secrets
 - 2019 · [[monzo-2019-tien-hoa-on-call]]: How we've evolved on-call
 - 2019 · [[mozilla-2019-su-co-add-ons-chung-chi]]: Add-Ons Outage Post-Mortem Result
@@ -533,6 +544,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2020 · [[linkedin-2020-t-rex-experimentation]]: Our Evolution Towards T-REX: The Prehistory of Experimentation Infrastructure at LinkedIn
 - 2020 · [[medium-2020-email-digest]]: Scaling Email Infrastructure for Medium Digest
 - 2020 · [[meta-2020-facebook-com-tech-stack]]: Rebuilding our tech stack for the new Facebook.com
+- 2020 · [[meta-2020-shard-manager]]: Scaling services with Shard Manager (2020)
 - 2020 · [[miro-2020-ha-tang-load-test]]: Managing hundreds of servers for load testing: autoscaling, custom monitoring, DevOps culture
 - 2020 · [[miro-2020-load-test-dang-tin]]: Reliable load testing with regards to unexpected nuances
 - 2020 · [[miro-2020-prometheus-ha]]: Prometheus High Availability and Fault Tolerance Strategy, Long Term Storage with VictoriaMetrics
@@ -605,7 +617,10 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2021 · [[loveholidays-2021-policy-as-code-atlantis]]: Enforcing best practice on self-serve infrastructure with Terraform, Atlantis and Policy As Code
 - 2021 · [[lyft-2021-lyftlearn-training-kubernetes]]: LyftLearn: ML Model Training Infrastructure built on Kubernetes
 - 2021 · [[lyft-2021-ml-feature-serving]]: ML Feature Serving Infrastructure at Lyft
+- 2021 · [[meta-2021-mysql-8]]: Migrating Facebook to MySQL 8.0 (2021)
+- 2021 · [[meta-2021-outage-4-thang-10]]: More details about the October 4 outage (2021)
 - 2021 · [[meta-2021-pcie-faults]]: How Facebook deals with PCIe faults to keep our data centers running reliably
+- 2021 · [[meta-2021-zippydb]]: How we built a general purpose key-value store for Facebook with ZippyDB (2021)
 - 2021 · [[microsoft-2021-text-similarity]]: How we reduced our text similarity runtime by 99.96%
 - 2021 · [[mozilla-2021-mdn-autocomplete-search]]: How MDN's autocomplete search works
 - 2021 · [[netflix-2021-edge-authentication-passport]]: Edge Authentication and Token-Agnostic Identity Propagation
@@ -762,6 +777,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2023 · [[jepsen-2023-mysql-8-0-34]]: Jepsen: MySQL 8.0.34
 - 2023 · [[linkedin-2023-liquid-ket-noi]]: How LIquid Connects Everything So Our Members Can Do Anything
 - 2023 · [[linkedin-2023-profile-datastore]]: Upscaling LinkedIn's Profile Datastore While Reducing Costs
+- 2023 · [[meta-2023-mysql-raft]]: Building and deploying MySQL Raft at Meta (2023)
 - 2023 · [[miro-2023-contract-testing-tu-openapi]]: How the Miro Developer Platform leverages contract testing
 - 2023 · [[monzo-2023-giam-tai-khi-spike]]: Protecting our platform from spikes in usage by reducing load from the Monzo app
 - 2023 · [[netflix-2023-gop-model-recommendation]]: Lessons Learnt From Consolidating ML Models in a Large Scale Recommendation System
