@@ -35,8 +35,8 @@ Số trong ngoặc là số bài nguồn được dẫn trong trang.
 
 **Giai đoạn 3: nhiều service, nhiều team, nhiều vùng**
 - Kiến trúc và tổ chức: [Monolith và microservices](wiki/concepts/monolith-va-microservices.md) (62) · [Nền tảng nội bộ cho service](wiki/concepts/nen-tang-noi-bo-cho-service.md) (127) · [Đổi ngôn ngữ và runtime](wiki/concepts/doi-ngon-ngu-va-runtime.md) (57) · [Chi phí hạ tầng, build vs buy](wiki/concepts/chi-phi-ha-tang.md) (100)
-- Dữ liệu giữa các service: [Event-driven và message queue](wiki/concepts/event-driven-va-message-queue.md) (96) · [Giao dịch phân tán](wiki/concepts/giao-dich-phan-tan.md) (31) · [Realtime và fan-out](wiki/concepts/realtime-va-fan-out.md) (47) · [Migration không downtime](wiki/concepts/migration-khong-downtime.md) (127)
-- Độ tin cậy và vận hành: [Failover và replica](wiki/concepts/failover-va-replica.md) (62) · [Độ tin cậy và multi-region](wiki/concepts/do-tin-cay-va-multi-region.md) (79) · [Load shedding và backpressure](wiki/concepts/load-shedding-va-backpressure.md) (59) · [Deploy và release an toàn](wiki/concepts/deploy-va-release-an-toan.md) (82) · [Tự động hoá vận hành](wiki/concepts/tu-dong-hoa-van-hanh.md) (72) · [Sự cố và postmortem](wiki/concepts/su-co-va-postmortem.md) (77)
+- Dữ liệu giữa các service: [Event-driven và message queue](wiki/concepts/event-driven-va-message-queue.md) (96) · [Distributed transaction](wiki/concepts/giao-dich-phan-tan.md) (31) · [Realtime và fan-out](wiki/concepts/realtime-va-fan-out.md) (47) · [Migration không downtime](wiki/concepts/migration-khong-downtime.md) (127)
+- Độ tin cậy và vận hành: [Failover và replica](wiki/concepts/failover-va-replica.md) (62) · [Độ tin cậy và multi-region](wiki/concepts/do-tin-cay-va-multi-region.md) (79) · [Load shedding và backpressure](wiki/concepts/load-shedding-va-backpressure.md) (59) · [Deploy và release an toàn](wiki/concepts/deploy-va-release-an-toan.md) (82) · [Tự động hoá vận hành](wiki/concepts/tu-dong-hoa-van-hanh.md) (72) · [Incident và postmortem](wiki/concepts/su-co-va-postmortem.md) (77)
 
 **Concept bổ sung (thêm từ đợt 41 trở đi, 26 concept, xếp theo tên):**
 - [Batching và khấu hao round-trip](wiki/concepts/batching-va-round-trip.md) (32)
@@ -46,7 +46,7 @@ Số trong ngoặc là số bài nguồn được dẫn trong trang.
 - [Hạ tầng nghiên cứu định lượng (dữ liệu thị trường, feature, backtest)](wiki/concepts/nghien-cuu-dinh-luong-va-backtest.md) (19)
 - [Hạ tầng phục vụ LLM inference](wiki/concepts/ha-tang-llm-inference.md) (13)
 - [Hạ tầng tìm kiếm](wiki/concepts/ha-tang-tim-kiem.md) (33)
-- [Hệ thống độ trễ thấp (low latency)](wiki/concepts/he-thong-do-tre-thap.md) (12)
+- [Hệ thống low latency](wiki/concepts/he-thong-do-tre-thap.md) (12)
 - [Kiến trúc frontend](wiki/concepts/kien-truc-frontend.md) (50)
 - [Kiểm thử độ tin cậy (chaos, fault injection, mô phỏng tất định)](wiki/concepts/kiem-thu-do-tin-cay.md) (43)
 - [Load test và kiểm chứng capacity](wiki/concepts/load-test-va-capacity.md) (24)
@@ -64,12 +64,12 @@ Số trong ngoặc là số bài nguồn được dẫn trong trang.
 - [Tách compute khỏi storage](wiki/concepts/tach-compute-va-storage.md) (30)
 - [Vector search và index ANN](wiki/concepts/vector-search-va-index-ann.md) (10)
 - [Xác thực và phân quyền (authn/authz)](wiki/concepts/xac-thuc-va-phan-quyen.md) (38)
-- [Xử lý sự cố và on-call](wiki/concepts/xu-ly-su-co-va-on-call.md) (33)
+- [Xử lý incident và on-call](wiki/concepts/xu-ly-su-co-va-on-call.md) (33)
 
 **Giai đoạn 4: điều chỉnh.** Không có concept riêng; xem cuối [overview.md](wiki/overview.md): Segment gom microservice về một, Uber gom 2.200 service thành 70 domain, Discord bỏ Cassandra, Twitter và Etsy thay sharding tự xây bằng Vitess.
 
 ### Lộ trình gợi ý theo mục đích
-- **Chuẩn bị system design:** sinh ID → cache → sharding → hot partition → realtime/fan-out → event-driven → giao dịch phân tán.
+- **Chuẩn bị system design:** sinh ID → cache → sharding → hot partition → realtime/fan-out → event-driven → distributed transaction.
 - **Làm SRE / vận hành:** failover → multi-region → load shedding → deploy an toàn → tự động hoá → postmortem.
 - **Tech lead quyết định kiến trúc:** monolith vs microservices → nền tảng nội bộ → đổi ngôn ngữ → chi phí hạ tầng → migration không downtime.
 
@@ -94,7 +94,7 @@ Schema và quy trình (ingest · query · lint) ở [CLAUDE.md](CLAUDE.md); hi�
 - `tools/build_sources.py` chỉ dùng khởi tạo lần đầu (ghi đè raw/ và wiki/); đã có khoá `--force`.
 - Bài mới từ "Roadmap đọc": thêm `url → slug` vào `tools/mapping.json` (`url_slug`) rồi `crawl.py --sheet "Roadmap đọc" --mapped`.
 - Sau mỗi lần ingest: trang company sinh bằng `python3 tools/build_companies.py`; index + lint link bằng `python3 tools/build_index.py`.
-- Thuật ngữ kỹ thuật giữ tiếng Anh (không dịch "queue" thành "hàng đợi"...): kiểm bằng `python3 tools/check_terms.py` trước khi commit; danh sách ở `tools/glossary.yml`.
+- Thuật ngữ kỹ thuật giữ tiếng Anh (ví dụ không dịch "queue" sang tiếng Việt): kiểm bằng `python3 tools/check_terms.py` trước khi commit; danh sách ở `tools/glossary.yml`.
 
 ## License
 
