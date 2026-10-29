@@ -40,7 +40,7 @@ python3 tools/check_sync.py --fix-mapping   # đồng bộ source↔concept, raw
 | `insert_concept_entries.py` | Chèn mốc vào timeline concept đúng thứ tự năm, kèm thêm vào `sources:` | Input JSON `[[concept, năm_bắt_đầu, "- **YYYY · Cty:** … [[src]]", [srcs]], ...]`. **Dấu `"` trong chuỗi phải escape `\"`.** Năm ghi trong nhãn `**YYYY · …**` phải khớp năm sắp xếp; đừng tự bịa năm bắt đầu kiểu `~2012→` khi bài không nêu. |
 | `tag_concept.py` | Gắn một concept (thường là concept mới) vào nhiều source (frontmatter + mục Liên quan) | `python3 tools/tag_concept.py <concept> [src ...]`; không truyền src thì lấy từ `sources:` của concept. |
 | `check_sync.py` | Sau mỗi đợt | In MISMATCH, NO RAW, source thiếu trong company. |
-| `check_terms.py` (+ `glossary.yml`) | Trước mỗi commit; cũng chạy trong `check_sync.py` (cảnh báo) | Thuật ngữ kỹ thuật bị dịch sang tiếng Việt; `--fix` sửa phần chắc chắn. Quy tắc ở mục "Thuật ngữ kỹ thuật" của CLAUDE.md. |
+| `check_terms.py` (+ `glossary.yml`) | Trước mỗi commit; cũng chạy trong `check_sync.py` (bắt buộc: vi phạm làm check_sync exit 1) | Thuật ngữ kỹ thuật bị dịch sang tiếng Việt; `--fix` sửa phần chắc chắn. Quy tắc ở mục "Thuật ngữ kỹ thuật" của CLAUDE.md. |
 | `build_companies.py` | **Nguồn sự thật cho trang company.** Không sửa tay `wiki/companies/*.md`. | Xem cấu trúc ngay bên dưới. |
 | `build_index.py` | Sinh `wiki/index.md` + lint | |
 | `filter_candidates.py` | Lọc ứng viên mới từ "Roadmap đọc" | `.venv/bin/python`; in công ty, năm, giai đoạn, tiêu đề, link; đã bỏ bài có trong mapping và source. |
