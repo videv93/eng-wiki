@@ -3,7 +3,7 @@ type: "source"
 company: "Meta"
 year: 2009
 year_note: "Ngày đăng 2009-04-30 (trong URL). Bài ngoài sheet; tác giả là kỹ sư hạ tầng của Facebook (Vajgel, Beaver, Sobel)."
-stage: "3. Quy mô lớn"
+stage: "2. Tăng trưởng"
 difficulty: "Khó"
 assessed_by: wiki
 roadmap: "2. Lõi dữ liệu & mở rộng"
@@ -14,7 +14,7 @@ fulltext: true
 ---
 # Needle in a haystack: efficient storage of billions of photos (2009)
 
-**[[meta]] · 2009 · 3. Quy mô lớn · Độ khó: Khó** — [bài gốc](https://engineering.fb.com/2009/04/30/core-infra/needle-in-a-haystack-efficient-storage-of-billions-of-photos/)
+**[[meta]] · 2009 · 2. Tăng trưởng · Độ khó: Khó** — [bài gốc](https://engineering.fb.com/2009/04/30/core-infra/needle-in-a-haystack-efficient-storage-of-billions-of-photos/)
 
 > Số liệu 2009 và nhận định ghi "theo Facebook".
 

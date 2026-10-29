@@ -22,7 +22,7 @@ fulltext: true
 - Backbone network nối mọi data center của Meta; kỹ sư thường gỡ một phần backbone để bảo trì.
 
 ## Thay đổi chính
-- Một lệnh bảo trì chạy để đánh giá capacity backbone toàn cầu đã **cắt mọi kết nối backbone**, tách các data center khỏi nhau. Tool audit lệnh có bug nên không chặn được.
+- Một lệnh bảo trì chạy để đánh giá capacity backbone toàn cầu đã **cắt mọi kết nối backbone**, tách các data center khỏi nhau và khỏi internet. Tool audit lệnh có bug nên không chặn được.
 - DNS server của Meta tự rút BGP advertisement khi không nói chuyện được với data center (dấu hiệu network hỏng). Backbone mất hết nên mọi nơi cùng rút: DNS còn chạy nhưng cả internet không tìm thấy server.
 - Khắc phục chậm: công cụ nội bộ chết theo DNS, out-of-band access hỏng, phải cử người tới data center vốn được thiết kế khó vào và khó sửa router.
 - Bật lại không được ồ ạt: data center tụt hàng chục megawatt, bật dồn có thể làm hỏng điện và cache. Các "storm drill" (tắt hẳn một service, data center hay region) giúp họ bật lại từ từ mà không gây incident mới.
