@@ -3,7 +3,7 @@ type: "source"
 company: "Meta"
 year: 2010
 year_note: "Ngày đăng 2010-09-23 (trong URL). Bài ngoài sheet, lấy cho dòng thời gian incident của Meta."
-stage: "2. Tăng trưởng"
+stage: "3. Quy mô lớn"
 difficulty: "Dễ"
 assessed_by: wiki
 roadmap: "3. Vận hành & độ tin cậy"
@@ -14,7 +14,7 @@ fulltext: true
 ---
 # More Details on Today's Outage (2010)
 
-**[[meta]] · 2010 · 2. Tăng trưởng · Độ khó: Dễ** — [bài gốc](https://engineering.fb.com/2010/09/23/uncategorized/more-details-on-today-s-outage/)
+**[[meta]] · 2010 · 3. Quy mô lớn · Độ khó: Dễ** — [bài gốc](https://engineering.fb.com/2010/09/23/uncategorized/more-details-on-today-s-outage/)
 
 ## Bối cảnh
 - 23/9/2010: site sập khoảng **2,5 giờ**, theo Meta là outage tệ nhất trong hơn bốn năm.
@@ -25,7 +25,7 @@ fulltext: true
 - Phải cắt hết traffic vào cluster (tắt site) rồi mở dần; hệ tự sửa bị tắt.
 
 ## Bài học cho SWE
-- "Lỗi thì xoá cache rồi hỏi lại database" biến lỗi nhỏ thành thundering herd; cơ chế tự sửa cần giới hạn tải.
+- "Lỗi thì xoá cache rồi hỏi lại database" biến lỗi nhỏ thành thundering herd (cách gọi của wiki, bài gốc không dùng từ này); cơ chế tự sửa cần giới hạn tải.
 
 ## Liên quan
 - [[su-co-va-postmortem]] · [[hot-partition-va-thundering-herd]]

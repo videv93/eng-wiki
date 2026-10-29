@@ -30,7 +30,7 @@ fulltext: true
 - **Hậu quả của việc bỏ qua 5.7:** không nâng tại chỗ được mà phải dump/restore, với instance rất lớn mất nhiều ngày nên phải sửa hệ thống backup/restore; không có deprecation warning nên phải shadow test nhiều hơn.
 
 ## Vì sao
-- Theo Meta, giữ 5.6 để không làm chậm MyRocks là hợp lý lúc đó, nhưng làm migration sau này khó hơn; sau khi port xong, nâng các bản minor của Oracle dễ hơn nhiều.
+- Meta chọn giữ 5.6 để không làm chậm MyRocks, nhưng việc đó làm migration sau này khó hơn; sau khi port xong, nâng các bản minor của Oracle dễ hơn nhiều.
 
 ## Bài học cho SWE
 - Phân loại patch tuỳ biến thành "bỏ / port" và ghi lý do giúp giảm khối lượng port.

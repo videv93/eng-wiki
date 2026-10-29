@@ -28,7 +28,7 @@ fulltext: true
 - **Mẹo vận hành:** MyRocks dùng buffered I/O (hạn chế direct I/O) nên nâng Linux kernel lên 4.6 để tránh stall khi cấp phát bộ nhớ; xoá file lớn trên Flash gây TRIM stall hàng chục giây nên họ viết tool xoá từng khúc 64 MB với tốc độ khoảng 128 MB/s.
 
 ## Vì sao
-- Kết quả theo Meta: storage UDB giảm một nửa, xong chỉ trong vài tháng.
+- Kết quả theo Meta: storage UDB giảm một nửa; migration xong nhanh, không gây incident production.
 
 ## Bài học cho SWE
 - Chọn công nghệ phần cứng và engine mới có tính cả thời gian migrate: migrate càng lâu thì lợi ích tiết kiệm càng mất vì vẫn phải mua phần cứng cũ.
