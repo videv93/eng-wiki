@@ -88,7 +88,7 @@ Không để cả hai: viết "latency" thay thế hẳn bản dịch, đừng v
 **Công cụ.**
 - `tools/glossary.yml`: danh sách thuật ngữ (term, status, bad_vi, note). Thêm thuật ngữ mới ở đó.
 - `tools/check_terms.py`: quét `wiki/` (không bao giờ quét `raw/`; bỏ qua code, inline code, URL, đích link). Dùng `--files`, `--json`, `--summary`, `--strict`, `--review-report`, `--fix [--dry-run]`.
-- `tools/check_sync.py` chạy `check_terms` ở cuối và in cảnh báo (chưa làm check_sync thất bại). Khi backlog về 0, đặt `TERMS_STRICT = True` trong `tools/check_sync.py` (hoặc chạy với `--strict-terms`) để thành lỗi.
+- `tools/check_sync.py` chạy `check_terms` ở cuối và **thất bại (exit 1, "CÓ LỖI") nếu còn vi phạm** (`TERMS_STRICT = True`). Branch có vi phạm thuật ngữ sẽ không qua check_sync: chạy `check_terms.py --fix --files ...` rồi đọc lại diff trước khi merge.
 - **Trước mỗi commit:** `python3 tools/check_terms.py --files <các file đã sửa>` phải ra 0 vi phạm. Tự sửa được thì chạy `--fix --files ...` rồi đọc lại diff (đặc biệt chỗ "hàng đợi", "độ trễ", "cân bằng tải": kiểm tra nghĩa và ngữ pháp, không thay máy móc).
 - Khi viết tóm tắt/concept mới: viết thẳng bằng thuật ngữ tiếng Anh, đừng dịch rồi sửa.
 

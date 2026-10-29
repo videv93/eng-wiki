@@ -1,11 +1,11 @@
 """Kiểm tra đồng bộ source↔concept, raw/ có đủ, mọi source có trong timeline company.
 Chạy: python3 tools/check_sync.py  (thêm --fix-mapping để ghi concepts của mọi source vào tools/mapping.json)
-Cuối cùng chạy thêm tools/check_terms.py (thuật ngữ tiếng Anh bị dịch sang tiếng Việt, xem CLAUDE.md). Mặc định chỉ CẢNH BÁO
-(không làm check_sync thất bại). Khi backlog về 0: đặt TERMS_STRICT = True bên dưới (hoặc chạy với --strict-terms) để thành lỗi."""
+Cuối cùng chạy thêm tools/check_terms.py (thuật ngữ tiếng Anh bị dịch sang tiếng Việt, xem CLAUDE.md). Backlog đã về 0 nên TERMS_STRICT = True:
+vi phạm thuật ngữ làm check_sync thất bại (exit 1, in "CÓ LỖI"). Đặt lại False nếu cần tạm thời chỉ cảnh báo."""
 import re, json, pathlib, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import check_terms
-TERMS_STRICT = False  # True: vi phạm thuật ngữ làm check_sync trả "CÓ LỖI" (exit 1)
+TERMS_STRICT = True  # True: vi phạm thuật ngữ làm check_sync trả "CÓ LỖI" (exit 1); False: chỉ cảnh báo
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 W = ROOT / "wiki"
 src = {p.stem: json.loads(re.search(r'^concepts: (\[.*\])', p.read_text(), re.M).group(1)) for p in (W / "sources").glob("*.md")}
@@ -34,4 +34,4 @@ if _ts["violations"]:
 else:
     print("check_terms: sạch (0 vi phạm thuật ngữ)")
 print("OK" if ok else "CÓ LỖI", "|", len(src), "sources")
-if _terms_fail: sys.exit(1)  # chỉ khi bật TERMS_STRICT/--strict-terms; các lỗi khác giữ hành vi cũ (exit 0)
+if _terms_fail: sys.exit(1)  # khi có vi phạm thuật ngữ (TERMS_STRICT/--strict-terms); các lỗi khác giữ hành vi cũ (exit 0)
