@@ -3,7 +3,7 @@
 - 2026-10-16 init: tạo schema CLAUDE.md, cấu trúc raw/ + wiki/.
 - 2026-10-16 ingest 29 nguồn từ sheet "Bài chọn lọc" (chỉ có tóm tắt trong sheet, `fulltext: false`) → 29 sources, 14 companies.
 - 2026-10-16 synthesize 9 concepts: sharding-va-tach-database, sinh-id-phan-tan, monolith-va-microservices, scale-doc-truoc, doi-ngon-ngu-va-runtime, migration-khong-downtime, chon-database-theo-workload, do-tin-cay-va-multi-region, realtime-va-fan-out; overview.
-- 2026-10-16 lint: 0 wikilink hỏng, 0 trang mồ côi. 10 công ty mới có 1 nguồn (dropbox, github, netflix, segment, stack-overflow, whatsapp...). Cần ingest thêm từ "Roadmap đọc".
+- 2026-10-16 lint: 0 wikilink hỏng, 0 orphan page. 10 công ty mới có 1 nguồn (dropbox, github, netflix, segment, stack-overflow, whatsapp...). Cần ingest thêm từ "Roadmap đọc".
 - 2026-10-16 việc tiếp: chạy tools/crawl.py lấy toàn văn → ingest lại 29 bài (lấp các "Câu hỏi mở") → mở rộng sang Roadmap đọc.
 - 2026-10-16 crawl: tools/crawl.py lấy toàn văn 22/29 bài. Sửa crawl.py: lọc trang rác (banner Wayback, Cloudflare, quá ngắn) không còn ghi đè và gắn nhầm `fulltext: true`; thêm REWRITE URL (uber.com/us/en, blog.x.com, medium.com/instagram-engineering), `--only`, `--force`, `--min-len`. 7 bài rác được trả về tóm tắt từ sheet.
 - 2026-10-16 crawl: uber-2020-doma lấy được qua URL rewrite; discord-2023-trillions-messages bị trafilatura cắt mất phần sau, lấy lại bằng html2txt (đoạn văn bị gộp, ghi `extract: html2txt`). Còn 6 bài (instagram ×4, twitter ×2) site chặn crawler: đọc toàn văn qua trình duyệt, ghi chú thích của wiki, đánh dấu `read_via: browser`; raw/ giữ tóm tắt.

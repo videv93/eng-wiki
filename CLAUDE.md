@@ -148,7 +148,7 @@ Tổng hợp riêng của wiki, không dịch hay tóm một bài; mọi chi ti�
 3. Trả lời có dẫn `[[slug]]`. Câu trả lời có giá trị lâu dài → lưu thành trang concept mới, ghi log.
 
 ### Lint
-- Wikilink hỏng, trang mồ côi (không ai link tới).
+- Wikilink hỏng, orphan page (không ai link tới).
 - Thuật ngữ bị dịch sang tiếng Việt: `python3 tools/check_terms.py` (chạy cả trong `check_sync.py`).
 - Source chưa gắn concept; concept chỉ còn 1 nguồn.
 - Mâu thuẫn giữa các nguồn → ghi vào "Câu hỏi mở", không tự chọn bên.

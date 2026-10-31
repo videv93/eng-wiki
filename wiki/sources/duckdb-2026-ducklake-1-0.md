@@ -37,7 +37,7 @@ fulltext: true
 
 ## Bài học cho SWE
 - "Production-ready" của một format lưu trữ chủ yếu là: tương thích ngược có cam kết, migration không tự động, và lỗi đồng thời được tìm ra bằng người dùng thật.
-- Công cụ dọn dẹp (xoá file mồ côi) là chỗ nguy hiểm: phạm vi xoá phải giới hạn chặt (chỉ Parquet), không suy theo thư mục.
+- Công cụ dọn dẹp (xoá orphan file) là chỗ nguy hiểm: phạm vi xoá phải giới hạn chặt (chỉ Parquet), không suy theo thư mục.
 - Thống kê trong metadata trả lời được nhiều query mà không chạm dữ liệu.
 
 ## Liên quan

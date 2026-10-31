@@ -13,7 +13,7 @@ Với một DB quan hệ, `BEGIN … COMMIT` lo hết. Khi dữ liệu bị chia
 
 ## Diễn tiến theo thời gian
 - **2013 · Jepsen:** Row isolation của Cassandra chỉ là xác suất: trùng timestamp (độ phân giải mili giây trong stack) thì ghép cell từ hai ghi, khoảng 1/200 dòng hỏng. [[jepsen-2013-cassandra-2-0]]
-- **2015 · Wix:** dùng MySQL như kho key/value, **không dùng transaction**. Họ thay bằng thứ tự ghi có chủ đích: ghi site trước, ghi route sau. Route chưa có thì site chưa ai tìm thấy, nên trạng thái luôn nhất quán, cùng lắm có bản ghi mồ côi. [[wix-2015-mysql-thay-nosql]]
+- **2015 · Wix:** dùng MySQL như kho key/value, **không dùng transaction**. Họ thay bằng thứ tự ghi có chủ đích: ghi site trước, ghi route sau. Route chưa có thì site chưa ai tìm thấy, nên trạng thái luôn nhất quán, cùng lắm có orphan record. [[wix-2015-mysql-thay-nosql]]
 - **2015 · Riot Games:** bỏ khoá và 2PC khi chuyển chat sang Riak (AP); hai server cùng sửa danh sách bạn tạo sibling, và lần đọc sau gộp **mutation log dạng CRDT** một cách xác định (hai lời mời đồng thời đều còn). [[riotgames-2015-chat-phan-3-persistence]]
 - **2016 · Ele.me:** khi tách giao dịch thuận/nghịch, họ chưa tách hẳn **trạng thái** khỏi **sự kiện nghiệp vụ** phía trên. Theo tác giả, chính điều đó gây nhiều vấn đề ở ranh giới và distributed transaction về sau. [[eleme-2020-giao-dich-phan-6]]
 - **2016→2026 · Uber:** nền tảng thanh toán Gulfstream: money order bất biến (điều chỉnh là money order mới), kiểm tổng bằng không trước commit cùng bút toán kép, đẩy dần nguyên tắc này lên hệ thượng nguồn (Entity Fares); microservice stateless qua Kafka, luồng người dùng đang chờ dùng Cadence; sau đó LedgerStore cho kiểm toán và ghi lô cho thực thể nóng. Hơn 1,2 tỉ thực thể sổ cái (bài 8/2026). [[uber-2026-payments-platform-10-nam]]
@@ -61,7 +61,7 @@ Với một DB quan hệ, `BEGIN … COMMIT` lo hết. Khi dữ liệu bị chia
 | Hướng | Ví dụ | Được | Mất |
 |---|---|---|---|
 | Gom dữ liệu liên quan vào cùng DB hoặc shard | Notion (bảng nối tới block), Figma (colo), Shopify (reservation về MySQL) | Transaction cục bộ, đơn giản | Ràng buộc cách chia; một kho có thể thành bottleneck |
-| Thứ tự ghi có chủ đích | Wix (site trước, route sau) | Không cần transaction | Có bản ghi mồ côi; chỉ hợp ca đơn giản |
+| Thứ tự ghi có chủ đích | Wix (site trước, route sau) | Không cần transaction | Có orphan record; chỉ hợp ca đơn giản |
 | Hạ tầng điều phối (2PC, GRIT) | eBay | Ứng dụng viết như có ACID | Cần tầng điều phối chung; OCC kém khi xung đột nhiều |
 | Saga / TCC + idempotency + đối soát | Mercari | Chạy được với service ngoài, ưu tiên khả dụng | Code khó đọc (state machine), phải test lỗi và đối soát liên tục |
 | Hai kho, chấp nhận lệch rồi phát hiện và bù | Trigger.dev (Redis + Postgres) | Throughput của kho chuyên dụng | Lệch khi incident, cần can thiệp |
