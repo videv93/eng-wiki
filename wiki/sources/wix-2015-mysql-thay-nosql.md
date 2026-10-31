@@ -26,7 +26,7 @@ fulltext: true
   - trường nào không dùng làm điều kiện query thì gộp vào **một cột blob** (`site_data`, JSON/XML);
   - hai bảng: `routes` (URL → site id, unique index) và `sites` (khoá chính);
   - một query lồng nhau duy nhất, một round-trip.
-- **"Bán transaction" không cần transaction:** ghi site trước, ghi route sau. Khi route chưa có thì site chưa ai tìm thấy, nên trạng thái luôn nhất quán; cùng lắm có bản ghi mồ côi.
+- **"Bán transaction" không cần transaction:** ghi site trước, ghi route sau. Khi route chưa có thì site chưa ai tìm thấy, nên trạng thái luôn nhất quán; cùng lắm có orphan record.
 - **Khoá do client sinh (GUID, `varchar(50)`)** thay cho serial key: serial key gây lock và làm khó cấu hình active-active.
 - **Số liệu (2015):**
   - active-active-active ở ba data center;
