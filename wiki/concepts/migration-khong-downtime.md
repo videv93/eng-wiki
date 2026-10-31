@@ -184,5 +184,5 @@ Hệ thống đang chạy thật (gọi xe, chat, thiết kế) không được 
 
 ## Câu hỏi mở
 - Dual write (Discord, Slack, Shopify 2025, Wix, Quora) hay replication/CDC + cutover (GitHub, Figma, Cloudflare)? Figma tránh dual write vì nhất quán; Cloudflare tự viết CDC bằng trigger thay vì pgLogical vì cần chuyển được hai chiều và audit được. Các nguồn không so sánh trực tiếp. Tạm hiểu: dual write hợp khi đổi *loại* kho dữ liệu (không replicate được với nhau, như Cassandra → DynamoDB, HBase → MyRocks); replication/CDC hợp khi cùng engine.
-- Liên hệ: [[ha-tang-tim-kiem]] (đổi hình index tìm kiếm online, re-index), [[pipeline-du-lieu-va-analytics]] (shadow/reverse shadow cho pipeline dữ liệu, đổi định dạng data lake).
+- Liên hệ: [[ha-tang-tim-kiem]] (reshape search index online, re-index), [[pipeline-du-lieu-va-analytics]] (shadow/reverse shadow cho pipeline dữ liệu, đổi định dạng data lake).
 - Liên hệ: [[quan-ly-fleet-va-migrate-code]] (thay đổi code và cấu hình trên hàng nghìn repo: BOM, Fleetshift, automerge, recipe OpenRewrite).

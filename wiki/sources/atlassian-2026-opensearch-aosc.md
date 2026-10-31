@@ -18,7 +18,7 @@ fulltext: true
 ## Bối cảnh
 - Team Core Index Serving (Search Platform) vận hành OpenSearch phía sau search của Confluence, Jira và Rovo: **hơn 300 cluster, hơn 2.500 data node, 1,7 PB**, cluster dùng chung và cluster theo tenant ở 13 region (2026).
 - Khác OpenSearch dùng cho log (index theo thời gian, dựng lại rẻ), ở đây index **chính là sản phẩm**: ghi nhiều, luôn online, không có giờ vắng để dựng lại.
-- Yêu cầu "đổi hình index" đến liên tục: tách tenant lớn khỏi index dùng chung (noisy neighbor), tăng số shard khi tenant lớn lên, bỏ field (bỏ vector embedding không cần thì nhanh hơn rõ), đổi `text` sang `keyword`, làm phẳng field lồng.
+- Yêu cầu "reshape index" đến liên tục: tách tenant lớn khỏi index dùng chung (noisy neighbor), tăng số shard khi tenant lớn lên, bỏ field (bỏ vector embedding không cần thì nhanh hơn rõ), đổi `text` sang `keyword`, làm phẳng field lồng.
 - Các lựa chọn có sẵn đều không đủ:
   - `/_reindex` chụp một thời điểm, không thấy ghi đến sau, nên index đích cũ ngay khi xong;
   - `/_split`, `/_shrink` cần **chặn ghi** suốt thao tác;
@@ -42,7 +42,7 @@ fulltext: true
 - **Hỏng thì sao:** trước khi đổi alias, nguồn vẫn là sự thật duy nhất, chạy lại là xong. Đổi alias là bước duy nhất không đảo được, chỉ làm sau khi chặn ghi, phát lại cuối và so số document đều qua; quay lui là một migration khác.
 
 ## Vì sao (theo Atlassian)
-Với một team nhỏ, mỗi lần đổi hình index bằng tay (dạy indexer dual write, trông backfill, dàn cutover) là một khoản "thuế". Shard và hình index là việc của hạ tầng search, không phải của ứng dụng. Đổi hình index online cũng là nền cho **tự động scale shard** sau này.
+Với một team nhỏ, mỗi lần reshape index bằng tay (dạy indexer dual write, trông backfill, dàn cutover) là một khoản "thuế". Shard và index shape là việc của hạ tầng search, không phải của ứng dụng. Reshape index online cũng là nền cho **tự động scale shard** sau này.
 
 ## Bài học cho SWE
 - Migration online của mọi kho dữ liệu đều có cùng khung: **backfill, phát lại thay đổi, hội tụ, chặn ngắn, bắt kịp, kiểm, chuyển** ([[migration-khong-downtime]]).
