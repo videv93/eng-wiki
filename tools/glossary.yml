@@ -1782,3 +1782,27 @@
   status: keep_english
   bad_vi: ["trang bị mồ côi", "trang mồ côi"]
   note: "Nghĩa của build_index.py (trang không ai link tới). Output của tool vẫn là \"orphans\" (đã tiếng Anh)."
+
+# === Shape (Vị quyết định 31/10: giữ "index shape", bỏ calque "hình index") ===
+- term: "index shape"
+  status: keep_english
+  bad_vi: ["đổi hình dạng index -> reshape index", "đổi hình index -> reshape index", "hình dạng của index", "hình dạng index", "hình của index", "hình index"]
+  no_before: ["mô", "cấu", "địa", "điển", "màn", "tình", "định", "vô", "hữu", "ngoại", "mẫu", "loại", "đồ", "ảnh"]
+  note: "Số shard, field, mapping, tenant nào ở index nào. Động từ: reshape index (\"đổi hình index online\" -> \"reshape index online\")."
+- term: "data shape"
+  status: keep_english
+  bad_vi: ["hình của dữ liệu", "hình dữ liệu"]
+  no_before: ["mô", "cấu", "địa", "điển", "màn", "tình", "định", "vô", "hữu", "ngoại", "mẫu", "loại", "đồ", "ảnh"]
+  note: "Không đụng \"mô hình dữ liệu\" (data model), \"cấu hình ...\" (config) và các từ ghép khác có \"hình\". \"hình dạng dữ liệu\" là tiếng Việt tự nhiên, để ở mục review."
+- term: "schema shape"
+  status: keep_english
+  bad_vi: ["hình dạng schema", "hình của schema", "hình schema"]
+  no_before: ["mô", "cấu", "địa", "điển", "màn", "tình", "định", "vô", "hữu", "ngoại", "mẫu", "loại", "đồ", "ảnh"]
+- term: "data shape (review)"
+  status: review
+  bad_vi: ["hình dạng dữ liệu"]
+  note: "Mơ hồ hoặc chưa chốt: không tự sửa. Đọc tự nhiên trong tiếng Việt (7 chỗ lúc thêm); chờ Vị quyết định."
+- term: "reshape / load shape (review)"
+  status: review
+  bad_vi: ["đổi hình dạng tải", "hình dạng tải", "đổi hình"]
+  note: "Mơ hồ hoặc chưa chốt: không tự sửa. \"đổi hình\" đứng riêng thường là reshape index (đã sửa tay); \"hình dạng tải\" = load shape."

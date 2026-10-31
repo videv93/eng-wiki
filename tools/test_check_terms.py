@@ -225,5 +225,20 @@ class OrphanTerms(unittest.TestCase):
             self.assertEqual([], hits(s), s)
 
 
+class ShapeTerms(unittest.TestCase):
+    def test_index_shape_true_positives(self):
+        self.assertEqual("Plugin AOSC reshape index online", fixed("Plugin AOSC đổi hình index online"))
+        self.assertEqual("Shard và index shape là việc của hạ tầng search", fixed("Shard và hình index là việc của hạ tầng search"))
+        self.assertEqual("yêu cầu reshape index", fixed("yêu cầu đổi hình dạng index"))
+        self.assertEqual("index shape thay đổi", fixed("hình của index thay đổi"))
+        self.assertEqual("data shape và schema shape", fixed("hình dữ liệu và hình schema"))
+
+    def test_shape_false_positives(self):
+        for s in ["mô hình dữ liệu Cassandra", "đổi mô hình dữ liệu", "mô hình schema", "cấu hình schema registry cho DR", "cấu hình index", "cấu hình dữ liệu", "định hình dữ liệu", "index shape và reshape index", "hình ảnh index", "hình dạng dữ liệu", "đổi hình dạng tải"]:
+            self.assertEqual([], hits(s), s)
+        self.assertTrue(hits("hình dạng dữ liệu", review=True))
+        self.assertTrue(hits("đổi hình dạng tải", review=True))
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=1)
