@@ -209,5 +209,21 @@ class LayersPathsAndCalques(unittest.TestCase):
             self.assertTrue(hits(s, review=True), s)
 
 
+class OrphanTerms(unittest.TestCase):
+    def test_orphan_true_positives(self):
+        self.assertEqual("cùng lắm có orphan record.", fixed("cùng lắm có bản ghi mồ côi."))
+        self.assertEqual("để lại orphan record", fixed("để lại bản ghi bị mồ côi"))
+        self.assertEqual("xoá orphan file trên S3", fixed("xoá file mồ côi trên S3"))
+        self.assertEqual("dọn orphan file", fixed("dọn tệp mồ côi"))
+        self.assertEqual("orphan row và orphan object", fixed("dòng mồ côi và object mồ côi"))
+        self.assertEqual("0 wikilink hỏng, 0 orphan page", fixed("0 wikilink hỏng, 0 trang mồ côi"))
+        self.assertTrue(hits("còn dữ liệu mồ côi"))
+        self.assertEqual("còn dữ liệu mồ côi", fixed("còn dữ liệu mồ côi"))  # chỉ flag, không tự sửa
+
+    def test_orphan_false_positives(self):
+        for s in ["orphan record và orphan file giữ nguyên", "trẻ mồ côi", "trang chủ mới", "bản ghi mới", "file log", "`delete_orphaned_files`"]:
+            self.assertEqual([], hits(s), s)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=1)

@@ -1762,3 +1762,23 @@
   status: review
   bad_vi: ["lỗi lan", "lan truyền lỗi"]
   note: "Mơ hồ hoặc chưa chốt: không tự sửa. "
+
+# === Orphan (Vị quyết định 31/10: giữ "orphan record" và các biến thể tiếng Anh) ===
+- term: "orphan record"
+  status: keep_english
+  bad_vi: ["bản ghi bị mồ côi", "bản ghi mồ côi", "bản ghi orphan", "record mồ côi", "?dữ liệu mồ côi"]
+  note: "Bản ghi trỏ tới cha/khoá ngoại không còn tồn tại. \"dữ liệu mồ côi\" chỉ flag (có thể là orphan data/orphan file)."
+- term: "orphan row"
+  status: keep_english
+  bad_vi: ["dòng bị mồ côi", "dòng mồ côi", "hàng bị mồ côi", "hàng mồ côi", "row mồ côi"]
+- term: "orphan file"
+  status: keep_english
+  bad_vi: ["tệp bị mồ côi", "tệp mồ côi", "file bị mồ côi", "file mồ côi"]
+  note: "DuckLake: delete_orphaned_files"
+- term: "orphan object"
+  status: keep_english
+  bad_vi: ["đối tượng mồ côi", "object bị mồ côi", "object mồ côi"]
+- term: "orphan page"
+  status: keep_english
+  bad_vi: ["trang bị mồ côi", "trang mồ côi"]
+  note: "Nghĩa của build_index.py (trang không ai link tới). Output của tool vẫn là \"orphans\" (đã tiếng Anh)."
