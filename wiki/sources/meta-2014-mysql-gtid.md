@@ -18,7 +18,7 @@ fulltext: true
 ## Bối cảnh
 - Replication MySQL truyền thống dựa trên **toạ độ tương đối** (tên file binlog + vị trí). **GTID** (MySQL 5.6) gán cho mỗi transaction một ID duy nhất, nên replica tự biết mình đã chạy tới đâu (**auto-positioning**).
 - Lợi ích: failover đơn giản và ít lỗi người hơn (không phải chỉ định vị trí; server tự bỏ qua transaction đã chạy); topology replication phân cấp; backup/khôi phục binlog dễ hơn; là điều kiện cho replication đa luồng an toàn khi crash.
-- Meta bật GTID trên **mọi instance MySQL production** trong vài tháng (2014).
+- Facebook bật GTID trên **mọi instance MySQL production** trong vài tháng (2014).
 
 ## Thay đổi chính
 - **Kế hoạch triển khai chính thức không dùng được:** `gtid_mode` không đổi được lúc đang chạy và phải giống nhau giữa primary và replica, nên tài liệu bảo đặt primary read-only rồi **tắt cả replica set cùng lúc**, trái với yêu cầu high availability.
@@ -38,7 +38,7 @@ fulltext: true
 - **Kết hợp GTID + semi-sync:** primary crash thì promote replica **trong 30 giây, không mất dữ liệu**; primary cũ nếu còn nhất quán thì trỏ lại vào primary mới, không phải chép lại từ đầu.
 
 ## Vì sao
-Theo Meta: failover và khôi phục nhanh, an toàn, tự động hoá được ở quy mô lớn. Công sức bỏ ra là xứng đáng.
+Theo Facebook: failover và khôi phục nhanh, an toàn, tự động hoá được ở quy mô lớn. Công sức bỏ ra là xứng đáng.
 
 ## Bài học cho SWE
 - **Tính năng tốt nhưng kế hoạch triển khai chính thức có thể không dùng được ở quy mô lớn**; đôi khi phải sửa phần mềm để có lộ trình nâng cấp không downtime.

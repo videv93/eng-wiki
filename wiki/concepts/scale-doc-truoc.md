@@ -9,7 +9,7 @@ sources: [instagram-2011-what-powers-instagram, whatsapp-2012-2-trieu-ket-noi, s
 Thêm máy (scale ngang) kéo theo độ phức tạp phân tán. Bắt mỗi máy làm được nhiều hơn (scale dọc, tối ưu) thì đơn giản hơn, nhưng có trần và dễ thành một điểm hỏng.
 
 ## Diễn tiến theo thời gian
-- **2004→2010 · Meta:** mỗi trường đại học một DB → social graph liên trường → **Memcache** đỡ tải DB → xây **TAO** và nhiều hệ cache → hết đường scale phần mềm thì xuống tầng vật lý (DC riêng, edge cạnh ISP, backbone). [[meta-2025-tien-hoa-ha-tang]]
+- **2004→2010 · Facebook:** mỗi trường đại học một DB → social graph liên trường → **Memcache** đỡ tải DB → xây **TAO** và nhiều hệ cache → hết đường scale phần mềm thì xuống tầng vật lý (DC riêng, edge cạnh ISP, backbone). [[meta-2025-tien-hoa-ha-tang]]
 - **2007 · PlentyOfFish:** (Qua HighScalability) Một người vận hành 1,2 tỉ page view/tháng trên 2 web server và 3 DB server; "RAM giải quyết mọi vấn đề", đến 2009 máy DB 512 GB RAM, 32 CPU. [[plentyoffish-2007-highscalability-kien-truc]]
 - **~2008→2019 · GitHub:** liên tục "chuyển sang máy mới hơn, to hơn" cho `mysql1`, cho tới khi rủi ro một điểm hỏng buộc họ phải tách. [[github-2021-partitioning-mysql]]
 - **2011 · Instagram:** ba nguyên tắc: đơn giản, không phát minh lại, dùng đồ đã kiểm chứng. App stateless scale ngang dễ, còn DB thì **giữ working set trong RAM** vì EBS không đủ seek. PgBouncer được nhắc là thay đổi có tác động lớn. [[instagram-2011-what-powers-instagram]]

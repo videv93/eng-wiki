@@ -9,7 +9,7 @@ sources: [instagram-2011-what-powers-instagram, whatsapp-2012-2-trieu-ket-noi, t
 Một sự kiện (tin nhắn, ảnh, tweet, vote) phải tới rất nhiều người, rất nhanh, qua rất nhiều kết nối mở cùng lúc.
 
 ## Diễn tiến theo thời gian
-- **2009 · Meta:** Facebook Chat: channel server Erlang giữ queue tin và đẩy qua HTTP long-poll cho hàng triệu connection; presence server nhận trạng thái online theo lô (nén zlib vì ghi lấn át đọc và chạm trần bandwidth) để danh sách bạn online chỉ cần một query. [[meta-2009-chat-stability]]
+- **2009 · Facebook:** Facebook Chat: channel server Erlang giữ queue tin và đẩy qua HTTP long-poll cho hàng triệu connection; presence server nhận trạng thái online theo lô (nén zlib vì ghi lấn át đọc và chạm trần bandwidth) để danh sách bạn online chỉ cần một query. [[meta-2009-chat-stability]]
 - **2011 · Instagram:** fan-out feed chạy **bất đồng bộ** trong Gearman (~200 worker Python), nhờ vậy đăng ảnh nhanh như nhau với user ít hay nhiều follower. Feed lưu trong Redis. [[instagram-2011-what-powers-instagram]]
 - **2011→2014 · WhatsApp (qua HighScalability):** tin nhắn chỉ xếp hàng trên server tới khi client kết nối lại và xác nhận, không lưu lịch sử; media đi qua HTTP server riêng. Chỉ số sức khoẻ chính là **độ dài queue message** của từng process; kiểm thử bằng traffic production (rẽ nhánh, dồn DNS) vì tải tổng hợp không mô phỏng được. [[whatsapp-2014-kien-truc-erlang]]
 - **2012 · WhatsApp:** giữ kết nối. Một server Erlang giữ 2,28 triệu kết nối TCP. [[whatsapp-2012-2-trieu-ket-noi]]

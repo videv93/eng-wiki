@@ -16,10 +16,10 @@ fulltext: true
 
 **[[meta]] · 2016 · 3. Quy mô lớn · Độ khó: Khó** — [bài gốc](https://engineering.fb.com/2016/08/31/core-infra/myrocks-a-space-and-write-optimized-mysql-database/)
 
-> Số liệu là "theo Meta", năm 2016. Phần migration hoàn tất của UDB ở [[meta-2017-innodb-sang-myrocks]].
+> Số liệu là "theo Facebook", năm 2016. Phần migration hoàn tất của UDB ở [[meta-2017-innodb-sang-myrocks]].
 
 ## Bối cảnh
-- Meta muốn giữ MySQL (dễ tự động hoá backup, failover, đổi schema; semi-synchronous replication không mất dữ liệu), nhưng InnoDB trên flash phí dung lượng và ghi nhiều. InnoDB nén đã giảm UDB khoảng 40%, nhưng page nén cố định (16 KB nén còn 5 KB vẫn chiếm 8 KB), 13 byte metadata không nén mỗi record, doublewrite và chống phân mảnh làm write amplification cao, flash nhanh mòn.
+- Facebook muốn giữ MySQL (dễ tự động hoá backup, failover, đổi schema; semi-synchronous replication không mất dữ liệu), nhưng InnoDB trên flash phí dung lượng và ghi nhiều. InnoDB nén đã giảm UDB khoảng 40%, nhưng page nén cố định (16 KB nén còn 5 KB vẫn chiếm 8 KB), 13 byte metadata không nén mỗi record, doublewrite và chống phân mảnh làm write amplification cao, flash nhanh mòn.
 
 ## Thay đổi chính
 - **MyRocks:** gắn RocksDB làm storage engine của MySQL, vì RocksDB một mình không có replication hay SQL.
@@ -28,7 +28,7 @@ fulltext: true
 - **Lên primary khó hơn:** MyRocks không có gap lock, nên phải dùng binlog theo row và sửa các query dựa vào gap lock; InnoDB được thêm tuỳ chọn ghi log hoặc báo lỗi cho các query đó.
 
 ## Vì sao
-- Theo Meta, ở một region UDB dùng khoảng một nửa dung lượng so với InnoDB nén; LinkBench cho thấy QPS tương đương và ghi ít hơn nhiều bậc. Họ không định chuyển mọi tier: MyRocks còn thiếu foreign key, online DDL, phát hiện deadlock.
+- Theo Facebook, ở một region UDB dùng khoảng một nửa dung lượng so với InnoDB nén; LinkBench cho thấy QPS tương đương và ghi ít hơn nhiều bậc. Họ không định chuyển mọi tier: MyRocks còn thiếu foreign key, online DDL, phát hiện deadlock.
 
 ## Bài học cho SWE
 - Engine mới đằng sau cùng một giao thức replication cho phép chạy song song và so kết quả trước khi tin nó.

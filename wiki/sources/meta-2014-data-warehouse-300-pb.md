@@ -16,10 +16,10 @@ fulltext: true
 
 **[[meta]] · 2014 · 3. Quy mô lớn · Độ khó: Khó** — [bài gốc](https://engineering.fb.com/2014/04/10/core-infra/scaling-the-facebook-data-warehouse-to-300-pb/)
 
-> Số liệu là "theo Meta", năm 2014.
+> Số liệu là "theo Facebook", năm 2014.
 
 ## Bối cảnh
-- Warehouse Hive hơn 300 PB, nhận khoảng 600 TB mỗi ngày, tăng gấp ba trong một năm. Ngoài cold storage và RAID trên HDFS, cách giảm dung lượng chính là định dạng lưu trên đĩa. Định dạng cũ là RCFile (do Meta làm): chia bảng theo nhóm row rồi theo cột, nén từng cột, khoảng 5 lần.
+- Warehouse Hive hơn 300 PB, nhận khoảng 600 TB mỗi ngày, tăng gấp ba trong một năm. Ngoài cold storage và RAID trên HDFS, cách giảm dung lượng chính là định dạng lưu trên đĩa. Định dạng cũ là RCFile (do Facebook làm): chia bảng theo nhóm row rồi theo cột, nén từng cột, khoảng 5 lần.
 
 ## Thay đổi chính
 - **Lấy ORCFile của HortonWorks làm nền:** stripe 256 MB, mã hoá theo cột trước khi nén, index mỗi 10.000 row kèm min/max để bỏ qua row khi lọc, dùng offset thay ký tự phân cách.
@@ -28,7 +28,7 @@ fulltext: true
 - **Reader:** giải nén và decode lười, chỉ cho row qua filter; truy vấn chọn lọc nhanh gấp ba bản ORCFile mã nguồn mở.
 
 ## Vì sao
-- Kết quả theo Meta: nén từ 5 lần lên 8 lần, lấy lại hàng chục PB khi chuyển từ RCFile. Họ cũng thử stripe lớn hơn và run-length thích ứng nhưng không được lợi hoặc làm chậm ghi.
+- Kết quả theo Facebook: nén từ 5 lần lên 8 lần, lấy lại hàng chục PB khi chuyển từ RCFile. Họ cũng thử stripe lớn hơn và run-length thích ứng nhưng không được lợi hoặc làm chậm ghi.
 
 ## Bài học cho SWE
 - Mặc định "bật cho mọi cột" có thể làm tệ hơn; quyết định theo dữ liệu quan sát được.

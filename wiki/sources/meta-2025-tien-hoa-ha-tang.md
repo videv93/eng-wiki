@@ -19,7 +19,7 @@ fulltext: true
 > Wiki tập trung vào phần 2004–2020 (tiến hoá hệ thống web). Phần AI cluster chỉ tóm tắt ngắn.
 
 ## Bối cảnh
-Meta khởi đầu với Facebook trên LAMP (Linux, Apache, MySQL, PHP). Đến 2025 phục vụ hơn 3,4 tỷ người.
+Facebook khởi đầu trên LAMP (Linux, Apache, MySQL, PHP). Đến 2025 phục vụ hơn 3,4 tỷ người.
 
 ## Thay đổi chính
 - **2004–2010: scale phần mềm rồi scale vật lý.**

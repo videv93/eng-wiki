@@ -16,10 +16,10 @@ fulltext: true
 
 **[[meta]] · 2019 · 3. Quy mô lớn · Độ khó: Khó** — [bài gốc](https://engineering.fb.com/2019/06/06/data-center-engineering/twine/)
 
-> Số liệu và nhận định ghi "theo Meta". Twine đứng dưới [[meta-2020-shard-manager]] trong stack hạ tầng của Meta.
+> Số liệu và nhận định ghi "theo Facebook". Twine đứng dưới [[meta-2020-shard-manager]] trong stack hạ tầng của Facebook.
 
 ## Bối cảnh
-- Twine chạy container cho gần như mọi service của Meta, trên hàng triệu server. Từ 2011 hạ tầng đi từ một data center lên **15 địa điểm**. Ba nhóm dùng nó: developer (deploy, di chuyển container khi server hỏng), capacity engineer (cấp quota theo ngân sách) và data center operator (bảo trì ít can thiệp tay).
+- Twine chạy container cho gần như mọi service của Facebook, trên hàng triệu server. Từ 2011 hạ tầng đi từ một data center lên **15 địa điểm**. Ba nhóm dùng nó: developer (deploy, di chuyển container khi server hỏng), capacity engineer (cấp quota theo ngân sách) và data center operator (bảo trì ít can thiệp tay).
 - Ban đầu mỗi cluster có một scheduler riêng và job không vượt qua cluster; decommission cluster phải làm tay, server nằm nhàn rỗi hàng tháng. Hạ tầng cũng chia thành hàng trăm pool server riêng của từng team.
 
 ## Thay đổi chính
@@ -30,7 +30,7 @@ fulltext: true
 - **Elastic compute:** ban đêm service lớn (News Feed, Messaging, web) thu nhỏ, server rảnh được cho ML/MapReduce mượn; khi tải tăng thì Resource Broker thu hồi nhanh. Đơn vị cho mượn là cả server vì service lớn được tối ưu dùng cả máy; máy nhỏ tiết kiệm điện (điện là giới hạn của data center) nên overcommit ít hiệu quả.
 
 ## Vì sao
-- Theo Meta, khoảng **20%** server mới ở shared pool lúc đăng bài; mục tiêu là một fleet dùng chung toàn cầu, còn phải làm storage, tự động bảo trì, multi-tenant demand control.
+- Theo Facebook, khoảng **20%** server mới ở shared pool lúc đăng bài; mục tiêu là một fleet dùng chung toàn cầu, còn phải làm storage, tự động bảo trì, multi-tenant demand control.
 
 ## Bài học cho SWE
 - Ánh xạ control plane tới server linh hoạt (không gắn cứng vào cluster) giúp decommission và chuyển capacity; control plane chia shard bên trong vẫn có thể giữ một cửa vào.

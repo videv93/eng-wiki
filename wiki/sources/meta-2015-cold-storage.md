@@ -16,10 +16,10 @@ fulltext: true
 
 **[[meta]] · 2015 · 3. Quy mô lớn · Độ khó: Khó** — [bài gốc](https://engineering.fb.com/2015/05/04/core-infra/under-the-hood-facebook-s-cold-storage-system/)
 
-> Số liệu là "theo Meta", năm 2015.
+> Số liệu là "theo Facebook", năm 2015.
 
 ## Bối cảnh
-- Mỗi ngày có 2 tỉ ảnh được chia sẻ. Ảnh cũ ít người xem có thể giảm replication factor, nhưng chỉ khi có thêm một bản rất bền ở nơi khác. Thay vì dùng tape, Meta làm lại cả tòa data center, phần cứng và phần mềm cho cold storage.
+- Mỗi ngày có 2 tỉ ảnh được chia sẻ. Ảnh cũ ít người xem có thể giảm replication factor, nhưng chỉ khi có thêm một bản rất bền ở nơi khác. Thay vì dùng tape, Facebook làm lại cả tòa data center, phần cứng và phần mềm cho cold storage.
 
 ## Thay đổi chính
 - **Tòa nhà:** điện chưa tới 1/6 data center thường, bỏ UPS và máy phát vì không phục vụ dữ liệu live.

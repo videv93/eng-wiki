@@ -16,10 +16,10 @@ fulltext: true
 
 **[[meta]] · 2020 · 3. Quy mô lớn · Độ khó: Khó** — [bài gốc](https://engineering.fb.com/2020/08/24/production-engineering/scaling-services-with-shard-manager/)
 
-> Số liệu 2020 và nhận định ghi "theo Meta"; theo họ, đây là nền tảng sharding tổng quát duy nhất đạt quy mô này.
+> Số liệu 2020 và nhận định ghi "theo Facebook"; theo họ, đây là nền tảng sharding tổng quát duy nhất đạt quy mô này.
 
 ## Bối cảnh
-- Nhiều team ở Meta tự viết giải pháp sharding riêng: thường làm được failover nhưng load balancing rất hạn chế, nên reliability kém và vận hành tốn công.
+- Nhiều team ở Facebook tự viết giải pháp sharding riêng: thường làm được failover nhưng load balancing rất hạn chế, nên reliability kém và vận hành tốn công.
 - Hashing đơn giản (`hash(key) % n`) làm xáo trộn dữ liệu khi thêm server; consistent hashing đỡ hơn nhưng cần key mịn và khó đặt ràng buộc (ví dụ dữ liệu người dùng EU nằm ở EU). Cách còn lại là chia dữ liệu thành shard rõ ràng rồi **tính toán** việc gán shard cho server, kèm nhiều replica với vai trò khác nhau.
 
 ## Thay đổi chính

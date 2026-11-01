@@ -16,10 +16,10 @@ fulltext: true
 
 **[[meta]] · 2017 · 4. Điều chỉnh · Độ khó: Khó** — [bài gốc](https://engineering.fb.com/2017/09/25/core-infra/migrating-a-database-from-innodb-to-myrocks/)
 
-> Số liệu và nhận định ghi "theo Meta". Phần thiết kế engine MyRocks nằm ở bài 2016 [[meta-2016-myrocks]].
+> Số liệu và nhận định ghi "theo Facebook". Phần thiết kế engine MyRocks nằm ở bài 2016 [[meta-2016-myrocks]].
 
 ## Bối cảnh
-- UDB (database của social graph) đã chạy trên pure Flash. Theo Meta, nó bị **space-bound**: còn dư CPU và random I/O nhưng hết chỗ, và khó ép InnoDB nén hơn nữa. Thí nghiệm sớm cho thấy MyRocks (RocksDB làm storage engine của MySQL) dùng khoảng **một nửa** dung lượng so với InnoDB nén, nên mục tiêu là giảm một nửa storage và số server.
+- UDB (database của social graph) đã chạy trên pure Flash. Theo Facebook, nó bị **space-bound**: còn dư CPU và random I/O nhưng hết chỗ, và khó ép InnoDB nén hơn nữa. Thí nghiệm sớm cho thấy MyRocks (RocksDB làm storage engine của MySQL) dùng khoảng **một nửa** dung lượng so với InnoDB nén, nên mục tiêu là giảm một nửa storage và số server.
 
 ## Thay đổi chính
 - **Tận dụng việc cùng là MySQL:** không đổi code ứng dụng (vẫn lệch vài chỗ như gap lock), tool quản trị dùng chung, và hai engine **replicate được cho nhau theo cả hai chiều**. Nhờ đó có thể đặt MyRocks làm replica, thậm chí làm primary mà vẫn quay lại InnoDB nếu có vấn đề.
@@ -28,7 +28,7 @@ fulltext: true
 - **Mẹo vận hành:** MyRocks dùng buffered I/O (hạn chế direct I/O) nên nâng Linux kernel lên 4.6 để tránh stall khi cấp phát bộ nhớ; xoá file lớn trên Flash gây TRIM stall hàng chục giây nên họ viết tool xoá từng khúc 64 MB với tốc độ khoảng 128 MB/s.
 
 ## Vì sao
-- Kết quả theo Meta: storage UDB giảm một nửa; migration xong nhanh, không gây incident production.
+- Kết quả theo Facebook: storage UDB giảm một nửa; migration xong nhanh, không gây incident production.
 
 ## Bài học cho SWE
 - Chọn công nghệ phần cứng và engine mới có tính cả thời gian migrate: migrate càng lâu thì lợi ích tiết kiệm càng mất vì vẫn phải mua phần cứng cũ.

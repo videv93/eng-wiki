@@ -16,10 +16,10 @@ fulltext: true
 
 **[[meta]] · 2019 · 3. Quy mô lớn · Độ khó: Nâng cao** — [bài gốc](https://engineering.fb.com/2019/06/06/data-center-engineering/delos/)
 
-> Số liệu và nhận định ghi "theo Meta".
+> Số liệu và nhận định ghi "theo Facebook".
 
 ## Bối cảnh
-- Các control plane service nằm ở đáy stack của Meta cần storage **ít phụ thuộc** (dựa vào service khác dễ gây cascading failure và vòng khởi động lẫn nhau), đồng thời mỗi service cần một API khác nhau (SQL, key-value, namespace phân cấp, queue) và một mức performance/reliability khác nhau. Hệ storage replicated thường là khối liền: ordering, materialize state và reconfiguration trộn trong một thiết kế, nên mỗi use case mới gần như phải viết lại.
+- Các control plane service nằm ở đáy stack của Facebook cần storage **ít phụ thuộc** (dựa vào service khác dễ gây cascading failure và vòng khởi động lẫn nhau), đồng thời mỗi service cần một API khác nhau (SQL, key-value, namespace phân cấp, queue) và một mức performance/reliability khác nhau. Hệ storage replicated thường là khối liền: ordering, materialize state và reconfiguration trộn trong một thiết kế, nên mỗi use case mới gần như phải viết lại.
 
 ## Thay đổi chính
 - **Tách thành ba tầng quanh một shared log ảo:** *VirtualLog* nối các *SimpleLog* và đổi qua lại giữa chúng; phía trên là lớp materialize (API riêng, mỏng, chỉ append và đọc log). Ghi là append vào log, đọc strong consistency là sync bản local với log trước.

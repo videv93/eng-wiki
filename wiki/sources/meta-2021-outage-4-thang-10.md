@@ -16,19 +16,19 @@ fulltext: true
 
 **[[meta]] · 2021 · 3. Quy mô lớn · Độ khó: Trung bình** — [bài gốc](https://engineering.fb.com/2021/10/05/networking-traffic/outage-details/)
 
-> Bài tường thuật của Meta, ít chi tiết kỹ thuật về lệnh cụ thể; nhận định ghi "theo Meta".
+> Bài tường thuật của Facebook, ít chi tiết kỹ thuật về lệnh cụ thể; nhận định ghi "theo Facebook".
 
 ## Bối cảnh
-- Backbone network nối mọi data center của Meta; kỹ sư thường gỡ một phần backbone để bảo trì.
+- Backbone network nối mọi data center của Facebook; kỹ sư thường gỡ một phần backbone để bảo trì.
 
 ## Thay đổi chính
 - Một lệnh bảo trì chạy để đánh giá capacity backbone toàn cầu đã **cắt mọi kết nối backbone**, tách các data center khỏi nhau và khỏi internet. Tool audit lệnh có bug nên không chặn được.
-- DNS server của Meta tự rút BGP advertisement khi không nói chuyện được với data center (dấu hiệu network hỏng). Backbone mất hết nên mọi nơi cùng rút: DNS còn chạy nhưng cả internet không tìm thấy server.
+- DNS server của Facebook tự rút BGP advertisement khi không nói chuyện được với data center (dấu hiệu network hỏng). Backbone mất hết nên mọi nơi cùng rút: DNS còn chạy nhưng cả internet không tìm thấy server.
 - Khắc phục chậm: công cụ nội bộ chết theo DNS, out-of-band access hỏng, phải cử người tới data center vốn được thiết kế khó vào và khó sửa router.
 - Bật lại không được ồ ạt: data center tụt hàng chục megawatt, bật dồn có thể làm hỏng điện và cache. Các "storm drill" (tắt hẳn một service, data center hay region) giúp họ bật lại từ từ mà không gây incident mới.
 
 ## Vì sao
-- Theo Meta, bảo mật chặt làm khôi phục chậm là đánh đổi chấp nhận được; họ sẽ tăng drill, kể cả kịch bản mất cả backbone vốn chưa từng mô phỏng.
+- Theo Facebook, bảo mật chặt làm khôi phục chậm là đánh đổi chấp nhận được; họ sẽ tăng drill, kể cả kịch bản mất cả backbone vốn chưa từng mô phỏng.
 
 ## Bài học cho SWE
 - Công cụ chẩn đoán và đường vào khẩn cấp không được phụ thuộc vào chính hệ thống đang hỏng (DNS, network chính).

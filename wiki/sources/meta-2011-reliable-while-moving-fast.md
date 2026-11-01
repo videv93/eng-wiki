@@ -16,10 +16,10 @@ fulltext: true
 
 **[[meta]] · 2011 · 3. Quy mô lớn · Độ khó: Trung bình** — [bài gốc](https://engineering.fb.com/2011/09/06/web/keeping-the-site-reliable-while-moving-fast/)
 
-> Số liệu là "theo Meta", năm 2011.
+> Số liệu là "theo Facebook", năm 2011.
 
 ## Bối cảnh
-- Deploy hằng ngày và hệ ngày càng nhiều backend service, nên site hỏng theo kiểu tinh vi mà vài graph tổng không thấy; số lỗi chỉ phát hiện khi user phàn nàn tăng dần. Từ 2010 Meta làm một chương trình đo lỗi user nhìn thấy được.
+- Deploy hằng ngày và hệ ngày càng nhiều backend service, nên site hỏng theo kiểu tinh vi mà vài graph tổng không thấy; số lỗi chỉ phát hiện khi user phàn nàn tăng dần. Từ 2010 Facebook làm một chương trình đo lỗi user nhìn thấy được.
 
 ## Thay đổi chính
 - **Đo lỗi ở cả server và browser:** lỗi khi sinh trang (kể cả do backend hỏng), lỗi JavaScript, network, timeout tải tài nguyên. Ghi mẫu 1% qua Scribe kèm loại browser, quốc gia, endpoint, cluster, stack trace (khoảng 600 GB/ngày), xử lý bằng Hive.
@@ -28,7 +28,7 @@ fulltext: true
 - **Chống regression:** pipeline lỗi được làm thành gần realtime (trễ không quá 10 phút), hơn 1.500 trend line, một hệ ML nội bộ phát hiện bất thường và bắn alert theo mức độ.
 
 ## Vì sao
-- Mục tiêu là bắt lỗi trước khi user thấy. Theo Meta, số lỗi user nhìn thấy giảm 5 lần trong khoảng một năm.
+- Mục tiêu là bắt lỗi trước khi user thấy. Theo Facebook, số lỗi user nhìn thấy giảm 5 lần trong khoảng một năm.
 
 ## Bài học cho SWE
 - Đo lỗi từ phía user, không chỉ đo server còn sống.

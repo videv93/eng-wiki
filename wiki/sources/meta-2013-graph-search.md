@@ -17,11 +17,11 @@ fulltext: true
 **[[meta]] · 2013 · 3. Quy mô lớn · Độ khó: Trung bình** — [bài gốc](https://engineering.fb.com/2013/03/06/core-infra/under-the-hood-building-out-the-infrastructure-for-graph-search/)
 
 ## Bối cảnh
-- Meta có **nhiều hệ search cũ** chồng nhau: **PPS** (theo từ khoá, cá nhân hoá, lọc theo loại entity); **Typeahead** (2009–2010, tìm theo tiền tố khi gõ, viết lại toàn bộ backend và frontend để đạt hiệu năng, nhưng index bị giới hạn nên khi người dùng muốn thêm kết quả lại chuyển sang PPS); và các tính năng khác (Nearby, tag trong post, tag địa điểm) với backend riêng.
+- Facebook có **nhiều hệ search cũ** chồng nhau: **PPS** (theo từ khoá, cá nhân hoá, lọc theo loại entity); **Typeahead** (2009–2010, tìm theo tiền tố khi gõ, viết lại toàn bộ backend và frontend để đạt hiệu năng, nhưng index bị giới hạn nên khi người dùng muốn thêm kết quả lại chuyển sang PPS); và các tính năng khác (Nearby, tag trong post, tag địa điểm) với backend riêng.
 - **Graph Search** muốn tìm theo **quan hệ** giữa entity (cạnh của đồ thị), bằng câu tự nhiên: "nhà hàng ở San Francisco được người tốt nghiệp trường X thích". Việc này cần index rất lớn, ví dụ phải index **từng check-in** thay vì chỉ gộp làm tín hiệu xếp hạng. Đồng thời team đã quá tải vì duy trì nhiều backend search.
 
 ## Thay đổi chính
-- Dùng **Unicorn**, hệ inverted index phát triển trong Meta từ 2009 (cuối 2010 đã dùng như một "database" trong bộ nhớ để tra entity theo tổ hợp thuộc tính). Năm **2011** quyết định mở rộng Unicorn thành search engine và **chuyển mọi backend search cũ sang** như bước đầu của Graph Search.
+- Dùng **Unicorn**, hệ inverted index phát triển trong Facebook từ 2009 (cuối 2010 đã dùng như một "database" trong bộ nhớ để tra entity theo tổ hợp thuộc tính). Năm **2011** quyết định mở rộng Unicorn thành search engine và **chuyển mọi backend search cũ sang** như bước đầu của Graph Search.
 - **Index là ánh xạ thuộc tính → entity**, trong đó thuộc tính có thể là **cạnh**: `friend:<id>`, `lives-in:<id>`, `like:<id>`; hỏi "bạn của David" giống hỏi một từ khoá. Hỗ trợ AND, OR, và toán tử **apply** cho truy vấn **nhiều bước nhảy** (lấy kết quả bước một làm đầu vào bước hai, ví dụ "nơi làm việc của bạn tôi sống ở New York").
 - Posting list sắp theo **static rank** (độ quan trọng không phụ thuộc query) và truy vấn kèm giới hạn số kết quả, để chỉ lấy phần quan trọng nhất.
 - **Dựng index bằng MapReduce** từ bảng Hive, cộng **pipeline cập nhật trực tuyến** riêng đưa thay đổi vào index trong vài giây (Facebook 2013: hơn 2,5 tỉ nội dung mới và 2,7 tỉ lượt like mỗi ngày).

@@ -16,7 +16,7 @@ fulltext: true
 
 **[[meta]] · 2013 · 3. Quy mô lớn · Độ khó: Trung bình** — [bài gốc](https://engineering.fb.com/2013/06/13/core-infra/wormhole-pub-sub-system-moving-data-through-space-and-time/)
 
-> Số liệu và nhận định ghi "theo Meta".
+> Số liệu và nhận định ghi "theo Facebook".
 
 ## Bối cảnh
 - Mỗi thay đổi ở user database (UDB) phải đến cache, các service như Graph Search và data warehouse, trong và giữa các data center. Cần một pub/sub đáng tin cậy cho việc đó.
@@ -26,7 +26,7 @@ fulltext: true
 - **Một stream cho mỗi shard:** thứ tự chỉ đảm bảo trong shard, lỗi một shard không kéo cả hệ thống.
 - **Rewind:** consumer có checkpoint và quay lại điểm cũ khi lỗi. Giao **at-least-once, in-order**; khi backlog sau outage dài, consumer có thể chạy stream real-time trước và xử lý backlog song song, rồi giải quyết xung đột bằng versioning.
 - **Rẻ cho nguồn:** gộp subscription vào ít "caravan", lọc ở phía server, nối chuỗi publisher qua link đắt.
-- **Quy mô (theo Meta, 2013):** hơn **1 nghìn tỉ message/ngày** riêng UDB; CPU UDB giảm 40%, I/O giảm 60%, latency vào warehouse từ một ngày xuống vài giây.
+- **Quy mô (theo Facebook, 2013):** hơn **1 nghìn tỉ message/ngày** riêng UDB; CPU UDB giảm 40%, I/O giảm 60%, latency vào warehouse từ một ngày xuống vài giây.
 
 ## Vì sao
 - Update synchronous xuyên data center hy sinh availability; stream bất đồng bộ chỉ thêm vài ms. Lợi lớn nhất: cache nhất quán hơn giữa data center và nạp dữ liệu giao dịch vào warehouse theo thời gian thực.

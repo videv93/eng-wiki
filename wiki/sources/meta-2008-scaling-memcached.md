@@ -16,10 +16,10 @@ fulltext: true
 
 **[[meta]] · 2008 · 2. Tăng trưởng · Độ khó: Khó** — [bài gốc](https://engineering.fb.com/2008/12/12/core-infra/scaling-memcached-at-facebook/)
 
-> Số liệu là "theo Meta", năm 2008.
+> Số liệu là "theo Facebook", năm 2008.
 
 ## Bối cảnh
-- memcached đứng trước database để giảm tải; năm 2008 Meta có hơn 800 server memcached, khoảng 28 TB RAM. Hàng nghìn web server, mỗi máy trăm process Apache, tạo ra hàng trăm nghìn TCP connection tới memcached.
+- memcached đứng trước database để giảm tải; năm 2008 Facebook có hơn 800 server memcached, khoảng 28 TB RAM. Hàng nghìn web server, mỗi máy trăm process Apache, tạo ra hàng trăm nghìn TCP connection tới memcached.
 
 ## Thay đổi chính
 - **Buffer:** bỏ buffer riêng cho từng connection, dùng pool buffer chung theo thread; lấy lại vài GB RAM mỗi server cho dữ liệu.
@@ -28,7 +28,7 @@ fulltext: true
 - **Máy 8 core:** global lock thống kê thành per-thread; lock của transmit queue được batch dequeue rồi nhả lock trước khi gửi.
 
 ## Vì sao
-- Khi số connection và số core tăng, bottleneck dời từ memcached sang kernel và lock dùng chung. Kết quả theo Meta: từ 50 nghìn lên 200 nghìn request UDP/giây với latency trung bình 173 µs.
+- Khi số connection và số core tăng, bottleneck dời từ memcached sang kernel và lock dùng chung. Kết quả theo Facebook: từ 50 nghìn lên 200 nghìn request UDP/giây với latency trung bình 173 µs.
 
 ## Bài học cho SWE
 - Đo xem lock nào đang chiếm CPU trước khi thêm máy.

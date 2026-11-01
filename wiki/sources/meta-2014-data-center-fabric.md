@@ -16,7 +16,7 @@ fulltext: true
 
 **[[meta]] · 2014 · 3. Quy mô lớn · Độ khó: Khó** — [bài gốc](https://engineering.fb.com/2014/11/14/production-engineering/introducing-data-center-fabric-the-next-generation-facebook-data-center-network/)
 
-> Số liệu và nhận định ghi "theo Meta". Bài về network trong data center; không nói về ứng dụng.
+> Số liệu và nhận định ghi "theo Facebook". Bài về network trong data center; không nói về ứng dụng.
 
 ## Bối cảnh
 - Theo bài, traffic "máy với máy" trong data center lớn hơn traffic ra internet nhiều bậc và đang tăng gấp đôi trong dưới một năm.
