@@ -2153,7 +2153,7 @@ for k, add, story in [
  (2009, "2. Tăng trưởng", "Chat cho 175 triệu user: channel server Erlang, presence nén zlib; incident chập chờn vì load balancer chạm trần connection và client reconnect khuếch đại tải.", "meta-2009-chat-stability"),
  (2011, "3. Quy mô lớn", "Messages back end: cell gồm application server + ZooKeeper + HBase, consistent hash ring trong cell, cache write-through vì một server là chủ duy nhất của mỗi user.", "meta-2011-messages-back-end"),
  (2011, "3. Quy mô lớn", "Đo lỗi user nhìn thấy ở server và browser (mẫu 1%, Scribe, Hive), pipeline gần realtime và phát hiện bất thường; lỗi user thấy giảm 5 lần (theo Facebook).", "meta-2011-reliable-while-moving-fast"),
- (2013, "3. Quy mô lớn", "RocksDB: embedded key-value store LSM cho flash, fork từ LevelDB, ít lock, compaction đa luồng, các phần cắm thay được.", "meta-2013-rocksdb"),
+ (2013, "3. Quy mô lớn", "RocksDB: embedded key-value store LSM cho flash, fork từ LevelDB, ít lock, compaction multi-threaded, các phần cắm thay được.", "meta-2013-rocksdb"),
  (2014, "3. Quy mô lớn", "Warehouse Hive 300 PB đổi RCFile sang ORCFile tự sửa: dictionary encoding thích ứng, giải nén lười; nén từ 5 lên 8 lần, lấy lại hàng chục PB.", "meta-2014-data-warehouse-300-pb"),
  (2014, "3. Quy mô lớn", "HydraBase: mỗi region HBase do một quorum Raft phục vụ, witness chỉ giữ WAL, failover theo region qua nhiều data center (đang thử lúc viết).", "meta-2014-hydrabase"),
  (2014, "3. Quy mô lớn", "mcrouter: proxy protocol memcached cho mọi traffic cache, gần 5 tỉ request/giây; pool replicated, shadow traffic, warm-up, delete stream tin cậy.", "meta-2014-mcrouter"),
@@ -2166,6 +2166,28 @@ for k, add, story in [
  (2019, "3. Quy mô lớn", "F16, HGRID và Minipack: 16 plane 100G thay 4 plane 400G vì điện và optics, gấp 4 capacity, network phẳng hơn, region lên sáu tòa nhà.", "meta-2019-f16-minipack"),
  (2019, "3. Quy mô lớn", "Scribe chuyển storage từ HDFS sang LogDevice: hơn 2,5 TB/giây vào, nới thứ tự và cho mất ít log để giữ availability, write quota theo category.", "meta-2019-scribe"),],
  " Đợt 60 lấp các hệ thống nền còn thiếu. Cache đi từ việc sửa memcached và kernel [[meta-2008-scaling-memcached]] tới proxy mcrouter [[meta-2014-mcrouter]]. Storage có RocksDB [[meta-2013-rocksdb]] rồi MyRocks [[meta-2016-myrocks]] (dẫn tới migration UDB 2017), HBase cho Messages theo cell [[meta-2011-messages-back-end]] và HydraBase [[meta-2014-hydrabase]], cold storage cho ảnh cũ [[meta-2015-cold-storage]], warehouse 300 PB [[meta-2014-data-warehouse-300-pb]]. Log và dữ liệu chuyển động có LogDevice [[meta-2017-logdevice]] và Scribe [[meta-2019-scribe]]; đặt dữ liệu theo người dùng có Akkio [[meta-2018-akkio]]. Network có F16 [[meta-2019-f16-minipack]] và NetNORAD [[meta-2016-netnorad]]. Vận hành có Chat 2009 với incident load balancer [[meta-2009-chat-stability]] và chương trình đo lỗi user nhìn thấy [[meta-2011-reliable-while-moving-fast]]; ML có FBLearner Flow [[meta-2016-fblearner-flow]]."),
+]:
+    name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
+# Đợt 61 (2026-11-01): luồng timeline theo công ty, Meta đợt 3: 16 bài quyết định kỹ thuật và incident từ engineering.fb.com; không có công ty mới
+for k, add, story in [
+ ("meta", [
+ (2020, "3. Quy mô lớn", "Turbine quản lý stream processing: đặt task hai tầng qua shard manager, autoscaler dự đoán theo SLO, update job có tính ACID khi nhiều bên cùng sửa.", "meta-2020-turbine"),
+ (2020, "3. Quy mô lớn", "Throughput autoscaling cho web tier: demand dự đoán cộng phần dồn khi mất region lớn nhất, supply đo bằng load test traffic thật; watchdog, reactive, giảm theo bước nhỏ; máy rảnh vào elastic compute.", "meta-2020-throughput-autoscaling"),
+ (2020, "3. Quy mô lớn", "QUIC/HTTP/3 (mvfst) cho hơn 75% traffic internet: rollout từ traffic nội bộ rồi từng loại request; regression do heuristic của app tuned cho TCP.", "meta-2020-quic"),
+ (2020, "3. Quy mô lớn", "Live cho broadcast chuyên nghiệp: ingest kiểu đài TV với stream dự phòng, request coalescing chống thundering herd ở edge, 7,2 triệu người xem đồng thời.", "meta-2020-live-streaming"),
+ (2021, "3. Quy mô lớn", "FOQS: priority queue chung trên MySQL đã shard, lease, Prefetch Buffer, mô hình pull, namespace là đơn vị tenant; gần một nghìn tỉ item/ngày.", "meta-2021-foqs"),
+ (2021, "3. Quy mô lớn", "Incident silent data corruption: một core CPU tính sai làm mất file khi giải nén; thu hẹp reproducer tới một core rồi đưa vào phát hiện cho cả fleet.", "meta-2021-silent-data-corruption"),
+ (2021, "3. Quy mô lớn", "Peering tự phục vụ: OAuth PeeringDB, auditing queue, workflow cấu hình BGP session; hơn 1.400 session tự động.", "meta-2021-peering-automation"),
+ (2021, "3. Quy mô lớn", "Network hose: lập kế hoạch backbone theo tổng ingress/egress mỗi data center thay vì traffic matrix từng cặp, reference demand set theo network cut.", "meta-2021-network-hose"),
+ (2021, "3. Quy mô lớn", "Kangaroo: flash cache cho object rất nhỏ, KLog nhỏ gom ghi vào KSet, admission theo ngưỡng; miss −29% (paper SOSP).", "meta-2021-kangaroo"),
+ (2021, "3. Quy mô lớn", "Power Loss Siren: switch rack báo mất điện khi còn pin, MySQL chủ động promote, web tier graceful shutdown (lỗi đỉnh giảm khoảng 100 lần); bỏ dãy rack cấp điện kép.", "meta-2021-power-loss-siren"),
+ (2021, "4. Điều chỉnh", "FOQS từ regional sang global installation sau bão Florence 2018: queue node đi theo primary MySQL khi failover, routing service; migration Async không downtime (bài 1/2022).", "meta-2022-foqs-disaster-ready"),
+ (2022, "4. Điều chỉnh", "LogDevice sửa Flexible Paxos: leader election theo write set đã ghi bền, hết stuck recovery chặn read.", "meta-2022-logdevice-flexible-paxos"),
+ (2022, "3. Quy mô lớn", "Tìm silent data corruption bằng opportunistic testing (theo bảo trì) và ripple testing (trong production); cần cả hai.", "meta-2022-silent-errors"),
+ (2022, "3. Quy mô lớn", "Delta: object storage ít dependency cho bootstrap và DR, chain replication, apportioned queries, control plane tự sửa chain.", "meta-2022-delta"),
+ (2022, "4. Điều chỉnh", "Owl gộp ba hệ phân phối hot content: data plane P2P, tracker tập trung quyết policy theo chunk; hơn 700 PB/ngày (theo Meta).", "meta-2022-owl"),
+ (2023, "3. Quy mô lớn", "Hạ tầng cho Threads: ZippyDB reshard qua logical shard và dồn capacity nhờ multi-tenancy; Async chạy follow hàng loạt trong rate limit.", "meta-2023-ha-tang-threads"),],
+ " Đợt 61 thêm lớp nền tảng và vận hành của giai đoạn 2020–2023. Năng lực và chi phí có throughput autoscaling cho web tier [[meta-2020-throughput-autoscaling]] và network hose cho backbone [[meta-2021-network-hose]]. Network và phân phối có QUIC [[meta-2020-quic]], Live streaming [[meta-2020-live-streaming]], peering tự động [[meta-2021-peering-automation]] và Owl [[meta-2022-owl]]. Queue có FOQS [[meta-2021-foqs]], rồi bản global sau bão Florence [[meta-2022-foqs-disaster-ready]]; stream có Turbine [[meta-2020-turbine]]. Storage có Kangaroo [[meta-2021-kangaroo]], Delta cho bootstrap [[meta-2022-delta]] và bản sửa Flexible Paxos của LogDevice [[meta-2022-logdevice-flexible-paxos]]. Độ tin cậy phần cứng có incident silent data corruption [[meta-2021-silent-data-corruption]], cách tìm nó trên cả fleet [[meta-2022-silent-errors]] và Power Loss Siren [[meta-2021-power-loss-siren]]. Từ 10/2021 công ty mang tên Meta; năm 2023 hạ tầng chung đỡ Threads mà không cần hệ riêng [[meta-2023-ha-tang-threads]]."),
 ]:
     name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
 for slug, (name, story, rows) in C.items():

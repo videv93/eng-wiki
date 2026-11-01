@@ -4387,6 +4387,74 @@
   "meta-2008-scaling-memcached": [
    "cache-va-invalidation",
    "batching-va-round-trip"
+  ],
+  "meta-2022-silent-errors": [
+   "kiem-thu-do-tin-cay",
+   "quan-ly-fleet-va-migrate-code"
+  ],
+  "meta-2020-turbine": [
+   "stream-processing",
+   "tu-dong-hoa-van-hanh"
+  ],
+  "meta-2021-network-hose": [
+   "load-test-va-capacity",
+   "chi-phi-ha-tang"
+  ],
+  "meta-2023-ha-tang-threads": [
+   "sharding-va-tach-database",
+   "multi-tenancy-va-co-lap-tenant",
+   "load-shedding-va-backpressure"
+  ],
+  "meta-2020-throughput-autoscaling": [
+   "load-test-va-capacity",
+   "chi-phi-ha-tang",
+   "do-tin-cay-va-multi-region"
+  ],
+  "meta-2021-power-loss-siren": [
+   "failover-va-replica",
+   "do-tin-cay-va-multi-region"
+  ],
+  "meta-2022-logdevice-flexible-paxos": [
+   "failover-va-replica",
+   "tu-dong-hoa-van-hanh"
+  ],
+  "meta-2021-silent-data-corruption": [
+   "su-co-va-postmortem",
+   "kiem-thu-do-tin-cay"
+  ],
+  "meta-2021-foqs": [
+   "event-driven-va-message-queue",
+   "multi-tenancy-va-co-lap-tenant"
+  ],
+  "meta-2022-owl": [
+   "cache-va-invalidation",
+   "nen-tang-noi-bo-cho-service"
+  ],
+  "meta-2020-quic": [
+   "he-thong-do-tre-thap",
+   "thu-nghiem-ab-va-experimentation"
+  ],
+  "meta-2020-live-streaming": [
+   "hot-partition-va-thundering-herd",
+   "realtime-va-fan-out",
+   "failover-va-replica"
+  ],
+  "meta-2021-peering-automation": [
+   "tu-dong-hoa-van-hanh",
+   "xac-thuc-va-phan-quyen"
+  ],
+  "meta-2022-delta": [
+   "failover-va-replica",
+   "do-tin-cay-va-multi-region"
+  ],
+  "meta-2021-kangaroo": [
+   "cache-va-invalidation",
+   "chi-phi-ha-tang"
+  ],
+  "meta-2022-foqs-disaster-ready": [
+   "do-tin-cay-va-multi-region",
+   "migration-khong-downtime",
+   "hot-partition-va-thundering-herd"
   ]
  },
  "url_slug": {
@@ -5379,7 +5447,23 @@
   "https://engineering.fb.com/2017/08/31/core-infra/logdevice-a-distributed-data-store-for-logs/": "meta-2017-logdevice",
   "https://engineering.fb.com/2018/10/08/core-infra/akkio/": "meta-2018-akkio",
   "https://engineering.fb.com/2019/03/14/data-center-engineering/f16-minipack/": "meta-2019-f16-minipack",
-  "https://engineering.fb.com/2019/10/07/data-infrastructure/scribe/": "meta-2019-scribe"
+  "https://engineering.fb.com/2019/10/07/data-infrastructure/scribe/": "meta-2019-scribe",
+  "https://engineering.fb.com/2020/04/21/data-infrastructure/turbine/": "meta-2020-turbine",
+  "https://engineering.fb.com/2020/09/14/networking-traffic/throughput-autoscaling/": "meta-2020-throughput-autoscaling",
+  "https://engineering.fb.com/2020/10/21/networking-traffic/how-facebook-is-bringing-quic-to-billions/": "meta-2020-quic",
+  "https://engineering.fb.com/2020/10/22/video-engineering/live-streaming/": "meta-2020-live-streaming",
+  "https://engineering.fb.com/2021/02/22/production-engineering/foqs-scaling-a-distributed-priority-queue/": "meta-2021-foqs",
+  "https://engineering.fb.com/2021/02/23/data-infrastructure/silent-data-corruption/": "meta-2021-silent-data-corruption",
+  "https://engineering.fb.com/2021/05/20/networking-traffic/peering-automation/": "meta-2021-peering-automation",
+  "https://engineering.fb.com/2021/06/15/data-infrastructure/network-hose/": "meta-2021-network-hose",
+  "https://engineering.fb.com/2021/10/26/core-infra/kangaroo/": "meta-2021-kangaroo",
+  "https://engineering.fb.com/2021/12/16/data-center-engineering/power-loss-siren/": "meta-2021-power-loss-siren",
+  "https://engineering.fb.com/2022/01/18/production-engineering/foqs-disaster-ready/": "meta-2022-foqs-disaster-ready",
+  "https://engineering.fb.com/2022/03/07/core-infra/augmenting-flexible-paxos-logdevice/": "meta-2022-logdevice-flexible-paxos",
+  "https://engineering.fb.com/2022/03/17/production-engineering/silent-errors/": "meta-2022-silent-errors",
+  "https://engineering.fb.com/2022/05/04/data-infrastructure/delta/": "meta-2022-delta",
+  "https://engineering.fb.com/2022/07/14/data-infrastructure/owl-distributing-content-at-meta-scale/": "meta-2022-owl",
+  "https://engineering.fb.com/2023/12/19/core-infra/how-meta-built-the-infrastructure-for-threads/": "meta-2023-ha-tang-threads"
  },
  "skipped": {
   "https://engineering.zalando.com/posts/2016/07/scaling-our-tech-organization-and-architecture.html": "chỉ là link video talk, không có nội dung",
@@ -5576,6 +5660,8 @@
   "https://nextjs.org/blog/nextjs-security-update-october-14-2026": "advisory bảo mật (danh sách CVE + phiên bản vá, không nêu cơ chế hay thay đổi hệ thống); đã đọc toàn bài (đợt 58)",
   "https://nextjs.org/blog/building-app-like-experiences-with-nextjs-16-3": "hướng dẫn qua bốn app demo cho tính năng 16.3 (Instant Navigations, đã có ở vercel-2026-next-16-3-instant-navigations); đã đọc đầu bài và các mục (đợt 58)",
   "https://engineering.fb.com/2021/10/04/networking-traffic/outage/": "bản tin ngắn đăng trong ngày sự cố (4/10/2021), ý chính nằm ở bài \"More details about the October 4 outage\" (đợt 59)",
-  "https://engineering.fb.com/2010/07/21/core-infra/scaling-facebook-to-500-million-users-and-beyond/": "bài nguyên tắc chung (scale ngang, thay đổi nhỏ, đo mọi thứ, team nhỏ, ai viết code thì chịu trách nhiệm), chủ yếu văn hoá và tổ chức, không kể một quyết định kỹ thuật hay incident cụ thể; đã đọc toàn bài (đợt 60)"
+  "https://engineering.fb.com/2010/07/21/core-infra/scaling-facebook-to-500-million-users-and-beyond/": "bài nguyên tắc chung (scale ngang, thay đổi nhỏ, đo mọi thứ, team nhỏ, ai viết code thì chịu trách nhiệm), chủ yếu văn hoá và tổ chức, không kể một quyết định kỹ thuật hay incident cụ thể; đã đọc toàn bài (đợt 60)",
+  "https://engineering.fb.com/2021/09/02/open-source/cachelib/": "thông báo mở mã nguồn CacheLib và CacheBench (đối tác, cộng đồng), gần như không có thiết kế hay quyết định kỹ thuật; thiết kế nằm ở paper OSDI 2020; đã đọc toàn bài (đợt 61)",
+  "https://engineering.fb.com/2023/11/06/android/how-meta-built-threads-in-5-months/": "trang giới thiệu một tập Meta Tech Podcast, không có văn bản kỹ thuật (khoảng 900 ký tự); hạ tầng Threads lấy từ bài 12/2023 (đợt 61)"
  }
 }
