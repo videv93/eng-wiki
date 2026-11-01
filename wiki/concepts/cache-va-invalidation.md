@@ -13,7 +13,7 @@ Cache là cách rẻ nhất để một DB chịu được lượng đọc tăng
 4. **Vận hành:** đến một quy mô, cache trở thành một dịch vụ tier-0 có team, sidecar và SLA riêng.
 
 ## Diễn tiến theo thời gian
-- **2004→2010 · Facebook (Meta):** đỡ tải DB bằng **Memcache**, rồi xây **TAO** (cache/kho cho social graph) và nhiều hệ cache khác, trước khi phải xuống tới tầng data center. [[meta-2025-tien-hoa-ha-tang]]
+- **2004→2010 · Meta:** đỡ tải DB bằng **Memcache**, rồi xây **TAO** (cache/kho cho social graph) và nhiều hệ cache khác, trước khi phải xuống tới tầng data center. [[meta-2025-tien-hoa-ha-tang]]
 - **2005→2013 · LinkedIn:** Databus: CDC theo thứ tự commit nuôi search index, cache và read replica; consumer tụt quá xa hoặc mới tạo lấy snapshot từ bootstrap service thay vì đè lên DB chính. [[linkedin-2013-databus]]
 - **2006 · Google:** cache phía client của Chubby giữ bằng **lease + invalidation tường minh**, không bao giờ đẩy cập nhật (đẩy có thể bắt client nhận vô hạn thay đổi cho file nó đã thôi dùng); keep-alive đủ giữ số entry bất kỳ. Nhờ vậy Chubby thay được DNS làm name service: với TTL 60 giây, một job 3.000 client cần khoảng 150.000 lượt tra DNS mỗi giây. [[google-2006-chubby]]
 - **2006 · YouTube:** Video ít xem là long tail truy cập đĩa ngẫu nhiên nên cache ít tác dụng; video phổ biến lên CDN; thumbnail nhiều file nhỏ làm squid tụt 300 → 20 request/giây, máy mới mất hơn 24 giờ làm ấm, chuyển sang BigTable. [[youtube-2007-highscalability-kien-truc]]

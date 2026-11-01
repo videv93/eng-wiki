@@ -17,7 +17,7 @@ fulltext: true
 **[[meta]] · 2021 · 3. Quy mô lớn · Độ khó: Trung bình** — [bài gốc](https://engineering.fb.com/2021/06/02/data-center-engineering/how-facebook-deals-with-pcie-faults-to-keep-our-data-centers-running-reliably/)
 
 ## Bối cảnh
-- Data center của Facebook (2021) có **hàng triệu linh kiện PCIe** (ASIC tăng tốc video và inference, GPU, NIC, SSD), nhiều nhà cung cấp, nhiều bản firmware, chạy các ứng dụng có mức chịu lỗi khác nhau. Lỗi có thể từ phần cứng, firmware hay phần mềm; nhiều lỗi chỉ làm **chậm** chứ không làm hỏng hẳn.
+- Data center của Meta (2021) có **hàng triệu linh kiện PCIe** (ASIC tăng tốc video và inference, GPU, NIC, SSD), nhiều nhà cung cấp, nhiều bản firmware, chạy các ứng dụng có mức chịu lỗi khác nhau. Lỗi có thể từ phần cứng, firmware hay phần mềm; nhiều lỗi chỉ làm **chậm** chứ không làm hỏng hẳn.
 
 ## Thay đổi chính
 - **Công cụ:** PCIcrawler (mã nguồn mở, đọc topology và lỗi AER, xuất JSON cho máy đọc), **MachineChecker** (đánh giá máy có đủ tiêu chuẩn production không; chạy định kỳ như service trên toàn fleet), dịch vụ parse dmesg và SEL ghi **tốc độ lỗi corrected** theo các cửa sổ 10 phút tới 1 ngày, **FBAR** (auto-remediation: rút máy lỗi khỏi production và tạo yêu cầu sửa phần cứng mà không cần người), Scuba để phân tích.

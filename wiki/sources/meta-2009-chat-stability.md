@@ -32,6 +32,7 @@ fulltext: true
 
 ## Bài học cho SWE
 - Thiết bị network cũng có trần connection; client reconnect có thể khuếch đại incident.
+- Ngôn ngữ bậc cao có giá ở mức thấp: kiểu dữ liệu tiện (string Erlang) hay cấp phát trong vòng lặp tốn RAM và CPU khi gần trần, nên cần profile để thấy.
 
 ## Liên quan
 - [[realtime-va-fan-out]] · [[su-co-va-postmortem]]

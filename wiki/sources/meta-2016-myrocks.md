@@ -28,7 +28,7 @@ fulltext: true
 - **Lên primary khó hơn:** MyRocks không có gap lock, nên phải dùng binlog theo row và sửa các query dựa vào gap lock; InnoDB được thêm tuỳ chọn ghi log hoặc báo lỗi cho các query đó.
 
 ## Vì sao
-- Theo Meta, ở một region UDB dùng ít hơn 50% dung lượng so với InnoDB nén; LinkBench cho thấy QPS tương đương và ghi ít hơn nhiều bậc. Họ không định chuyển mọi tier: MyRocks còn thiếu foreign key, online DDL, phát hiện deadlock.
+- Theo Meta, ở một region UDB dùng khoảng một nửa dung lượng so với InnoDB nén; LinkBench cho thấy QPS tương đương và ghi ít hơn nhiều bậc. Họ không định chuyển mọi tier: MyRocks còn thiếu foreign key, online DDL, phát hiện deadlock.
 
 ## Bài học cho SWE
 - Engine mới đằng sau cùng một giao thức replication cho phép chạy song song và so kết quả trước khi tin nó.

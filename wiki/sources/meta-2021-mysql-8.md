@@ -20,7 +20,7 @@ fulltext: true
 
 ## Bối cảnh
 - Lần nâng major trước (lên 5.6) mất hơn một năm. Khi 5.7 ra, đội đang dựng MyRocks trên 5.6 nên **bỏ qua 5.7**; khi MyRocks đã vào UDB thì 8.0 xuất hiện, với replication song song theo writeset, data dictionary giao dịch (DDL nguyên tử) và instant DDL, mà MyRocks chỉ dùng được nếu ở trên codebase 8.0; 5.6 cũng sắp hết hỗ trợ.
-- Khó khăn: hơn **1.700 patch** tuỳ biến trên nhánh 5.6 (và còn thêm trong lúc port), nhiều app khác nhau, hệ công cụ quản lý MySQL, nhảy qua 5.7 nên API bị gỡ không có cảnh báo, và vài tính năng Facebook không tương thích với bản 8.0.
+- Khó khăn: hơn **1.700 patch** tuỳ biến trên nhánh 5.6 (và còn thêm trong lúc port), nhiều app khác nhau, hệ công cụ quản lý MySQL, nhảy qua 5.7 nên API bị gỡ không có cảnh báo, và vài tính năng riêng của Meta không tương thích với bản 8.0.
 
 ## Thay đổi chính
 - **Port patch theo bốn nhóm:** bỏ (không dùng hay đã có trong 8.0), build/client, server không phải MyRocks, server của MyRocks; mỗi nhóm là một milestone phát hành. Theo dõi bằng bảng tính kèm lý do bỏ. Mất vài năm: xem xét hơn **2.300** patch, port khoảng 1.500. Có chỗ phải vá cả 5.6 để tương thích tiến lên 8.0 (định dạng binlog event, mã lỗi).

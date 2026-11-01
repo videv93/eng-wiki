@@ -9,7 +9,7 @@ sources: [twitter-2010-snowflake, instagram-2011-sharding-ids, twitter-2013-twee
 Một database quan hệ duy nhất là điểm khởi đầu của hầu hết sản phẩm. Đến một lúc nó không chịu nổi lượng ghi, dữ liệu không còn vừa một máy, hoặc một incident ở DB đó làm sập mọi tính năng.
 
 ## Diễn tiến theo thời gian
-- **2004 · Facebook (Meta):** shard tự nhiên ngay từ đầu: **mỗi trường đại học một database**, web server dùng chung. Về sau, ở quy mô fleet, quản lý shard thành một hệ riêng (**Shard Manager**, hàng chục triệu shard). [[meta-2025-tien-hoa-ha-tang]]
+- **2004 · Meta:** shard tự nhiên ngay từ đầu: **mỗi trường đại học một database**, web server dùng chung. Về sau, ở quy mô fleet, quản lý shard thành một hệ riêng (**Shard Manager**, hàng chục triệu shard). [[meta-2025-tien-hoa-ha-tang]]
 - **2006 · YouTube:** (Qua HighScalability) Một server → master + read slave → partition → shard theo user; slave đơn luồng tụt sau master, tạm tách pool xem video được ưu tiên; shard giảm 30% phần cứng, replica lag về 0. [[youtube-2007-highscalability-kien-truc]]
 - **2009 · Stack Overflow:** không shard, không NoSQL: kiến trúc hai tầng, một SQL Server, nâng RAM lên 48 GB khi chạm giới hạn. Theo HighScalability, đây là "điểm ngọt" của scale up (user tự giới hạn, ít media, không đồ thị xã hội), còn nhiều đường lùi (cache, denormalize, partition một phần) trước khi phải scale out. [[stackoverflow-2009-architecture]]
 - **2009 · LinkedIn:** DB đã tách theo tính năng (profile, search, nhóm) có read replica nhưng không scale được ghi; Voldemort (KV kiểu Dynamo) cho Who's Viewed My Profile và dữ liệu tính offline, hơn 400 ms → dưới 10 ms. [[linkedin-2009-voldemort-phan-1]]

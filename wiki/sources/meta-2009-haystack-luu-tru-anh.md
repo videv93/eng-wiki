@@ -2,7 +2,7 @@
 type: "source"
 company: "Meta"
 year: 2009
-year_note: "Ngày đăng 2009-04-30 (trong URL). Bài ngoài sheet; tác giả là kỹ sư hạ tầng của Facebook (Vajgel, Beaver, Sobel)."
+year_note: "Ngày đăng 2009-04-30 (trong URL). Bài ngoài sheet; tác giả là kỹ sư hạ tầng của Meta (Vajgel, Beaver, Sobel)."
 stage: "2. Tăng trưởng"
 difficulty: "Khó"
 assessed_by: wiki
@@ -16,11 +16,11 @@ fulltext: true
 
 **[[meta]] · 2009 · 2. Tăng trưởng · Độ khó: Khó** — [bài gốc](https://engineering.fb.com/2009/04/30/core-infra/needle-in-a-haystack-efficient-storage-of-billions-of-photos/)
 
-> Số liệu 2009 và nhận định ghi "theo Facebook".
+> Số liệu 2009 và nhận định ghi "theo Meta".
 
 ## Bối cảnh
 - Quy mô theo bài: hơn **15 tỉ ảnh**, mỗi ảnh lưu 4 kích thước (60 tỉ file, 1,5 PB), thêm 220 triệu ảnh mỗi tuần (25 TB), đỉnh **550.000 ảnh/giây**.
-- Hạ tầng cũ: upload tier, photo serving tier và NFS storage tier trên thiết bị thương mại, mỗi ảnh một file. Metadata (thư mục, inode) vượt xa khả năng cache của NFS, nên mỗi lần đọc hay ghi tốn nhiều I/O; vì vậy Facebook dựa nặng vào CDN. Cache file handle chỉ giảm bớt phần nào.
+- Hạ tầng cũ: upload tier, photo serving tier và NFS storage tier trên thiết bị thương mại, mỗi ảnh một file. Metadata (thư mục, inode) vượt xa khả năng cache của NFS, nên mỗi lần đọc hay ghi tốn nhiều I/O; vì vậy Meta dựa nặng vào CDN. Cache file handle chỉ giảm bớt phần nào.
 
 ## Thay đổi chính
 - **Gộp serving và storage làm một tier**, đặt HTTP server trước một object store tên Haystack. Mục tiêu: mỗi lần đọc chỉ đọc dữ liệu ảnh, không đọc metadata của filesystem.

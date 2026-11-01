@@ -16,7 +16,7 @@ fulltext: true
 
 **[[meta]] · 2013 · 3. Quy mô lớn · Độ khó: Trung bình** — [bài gốc](https://engineering.fb.com/2013/11/06/core-infra/presto-interacting-with-petabytes-of-data-at-facebook/)
 
-> Số liệu 2013 và nhận định ghi "theo Facebook".
+> Số liệu 2013 và nhận định ghi "theo Meta".
 
 ## Bối cảnh
 - Data warehouse hơn **300 PB** nằm trên vài cluster Hadoop/HDFS. Hive và MapReduce tối ưu throughput cho tính toán lớn và bền, nhưng analyst cần query tương tác với latency thấp. Dự án bên ngoài lúc đó chưa đủ trưởng thành.

@@ -34,6 +34,7 @@ fulltext: true
 
 ## Bài học cho SWE
 - Khi tài nguyên cứng (điện, linh kiện) là trần, kiến trúc phải tối ưu cho trần đó chứ không cho tốc độ đỉnh.
+- Nhiều đời phần cứng vẫn giữ được một image phần mềm nếu có lớp abstraction và test tự động cho từng tổ hợp.
 
 ## Liên quan
 - [[chi-phi-ha-tang]] · [[do-tin-cay-va-multi-region]]

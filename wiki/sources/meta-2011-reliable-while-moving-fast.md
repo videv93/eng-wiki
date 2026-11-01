@@ -32,6 +32,7 @@ fulltext: true
 
 ## Bài học cho SWE
 - Đo lỗi từ phía user, không chỉ đo server còn sống.
+- Lỗi đã kiểm soát được vẫn cần trend line và alert để không quay lại khi code ship hằng ngày.
 
 ## Liên quan
 - [[observability-va-monitoring]]

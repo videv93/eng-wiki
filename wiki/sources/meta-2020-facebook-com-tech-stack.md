@@ -18,7 +18,7 @@ fulltext: true
 
 ## Bối cảnh
 - Facebook.com ra đời năm 2004 là một website PHP render ở server. Qua nhiều năm, từng lớp công nghệ được thêm vào cho tính năng tương tác; mỗi lớp làm site chậm thêm một chút và khó bảo trì hơn, đến mức tính năng như dark mode hay giữ vị trí trong News Feed khó làm.
-- Theo Facebook, viết lại toàn bộ là cực hiếm, nhưng web đã đổi quá nhiều trong mười năm. Họ chọn **app chạy phía client** (React) và đặt cược rằng vẫn khởi động nhanh được. Hai nguyên tắc: **"càng ít càng tốt, càng sớm càng tốt"** (chỉ gửi tài nguyên cần, tới ngay trước lúc cần), và trải nghiệm kỹ sư phục vụ trải nghiệm người dùng (mặc định dẫn kỹ sư làm đúng).
+- Theo Meta, viết lại toàn bộ là cực hiếm, nhưng web đã đổi quá nhiều trong mười năm. Họ chọn **app chạy phía client** (React) và đặt cược rằng vẫn khởi động nhanh được. Hai nguyên tắc: **"càng ít càng tốt, càng sớm càng tốt"** (chỉ gửi tài nguyên cần, tới ngay trước lúc cần), và trải nghiệm kỹ sư phục vụ trải nghiệm người dùng (mặc định dẫn kỹ sư làm đúng).
 
 ## Thay đổi chính
 - **CSS:** site cũ tải hơn 400 KB CSS nén (2 MB chưa nén) ở trang chủ mà chỉ dùng khoảng 10% cho lần render đầu; CSS chỉ tăng không giảm vì mỗi tính năng thêm CSS. Sinh **atomic CSS lúc build** (tăng theo số khai báo kiểu duy nhất, tức gần logarit) gộp thành một stylesheet nhỏ dùng chung: **CSS trang chủ −80%**. Style đặt cạnh component để xoá cùng nhau; build tự đổi px sang rem; theme bằng biến CSS nên dark mode không cần tải thêm.
