@@ -2,7 +2,7 @@
 type: "source"
 company: "Meta"
 year: 2020
-year_note: "Ngày đăng 2020-09-14 (trong URL); bài nói đã autoscale web tier khoảng một đến hai năm. Lấy cho dòng thời gian của Meta (đợt 61)."
+year_note: "Ngày đăng 2020-09-14 (trong URL); bài nói đã autoscale web tier hai năm qua. Lấy cho dòng thời gian của Meta (đợt 61)."
 stage: "3. Quy mô lớn"
 difficulty: "Khó"
 assessed_by: wiki

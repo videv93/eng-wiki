@@ -29,7 +29,7 @@ fulltext: true
 - Video: thời gian giữa hai lần rebuffer tốt hơn tới 22%, lỗi −8%, stall −20%, rõ nhất ở network kém.
 
 ## Vì sao
-- Regression đến từ app chứ không từ protocol: heuristic tuned cho TCP. Request động nhanh hơn làm app đòi quá nhiều ảnh/video cùng lúc; bộ ước lượng bandwidth đoán cao, chọn video nét quá sức network; flow control cố định cho HTTP/2 phải dò lại.
+- Regression đến từ app chứ không từ protocol: heuristic vốn chỉnh cho TCP. Request động nhanh hơn làm app đòi quá nhiều ảnh/video cùng lúc; bộ ước lượng bandwidth đoán cao, chọn video nét quá sức network; flow control cố định cho HTTP/2 phải dò lại.
 
 ## Bài học cho SWE
 - Đổi tầng transport thì kiểm cả heuristic phía client dựa trên timing cũ; thử nghiệm phải theo dõi metric của các loại request khác, không chỉ loại vừa chuyển.

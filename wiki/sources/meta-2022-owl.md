@@ -19,7 +19,7 @@ fulltext: true
 > Số liệu là "theo Meta", năm 2022.
 
 ## Bối cảnh
-- Cần phân phối "hot content" (executable, artifact code, AI model, search index) từ vài MB tới vài TB, tới từ vài client cho tới hàng triệu process, có lúc đọc cùng vài giây có lúc rải nhiều giờ. Yêu cầu: nhanh (tới giới hạn bandwidth network hoặc đĩa của host), tiết kiệm (ít server, traffic gần như trong rack, ít tài nguyên client) và tin cậy theo SLA, dễ vận hành.
+- Cần phân phối "hot content" (executable, artifact code, AI model, search index) từ vài MB tới vài TB, tới từ vài client cho tới hàng triệu process, có lúc đọc cùng vài giây có lúc rải nhiều giờ. Yêu cầu: nhanh (tới giới hạn bandwidth network hoặc đĩa của host), tiết kiệm (ít server, ưu tiên locality, ví dụ trong rack hơn là cross-region, ít tài nguyên client) và tin cậy theo SLA, dễ vận hành.
 - Trước Owl có ít nhất ba hệ riêng cho executable, model, index, không hệ nào đạt hết:
   - **cache phân cấp tập trung:** cần nhiều host riêng, phải đặt quota chặt nên client đọc hot content theo đợt bị throttle;
   - **phi tập trung** (BitTorrent biết vị trí, cây P2P cố định theo consistent hashing): scale tốt nhưng mỗi peer quyết theo thông tin local nên tail latency và số bản sao không tối ưu, và gần như không thể nhìn được sức khoẻ toàn hệ.

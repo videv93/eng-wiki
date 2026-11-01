@@ -5661,7 +5661,7 @@
   "https://nextjs.org/blog/building-app-like-experiences-with-nextjs-16-3": "hướng dẫn qua bốn app demo cho tính năng 16.3 (Instant Navigations, đã có ở vercel-2026-next-16-3-instant-navigations); đã đọc đầu bài và các mục (đợt 58)",
   "https://engineering.fb.com/2021/10/04/networking-traffic/outage/": "bản tin ngắn đăng trong ngày sự cố (4/10/2021), ý chính nằm ở bài \"More details about the October 4 outage\" (đợt 59)",
   "https://engineering.fb.com/2010/07/21/core-infra/scaling-facebook-to-500-million-users-and-beyond/": "bài nguyên tắc chung (scale ngang, thay đổi nhỏ, đo mọi thứ, team nhỏ, ai viết code thì chịu trách nhiệm), chủ yếu văn hoá và tổ chức, không kể một quyết định kỹ thuật hay incident cụ thể; đã đọc toàn bài (đợt 60)",
-  "https://engineering.fb.com/2021/09/02/open-source/cachelib/": "thông báo mở mã nguồn CacheLib và CacheBench (đối tác, cộng đồng), gần như không có thiết kế hay quyết định kỹ thuật; thiết kế nằm ở paper OSDI 2020; đã đọc toàn bài (đợt 61)",
+  "https://engineering.fb.com/2021/09/02/open-source/cachelib/": "thông báo open source CacheLib và CacheBench (đối tác, cộng đồng), gần như không có thiết kế hay quyết định kỹ thuật; thiết kế nằm ở paper OSDI 2020; đã đọc toàn bài (đợt 61)",
   "https://engineering.fb.com/2023/11/06/android/how-meta-built-threads-in-5-months/": "trang giới thiệu một tập Meta Tech Podcast, không có văn bản kỹ thuật (khoảng 900 ký tự); hạ tầng Threads lấy từ bài 12/2023 (đợt 61)"
  }
 }
