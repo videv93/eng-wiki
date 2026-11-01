@@ -16,7 +16,7 @@ fulltext: true
 
 **[[meta]] · 2019 · 3. Quy mô lớn · Độ khó: Nâng cao** — [bài gốc](https://engineering.fb.com/2019/03/14/data-center-engineering/f16-minipack/)
 
-> Số liệu là "theo Meta", năm 2019. Bài nối tiếp [[meta-2014-data-center-fabric]].
+> Số liệu là "theo Facebook", năm 2019. Bài nối tiếp [[meta-2014-data-center-fabric]].
 
 ## Bối cảnh
 - Từ fabric 2014 (1,35 tỉ user) lên hơn 2,6 tỉ user và 15 region. Mỗi rack cần khoảng 1,6 Tbps; region thiết kế cho tối đa ba tòa nhà nay cần lên sáu. Hai ràng buộc cứng: điện của region là cố định (nhiều nơi hơn 100 MW), và optics 400G chưa có đủ số lượng, rủi ro cao.
@@ -34,6 +34,7 @@ fulltext: true
 
 ## Bài học cho SWE
 - Khi tài nguyên cứng (điện, linh kiện) là trần, kiến trúc phải tối ưu cho trần đó chứ không cho tốc độ đỉnh.
+- Nhiều đời phần cứng vẫn giữ được một image phần mềm nếu có lớp abstraction và test tự động cho từng tổ hợp.
 
 ## Liên quan
 - [[chi-phi-ha-tang]] · [[do-tin-cay-va-multi-region]]

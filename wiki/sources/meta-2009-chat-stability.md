@@ -16,7 +16,7 @@ fulltext: true
 
 **[[meta]] · 2009 · 2. Tăng trưởng · Độ khó: Trung bình** — [bài gốc](https://engineering.fb.com/2009/02/17/web/chat-stability-and-scalability/)
 
-> Số liệu là "theo Meta", năm 2009.
+> Số liệu là "theo Facebook", năm 2009.
 
 ## Bối cảnh
 - Chat ra mắt 4/2008 cho 70 triệu user; mười tháng sau Facebook có hơn 175 triệu user. Backend gồm ba service: channel server (Erlang, giữ queue tin nhắn và đẩy qua HTTP long-poll), chatlogger (C++, lưu trạng thái hội thoại) và presence server (ai đang online).
@@ -32,6 +32,7 @@ fulltext: true
 
 ## Bài học cho SWE
 - Thiết bị network cũng có trần connection; client reconnect có thể khuếch đại incident.
+- Gần trần tài nguyên, lỗi ẩn lộ ra ở cả hai phía: ở Erlang, kiểu dữ liệu tiện (string là linked list) tốn RAM nên phải đổi sang mảng ký tự; ở chatlogger C++, `lexical_cast` cấp phát trong vòng lặp làm heap phân mảnh sau vài ngày, chỉ profile mới thấy.
 
 ## Liên quan
 - [[realtime-va-fan-out]] · [[su-co-va-postmortem]]

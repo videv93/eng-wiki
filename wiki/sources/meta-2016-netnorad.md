@@ -16,7 +16,7 @@ fulltext: true
 
 **[[meta]] · 2016 · 3. Quy mô lớn · Độ khó: Khó** — [bài gốc](https://engineering.fb.com/2016/02/18/core-infra/netnorad-troubleshooting-networks-via-end-to-end-probing/)
 
-> Số liệu là "theo Meta", năm 2016.
+> Số liệu là "theo Facebook", năm 2016.
 
 ## Bối cảnh
 - Thiết bị network hỏng hằng ngày. Monitoring truyền thống (SNMP, CLI của thiết bị) mất vài phút mới có tín hiệu chắc, và bỏ sót **gray failure**: lỗi mà counter không thấy hoặc thiết bị không tự báo được. Mục tiêu: phát hiện và tự giảm thiểu trong vài giây.

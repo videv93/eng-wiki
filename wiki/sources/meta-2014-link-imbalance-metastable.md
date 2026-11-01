@@ -16,7 +16,7 @@ fulltext: true
 
 **[[meta]] · 2014 · 3. Quy mô lớn · Độ khó: Khó** — [bài gốc](https://engineering.fb.com/2014/11/14/production-engineering/solving-the-mystery-of-link-imbalance-a-metastable-failure-state-at-scale/)
 
-> Nhận định ghi "theo Meta". Thuật ngữ "metastable failure": trạng thái lỗi tự duy trì, kể cả khi nguyên nhân khởi phát đã hết.
+> Nhận định ghi "theo Facebook". Thuật ngữ "metastable failure": trạng thái lỗi tự duy trì, kể cả khi nguyên nhân khởi phát đã hết.
 
 ## Bối cảnh
 - Giữa các switch có aggregated link (nhiều cáp). Mỗi TCP stream được hash theo (IP/port nguồn, IP/port đích) để đi trên đúng một cáp, nên với nhiều stream tải lẽ ra chia đều.
@@ -30,7 +30,7 @@ fulltext: true
 - **Sửa:** chuyển sang LRU có giới hạn tuổi connection (dùng nhiều connection hơn một chút). Họ kiểm chứng bằng cờ chuyển MRU/LRU lúc runtime, tự gây nghẽn và thấy lệch biến mất trong vài giây.
 
 ## Vì sao
-- Theo Meta, lỗi không tạo ra nghẽn mà làm nghẽn trở nên metastable: sau khi trigger (bulk transfer, hỏng phần cứng, đỉnh query) biến mất, pool vẫn giữ tải trên link đó. Fabric mới cũng dùng hash chọn đường nên lỗi sẽ thành "path imbalance" nếu không sửa.
+- Theo Facebook, lỗi không tạo ra nghẽn mà làm nghẽn trở nên metastable: sau khi trigger (bulk transfer, hỏng phần cứng, đỉnh query) biến mất, pool vẫn giữ tải trên link đó. Fabric mới cũng dùng hash chọn đường nên lỗi sẽ thành "path imbalance" nếu không sửa.
 
 ## Bài học cho SWE
 - Đừng dùng MRU cho connection đi qua aggregated link; chính sách reuse connection có thể khuếch đại incident về network.

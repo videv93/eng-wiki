@@ -16,7 +16,7 @@ fulltext: true
 
 **[[meta]] · 2019 · 3. Quy mô lớn · Độ khó: Khó** — [bài gốc](https://engineering.fb.com/2019/10/07/data-infrastructure/scribe/)
 
-> Số liệu là "theo Meta", năm 2019.
+> Số liệu là "theo Facebook", năm 2019.
 
 ## Bối cảnh
 - Hàng triệu máy sinh vài PB log mỗi giờ, cần chuyển tới warehouse và hệ stream processing ở nơi khác. Scribe (hơn mười năm tuổi) nhận hơn 2,5 TB/giây và trả ra hơn 7 TB/giây. Kiến trúc đã thành hơn 40 thành phần, nên bản mã nguồn mở bị lưu trữ.
@@ -29,7 +29,7 @@ fulltext: true
 - **Scale và multi-tenant:** tự tăng số partition theo lượng ghi; bucket để nhiều consumer chia nhau một category. Mỗi category có write quota: vượt thì bị chặn, chỉ nhận một phần hoặc bị backpressure; phát hiện category bị đọc lặp nhiều lần vì tốn bandwidth giữa region. Quota tự nới theo tăng trưởng tự nhiên.
 
 ## Vì sao
-- Theo Meta, họ giữ Scribe thay vì chuyển sang hệ messaging khác vì nó tự quản, tự scale và tự hồi phục, những thứ hệ khác phải nhờ công cụ bên thứ ba.
+- Theo Facebook, họ giữ Scribe thay vì chuyển sang hệ messaging khác vì nó tự quản, tự scale và tự hồi phục, những thứ hệ khác phải nhờ công cụ bên thứ ba.
 
 ## Bài học cho SWE
 - Nói rõ đảm bảo nào bị nới (thứ tự, mất ít log) để đổi lấy availability và throughput.

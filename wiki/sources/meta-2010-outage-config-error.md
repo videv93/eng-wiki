@@ -17,7 +17,7 @@ fulltext: true
 **[[meta]] · 2010 · 3. Quy mô lớn · Độ khó: Dễ** — [bài gốc](https://engineering.fb.com/2010/09/23/uncategorized/more-details-on-today-s-outage/)
 
 ## Bối cảnh
-- 23/9/2010: site sập khoảng **2,5 giờ**, theo Meta là outage tệ nhất trong hơn bốn năm.
+- 23/9/2010: site sập khoảng **2,5 giờ**, theo Facebook là outage tệ nhất trong hơn bốn năm.
 
 ## Thay đổi chính
 - Hệ thống tự kiểm config thay giá trị invalid trong cache bằng giá trị từ persistent store. Lần này chính giá trị trong store bị coi là invalid, nên mọi client cùng "sửa", dồn hàng trăm nghìn query/giây vào một database cluster.

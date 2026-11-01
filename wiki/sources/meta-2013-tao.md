@@ -16,7 +16,7 @@ fulltext: true
 
 **[[meta]] · 2013 · 3. Quy mô lớn · Độ khó: Khó** — [bài gốc](https://engineering.fb.com/2013/06/25/core-infra/tao-the-power-of-the-graph/)
 
-> Số liệu và nhận định ghi "theo Meta". Phần "vì sao cache khó nhất quán" của TAO xem thêm [[meta-2022-cache-made-consistent]].
+> Số liệu và nhận định ghi "theo Facebook". Phần "vì sao cache khó nhất quán" của TAO xem thêm [[meta-2022-cache-made-consistent]].
 
 ## Bối cảnh
 - Khối lượng đọc rất lớn, dữ liệu là đồ thị khó chia, và vài item (ảnh người nổi tiếng) có spike request. News Feed phải dựng ngay trong vài trăm ms, nên không thể tính trước.

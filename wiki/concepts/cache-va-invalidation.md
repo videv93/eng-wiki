@@ -13,12 +13,12 @@ Cache là cách rẻ nhất để một DB chịu được lượng đọc tăng
 4. **Vận hành:** đến một quy mô, cache trở thành một dịch vụ tier-0 có team, sidecar và SLA riêng.
 
 ## Diễn tiến theo thời gian
-- **2004→2010 · Facebook (Meta):** đỡ tải DB bằng **Memcache**, rồi xây **TAO** (cache/kho cho social graph) và nhiều hệ cache khác, trước khi phải xuống tới tầng data center. [[meta-2025-tien-hoa-ha-tang]]
+- **2004→2010 · Facebook:** đỡ tải DB bằng **Memcache**, rồi xây **TAO** (cache/kho cho social graph) và nhiều hệ cache khác, trước khi phải xuống tới tầng data center. [[meta-2025-tien-hoa-ha-tang]]
 - **2005→2013 · LinkedIn:** Databus: CDC theo thứ tự commit nuôi search index, cache và read replica; consumer tụt quá xa hoặc mới tạo lấy snapshot từ bootstrap service thay vì đè lên DB chính. [[linkedin-2013-databus]]
 - **2006 · Google:** cache phía client của Chubby giữ bằng **lease + invalidation tường minh**, không bao giờ đẩy cập nhật (đẩy có thể bắt client nhận vô hạn thay đổi cho file nó đã thôi dùng); keep-alive đủ giữ số entry bất kỳ. Nhờ vậy Chubby thay được DNS làm name service: với TTL 60 giây, một job 3.000 client cần khoảng 150.000 lượt tra DNS mỗi giây. [[google-2006-chubby]]
 - **2006 · YouTube:** Video ít xem là long tail truy cập đĩa ngẫu nhiên nên cache ít tác dụng; video phổ biến lên CDN; thumbnail nhiều file nhỏ làm squid tụt 300 → 20 request/giây, máy mới mất hơn 24 giờ làm ấm, chuyển sang BigTable. [[youtube-2007-highscalability-kien-truc]]
-- **2008 · Meta:** hơn 800 server memcached (28 TB RAM) đứng trước database; bottleneck nằm ở kernel và lock dùng chung chứ không ở memcached: pool buffer theo thread thay buffer mỗi connection, get qua UDP với socket trả lời riêng mỗi thread, batch dequeue cho transmit queue. Theo Meta từ 50 nghìn lên 200 nghìn request UDP/giây. [[meta-2008-scaling-memcached]]
-- **2010→2020 · Meta:** phục vụ mỗi phần user từ một region thì **cache giữa các region bất nhất**: nhận thông báo được tag mà chưa thấy ảnh, tin nhắn sai thứ tự. Họ xây hệ phân phối cache invalidation, rồi một consistency API. [[meta-2025-tien-hoa-ha-tang]]
+- **2008 · Facebook:** hơn 800 server memcached (28 TB RAM) đứng trước database; bottleneck nằm ở kernel và lock dùng chung chứ không ở memcached: pool buffer theo thread thay buffer mỗi connection, get qua UDP với socket trả lời riêng mỗi thread, batch dequeue cho transmit queue. Theo Facebook từ 50 nghìn lên 200 nghìn request UDP/giây. [[meta-2008-scaling-memcached]]
+- **2010→2020 · Facebook:** phục vụ mỗi phần user từ một region thì **cache giữa các region bất nhất**: nhận thông báo được tag mà chưa thấy ảnh, tin nhắn sai thứ tự. Họ xây hệ phân phối cache invalidation, rồi một consistency API. [[meta-2025-tien-hoa-ha-tang]]
 - **2011 · Instagram:** monolith Django + Postgres + Redis + **6 máy Memcached** cho 14 triệu user. Họ tự chạy memcached vì ElastiCache không rẻ hơn. Nguyên tắc: app stateless, working set nằm trong RAM. [[instagram-2011-what-powers-instagram]]
 - **2012→2017 · LinkedIn:** Couchbase dùng từ 2012 thành nền tảng cache chung: hơn 200 cluster, hơn 10 triệu QPS (2017). Phần lớn công sức nằm ở tooling: client bọc sẵn metric, dashboard và alert sinh khi tạo cluster, một màn hình xem cả fleet. [[linkedin-2017-couchbase-ecosystem]]
 - **2012 · Zillow:** nền tảng hàng chục nghìn website môi giới trên WordPress: mỗi site gán cho một server Varnish và khi site đổi thì xoá cả domain; Varnish bỏ cookie để tăng hit; file người dùng đặt tên theo hash nội dung, cache 10 năm, sửa file là đổi URL. [[zillow-2012-wordpress-scaling]]
@@ -29,13 +29,13 @@ Cache là cách rẻ nhất để một DB chịu được lượng đọc tăng
 
   Cluster giờ scale theo network, không theo dung lượng. [[netflix-2018-evcache-ram-sang-ssd]]
 - **2013 · Netflix:** cache đa region không làm multi-master cho memcached mà để client EVCache **gửi invalidation sang region kia qua SQS** sau mỗi lần ghi; lần đọc sau ở đó tự rơi xuống Cassandra. [[netflix-2013-active-active-multi-region]]
-- **2013 · Meta:** Wormhole phát invalidation và refill cho cache theo binlog của user database, giúp cache nhất quán hơn giữa các data center; CPU của database giảm 40% so với hệ cũ. [[meta-2013-wormhole-pubsub]]
-- **2013 · Meta:** TAO thay cache phía client (memcache) bằng cache write-through hai tầng (follower và leader) trong service riêng; leader giữ nhất quán trong vùng. Mặc định eventual consistency, mỗi shard một primary region. [[meta-2013-tao]]
+- **2013 · Facebook:** Wormhole phát invalidation và refill cho cache theo binlog của user database, giúp cache nhất quán hơn giữa các data center; CPU của database giảm 40% so với hệ cũ. [[meta-2013-wormhole-pubsub]]
+- **2013 · Facebook:** TAO thay cache phía client (memcache) bằng cache write-through hai tầng (follower và leader) trong service riêng; leader giữ nhất quán trong vùng. Mặc định eventual consistency, mỗi shard một primary region. [[meta-2013-tao]]
 - **2014 · WhatsApp (qua HighScalability):** kho tin offline nghẽn khi tải tăng đột ngột; vì 50% tin được đọc trong 60 giây, thêm **write-back cache** giao tin trước khi ghi đĩa, hit 98%, làm bộ đệm khi I/O tụt lại. Mailbox quá lớn bị đẩy khỏi cache. [[whatsapp-2014-rick-reed-11000-core]]
 - **2014 · Twitter:** (Qua HighScalability, talk Yao Yue) 105 TB RAM, 39 triệu QPS, hơn 10.000 instance; fork Redis 2.4 thêm Hybrid List (ziplist khối cố định) và BTree; cluster qua proxy stateless + cluster leader, cache look-aside. [[twitter-2014-redis-105tb]]
 - **2014→2016 · LinkedIn:** FollowFeed cache bản ghi đã deserialize (deserialize là bottleneck), chia sub-cache để giảm tranh chấp, tách cache "fat" (có bản ghi, giới hạn theo số bản ghi) và "skinny" (key rỗng). [[linkedin-2016-followfeed]]
 - **2014→2023 · LinkedIn:** Profile: bỏ memcached khi lên Espresso (2014); khi Espresso chạm trần, Couchbase thành **cache layer để scale, không fallback** về nguồn: cache toàn bộ profile ở mọi DC, TTL + bootstrap định kỳ, thứ tự ghi theo SCN (last-writer-wins), tombstone, CAS; ứng dụng chọn độ cũ qua header staleness bound. Hit 99%, storage node −90%. [[linkedin-2023-profile-datastore]]
-- **2014 · Meta:** mcrouter: proxy protocol memcached cho mọi traffic cache (gần 5 tỉ request/giây lúc cao điểm): consistent hashing, pool replicated, shadow traffic, warm-up cluster lạnh từ cluster ấm, và delete stream tin cậy (delete không tới được thì ghi đĩa rồi replay) để look-aside cache cuối cùng vẫn nhất quán. [[meta-2014-mcrouter]]
+- **2014 · Facebook:** mcrouter: proxy protocol memcached cho mọi traffic cache (gần 5 tỉ request/giây lúc cao điểm): consistent hashing, pool replicated, shadow traffic, warm-up cluster lạnh từ cluster ấm, và delete stream tin cậy (delete không tới được thì ghi đĩa rồi replay) để look-aside cache cuối cùng vẫn nhất quán. [[meta-2014-mcrouter]]
 - **2015 · Instagram:** sang nhiều data center thì cache theo vùng vỡ tính nhất quán (comment ghi ở vùng A, follower ở vùng B không thấy).
   - **Invalidate theo luồng replication:** ghi sự kiện invalidate vào chính DB (PgQ), mỗi vùng đọc sự kiện rồi xoá cache vùng mình.
   - **Memcache lease:** khi miss chỉ một server được đi DB, các server khác nhận giá trị cũ hoặc chờ, nhờ đó chặn thundering herd khi post người nổi tiếng nhận like dồn dập.
@@ -117,7 +117,7 @@ Cache là cách rẻ nhất để một DB chịu được lượng đọc tăng
 |---|---|---|---|
 | Lookaside cache dùng chung (memcached/Redis) | Instagram 2011, Pinterest, Netflix | Đơn giản, hit rate cao | Invalidation là việc của app; thêm một network hop |
 | Cache trong process (L1) | Stack Overflow, Atlassian, Zalando, Discord | Nhanh nhất, không qua network | Mỗi node một bản: cần kênh invalidate (pub/sub, SNS); dễ đụng GC |
-| Invalidate theo luồng replication | Instagram 2015 (PgQ), Meta | Đúng thứ tự với dữ liệu ở mỗi region | Hạ tầng riêng; trễ bằng replication lag |
+| Invalidate theo luồng replication | Instagram 2015 (PgQ), Facebook | Đúng thứ tự với dữ liệu ở mỗi region | Hạ tầng riêng; trễ bằng replication lag |
 | TTL + stale-while-refresh | Zalando, Atlassian (Caffeine) | Không có miss đồng loạt khi hết hạn | Chấp nhận dữ liệu cũ vài giây |
 | Single-flight / lease khi miss | Instagram (lease), Atlassian (Caffeine), Pinterest Scorpion | Chặn thundering herd | Request phải chờ hoặc nhận giá trị cũ |
 | Shard cache theo key (consistent hashing) | Pinterest, Zalando, Scorpion | Cache nhỏ mỗi node vẫn hit cao; scale cục bộ | Hot key vẫn nóng; cần bounded load |
@@ -125,7 +125,7 @@ Cache là cách rẻ nhất để một DB chịu được lượng đọc tăng
 | Cache làm fallback khi lỗi | Grab | Còn phục vụ được khi phụ thuộc chết | Trả dữ liệu cũ; cần hai TTL |
 
 ## Quy tắc rút ra
-1. **Có nhiều region thì cache không còn "cập nhật trực tiếp" được.** Invalidation phải đi theo luồng replication hoặc qua một kênh phát tin (Instagram, Meta, Atlassian). Xem [[do-tin-cay-va-multi-region]].
+1. **Có nhiều region thì cache không còn "cập nhật trực tiếp" được.** Invalidation phải đi theo luồng replication hoặc qua một kênh phát tin (Instagram, Facebook, Atlassian). Xem [[do-tin-cay-va-multi-region]].
 2. **Mọi cache nóng cần cơ chế chặn miss đồng loạt** (lease, single-flight, refresh nền). Thiếu nó thì cache hết hạn đúng lúc tải cao là incident. Xem [[hot-partition-va-thundering-herd]].
 3. **Hạt cache quyết định độ lớn invalidation:** cache cả object thì đổi một trường cũng xoá cả object (Slack).
 4. **Đến một quy mô, cache là một dịch vụ** với sidecar, cấu hình tập trung, SLA tier-0 (Netflix, Pinterest). Xem [[nen-tang-noi-bo-cho-service]].

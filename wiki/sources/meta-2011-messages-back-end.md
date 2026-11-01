@@ -27,7 +27,7 @@ fulltext: true
 - Service phụ: MTA proxy tách email/đính kèm vào Haystack, service xoá cache đếm tin trong memcache ở mọi data center, và công cụ bật/tắt cell, rolling deploy.
 
 ## Vì sao
-- Theo Meta, cell giúp scale từng phần, giới hạn phạm vi lỗi (metadata store hỏng chỉ ảnh hưởng ít user), nâng cấp dễ và đặt cell ở data center khác để disaster recovery.
+- Theo Facebook, cell giúp scale từng phần, giới hạn phạm vi lỗi (metadata store hỏng chỉ ảnh hưởng ít user), nâng cấp dễ và đặt cell ở data center khác để disaster recovery.
 
 ## Bài học cho SWE
 - Một chủ duy nhất cho mỗi user thì cache write-through đơn giản và đúng.

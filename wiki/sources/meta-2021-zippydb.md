@@ -16,10 +16,10 @@ fulltext: true
 
 **[[meta]] · 2021 · 3. Quy mô lớn · Độ khó: Khó** — [bài gốc](https://engineering.fb.com/2021/08/06/core-infra/zippydb/)
 
-> Nhận định ghi "theo Meta". Cách "đứng trên Shard Manager và ZooKeeper" cũng xuất hiện trong [[meta-2025-tien-hoa-ha-tang]].
+> Nhận định ghi "theo Facebook". Cách "đứng trên Shard Manager và ZooKeeper" cũng xuất hiện trong [[meta-2025-tien-hoa-ha-tang]].
 
 ## Bối cảnh
-- ZippyDB là key-value store **strong consistency, phân tán địa lý** lớn nhất ở Meta (từ 2013): metadata cho distributed filesystem, đếm sự kiện, dữ liệu sản phẩm. Trước đó nhiều team dùng RocksDB trực tiếp và mỗi team tự giải lại bài toán consistency, fault tolerance, replication, capacity.
+- ZippyDB là key-value store **strong consistency, phân tán địa lý** lớn nhất ở Facebook (từ 2013): metadata cho distributed filesystem, đếm sự kiện, dữ liệu sản phẩm. Trước đó nhiều team dùng RocksDB trực tiếp và mỗi team tự giải lại bài toán consistency, fault tolerance, replication, capacity.
 
 ## Thay đổi chính
 - **Tái dùng tối đa:** viết thư viện replication tên **Data Shuttle**, ghép với RocksDB làm storage, đặt trên Shard Manager (gán shard, cân tải) và dịch vụ cấu hình dựa ZooKeeper.

@@ -16,7 +16,7 @@ fulltext: true
 
 **[[meta]] · 2018 · 4. Điều chỉnh · Độ khó: Khó** — [bài gốc](https://engineering.fb.com/2018/06/26/core-infra/migrating-messenger-storage-to-optimize-performance/)
 
-> Số liệu và nhận định ghi "theo Meta". Bài trước đó trong cùng dòng là hạ tầng Messenger 2014 (chưa có trang).
+> Số liệu và nhận định ghi "theo Facebook". Bài trước đó trong cùng dòng là hạ tầng Messenger 2014 (chưa có trang).
 
 ## Bối cảnh
 - Messenger đã đổi từ "hộp thư" thành hệ thống real-time cho hơn **1 tỉ** tài khoản (cả doanh nghiệp, với chat bot chạy liên tục). Backend monolith đã tách thành read-through cache cho query, **Iris** (queue ghi cho subscriber) và storage service. HBase là database từ năm 2010, chạy trên đĩa quay và bị giới hạn bởi I/O.
@@ -28,7 +28,7 @@ fulltext: true
 - **Điều phối:** dùng Bistro để chạy song song, theo dõi và throttle; đọc từ HBase bị giới hạn I/O nên không được chạy quá hăng. Cuối cùng một job kiểm đếm đảm bảo không sót tài khoản trước khi tắt hệ cũ.
 
 ## Vì sao
-- Theo Meta, kết quả: storage giảm **90%** (schema gọn hơn, nén Zstandard, replication factor từ 6 xuống 3), read latency thấp hơn 50 lần, chuyển data center gần như không cần người, và làm được tìm kiếm nội dung trên mobile nhờ dùng chung hạ tầng search trên MySQL. Hai tuần đầu xong 99,9%, hai tuần sau xong phần còn lại.
+- Theo Facebook, kết quả: storage giảm **90%** (schema gọn hơn, nén Zstandard, replication factor từ 6 xuống 3), read latency thấp hơn 50 lần, chuyển data center gần như không cần người, và làm được tìm kiếm nội dung trên mobile nhờ dùng chung hạ tầng search trên MySQL. Hai tuần đầu xong 99,9%, hai tuần sau xong phần còn lại.
 
 ## Bài học cho SWE
 - Migration quy mô cực lớn cần phân lớp: luồng đơn giản cho đa số, luồng riêng cho ca khó, và job đối soát cuối cùng.
