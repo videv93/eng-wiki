@@ -23,7 +23,7 @@ Thay đổi kiến trúc lớn thường không đến từ kế hoạch mà t�
   - memcache lease, denormalize counter;
   - sửa việc replica không bắt kịp primary khi latency xuyên vùng 60ms.
 
-  Facebook chủ động tắt một data center để diễn tập. [[instagram-2015-multi-datacenter]]
+  Meta chủ động tắt một data center để diễn tập. [[instagram-2015-multi-datacenter]]
 - **2012 · Netflix:** incident ELB đêm Giáng sinh (lỗi control plane cấp region của AWS) cho thấy thiết kế ba AZ không đủ; Netflix nói sẽ làm nhiều region trong 2013 và cảnh báo cách làm ngây thơ có thể kém tin cậy hơn. [[netflix-2012-su-co-dem-giang-sinh]]
 - **2013 · Netflix:** **active-active** us-east-1 + us-west-2: service stateless, tài nguyên trong cùng region, không gọi xuyên region trên đường của user; DNS hai lớp (UltraDNS theo vùng, Route53 để đổi nhanh); Zuul phát hiện request đi nhầm region và đặt trần traffic; Cassandra nhân bản đa region (ghi 1 triệu bản ghi, 500 ms sau đọc được hết ở region kia); deploy theo region với canary, chờ nhiều giờ giữa các region. Diễn tập Split-brain và Chaos Kong (dồn traffic sang một region hơn 24 giờ). [[netflix-2013-active-active-multi-region]]
 - **2013→2015 · LinkedIn:** từ một data center sang public profile ở hai DC (LA, Chicago) rồi mọi service: replication, callback từ nhiều nguồn, ghim member vào DC gần (Stickyrouting gán DC chính/phụ bằng job Hadoop). TrafficShift (2013) chuyển traffic thật giữa DC khi incident và về sau thành công cụ load test hằng ngày. Năm 2015: ba DC chính + PoP. [[linkedin-2015-brief-history-scaling]] [[linkedin-2019-automated-load-testing]]
@@ -111,7 +111,7 @@ Thay đổi kiến trúc lớn thường không đến từ kế hoạch mà t�
 2. **Multi-region làm vỡ các giả định cũ.** Cập nhật cache trực tiếp không còn đúng; sửa chỗ này lại đẩy tải sang DB (Instagram).
 3. **Cách replicate quyết định chi phí xuyên vùng**: replication vật lý dài dòng, replication logic gọn (theo Uber).
 4. Thiết kế cho đỉnh traffic, không cho mức trung bình (Twitter: ~25 lần).
-5. **Chỉ diễn tập thật mới chứng minh được** (Facebook tắt DC giờ cao điểm; Netflix Simian Army). Nhưng diễn tập chỉ chứng minh thứ nó mô phỏng: Chaos Monkey năm 2011 không giúp gì khi mất cả AZ (Netflix).
+5. **Chỉ diễn tập thật mới chứng minh được** (Meta tắt DC giờ cao điểm; Netflix Simian Army). Nhưng diễn tập chỉ chứng minh thứ nó mô phỏng: Chaos Monkey năm 2011 không giúp gì khi mất cả AZ (Netflix).
 6. **Cô lập theo ô (cell/pod/subcluster)** thu nhỏ blast radius: Shopify pod (theo tenant), Uber subcluster (theo shard), Grab bulkhead (theo thao tác).
 7. **Quy trình khôi phục bằng tay không scale được** (Netflix 2011 rút zone qua từng team; Discord 2026 phải dựng máy bằng tay).
 8. **Đường dự phòng không chạy thì mục** (Cloudflare 2025 không bật lại được backend thứ hai đã gỡ, xem [[failover-va-replica]]). Đếm cả dependency ngoài hạ tầng: DNS, TLD (Algolia 2015), metadata/control plane ngoài cluster, alerting thuê ngoài (Redpanda 2025).

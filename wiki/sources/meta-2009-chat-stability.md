@@ -32,7 +32,7 @@ fulltext: true
 
 ## Bài học cho SWE
 - Thiết bị network cũng có trần connection; client reconnect có thể khuếch đại incident.
-- Ngôn ngữ bậc cao có giá ở mức thấp: kiểu dữ liệu tiện (string Erlang) hay cấp phát trong vòng lặp tốn RAM và CPU khi gần trần, nên cần profile để thấy.
+- Gần trần tài nguyên, lỗi ẩn lộ ra ở cả hai phía: ở Erlang, kiểu dữ liệu tiện (string là linked list) tốn RAM nên phải đổi sang mảng ký tự; ở chatlogger C++, `lexical_cast` cấp phát trong vòng lặp làm heap phân mảnh sau vài ngày, chỉ profile mới thấy.
 
 ## Liên quan
 - [[realtime-va-fan-out]] · [[su-co-va-postmortem]]

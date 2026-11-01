@@ -6,7 +6,7 @@ sources: [instagram-2011-what-powers-instagram, instagram-2015-multi-datacenter,
 # Cache và invalidation
 
 ## Bài toán
-Cache là cách rẻ nhất để một DB chịu được lượng đọc tăng nhiều lần. Vì vậy nó xuất hiện ngay từ giai đoạn đầu (Instagram 2011, Facebook 2004–2010). Cái giá đến sau, và lặp lại ở hầu hết các nguồn:
+Cache là cách rẻ nhất để một DB chịu được lượng đọc tăng nhiều lần. Vì vậy nó xuất hiện ngay từ giai đoạn đầu (Instagram 2011, Meta 2004–2010). Cái giá đến sau, và lặp lại ở hầu hết các nguồn:
 1. **Invalidation:** cache cũ khi dữ liệu đổi, nhất là khi có nhiều region.
 2. **Miss đồng loạt:** nhiều request cùng miss một key nóng và dồn xuống DB (thundering herd).
 3. **Chi phí và dung lượng:** working set lớn hơn RAM; đa region nhân bản cache.

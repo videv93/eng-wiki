@@ -12,7 +12,7 @@ Một app, một database quan hệ, công nghệ quen thuộc. Mục tiêu là 
 - Twilio 2014: tách dữ liệu cuộc gọi đang chạy và đã xong, đặt service trước DB rồi mới shard MySQL. [[twilio-2014-thay-data-pipeline]]
 - Discord 2015: MongoDB một replica set, chọn cố ý để ra sản phẩm trong 2 tháng, kèm đường thoát. [[discord-2017-billions-messages]]
 - Grab 2012: Rails + RDS MySQL trên AWS; dưới 10 kỹ sư vận hành nhờ managed service. [[grab-2017-aws]]
-- Facebook 2004: LAMP, mỗi trường đại học một DB; rồi Memcache, TAO, data center riêng. [[meta-2025-tien-hoa-ha-tang]]
+- Meta 2004: LAMP, mỗi trường đại học một DB; rồi Memcache, TAO, data center riêng. [[meta-2025-tien-hoa-ha-tang]]
 - Stack Overflow 2009: hai web server và một SQL Server, khi chạm giới hạn thì nâng RAM; "phần cứng rẻ, lập trình viên đắt". [[stackoverflow-2009-architecture]]
 - Medium 2012: một monolith Node.js, module hoá theo loại dữ liệu nên 2018 bóc ra service khá dễ. [[medium-2018-microservice-architecture]]
 - GitHub, Slack, Uber đều bắt đầu bằng một monolith + một DB quan hệ. [[github-2021-partitioning-mysql]] [[slack-2020-vitess]] [[uber-2015-soa]]

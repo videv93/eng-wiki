@@ -7,7 +7,7 @@ sources: 1
 # MemSQL (SingleStore)
 
 ## Mạch tiến hoá
-MemSQL (sau đổi tên SingleStore) do hai cựu kỹ sư Facebook lập năm 2011. Bài phỏng vấn trên HighScalability năm 2012 kể thiết kế của bản đầu: dữ liệu vừa RAM, lock-free mọi nơi, skip list thay B-tree, MVCC, SQL biên dịch sang C++, độ bền bằng group commit + snapshot; phân tán theo aggregator/leaf shared-nothing, chưa có giao dịch xuyên shard [[memsql-2012-kien-truc]].
+MemSQL (sau đổi tên SingleStore) do hai cựu kỹ sư Meta lập năm 2011. Bài phỏng vấn trên HighScalability năm 2012 kể thiết kế của bản đầu: dữ liệu vừa RAM, lock-free mọi nơi, skip list thay B-tree, MVCC, SQL biên dịch sang C++, độ bền bằng group commit + snapshot; phân tán theo aggregator/leaf shared-nothing, chưa có giao dịch xuyên shard [[memsql-2012-kien-truc]].
 
 ## Timeline
 Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).

@@ -88,7 +88,7 @@ Khác với [[do-tin-cay-va-multi-region]] (kiến trúc dự phòng) và [[depl
 ## Các lựa chọn và đánh đổi
 | Kiểu tự động hoá | Ví dụ | Được | Rủi ro |
 |---|---|---|---|
-| Failover tự động (promote replica) | Twilio, GoCardless, Upstash, Facebook | Phút thay vì giờ | Không chạy đúng lúc cần; promote bản thiếu dữ liệu |
+| Failover tự động (promote replica) | Twilio, GoCardless, Upstash, Meta | Phút thay vì giờ | Không chạy đúng lúc cần; promote bản thiếu dữ liệu |
 | Health check + cordon/thay node | OpenAI 2021, Fly.io | Loại phần cứng hỏng âm thầm | Health check hỏng diện rộng thì tự động xoá hết (OpenAI 2018) |
 | Operator / reconcile loop | Yelp, Kubernetes nói chung | Khai báo trạng thái, máy tự đưa về | Hai vòng reconcile tranh nhau; hiểu sai trạng thái đặc thù |
 | Autoscaler / right-sizing | Monzo, OpenAI | Rẻ và đủ headroom | Evict hàng loạt; tự scale chính nó; giẫm lên hệ có trạng thái (Zalando) |

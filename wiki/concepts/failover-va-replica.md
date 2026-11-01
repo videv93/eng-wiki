@@ -85,9 +85,9 @@ Trang này nói về cơ chế bên trong một cluster hay một kho dữ liệ
 ## Các lựa chọn và đánh đổi
 | Câu hỏi | Lựa chọn | Ví dụ | Đánh đổi |
 |---|---|---|---|
-| Replication | Sync / semi-sync / quorum | Facebook (GTID + semi-sync), Upstash | Không mất ghi khi promote; thêm latency ghi |
+| Replication | Sync / semi-sync / quorum | Meta (GTID + semi-sync), Upstash | Không mất ghi khi promote; thêm latency ghi |
 | | Bất đồng bộ | Goldman Sachs, CapitalOne | Nhanh, rẻ; chấp nhận mất phần chưa kịp nhân bản |
-| Vị trí tiến độ | Toàn cục trong log (GTID) | Facebook, MySQL theo PlanetScale | Consumer và replica nối lại với node bất kỳ |
+| Vị trí tiến độ | Toàn cục trong log (GTID) | Meta, MySQL theo PlanetScale | Consumer và replica nối lại với node bất kỳ |
 | | Cục bộ trên node (slot, relay log) | Postgres logical slot, MySQL 5.6 relay log | Failover và phục hồi phụ thuộc trạng thái một node |
 | Ai promote | Người theo runbook | Twilio trước 2017 | 20 phút trở lên, dễ sai |
 | | Automation kiểm cả cluster | Twilio Lazarus, Upstash, Stripe | Phút; phải thử bằng lỗi thật, có thể không chạy (GoCardless) |
@@ -100,7 +100,7 @@ Trang này nói về cơ chế bên trong một cluster hay một kho dữ liệ
 1. **Failover tự động cũng là một hệ thống phải kiểm thử bằng lỗi thật**, và **tự động hoá làm mai một kỹ năng thao tác tay** (GoCardless 2017: Pacemaker chạy tốt 2 năm rồi không promote được).
 2. **Replication bảo vệ availability, backup bảo vệ dữ liệu**; replica trễ là cửa sổ để quay ngược lỗi của con người (GitLab 2019). Backup chỉ có giá trị nếu đã restore thử, kể cả phụ thuộc thứ tự restore và quota (Quora 2016).
 3. **Failover không mất dữ liệu cần từ chối promote bản thiếu**: chọn replica có số thứ tự ghi cao nhất, không có thì tạm dừng ghi (Upstash 2026).
-4. **Tiến độ replication nên nằm trong log, không nằm trên một node**: GTID làm promote và nối lại consumer dễ (Facebook 2014, PlanetScale 2025); trạng thái cục bộ (relay log, logical slot) làm failover và phục hồi phụ thuộc node đó (Booking.com 2014, Postgres theo PlanetScale).
+4. **Tiến độ replication nên nằm trong log, không nằm trên một node**: GTID làm promote và nối lại consumer dễ (Meta 2014, PlanetScale 2025); trạng thái cục bộ (relay log, logical slot) làm failover và phục hồi phụ thuộc node đó (Booking.com 2014, Postgres theo PlanetScale).
 5. **Đường dự phòng không chạy thì mục**: rút dự phòng để giảm phức tạp rồi không bật lại được (Cloudflare 2025). Active-active chọn ở phía đọc giữ đường dự phòng luôn "nóng" (Pinterest 2021).
 6. **Active-active ghi nhân bản không phải HA miễn phí**: chỉ hợp cho dữ liệu chịu được mất một thay đổi (CapitalOne 2020); với dữ liệu chính, chọn một nơi ghi hoặc đối soát có version (Cloudflare 2025, Upstash 2026).
 7. **HA tự động thêm phụ thuộc mới** (kho đồng thuận, cluster trải nhiều node); đặt nó ra khỏi đường đi nóng và khớp mô hình HA của nó với hệ chứa nó (Fly.io 2022, GitHub 2026).
