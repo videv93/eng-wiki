@@ -1806,3 +1806,18 @@
   status: review
   bad_vi: ["đổi hình dạng tải", "hình dạng tải", "đổi hình"]
   note: "Mơ hồ hoặc chưa chốt: không tự sửa. \"đổi hình\" đứng riêng thường là reshape index (đã sửa tay); \"hình dạng tải\" = load shape."
+
+# === False positive / false negative (Vị quyết định 1/11: giữ tiếng Anh) ===
+- term: "false positive"
+  status: keep_english
+  bad_vi: ["tỉ lệ dương tính giả -> tỉ lệ false positive", "tỷ lệ dương tính giả -> tỷ lệ false positive", "tỉ lệ dương tính sai -> tỉ lệ false positive", "tỷ lệ dương tính sai -> tỷ lệ false positive", "dương tính giả", "dương tính sai"]
+  note: "Không đụng \"dương tính\" đứng riêng (tỉ lệ dự đoán dương tính = positive rate). \"tỉ lệ dương tính giả\" -> \"tỉ lệ false positive\"."
+- term: "false negative"
+  status: keep_english
+  bad_vi: ["âm tính giả", "âm tính sai"]
+  note: "Không đụng \"thử nghiệm âm tính\" (kết quả thử nghiệm không có khác biệt)."
+- term: "positive rate"
+  status: keep_english
+  bad_vi: ["tỉ lệ dự đoán dương tính -> predicted positive rate", "tỷ lệ dự đoán dương tính -> predicted positive rate", "tỉ lệ dương tính", "tỷ lệ dương tính"]
+  no_after: ["giả", "sai"]
+  note: "Vị quyết định 1/11: giữ positive rate. \"tỉ lệ dương tính giả/sai\" thuộc mục false positive (-> tỉ lệ false positive)."

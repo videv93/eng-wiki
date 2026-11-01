@@ -31,7 +31,7 @@ fulltext: true
 
 ## Vì sao
 - Theo Hotstar: checklist và quy trình không giải quyết được vấn đề ở một tổ chức engineering tự chủ; security phải được "cắm" vào hệ thống, không là việc của từng developer.
-- Ví dụ secret: phát hiện tự động cho thấy chỉ **5%** secret (sau khi bỏ dương tính giả) là quan trọng và đang dùng ở production; tập trung phổ biến và xoay key cho nhóm đó.
+- Ví dụ secret: phát hiện tự động cho thấy chỉ **5%** secret (sau khi bỏ false positive) là quan trọng và đang dùng ở production; tập trung phổ biến và xoay key cho nhóm đó.
 
 ## Bài học cho SWE
 - Tách "chặn cái mới" khỏi "dọn cái cũ" bằng một mốc ngày: giám sát realtime chỉ có ích khi backlog cũ không nhấn chìm cảnh báo mới.

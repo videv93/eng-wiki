@@ -71,7 +71,7 @@ Trang này nói về cách kiểm chứng độ bền, gồm cả nơi chạy ki
 3. **Kiểm cả đường phát hiện và rollback,** không chỉ đường chạy đúng: cố ý đẩy thay đổi xấu. [[openai-2024-su-co-12-12]]
 4. **Fault injection có hệ thống thay vì ngẫu nhiên** để không bỏ sót đúng tổ hợp gây incident. [[doordash-2022-fault-injection]]
 5. **Tính tất định là điều kiện thiết kế,** không thêm được sau, nếu muốn mô phỏng chạy code thật. [[tigerbeetle-2026-protocol-aware-dst]] Replay của Stripe cần điều kiện tương tự ở mức service: lõi quyết định thuần, nhận đầu vào đầy đủ. [[stripe-2026-test-microservice-bang-spark-phan-2]]
-6. **Test gây lỗi phải tự chứng minh lỗi đã xảy ra:** nemesis chết giữa chừng thì "xanh" là dương tính giả; tách kết quả thành vi phạm / đúng / test hỏng. [[appian-2019-jepsen-chaos-testing-phan-2]]
+6. **Test gây lỗi phải tự chứng minh lỗi đã xảy ra:** nemesis chết giữa chừng thì "xanh" là false positive; tách kết quả thành vi phạm / đúng / test hỏng. [[appian-2019-jepsen-chaos-testing-phan-2]]
 7. **Với hệ đã chạy lâu, đầu vào lịch sử là bộ test tốt hơn ca viết tay;** review bằng diff "đổi ở đâu, bao nhiêu" thay vì "test có qua không". [[stripe-2026-test-microservice-bang-spark-phan-1]]
 8. **Tự động hoá việc gây lỗi và lặp lại đủ nhiều lần:** lỗi ở secondary chỉ lộ khi đi qua đường promote; người làm tay thì "lỗi biến mất khi thêm log". Ngưỡng của Riot: qua 100 lần liên tiếp rồi mới lên production. [[riotgames-2019-fault-injection-testing]]
 9. **Để monitoring sẵn có phán kết quả, không để test tự kiểm:** fault injection mà không có alert nghĩa là hệ rất tốt hoặc monitoring có lỗ. [[riotgames-2019-fault-injection-testing]] [[capitalone-2020-chaos-engineering-enterprise]]

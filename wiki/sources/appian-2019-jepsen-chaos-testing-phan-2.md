@@ -31,7 +31,7 @@ fulltext: true
 - Theo Appian, chạy Jepsen trên mỗi thay đổi vào `master` làm tăng độ tin cậy vào hệ; container hoá để local và CI giống nhau.
 
 ## Bài học cho SWE
-- Một test chaos phải tự kiểm rằng chaos đã thật sự xảy ra; "xanh" khi tác nhân gây lỗi chết là dương tính giả.
+- Một test chaos phải tự kiểm rằng chaos đã thật sự xảy ra; "xanh" khi tác nhân gây lỗi chết là false positive.
 - Tách ba trạng thái kết quả (đúng, phát hiện lỗi, test hỏng) để người đọc CI biết phải sửa hệ hay sửa test.
 
 ## Liên quan
