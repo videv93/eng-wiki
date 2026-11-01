@@ -4327,6 +4327,66 @@
   "meta-2013-wormhole-pubsub": [
    "event-driven-va-message-queue",
    "cache-va-invalidation"
+  ],
+  "meta-2011-reliable-while-moving-fast": [
+   "observability-va-monitoring"
+  ],
+  "meta-2011-messages-back-end": [
+   "sharding-va-tach-database",
+   "do-tin-cay-va-multi-region"
+  ],
+  "meta-2019-f16-minipack": [
+   "chi-phi-ha-tang",
+   "do-tin-cay-va-multi-region"
+  ],
+  "meta-2009-chat-stability": [
+   "realtime-va-fan-out",
+   "su-co-va-postmortem"
+  ],
+  "meta-2016-fblearner-flow": [
+   "nen-tang-ml"
+  ],
+  "meta-2018-akkio": [
+   "do-tin-cay-va-multi-region",
+   "sharding-va-tach-database"
+  ],
+  "meta-2015-cold-storage": [
+   "chi-phi-ha-tang",
+   "failover-va-replica"
+  ],
+  "meta-2013-rocksdb": [
+   "chon-database-theo-workload"
+  ],
+  "meta-2016-netnorad": [
+   "observability-va-monitoring"
+  ],
+  "meta-2016-myrocks": [
+   "chon-database-theo-workload",
+   "migration-khong-downtime"
+  ],
+  "meta-2019-scribe": [
+   "event-driven-va-message-queue",
+   "multi-tenancy-va-co-lap-tenant"
+  ],
+  "meta-2014-hydrabase": [
+   "failover-va-replica",
+   "do-tin-cay-va-multi-region"
+  ],
+  "meta-2014-data-warehouse-300-pb": [
+   "pipeline-du-lieu-va-analytics",
+   "chi-phi-ha-tang"
+  ],
+  "meta-2014-mcrouter": [
+   "cache-va-invalidation",
+   "nen-tang-noi-bo-cho-service"
+  ],
+  "meta-2017-logdevice": [
+   "event-driven-va-message-queue",
+   "failover-va-replica"
+  ],
+  "meta-2008-scaling-memcached": [
+   "cache-va-invalidation",
+   "batching-va-round-trip"
   ]
  },
  "url_slug": {
@@ -5303,7 +5363,23 @@
   "https://engineering.fb.com/2023/05/16/data-infrastructure/mysql-raft-meta/": "meta-2023-mysql-raft",
   "https://engineering.fb.com/2021/07/22/data-infrastructure/mysql/": "meta-2021-mysql-8",
   "https://engineering.fb.com/2018/06/26/core-infra/migrating-messenger-storage-to-optimize-performance/": "meta-2018-messenger-storage",
-  "https://engineering.fb.com/2013/11/06/core-infra/presto-interacting-with-petabytes-of-data-at-facebook/": "meta-2013-presto"
+  "https://engineering.fb.com/2013/11/06/core-infra/presto-interacting-with-petabytes-of-data-at-facebook/": "meta-2013-presto",
+  "https://engineering.fb.com/2008/12/12/core-infra/scaling-memcached-at-facebook/": "meta-2008-scaling-memcached",
+  "https://engineering.fb.com/2009/02/17/web/chat-stability-and-scalability/": "meta-2009-chat-stability",
+  "https://engineering.fb.com/2011/04/12/core-infra/scaling-the-messages-application-back-end/": "meta-2011-messages-back-end",
+  "https://engineering.fb.com/2011/09/06/web/keeping-the-site-reliable-while-moving-fast/": "meta-2011-reliable-while-moving-fast",
+  "https://engineering.fb.com/2013/11/21/core-infra/under-the-hood-building-and-open-sourcing-rocksdb/": "meta-2013-rocksdb",
+  "https://engineering.fb.com/2014/04/10/core-infra/scaling-the-facebook-data-warehouse-to-300-pb/": "meta-2014-data-warehouse-300-pb",
+  "https://engineering.fb.com/2014/06/05/core-infra/hydrabase-the-evolution-of-hbase-facebook/": "meta-2014-hydrabase",
+  "https://engineering.fb.com/2014/09/15/web/introducing-mcrouter-a-memcached-protocol-router-for-scaling-memcached-deployments/": "meta-2014-mcrouter",
+  "https://engineering.fb.com/2015/05/04/core-infra/under-the-hood-facebook-s-cold-storage-system/": "meta-2015-cold-storage",
+  "https://engineering.fb.com/2016/02/18/core-infra/netnorad-troubleshooting-networks-via-end-to-end-probing/": "meta-2016-netnorad",
+  "https://engineering.fb.com/2016/05/09/core-infra/introducing-fblearner-flow-facebook-s-ai-backbone/": "meta-2016-fblearner-flow",
+  "https://engineering.fb.com/2016/08/31/core-infra/myrocks-a-space-and-write-optimized-mysql-database/": "meta-2016-myrocks",
+  "https://engineering.fb.com/2017/08/31/core-infra/logdevice-a-distributed-data-store-for-logs/": "meta-2017-logdevice",
+  "https://engineering.fb.com/2018/10/08/core-infra/akkio/": "meta-2018-akkio",
+  "https://engineering.fb.com/2019/03/14/data-center-engineering/f16-minipack/": "meta-2019-f16-minipack",
+  "https://engineering.fb.com/2019/10/07/data-infrastructure/scribe/": "meta-2019-scribe"
  },
  "skipped": {
   "https://engineering.zalando.com/posts/2016/07/scaling-our-tech-organization-and-architecture.html": "chỉ là link video talk, không có nội dung",
@@ -5499,6 +5575,7 @@
   "https://replicate.com/blog/fine-tune-video": "hướng dẫn hoặc bài thực hành/giới thiệu model (tutorial, không phải engineering hệ thống); loại theo tiêu đề và độ dài, chỉ tải để đếm từ, chưa đọc kỹ",
   "https://nextjs.org/blog/nextjs-security-update-october-14-2026": "advisory bảo mật (danh sách CVE + phiên bản vá, không nêu cơ chế hay thay đổi hệ thống); đã đọc toàn bài (đợt 58)",
   "https://nextjs.org/blog/building-app-like-experiences-with-nextjs-16-3": "hướng dẫn qua bốn app demo cho tính năng 16.3 (Instant Navigations, đã có ở vercel-2026-next-16-3-instant-navigations); đã đọc đầu bài và các mục (đợt 58)",
-  "https://engineering.fb.com/2021/10/04/networking-traffic/outage/": "bản tin ngắn đăng trong ngày sự cố (4/10/2021), ý chính nằm ở bài \"More details about the October 4 outage\" (đợt 59)"
+  "https://engineering.fb.com/2021/10/04/networking-traffic/outage/": "bản tin ngắn đăng trong ngày sự cố (4/10/2021), ý chính nằm ở bài \"More details about the October 4 outage\" (đợt 59)",
+  "https://engineering.fb.com/2010/07/21/core-infra/scaling-facebook-to-500-million-users-and-beyond/": "bài nguyên tắc chung (scale ngang, thay đổi nhỏ, đo mọi thứ, team nhỏ, ai viết code thì chịu trách nhiệm), chủ yếu văn hoá và tổ chức, không kể một quyết định kỹ thuật hay incident cụ thể; đã đọc toàn bài (đợt 60)"
  }
 }

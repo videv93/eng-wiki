@@ -127,7 +127,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - [[memgraph]]: Memgraph (2026–2026, 3 nguồn)
 - [[memsql]]: MemSQL (SingleStore) (2012–2012, 1 nguồn)
 - [[mercari]]: Mercari (2019–2026, 25 nguồn)
-- [[meta]]: Meta (2009–2026, 29 nguồn)
+- [[meta]]: Meta (2008–2026, 45 nguồn)
 - [[microsoft]]: Microsoft (2021–2021, 1 nguồn)
 - [[miro]]: Miro (2020–2023, 4 nguồn)
 - [[monzo]]: Monzo (2019–2024, 9 nguồn)
@@ -204,7 +204,9 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2006 · [[google-2006-chubby]]: The Chubby lock service for loosely-coupled distributed systems
 - 2007 · [[plentyoffish-2007-highscalability-kien-truc]]: PlentyOfFish Architecture
 - 2007 · [[youtube-2007-highscalability-kien-truc]]: YouTube Architecture
+- 2008 · [[meta-2008-scaling-memcached]]: Scaling memcached at Facebook (2008)
 - 2009 · [[linkedin-2009-voldemort-phan-1]]: Project Voldemort: Scaling Simple Storage at LinkedIn
+- 2009 · [[meta-2009-chat-stability]]: Chat Stability and Scalability (2009)
 - 2009 · [[meta-2009-haystack-luu-tru-anh]]: Needle in a haystack: efficient storage of billions of photos (2009)
 - 2009 · [[stackoverflow-2009-architecture]]: Stack Overflow Architecture (2009)
 - 2010 · [[meta-2010-outage-config-error]]: More Details on Today's Outage (2010)
@@ -213,6 +215,8 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2011 · [[instagram-2011-sharding-ids]]: Sharding & IDs at Instagram
 - 2011 · [[instagram-2011-what-powers-instagram]]: What Powers Instagram: Hundreds of Instances, Dozens of Technologies
 - 2011 · [[lmax-2011-lmax-architecture]]: The LMAX Architecture
+- 2011 · [[meta-2011-messages-back-end]]: Scaling the Messages Application Back End (2011)
+- 2011 · [[meta-2011-reliable-while-moving-fast]]: Keeping the Site Reliable While Moving Fast (2011)
 - 2011 · [[netflix-2011-bai-hoc-aws-outage]]: Lessons Netflix Learned from the AWS Outage
 - 2011 · [[twilio-2011-ha-cloud]]: Scaling High-Availability Infrastructure in the Cloud
 - 2012 · [[memsql-2012-kien-truc]]: MemSQL Architecture - The Fast (MVCC, InMem, LockFree, CodeGen) And Familiar (SQL)
@@ -229,6 +233,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2013 · [[linkedin-2013-the-log]]: The Log: What every software engineer should know about real-time data's unifying abstraction
 - 2013 · [[meta-2013-graph-search]]: Under the Hood: Building out the infrastructure for Graph Search
 - 2013 · [[meta-2013-presto]]: Presto: interacting with petabytes of data at Facebook (2013)
+- 2013 · [[meta-2013-rocksdb]]: Under the Hood: Building and open-sourcing RocksDB (2013)
 - 2013 · [[meta-2013-tao]]: TAO: the power of the graph (2013)
 - 2013 · [[meta-2013-wormhole-pubsub]]: Wormhole pub/sub system (2013)
 - 2013 · [[netflix-2013-active-active-multi-region]]: Active-Active for Multi-Regional Resiliency
@@ -248,7 +253,10 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2014 · [[linkedin-2014-pinot]]: Real-time Analytics at Massive Scale with Pinot
 - 2014 · [[linkedin-2014-questioning-lambda]]: Questioning the Lambda Architecture
 - 2014 · [[meta-2014-data-center-fabric]]: Introducing data center fabric: the next-generation Facebook data center network (2014)
+- 2014 · [[meta-2014-data-warehouse-300-pb]]: Scaling the Facebook data warehouse to 300 PB (2014)
+- 2014 · [[meta-2014-hydrabase]]: HydraBase – The evolution of HBase@Facebook (2014)
 - 2014 · [[meta-2014-link-imbalance-metastable]]: Solving the mystery of link imbalance: a metastable failure state at scale (2014)
+- 2014 · [[meta-2014-mcrouter]]: Introducing mcrouter: A memcached protocol router (2014)
 - 2014 · [[meta-2014-mysql-gtid]]: Lessons from Deploying MySQL GTID at Scale
 - 2014 · [[netflix-2014-presto-tren-aws]]: Using Presto in our Big Data Platform on AWS
 - 2014 · [[pinterest-2014-analytics-pipeline]]: Behind the Pins: Building Analytics
@@ -275,6 +283,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2015 · [[linkedin-2015-real-time-distributed-tracing]]: Real-time Distributed Tracing for Website Performance and Efficiency Optimizations
 - 2015 · [[linkedin-2015-restli-2x-nang-cap-giao-thuc]]: Rest.li 2.x and a Protocol Upgrade Story
 - 2015 · [[medium-2015-hotspot-dynamodb]]: How Medium Detects Hotspots in DynamoDB using ElasticSearch, Logstash and Kibana
+- 2015 · [[meta-2015-cold-storage]]: Under the hood: Facebook's cold storage system (2015)
 - 2015 · [[pinterest-2015-sharding-mysql]]: Sharding Pinterest: How we scaled our MySQL fleet
 - 2015 · [[pinterest-2015-yeu-mysql]]: Learn to stop using shiny new things and love MySQL
 - 2015 · [[riotgames-2015-chat-phan-2-servers]]: Chat Service Architecture: Servers
@@ -299,6 +308,9 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2016 · [[linkedin-2016-followfeed]]: FollowFeed: LinkedIn's Feed Made Faster and Smarter
 - 2016 · [[medium-2016-dynamodb-spark]]: Medium’s DynamoDB Data Source for Apache Spark
 - 2016 · [[medium-2016-tech-stack]]: The Stack That Helped Medium Drive 2.6 Millennia of Reading Time
+- 2016 · [[meta-2016-fblearner-flow]]: Introducing FBLearner Flow: Facebook's AI backbone (2016)
+- 2016 · [[meta-2016-myrocks]]: MyRocks: A space- and write-optimized MySQL database (2016)
+- 2016 · [[meta-2016-netnorad]]: NetNORAD: Troubleshooting networks via end-to-end probing (2016)
 - 2016 · [[netflix-2016-billing-migration-phan-1]]: Netflix Billing Migration to AWS
 - 2016 · [[netflix-2016-billing-migration-phan-2]]: Netflix Billing Migration to AWS — Part II
 - 2016 · [[netflix-2016-billing-migration-phan-3]]: Netflix Billing Migration to AWS — Part III
@@ -343,6 +355,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2017 · [[linkedin-2017-project-waterbear]]: Resilience Engineering at LinkedIn with Project Waterbear
 - 2017 · [[linkedin-2017-venice-helix]]: Building Venice with Apache Helix
 - 2017 · [[meta-2017-innodb-sang-myrocks]]: Migrating a database from InnoDB to MyRocks (2017)
+- 2017 · [[meta-2017-logdevice]]: LogDevice: a distributed data store for logs (2017)
 - 2017 · [[pinterest-2017-distributed-tracing]]: Distributed tracing at Pinterest with new open source tools
 - 2017 · [[riotgames-2017-evolution-of-security]]: The Evolution of Security at Riot
 - 2017 · [[salesforce-2017-log-pipeline]]: Our Journey to a Near Perfect Log Pipeline
@@ -389,6 +402,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2018 · [[linkedin-2018-software-dependency]]: Managing Software Dependency at Scale
 - 2018 · [[lyft-2018-fraud-shallow-sang-deep]]: From shallow to deep learning in fraud
 - 2018 · [[medium-2018-microservice-architecture]]: Microservice Architecture at Medium
+- 2018 · [[meta-2018-akkio]]: Managing data store locality at scale with Akkio (2018)
 - 2018 · [[meta-2018-messenger-storage]]: Migrating Messenger storage to optimize performance (2018)
 - 2018 · [[meta-2018-predictive-test-selection]]: Predictive test selection
 - 2018 · [[mozilla-2018-firefox-sync-private-by-design]]: Private by Design: How we built Firefox Sync
@@ -462,6 +476,8 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2019 · [[lyft-2019-amundsen]]: Amundsen — Lyft's data discovery & metadata engine
 - 2019 · [[mercari-2019-giao-dich-thanh-toan]]: Payment Transaction Management in Microservices
 - 2019 · [[meta-2019-delos]]: Delos: simple, flexible storage for the Facebook control plane (2019)
+- 2019 · [[meta-2019-f16-minipack]]: Reinventing Facebook's data center network (2019)
+- 2019 · [[meta-2019-scribe]]: Scribe: Transporting petabytes per hour via a distributed, buffered queueing system (2019)
 - 2019 · [[meta-2019-twine]]: Efficient, reliable cluster management at scale with Twine (2019)
 - 2019 · [[monzo-2019-quan-ly-secret]]: How our security team handle secrets
 - 2019 · [[monzo-2019-tien-hoa-on-call]]: How we've evolved on-call
