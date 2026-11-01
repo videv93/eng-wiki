@@ -26,6 +26,10 @@ if "--fix-mapping" in sys.argv:
     mp = ROOT / "tools" / "mapping.json"; m = json.loads(mp.read_text()); m["concepts"].update(src)
     mp.write_text(json.dumps(m, ensure_ascii=False, indent=1) + "\n"); print("mapping.json: đã cập nhật concepts")
 _terms_fail = False
+import subprocess  # trang company là file sinh: output của build_companies.py phải khớp bản đã commit
+_bc = subprocess.run([sys.executable, str(ROOT / "tools" / "build_companies.py"), "--check"], capture_output=True, text=True)
+if _bc.returncode:
+    ok = False; _terms_fail = True; print(_bc.stdout.strip() or _bc.stderr.strip())
 _ts = check_terms.summarize(check_terms.run(check_terms.wiki_files()))
 if _ts["violations"]:
     _strict = TERMS_STRICT or "--strict-terms" in sys.argv
@@ -34,4 +38,4 @@ if _ts["violations"]:
 else:
     print("check_terms: sạch (0 vi phạm thuật ngữ)")
 print("OK" if ok else "CÓ LỖI", "|", len(src), "sources")
-if _terms_fail: sys.exit(1)  # khi có vi phạm thuật ngữ (TERMS_STRICT/--strict-terms); các lỗi khác giữ hành vi cũ (exit 0)
+if _terms_fail: sys.exit(1)  # khi có vi phạm thuật ngữ (TERMS_STRICT/--strict-terms) hoặc trang company lệch build_companies; các lỗi khác giữ hành vi cũ (exit 0)
