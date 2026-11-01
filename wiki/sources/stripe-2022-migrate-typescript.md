@@ -19,7 +19,7 @@ fulltext: true
 > Đối chiếu với [[yelp-2026-flow-sang-typescript]]: cùng bài toán Flow → TypeScript, Yelp đi từng package trong 3,5 năm.
 
 ## Bối cảnh
-- Stripe làm front-end lớn từ 2012; năm 2016 dùng sớm **Flow** (type checker của Meta). Engineer khổ với Flow: tốn bộ nhớ tới mức treo laptop, tích hợp editor chậm và không ổn định; TypeScript thành yêu cầu hàng đầu. Cuối 2020 lập đội **JavaScript Infrastructure** ngang hàng.
+- Stripe làm front-end lớn từ 2012; năm 2016 dùng sớm **Flow** (type checker của Facebook). Engineer khổ với Flow: tốn bộ nhớ tới mức treo laptop, tích hợp editor chậm và không ổn định; TypeScript thành yêu cầu hàng đầu. Cuối 2020 lập đội **JavaScript Infrastructure** ngang hàng.
 - Codebase lớn nhất là **Dashboard**: các thành phần gắn chặt, không có dependency graph gọn. Chuyển dần nghĩa là developer phải làm việc với cả hai ngôn ngữ cho cùng một việc, cộng một lớp sync kiểu giữa hai bên.
 
 ## Thay đổi chính
