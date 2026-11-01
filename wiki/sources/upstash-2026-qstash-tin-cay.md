@@ -26,7 +26,7 @@ fulltext: true
 ## Ba vấn đề và cách xử lý
 1. **Traffic dồn kèm payload lớn:** không phải tải đều (autoscaling kịp phản ứng) mà là bộ nhớ tăng vọt trong khoảng rất ngắn, process tiến tới OOM nhanh hơn tốc độ thêm máy, rồi thành crash loop.
    - Một goroutine theo dõi heap; vượt ngưỡng (theo memory limit của máy, chừa phần cho socket buffer, file cache, runtime) thì bật **trạng thái nguy cấp**. Các đường fetch nặng (worker tìm task, poller đọc queue từ Redis, pipeline xuất log của khách) **dừng trước lần fetch tiếp** cho tới khi bộ nhớ xuống dưới ngưỡng.
-   - Backpressure cục bộ và tạm thời; nhưng làm chậm việc của khách vẫn là chế độ suy giảm, nên vào trạng thái này là **gọi người trực** để thêm năng lực, không để "an toàn mà im lặng".
+   - Backpressure cục bộ và tạm thời; nhưng làm chậm việc của khách vẫn là chế độ suy giảm, nên vào trạng thái này là **gọi on-call engineer** để thêm năng lực, không để "an toàn mà im lặng".
 2. **Endpoint của khách ngừng trả lời** (không fail nhanh, treo hàng giờ, hàng ngày): retry mạnh tay không giúp gì mà chiếm bộ nhớ, queue, thời gian xử lý của mọi người.
    - **HostBlocker**: endpoint timeout thì host vào trạng thái chặn tạm thời, chờ rồi mới retry; timeout tiếp thì chờ lâu hơn. Có nút để admin đưa host về ngay khi khách sửa xong.
    - Theo Upstash: độ tin cậy không chỉ là retry mà là **cô lập** lỗi.

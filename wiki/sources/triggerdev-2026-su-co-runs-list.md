@@ -7,7 +7,7 @@ difficulty: "Khó"
 assessed_by: wiki
 roadmap: "3. Vận hành & độ tin cậy"
 url: "https://trigger.dev/blog/incident-report-jun-30-2026"
-tags: "Postmortem, ClickHouse, Merge, JSON column, Managed upgrade, Vòng phản hồi"
+tags: "Postmortem, ClickHouse, Merge, JSON column, Managed upgrade, Feedback loop"
 concepts: ["su-co-va-postmortem", "load-shedding-va-backpressure", "scale-doc-truoc"]
 fulltext: true
 ---
@@ -24,7 +24,7 @@ fulltext: true
 2. Không part nào vượt giới hạn, nhưng **hợp schema của nhiều part thì vượt**: ví dụ sáu part có 504–766 path, hợp lại là 1.471. Mảng lẫn kiểu bị suy thành kiểu lồng sâu vì setting tạo `Array(Dynamic)` đang tắt; cơ chế tương thích ngược của ClickHouse lẽ ra giữ hành vi cũ thì bị hỏng.
 3. Bảng events không chặn ở lúc insert, nên part không merge được tích dần từ 17/6. Bảng runs **vô tình được bảo vệ**: đường insert đi qua cùng phép kiểm tra nên run phức tạp bị từ chối, thể hiện thành triệu chứng "run biến mất khỏi danh sách".
 4. **Tối 29/6:** để sửa triệu chứng đó, nhóm nâng setting độ phức tạp cho phía đọc. Đọc khỏi, nhưng **gỡ luôn lớp bảo vệ**, và part không merge được bắt đầu vào bảng runs.
-5. **30/6:** part chồng chất. Query runs list dùng `FINAL` (đối chiếu mọi part lúc query) nên càng nhiều part càng tốn RAM, merge càng chậm, part càng nhiều: một **vòng phản hồi**. Một khách poll API runs list dày đặc giữ vòng này quay. ClickHouse chạm trần RAM khoảng 180 GiB; bảng events chạm trần **3.000 part** và từ chối insert.
+5. **30/6:** part chồng chất. Query runs list dùng `FINAL` (đối chiếu mọi part lúc query) nên càng nhiều part càng tốn RAM, merge càng chậm, part càng nhiều: một **feedback loop**. Một khách poll API runs list dày đặc giữ vòng này quay. ClickHouse chạm trần RAM khoảng 180 GiB; bảng events chạm trần **3.000 part** và từ chối insert.
 
 ## Tác động
 - Khoảng 09:00–15:30 UTC: runs list chậm hoặc lỗi; p99 từ khoảng 1,5 giây lên khoảng 30 giây; lúc 09:23 khoảng 88% request lỗi. Log/trace mới không được ghi từ khoảng 10:16 tới đầu giờ chiều.
@@ -46,7 +46,7 @@ fulltext: true
 - Tách đường thực thi khỏi đường quan sát là lý do incident này không mất dữ liệu. Source of truth nằm ở Postgres, ClickHouse chỉ là bản phân tích.
 - Một bản sửa triệu chứng có thể gỡ một lớp bảo vệ không ai biết là đang chịu lực ([[su-co-va-postmortem]]).
 - **Nâng cấp managed tự động** là một thay đổi production mà mình không kiểm soát.
-- Query đọc nặng (`FINAL`) tranh tài nguyên với việc dọn dẹp nền tạo ra vòng phản hồi; tách đọc ra replica riêng là cách cắt vòng ([[scale-doc-truoc]]).
+- Query đọc nặng (`FINAL`) tranh tài nguyên với việc dọn dẹp nền tạo ra feedback loop; tách đọc ra replica riêng là cách cắt vòng ([[scale-doc-truoc]]).
 - Một khách có thể giữ vòng xoắn quay, nên cần giới hạn theo từng caller ([[load-shedding-va-backpressure]]).
 - Cột schema không giới hạn (JSON tuỳ ý) là rủi ro tiềm ẩn chờ một giới hạn mới lộ ra.
 

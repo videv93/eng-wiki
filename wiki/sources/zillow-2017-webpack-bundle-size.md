@@ -22,7 +22,7 @@ fulltext: true
 ## Thay đổi chính
 - **Mỗi lần push**, build tính kích thước bundle webpack và đẩy vào **Splunk** để xem xu hướng; mỗi app có **ngưỡng kích thước làm vỡ build**.
 - Tháng 12/2016 ngưỡng bắt được một lần nhảy lớn: một module mới tách ra dùng lệch major version React, nên **hai bản React** cùng nằm trong bundle.
-- Viết công cụ mã nguồn mở **webpack-stats-duplicates** (đọc `stats.json`, tìm package có nhiều version) cùng plugin gulp để **fail build khi có version trùng**; trường hợp ngoài tầm kiểm soát thì whitelist.
+- Viết công cụ open source **webpack-stats-duplicates** (đọc `stats.json`, tìm package có nhiều version) cùng plugin gulp để **fail build khi có version trùng**; trường hợp ngoài tầm kiểm soát thì whitelist.
 - Định kỳ soát dependency bằng webpack-visualizer: moment-timezone chiếm 10% một app nhưng chỉ dùng một chỗ, thay bằng hàm nhỏ.
 - Team Mortgages đặt hai điều kiện cho mọi dependency: cho thứ không tầm thường và thư viện chuẩn không có; được bảo trì có trách nhiệm.
 

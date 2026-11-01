@@ -21,7 +21,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 | 2014 | 2. Tăng trưởng | Analytics cho doanh nghiệp: pipeline Hadoop MapReduce hằng ngày (khoảng 100 job, từng mất 19 giờ) ghi vào HBase gộp sẵn. | [[pinterest-2014-analytics-pipeline]] |
 | 2015 | 3. Quy mô lớn | 100 triệu MAU; feed sinh sẵn (fan-out lúc ghi) lưu trong HBase. | [[pinterest-2018-kien-truc-feed]] |
 | 2015 | 2. Tăng trưởng | Bài quan điểm: sau khi chạy bảy kho dữ liệu, quay về MySQL; độ trưởng thành là tiêu chí chính. | [[pinterest-2015-yeu-mysql]] |
-| 2017 | 3. Quy mô lớn | Pintrace: tracing Python/Java qua framework chung, lấy mẫu 0,3%, collector Spark Streaming → Elasticsearch, mở mã nguồn vào OpenZipkin. | [[pinterest-2017-distributed-tracing]] |
+| 2017 | 3. Quy mô lớn | Pintrace: tracing Python/Java qua framework chung, lấy mẫu 0,3%, collector Spark Streaming → Elasticsearch, open source vào OpenZipkin. | [[pinterest-2017-distributed-tracing]] |
 | 2018 | 3. Quy mô lớn | Feed sinh lúc đọc: Apiary, Polaris, Aperture, Scorpion, Pixie; chuyển sang C++/RocksDB, Rocksplicator. | [[pinterest-2018-kien-truc-feed]] |
 | 2020 | 3. Quy mô lớn | Cache: hàng nghìn máy, hàng trăm TB, hơn 150M req/s; mcrouter sidecar, extstore, replicate xuyên AZ. | [[pinterest-2020-scale-cache]] |
 | 2020 | 3. Quy mô lớn | CI monorepo Java Optimus: build-collector chọn target bằng Bazel rdeps, release rule riêng, chạy song song; P50 52 → 19 phút (bài 2021). | [[pinterest-2021-ci-nhanh-hon-50]] |

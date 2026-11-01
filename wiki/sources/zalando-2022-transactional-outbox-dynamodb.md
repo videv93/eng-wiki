@@ -32,7 +32,7 @@ fulltext: true
 
 ## Bài học cho SWE
 - Khi DB có CDC (DynamoDB Streams, logical decoding), chính change log là outbox: không cần ghi hai lần trong một transaction.
-- Đường phát event cần chỗ chứa cho lần gửi thất bại (DLQ) và cơ chế phát lại; quyết định trước consumer có chịu được event lệch thứ tự không.
+- Đường phát event cần chỗ chứa cho lần gửi thất bại (DLQ) và cơ chế replay; quyết định trước consumer có chịu được event lệch thứ tự không.
 - Theo Zalando, họ đã có outbox cho PostgreSQL quản lý tập trung bằng Kubernetes operator và đang đưa bản DynamoDB thành dịch vụ chung.
 
 ## Liên quan

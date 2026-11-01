@@ -33,7 +33,7 @@ fulltext: true
 - Dữ liệu chính trên **NVMe cục bộ**, dữ liệu cũ đẩy bất đồng bộ lên tiered storage; replication factor bắt buộc ít nhất 3; Kafka API, Schema Registry, HTTP Proxy đều dư thừa.
 - Critical path chỉ có VPC, compute, đĩa gắn trực tiếp (trừ khi bật Private Service Connect).
 - Chừa dung lượng đĩa trống và dung lượng cache có thể thu hồi khi cần.
-- Chaos test và load test liên tục; chứng nhận throughput từng tier trên từng cloud; rollout theo pha có vòng phản hồi (dừng khi thấy lỗi phía người dùng).
+- Chaos test và load test liên tục; chứng nhận throughput từng tier trên từng cloud; rollout theo pha có feedback loop (dừng khi thấy lỗi phía người dùng).
 - Mất hai năm sau khi ra mắt mới dám cam kết SLA 99,99%; cluster multi-AZ thiết kế cho SLO ít nhất 99,999%.
 - Năm trước đã chuyển sang observability tự host vì quy mô và chi phí; nếu còn dựa hết vào bên thứ ba thì đã mất khả năng tìm log toàn fleet.
 

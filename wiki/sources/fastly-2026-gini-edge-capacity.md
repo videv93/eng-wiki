@@ -31,7 +31,7 @@ fulltext: true
 - Headroom: chọn một kịch bản và một mốc nền, **tìm nhị phân** mức traffic ngay dưới ngưỡng CPU; xuất nhóm CPU giới hạn, Gbps/RPS còn thêm được; câu trả lời cuối còn xét NIC, peering, transit.
 - Chọn mốc nền "bình thường" bằng **seasonal naive forecasting**; mô hình phức tạp hơn (kiểu Prophet) không giúp quyết định tốt hơn.
 - Theo Fastly, mô hình chạy production hơn một năm (dùng cho các bản phát hành game lớn, xây POP mới), sai số **trong khoảng 5%** CPU thật, trong khi mô hình phức tạp thường lệch 25% trở lên.
-- Từ dự đoán sang sắp đặt: với tải phù hợp, **cố ý dồn traffic** để tăng locality cache, nhất là trên phần cứng cũ; có giới hạn vì dồn tải tạo hot spot và giảm cô lập lỗi.
+- Từ dự đoán sang sắp đặt: với tải phù hợp, **cố ý dồn traffic** để tăng locality cache, nhất là trên phần cứng cũ; có giới hạn vì dồn tải tạo hot spot và giảm fault isolation.
 
 ## Bài học cho SWE
 - Capacity của một hệ có cache phụ thuộc **hình dạng** tải (tập trung hay dàn trải), không chỉ tổng lượng ([[cache-va-invalidation]]).

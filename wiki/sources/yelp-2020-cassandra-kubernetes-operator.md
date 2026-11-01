@@ -37,7 +37,7 @@ fulltext: true
 - Đến thời điểm bài viết, phần lớn cluster production đã chuyển sang Kubernetes.
 
 ## Bài học cho SWE
-- Operator cho hệ có trạng thái: **mỗi lần một đơn vị, kiểm sức khoẻ trước khi hành động, có nút tạm dừng** ([[tu-dong-hoa-van-hanh]]).
+- Operator cho hệ stateful: **mỗi lần một đơn vị, kiểm sức khoẻ trước khi hành động, có nút tạm dừng** ([[tu-dong-hoa-van-hanh]]).
 - Khi automation chạy ở nhiều region, cần một khoá chung có lease để chúng không cùng hành động và lỗi không lan.
 - Tách compute khỏi storage (EBS gắn lại được) làm việc thay node đơn giản hơn nhiều ([[nen-tang-noi-bo-cho-service]]).
 - "Batteries included": spec tối thiểu đã cho cluster cấu hình tốt và có TLS.

@@ -22,8 +22,8 @@ fulltext: true
 - **Vấn đề với Valkey** (Redis đổi giấy phép, chạy trong RAM):
   - **hết RAM là cả cluster sập**, không chỉ tenant gây ra; khi đó mọi function dừng và hệ phụ thuộc cũng ùn theo;
   - độ bền chỉ tốt bằng cấu hình replication và persistence; mất điện hay hỏng node sai chỗ có thể **mất dữ liệu**, nghĩa là queue "quên" một lần chạy;
-  - khôi phục phụ thuộc vào việc đưa một cluster đơn luồng có trạng thái về nhất quán, không phải tốc độ failover;
-  - **đơn luồng** nên mỗi lần chỉ xem được một phần account, function, item; không bảo đảm được công bằng, và mỗi tính năng thêm (công bằng, quan sát) lại làm chậm thêm.
+  - khôi phục phụ thuộc vào việc đưa một cluster single-threaded stateful về nhất quán, không phải tốc độ failover;
+  - **single-threaded** nên mỗi lần chỉ xem được một phần account, function, item; không bảo đảm được công bằng, và mỗi tính năng thêm (công bằng, quan sát) lại làm chậm thêm.
 
 ## Đã thử trước khi đổi DB (khoảng 2 năm)
 - **Shard ngang:** nhóm executor theo bậc giá, lease shard, autoscale theo operator. Nhưng gán shard vẫn tĩnh và làm tay; thêm năng lực là dựng tay cluster Valkey mới.
@@ -43,7 +43,7 @@ Quy trình chung họ nêu: hiểu yêu cầu và nguồn gốc của chúng, l�
 ## Vì sao FoundationDB
 - ACID và **ghi xuống đĩa khi commit** nên giải luôn khoảng trống về độ bền;
 - dữ liệu trên đĩa nên backlog 10 hay 10 triệu item không còn là vấn đề RAM; tenant bão hoà không kéo sập cả cluster;
-- đa luồng, scale ngang bằng cách thêm phần cứng;
+- multi-threaded, scale ngang bằng cách thêm phần cứng;
 - read path tách khỏi write path, nên đọc cho quan sát không tranh với ghi;
 - đã được kiểm chứng ở quy mô lớn hơn nhiều (Apple CloudKit, metadata của Snowflake). Họ tham khảo paper CloudKit, QuiCK.
 - Đánh đổi: mô hình vận hành khác hẳn họ Redis, có đường cong học riêng.

@@ -157,7 +157,7 @@
   note: "\"đồng thuận\" đơn lẻ nằm ở mục review (cũng là \"sự đồng ý\" nói chung)"
 - term: "leader election"
   status: keep_english
-  bad_vi: ["bầu chọn lãnh đạo -> leader election", "bầu cử lãnh đạo -> leader election", "bầu cử leader -> leader election", "bầu chọn leader -> leader election"]
+  bad_vi: ["họ bầu leader -> họ chạy leader election", "bầu leader mới -> chạy leader election", "bầu leader -> leader election", "bầu chọn lãnh đạo -> leader election", "bầu cử lãnh đạo -> leader election", "bầu cử leader -> leader election", "bầu chọn leader -> leader election"]
   note: "\"bầu chọn leader\" -> leader election"
 - term: "leader"
   status: keep_english
@@ -322,7 +322,7 @@
   bad_vi: ["điểm lỗi duy nhất -> single point of failure", "điểm hỏng duy nhất -> single point of failure", "điểm thất bại đơn -> single point of failure", "điểm hỏng đơn lẻ -> single point of failure", "điểm hỏng đơn -> single point of failure", "điểm lỗi đơn lẻ -> single point of failure", "điểm lỗi đơn -> single point of failure"]
 - term: "control plane"
   status: keep_english
-  bad_vi: ["mặt phẳng điều khiển -> control plane"]
+  bad_vi: ["mặt điều khiển -> control plane", "mặt phẳng điều khiển -> control plane"]
 - term: "data plane"
   status: keep_english
   bad_vi: ["mặt phẳng dữ liệu -> data plane"]
@@ -352,10 +352,10 @@
   bad_vi: ["chia lại mảnh -> resharding", "phân mảnh lại -> resharding"]
 - term: "hot partition"
   status: keep_english
-  bad_vi: ["phân vùng nóng -> hot partition", "phân mảnh nóng -> hot partition"]
+  bad_vi: ["partition nóng -> hot partition", "phân vùng nóng -> hot partition", "phân mảnh nóng -> hot partition"]
 - term: "hot key"
   status: keep_english
-  bad_vi: ["khoá nóng -> hot key", "khóa nóng -> hot key"]
+  bad_vi: ["key cache nóng -> hot cache key", "khoá cache nóng -> hot cache key", "khóa cache nóng -> hot cache key", "key nóng nhất -> key hot nhất", "key nóng -> hot key", "khoá nóng -> hot key", "khóa nóng -> hot key"]
 - term: "partition"
   status: keep_english
   bad_vi: []
@@ -662,8 +662,8 @@
   bad_vi: ["đánh giá sau sự cố -> postmortem", "báo cáo sau sự cố -> postmortem", "phân tích sau sự cố -> postmortem", "khám nghiệm sau sự cố -> postmortem"]
 - term: "on-call"
   status: keep_english
-  bad_vi: ["trực ca -> on-call", "trực chiến -> on-call"]
-  note: "\"trực\" đơn lẻ nằm ở mục review"
+  bad_vi: ["người trực -> on-call engineer", "lịch trực -> lịch on-call", "trực ca -> on-call", "trực chiến -> on-call"]
+  note: "\"trực\" đơn lẻ nằm ở mục review. Vị quyết định 1/11: \"người trực\" -> on-call engineer, \"lịch trực\" -> lịch on-call."
 - term: "error budget"
   status: keep_english
   bad_vi: ["ngân sách lỗi -> error budget", "ngân sách sai sót -> error budget"]
@@ -767,7 +767,7 @@
   bad_vi: ["xoay vòng thông tin xác thực -> credential rotation", "luân chuyển thông tin xác thực -> credential rotation"]
 - term: "encryption at rest"
   status: keep_english
-  bad_vi: ["mã hoá khi lưu trữ -> encryption at rest", "mã hoá lúc nghỉ -> encryption at rest", "mã hoá dữ liệu nghỉ -> encryption at rest", "mã hóa khi lưu trữ -> encryption at rest"]
+  bad_vi: ["mã hoá khi lưu -> encryption at rest", "mã hóa khi lưu -> encryption at rest", "mã hoá khi lưu trữ -> encryption at rest", "mã hoá lúc nghỉ -> encryption at rest", "mã hoá dữ liệu nghỉ -> encryption at rest", "mã hóa khi lưu trữ -> encryption at rest"]
 - term: "encryption in transit"
   status: keep_english
   bad_vi: ["mã hoá khi truyền -> encryption in transit", "mã hoá đường truyền -> encryption in transit"]
@@ -866,7 +866,7 @@
   bad_vi: ["render phía máy khách -> client-side rendering", "kết xuất phía máy khách -> client-side rendering"]
 - term: "lazy loading"
   status: keep_english
-  bad_vi: ["tải lười -> lazy loading", "tải chậm -> lazy loading", "tải trễ -> lazy loading"]
+  bad_vi: ["nạp lười -> lazy load", "tải lười -> lazy loading", "tải chậm -> lazy loading", "tải trễ -> lazy loading"]
 - term: "code splitting"
   status: keep_english
   bad_vi: ["chia nhỏ mã -> code splitting", "tách mã -> code splitting"]
@@ -1026,7 +1026,7 @@
   bad_vi: ["hạ tầng bất biến -> immutable infrastructure"]
 - term: "stateless"
   status: keep_english
-  bad_vi: ["phi trạng thái -> stateless"]
+  bad_vi: ["có/không trạng thái -> stateful/stateless", "không trạng thái -> stateless", "phi trạng thái -> stateless"]
 - term: "rate limiter"
   status: keep_english
   bad_vi: ["bộ giới hạn tốc độ -> rate limiter"]
@@ -1674,7 +1674,7 @@
   bad_vi: ["dữ liệu lạnh"]
 - term: "cold cache"
   status: keep_english
-  bad_vi: ["cache lạnh"]
+  bad_vi: ["làm cache nguội -> làm cache cold", "cache nguội -> cold cache", "cache lạnh"]
 - term: "shadow mode"
   status: keep_english
   bad_vi: ["chế độ bóng"]
@@ -1821,3 +1821,145 @@
   bad_vi: ["tỉ lệ dự đoán dương tính -> predicted positive rate", "tỷ lệ dự đoán dương tính -> predicted positive rate", "tỉ lệ dương tính", "tỷ lệ dương tính"]
   no_after: ["giả", "sai"]
   note: "Vị quyết định 1/11: giữ positive rate. \"tỉ lệ dương tính giả/sai\" thuộc mục false positive (-> tỉ lệ false positive)."
+
+# === Audit toàn wiki 1/11 (Vị duyệt 52 mục high-confidence + người trực/lịch trực; xem review/terms/full-audit-2026-11-01.md) ===
+# Mục đã có được mở rộng tại chỗ: hot key, hot partition, cold cache, stateless, leader election, on-call, lazy loading, encryption at rest, control plane.
+# Bỏ "đường dẫn nóng": trong wiki là JSON path hay được query (Memgraph), không phải hot path.
+- term: "hot shard"
+  status: keep_english
+  bad_vi: ["shard nóng → ấm → lạnh -> shard hot → warm → cold", "shard nóng/ấm/lạnh -> shard hot/warm/cold", "shard nóng -> hot shard", "shard nguội -> cold shard"]
+- term: "hot broker"
+  status: keep_english
+  bad_vi: ["broker nóng nhất -> hottest broker", "thì broker nóng -> thì có hot broker", "broker nóng -> hot broker"]
+- term: "hot queue"
+  status: keep_english
+  bad_vi: ["shard queue nóng -> hot queue shard", "queue nóng -> hot queue"]
+- term: "hot cache"
+  status: keep_english
+  bad_vi: ["cache nóng -> hot cache"]
+  no_before: ["để"]
+  no_after: ["như nhau"]
+  note: "\"để cache nóng\" (giữ cache còn nóng) và \"cache nóng như nhau\" là vị ngữ: để mơ hồ."
+- term: "hot file"
+  status: keep_english
+  bad_vi: ["file nóng -> file hot"]
+  note: "Trong wiki là vị ngữ (\"giữ file nóng\" = giữ file ở lớp hot của storage)."
+- term: "warm cache"
+  status: keep_english
+  bad_vi: ["khi cache ấm -> khi cache warm", "cache ấm -> warm cache"]
+- term: "warm pod"
+  status: keep_english
+  bad_vi: ["pod ấm -> warm pod"]
+- term: "hit rate"
+  status: keep_english
+  bad_vi: ["tỉ lệ hit -> hit rate", "tỷ lệ hit -> hit rate", "tỉ lệ trúng -> hit rate", "tỷ lệ trúng -> hit rate"]
+- term: "root cause"
+  status: keep_english
+  bad_vi: ["nguyên nhân gốc rễ -> root cause", "nguyên nhân gốc -> root cause"]
+- term: "stateful"
+  status: keep_english
+  bad_vi: ["có trạng thái -> stateful"]
+  no_before: ["không", "nơi", "pha"]
+  note: "\"không có trạng thái X\" (không có state X), \"nơi có trạng thái\", \"mỗi pha có trạng thái\" là nghĩa thường: để mơ hồ."
+- term: "deterministic"
+  status: keep_english
+  bad_vi: ["phát lại tất định -> deterministic replay", "mô phỏng tất định -> deterministic simulation", "tính tất định -> determinism", "không tất định -> non-deterministic", "tất định -> deterministic"]
+  no_before: ["fault injection,"]
+  note: "Giữ nguyên tiêu đề trang kiem-thu-do-tin-cay (\"chaos, fault injection, mô phỏng tất định\"): không đổi tiêu đề."
+- term: "replay"
+  status: keep_english
+  bad_vi: ["phát lại -> replay"]
+  no_after: ["theo nhịp", "đúng nhịp", "theo đúng nhịp", "output", "video", "phim", "nhạc", "sóng", "chương trình", "trận", "trực tiếp", "livestream"]
+  note: "Replay log/WAL/event/traffic. Không đụng \"phát lại\" nghĩa phát lại nội dung (video, chương trình, output theo nhịp của Go Playground)."
+- term: "single-threaded"
+  status: keep_english
+  bad_vi: ["đơn luồng -> single-threaded"]
+- term: "multi-threaded"
+  status: keep_english
+  bad_vi: ["thêm đa luồng -> thêm multithreading", "tránh đa luồng -> tránh multithreading", "đa luồng -> multi-threaded"]
+- term: "circular dependency"
+  status: keep_english
+  bad_vi: ["không phụ thuộc vòng -> không tạo circular dependency", "phụ thuộc vòng -> circular dependency"]
+- term: "serialize"
+  status: keep_english
+  bad_vi: ["thứ tự tuần tự hoá -> thứ tự serialization", "thứ tự tuần tự hóa -> thứ tự serialization", "tuần tự hoá -> serialize", "tuần tự hóa -> serialize"]
+  note: "\"khả năng tuần tự hoá\" thuộc mục serializability."
+- term: "dedup"
+  status: keep_english
+  bad_vi: ["khử trùng lặp -> dedup", "khử trùng -> dedup"]
+  no_after: ["dụng cụ", "nước", "tay", "vết thương", "bằng cồn", "không khí", "phòng"]
+  note: "Không đụng \"khử trùng\" nghĩa y tế/vệ sinh."
+- term: "time series"
+  status: keep_english
+  bad_vi: ["chuỗi thời gian -> time series"]
+- term: "freshness"
+  status: keep_english
+  bad_vi: ["độ tươi -> freshness"]
+  no_after: ["của rau", "của thực phẩm", "thực phẩm", "rau", "trái cây", "của hoa", "hoa quả"]
+  note: "Data/model freshness. Không đụng \"độ tươi\" của thực phẩm."
+- term: "fault isolation"
+  status: keep_english
+  bad_vi: ["để cô lập lỗi -> để có fault isolation", "nó cô lập lỗi -> nó giữ fault isolation", "chỉ cô lập lỗi -> chỉ cho fault isolation", "tự nhiên cô lập lỗi -> tự nhiên có fault isolation", "không cô lập lỗi được -> không có fault isolation", "và cô lập lỗi -> và có fault isolation", "cô lập lỗi -> fault isolation"]
+- term: "feedback loop"
+  status: keep_english
+  bad_vi: ["vòng phản hồi dương -> positive feedback loop", "vòng phản hồi âm -> negative feedback loop", "vòng phản hồi -> feedback loop"]
+- term: "statistical significance"
+  status: keep_english
+  bad_vi: ["có ý nghĩa thống kê -> statistically significant", "ý nghĩa thống kê -> statistical significance"]
+- term: "percentile"
+  status: keep_english
+  bad_vi: ["bách phân vị -> percentile", "phân vị -> percentile"]
+- term: "hash table"
+  status: keep_english
+  bad_vi: ["bảng băm -> hash table"]
+- term: "hash function"
+  status: keep_english
+  bad_vi: ["hàm băm -> hash function"]
+- term: "linked list"
+  status: keep_english
+  bad_vi: ["danh sách liên kết -> linked list"]
+- term: "full table scan"
+  status: keep_english
+  bad_vi: ["vẫn quét toàn bảng -> vẫn chạy full table scan", "quét toàn bảng -> full table scan"]
+- term: "allowlist / blocklist"
+  status: keep_english
+  bad_vi: ["danh sách đen/trắng -> blocklist/allowlist", "danh sách trắng -> allowlist", "danh sách cho phép -> allowlist", "danh sách chặn -> blocklist", "danh sách đen -> blocklist"]
+- term: "persistent connection"
+  status: keep_english
+  bad_vi: ["kết nối bền -> persistent connection"]
+- term: "packet loss"
+  status: keep_english
+  bad_vi: ["bị mất gói -> bị packet loss", "gây mất gói -> gây packet loss", "mất gói tin -> packet loss", "mất gói -> packet loss"]
+- term: "cache warming"
+  status: keep_english
+  bad_vi: ["làm ấm cache -> cache warming"]
+- term: "in-place upgrade"
+  status: keep_english
+  bad_vi: ["nâng cấp tại chỗ -> in-place upgrade"]
+- term: "vendor lock-in"
+  status: keep_english
+  bad_vi: ["không phụ thuộc nhà cung cấp -> không bị lock-in vào nhà cung cấp", "phụ thuộc nhà cung cấp -> vendor lock-in"]
+- term: "denormalize"
+  status: keep_english
+  bad_vi: ["phi chuẩn hoá -> denormalize", "phi chuẩn hóa -> denormalize"]
+- term: "incremental build"
+  status: keep_english
+  bad_vi: ["build tăng dần -> incremental build"]
+- term: "clock skew"
+  status: keep_english
+  bad_vi: ["khi lệch đồng hồ -> khi có clock skew", "lệch đồng hồ -> clock skew"]
+- term: "logical clock"
+  status: keep_english
+  bad_vi: ["đồng hồ logic -> logical clock"]
+- term: "shadow topic"
+  status: keep_english
+  bad_vi: ["topic bóng -> shadow topic"]
+- term: "durable log"
+  status: keep_english
+  bad_vi: ["log bền -> durable log"]
+# Vị duyệt 1/11: "Change mở mã, mở mã nguồn and mã nguồn mở to open source everywhere".
+- term: "open source"
+  status: keep_english
+  bad_vi: ["mở mã nguồn -> open source", "mã nguồn mở -> open source", "mở mã -> open source"]
+  no_after: ["hoá", "hóa", "hoa", "qr", "khoá", "khóa", "pin", "otp", "két", "cửa"]
+  note: "Động từ (\"được open source\"), tính từ (\"phần mềm open source\") và danh từ (\"một năm open source Kitex\"). Không đụng \"mở mã hoá\" (encryption) hay mở mã khoá/QR/PIN."

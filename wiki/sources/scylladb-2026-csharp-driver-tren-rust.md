@@ -43,5 +43,5 @@ fulltext: true
 
 ## Liên quan
 - [[scylladb-2026-async-ffi-rust-csharp]] (phần 1) · [[scylladb-2026-rust-driver-dynamodb]]
-- [[bytedance-2022-kitex-thong-nhat-open-source]] (một lõi dùng chung cho nội bộ và mã nguồn mở)
+- [[bytedance-2022-kitex-thong-nhat-open-source]] (một lõi dùng chung cho nội bộ và open source)
 - [[doi-ngon-ngu-va-runtime]]

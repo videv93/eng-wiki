@@ -32,7 +32,7 @@ read_via: browser
 - Bandit thay vòng A/B tuần tự khi mục tiêu là tối ưu liên tục, không phải kết luận nhân quả một lần ([[thu-nghiem-ab-va-experimentation]]); làm thành nền tảng để team không có người ML cũng dùng được ([[nen-tang-ml]]).
 
 ## Bài học cho SWE
-- Khám phá phá vòng phản hồi của hệ gợi ý: không khám phá thì mô hình chỉ thấy dữ liệu do chính nó chọn.
+- Khám phá phá feedback loop của hệ gợi ý: không khám phá thì mô hình chỉ thấy dữ liệu do chính nó chọn.
 - Tính sẵn quyết định theo batch là bản đầu rẻ; realtime để sau khi đã chứng minh giá trị.
 - Bỏ A/B test vẫn cần một cách đo ROI thay thế.
 

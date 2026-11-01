@@ -30,7 +30,7 @@ fulltext: true
 - Rollout: tuỳ chọn từ bản 3.19.1 (bật cờ cấu hình rồi `config-apply`/nâng cấp); khi khởi động lại, dữ liệu được gom về primary, bỏ cluster trải node, bật replication bằng CCR. Sẽ thành mặc định trong **hai năm** tới để admin kịp phản hồi.
 
 ## Bài học cho SWE
-- Cluster phân tán trải qua cả "primary" lẫn "replica" của một hệ HA tạo **phụ thuộc vòng khi bảo trì**: hai bên chờ nhau ([[do-tin-cay-va-multi-region]]).
+- Cluster phân tán trải qua cả "primary" lẫn "replica" của một hệ HA tạo **circular dependency khi bảo trì**: hai bên chờ nhau ([[do-tin-cay-va-multi-region]]).
 - Mô hình HA của thành phần con phải khớp mô hình HA của hệ chứa nó (leader/follower với leader/follower).
 - Đừng tự viết replication khi hệ lưu trữ đã có cơ chế gốc; phần còn lại (failover, vòng đời index) mới là việc của mình.
 - Phần mềm khách tự host: đổi kiến trúc qua cờ tuỳ chọn, migration tự chạy khi khởi động, thời gian chuyển dài (hai năm) ([[migration-khong-downtime]]).

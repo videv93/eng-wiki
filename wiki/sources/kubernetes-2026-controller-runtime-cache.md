@@ -27,14 +27,14 @@ fulltext: true
 - **Reflector** là thành phần duy nhất trong cache nói chuyện với API server. Mất kết nối thì nối lại từ version cuối; server trả `410 Gone` (đã quá xa trong lịch sử) thì **relist** lấy snapshot mới. Relist chỉ xảy ra khi lỗi, không theo lịch.
 - **Delta queue:** trước là `DeltaFIFO` (gom delta theo key, có gộp); nay mặc định là `RealFIFO` (từ client-go 1.36 không bật lại cái cũ được): danh sách phẳng, **giữ thứ tự toàn cục**, mỗi lần lấy một delta, **không gộp**.
 - **Indexer:** kho trong bộ nhớ + các index, một read/write lock chung. Store được cập nhật **trước** khi gọi handler, nên handler không bao giờ thấy store chậm hơn sự kiện của chính nó.
-- **workqueue** chỉ giữ **key** (`namespace/name`), có khử trùng lặp và rate limiting: mười thay đổi liên tiếp của một object có thể thành một lần reconcile.
+- **workqueue** chỉ giữ **key** (`namespace/name`), có dedup và rate limiting: mười thay đổi liên tiếp của một object có thể thành một lần reconcile.
 - Controller chỉ bắt đầu reconcile khi mọi informer đã nạp xong và dựng xong index: không có chuyện "lần đầu chậm".
 - **Đọc từ cache, ghi thẳng vào API server.** Ghi qua cache sẽ sinh tình trạng cache tưởng đã ghi trong khi server từ chối. Ghi dùng `resourceVersion` làm optimistic concurrency: lệch thì `409 Conflict`.
 
 ## Lỗi hay gặp (theo bài)
 - **Mong đọc ngay thấy cái vừa ghi:** cache là eventually consistent. Đọc thẳng server cũng không chữa được tính đúng; phải thiết kế reconcile chịu được dữ liệu cũ (idempotent, dựa vào conflict).
 - **Sửa object lấy từ cache dùng chung** trong Predicate/EventHandler làm hỏng index của mọi controller khác; object trả từ `Get`/`List` là bản sao, sửa thoải mái.
-- **Resync không phải relist:** resync chỉ phát lại object đang có trong store, không gọi server.
+- **Resync không phải relist:** resync chỉ replay object đang có trong store, không gọi server.
 - **List lọc theo trường mà không có index** thành quét O(n): cluster 50.000 Pod, hàng trăm reconcile/giây, mỗi lần quét toàn bộ dưới lock đọc và chặn luồng ghi vào store. Sửa bằng **index ngược** đăng ký trước (giá trị được tính từ object, không cần là trường thật); index được cập nhật ở mỗi sự kiện nên lúc `List` đã sẵn.
 
 ## Kiểm soát bộ nhớ

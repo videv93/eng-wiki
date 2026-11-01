@@ -19,7 +19,7 @@ fulltext: true
 > Kể lại cuộc migration bắt đầu khoảng 2021. Đọc cùng [[airbnb-2017-alerting-framework]] (khung alert trên Datadog bị thay) và [[airbnb-2026-monitoring-reliably]] (hệ mới tự giám sát). Phần dùng AI để sinh PromQL được tóm tắt ngắn.
 
 ## Bối cảnh
-- Airbnb ban đầu thuê ngoài observability. Theo Airbnb, khi công ty trưởng thành, nhu cầu lệch khỏi động cơ của nhà cung cấp: **tính tiền theo lượng dữ liệu nạp vào**, nên chi phí tăng, trong khi thêm dữ liệu không tự làm MTTD/MTTR giảm; và vì đứng ngoài vòng phản hồi về cách dữ liệu được dùng, họ khó cải thiện workflow hay tối ưu chi phí.
+- Airbnb ban đầu thuê ngoài observability. Theo Airbnb, khi công ty trưởng thành, nhu cầu lệch khỏi động cơ của nhà cung cấp: **tính tiền theo lượng dữ liệu nạp vào**, nên chi phí tăng, trong khi thêm dữ liệu không tự làm MTTD/MTTR giảm; và vì đứng ngoài feedback loop về cách dữ liệu được dùng, họ khó cải thiện workflow hay tối ưu chi phí.
 - Họ thay **mọi lớp** của hạ tầng metric (instrument, thu thập, lưu trữ, hiển thị) bằng hệ tự vận hành dựa trên **Prometheus**. Quy mô migrate: khoảng **1.000 service, 300 triệu timeseries, 3.100 dashboard, hơn 300.000 alert**.
 
 ## Thay đổi chính

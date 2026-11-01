@@ -30,11 +30,11 @@ read_via: browser   # Quora chặn crawler; đọc qua trình duyệt ngày 2026
     - dựng VPC chặn kết nối ra ngoài để bản khôi phục không gửi email hay push.
   - Việc nào trong incident thật vẫn phải làm thì để tới ngày diễn tập mới làm.
 - **Thứ tự dựng lại:**
-  1. các tầng có trạng thái từ backup mới nhất;
+  1. các tầng stateful từ backup mới nhất;
   2. web package generator;
   3. ELB;
   4. tạo file history cho Pycache (nếu không có, web server khởi động sẽ dồn tải lên MySQL);
-  5. các tầng không trạng thái;
+  5. các tầng stateless;
   6. chạy kiểm tra Sentry.
 - **Kết quả:** phục vụ được trang Quora sau **chưa tới 5 giờ**. Theo Quora, incident thật có thể chỉ mất khoảng 2 giờ.
   - Thời gian restore: MySQL khoảng 2 giờ, Redis khoảng 30 phút, feed khoảng 1 giờ, HBase khoảng 5 giờ.

@@ -27,7 +27,7 @@ fulltext: true
 - **Vì sao planner chọn vậy:** `pg_stats` báo `n_distinct = 25.650` cho `payout_id` thay vì khoảng 3,5 triệu (sai hai bậc), nên planner ước mỗi payout có khoảng 2.600 dòng thay vì 20. Trong code planner (`create_limit_path`), plan đã đúng thứ tự được **giảm chi phí theo tỉ lệ `LIMIT / số dòng ước tính`**; ước tính càng lớn thì plan quét PK trông càng rẻ.
 - **Plan lẽ ra nên có:** dùng index `payout_id` lấy khoảng 20 dòng, sort trong bộ nhớ, lấy dòng đầu.
 - **Xử lý tức thời:** chạy lại `ANALYZE` vài lần cho tới khi plan tốt lên. Phải chạy nhiều lần là dấu hiệu của vấn đề sâu hơn.
-- **Nguyên nhân gốc: lấy mẫu bị lệch.**
+- **Root cause: lấy mẫu bị lệch.**
   - Bộ ước lượng `n_distinct` (Haas–Stokes) luôn **ước thiếu** khi mẫu nhỏ. Tính theo số dòng tối đa của một payout (tới 100 nghìn) và 80% null thì cần target khoảng 1.666; thử 1.666 vẫn dao động, tới **5.000** mới ổn định.
   - `ANALYZE` lấy mẫu **hai bước**: chọn page trước rồi chọn dòng trong các page đó. Các transition của cùng một payout được ghi cùng lúc nên nằm cạnh nhau trên đĩa (bảng gần như chỉ thêm), nên mẫu theo page gặp lại cùng một giá trị nhiều lần. Thử `TABLESAMPLE system` (giống ANALYZE) ra 11.029 giá trị khác nhau, `TABLESAMPLE bernoulli` cùng cỡ mẫu ra 25.351.
 - **Hành động:** tăng statistics target cho cột này; đồng thời đẩy việc thiết kế truy cập dữ liệu cẩn thận hơn để query đơn giản, khó bị planner chọn sai.

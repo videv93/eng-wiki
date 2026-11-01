@@ -26,12 +26,12 @@ fulltext: true
 - **Fan-out-on-read, không pre-materialize:** thử nghiệm cho thấy fan-out-on-write làm dữ liệu lớn gấp **62 lần**; feed dựng sẵn phải lưu theo thứ tự của model relevance, nên đổi model hay A/B test là phải sắp lại mọi feed. Tính điểm lúc query thì đổi model tức thì.
 - **Đưa tính toán tới dữ liệu:** index node vừa lưu timeline vừa lọc và chấm điểm relevance tại chỗ, chỉ trả top N về broker.
 - **Over-partition:** 720 partition (chia hết cho nhiều số) để cluster có thể là 40, 45, 60, 80, 360 máy; rebalance bằng cách di chuyển nguyên partition, không tách.
-- **Lưu trữ:** RocksDB (LinkedIn viết JNI binding và đóng góp lại). Timeline là danh sách liên kết các blob có kích thước giới hạn; chèn = tìm nhị phân blob theo metadata rồi read-update-write; blob vượt ngưỡng thì tách.
+- **Lưu trữ:** RocksDB (LinkedIn viết JNI binding và đóng góp lại). Timeline là linked list các blob có kích thước giới hạn; chèn = tìm nhị phân blob theo metadata rồi read-update-write; blob vượt ngưỡng thì tách.
 - **Cache:** Guava cache bản ghi đã deserialize (deserialize là bottleneck), chia nhiều sub-cache để giảm tranh chấp; hai cache "fat" (key có bản ghi, giới hạn theo số bản ghi) và "skinny" (key rỗng, giới hạn theo số key).
 - **Schema registry Avro** lưu ngay trong RocksDB của từng node.
 - **Relevance:** sinh code Java tối ưu từ cấu hình transform + hồi quy, nhanh hơn thư viện chấm điểm cũ 15 lần (khoảng 50 µs p99 mỗi bản ghi cho feed mobile).
 - **Ingest bất đồng bộ qua Kafka:** service **Partitioner** đọc stream mọi nội dung rồi ghi lại sang topic có partition khớp partition của index node; cùng một hàm partition dùng cho cả ghi lẫn định tuyến query. Thêm replica = cho thêm node đọc cùng partition Kafka.
-- **Broker** nhận từ mid-tier danh sách entity, lọc, số lượng; đổi thành timeline key, tra partition → node qua **D2** (ZooKeeper), fan-out, rồi khử trùng lặp, đa dạng hoá, sắp lại. Replica master-master, đều phục vụ đọc.
+- **Broker** nhận từ mid-tier danh sách entity, lọc, số lượng; đổi thành timeline key, tra partition → node qua **D2** (ZooKeeper), fan-out, rồi dedup, đa dạng hoá, sắp lại. Replica master-master, đều phục vụ đọc.
 - **Multi-DC:** viewer được sticky-route tới một DC; mọi DC giữ timeline của mọi entity, ingest từ Kafka aggregate. Cỡ cluster mỗi DC theo phần traffic đọc của DC đó.
 - **Vận hành từ đầu:** backup gia tăng lên NAS kèm offset Kafka để khôi phục; node riêng chỉ ingest và backup, không phục vụ traffic; broker gửi **request trùng** tới 1–3 replica có timeout xen giữa, nhận cái về trước; D2 giảm tải node quá tải; bật TRACE log theo từng viewer bằng dynamic config.
 

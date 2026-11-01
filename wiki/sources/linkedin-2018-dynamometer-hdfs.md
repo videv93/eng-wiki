@@ -24,7 +24,7 @@ fulltext: true
 - Thu bài toán về **NameNode** (giữ toàn bộ metadata, bottleneck khi cluster lớn). Ba yếu tố: số DataNode, số và cấu trúc object (file, block), và workload client.
 - **Dynamometer** là ứng dụng YARN gồm ba phần:
   - **Hạ tầng giả lập:** một NameNode thật nạp **FsImage của production**; nhiều DataNode giả mỗi máy (`SimulatedFSDataset`, chỉ có metadata block, không có dữ liệu), nhận block theo FsImage đã chia.
-  - **Workload:** phát lại **audit log** của NameNode production bằng job MapReduce chỉ có map, chia audit log theo IP nguồn để giữ thứ tự các request liên quan; có thể phát nhanh hơn để dự đoán tải tương lai.
+  - **Workload:** replay **audit log** của NameNode production bằng job MapReduce chỉ có map, chia audit log theo IP nguồn để giữ thứ tự các request liên quan; có thể phát nhanh hơn để dự đoán tải tương lai.
   - **Driver** chạy cả bài test bằng một lệnh, quét được nhiều cấu hình.
 - Giả lập cluster hàng nghìn node bằng **dưới 5% phần cứng** production.
 - Đã dùng để: dự đoán NameNode Hadoop 2.6 tốn bộ nhớ hơn (đổi định dạng FsImage) và chỉnh heap/GC trước khi nâng cấp; xác nhận **khoá không công bằng (non-fair)** cải thiện throughput mà không hại latency ghi, rồi thấy đúng như dự đoán trên production; tune G1GC cho NameNode; kiểm không hồi quy cho bản 2.7.4.
@@ -34,7 +34,7 @@ fulltext: true
 
 ## Bài học cho SWE
 - Khi bottleneck là một thành phần trung tâm, giả lập đúng thành phần đó với metadata và workload thật, còn phần còn lại làm giả rẻ.
-- Phát lại audit log là cách có workload thật mà không cần người dùng thật làm chuột bạch.
+- Replay audit log là cách có workload thật mà không cần người dùng thật làm chuột bạch.
 - Mở rộng cluster cũng là một thay đổi rủi ro cần test, nhất là khi chi phí thao tác tăng theo kích thước cluster.
 
 ## Liên quan

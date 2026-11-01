@@ -26,7 +26,7 @@ fulltext: true
   - Edgecast: Prometheus scrape; dùng go-kit, middleware kiểu "onion" cho log và metric.
   - ChinaCache: API hay timeout nên nếu chỉ chờ scrape thì metric sẽ mất; dùng **Pushgateway** đẩy khi có dữ liệu. Bỏ go-kit vì thấy thừa cho service nhỏ.
 - Cấu hình qua biến môi trường (12-factor); đóng container, chạy trên **Nomad**, đăng ký **Consul** để Prometheus tự tìm.
-- Mở mã nguồn hai exporter.
+- Open source hai exporter.
 
 ## Vì sao
 - Theo trivago, lợi chính là **giảm độ phức tạp**: ít phụ thuộc, dễ đọc, gom nhiều công cụ thu thập về một (Prometheus); goroutine giúp truy vấn song song nhanh hơn. Metric thu được không đổi.

@@ -7,7 +7,7 @@ sources: 1
 # Heroku
 
 ## Mạch tiến hoá
-Nền tảng PaaS, quản lý hàng triệu database cho khách. Nguồn duy nhất trong wiki là bài 6/2018: vá một lỗ hổng Redis bị cấm công bố trên toàn fleet trong năm tuần nhờ image bất biến, thay standby trước rồi failover trong cửa sổ maintenance của từng khách, và lên lịch thay máy theo giờ làm việc của người trực [[heroku-2018-rolling-redis-fleet]].
+Nền tảng PaaS, quản lý hàng triệu database cho khách. Nguồn duy nhất trong wiki là bài 6/2018: vá một lỗ hổng Redis bị cấm công bố trên toàn fleet trong năm tuần nhờ image bất biến, thay standby trước rồi failover trong cửa sổ maintenance của từng khách, và lên lịch thay máy theo giờ làm việc của on-call engineer [[heroku-2018-rolling-redis-fleet]].
 
 ## Timeline
 Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).

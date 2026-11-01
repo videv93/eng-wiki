@@ -24,7 +24,7 @@ fulltext: true
   - **Delta store trên DynamoDB** nhận ghi realtime (chọn vì latency đọc thấp và AWS vận hành); chia bảng theo ngày để mỗi bảng chỉ vài shard DynamoDB.
   - **Snapshot store trên HFileService** (tự xây, phục vụ HFile tĩnh từ đĩa local, shard động) cho dữ liệu lịch sử.
 - Pipeline offline mỗi repository: dump delta ra S3 → Spark merge với snapshot cũ + dữ liệu offline (feature ML) + kiểm tra sanity → nạp snapshot mới; delta chỉ bị xoá sau khi snapshot mới phục vụ xong. Chính sách merge/compact do từng ứng dụng cấu hình.
-- Versioning cho phép **rollback về snapshot tốt** khi dữ liệu hỏng. Thay đổi được phát lại thành stream qua DynamoDB Streams → Kinesis consumer → Kafka.
+- Versioning cho phép **rollback về snapshot tốt** khi dữ liệu hỏng. Thay đổi được replay thành stream qua DynamoDB Streams → Kinesis consumer → Kafka.
 - **Làm lại search indexing** trên Nebula: index sinh offline từ snapshot hằng ngày, chia shard sẵn và deploy như một binary; rollback index nhanh, máy search mới chỉ cần tải index; tài liệu index có lịch sử để audit.
 - Kết quả: vài TB mỗi ứng dụng, median khoảng 10 ms; dùng cho personalization, search indexing, dữ liệu pricing.
 

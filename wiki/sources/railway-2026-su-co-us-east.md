@@ -17,7 +17,7 @@ fulltext: true
 
 ## Bối cảnh
 - Railway tự vận hành datacenter ("Metal"); mỗi site nối với **ít nhất ba nhà mạng Tier 1** để mất một nhà mạng vẫn chạy.
-- Ngày 2/7/2026 (07:44–12:01 UTC), một nhà mạng bị nghẽn backbone ở Mỹ, gây mất gói giữa US West và US East. Probe nội bộ thấy suy giảm gần 2 giờ trước khi user bị ảnh hưởng; retry và định tuyến dự phòng che được trong thời gian đó.
+- Ngày 2/7/2026 (07:44–12:01 UTC), một nhà mạng bị nghẽn backbone ở Mỹ, gây packet loss giữa US West và US East. Probe nội bộ thấy suy giảm gần 2 giờ trước khi user bị ảnh hưởng; retry và định tuyến dự phòng che được trong thời gian đó.
 
 ## Diễn biến (ba lỗi nối nhau)
 1. **Ngắt nhà mạng hỏng** ở mọi border router Mỹ: đa số đường đi hồi phục.

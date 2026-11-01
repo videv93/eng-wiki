@@ -37,7 +37,7 @@ fulltext: true
 
 ## Bài học cho SWE
 - Replica bảo vệ khỏi máy chết, không bảo vệ khỏi lỗi logic; **thời gian restore** (RTO của PITR) là con số cần biết trước, và nó tăng theo kích thước DB trong kiến trúc gắn liền ([[failover-va-replica]]).
-- "Instance `available`" chưa phải "đã khôi phục xong": dữ liệu nạp lười từ object storage làm query đầu chậm.
+- "Instance `available`" chưa phải "đã khôi phục xong": dữ liệu lazy load từ object storage làm query đầu chậm.
 - Khi storage giữ lịch sử bất biến và compute chỉ là người đọc, các thao tác vốn đắt (restore, clone, môi trường test) thành thao tác metadata ([[tach-compute-va-storage]]).
 - Kiểm tra trạng thái quá khứ trước khi cam kết restore giúp tránh restore sai thời điểm.
 

@@ -43,7 +43,7 @@ fulltext: true
 
 ## Bài học cho SWE
 - Một lối tắt ban đầu (SSH vào master) **lan theo đường dễ nhất** cho tới khi nó chặn mọi hiện đại hoá phía sau ([[pipeline-du-lieu-va-analytics]]).
-- Kết nối có trạng thái giữa bộ điều phối và job là điểm yếu: client restart thì không biết job ra sao. Nộp job kiểu "lấy ID rồi hỏi trạng thái" chịu được restart.
+- Kết nối stateful giữa bộ điều phối và job là điểm yếu: client restart thì không biết job ra sao. Nộp job kiểu "lấy ID rồi hỏi trạng thái" chịu được restart.
 - Migrate theo loại operator, có dashboard "còn bao nhiêu", chặn dùng cách cũ ở cuối là cách migrate nền tảng có nhiều người dùng ([[migration-khong-downtime]]).
 - Chuyển từ đường "bỏ qua kiểm soát" sang đường "đúng chuẩn" sẽ lộ ra giới hạn và phụ thuộc trước đây vô hình; test chúng sớm.
 

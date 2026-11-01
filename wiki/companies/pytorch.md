@@ -7,7 +7,7 @@ sources: 1
 # PyTorch
 
 ## Mạch tiến hoá
-PyTorch là dự án mã nguồn mở (Meta/Linux Foundation); nguồn duy nhất trong wiki (10/2026) kể việc gộp giải mã/mã hoá media trùng lặp ở TorchVision và TorchAudio vào TorchCodec, thu hẹp hai thư viện về transform và dùng ABI ổn định để tách lịch phát hành khỏi PyTorch [[pytorch-2026-media-processing]].
+PyTorch là dự án open source (Meta/Linux Foundation); nguồn duy nhất trong wiki (10/2026) kể việc gộp giải mã/mã hoá media trùng lặp ở TorchVision và TorchAudio vào TorchCodec, thu hẹp hai thư viện về transform và dùng ABI ổn định để tách lịch phát hành khỏi PyTorch [[pytorch-2026-media-processing]].
 
 ## Timeline
 Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).

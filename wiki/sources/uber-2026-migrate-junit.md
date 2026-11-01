@@ -26,7 +26,7 @@ fulltext: true
 - **Một script cho một target:** chạy recipe, áp patch, sửa BUILD theo CSV dependency, build và chạy test; test hỏng thì dừng và báo; chỉ giữ thay đổi khi mọi test qua.
 - **Rollout bằng Shepherd** (công cụ thay đổi code diện rộng nội bộ): sinh diff cho từng target đã migrate thành công, CI kiểm thêm integration test, linter, coverage. Lượt đầu ra hơn 2.000 diff; sau đó lặp: đọc lỗi từ log, thêm hỗ trợ mẫu còn thiếu, chạy lại. File làm test hỏng thì trả về JUnit 4 (với hàng nghìn target, chẩn từng test là không thực tế); lỗi build lặp lại thì viết thêm recipe.
 - **Kết quả:** trong 4 tháng, hơn 75.000 class test, khoảng 1,25 triệu dòng thay đổi, hơn 5.000 diff tự động.
-- **Về AI:** thử dùng generative AI để chuyển nhiều file test một lúc nhưng không thành; AI chỉ dùng để gỡ lỗi build và test. Theo Uber, với quy mô và quy ước test riêng như vậy, cách tất định thực tế hơn. Tiếp theo dùng cùng cách cho Spring Boot 3, Guava → Java chuẩn, Joda-Time → `java.time`.
+- **Về AI:** thử dùng generative AI để chuyển nhiều file test một lúc nhưng không thành; AI chỉ dùng để gỡ lỗi build và test. Theo Uber, với quy mô và quy ước test riêng như vậy, cách deterministic thực tế hơn. Tiếp theo dùng cùng cách cho Spring Boot 3, Guava → Java chuẩn, Joda-Time → `java.time`.
 
 ## Vì sao
 - Migration framework không phải nâng dependency: cần một nền chạy được cả hai bản, công cụ biến đổi hiểu kiểu, và quy trình chỉ chấp nhận thay đổi khi test qua.
@@ -36,7 +36,7 @@ fulltext: true
 - Đo mức dùng thật để chọn mẫu đáng tự động hoá; bỏ qua có chủ đích phần không hỗ trợ thay vì chuyển dở.
 - Cổng của mỗi thay đổi tự động là build + test của chính target đó, rồi thêm CI của tổ chức.
 - Lặp rollout: lượt đầu chỉ là bản đồ lỗi để viết thêm biến đổi.
-- Biến đổi tất định trên cây có kiểu vẫn thắng LLM ở codebase lớn có quy ước riêng (theo Uber, lúc viết).
+- Biến đổi deterministic trên cây có kiểu vẫn thắng LLM ở codebase lớn có quy ước riêng (theo Uber, lúc viết).
 
 ## Liên quan
 - [[quan-ly-fleet-va-migrate-code]] · [[ci-va-build-quy-mo-lon]]

@@ -35,9 +35,9 @@ fulltext: true
 - Team nhỏ chỉ trụ được nếu thao tác thường ngày (rebalance, thay broker, tạo topic, trả lời "consumer có theo kịp không") không cần người.
 
 ## Bài học cho SWE
-- Phân bố đều là điều kiện của tự động hoá: số partition không chia hết cho số broker thì broker nóng, và mọi thao tác quản trị khuếch đại hot spot đó.
+- Phân bố đều là điều kiện của tự động hoá: số partition không chia hết cho số broker thì có hot broker, và mọi thao tác quản trị khuếch đại hot spot đó.
 - Thao tác bảo trì phải có rate limiting (replication throttle, ít partition mỗi lần) để không cạnh tranh với tải thật.
-- Cluster lớn dùng chung đến một lúc thành nguồn noisy neighbor; cluster nhỏ chuyên dụng làm thao tác nhanh hơn và cô lập lỗi.
+- Cluster lớn dùng chung đến một lúc thành nguồn noisy neighbor; cluster nhỏ chuyên dụng làm thao tác nhanh hơn và có fault isolation.
 - Nâng cấp bằng dựng mới rồi chuyển đổi lấy lại được khả năng kiểm chứng trước khi chịu tải thật, đổi lại phải phối hợp consumer.
 
 ## Liên quan

@@ -22,7 +22,7 @@ fulltext: true
 - Nâng lên Xcode 13.1 (4/2022) làm UITest trên CI của app iOS (superapp, nhiều team cùng mở merge request mỗi ngày) mất ổn định. Grab gắn công cụ quan sát vào toàn bộ quy trình UITest để thấy từ đầu tới cuối job.
 
 ## Thay đổi chính
-- **CPU:** tiến trình Spotlight của Xcode 13.1 ngốn CPU (Apple sửa ở 13.2) là một nguyên nhân gốc của flaky test. Không chờ bản sửa: dời Spotlight ra chỗ khác trước UITest, trả lại sau; CPU giảm hơn 50%.
+- **CPU:** tiến trình Spotlight của Xcode 13.1 ngốn CPU (Apple sửa ở 13.2) là một root cause của flaky test. Không chờ bản sửa: dời Spotlight ra chỗ khác trước UITest, trả lại sau; CPU giảm hơn 50%.
 - **Bỏ phụ thuộc Safari trong test deep link** (hơn 10% số test): trình duyệt giả trong UITest; thời gian CI giảm 20%, test ổn định hơn.
 - **Khởi động simulator với quyền cấp sẵn** thay vì xử lý hộp thoại xin quyền trong test: nhanh hơn 5%.
 - **Theo dõi HTTP trong UITest:** công cụ tự viết ghi mọi URL được gọi, phát hiện nhiều tài nguyên vẫn tải thật từ Internet mỗi lần chạy dù quy ước là mock hết; chuyển sang mock, test nhanh và ổn định hơn. Mock server được mở rộng để trả cả HTML.

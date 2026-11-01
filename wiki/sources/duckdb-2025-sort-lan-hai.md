@@ -23,7 +23,7 @@ fulltext: true
 - Lựa chọn 2021 là cascade merge 2 chiều (nhanh trong RAM) chứ không phải k-way merge (ít I/O nhất khi vượt RAM, vốn là cách kinh điển).
 
 ## Thay đổi chính
-- **Sort cục bộ mỗi luồng:** vẫn chuẩn hoá khoá; so sánh số nguyên tĩnh; iterator đi qua **các trang không liền nhau** (trang 256 KiB) để tạo run dài mà vẫn tràn đĩa **từng trang** chứ không "tất cả hoặc không". Kết hợp ba thuật toán: **Vergesort** phát hiện và gộp đoạn gần như đã sắp (dữ liệu chuỗi thời gian thường đã có thứ tự), không thấy mẫu thì **Ska sort** (radix MSD thích ứng trên 64 bit đầu của khoá), phân vùng quá nhỏ hoặc chưa đủ thì **pdqsort**.
+- **Sort cục bộ mỗi luồng:** vẫn chuẩn hoá khoá; so sánh số nguyên tĩnh; iterator đi qua **các trang không liền nhau** (trang 256 KiB) để tạo run dài mà vẫn tràn đĩa **từng trang** chứ không "tất cả hoặc không". Kết hợp ba thuật toán: **Vergesort** phát hiện và gộp đoạn gần như đã sắp (dữ liệu time series thường đã có thứ tự), không thấy mẫu thì **Ska sort** (radix MSD thích ứng trên 64 bit đầu của khoá), phân vùng quá nhỏ hoặc chưa đủ thì **pdqsort**.
 - **Đổi sang k-way merge** để giảm I/O khi vượt RAM. Không còn vật chất hoá toàn bộ kết quả gộp: xuất từng chunk đã sắp ngay cho pipeline sau, và `LIMIT` có thể dừng gộp bất cứ lúc nào.
 - **K-way Merge Path:** các thuật toán gộp song song chống lệch (Merge Path, bitonic) đều cho gộp 2 chiều; họ tổng quát một luận văn cử nhân năm 2014 cho k run: tính điểm cắt sao cho mỗi chunk đầu ra có kích thước chọn trước, rồi các luồng gộp độc lập và xuất song song nhờ cơ chế giữ thứ tự sẵn có.
 

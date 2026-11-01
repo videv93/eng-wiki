@@ -19,7 +19,7 @@ fulltext: true
 > Bài của nhà cung cấp, cập nhật một năm sau bài "state of SQL-based observability" (2023). Mọi nhận định là theo ClickHouse. Phần đáng giữ là các bài học khi khách dựng stack OTel + ClickHouse và chỗ yếu của cách lưu thuộc tính động.
 
 ## Bối cảnh
-- Luận điểm từ 2023: observability là một bài toán dữ liệu, nên SQL và hệ OLAP giải được; nén tốt, object storage gần như không giới hạn, không phải lấy mẫu log để tiết kiệm. OpenTelemetry biến việc thu thập thành hàng phổ thông, giảm phụ thuộc nhà cung cấp.
+- Luận điểm từ 2023: observability là một bài toán dữ liệu, nên SQL và hệ OLAP giải được; nén tốt, object storage gần như không giới hạn, không phải lấy mẫu log để tiết kiệm. OpenTelemetry biến việc thu thập thành hàng phổ thông, giảm vendor lock-in.
 - Danh sách "không hợp với bạn" do họ đưa ra: team không muốn dùng SQL, cần trải nghiệm trọn gói, dữ liệu nhỏ (dưới khoảng 150 GiB) và không tăng, nặng về metric và cần PromQL, hoặc muốn chờ hệ sinh thái chín hơn.
 
 ## Thay đổi chính

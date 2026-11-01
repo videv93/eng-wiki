@@ -26,7 +26,7 @@ fulltext: true
 - **Feature-set blueprint:** định nghĩa tập feature (thành phần, kiểu) để offline và online sinh vector giống hệt nhau (ví dụ thứ tự cột one-hot).
 - XGBoost dự đoán được với feature thiếu, nên nhà hàng mới vẫn có ước lượng, train lại thì tốt dần.
 - **Quy trình phát hành:** đánh giá offline với metric nghiệp vụ (ví dụ tỉ lệ khách chờ quá 5 phút so với ước lượng) → **dark launch** (model ứng viên thấy request thật, sinh dự đoán nhưng không hiện cho khách; vài ngày là biết offline và online có cho cùng kết quả không, latency có vượt SLO không) → rollout chậm. Cùng lúc có vài model chạy thật, vài model dark, vài model đang phát triển.
-- **Vòng phản hồi:** ước lượng hiện cho khách làm đổi giờ khách tới, nên nhãn (thời gian chờ thật) bị chính dự đoán ảnh hưởng; dark launch không bắt được hiệu ứng này nên phải rollout chậm.
+- **Feedback loop:** ước lượng hiện cho khách làm đổi giờ khách tới, nên nhãn (thời gian chờ thật) bị chính dự đoán ảnh hưởng; dark launch không bắt được hiệu ứng này nên phải rollout chậm.
 
 ## Vì sao
 - Tách huấn luyện (Spark) khỏi phục vụ (Python + Java) làm phát sinh nguy cơ lệch feature; dark launch là cách rẻ để kiểm hai đường cho cùng kết quả trên traffic thật.

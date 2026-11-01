@@ -20,7 +20,7 @@ fulltext: true
 - Zalando gom playbook incident về một chỗ vào **9/2019**, khi chuẩn bị Cyber Week. Đến 2023: hơn **1.200 playbook**, cho **850+ application** thuộc diện trực, **100+ team on-call** (khoảng 1,41 playbook/app, 12/team). Số playbook tăng vọt mỗi quý 3 (chuẩn bị Cyber Week).
 
 ## Thay đổi chính
-- **Playbook là thủ tục khẩn cấp được duyệt trước** bởi Business Owner của tính năng, dùng khi cơ chế resilience sẵn có (circuit breaker…) không đủ. Thường là **cố ý làm xấu trải nghiệm** để cứu hệ. Vì đã được duyệt, người trực làm luôn, không phải xin quyết định giữa incident.
+- **Playbook là thủ tục khẩn cấp được duyệt trước** bởi Business Owner của tính năng, dùng khi cơ chế resilience sẵn có (circuit breaker…) không đủ. Thường là **cố ý làm xấu trải nghiệm** để cứu hệ. Vì đã được duyệt, on-call engineer làm luôn, không phải xin quyết định giữa incident.
 - Mỗi playbook ghi: **điều kiện kích hoạt**, **tác động kinh doanh**, **tác động vận hành**, **thời gian phục hồi**, các bước. Thường bao **cả một hệ vài microservice**, vì nhìn rộng thì có nhiều cách giảm thiểu hơn.
 - Ví dụ:
   - **Trang danh mục:** tắt lần lượt nguồn dữ liệu (teaser, sản phẩm tài trợ, outfit) để giảm tải backend và Elasticsearch, **xếp theo tác động kinh doanh thấp nhất trước**. Một ca tối Cyber Week, một nửa team điều tra latency khó chẩn đoán, nửa kia chạy liền mấy playbook để giảm tác động.
@@ -35,7 +35,7 @@ fulltext: true
 
 ## Bài học cho SWE
 - Chuẩn bị sẵn các nút "giảm cấp có kiểm soát", xếp theo chi phí kinh doanh ([[load-shedding-va-backpressure]]).
-- Duyệt trước quyết định đánh đổi để người trực không phải chờ ai ([[xu-ly-su-co-va-on-call]]).
+- Duyệt trước quyết định đánh đổi để on-call engineer không phải chờ ai ([[xu-ly-su-co-va-on-call]]).
 - Playbook có ngày hết hạn và được nối vào quy trình review, nếu không nó sẽ cũ.
 
 ## Liên quan

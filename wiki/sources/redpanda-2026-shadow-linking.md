@@ -26,8 +26,8 @@ fulltext: true
 ## Thay đổi chính
 - **Shadow link** chạy **ngay trong broker** của cluster đích, đọc từ cluster nguồn bằng Kafka API thường; cluster nguồn không biết có link (chỉ thấy thêm tải đọc).
 - Sao chép: dữ liệu topic **giữ nguyên offset**, timestamp, header, batch; cấu hình topic; offset đã commit của consumer group; ACL; schema registry (tuỳ chọn).
-- Mô hình **active-passive, bất đồng bộ**: producer chỉ được ack khi ghi xong ở cluster nguồn; topic bóng **chỉ đọc** cho tới khi failover, để không lệch nội dung. Failover theo từng topic hoặc cả link; chỉ xoá link khi mọi luồng đã failover.
-- **Reciprocal active-passive:** hai cluster, mỗi cluster vừa là nguồn vừa là bóng của cluster kia, đặt tiền tố tên topic theo site (`a_`, `b_`); consumer đọc cả topic local lẫn topic bóng; phải chọn một site chính cho schema registry.
+- Mô hình **active-passive, bất đồng bộ**: producer chỉ được ack khi ghi xong ở cluster nguồn; shadow topic **chỉ đọc** cho tới khi failover, để không lệch nội dung. Failover theo từng topic hoặc cả link; chỉ xoá link khi mọi luồng đã failover.
+- **Reciprocal active-passive:** hai cluster, mỗi cluster vừa là nguồn vừa là bóng của cluster kia, đặt tiền tố tên topic theo site (`a_`, `b_`); consumer đọc cả topic local lẫn shadow topic; phải chọn một site chính cho schema registry.
 - Số đo của tác giả (2026): nguồn **2,5 GiB/s**, **2,5 triệu message/giây**, lag tổng dưới 10.000 message, tức **RPO hiệu dụng khoảng 4 ms** trung bình.
 
 ## Vì sao

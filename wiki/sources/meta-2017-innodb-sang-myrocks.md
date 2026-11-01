@@ -23,7 +23,7 @@ fulltext: true
 
 ## Thay đổi chính
 - **Tận dụng việc cùng là MySQL:** không đổi code ứng dụng (vẫn lệch vài chỗ như gap lock), tool quản trị dùng chung, và hai engine **replicate được cho nhau theo cả hai chiều**. Nhờ đó có thể đặt MyRocks làm replica, thậm chí làm primary mà vẫn quay lại InnoDB nếu có vấn đề.
-- **Kiểm chứng liên tục, trong lúc migrate và cả sau đó:** so row count và checksum giữa primary key và secondary index của cùng bảng; so giữa hai instance (MyRocks và InnoDB) bằng snapshot cùng GTID; "shadow query" phát lại query từ audit plugin lên nhiều instance rồi so kết quả, về sau mở rộng cả cho traffic primary để bắt lỗi concurrency trước khi lên production.
+- **Kiểm chứng liên tục, trong lúc migrate và cả sau đó:** so row count và checksum giữa primary key và secondary index của cùng bảng; so giữa hai instance (MyRocks và InnoDB) bằng snapshot cùng GTID; "shadow query" replay query từ audit plugin lên nhiều instance rồi so kết quả, về sau mở rộng cả cho traffic primary để bắt lỗi concurrency trước khi lên production.
 - **Các bước:** (1) mỗi replica set có một primary và bốn secondary theo vùng; dựng secondary MyRocks đầu tiên bằng dump và load; (2) dựng secondary thứ hai để phục hồi bằng hot backup thay vì dump lại, và xoá bớt InnoDB để không tăng số server; (3) promote một MyRocks lên primary (bước khó nhất vì ghi đồng thời và row lock); (4) chép MyRocks sang mọi vùng, xoá hết InnoDB.
 - **Mẹo vận hành:** MyRocks dùng buffered I/O (hạn chế direct I/O) nên nâng Linux kernel lên 4.6 để tránh stall khi cấp phát bộ nhớ; xoá file lớn trên Flash gây TRIM stall hàng chục giây nên họ viết tool xoá từng khúc 64 MB với tốc độ khoảng 128 MB/s.
 

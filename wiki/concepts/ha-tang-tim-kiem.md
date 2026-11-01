@@ -6,7 +6,7 @@ sources: [meta-2013-graph-search, linkedin-2014-galene, linkedin-2018-search-fed
 # Hạ tầng tìm kiếm
 
 ## Bài toán
-Lúc đầu, tìm kiếm là `LIKE` trên database hoặc một thư viện (Lucene) nhúng trong app. Khi dữ liệu và tính năng tăng, search thành một hệ có trạng thái riêng, khác database ở mấy điểm:
+Lúc đầu, tìm kiếm là `LIKE` trên database hoặc một thư viện (Lucene) nhúng trong app. Khi dữ liệu và tính năng tăng, search thành một hệ stateful riêng, khác database ở mấy điểm:
 - Index là **dữ liệu dẫn xuất** (từ database, từ repo): phải dựng, cập nhật, và **dựng lại** được khi đổi schema hay khi hỏng.
 - Index có thể **lớn ngang dữ liệu gốc** (NGram, soft delete, replica) và đắt.
 - Mỗi query **fan-out** tới mọi shard; query nặng (aggregation, cardinality cao) đủ để làm nóng cả cluster.
@@ -37,10 +37,10 @@ Trang này nói về **hạ tầng** (index, cập nhật, phân phối, HA, v�
 - **2025 · Zalando:** một ứng dụng nội bộ gửi query facet aggregation trên trường cardinality cao (chỉ 20–100 request/giây) giữ cluster nóng và bỏ đói traffic thường; cô lập theo nhóm thị trường giới hạn được phạm vi. Khắc phục: rate limit theo loại client, `X-Opaque-Id` cho slow log, giới hạn bucket. [[zalando-2025-query-tu-dos-search]]
 - **2025 · Cockroach Labs (nhà cung cấp):** vector index trong DB phân tán: cây K-means rộng và nông (10 tỉ vector chỉ 5 tầng), partition là dải hàng trong range nên split/rebalance như dữ liệu thường, tự tách/gộp/dời vector khi dữ liệu đổi, RaBitQ nén 94% + rerank, mỗi tenant một cây. [[cockroach-2025-cspann-vector-index]]
 - **2025 · Mercari:** search cho Global App (4 tỉ listing tích luỹ, 50 nước trong 3 năm): chọn Vertex AI Search for Commerce (managed, tính theo request, đa ngôn ngữ, nhận product model có biến thể) để ra nhanh dù A/B test kém search Nhật, với kế hoạch chuyển về Elasticsearch khi traffic lớn tới mức không còn lời; backend mới có plugin móc tiền/hậu xử lý query thay cho `if` rải rác, tách trừu tượng khỏi engine. Nền tảng EaaS (Elasticsearch trên ECK) chỉ cấp engine nên tính năng search của Nhật không dùng lại được; dựng thêm một lớp tính năng dùng chung trên EaaS. [[mercari-2025-search-backend-global-app]]
-- **2026 · Atlassian:** hơn 300 cluster OpenSearch, 1,7 PB, index **chính là sản phẩm** nên không dựng lại offline được. Plugin AOSC reshape index online theo mẫu database: copy ban đầu + phát lại thay đổi theo sequence number (retention lease) + chặn ghi vài giây + đổi alias; chạy chậm, đều, có giới hạn để không làm hại cluster đang phục vụ. [[atlassian-2026-opensearch-aosc]]
-- **2026 · GitHub:** trong bản tự host, một cluster Elasticsearch trải cả primary lẫn replica tạo phụ thuộc vòng khi bảo trì; chuyển sang mỗi node một cluster một node và **Cross Cluster Replication** để khớp mô hình leader/follower của hệ chứa nó. [[github-2026-search-ha-ghes]]
+- **2026 · Atlassian:** hơn 300 cluster OpenSearch, 1,7 PB, index **chính là sản phẩm** nên không dựng lại offline được. Plugin AOSC reshape index online theo mẫu database: copy ban đầu + replay thay đổi theo sequence number (retention lease) + chặn ghi vài giây + đổi alias; chạy chậm, đều, có giới hạn để không làm hại cluster đang phục vụ. [[atlassian-2026-opensearch-aosc]]
+- **2026 · GitHub:** trong bản tự host, một cluster Elasticsearch trải cả primary lẫn replica tạo circular dependency khi bảo trì; chuyển sang mỗi node một cluster một node và **Cross Cluster Replication** để khớp mô hình leader/follower của hệ chứa nó. [[github-2026-search-ha-ghes]]
 - **2026 · PlanetScale (nhà cung cấp):** giải phẫu inverted index (term dictionary, postings nén delta/bitmap, BM25, top-k bỏ khối, segment/merge/tombstone) và cái giá khi nhúng vào Postgres: index có WAL, tự giữ danh sách trang trống, merge ở worker nền, VACUUM đổi ctid, top-k vẫn phải trả đủ k dòng thấy được theo MVCC. [[planetscale-2026-postgres-search-engine]]
-- **2026 · Upstash (nhà cung cấp):** Redis Search index theo key prefix ngay trong DB: tài liệu ghi vào queue trên đĩa trước khi trả lời lệnh Redis, Tantivy (fork, writer foreground cho multi-tenant) ghi segment lên kho KV nhân bản toàn cầu (trang 8 KB mỗi key); crash thì phát lại queue từ lần commit cuối. [[upstash-2026-redis-search]]
+- **2026 · Upstash (nhà cung cấp):** Redis Search index theo key prefix ngay trong DB: tài liệu ghi vào queue trên đĩa trước khi trả lời lệnh Redis, Tantivy (fork, writer foreground cho multi-tenant) ghi segment lên kho KV nhân bản toàn cầu (trang 8 KB mỗi key); crash thì replay queue từ lần commit cuối. [[upstash-2026-redis-search]]
 - **2026 · Elastic, Qdrant (nhà cung cấp):** vector search có filter trong engine search: Elastic tự chọn lọc trước/sau theo độ chọn lọc ước tính, Qdrant vá đồ thị HNSW bằng cạnh thêm lúc dựng và ACORN lúc tìm. Chi tiết ở [[vector-search-va-index-ann]]. [[elastic-2026-knn-filter-post-filtering]] [[qdrant-2026-filtered-vector-search-acorn]]
 - **2026 · Uber:** index Lucene Plus riêng cho nhà hàng và grocery, làm mới sync với model hai tuần một lần bằng snapshot mới không đụng read path; blue/green bằng hai cột embedding trong một index thay vì hai index (rẻ hơn, cần cổng mạnh hơn). [[uber-2026-delivery-search-platform]]
 - **2026 · Uber:** gRPC native cho OpenSearch, làm upstream thay vì giữ adaptor Protobuf ↔ JSON trong Search Gateway: Bulk của M3 p99 34,1 → 13,6 ms, vector search grocery p50 83 → 38 ms; Protobuf và REST giữ sync bằng pipeline sinh từ OpenAPI có kiểm tương thích wire. [[uber-2026-grpc-opensearch]]
@@ -51,7 +51,7 @@ Trang này nói về **hạ tầng** (index, cập nhật, phân phối, HA, v�
 |---|---|---|---|
 | Search chạy ở đâu | Trên client (index tải về trình duyệt) | Mozilla MDN 2021 | Không cần server, chạy cả bản tĩnh; chỉ hợp dữ liệu nhỏ (trăm KB nén) |
 | | Index trong bộ nhớ tiến trình web | GitHub Docs trước 2023 | Đơn giản; không scale khi dữ liệu nhân theo ngôn ngữ × phiên bản |
-| | Cluster search riêng | GitHub Docs 2023, đa số nguồn | Scale và công cụ xếp hạng; thêm một hệ có trạng thái phải vận hành |
+| | Cluster search riêng | GitHub Docs 2023, đa số nguồn | Scale và công cụ xếp hạng; thêm một hệ stateful phải vận hành |
 | Bao nhiêu backend search | Mỗi tính năng một backend | Facebook trước 2011, LinkedIn trước 2015 | Nhanh lúc đầu; nhân việc duy trì, khó làm tính năng chéo |
 | | Một hạ tầng index chung, plugin theo use case | Unicorn 2013, Galene 2014, Grab 2022 | Một lần đầu tư lớn; tính năng mới chỉ là plugin/cấu hình |
 | Cập nhật index | Luồng sự kiện best-effort + base build định kỳ từ snapshot | Instagram 2015 | Không cần exactly-once; cần pipeline offline và bước gộp |
@@ -59,7 +59,7 @@ Trang này nói về **hạ tầng** (index, cập nhật, phân phối, HA, v�
 | | Dựng offline định kỳ, bất biến + lớp cập nhật trực tuyến | Facebook Unicorn, LinkedIn Galene | Dựng lại là chuyện thường; cần pipeline offline và cơ chế gộp lớp |
 | | Index là nguồn dữ liệu sống, reshape online | Atlassian 2026 | Không cần pipeline offline; đổi schema phải dùng copy + CDC + cutover |
 | Đổi schema index | Re-index toàn bộ | GitLab 2019 | Đơn giản; không scale khi index lớn |
-| | Copy + phát lại thay đổi + đổi alias | Atlassian AOSC 2026 | Online, chặn ghi vài giây; phải chạy bên trong cluster, cần rate limiting |
+| | Copy + replay thay đổi + đổi alias | Atlassian AOSC 2026 | Online, chặn ghi vài giây; phải chạy bên trong cluster, cần rate limiting |
 | | Dual write ở ứng dụng | (Atlassian cân nhắc rồi bỏ) | Không cần plugin; đẩy migration vào code indexer, khó chắc hai bên bằng nhau |
 | Phạm vi bật | Tất cả hoặc không | GitLab trước 2019 | Không bật được trên instance lớn nhất |
 | | Theo group/project, mở rộng dần | GitLab 2019 | Có dữ liệu thật để tối ưu; quản trị phức tạp hơn |
@@ -69,7 +69,7 @@ Trang này nói về **hạ tầng** (index, cập nhật, phân phối, HA, v�
 | | Plugin native nạp lúc chạy + pipeline phát hành (canary, dark run) | Tinder 2019 | Nhanh, không restart; tự lo ClassLoader, ký jar, observability |
 | Cô lập tải | Chung một cluster | (mặc định) | Rẻ; một query nặng ảnh hưởng tất cả |
 | | Cluster theo nhóm thị trường/tenant, rate limit theo loại client | Zalando 2025, Atlassian | Giới hạn phạm vi incident; nhiều cluster hơn |
-| HA trong hệ chứa nó | Một cluster trải qua primary và replica | GitHub GHES trước 2026 | Replication có sẵn; phụ thuộc vòng khi bảo trì |
+| HA trong hệ chứa nó | Một cluster trải qua primary và replica | GitHub GHES trước 2026 | Replication có sẵn; circular dependency khi bảo trì |
 | | Cluster riêng mỗi node + replication theo leader/follower | GitHub GHES 2026 | Khớp mô hình HA của hệ chứa; tự viết workflow failover |
 
 ## Quy tắc rút ra
@@ -86,7 +86,7 @@ Trang này nói về **hạ tầng** (index, cập nhật, phân phối, HA, v�
 11. Code chạy trong cluster search cần đường phát hành không restart cluster và các tầng kiểm như service (canary trên dữ liệu thật, dark run); tìm bottleneck bằng cách bỏ từng phần của query rồi đo. [[tinder-2019-elasticsearch-plugins-phan-1]] [[tinder-2019-elasticsearch-plugins-phan-2]]
 12. **Index dẫn xuất cập nhật bất đồng bộ cần phát sau commit và job đối chiếu định kỳ:** job phát trước commit hoặc đọc replica trễ sẽ ghi dữ liệu cũ vào index (Zillow 2018). [[zillow-2018-event-logging-race-condition]]
 13. **Search nhúng trong DB (Postgres extension, Redis Search) bỏ được việc sync hai hệ, nhưng gánh mọi đòi hỏi của DB đó** (WAL, MVCC, VACUUM, multi-tenant) cộng chi phí segment/merge chạy ngoài write path (theo PlanetScale, Upstash 2026). [[planetscale-2026-postgres-search-engine]] [[upstash-2026-redis-search]]
-14. **Ghi việc index vào log bền trước khi trả lời, index bất đồng bộ, giữ log tới khi segment đã commit**; phục hồi bằng phát lại thay vì phân tích từng trường hợp ghi dở. [[upstash-2026-redis-search]]
+14. **Ghi việc index vào durable log trước khi trả lời, index bất đồng bộ, giữ log tới khi segment đã commit**; phục hồi bằng replay thay vì phân tích từng trường hợp ghi dở. [[upstash-2026-redis-search]]
 
 ## Câu hỏi mở
 - Chưa có nguồn kể chi phí vận hành search theo thời gian (tỉ lệ hạ tầng search trên tổng) hay so sánh tự vận hành Elasticsearch/OpenSearch với dịch vụ managed.

@@ -25,7 +25,7 @@ fulltext: true
 1. **Tổ chức lại code theo khái niệm nghiệp vụ** (orders, shipping, inventory, billing) thay vì theo khái niệm kỹ thuật (models/views/controllers). Họ liệt kê **~6.000 class Ruby** trong một bảng tính, gán tay từng class vào component, rồi chuyển file bằng **một PR "big bang"** sinh tự động. Không đổi logic. Cái giá: mất nhiều lịch sử Git trên GitHub (move bị hiểu là xoá + tạo mới).
 2. **Cô lập phụ thuộc:** mỗi component có public API và sở hữu riêng dữ liệu của mình. Team trung tâm chỉ đưa ra pattern và công cụ, vì việc tách đòi hỏi chuyên gia từng domain.
 3. **Wedge:** hook vào Ruby tracepoint lúc chạy CI để có call graph đầy đủ, lọc các lời gọi xuyên component, chấm điểm và liệt kê vi phạm (association xuyên component luôn là vi phạm; chỉ được gọi những thứ public).
-4. **Kế hoạch:** ép ranh giới lúc chạy (mỗi component chỉ load những component đã khai báo phụ thuộc), gỡ phụ thuộc vòng.
+4. **Kế hoạch:** ép ranh giới lúc chạy (mỗi component chỉ load những component đã khai báo phụ thuộc), gỡ circular dependency.
 
 ## Vì sao
 Theo Shopify: mọi vấn đề đều đến từ thiếu ranh giới trong code, không phải từ việc code nằm chung một deploy. Kết quả đã thấy: thay được **toàn bộ engine tính thuế cũ** bằng hệ thống mới, việc trước đây "gần như không thể".

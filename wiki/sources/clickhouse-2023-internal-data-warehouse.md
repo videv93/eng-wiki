@@ -39,7 +39,7 @@ fulltext: true
 - **Giả định sai:** hai tầng (RAW, MART) là không đủ. Metric phức tạp cần dữ liệu từ hơn 5 nguồn phải tạo phụ thuộc giữa các mart, có khi vòng; cần tầng trung gian (Detail Data Store) chứa thực thể nghiệp vụ. Còn định thêm dbt và sửa quy ước đặt tên (đã không đầu tư từ đầu, giờ khó hiểu).
 
 ## Vì sao
-- Batch theo giờ + nạp lại toàn bộ khi có update rẻ hơn CDC nhiều khi dữ liệu nhỏ và chỉ cần độ tươi theo giờ ([[pipeline-du-lieu-va-analytics]]).
+- Batch theo giờ + nạp lại toàn bộ khi có update rẻ hơn CDC nhiều khi dữ liệu nhỏ và chỉ cần freshness theo giờ ([[pipeline-du-lieu-va-analytics]]).
 - Idempotent ở storage layer (giữ bản cuối theo khoá) làm cho retry của bộ điều phối an toàn, nên chấp nhận được insert lỗi khi thiếu quorum ([[failover-va-replica]]).
 
 ## Bài học cho SWE

@@ -23,13 +23,13 @@ fulltext: true
   - lịch primary trở thành **bottleneck giữa alert và team có đủ bối cảnh** để sửa;
   - team Platform trực primary trong giờ hành chính, chịu áp lực ngày càng lớn;
   - tổ chức phụ thuộc vào **hai, ba người** cho on-call chạy được;
-  - mỗi service quan trọng mới lại phải huấn luyện người trực primary, nên **ngưỡng vào lịch primary tăng gần như hằng tuần**, khó tuyển đủ người.
+  - mỗi service quan trọng mới lại phải huấn luyện on-call engineer primary, nên **ngưỡng vào lịch primary tăng gần như hằng tuần**, khó tuyển đủ người.
 
 ## Thay đổi chính ("On-call 3.0", đầu 2021)
 - **Phi tập trung:** bỏ tầng primary/chuyên gia; **alert được định tuyến thẳng tới team sở hữu**, mỗi team trực cho hệ của mình.
 - Team Platform cung cấp **khung chung**: monitoring, alerting và định tuyến alert, để team nào cũng trực được dễ dàng.
-- **Engineering manager chịu trách nhiệm lịch trực** của team: đủ người, nghỉ bù sau khi bị page đêm, giảm việc trong tuần trực, chỉnh ngưỡng alert theo nhu cầu (ví dụ siết lại khi ra mắt sản phẩm), làm điểm leo thang cho team.
-- Thêm vai **technical incident manager**: nhóm lãnh đạo kỹ thuật được huấn luyện xử lý incident lớn, có quan hệ rộng trong tổ chức để thông tin chảy nhanh; người trực gọi được họ 24/7 qua công cụ incident.
+- **Engineering manager chịu trách nhiệm lịch on-call** của team: đủ người, nghỉ bù sau khi bị page đêm, giảm việc trong tuần trực, chỉnh ngưỡng alert theo nhu cầu (ví dụ siết lại khi ra mắt sản phẩm), làm điểm leo thang cho team.
+- Thêm vai **technical incident manager**: nhóm lãnh đạo kỹ thuật được huấn luyện xử lý incident lớn, có quan hệ rộng trong tổ chức để thông tin chảy nhanh; on-call engineer gọi được họ 24/7 qua công cụ incident.
 - Chạy retro định kỳ cho quy trình on-call.
 
 ## Vì sao

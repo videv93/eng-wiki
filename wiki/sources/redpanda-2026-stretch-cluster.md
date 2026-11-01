@@ -23,7 +23,7 @@ fulltext: true
 
 ## Thay đổi chính
 - **Stretch Cluster** (GA): **một cluster logic** có broker trải trên nhiều cluster Kubernetes, thường mỗi cluster một AZ, region, thậm chí một cloud. Mỗi partition sao chép bằng **Raft**; ghi chỉ được ack khi đa số replica đã lưu bền.
-  - Theo Redpanda: **RPO = 0** (mọi bản ghi đã ack đều nằm trong một quorum trải nhiều miền lỗi) và **RTO = 0** (không có bước failover; các region còn lại vẫn giữ đa số nên tự bầu leader mới). Ví dụ trong bài dùng ba pool cho ba region.
+  - Theo Redpanda: **RPO = 0** (mọi bản ghi đã ack đều nằm trong một quorum trải nhiều miền lỗi) và **RTO = 0** (không có bước failover; các region còn lại vẫn giữ đa số nên tự chạy leader election). Ví dụ trong bài dùng ba pool cho ba region.
   - Hai CRD: `StretchCluster` (cấu hình chung) và `RedpandaBrokerPool` (mỗi cluster thành viên một cái, ghi đè theo region).
 - **Probe cho rolling restart:** trước đây operator chỉ xem sức khoẻ toàn cluster, để hở hai cửa:
   - *Trước khi restart:* cluster trông khoẻ nhưng broker sắp restart đang giữ **replica in-sync duy nhất** của một partition; restart là producer `acks=1` có thể mất dữ liệu.
@@ -37,7 +37,7 @@ fulltext: true
 ## Bài học cho SWE
 - Sync quorum trải nhiều region đổi latency ghi lấy RPO = 0; async đổi ngược lại. Chọn theo dữ liệu nào không được mất ([[failover-va-replica]], [[do-tin-cay-va-multi-region]]).
 - Cần ít nhất ba miền lỗi để mất một miền vẫn còn đa số.
-- Rolling restart hệ có trạng thái phải hỏi trạng thái replica thật của từng node, không dựa vào health check chung; khi không chắc thì dừng ([[deploy-va-release-an-toan]]).
+- Rolling restart hệ stateful phải hỏi trạng thái replica thật của từng node, không dựa vào health check chung; khi không chắc thì dừng ([[deploy-va-release-an-toan]]).
 
 ## Liên quan
 - [[redpanda-2026-shadow-linking]] · [[redpanda-2025-su-co-gcp]]

@@ -20,7 +20,7 @@ read_via: browser
 > Phần 1 của series "Evaluating MySQL Parallel Replication" (Jean-François Gagné); phần tiếp: [[booking-2015-slave-group-commit]] → [[booking-2015-parallel-replication-benchmark]] → [[booking-2016-optimistic-parallel-replication]]. Đọc qua trình duyệt (Medium chặn crawler); ghi chú bằng lời của wiki.
 
 ## Bối cảnh
-- MySQL 5.5 và MariaDB 5.5 replicate **đơn luồng**: trên slave, transaction trước phải commit xong thì transaction sau mới chạy, trong khi master chạy nhiều transaction cùng lúc. Slave vì vậy ghi chậm hơn master, và master không được nhận nhiều ghi hơn mức slave theo kịp, nếu không slave sẽ lag.
+- MySQL 5.5 và MariaDB 5.5 replicate **single-threaded**: trên slave, transaction trước phải commit xong thì transaction sau mới chạy, trong khi master chạy nhiều transaction cùng lúc. Slave vì vậy ghi chậm hơn master, và master không được nhận nhiều ghi hơn mức slave theo kịp, nếu không slave sẽ lag.
 - Máy ngày càng nhiều core, MySQL ngày càng dùng tốt nhiều core, nhưng không cải tiến nào giúp được luồng apply duy nhất trên slave.
 - MySQL 5.6 chạy song song các transaction **khác schema** (coi như không xung đột). Còn transaction cùng schema thì chưa.
 

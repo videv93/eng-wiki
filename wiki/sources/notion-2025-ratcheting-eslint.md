@@ -25,7 +25,7 @@ fulltext: true
 - **Ratchet file đổi từ JSON sang TSV:** JSON hay xung đột merge (khoảng trắng, dấu phẩy) khi nhiều người cùng sửa lỗi lint. TSV mỗi dòng là một cặp file + rule + số lỗi cho phép, nên sửa song song chạm các dòng khác nhau.
 - **Thực thi bằng custom processor của ESLint:** processor hạ error thành warning khi tổng số trong file ≤ số cho phép. Vì dùng tính năng gốc của ESLint, nó chạy y hệt trong IDE, dòng lệnh và CI, không thêm công cụ.
 - **Codemod dần dần:** viết rule phát hiện pattern xấu; lỗi đơn giản có autofixer, chạy trên toàn codebase ngay khi bật rule; lỗi phức tạp để lại kèm thông báo hướng dẫn, được sửa dần trong lúc phát triển thường ngày bởi người hiểu đoạn code đó. Theo Notion, codemod kiểu JSCodeShift buộc xử lý ca khó ngay và không chống được tái phạm nếu không viết thêm rule.
-- **Ma sát vừa đủ:** tăng số lỗi trong ratchet file phải có người duyệt; đổi tên/di chuyển file thì phải sửa đường dẫn trong ratchet file, họ chấp nhận chi phí này. Hệ đã dùng cho class → function component, bỏ `any`/`as` trong TypeScript, bỏ hàng chục file/module cũ, thêm nhãn accessibility. Mã nguồn mở thành `eslint-seatbelt`.
+- **Ma sát vừa đủ:** tăng số lỗi trong ratchet file phải có người duyệt; đổi tên/di chuyển file thì phải sửa đường dẫn trong ratchet file, họ chấp nhận chi phí này. Hệ đã dùng cho class → function component, bỏ `any`/`as` trong TypeScript, bỏ hàng chục file/module cũ, thêm nhãn accessibility. Open source thành `eslint-seatbelt`.
 
 ## Vì sao
 - Migration code theo kiểu "baseline + cấm thêm + tự hạ" chia công việc cho cả team theo nhịp làm việc bình thường, trong khi CI bảo đảm không quay lui ([[quan-ly-fleet-va-migrate-code]], [[ci-va-build-quy-mo-lon]]).

@@ -21,7 +21,7 @@ fulltext: true
 ## Bối cảnh
 - TSDB của Prometheus từ đầu chỉ lưu **mẫu nguyên thuỷ**: label dạng chuỗi, giá trị `float64`, timestamp `int64`, không biết loại metric. Loại metric là quy ước bên trên: counter có hậu tố `_total`, info có `_info`.
 - Loại **phức hợp** (histogram, summary, gaugehistogram, stateset) được biểu diễn bằng **một nhóm series**: histogram cổ điển là các counter `foo_bucket{le=...}` + `foo_count` + `foo_sum`.
-- Mô hình này giúp Prometheus là một trong những TSDB mã nguồn mở tối ưu nhất, và là nền của Cortex, Thanos, Mimir. Nhưng có bốn giới hạn:
+- Mô hình này giúp Prometheus là một trong những TSDB open source tối ưu nhất, và là nền của Cortex, Thanos, Mimir. Nhưng có bốn giới hạn:
   - **Hiệu quả:** mỗi bucket là một series mới tốn chỗ trong index, trong khi mẫu thì nén tốt.
   - **Chức năng:** khó lưu dữ liệu có hình phức tạp.
   - **Tính giao dịch:** các phần của một histogram đi riêng; qua remote write hay OTLP có thể mất hay trễ một bucket và gây **cảnh báo sai**.

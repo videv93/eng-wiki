@@ -43,7 +43,7 @@ fulltext: true
 
 ## Bài học cho SWE
 - Đưa tính toán phía server vào một hệ E2EE cần cả ba lớp: phần cứng cách ly (TEE), network ẩn danh (OHTTP + credential ẩn danh), và bằng chứng công khai về mã đang chạy (attestation đối chiếu ledger).
-- Observability và debug phải được thiết kế lại khi chính người vận hành không được xem dữ liệu: danh sách trắng dòng log thay cho log tự do.
+- Observability và debug phải được thiết kế lại khi chính người vận hành không được xem dữ liệu: allowlist dòng log thay cho log tự do.
 
 ## Liên quan
 - [[ma-hoa-dau-cuoi-va-quyen-rieng-tu]]

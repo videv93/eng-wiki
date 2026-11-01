@@ -28,15 +28,15 @@ fulltext: true
 - **Đánh giá:** bắt đầu ngay với khoảng 20 câu hỏi thật vì hiệu ứng lúc đầu rất lớn; LLM-as-judge theo rubric; người thử phát hiện điều tự động bỏ sót (agent ưa trang SEO hơn nguồn học thuật).
 
 ## Vận hành ở production
-- **Agent có trạng thái và lỗi cộng dồn:** chạy lâu qua nhiều lần gọi công cụ; khởi động lại từ đầu thì tốn kém và khó chịu, nên họ làm hệ **tiếp tục từ chỗ agent đang dừng** khi có lỗi, và báo cho agent biết công cụ đang hỏng để nó tự xoay xở.
-- **Gỡ lỗi:** agent không tất định giữa các lần chạy; thêm **tracing production đầy đủ** (theo dõi mẫu quyết định và tương tác, không giám sát nội dung hội thoại) để biết vì sao agent thất bại.
+- **Agent stateful và lỗi cộng dồn:** chạy lâu qua nhiều lần gọi công cụ; khởi động lại từ đầu thì tốn kém và khó chịu, nên họ làm hệ **tiếp tục từ chỗ agent đang dừng** khi có lỗi, và báo cho agent biết công cụ đang hỏng để nó tự xoay xở.
+- **Gỡ lỗi:** agent non-deterministic giữa các lần chạy; thêm **tracing production đầy đủ** (theo dõi mẫu quyết định và tương tác, không giám sát nội dung hội thoại) để biết vì sao agent thất bại.
 - **Deploy:** hệ là network prompt, công cụ, logic chạy gần như liên tục, agent có thể đang ở bất kỳ bước nào khi deploy; họ dùng **rainbow deployment**, chuyển traffic dần từ phiên bản cũ sang mới và để cả hai chạy song song, thay vì cập nhật mọi agent cùng lúc.
 - **Bottleneck sync:** agent chính chờ cả lượt subagent xong mới đi tiếp, nên không điều hướng được giữa chừng và cả hệ có thể chờ một subagent chậm; chạy bất đồng bộ sẽ thêm khó về phối hợp, nhất quán trạng thái và lan truyền lỗi.
 - Mẹo thêm: subagent ghi kết quả ra hệ file/artifact rồi chỉ trả tham chiếu, tránh "tam sao thất bản" qua agent chính; hội thoại dài thì tóm tắt từng chặng và lưu vào bộ nhớ ngoài.
 
 ## Bài học cho SWE
 - Theo Anthropic, "dặm cuối" từ prototype tới production chiếm phần lớn công sức; lỗi nhỏ trong phần mềm thường có thể đẩy agent sang quỹ đạo hoàn toàn khác.
-- Tiến trình sống lâu có trạng thái cần cơ chế tiếp tục sau lỗi và chiến lược deploy để hai phiên bản cùng chạy.
+- Tiến trình sống lâu stateful cần cơ chế tiếp tục sau lỗi và chiến lược deploy để hai phiên bản cùng chạy.
 - Song song hoá đổi thời gian lấy chi phí; quyết định dùng nhiều agent là quyết định kinh tế.
 
 ## Liên quan

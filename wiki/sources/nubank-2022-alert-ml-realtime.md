@@ -34,7 +34,7 @@ fulltext: true
 - **Mẹo:** alert cho **sự vắng mặt của sự kiện** (service chết thì không có log để tính trung bình) bằng heartbeat; test alert bằng cách hạ ngưỡng giả; tính mùa vụ (ngày/đêm, cuối tuần) bằng **ngưỡng cỡ mẫu tối thiểu** (chỉ bắn khi tỉ lệ điểm > 0,9 vượt 20% và có ít nhất 10.000 mẫu); ở quy mô hàng triệu request mỗi ngày, tính alert trên **mẫu ngẫu nhiên** (ví dụ 10%) để giảm chi phí, miễn phân phối đủ lớn.
 
 ## Vì sao
-- Alert là sự kiện hiếm và hỗn loạn; thông tin người trực cần đầu tiên nên nằm sẵn trong alert, và hệ phải cho biết đã có người nhận việc để không ai giẫm chân nhau.
+- Alert là sự kiện hiếm và hỗn loạn; thông tin on-call engineer cần đầu tiên nên nằm sẵn trong alert, và hệ phải cho biết đã có người nhận việc để không ai giẫm chân nhau.
 
 ## Bài học cho SWE
 - Với hệ có thể sai mà không lỗi, metric trên output (phân phối điểm) là alert hạng nhất, không chỉ metric sức khoẻ.

@@ -17,7 +17,7 @@ fulltext: true
 **[[railway]] · 2026 · 2. Tăng trưởng · Độ khó: Dễ** — [bài gốc](https://blog.railway.com/p/moving-railways-frontend-off-nextjs)
 
 ## Bối cảnh
-- Next.js đưa railway.com từ số 0 tới hàng triệu user mỗi tháng, nhưng build frontend vượt **10 phút** (riêng Next.js 6 phút) với một team ship nhiều lần mỗi ngày. App chủ yếu chạy phía client (dashboard có trạng thái, canvas real-time, websocket khắp nơi); các primitive server-first không dùng tới, layout trên Pages Router phải chắp vá, còn App Router thì đẩy hẳn về server-first.
+- Next.js đưa railway.com từ số 0 tới hàng triệu user mỗi tháng, nhưng build frontend vượt **10 phút** (riêng Next.js 6 phút) với một team ship nhiều lần mỗi ngày. App chủ yếu chạy phía client (dashboard stateful, canvas real-time, websocket khắp nơi); các primitive server-first không dùng tới, layout trên Pages Router phải chắp vá, còn App Router thì đẩy hẳn về server-first.
 
 ## Thay đổi chính
 - Chuyển sang **Vite + TanStack Start/Router**: route có kiểu, layout là primitive thật, HMR tức thì, SSR chỉ cho trang marketing/changelog.

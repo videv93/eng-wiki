@@ -22,7 +22,7 @@ fulltext: true
 - WarpStream (Kafka trên object storage) tính tiền theo ba chiều: **cluster minutes** (cluster có xử lý request, tính theo khối 15 phút), **throughput ghi** (GiB/s), **lưu trữ** (GiB-giờ). Theo họ, hệ billing theo usage tốt phải tách "event" khỏi "metric": giữ event thô để đổi logic tính tiền về sau mà không đổi cách sinh dữ liệu.
 
 ## Thay đổi chính
-- **BYOC (data plane ở tài khoản khách):** metadata store của control plane vốn đã theo dõi throughput ghi và có sẵn engine time series (cũng dùng cho console và index timestamp của giao thức Kafka). Một tiến trình định kỳ query, gom theo khoảng 15 phút, gửi event time series cho Orb. Mỗi event có **idempotency key**, Orb tự khử trùng lặp, nên tiến trình có thể chết hoặc khởi động lại bất cứ lúc nào và **luôn nghiêng về gửi lại**. Checkpoint (khoảng thời gian đã gửi xong, lưu trong metadata store) chỉ là tối ưu để khỏi gửi lại từ đầu, không cần cho tính đúng.
+- **BYOC (data plane ở tài khoản khách):** metadata store của control plane vốn đã theo dõi throughput ghi và có sẵn engine time series (cũng dùng cho console và index timestamp của giao thức Kafka). Một tiến trình định kỳ query, gom theo khoảng 15 phút, gửi event time series cho Orb. Mỗi event có **idempotency key**, Orb tự dedup, nên tiến trình có thể chết hoặc khởi động lại bất cứ lúc nào và **luôn nghiêng về gửi lại**. Checkpoint (khoảng thời gian đã gửi xong, lưu trong metadata store) chỉ là tối ưu để khỏi gửi lại từ đầu, không cần cho tính đúng.
 - Một event chứa nhiều chiều (hiện chỉ `bytes_written_uncompressed`) để thêm chiều tính tiền sau này mà không tăng số event. Cluster "đang hoạt động" không suy từ throughput (cluster có thể hoạt động mà không ghi) mà từ event **`cluster_heartbeat`** do metadata store phát định kỳ.
 - **Serverless (data plane chạy ở tài khoản WarpStream):** đơn giá cao hơn, cộng phí network vào/ra, vì nhà cloud tính tiền load balancer và network giữa AZ, và phí egress phụ thuộc client có cùng region hay không. Phải đo ở **Proxy** (proxy hiểu giao thức Kafka đứng sau NLB, xác thực và định tuyến tới Agent của cluster), vì đó là lớp duy nhất client nói chuyện trực tiếp.
   - Một event mỗi message Kafka: hàng triệu event/giây với vài workload. Một event mỗi kết nối theo chu kỳ: vẫn quá nhiều, vì client Kafka viết kém có thể mở hàng chục, hàng trăm nghìn kết nối.
@@ -35,7 +35,7 @@ fulltext: true
 - Thiết kế cho phép gửi lại (idempotency key) làm tiến trình đo không cần chính xác tuyệt đối về trạng thái; chọn hướng sai số an toàn (tính thiếu) cho phần không bền ([[chi-phi-ha-tang]]).
 
 ## Bài học cho SWE
-- Đẩy tính đúng sang khử trùng lặp ở phía nhận; checkpoint chỉ còn là tối ưu.
+- Đẩy tính đúng sang dedup ở phía nhận; checkpoint chỉ còn là tối ưu.
 - Khi phải bỏ độ bền để giảm overhead, chọn rõ hướng sai số và ghi lại.
 - Phí network của cloud phụ thuộc topology; muốn tính tiền theo đó thì cần nhìn thấy IP thật của client.
 

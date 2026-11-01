@@ -16,7 +16,7 @@ fulltext: true
 
 **[[netflix]] · 2016 · 3. Quy mô lớn · Độ khó: Trung bình** — [bài gốc](https://netflixtechblog.com/netflix-conductor-a-microservices-orchestrator-2e8d4771bf40)
 
-> Bài công bố mã nguồn mở Conductor.
+> Bài công bố open source Conductor.
 
 ## Bối cảnh
 - Content Platform Engineering chạy các quy trình nghiệp vụ bất đồng bộ trải qua nhiều microservice, có cái kéo dài **nhiều ngày**: nhận nội dung từ studio, ingest IMF, dựng title mới, encode và đẩy lên CDN.
@@ -35,7 +35,7 @@ fulltext: true
 - Câu hỏi "quy trình đang ở đâu" cần một nơi giữ trạng thái; khi trạng thái nằm rải trong nhiều service, không ai trả lời được.
 
 ## Bài học cho SWE
-- Choreography bằng sự kiện giảm coupling lúc đầu nhưng làm luồng nghiệp vụ vô hình; orchestration tập trung đổi lại một thành phần trung tâm phải high availability, nhưng có trạng thái, retry, timeout và UI ở một chỗ.
+- Choreography bằng sự kiện giảm coupling lúc đầu nhưng làm luồng nghiệp vụ vô hình; orchestration tập trung đổi lại một thành phần trung tâm phải high availability, nhưng stateful, retry, timeout và UI ở một chỗ.
 - Worker kéo việc (pull) thay vì bị đẩy (push) là cách rẻ để có backpressure và autoscale theo queue.
 - Retry ở orchestrator chỉ an toàn khi task idempotent.
 

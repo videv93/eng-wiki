@@ -29,7 +29,7 @@ fulltext: true
 - **Bài học từ production:** công cụ build và retry dùng nhiều **Range request**, không cache 206 thì tải lại cả artifact lớn; một phần rất nhỏ artifact trên 8 GB chiếm tỉ lệ egress lớn; cần cache cục bộ trên node cho đợt bùng; có dấu hiệu **thundering herd** quanh artifact nóng lúc đỉnh build, đang làm request coalescing và backpressure.
 
 ## Vì sao
-- Tự host kho có trạng thái trên đĩa gắn liền làm mọi incident đĩa, node, nâng cấp thành việc tay rủi ro cao; dịch vụ quản lý bỏ rủi ro đó nhưng đổi sang chi phí theo byte tải, nên cần một lớp chặn lượt tải lặp mà không đánh mất source of truth.
+- Tự host kho stateful trên đĩa gắn liền làm mọi incident đĩa, node, nâng cấp thành việc tay rủi ro cao; dịch vụ quản lý bỏ rủi ro đó nhưng đổi sang chi phí theo byte tải, nên cần một lớp chặn lượt tải lặp mà không đánh mất source of truth.
 
 ## Bài học cho SWE
 - Chuyển từ tự host sang dịch vụ cloud đổi chi phí vận hành thành chi phí theo lưu lượng; tính egress trước.

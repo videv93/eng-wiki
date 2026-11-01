@@ -22,7 +22,7 @@ fulltext: true
 - Mục tiêu: biết một trang xuống cấp ra sao khi service phía dưới hỏng, thử ngay trên production mà không làm member hay khách bị ảnh hưởng. Cách mịn nhất là inject lỗi **theo từng request**.
 
 ## Thay đổi chính
-- **Disruptor filter trong Rest.li** (một phần mở mã nguồn), ba kiểu lỗi: *error* (ném exception như resource không có, có thể kèm trễ), *delay*, *timeout* (chờ đúng timeout cấu hình trong D2 rồi ném).
+- **Disruptor filter trong Rest.li** (một phần open source), ba kiểu lỗi: *error* (ném exception như resource không có, có thể kèm trễ), *delay*, *timeout* (chờ đúng timeout cấu hình trong D2 rồi ném).
 - **Hai cách kích hoạt:**
   - **LiX** (hệ A/B và feature gate): nhắm từ một request của một member tới một tỉ lệ member của cả cluster phía dưới.
   - **Invocation context (IC):** cặp khoá-giá trị đi theo request qua mọi service; thêm schema dữ liệu disruption để lỗi xảy ra ngay cho request đó.

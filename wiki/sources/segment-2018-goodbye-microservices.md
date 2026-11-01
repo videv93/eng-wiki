@@ -26,7 +26,7 @@ fulltext: true
 ## Thay đổi chính
 1. **Centrifuge** thay cho 140+ queue riêng, đẩy event vào một service duy nhất.
 2. **Monorepo**, **một phiên bản cho mỗi dependency** (120 dependency), sửa mọi chỗ vỡ khi nâng cấp.
-3. **Traffic Recorder** (dựa trên yakbak): ghi lại request/response HTTP tới destination ở lần test đầu, các lần sau phát lại. Trước đó test network call thật nên chập chờn, mỗi destination có thể mất tới 5 phút, cả bộ tới 1 giờ. Sau: **cả 140+ destination chạy trong mili giây**.
+3. **Traffic Recorder** (dựa trên yakbak): ghi lại request/response HTTP tới destination ở lần test đầu, các lần sau replay. Trước đó test network call thật nên chập chờn, mỗi destination có thể mất tới 5 phút, cả bộ tới 1 giờ. Sau: **cả 140+ destination chạy trong mili giây**.
 4. Gộp **140+ service thành một**. Một kỹ sư deploy trong vài phút.
 
 ## Kết quả
@@ -34,14 +34,14 @@ fulltext: true
 - Một pool worker lớn hấp thụ được spike, hết bị gọi dậy vì destination nhỏ.
 
 ## Đánh đổi (Segment tự nêu)
-1. **Mất cô lập lỗi:** một bug crash service là crash mọi destination. Lúc viết bài họ dựa vào test tự động và **đang làm** một cơ chế chống lại việc này, chưa có lời giải.
+1. **Mất fault isolation:** một bug crash service là crash mọi destination. Lúc viết bài họ dựa vào test tự động và **đang làm** một cơ chế chống lại việc này, chưa có lời giải.
 2. **Cache trong bộ nhớ kém hiệu quả:** dữ liệu control plane rải trên 3.000+ process nên ít hit. Họ chấp nhận, không thêm Redis.
 3. **Nâng một dependency có thể làm vỡ nhiều destination.** Họ chấp nhận vì đơn giản hơn, có test bắt lỗi.
 
 ## Bài học cho SWE
-- Microservices giải bài toán cô lập lỗi nhưng **cần công cụ test/deploy hàng loạt**; thiếu nó thì năng suất sụp đổ.
+- Microservices giải bài toán fault isolation nhưng **cần công cụ test/deploy hàng loạt**; thiếu nó thì năng suất sụp đổ.
 - **Lý do tách ban đầu (cô lập test) hoá ra là lợi ích ảo:** repo riêng làm mọi người không còn động lực sửa test hỏng.
-- Phải xử lý được nguyên nhân gốc (flaky test, nhiều phiên bản dependency) thì mới gộp được.
+- Phải xử lý được root cause (flaky test, nhiều phiên bản dependency) thì mới gộp được.
 - Segment nhấn mạnh: microservices vẫn hợp ở phần khác của hạ tầng họ. Đây là quyết định cho **một** thành phần.
 
 ## Liên quan

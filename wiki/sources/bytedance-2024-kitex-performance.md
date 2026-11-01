@@ -20,7 +20,7 @@ fulltext: true
 
 ## Bối cảnh
 - Thời monolith, gọi hàm tốn nano giây; chuyển sang microservice, mỗi lời gọi thành RPC tốn **mili giây**, chênh khoảng 10^6. Theo bài, lý do tách là trần tính toán của một máy và hiệu suất phát triển không tăng tuyến tính theo kích thước repo và team; cái giá là chi phí RPC trên mọi đường gọi.
-- Kitex bắt đầu năm 2019, mở mã nguồn 2021; số microservice nội bộ tăng mạnh từ 2019 đến 2023.
+- Kitex bắt đầu năm 2019, open source 2021; số microservice nội bộ tăng mạnh từ 2019 đến 2023.
 
 ## Tối ưu theo từng chặng của một RPC
 - **Codec:** reflection lúc chạy, nhiều lời gọi hàm và object nhỏ, khó tái dùng bộ nhớ (tải GC). Sinh code **FastThrift/FastPB**: tính `Size()` trước để cấp một khối nhớ cố định, ghi tuần tự, hàm con được inline. Phần CPU dành cho codec giảm từ **3,58% xuống 0,98%**.
@@ -30,7 +30,7 @@ fulltext: true
 - **Biến gọi khác máy thành cùng máy (pod affinity):** scheduler container đặt instance của upstream và downstream lên cùng máy vật lý khi có thể; control plane tính trọng số động để đẩy thêm traffic vào đường nội máy (vẫn giữ global load balancing); framework chọn gửi thẳng tới instance cùng máy hay qua mesh proxy.
 
 ## Tuning khi chạy online
-- **GC:** `GOGC=100` mặc định chạy GC mỗi khi heap gấp đôi; service dùng 100 MB trên máy 4 GB vẫn GC dày, phá tái dùng object. **gctuner** (mã nguồn mở): đặt ngưỡng (ví dụ 70% giới hạn bộ nhớ), dưới ngưỡng thì nâng GOGC, vượt thì hạ, kẹp trong 50–500. Lưu ý khi nhiều tiến trình chung bộ nhớ hoặc bộ nhớ có đỉnh đột ngột.
+- **GC:** `GOGC=100` mặc định chạy GC mỗi khi heap gấp đôi; service dùng 100 MB trên máy 4 GB vẫn GC dày, phá tái dùng object. **gctuner** (open source): đặt ngưỡng (ví dụ 70% giới hạn bộ nhớ), dưới ngưỡng thì nâng GOGC, vượt thì hạ, kẹp trong 50–500. Lưu ý khi nhiều tiến trình chung bộ nhớ hoặc bộ nhớ có đỉnh đột ngột.
 - **"Ảo giác" của container:** cgroup giới hạn **thời gian CPU** chứ không phải số CPU; container 4 core thấy 4 CPU nhưng thread chạy trên nhiều core hơn, dùng hết quota trong chu kỳ 100 ms thì cả container bị **throttle** tới hết chu kỳ.
 - **Song song và timeout:** gửi 4 request song song, mỗi cái cần 50 ms, timeout 100 ms; nếu bên kia lúc đó chỉ có 2 CPU (còn làm việc khác, GC) thì request thứ ba timeout. Không phải lúc nào giảm song song cũng đúng; chỉnh `GOMAXPROCS`, độ song song trong code, và dùng **interface theo lô** khi được. Chừa CPU cho sidecar trong cùng container.
 

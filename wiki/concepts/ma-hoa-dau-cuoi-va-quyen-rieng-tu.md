@@ -28,7 +28,7 @@ Trang này theo dõi cách các hệ (gần như toàn bộ là WhatsApp, cộng
 - **2023 · WhatsApp:** cuộc gọi. Tắt chuông người lạ bằng giao thức do server thực thi để máy nhận không xử lý dữ liệu lạ; server quyết bằng **privacy token** do client phát, vì WhatsApp không lưu ai gọi ai. Tuỳ chọn đi qua relay để giấu IP. [[whatsapp-2023-cuoc-goi-qua-relay]]
 - **2024 · WhatsApp:** DMA của EU buộc mở cho bên thứ ba. Bên thứ ba nối vào server WhatsApp bằng giao thức của WhatsApp và Signal Protocol; theo Meta, không kiểm soát được client bên kia thì không hứa E2EE như cũ được, và proxy trung gian làm mất tín hiệu chống spam, lộ metadata. [[whatsapp-2024-interoperability-eu]]
 - **2024 · WhatsApp:** IPLS lưu danh bạ mã hoá, ghép hai primitive đã có: HSM vault giữ khoá, AKD chứng minh danh tính thiết bị chính; **Cloudflare ký mỗi epoch** và AKD không cập nhật được nếu thiếu chữ ký. [[whatsapp-2024-ipls-danh-ba]]
-- **2025 · WhatsApp:** Private Processing cho AI trên chat: TEE (CVM, GPU confidential), RA-TLS với số đo đối chiếu ledger bên thứ ba, OHTTP qua relay ngoài và credential ẩn danh để **không nhắm được một user**, stateless, log chỉ theo danh sách trắng. [[whatsapp-2025-private-processing]]
+- **2025 · WhatsApp:** Private Processing cho AI trên chat: TEE (CVM, GPU confidential), RA-TLS với số đo đối chiếu ledger bên thứ ba, OHTTP qua relay ngoài và credential ẩn danh để **không nhắm được một user**, stateless, log chỉ theo allowlist. [[whatsapp-2025-private-processing]]
 - **2026 · WhatsApp/Meta:** đội HSM sao lưu chạy replication theo đa số; Messenger nhận khoá đội HSM qua network trong gói **Cloudflare ký, Meta ký kèm**, và mỗi lần dựng đội mới sẽ công bố bằng chứng. [[whatsapp-2026-e2ee-backup-hsm]]
 - **2026 · WhatsApp:** Scam Alert chạy model trên máy, không tự báo cáo. Đo chất lượng bằng confidential federated analytics (số đếm gộp trong TEE, differential privacy, client từ chối nếu tham số riêng tư yếu); mỗi bản model đưa lên ledger trước khi phục vụ, client tự chia nhóm A/B để server không nhắm được ai. [[whatsapp-2026-canh-bao-lua-dao]]
 
@@ -57,7 +57,7 @@ Trang này theo dõi cách các hệ (gần như toàn bộ là WhatsApp, cộng
 
 ## Câu hỏi mở
 - Chi phí vận hành: chưa nguồn nào cho số liệu về chi phí của client fan-out khi số thiết bị tăng, của đội HSM, hay của các phiên TEE so với suy luận thông thường.
-- Observability trong TEE: Private Processing chỉ cho xuất log theo danh sách trắng ([[whatsapp-2025-private-processing]]); chưa có nguồn kể cách debug incident production trong điều kiện đó.
+- Observability trong TEE: Private Processing chỉ cho xuất log theo allowlist ([[whatsapp-2025-private-processing]]); chưa có nguồn kể cách debug incident production trong điều kiện đó.
 - Kết quả thực tế của interop DMA ([[whatsapp-2024-interoperability-eu]]): bài viết trước khi có bên thứ ba nào kết nối; chưa có nguồn sau về lưu lượng, incident, hay phương án proxy có được chọn không.
 - Server WhatsApp đổi ra sao sau 2014: các nguồn hiện có gần như chỉ kể phía mật mã và client; việc chuyển từ SoftLayer/FreeBSD sang hạ tầng Facebook (Linux, container) chỉ có qua talk hội nghị, chưa có bài blog trong wiki.
 - Firefox Sync và WhatsApp chọn khác nhau về việc server biết danh sách thiết bị: Mozilla chọn biết để user thu hồi thiết bị lạ ([[mozilla-2018-firefox-sync-private-by-design]]); WhatsApp cũng giữ ánh xạ account → thiết bị nhưng thêm security code phủ mọi thiết bị ([[whatsapp-2021-multi-device]]). Chưa nguồn nào so trực tiếp.

@@ -18,7 +18,7 @@ fulltext: true
 
 ## Bối cảnh
 - Chấm xanh "đang online" cho khoảng 500 triệu thành viên (2018): mỗi giây hàng nghìn người online/offline, cần phát thay đổi tới mọi kết nối đang xem.
-- Dựa trên **Real-time Platform** dựng năm trước cho tin nhắn: pub/sub đẩy từ server xuống client qua kết nối bền. Có kết nối nghĩa là online; người xem subscribe topic presence của người kia.
+- Dựa trên **Real-time Platform** dựng năm trước cho tin nhắn: pub/sub đẩy từ server xuống client qua persistent connection. Có kết nối nghĩa là online; người xem subscribe topic presence của người kia.
 
 ## Thay đổi chính
 - **Chống chập chờn:** mobile hay rớt network ngắn (đường hầm, hầm xe). Real-time Platform phát **heartbeat** mỗi *d* giây cho mỗi kết nối. Presence Platform: không có entry còn hạn trong kho K/V → coi là vừa online, phát event online, ghi entry TTL *d + ε*; có entry → chỉ cập nhật thời điểm heartbeat. Rớt rồi nối lại trong *d* giây vẫn là online.

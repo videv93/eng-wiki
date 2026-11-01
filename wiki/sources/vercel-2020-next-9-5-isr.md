@@ -25,7 +25,7 @@ fulltext: true
 
 ## Bài học cho SWE
 - Tên file theo nội dung (thay vì theo build) là cách rẻ nhất để vô hiệu cache đúng phần đã đổi.
-- Stale-while-revalidate đổi độ tươi lấy việc không bao giờ chặn người đọc; cần chấp nhận một khoảng dữ liệu cũ.
+- Stale-while-revalidate đổi freshness lấy việc không bao giờ chặn người đọc; cần chấp nhận một khoảng dữ liệu cũ.
 
 ## Liên quan
 - [[vercel-2024-hanh-trinh-caching]] · [[vercel-2022-next-12-2-isr-theo-yeu-cau]] · [[vercel-2020-incremental-adoption]]

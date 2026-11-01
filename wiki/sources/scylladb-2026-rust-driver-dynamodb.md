@@ -33,16 +33,16 @@ fulltext: true
 ## Kết quả (theo ScyllaDB)
 - **Throughput tối đa:** driver mới làm bão hoà cả cluster với cả hai chiến lược, cao hơn SDK AWS khoảng **58%**. Ghi cuối cùng vẫn chạm mọi node (RF=3), nhưng đọc thì coordinator tự phục vụ được, nên dồn vào một node bỏ phí phần lớn cluster.
 - **Latency khi giới hạn 30.000 ops/s:** mức đủ làm một node quá tải nhưng chưa làm cả cluster quá tải. SDK AWS tăng latency mạnh, driver mới giữ thấp, nhất là p99.
-- **Hot partition với LWT** (99% request vào 10% key của một nhóm nhỏ partition): round-robin **tệ hơn cả SDK AWS** vì rải request của cùng một key nóng qua nhiều coordinator, tăng tranh chấp. Key affinity tốt nhất.
+- **Hot partition với LWT** (99% request vào 10% key của một nhóm nhỏ partition): round-robin **tệ hơn cả SDK AWS** vì rải request của cùng một hot key qua nhiều coordinator, tăng tranh chấp. Key affinity tốt nhất.
 - **Benchmark công cụ benchmark:** YCSB chỉ đạt khoảng 78% throughput của node ScyllaDB vì nghẽn CPU ở máy tải, trong khi Latte bão hoà được với khoảng nửa CPU. Khi đo latency có tính *coordinated omission* (thời gian từ lúc request *đáng lẽ* bắt đầu), trung bình của YCSB cao gấp hơn 6 lần, p99 gấp 160 lần Latte.
 
 ## Vì sao
 - SDK của dịch vụ managed mặc định rằng phía server tự cân tải; khi đổi sang DB tự vận hành tương thích API, giả định đó không còn đúng và client phải biết topology ([[chon-database-theo-workload]]).
-- Với key nóng cần đồng thuận, rải đều tải lại làm tranh chấp tệ hơn; đôi khi "dồn về một chỗ" mới là đúng ([[hot-partition-va-thundering-herd]]).
+- Với hot key cần đồng thuận, rải đều tải lại làm tranh chấp tệ hơn; đôi khi "dồn về một chỗ" mới là đúng ([[hot-partition-va-thundering-herd]]).
 
 ## Bài học cho SWE
 - Tương thích API không có nghĩa tương đương hiệu năng: kiểm cả các giả định ngầm của client (một endpoint, header, retry).
-- Chọn chiến lược định tuyến theo workload: round-robin cho tải đều, affinity theo key cho giao dịch tranh chấp trên key nóng.
+- Chọn chiến lược định tuyến theo workload: round-robin cho tải đều, affinity theo key cho giao dịch tranh chấp trên hot key.
 - Trước khi kết luận DB là bottleneck, kiểm máy sinh tải: công cụ benchmark nghẽn CPU sẽ báo sai cả throughput lẫn latency. Đo latency phải tính coordinated omission.
 - Bọc SDK chính thức thay vì viết lại giúp migrate rẻ (đổi import và cấu hình).
 

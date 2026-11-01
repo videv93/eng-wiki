@@ -17,7 +17,7 @@ fulltext: true
 
 ## Bối cảnh
 - **25/3/2026, 12:13–15:30 PDT:** voice/video suy giảm nặng; user không bắt đầu hay tham gia được cuộc gọi ("Awaiting Endpoint").
-- Team Realtime Infrastructure đang **chuyển các service Elixir có trạng thái sang Kubernetes**. Mỗi host chạy hàng nghìn process trong bộ nhớ (guild, presence, call); trước khi tắt một host phải bàn giao hết process sang node khác.
+- Team Realtime Infrastructure đang **chuyển các service Elixir stateful sang Kubernetes**. Mỗi host chạy hàng nghìn process trong bộ nhớ (guild, presence, call); trước khi tắt một host phải bàn giao hết process sang node khác.
 - Service **sessions**: mỗi thiết bị đang kết nối có một process session; mọi thứ đẩy xuống client qua websocket đều đi qua nó.
 
 ## Diễn biến (chuỗi cascading failure)
@@ -26,7 +26,7 @@ fulltext: true
 3. **Gateway:** khách được yêu cầu kết nối lại. Rate limit cho việc tạo session **chưa được chỉnh lại sau migration** (nhiều pod hơn nên giới hạn theo host cho lọt nhiều hơn), làm gateway ở us-east1-b **hết RAM**, cắt nốt kết nối còn lại trong zone, và tạo thêm một đợt kết nối lại sang zone khác.
 4. **Voice syncers** (15 instance điều phối cuộc gọi tới hơn 25.000 SFU):
    - hàng loạt cuộc gọi bị dừng rồi tạo lại, tạo ra một cơn lũ kết nối HTTPS đi ra;
-   - mọi kết nối mới phải qua **hai supervisor process đơn luồng** (pool Holster và thư viện gun); mỗi supervisor dùng *selective receive*, nên với queue 100K message thì mỗi lần spawn chậm thêm ~1ms, và đến một lúc **không bao giờ đuổi kịp**;
+   - mọi kết nối mới phải qua **hai supervisor process single-threaded** (pool Holster và thư viện gun); mỗi supervisor dùng *selective receive*, nên với queue 100K message thì mỗi lần spawn chậm thêm ~1ms, và đến một lúc **không bao giờ đuổi kịp**;
    - kết nối etcd dùng cho service discovery cũng đi qua cùng supervisor, nên instance **không gia hạn đăng ký được và rơi khỏi hash ring** (TTL 60 giây).
 5. **Khôi phục khó:**
    - restart từng instance thì instance khoẻ lại phải gánh phần dư (làm bản phụ cho instance hỏng), nên queue đầy lại ngay;
@@ -48,7 +48,7 @@ fulltext: true
 
 ## Bài học cho SWE
 - **Rate limit phải được chỉnh lại khi topology đổi** (VM → nhiều pod hơn). Giới hạn "theo host" thay đổi ý nghĩa khi số host đổi.
-- **Một process đơn luồng trên hot path** (supervisor) là bottleneck ẩn; khi nó tắc, các phụ thuộc không liên quan (service discovery) cũng tắc theo. Đây là mặt trái của mô hình actor mà [[discord-2017-elixir-5m-users]] từng tối ưu.
+- **Một process single-threaded trên hot path** (supervisor) là bottleneck ẩn; khi nó tắc, các phụ thuộc không liên quan (service discovery) cũng tắc theo. Đây là mặt trái của mô hình actor mà [[discord-2017-elixir-5m-users]] từng tối ưu.
 - **Khôi phục cũng có thể gây ra thundering herd**: restart từng máy thì máy khoẻ bị quá tải, restart cả cluster thì gặp cold start. Cần giảm cầu trước rồi mới tăng cung.
 - Việc migration hạ tầng (Kubernetes) tạo ra các giả định mới (grace period, số pod) phải được kiểm chứng. Xem [[deploy-va-release-an-toan]].
 

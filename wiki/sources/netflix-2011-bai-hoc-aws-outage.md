@@ -39,7 +39,7 @@ Kết quả: dịch vụ chạy không cần can thiệp, chỉ có tỷ lệ l�
 1. **Tạo thêm lỗi:** Chaos Monkey (giết service ngẫu nhiên) đã có, nhưng chưa có gì mô phỏng mất **cả một AZ**. Ý tưởng "Chaos Gorilla" ra đời từ đây.
 2. **Tự động hoá failover zone** thành thao tác "một nút bấm".
 3. **Hỗ trợ nhiều region**, vừa để phục vụ toàn cầu vừa để có thể rời hẳn một region khi có incident lớn.
-4. **Bỏ phụ thuộc EBS:** chuyển instance có trạng thái sang AMI dựa trên S3; chuyển service MySQL lớn duy nhất chạy trên EBS sang Cassandra.
+4. **Bỏ phụ thuộc EBS:** chuyển instance stateful sang AMI dựa trên S3; chuyển service MySQL lớn duy nhất chạy trên EBS sang Cassandra.
 
 ## Bài học cho SWE
 - Thiết kế cho lỗi từ đầu (stateless, nhiều zone, fallback) thì một incident lớn chỉ thành incident nhỏ.

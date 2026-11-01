@@ -29,7 +29,7 @@ fulltext: true
 
 ## Vì sao
 - Mục tiêu là rút thời gian từ khi thấy kỹ thuật tấn công mới tới khi có rule chạy, và để người gần vấn đề nhất tự viết.
-- Tách phần bí mật (kỹ thuật và chữ ký mà rule tìm) khỏi phần máy chạy nên công cụ được mở mã nguồn.
+- Tách phần bí mật (kỹ thuật và chữ ký mà rule tìm) khỏi phần máy chạy nên công cụ được open source.
 - Việc tiếp theo (2022): đánh giá rule mới trên dữ liệu lịch sử trước khi bật.
 
 ## Bài học cho SWE

@@ -16,7 +16,7 @@ fulltext: true
 
 **[[kubernetes]] · 2018 · 3. Quy mô lớn · Độ khó: Trung bình** — [bài gốc](https://kubernetes.io/blog/2018/07/09/ipvs-based-in-cluster-load-balancing-deep-dive/)
 
-> Bài của dự án mã nguồn mở, giới thiệu một tính năng lên GA ở Kubernetes 1.11. Phần lớn bài là tham số cấu hình; wiki chỉ ghi phần lý do kiến trúc.
+> Bài của dự án open source, giới thiệu một tính năng lên GA ở Kubernetes 1.11. Phần lớn bài là tham số cấu hình; wiki chỉ ghi phần lý do kiến trúc.
 
 ## Bối cảnh
 - **kube-proxy** chạy trên mỗi node, biến Service (một IP ảo) thành việc chuyển gói tới các pod phía sau. Trước đó có hai chế độ: userspace (cũ) và **iptables** (mặc định).
@@ -25,7 +25,7 @@ fulltext: true
 
 ## Thay đổi chính
 - Chế độ **IPVS** (IP Virtual Server, load balancer tầng 4 trong kernel Linux, một phần của LVS) lên GA ở 1.11: bật bằng `--proxy-mode=ipvs`.
-- IPVS được thiết kế riêng cho load balancing và dùng **bảng băm**, nên theo bài gần như không giới hạn quy mô.
+- IPVS được thiết kế riêng cho load balancing và dùng **hash table**, nên theo bài gần như không giới hạn quy mô.
 - Có nhiều thuật toán chọn backend: round-robin (mặc định), least connection, hash theo đích/nguồn, shortest expected delay, never queue.
 - Cách dựng: một interface giả (`kube-ipvs0`) trên mỗi node, gắn mọi IP của Service vào đó, mỗi IP của Service là một virtual server của IPVS; mỗi endpoint (IP + port của pod) là một real server. Dùng chế độ NAT vì chỉ NAT hỗ trợ đổi port.
 - IPVS chỉ load balancing; các việc khác (lọc gói, SNAT, masquerade, NodePort, LoadBalancer) vẫn dựa vào iptables, kết hợp **ipset** để giữ số luật nhỏ.
@@ -36,7 +36,7 @@ fulltext: true
 
 ## Bài học cho SWE
 - Một thành phần mặc định của nền tảng (kube-proxy dùng iptables) có thể là giới hạn ẩn của cả cluster; con số "hỗ trợ 5.000 node" của control plane không nói gì về data plane ([[nen-tang-noi-bo-cho-service]]).
-- Đổi **cấu trúc dữ liệu** (danh sách → bảng băm) thường là cách scale rẻ nhất, khi công cụ ban đầu được thiết kế cho mục đích khác.
+- Đổi **cấu trúc dữ liệu** (danh sách → hash table) thường là cách scale rẻ nhất, khi công cụ ban đầu được thiết kế cho mục đích khác.
 - Tải trên mỗi node tăng theo tích số Service × endpoint, cùng họ với tải WATCH tăng theo N² mà [[openai-2021-kubernetes-7500-node]] gặp.
 
 ## Liên quan

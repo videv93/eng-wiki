@@ -25,13 +25,13 @@ fulltext: true
 - **Cơ chế:** mỗi task có input và output; Gradle tính **cache key** từ input, input giống nhau thì lấy output đã lưu thay vì chạy lại. Remote cache chỉ có ích khi input ở máy developer và ở CI **giống hệt nhau**.
 - **Công cụ:** build scan của Gradle Enterprise ghi lại input của từng task, so sánh hai build để thấy input nào khác (ví dụ thêm một khoảng trắng vào file Java cũng đổi key).
 - **Miss do BuildConfig:** hằng số `TEST_RETRY_COUNT` được đặt bởi hàm trả 1 trên CI và 0 ở máy local, nên file sinh ra khác nhau và **một trong những module lớn nhất** không bao giờ cache hit giữa CI và local. Sửa: bỏ kiểm tra lúc build, chuyển sang kiểm tra lúc chạy test.
-- **Miss do Kotlin:** mọi task compile Kotlin không lấy được gì từ cache, vì họ đã **tắt incremental compilation trên CI**, mà cờ `incremental` là một phần của input. Bật lại trên các node CI ghi cache thì tỉ lệ trúng tăng vọt.
+- **Miss do Kotlin:** mọi task compile Kotlin không lấy được gì từ cache, vì họ đã **tắt incremental compilation trên CI**, mà cờ `incremental` là một phần của input. Bật lại trên các node CI ghi cache thì hit rate tăng vọt.
 
 ## Vì sao
 - Khoá cache là toàn bộ input; bất kỳ khác biệt môi trường nào (cờ CI, đường dẫn, cấu hình) lọt vào input đều làm cache vô dụng giữa hai nơi ([[cache-va-invalidation]], [[ci-va-build-quy-mo-lon]]).
 
 ## Bài học cho SWE
-- Đo tỉ lệ trúng remote cache và so input giữa CI và local, đừng chỉ bật lên rồi tin là nó chạy.
+- Đo hit rate remote cache và so input giữa CI và local, đừng chỉ bật lên rồi tin là nó chạy.
 - Giữ khác biệt giữa môi trường ở lúc chạy, không ở lúc build.
 - Cấu hình của máy ghi cache phải khớp cấu hình của máy đọc.
 

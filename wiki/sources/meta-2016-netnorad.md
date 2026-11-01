@@ -23,7 +23,7 @@ fulltext: true
 
 ## Thay đổi chính
 - **Coi network là hộp đen:** server ping lẫn nhau để đo packet loss và RTT. Responder chạy trên mọi máy, pinger chỉ vài máy mỗi cluster; danh sách đích chung gồm ít nhất hai máy mỗi rack. Mỗi lớp QoS (DSCP) một pinger.
-- **Chọn UDP:** probe TCP không trạng thái sinh RST làm rối monitoring của ứng dụng, TCP có trạng thái tốn tài nguyên OS, ICMP thiếu entropy cho ECMP. UDP đi cùng đường với TCP trong đa số trường hợp và cho nhúng timestamp kernel để trừ thời gian buffer.
+- **Chọn UDP:** probe TCP stateless sinh RST làm rối monitoring của ứng dụng, TCP stateful tốn tài nguyên OS, ICMP thiếu entropy cho ECMP. UDP đi cùng đường với TCP trong đa số trường hợp và cho nhúng timestamp kernel để trừ thời gian buffer.
 - **Gắn nhãn khoảng cách** (DC, Region, Global) cho kết quả theo cluster, đẩy qua Scribe; process alarm theo dõi percentile trong cửa sổ 10 phút. Loss ở p50 là lỗi diện rộng, ở p90 là ít đích bị nặng. Alert sau khoảng 20–30 giây.
 - **Lọc nhiễu:** loại đích và pinger lệch hẳn so với số đông (máy đang reboot, máy mất kết nối). Tương quan alarm: cả ba nhãn đều thấy loss thì lỗi nằm trong data center; mọi cluster cùng báo thì lỗi ở tầng trên. Định vị sâu hơn bằng fbtracert (dò song song nhiều đường), còn lại vẫn cần người đào dữ liệu trong Scuba.
 

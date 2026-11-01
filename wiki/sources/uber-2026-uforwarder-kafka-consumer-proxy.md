@@ -17,7 +17,7 @@ fulltext: true
 **[[uber]] · 2026 · 3. Quy mô lớn · Độ khó: Khó** — [bài gốc](https://www.uber.com/us/en/blog/introducing-ufowarder/)
 
 ## Bối cảnh
-- Kafka ở Uber xử lý hàng nghìn tỉ message và nhiều PB mỗi ngày. Khoảng ba năm trước bài, Uber dựng **Consumer Proxy**: một cluster proxy lấy message từ Kafka bằng giao thức nhị phân, **đẩy từng message** tới consumer service qua gRPC, nhận mã trạng thái, gộp kết quả và commit offset khi an toàn. Lý do ban đầu: giới hạn scale theo partition, head-of-line blocking, hỗ trợ nhiều ngôn ngữ. Lúc viết hơn 1.000 consumer service dùng nó; đã mở mã nguồn là **uForwarder**.
+- Kafka ở Uber xử lý hàng nghìn tỉ message và nhiều PB mỗi ngày. Khoảng ba năm trước bài, Uber dựng **Consumer Proxy**: một cluster proxy lấy message từ Kafka bằng giao thức nhị phân, **đẩy từng message** tới consumer service qua gRPC, nhận mã trạng thái, gộp kết quả và commit offset khi an toàn. Lý do ban đầu: giới hạn scale theo partition, head-of-line blocking, hỗ trợ nhiều ngôn ngữ. Lúc viết hơn 1.000 consumer service dùng nó; đã open source là **uForwarder**.
 
 ## Thay đổi chính
 - **Bốn vấn đề khi đưa lên production:**
@@ -29,7 +29,7 @@ fulltext: true
 - **Chủ động gỡ head-of-line blocking:** dựa trên tracker commit không theo thứ tự (theo dõi trạng thái từng offset mỗi partition). Dấu hiệu bị chặn: tracker đầy trên **90%** và tỉ lệ message chưa commit dưới **2%** (ít message chặn phần lớn). Xử lý: đánh dấu offset CANCELED, huỷ request gRPC và các lần retry, gửi message vào DLQ, đánh dấu COMMITTED. Không mất dữ liệu.
 - **Tự cân lại consumer:** proxy gánh việc rebalance nên consumer service thành stateless. Kích thước mỗi workload (CPU theo request rate, bộ nhớ theo concurrency, network theo byte rate) được ước **thích ứng theo metric traffic**, scale lên nhanh, xuống chậm (đỡ lag khi thiếu tài nguyên, đỡ trùng message khi xáo vị trí); gán workload vào worker là **dính**, chỉ đổi khi vi phạm kích thước hoặc worker không qua liveness; nhiều workload nhỏ xếp chung một worker.
 - **Delay trên topic chính:** cách cũ dừng cả thread fetch tới khi message đủ trễ nên retry topic bị giới hạn một partition. `DelayProcessManager` chỉ **pause partition** chưa tới hạn, giữ message đã poll trong buffer, resume trước lượt poll kế; đảm bảo trễ **ít nhất**, không phải đúng bằng.
-- **Hướng tiếp:** khi lag lớn, tua offset về mới nhất và chạy một consumer phụ đuổi phần lag (cân độ tươi với độ đầy đủ); đẩy thẳng object Protobuf thay vì byte thô.
+- **Hướng tiếp:** khi lag lớn, tua offset về mới nhất và chạy một consumer phụ đuổi phần lag (cân freshness với độ đầy đủ); đẩy thẳng object Protobuf thay vì byte thô.
 
 ## Vì sao
 - Tách việc đọc Kafka (offset, rebalance, retry, DLQ) khỏi consumer service thì mỗi service chỉ còn là một endpoint gRPC stateless, và các tính năng chung (cô lập, delay, gỡ chặn) làm một lần ở proxy.

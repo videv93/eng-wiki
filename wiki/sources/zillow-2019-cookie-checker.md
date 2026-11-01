@@ -32,7 +32,7 @@ fulltext: true
 
 ## Bài học cho SWE
 - Chính sách (tôn trọng tuỳ chọn cookie) cần một công cụ quét tự động và cảnh báo, không chỉ là quy định.
-- Lambda không trạng thái vẫn làm được việc tuần tự nếu đưa trạng thái ra một store ngoài.
+- Lambda stateless vẫn làm được việc tuần tự nếu đưa trạng thái ra một store ngoài.
 
 ## Liên quan
 - [[zillow-2020-test-clickstream-analytics]] · [[zillow-2024-fair-housing-guardrail-llm]]

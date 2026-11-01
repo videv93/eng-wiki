@@ -18,7 +18,7 @@ fulltext: true
 
 ## Bối cảnh
 - Yahoo dùng **Apache Storm** cho streaming từ 2012 (thay S4 tự làm); cuối 2015 có khoảng **2.300 node Storm**. Thị trường đã có Flink, Spark Streaming, Samza, Apex, Dataflow, và các benchmark có sẵn không giống tải thật.
-- Team Storm của Yahoo tự viết benchmark (mã nguồn mở) để biết Storm mạnh, yếu ở đâu so với Flink 0.10.1 và Spark Streaming 1.5.1.
+- Team Storm của Yahoo tự viết benchmark (open source) để biết Storm mạnh, yếu ở đâu so với Flink 0.10.1 và Spark Streaming 1.5.1.
 
 ## Thiết kế benchmark
 - Ứng dụng quảng cáo đơn giản: đọc event JSON từ **Kafka** → giải mã → lọc theo `event_type` → chiếu `ad_id`, `event_time` → join `ad_id` với `campaign_id` trong **Redis** → đếm theo cửa sổ 10 giây mỗi campaign, ghi cửa sổ vào Redis kèm thời điểm cập nhật cuối; phải xử lý event đến trễ.
@@ -37,7 +37,7 @@ fulltext: true
 ## Bài học cho SWE
 - Micro-batch đổi latency lấy throughput; độ dài batch là nút chỉnh trực tiếp của đánh đổi đó, và tối ưu nó tốn công đo ([[batching-va-round-trip]]).
 - Backpressure không tạo thêm năng lực: khi hệ không theo kịp, nó chỉ đổi chỗ tồn đọng, có khi làm latency xấu hơn ([[load-shedding-va-backpressure]]).
-- Benchmark streaming phải gần tải thật (join với kho ngoài, cửa sổ, event trễ) và đo latency đầu-cuối ở phân vị cao, không chỉ throughput ([[pipeline-du-lieu-va-analytics]]).
+- Benchmark streaming phải gần tải thật (join với kho ngoài, cửa sổ, event trễ) và đo latency đầu-cuối ở percentile cao, không chỉ throughput ([[pipeline-du-lieu-va-analytics]]).
 
 ## Liên quan
 - [[yahoo-2015-bookkeeper]]

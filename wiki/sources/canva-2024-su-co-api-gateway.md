@@ -22,7 +22,7 @@ fulltext: true
 - **12/11/2024, khoảng 9:08–10:00 UTC:** canva.com không truy cập được.
 
 ## Diễn biến (chuỗi lỗi)
-1. **8:47:** deploy bản editor mới. Cùng lúc, một luật định tuyến cũ ở Cloudflare đẩy traffic IPv6 Singapore–Ashburn qua đường public bị mất gói (đỉnh khoảng 66%). Một file JS (chunk của object panel) mất **20 phút** mới tải xong.
+1. **8:47:** deploy bản editor mới. Cùng lúc, một luật định tuyến cũ ở Cloudflare đẩy traffic IPv6 Singapore–Ashburn qua đường public bị packet loss (đỉnh khoảng 66%). Một file JS (chunk của object panel) mất **20 phút** mới tải xong.
 2. Cloudflare **gộp request trùng** cho cùng một asset vào một cache stream, nên **hơn 270.000 request** của user Đông Nam Á cùng chờ một luồng. Canary không phát hiện gì, vì **request chưa xong thì không tính là lỗi**.
 3. **9:07:** asset tải xong, 270.000 request hoàn tất cùng lúc, object panel trên mọi máy cùng gọi API. Kết quả là **thundering herd khoảng 1,5 triệu req/s**, gấp 3 lần đỉnh thường.
 4. **Một bug có sẵn:** thư viện telemetry đăng ký lại metric mỗi lần ghi, dưới một lock trong thư viện bên thứ ba, nên event loop bị chặn và throughput mỗi task giảm mạnh. Bản sửa đã nằm trong quy trình release từ sáng nhưng bị đánh giá thấp nên chưa deploy gấp.
@@ -36,7 +36,7 @@ fulltext: true
 ## Thay đổi sau incident
 - Runbook chặn, định tuyến lại và mở dần traffic.
 - Tăng số task nền và bộ nhớ mỗi task; thêm luật **load shedding** ở API Gateway; load test định kỳ.
-- Sửa bug telemetry, thêm microbenchmark đa luồng.
+- Sửa bug telemetry, thêm microbenchmark multi-threaded.
 - **Canary theo dõi thêm sự kiện "tải trang xong"**, không chỉ tỷ lệ lỗi JS; thêm một bậc rollout; thêm timeout khi tải asset.
 - Theo Canva: họ viết incident report nội bộ cho mọi incident mức cao và trung bình từ 2017; đây là báo cáo công khai đầu tiên.
 

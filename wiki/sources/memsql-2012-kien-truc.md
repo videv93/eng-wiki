@@ -27,7 +27,7 @@ fulltext: true
 - **Giả định dữ liệu vừa RAM.** Không có buffer pool; không query đọc nào phải chờ đĩa.
 - **Lock-free mọi nơi:** linked list, queue, stack, skip list, hash table. Ghi nhanh bằng cách bỏ tranh chấp.
 - **Skip list thay B-tree** cho range query: dễ làm lock-free, scale tốt khi nhiều luồng. Đánh đổi: quét tuần tự dài chậm hơn chút; skip list lock-free chỉ một chiều, cần cả tăng lẫn giảm thì phải hai index.
-- **MVCC:** mỗi lần sửa tạo phiên bản mới (danh sách liên kết lock-free); chỉ khoá khi hai giao dịch cùng ghi một dòng (dễ lập trình hơn là bắt giao dịch thứ hai thất bại); hàng dòng đã sửa được đưa cho garbage collector để khỏi quét cả bảng.
+- **MVCC:** mỗi lần sửa tạo phiên bản mới (linked list lock-free); chỉ khoá khi hai giao dịch cùng ghi một dòng (dễ lập trình hơn là bắt giao dịch thứ hai thất bại); hàng dòng đã sửa được đưa cho garbage collector để khỏi quét cả bảng.
 - **Sinh code:** SQL → C++ → GCC → shared object, nạp vào DB. Parser hai pha: lớp nhẹ bỏ hằng số để ra "hình dạng" query, tra trong hash table lock-free; trúng thì chạy code đã biên dịch, trượt thì parse đầy đủ và biên dịch (0,5–10 giây mỗi query lúc đầu). Plan biên dịch giữ qua lần khởi động lại.
 - **Độ bền:** giao dịch commit vào buffer trong RAM rồi ghi đĩa bất đồng bộ; một thread flush log vài mili giây một lần với **group commit**. Buffer bằng 0 thì sync hoàn toàn. Log đạt 2 GB thì nén thành snapshot; khôi phục = đọc snapshot (nhiều luồng) + replay phần log còn lại. Chỉ ghi tuần tự.
 - **Replication:** theo dòng, master/nhiều slave, sync hoặc bất đồng bộ (vài ms trễ). Thêm slave online bằng cách gửi snapshot rồi replay log, khớp với cơ chế độ bền. Không làm master-master vì mất nhất quán.

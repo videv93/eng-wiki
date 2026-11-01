@@ -29,7 +29,7 @@ fulltext: true
   - *Chef làm inventory:* nhiều công cụ dùng Chef làm kho thông tin node; viết **Shearch** (chạy query trên mọi shard rồi gộp) và **Gnife** (thay `knife`), sửa nhiều công cụ nội bộ.
   - *Upload cookbook:* chạy nhiều bản DishPig (mỗi stack một), fan-out qua SNS → nhiều SQS; message tới lệch giờ làm các stack có phiên bản cookbook khác nhau.
 - **Chef Librarian:** mỗi lần merge, GitHub Actions đóng tarball cả repo, đặt phiên bản `YYYYMMDD.TIMESTAMP.0`, đẩy S3; Librarian upload phiên bản mới lên mọi stack nhưng chưa môi trường nào dùng. API cập nhật một môi trường lên một phiên bản, hoặc theo môi trường khác; trạng thái lưu DynamoDB; giao diện xem commit nào ở đâu; app Slack báo người viết khi thay đổi của họ được promote.
-- **Promote theo lịch có chặn:** một CronJob Kubernetes promote sandbox → dev → prod, nhưng trước đó kiểm một key trong S3; khi thấy lỗi ở sandbox/dev, người trực đặt key để chặn (hiện làm tay, mục tiêu là tự động theo metric). Role không có phiên bản nên rút gần hết logic khỏi role.
+- **Promote theo lịch có chặn:** một CronJob Kubernetes promote sandbox → dev → prod, nhưng trước đó kiểm một key trong S3; khi thấy lỗi ở sandbox/dev, on-call engineer đặt key để chặn (hiện làm tay, mục tiêu là tự động theo metric). Role không có phiên bản nên rút gần hết logic khỏi role.
 
 ## Vì sao
 - Một stack và một phiên bản cho mọi môi trường nghĩa là mọi thay đổi có vùng ảnh hưởng toàn hạ tầng; phiên bản hoá artifact là điều kiện để promote từng bước ([[deploy-va-release-an-toan]]).

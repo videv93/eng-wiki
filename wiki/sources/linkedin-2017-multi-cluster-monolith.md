@@ -7,7 +7,7 @@ difficulty: "Trung bình"
 assessed_by: wiki   # sheet "Roadmap đọc" không có stage/difficulty
 roadmap: "1. Bức tranh tổng thể"
 url: "https://engineering.linkedin.com/blog/2017/11/improving-resiliency-and-stability-of-a-large-scale-api"
-tags: "Monolith, Cô lập lỗi, Deploy"
+tags: "Monolith, Fault isolation, Deploy"
 concepts: ["monolith-va-microservices", "do-tin-cay-va-multi-region", "hot-partition-va-thundering-herd"]
 fulltext: true
 ---
@@ -37,7 +37,7 @@ fulltext: true
   - chuyển traffic nội bộ (Rest.li D2) trước, rồi tăng dần HTTP. Khi đủ tải để làm quá tải ít nhất 3 server thì **rút dần server để đo QPS thật mỗi host**; không lên 100% trước khi chỉnh lại tài nguyên theo số đo.
 
 ## Kết quả
-- **Cô lập lỗi:** có lúc một cluster sập vì incident backend mà linkedin.com vẫn chạy.
+- **Fault isolation:** có lúc một cluster sập vì incident backend mà linkedin.com vẫn chạy.
 - Capacity planning theo từng vertical (năng lực mỗi host giữa các vertical chênh nhau đáng kể).
 - Log tách theo vertical; hệ thống so sánh hiệu năng giữa hai bản deploy (EKG) chạy theo từng vertical, nên endpoint ít traffic không bị endpoint nhiều traffic che mất.
 - **Fan-out trung bình tới service phía dưới giảm còn 35%** so với một cluster chung. Chỉnh được quota truy vấn tới backend và cấu hình bảo mật theo vertical.

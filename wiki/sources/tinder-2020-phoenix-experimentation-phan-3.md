@@ -29,8 +29,8 @@ read_via: browser
 - **Throughput thí nghiệm:** experiment family cho user ở nhiều thí nghiệm song song; phía tính toán gom các metric giống nhau về ngữ nghĩa để batch processing metric (thay vì theo từng thí nghiệm hay từng metric).
 - **Pipeline batch Spark hằng ngày trên EMR on-demand**, chia ba khối để dễ checkpoint và bảo trì: gán thí nghiệm (giải các loại định danh), metric (từ S3 và Redshift), tổng hợp/thống kê. Hơn **80 job Spark** trong DAG; riêng khối gán thí nghiệm tăng từ 2 lên 25 job vì phải hỗ trợ pre-auth/post-auth và loại bot (bản đầu không có).
 - Lưu trữ chính trên S3, nhập metric từ Redshift sang S3; kết quả xuất sang RDS để phục vụ UI. Điều phối bằng Fireflow (Airflow + lớp service tích hợp EMR, S3, MySQL, Redshift). Theo dõi phân bổ realtime bằng Grafana.
-- **Kết quả:** chuỗi thời gian (xu hướng dài như holdout), thống kê phân bổ (bắt lỗi cấu hình sớm), thống kê tổng hợp (lift, mean, ý nghĩa thống kê so với biến thể tham chiếu chọn được, lọc và chia theo nhóm để thấy hiệu ứng không đồng nhất).
-- **Bất biến nhúng vào hệ thống so với quy trình:** chỉ tô màu ý nghĩa thống kê sau **2 tuần** kể từ khi bắt đầu (chống "nhìn trộm" và hiệu ứng mới lạ); số metric thành công thì để ở quy trình vì có thí nghiệm chỉ để học.
+- **Kết quả:** time series (xu hướng dài như holdout), thống kê phân bổ (bắt lỗi cấu hình sớm), thống kê tổng hợp (lift, mean, statistical significance so với biến thể tham chiếu chọn được, lọc và chia theo nhóm để thấy hiệu ứng không đồng nhất).
+- **Bất biến nhúng vào hệ thống so với quy trình:** chỉ tô màu statistical significance sau **2 tuần** kể từ khi bắt đầu (chống "nhìn trộm" và hiệu ứng mới lạ); số metric thành công thì để ở quy trình vì có thí nghiệm chỉ để học.
 
 ## Vì sao
 - Theo Tinder: làm cho dễ dùng đúng và khó dùng sai; bất biến nào rẻ thì nhúng vào hệ thống, bất biến đắt (hiệu chỉnh peeking đầy đủ) thì tạm để quy trình lo.

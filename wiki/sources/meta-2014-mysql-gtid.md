@@ -17,7 +17,7 @@ fulltext: true
 
 ## Bối cảnh
 - Replication MySQL truyền thống dựa trên **toạ độ tương đối** (tên file binlog + vị trí). **GTID** (MySQL 5.6) gán cho mỗi transaction một ID duy nhất, nên replica tự biết mình đã chạy tới đâu (**auto-positioning**).
-- Lợi ích: failover đơn giản và ít lỗi người hơn (không phải chỉ định vị trí; server tự bỏ qua transaction đã chạy); topology replication phân cấp; backup/khôi phục binlog dễ hơn; là điều kiện cho replication đa luồng an toàn khi crash.
+- Lợi ích: failover đơn giản và ít lỗi người hơn (không phải chỉ định vị trí; server tự bỏ qua transaction đã chạy); topology replication phân cấp; backup/khôi phục binlog dễ hơn; là điều kiện cho replication multi-threaded an toàn khi crash.
 - Facebook bật GTID trên **mọi instance MySQL production** trong vài tháng (2014).
 
 ## Thay đổi chính
@@ -31,7 +31,7 @@ fulltext: true
 - **Sửa bug và vấn đề hiệu năng của MySQL:**
   - quét toàn bộ binlog khi replica kết nối hoặc khi khôi phục sau crash: sửa bằng cách lưu `previous_gtid_event` trong file index;
   - replica có GTID không an toàn khi crash với cấu hình bền vững thấp: thêm bảng transaction lưu GTID;
-  - cho phép replication đa luồng cùng `relay_log_recovery=1`.
+  - cho phép replication multi-threaded cùng `relay_log_recovery=1`.
 
   Họ báo lên upstream 12 bug (danh sách trong bài).
 - **Chuẩn bị:** cập nhật mọi automation (đặc biệt logic promote) để dùng GTID + auto-positioning; thêm bộ đếm cho các câu lệnh không tương thích GTID, tìm ra ~20 trường hợp trong hàng nghìn workload và sửa trước; viết script trợ giúp bỏ qua một câu lệnh (cách cũ không dùng được với GTID).

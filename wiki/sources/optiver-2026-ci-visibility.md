@@ -25,7 +25,7 @@ fulltext: true
 ## Thay đổi chính
 - **Dựng lại trạng thái từ event:** nhận webhook mỗi lần job được xếp hàng, bắt đầu, kết thúc; lưu lại và cập nhật trạng thái từng job để thấy ở mỗi thời điểm cái gì đang chờ, đang chạy, đã xong. Latency từ GitHub tới pipeline đo được và đủ nhỏ để coi là live.
 - **Biết cái gì chặn queue:** webhook có runner chạy job, nên ánh xạ job lên phần cứng; vì pool runner gần như tĩnh, một job chạy lâu trên một lớp phần cứng hiện ra ngay.
-- **Hành vi theo thời gian:** từ timestamp tính queue time và run time; job xong được biến thành time series (trung bình, phân vị, cực trị) cho dashboard và alert. Queue tăng trong ngày, đỉnh quanh giờ trưa; ban đêm chủ yếu là job theo lịch. Một lần alert vì **p90 queue time** vượt ngưỡng là điểm bắt đầu điều tra xem bất thường hay thiếu capacity thật.
+- **Hành vi theo thời gian:** từ timestamp tính queue time và run time; job xong được biến thành time series (trung bình, percentile, cực trị) cho dashboard và alert. Queue tăng trong ngày, đỉnh quanh giờ trưa; ban đêm chủ yếu là job theo lịch. Một lần alert vì **p90 queue time** vượt ngưỡng là điểm bắt đầu điều tra xem bất thường hay thiếu capacity thật.
 - **Utilisation:** lấy mẫu trạng thái bận/rảnh từng runner thành metric cho cả pool, từng lớp phần cứng, từng loại agent; từ đó biết đang thiếu, thừa hay chỉ là đợt dồn dự kiến.
 - **CI thành nền tảng thí nghiệm:** mỗi build C++ ghi metadata môi trường (phiên bản Linux, compiler, công cụ build) thành artifact; nạp vào để phân tích hiệu năng build theo môi trường. Khi rải bản compiler mới hay nâng OS, đo dần xem build nhanh/chậm đi, regression rơi vào workload nào: gần như A/B test cho toolchain.
 

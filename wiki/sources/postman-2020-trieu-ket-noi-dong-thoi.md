@@ -33,13 +33,13 @@ fulltext: true
 - Còn lại: Redis broker vẫn là shared point of failure; gateway chịu được khoảng 10 lần mức đồng thời hiện tại; tiếp tục tách Sync.
 
 ## Vì sao
-- Giữ kết nối bền chung process với logic hay deploy thì mỗi lần deploy là một đợt thundering herd tự gây ra; tách lớp giữ kết nối (ít đổi) khỏi lớp logic (đổi thường xuyên) bỏ được nguyên nhân ([[hot-partition-va-thundering-herd]], [[realtime-va-fan-out]]).
+- Giữ persistent connection chung process với logic hay deploy thì mỗi lần deploy là một đợt thundering herd tự gây ra; tách lớp giữ kết nối (ít đổi) khỏi lớp logic (đổi thường xuyên) bỏ được nguyên nhân ([[hot-partition-va-thundering-herd]], [[realtime-va-fan-out]]).
 - Tách theo nhịp thay đổi là bước đầu để chia nhỏ tiếp một service đã phình ([[monolith-va-microservices]]).
 
 ## Bài học cho SWE
 - Tầng giữ kết nối realtime nên mỏng, ổn định, ít deploy; logic để ở tầng sau có thể deploy tự do.
 - Một service bootstrap mà mọi client gọi lúc khởi động là công cụ rollout dần không cần phát hành client mới.
-- Kết nối bền nhiều mà bandwidth thấp: scale bằng nhiều máy nhỏ và metric autoscale riêng.
+- Persistent connection nhiều mà bandwidth thấp: scale bằng nhiều máy nhỏ và metric autoscale riêng.
 
 ## Liên quan
 - [[migration-khong-downtime]]

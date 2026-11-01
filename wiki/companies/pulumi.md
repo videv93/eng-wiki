@@ -14,7 +14,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 
 | Năm | Giai đoạn | Thay đổi | Nguồn |
 |---|---|---|---|
-| 2026 | 3. Quy mô lớn | (Blog nhà cung cấp) PR preview trên Kubernetes: stack + namespace mỗi PR, tuần tự hoá theo stack, job đối chiếu dọn mồ côi/drift; khoảng 4 phút tới khi dùng được. | [[pulumi-2026-pr-preview-kubernetes]] |
+| 2026 | 3. Quy mô lớn | (Blog nhà cung cấp) PR preview trên Kubernetes: stack + namespace mỗi PR, serialize theo stack, job đối chiếu dọn mồ côi/drift; khoảng 4 phút tới khi dùng được. | [[pulumi-2026-pr-preview-kubernetes]] |
 
 ## Concept liên quan
 - [[kiem-thu-do-tin-cay]]

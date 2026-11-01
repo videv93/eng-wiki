@@ -34,7 +34,7 @@ fulltext: true
 
 ## Bài học cho SWE
 - Đưa telemetry ra khỏi hot path bằng queue cục bộ **có giới hạn** và chính sách bỏ rõ ràng; dữ liệu giám sát được phép mất, giao dịch thì không ([[load-shedding-va-backpressure]], [[observability-va-monitoring]]).
-- Gửi định danh rồi enrich phía sau giữ request nhẹ, đổi lại độ tươi ([[event-driven-va-message-queue]]).
+- Gửi định danh rồi enrich phía sau giữ request nhẹ, đổi lại freshness ([[event-driven-va-message-queue]]).
 - Alert trên **chỉ số kinh doanh theo từng phân đoạn** bắt được lỗi mà tổng toàn cục che mất.
 
 ## Liên quan

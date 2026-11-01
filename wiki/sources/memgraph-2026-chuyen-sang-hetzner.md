@@ -25,7 +25,7 @@ fulltext: true
 - **Chuyển sang thuê Hetzner:** chi phí hạ tầng giảm khoảng **50%** so với colocation cho quy mô tương đương (trước đợt tăng giá gần đây của Hetzner, sau đó vẫn gần mức đó).
 - **Chia workload theo mục đích:**
   - *CI và build trên vCPU dùng chung (Hetzner Cloud):* tối ưu tốc độ, song song, chi phí. Build + test bản release từ 13,3 phút (±5,5) xuống 8,6 phút (±1,9), nhanh hơn khoảng 35% và **ít biến động hơn**.
-  - *Benchmark trên bare metal (Hetzner Robot, máy đấu giá):* tối ưu tính tất định. Độ lệch chuẩn chuẩn hoá của throughput/latency: colocation cũ 0,09/0,10; vCPU dùng chung 0,19/0,49; vCPU dedicated 0,02/0,05; bare metal 0,01/0,04. Trên bare metal họ còn ghim tần số CPU và giữ luồng benchmark trong một NUMA node.
+  - *Benchmark trên bare metal (Hetzner Robot, máy đấu giá):* tối ưu determinism. Độ lệch chuẩn chuẩn hoá của throughput/latency: colocation cũ 0,09/0,10; vCPU dùng chung 0,19/0,49; vCPU dedicated 0,02/0,05; bare metal 0,01/0,04. Trên bare metal họ còn ghim tần số CPU và giữ luồng benchmark trong một NUMA node.
 - **Độ tin cậy:** network ổn định hơn, phần cứng mới hơn, bảo trì tự động, hỗ trợ nhanh hơn. Incident vẫn có nhưng thường gói trong một rack hoặc một datacenter, phần lớn CI vẫn chạy.
 - Theo bài, thay đổi lớn nhất là những việc không còn phải làm: lập kế hoạch vòng đời phần cứng, thay ổ khẩn, phối hợp tại chỗ.
 

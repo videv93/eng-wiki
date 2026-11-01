@@ -26,7 +26,7 @@ fulltext: true
 - **Role theo team ở hub:** mỗi team có một role ở hub, chủ yếu chứa quyền assume sang các role ở spoke. Ví dụ: team FP&A chỉ xem billing và reserved capacity, không vào spoke nào; team Foundation & Reliability (trực on-call) có `ReadOnly` và `Administrator` ở mọi tài khoản. Nhóm trong Okta gắn với role ở hub.
 - **Hai module Terraform** (role ở hub, role ở spoke) chỉ khác nhau ở trust relationship: hub tin IdP, spoke chỉ tin tài khoản hub.
 - **Không nhân viên nào còn AWS key:** mọi truy cập qua IdP với credential tạm từ SAML assertion.
-- **Giữ trải nghiệm cũ:** team tooling viết `aws-okta` (mã nguồn mở) thay gần như y hệt `aws-vault`: mật khẩu Okta trong keychain, push 2FA, SAML → credential tạm; thêm lệnh `login` mở console bằng Custom Federated Login vì bookmark chuyển role của AWS chỉ hỗ trợ 5 đích. Config theo team nằm trong repo dotfiles, sinh bằng `robo aws.config` dựa vào biến `SEGMENT_TEAM` mà mọi engineer đã có.
+- **Giữ trải nghiệm cũ:** team tooling viết `aws-okta` (open source) thay gần như y hệt `aws-vault`: mật khẩu Okta trong keychain, push 2FA, SAML → credential tạm; thêm lệnh `login` mở console bằng Custom Federated Login vì bookmark chuyển role của AWS chỉ hỗ trợ 5 đích. Config theo team nằm trong repo dotfiles, sinh bằng `robo aws.config` dựa vào biến `SEGMENT_TEAM` mà mọi engineer đã có.
 
 ## Vì sao
 - Theo Segment, chất lượng của `aws-okta` là lý do chính việc thu hồi toàn bộ key của engineer diễn ra êm: cách làm việc hằng ngày gần như không đổi.

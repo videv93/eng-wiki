@@ -26,7 +26,7 @@ fulltext: true
 - **Đọc plan:** `EXPLAIN` (không dùng được `EXPLAIN ANALYZE` vì nó chạy thật query hàng giờ) cho thấy **merge join** trên hai index, dừng ở dòng đầu tiên.
 - **Vẽ dữ liệu ra mới thấy:** `serviceId` có tiền tố theo loại (`crn-` cron, `dpg-` database, `srv-` server). Index sắp theo `serviceId`, nên merge join phải đi qua **79 triệu event (87%)** đứng trước `dpg-` theo thứ tự chữ cái (phần lớn là event cron rất dày) trước khi gặp dòng có thể join.
 - **Vá bằng điều kiện WHERE** để nhảy thẳng tới đoạn `dpg-`: còn dưới 2 ms. Nhưng bỏ `LIMIT` thì planner đổi sang **hash join + sequential scan** toàn bảng `events`, mất 2,5 phút. Thêm cận trên cho khoảng `dpg-` thì còn khoảng 70 ms.
-- **Tìm nguyên nhân gốc:** xem `pg_stats` của cột `data` thì thấy thống kê tính trên **cả object JSON**, không phải trên `serviceId`; planner không dùng được nên đoán theo giả định mặc định.
+- **Tìm root cause:** xem `pg_stats` của cột `data` thì thấy thống kê tính trên **cả object JSON**, không phải trên `serviceId`; planner không dùng được nên đoán theo giả định mặc định.
 - **Sửa gốc:** `CREATE STATISTICS` trên biểu thức `data ->> 'serviceId'` (Postgres cho tạo thống kê mở rộng trên biểu thức, trên cột tương quan, phụ thuộc hàm). Sau đó `pg_stats_ext` có `null_frac`, `n_distinct` và giá trị phổ biến theo đúng `serviceId`.
 - Kết quả: query gốc (không cần WHERE vá) chạy **dưới 1 ms** bằng **nested loop join** (với mỗi database, tra index tìm event); bỏ `LIMIT` thì lấy khoảng 10 nghìn dòng trong khoảng 650 ms.
 

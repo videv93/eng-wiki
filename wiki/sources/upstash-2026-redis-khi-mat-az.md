@@ -24,7 +24,7 @@ fulltext: true
 
 ## Thay đổi chính (thiết kế failover)
 - **Phát hiện:** replica gossip với nhau; cluster không phát hiện "mất AZ" mà phát hiện **một thành viên im lặng**. Một kiểm tra nền định kỳ riêng để bắt split-brain.
-- **Bầu primary không mất ghi:** mỗi lệnh ghi mang số thứ tự tăng dần; **replica đã thấy nhiều ghi nhất thắng**. Hoà thì ưu tiên primary cũ, rồi chọn tất định để mọi node tự ra cùng kết quả; chỉ một cuộc bầu chạy một lúc.
+- **Bầu primary không mất ghi:** mỗi lệnh ghi mang số thứ tự tăng dần; **replica đã thấy nhiều ghi nhất thắng**. Hoà thì ưu tiên primary cũ, rồi chọn deterministic để mọi node tự ra cùng kết quả; chỉ một cuộc bầu chạy một lúc.
 - **Kiểm an toàn:** không replica nào đủ gần primary cũ thì retry vài lần rồi **tạm dừng ghi**, thay vì promote một replica thiếu dữ liệu. Chọn tính đúng hơn sẵn sàng, có chủ đích.
 - **Sau network partition mà hai bên cùng ghi:** bên thắng kéo bản ghi của bên kia về và trộn: key chỉ một bên đụng thì giữ; key scalar cả hai cùng ghi thì **bản có timestamp mới hơn thắng**; kiểu tập hợp (hash, set) so theo từng field. Hai client ghi cùng một key scalar gần như cùng lúc ở hai phía thì một bản mất.
 - **Giữ replica theo kịp:** khi backup trễ, primary áp **backpressure lên ghi**: làm chậm ghi mới một lượng nhỏ, tăng dần theo latency, có trần. Replica nối lại thì stream phần thiếu từ queue trong RAM nếu còn, không thì copy toàn bộ.

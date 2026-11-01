@@ -35,7 +35,7 @@ Với một DB quan hệ, `BEGIN … COMMIT` lo hết. Khi dữ liệu bị chia
   - fault injection bắt buộc cho mọi luồng.
 
   Không dùng XA/2PC vì lo ngại hiệu năng, khả dụng và không áp dụng được cho bên ngoài. [[mercari-2019-giao-dich-thanh-toan]]
-- **2019 · Walmart:** DR cho microservice gặp đúng định lý BAC: không thể vừa availability vừa consistency khi backup cả hệ; chọn về **trạng thái nhất quán gần nhất** bằng Entity Mutation Log + phát lại + consumer idempotent, chấp nhận mất một ít dữ liệu. [[walmart-2019-bcdr-microservices]]
+- **2019 · Walmart:** DR cho microservice gặp đúng định lý BAC: không thể vừa availability vừa consistency khi backup cả hệ; chọn về **trạng thái nhất quán gần nhất** bằng Entity Mutation Log + replay + consumer idempotent, chấp nhận mất một ít dữ liệu. [[walmart-2019-bcdr-microservices]]
 - **2019 · Airbnb:** Orpheus, thư viện idempotency cho thanh toán SOA (không phải service, để giữ latency thấp): request chia Pre-RPC/RPC/Post-RPC, không network call trong transaction và không đụng DB trong pha RPC; lỗi chia retryable/non-retryable; lease có hạn trên idempotency key; client giữ key và retry có jitter. Theo Airbnb, nhất quán thanh toán đạt five nines khi khối lượng tăng gấp đôi. [[airbnb-2019-tranh-thanh-toan-kep]]
 - **2019 · Netflix:** Giữ Elasticsearch và kho dẫn xuất sync với MySQL bằng CDC (DBLog/Delta) thay cho dual write hay transaction phân tán. [[netflix-2019-dblog-cdc]]
 - **2020→2021 · Notion:** shard theo workspace và đưa **mọi bảng nối tới `block`** vào cùng shard, chính để xoá block và cập nhật comment vẫn nằm trong một transaction. [[notion-2021-shard-postgres]]

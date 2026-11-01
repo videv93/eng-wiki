@@ -24,7 +24,7 @@ fulltext: true
 Dự án "benjamin", 3 tháng, **giảm hơn 1 triệu USD/năm**.
 - **Đọc hoá đơn từng dòng:** bật AWS Detailed Billing, đổ vào Redshift để phân tích. Họ tìm ra ~15 điểm, chiếm khoảng 40% hoá đơn tháng. Nhiều điểm rất bình thường: hàng trăm ổ EBS lớn bị bỏ quên, cache và RDS cấp dư từ các lần tải tăng rồi không thu lại. Không có công cụ thần kỳ.
 - **DynamoDB hot shard (~300.000 USD/năm):**
-  - Bị throttle dù đã cấp dư capacity. Thực tế tiền capacity quyết định **số partition**, không phải tổng throughput; một key nóng buộc phải gấp đôi capacity mà vẫn bị giới hạn ở sức của một partition.
+  - Bị throttle dù đã cấp dư capacity. Thực tế tiền capacity quyết định **số partition**, không phải tổng throughput; một hot key buộc phải gấp đôi capacity mà vẫn bị giới hạn ở sức của một partition.
   - Heatmap của AWS (647 partition) cho thấy một partition "đỏ". Vì không có công cụ tìm hot key, họ hạ capacity để cố tình gây throttle rồi **log key bị throttle**.
   - Thủ phạm: khách hàng test tự động hằng ngày gửi hàng trăm nghìn event cho cùng một userId kiểu `"user_id"` (biến chưa được thay giá trị).
   - Giải pháp: chặn các key xấu, hạ capacity **4 lần**. Hướng lâu dài: chuyển NSQ → Kafka để **partition từ phía trên** DynamoDB.
@@ -39,7 +39,7 @@ Dự án "benjamin", 3 tháng, **giảm hơn 1 triệu USD/năm**.
 Theo Segment: biên lợi nhuận. Họ kết luận rằng với microservices, **auto-scaling phổ biến là yêu cầu thực tế**, vì kỹ sư thường cấp dư cho vài tháng và quản lý dung lượng cho hàng chục service bằng tay là ác mộng.
 
 ## Bài học cho SWE
-- Hot partition có thể do **khách hàng dùng sai** chứ không do thiết kế khoá, nên cần cách *quan sát* key nóng.
+- Hot partition có thể do **khách hàng dùng sai** chứ không do thiết kế khoá, nên cần cách *quan sát* hot key.
 - Hiểu mô hình tính giá của managed service (capacity ↔ số partition) để biết mình thực sự trả tiền cho cái gì.
 - Tối ưu chi phí một lần sẽ trôi lại sau vài tháng, trừ khi đưa nó vào "đường ray" mặc định (Terraform module). Xem [[nen-tang-noi-bo-cho-service]].
 - Bối cảnh: cùng thời điểm Segment đang gặp chi phí vận hành của 140+ service ([[segment-2018-goodbye-microservices]]).

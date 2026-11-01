@@ -23,7 +23,7 @@ fulltext: true
 
 ## Thay đổi chính
 - **Mux:** công cụ nội bộ chạy nhiều agent song song, ý tưởng tối giản: **mỗi agent một git worktree, một branch, một terminal**, không xung đột, không stash. Bắt đầu là dự án phụ của một engineer, chia sẻ trong một kênh Slack, không có chiến dịch triển khai; người dùng đóng góp plugin tích hợp hạ tầng nội bộ (đẩy việc sang fleet agent trên cloud, deploy qua Codeflow, quy trình review riêng của team).
-- **Tự xây thay vì dùng mã nguồn mở:** theo Coinbase, UI đa agent ở đâu cũng có; giá trị nằm ở tri thức nội bộ được mã hoá trong plugin và skill, và nối công cụ ngoài với LLM Gateway, fleet agent, kiểm soát độ nhạy cảm của repo sẽ tốn nhiều công bảo mật.
+- **Tự xây thay vì dùng open source:** theo Coinbase, UI đa agent ở đâu cũng có; giá trị nằm ở tri thức nội bộ được mã hoá trong plugin và skill, và nối công cụ ngoài với LLM Gateway, fleet agent, kiểm soát độ nhạy cảm của repo sẽ tốn nhiều công bảo mật.
 - Điều kiện có trước: truy cập model qua **LLM Gateway** nội bộ, hệ sinh thái MCP server đang lớn dần.
 
 ## Vì sao

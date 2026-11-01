@@ -6,13 +6,13 @@ sources: [etcd-2017-trien-khai-tren-aws, alibaba-2019-thap-ky-database-phan-2, a
 # Tách compute khỏi storage
 
 ## Bài toán
-Hệ có trạng thái kiểu cổ điển (database, broker Kafka, fileserver Git) đặt **dữ liệu bền trên đĩa của chính máy xử lý**. Máy đó vừa là compute vừa là storage, nên:
+Hệ stateful kiểu cổ điển (database, broker Kafka, fileserver Git) đặt **dữ liệu bền trên đĩa của chính máy xử lý**. Máy đó vừa là compute vừa là storage, nên:
 - **Dời compute là dời dữ liệu:** thêm node, thay node chết, scale theo giờ cao điểm đều phải chép dữ liệu, mất hàng giờ và tốn network.
 - **Độ bền và năng lực phục vụ dính nhau:** muốn thêm năng lực đọc thì thêm một bản sao bền, mà bản sao nào cũng tham gia mọi lần ghi.
 - **Cấp phát theo đỉnh:** đĩa và máy phải đủ cho lúc bận nhất, kể cả khi đêm và cuối tuần gần như rảnh.
 - **Chi phí network giữa AZ:** replicate giữa các availability zone tốn tiền theo từng byte.
 
-Tách ra nghĩa là durable layer (block storage qua network, storage dùng chung, object storage như S3, hay một log bền) giữ dữ liệu và độ bền, còn lớp compute **gần như không trạng thái**, có thể thêm, bớt, thay mà không chép dữ liệu. Đổi lại là latency (mỗi lần ghi phải qua network), phụ thuộc vào storage layer, và thường phải viết lại storage engine.
+Tách ra nghĩa là durable layer (block storage qua network, storage dùng chung, object storage như S3, hay một durable log) giữ dữ liệu và độ bền, còn lớp compute **gần như stateless**, có thể thêm, bớt, thay mà không chép dữ liệu. Đổi lại là latency (mỗi lần ghi phải qua network), phụ thuộc vào storage layer, và thường phải viết lại storage engine.
 
 Trang này nói về **ranh giới giữa nơi xử lý và nơi giữ dữ liệu**. Cơ chế promote/failover trong một cluster ở [[failover-va-replica]]; kiến trúc nhiều vùng ở [[do-tin-cay-va-multi-region]]; chọn loại DB ở [[chon-database-theo-workload]].
 
@@ -28,7 +28,7 @@ Trang này nói về **ranh giới giữa nơi xử lý và nơi giữ dữ li�
 - **2022 · Discord:** Persistent Disk của GCP (network disk, 1–2 ms) làm queue đọc của ScyllaDB dồn khi tải cao; Local SSD nhanh nhưng mất dữ liệu khi host hỏng, không snapshot. Ghép bằng `md`: RAID0 các Local SSD, RAID1 với Persistent Disk đánh dấu `write-mostly`, nên đọc từ local, ghi vào cả hai. Cache kernel (`dm-cache`, `bcache`) bị loại vì bad sector trên đĩa cache làm hỏng thao tác đọc. [[discord-2022-super-disk]]
 - **2024 · Fly.io (Tigris):** object storage tương thích S3 dựng trên hạ tầng Fly.io: FoundationDB mỗi region giữ metadata, NVMe volume làm cache byte, queue kiểu QuiCK phân phối object tới region có nhu cầu và tới S3; object dưới khoảng 128 KB toàn cầu ngay. Fly.io không tự làm mà hợp tác vì, theo họ, không làm tốt hơn S3 được. [[flyio-2024-tigris-object-storage]]
 - **2024 · ClickHouse:** DWH nội bộ chạy 24/7 vì job nạp mỗi giờ; định dùng compute-compute separation (nhiều service compute chung một kho): service chỉ đọc cho BI, service đọc-ghi 24/7 cho ETL quan trọng, service khác cho ETL mỗi ngày, tắt được khi rảnh. [[clickhouse-2024-data-warehouse-mot-nam-sau]]
-- **2024 · WarpStream (nhà cung cấp):** hệ quả bảo mật của tách compute/storage và dữ liệu/metadata: BYOC mà nhà cung cấp không cần quyền vào hạ tầng khách, vì agent không trạng thái chỉ cần một bucket và kết nối outbound. [[warpstream-2024-byoc-secure-by-default]]
+- **2024 · WarpStream (nhà cung cấp):** hệ quả bảo mật của tách compute/storage và dữ liệu/metadata: BYOC mà nhà cung cấp không cần quyền vào hạ tầng khách, vì agent stateless chỉ cần một bucket và kết nối outbound. [[warpstream-2024-byoc-secure-by-default]]
 - **2025 · Grafana Labs (qua WarpStream):** ingester của Mimir vừa nhận ghi vừa phục vụ đọc, giữ WAL cục bộ trên volume; query nặng làm nhiễu ghi. Thiết kế lại đặt **Kafka giữa write path và read path** để chúng hỏng độc lập; riêng Grafana Cloud chọn WarpStream (Kafka trên object storage) vì phí network giữa AZ làm chạy đa AZ diện rộng quá đắt. Load test 1,5 GiB/s ghi, 7,5 GiB/s đọc (fan-out 4). [[warpstream-2025-grafana-labs-kien-truc]]
 - **2025 · Robinhood (qua WarpStream):** log tải theo giờ giao dịch chứng khoán; Kafka trên EBS không co giãn. Chuyển sang Kafka trên S3, Agent stateless với HPA theo từng AZ, batch lớn (latency 0,2 → 0,45 giây): **rẻ hơn 45%** (hết phí giữa AZ, compute −36%, storage −13%), hết under-replicated partition. [[warpstream-2025-robinhood-logging]]
 - **2025 · HRT:** Lustre/NFS/appliance không theo kịp hàng trăm PB; tự xây filesystem Blobby (theo Tectonic): client C++ nói thẳng với chunk server, erasure coding 6+3, copyset, metadata trên FoundationDB sau proxy, dịch vụ nền shepherd/repair/prober; cluster NVMe và HDD. [[hrt-2025-distributed-filesystem-research]]
@@ -41,7 +41,7 @@ Trang này nói về **ranh giới giữa nơi xử lý và nơi giữ dữ li�
 - **2026 · DuckDB Labs:** object storage đắt cho thao tác nhỏ, nên DuckLake giữ ghi nhỏ trong database catalog (Postgres, SQLite) và chỉ đổ ra Parquet trên S3 khi đủ lớn: mỗi cỡ ghi vào đúng storage layer. [[duckdb-2026-ducklake-data-inlining]]
 - **2026 · Snowflake:** micro-partition bất biến trên storage từ xa làm mọi sửa nhỏ thành viết lại cả file; lớp delta đưa chi phí ghi về tỉ lệ với thay đổi. Giảm CPU xong thì chờ I/O lộ ra, phải chồng tải nền với xử lý (chờ I/O từ 1 phút 17 giây còn 14 giây trong một MERGE). [[snowflake-2026-adaptive-warehouses]]
 - **2026 · DuckDB Labs:** (nhà cung cấp) hai cách giữ metadata của lake trên object storage: Iceberg để mọi thứ thành file bất biến, chỉ một con trỏ ở catalog thay đổi (nhiều engine độc lập cùng ghi, đổi lại cây metadata phình theo commit); DuckLake 1.0 để metadata trong database SQL (commit là giao dịch, ghi nhỏ inline được, đổi lại phụ thuộc và round-trip tới một DB trung tâm). [[duckdb-2026-ben-trong-bang-iceberg]] [[duckdb-2026-ducklake-1-0]]
-- **2026 · Memgraph:** ClickHouse chỉ là bản dựng lại được từ S3: dữ liệu thô và Parquet đã gom nằm ở S3, nên dựng lại kho ở môi trường khác, đổi bảng, thêm bảng dẫn xuất không cần phát lại lưu lượng nạp. [[memgraph-2026-telemetry-stack]]
+- **2026 · Memgraph:** ClickHouse chỉ là bản dựng lại được từ S3: dữ liệu thô và Parquet đã gom nằm ở S3, nên dựng lại kho ở môi trường khác, đổi bảng, thêm bảng dẫn xuất không cần replay lưu lượng nạp. [[memgraph-2026-telemetry-stack]]
 - **2026 · Upstash:** segment Tantivy không nằm trên đĩa cục bộ mà là key trên kho KV được nhân bản, nên index ở một region query được từ region khác. [[upstash-2026-redis-search]]
 - **2026 · Uber:** với lakehouse trên object storage có phân lớp tự động, chi phí phụ thuộc cách dữ liệu bị đụng tới: một mẫu query hẹp chạy lặp trên toàn lịch sử quyết định storage layer của cả bảng. [[uber-2026-export-workload-tiet-kiem]]
 - **2026 · Jane Street:** Isilon/VAST chạm trần scale; tự viết object store Depot cho nghiên cứu và FUSE server chỉ đọc bằng OCaml để công cụ POSIX cũ dùng được; ánh xạ tên dài và bundle nhiều đường dẫn sang POSIX, bỏ copy buffer: 30 MiB/s → 1,3 GiB/s. [[janestreet-2026-fuse-storage-backend]]
@@ -61,7 +61,7 @@ Trang này nói về **ranh giới giữa nơi xử lý và nơi giữ dữ li�
 | Có đáng tách không | Tách hẳn (viết lại engine) | PolarDB, Neon, WarpStream | Lợi ích lớn và lâu dài; công sức lớn, lệch khỏi bản cộng đồng |
 | | Không tách, chỉ làm lại đường failover trên đĩa chung | RocketMQ 2026 | Giữ lõi đã chín, nâng phiên bản rẻ; vẫn một replica, vẫn gắn đĩa |
 | Read path và write path | Chung một thành phần | Mimir trước 2025, Spokes | Ít thành phần; đọc nặng làm hỏng ghi |
-| | Tách bằng log bền ở giữa | Mimir 2025 | Hỏng độc lập, scale độc lập; thêm một hệ phải vận hành |
+| | Tách bằng durable log ở giữa | Mimir 2025 | Hỏng độc lập, scale độc lập; thêm một hệ phải vận hành |
 
 ## Quy tắc rút ra
 1. Dấu hiệu nên tách: **thêm bản sao để phục vụ đọc làm ghi chậm đi**, hoặc thay một node chết mất hàng giờ vì phải chép dữ liệu. Khi đó độ bền và năng lực phục vụ đang bị ghép vào một cơ chế. [[github-2026-git-cho-agent]] [[alibaba-2019-thap-ky-database-phan-2]]

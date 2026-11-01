@@ -7,7 +7,7 @@ sources: 3
 # Yahoo
 
 ## Mạch tiến hoá
-Yahoo tạo BookKeeper năm 2009 làm WAL cho HDFS: một kho log tuần tự nhân bản theo quorum trên phần cứng phổ thông, metadata trong ZooKeeper. Đến 2015 nó là lớp lưu bền cho Cloud Messaging Service đa tenant (hơn 60 ứng dụng, khoảng 10 tỷ message/ngày, hơn 10 data center) [[yahoo-2015-bookkeeper]]. Cũng năm 2015, team Storm của Yahoo (khoảng 2.300 node) tự viết benchmark gần tải thật để so Storm với Flink và Spark Streaming [[yahoo-2015-streaming-benchmark]]. Năm 2017 Yahoo mở mã Screwdriver, hệ CD dùng chung toàn công ty đã lớn lên từ một lớp trên Jenkins [[yahoo-2017-screwdriver]].
+Yahoo tạo BookKeeper năm 2009 làm WAL cho HDFS: một kho log tuần tự nhân bản theo quorum trên phần cứng phổ thông, metadata trong ZooKeeper. Đến 2015 nó là lớp lưu bền cho Cloud Messaging Service đa tenant (hơn 60 ứng dụng, khoảng 10 tỷ message/ngày, hơn 10 data center) [[yahoo-2015-bookkeeper]]. Cũng năm 2015, team Storm của Yahoo (khoảng 2.300 node) tự viết benchmark gần tải thật để so Storm với Flink và Spark Streaming [[yahoo-2015-streaming-benchmark]]. Năm 2017 Yahoo open source Screwdriver, hệ CD dùng chung toàn công ty đã lớn lên từ một lớp trên Jenkins [[yahoo-2017-screwdriver]].
 
 ## Timeline
 Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).

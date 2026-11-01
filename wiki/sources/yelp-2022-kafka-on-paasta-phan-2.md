@@ -41,7 +41,7 @@ Nhiều hệ nội bộ đọc file `kafka_discovery`; họ chỉ đổi `broker
 - **Darklaunch:** clone một cluster bằng MirrorMaker rồi migrate thử trọn vẹn ở non-prod, rồi ở prod; sau đó migrate thật dev và staging trước production.
 
 ## Bài học cho SWE
-- Migrate hệ có trạng thái: dựng đường mới song song, **chuyển dữ liệu bằng chính cơ chế rebalance của hệ**, rồi mới gỡ đường cũ ([[migration-khong-downtime]]).
+- Migrate hệ stateful: dựng đường mới song song, **chuyển dữ liệu bằng chính cơ chế rebalance của hệ**, rồi mới gỡ đường cũ ([[migration-khong-downtime]]).
 - Tắt mọi tự động hoá có thể tranh nhau trong lúc migrate, bật lại khi xong.
 - Công cụ migrate cũng là một điểm hỏng; cấp dư và có bản dự phòng cho nó ([[nen-tang-noi-bo-cho-service]]).
 

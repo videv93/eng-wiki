@@ -21,7 +21,7 @@ fulltext: true
 ## Bối cảnh
 - **2020, Litestream:** chạy cạnh ứng dụng SQLite mà ứng dụng không cần biết; giữ một transaction đọc dài để chặn checkpoint WAL, dựng "shadow WAL" và đẩy liên tục các trang WAL lên object storage tương thích S3. Mất server thì khôi phục DB ở máy khác: "mất server nhưng không mất dữ liệu".
 - **Sau đó, LiteFS:** thêm read replica và failover primary cho SQLite qua một filesystem FUSE đứng giữa ứng dụng và đĩa để nhận biết transaction; dùng Consul để bảo đảm một leader. Mạnh hơn nhưng khó triển khai hơn, nên Litestream vẫn phổ biến hơn.
-- **Giới hạn của Litestream cũ:** khôi phục phải tải và phát lại mọi thay đổi từ snapshot gần nhất (một trang đổi nghìn lần là phát lại nghìn lần); tiến trình Litestream có thể chết riêng và bỏ sót thay đổi, nên nó dùng nhiều "generation" (snapshot + luồng WAL) để sync lại, khiến failover và read replica khó làm; polling WAL và khôi phục chậm làm việc sao chép hàng nghìn DB từ một process không khả thi.
+- **Giới hạn của Litestream cũ:** khôi phục phải tải và replay mọi thay đổi từ snapshot gần nhất (một trang đổi nghìn lần là replay nghìn lần); tiến trình Litestream có thể chết riêng và bỏ sót thay đổi, nên nó dùng nhiều "generation" (snapshot + luồng WAL) để sync lại, khiến failover và read replica khó làm; polling WAL và khôi phục chậm làm việc sao chép hàng nghìn DB từ một process không khả thi.
 
 ## Thay đổi chính
 - **Định dạng LTX** từ LiteFS: lưu dải trang đã sắp xếp gắn với transaction theo từng khoảng thời gian; gộp được nhiều file thành một file chỉ giữ phiên bản mới nhất của mỗi trang (**compaction** kiểu LSM), nên khôi phục tới một thời điểm mà ít trang trùng.

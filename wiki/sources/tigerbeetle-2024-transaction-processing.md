@@ -25,7 +25,7 @@ fulltext: true
 ## Phát hiện: row lock nhân với round-trip
 - Mỗi giao dịch tài chính sinh **10–20 câu SQL** qua lại network trong khi **giữ row lock**: đọc số dư hai dòng, giữ lock, chuyển dữ liệu lên application layer, quyết định đủ tiền hay không ở ngoài database, ghi số dư mới, ghi bản ghi giao dịch.
 - Thêm phần cứng không tăng được throughput. Theo tác giả, giới hạn nằm ở **concurrency control**: row lock tương tác với RTT. Ví dụ 2 RTT × 0,5 ms thì khoá bị giữ ít nhất 1 ms, tức tối đa khoảng 1000 giao dịch/giây trên mỗi dòng.
-- Tệ hơn, giống tài khoản "branch" trong benchmark của Gray, doanh nghiệp có hàng chục triệu khách để ghi nợ nhưng chỉ vài **tài khoản nội bộ** để ghi có. Những hot row này bị lock trong hầu hết giao dịch, **tuần tự hoá** cả hệ và xoá mất lợi ích của scale ngang. OLTP vốn có **tranh chấp nội tại**.
+- Tệ hơn, giống tài khoản "branch" trong benchmark của Gray, doanh nghiệp có hàng chục triệu khách để ghi nợ nhưng chỉ vài **tài khoản nội bộ** để ghi có. Những hot row này bị lock trong hầu hết giao dịch, **serialize** cả hệ và xoá mất lợi ích của scale ngang. OLTP vốn có **tranh chấp nội tại**.
 - Bối cảnh tăng tải: thanh toán tức thời ở Ấn Độ tăng 7000 lần trong 7 năm lên 14 tỉ giao dịch/tháng (số liệu 2024); Pix ở Brazil, FedNow ở Mỹ; năng lượng, game, tính tiền cloud theo giây.
 
 ## Thiết kế của TigerBeetle

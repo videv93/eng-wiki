@@ -21,7 +21,7 @@ fulltext: true
 - **Vấn đề:** Redis (khi đó) không có bản phân tán cho high availability và chia tải. Họ thử tự viết lớp bọc nhưng không chắc chắn chịu lỗi được, và không chấp nhận đánh đổi bằng mất dữ liệu.
 
 ## Thay đổi chính
-- **Chọn Cassandra:** có sẵn cơ chế chịu lỗi và hợp với dữ liệu chuỗi thời gian (feed). Team ít kinh nghiệm nên dành 2 tuần đầu đọc và chỉnh cấu hình (cả hỏi trên IRC).
+- **Chọn Cassandra:** có sẵn cơ chế chịu lỗi và hợp với dữ liệu time series (feed). Team ít kinh nghiệm nên dành 2 tuần đầu đọc và chỉnh cấu hình (cả hỏi trên IRC).
 - **Nguyên tắc schema:**
   - feed phải **đọc trong một lần**, vì latency kết nối Cassandra cao hơn Redis nhiều (theo Zomato khoảng 10–15 lần), không thể đọc hàng trăm key như với Redis;
   - đủ linh hoạt để thêm loại item mới.

@@ -32,7 +32,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 | 2016→2017 | 3. Quy mô lớn | Ngưỡng kích thước bundle trong CI bắt hai bản React; fail build khi dependency trùng version. | [[zillow-2017-webpack-bundle-size]] |
 | 2016→2017 | 2. Tăng trưởng | ETL tự lên lịch → Airflow trên ECS, job nặng sang EMR, CI/CD cho DAG; khoảng 30 pipeline (2017). | [[zillow-2017-airflow]] |
 | 2017 | 2. Tăng trưởng | EMR autoscale + Spot trên S3 data lake: 0,125 USD/giờ so với 0,18 của reserved 3 năm. | [[zillow-2017-emr-autoscaling-spot]] |
-| 2017→2018 | 3. Quy mô lớn | Clickstream (gần 1 tỷ event/ngày) qua 4 phiên bản: C#/Redshift → đa luồng → Hadoop → Spark/Parquet trên S3 + Airflow; vài giờ → 30 phút; chạy song song Redshift. | [[zillow-2018-clickstream-pipeline]] |
+| 2017→2018 | 3. Quy mô lớn | Clickstream (gần 1 tỷ event/ngày) qua 4 phiên bản: C#/Redshift → multi-threaded → Hadoop → Spark/Parquet trên S3 + Airflow; vài giờ → 30 phút; chạy song song Redshift. | [[zillow-2018-clickstream-pipeline]] |
 | 2018 | 2. Tăng trưởng | Index Elasticsearch lệch DB: event logging có ngữ cảnh + job đối chiếu tìm ra job chạy trước commit và đọc replica trễ. | [[zillow-2018-event-logging-race-condition]] |
 | 2019 | 2. Tăng trưởng | Chat trong Rental Manager: websocket + server GraphQL ghép schema theo tính năng. | [[zillow-2019-federated-graphql]] |
 | 2019 | 2. Tăng trưởng | Cookie Checker: Lambda + Selenium quét trang, so whitelist, báo cookie không tôn trọng tuỳ chọn người dùng. | [[zillow-2019-cookie-checker]] |
@@ -42,7 +42,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 | 2020 | 3. Quy mô lớn | Floor Plan model trên SageMaker Batch Transform (CPU), Step Functions + Lambda; đắt hơn EC2 khoảng 40%. | [[zillow-2020-sagemaker-floor-plan]] |
 | 2020 | 3. Quy mô lớn | Event analytics kiểm qua Kafka của Data Streaming Platform: Selenium theo người dùng + test schema 5 phút một lần. | [[zillow-2020-test-clickstream-analytics]] |
 | 2020→2023 | 3. Quy mô lớn | ZEXP (lập giữa 2020): mua gán bucket, tự xây phân tích; ZGCP, ZACS (YuniKorn quota theo team), Streamz 2 tỷ event/ngày; thí nghiệm gấp 3 (bài 2023). | [[zillow-2023-ha-tang-experimentation]] |
-| 2021 | 3. Quy mô lớn | Luminaire: phát hiện bất thường chuỗi thời gian dùng chung, tự cấu hình và tự giám sát. | [[zillow-2021-luminaire]] |
+| 2021 | 3. Quy mô lớn | Luminaire: phát hiện bất thường time series dùng chung, tự cấu hình và tự giám sát. | [[zillow-2021-luminaire]] |
 | 2021→2023 | 4. Điều chỉnh | Neural Zestimate (6/2021): hàng nghìn mô hình theo vùng → một mô hình toàn quốc; sai số −15% (bài 2023). | [[zillow-2023-neural-zestimate]] |
 | 2022 | 3. Quy mô lớn | Nền tảng serving ML: online flow cùng cú pháp Metaflow, backend Knative + KServe (autoscale theo concurrency, activator, queue-proxy); latency −20–40% theo Zillow. | [[zillow-2022-ml-model-serving]] |
 | 2022 | 3. Quy mô lớn | Gợi ý realtime trên Elasticsearch: doc values thay _source (p99 −25,6%), refresh interval dài hơn cho query cache. | [[zillow-2022-elasticsearch-real-time-recs]] |

@@ -31,7 +31,7 @@ Trang này gom cách các công ty giao dịch thiết kế và đo hot path. La
 | Trục | Lựa chọn | Ví dụ | Đánh đổi |
 |---|---|---|---|
 | Concurrency | Nhiều thread + queue (actor, SEDA) | LMAX prototype trước 2011 | Dễ nghĩ; tranh chấp ghi trên queue, mất cache |
-| | Một thread nghiệp vụ + ring buffer một-người-ghi | LMAX 2011 | Không lock, cache ấm; không được gọi dịch vụ ngoài, không rollback tự động |
+| | Một thread nghiệp vụ + ring buffer một-người-ghi | LMAX 2011 | Không lock, warm cache; không được gọi dịch vụ ngoài, không rollback tự động |
 | Bộ nhớ | Pool mọi object, không cấp phát | (Jane Street mô tả là cách thường làm) | Không GC pause; code khó viết, khó suy luận |
 | | Sửa GC để ứng dụng tự lên lịch | Jane Street 2015 | Vẫn cấp phát được; phải sửa runtime |
 | | Cấp phát hết lúc khởi động, compiler kiểm zero-alloc | Jane Street Flex Model | Hot path sạch; đồ thị không đổi được khi chạy |

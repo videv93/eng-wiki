@@ -27,7 +27,7 @@ fulltext: true
 - **Request throttling**: pool cạn trên các proxy là tín hiệu DB sắp bị dồn thread, nên proxy chủ động kill kết nối client. Theo Airbnb, cơ chế này thay cho việc kỹ sư kill kết nối bằng tay và chặn được incident do storage chập chờn.
 - **Query blocklist**: dùng parse tree của MaxScale chặn `UPDATE`/`DELETE` không có điều kiện hoặc điều kiện dị dạng, chống câu query bị hỏng do lỗi hỏng heap của Ruby VM. Đã chặn ít nhất một lần.
 - Triển khai thành service: mỗi DB lõi một cluster proxy (một worker thread mỗi instance, nhiều instance), tìm qua SmartStack; thêm routing theo AZ để bớt latency của network hop mới; stress test bằng framework replay workload.
-- Đầu 2016 chuyển kết nối của monolith sang proxy, không đổi code app. Tới bài viết: hơn 15 service proxy, hàng trăm instance, chưa crash lần nào; mã nguồn mở.
+- Đầu 2016 chuyển kết nối của monolith sang proxy, không đổi code app. Tới bài viết: hơn 15 service proxy, hàng trăm instance, chưa crash lần nào; đã open source.
 
 ## Vì sao
 - Kiến trúc 2 tầng (app ↔ DB) làm số app server bị trói vào giới hạn kết nối DB; tầng thứ ba tách hai thứ đó để scale app ngang.

@@ -19,7 +19,7 @@ fulltext: true
 > Replicate là nền tảng chạy model qua API; số đo và nhận định về sản phẩm là "theo Replicate" (họ tự đo).
 
 ## Bối cảnh
-- Replicate mở mã FLUX.1 Kontext [dev] và giải thích cách tối ưu mà không giảm chất lượng: **TaylorSeer** (theo bài báo arXiv 2503.06923), cài trong repo `cog-flux-kontext`.
+- Replicate open source FLUX.1 Kontext [dev] và giải thích cách tối ưu mà không giảm chất lượng: **TaylorSeer** (theo bài báo arXiv 2503.06923), cài trong repo `cog-flux-kontext`.
 
 ## Thay đổi chính
 - **Vấn đề:** sinh ảnh chạy khoảng 30 bước khử nhiễu, mỗi bước chạy cả chồng layer transformer, nhưng dự đoán các bước gần nhau thừa nhiều. Dùng lại giá trị bước trước làm ảnh mờ hoặc méo; ngoại suy tuyến tính khá hơn nhưng không bắt được đường cong.

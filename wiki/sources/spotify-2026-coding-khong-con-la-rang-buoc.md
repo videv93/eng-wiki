@@ -20,7 +20,7 @@ fulltext: true
 
 ## Bối cảnh
 - Vài năm trước, Spotify thấy codebase production tăng nhanh gấp 7 lần số engineer; thời gian dồn vào bảo trì (nâng dependency, migrate API, vá lỗ hổng), và migration là nguồn bực bội số một của developer. Từ đó có Fleet Management/Fleetshift (xem [[spotify-2023-fleet-management-phan-1]]).
-- Script tất định đủ cho thay đổi đơn giản nhưng gãy với thay đổi phức tạp (thay lời gọi API, refactor mẫu dùng) khi chạy qua hàng triệu dòng và hàng nghìn component.
+- Script deterministic đủ cho thay đổi đơn giản nhưng gãy với thay đổi phức tạp (thay lời gọi API, refactor mẫu dùng) khi chạy qua hàng triệu dòng và hàng nghìn component.
 
 ## Thay đổi chính
 - **Fleet Management** tới 2026 đã merge hơn 2,5 triệu PR bảo trì tự động, đa số automerge không có người.
@@ -33,7 +33,7 @@ fulltext: true
 - Hệ quả: 76% PR nhiều hơn phải review; bottleneck chuyển từ viết code sang quyết định của người (automerge cái an toàn, dồn review vào chỗ quan trọng, lập kế hoạch lại).
 
 ## Bài học cho SWE
-- Chuẩn hoá stack và lint/chuẩn tự động là hạ tầng cho agent: cùng một vòng phản hồi phục vụ người lẫn máy.
+- Chuẩn hoá stack và lint/chuẩn tự động là hạ tầng cho agent: cùng một feedback loop phục vụ người lẫn máy.
 - Agent đặt giữa hệ điều phối có sẵn (chọn đích, theo dõi PR) và cổng kiểm có sẵn (CI) thay vì là công cụ đứng riêng.
 - Khi viết code rẻ đi, chi phí review và quyết định thành giới hạn mới.
 

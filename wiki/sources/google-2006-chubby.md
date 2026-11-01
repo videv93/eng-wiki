@@ -36,7 +36,7 @@ fulltext: true
 - Developer coi Chubby như luôn sẵn sàng: một hệ hàng trăm máy chạy quy trình phục hồi **hàng chục phút** mỗi khi Chubby bầu master mới, khuếch đại một incident gấp trăm lần cả về thời gian lẫn số máy. Họ cũng không phân biệt "dịch vụ đang chạy" với "dịch vụ sẵn sàng cho ứng dụng của mình".
 
 ## Bài học cho SWE
-- Đưa bầu leader và cấu hình HA vào **một dịch vụ dùng chung**, thay vì mỗi hệ tự chế, là một bước tiến hoá rõ của hạ tầng; cùng hướng với etcd/ZooKeeper về sau ([[nen-tang-noi-bo-cho-service]], [[failover-va-replica]]).
+- Đưa leader election và cấu hình HA vào **một dịch vụ dùng chung**, thay vì mỗi hệ tự chế, là một bước tiến hoá rõ của hạ tầng; cùng hướng với etcd/ZooKeeper về sau ([[nen-tang-noi-bo-cho-service]], [[failover-va-replica]]).
 - Cache có lease + invalidation (không đẩy cập nhật) giữ ngữ nghĩa đơn giản và tải server thấp ([[cache-va-invalidation]]).
 - Dịch vụ dùng chung phải tự bảo vệ trước client hành xử sai; khi không sửa được hành vi client, làm cho đường đi sai rẻ đi ([[hot-partition-va-thundering-herd]]).
 - Client của dịch vụ nền phải chịu được nó bầu lại leader mà không tự khuếch đại incident.

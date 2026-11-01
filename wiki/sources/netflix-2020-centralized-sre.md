@@ -22,7 +22,7 @@ fulltext: true
 
 ## Thay đổi chính (cách CORE làm việc)
 - Khác phần lớn team SRE: CORE **không sở hữu service nào phục vụ khách**, không thường xuyên sửa code production, không xây hạ tầng, **không nhúng vào team service**.
-- CORE cấu hình và trực các alert trên **KPI kinh doanh cấp cao** (ví dụ số lượt bắt đầu stream mỗi giây). Alert kêu thì người trực CORE đánh giá phạm vi, xác định service liên quan, gọi team sở hữu, rồi **làm Incident Manager**.
+- CORE cấu hình và trực các alert trên **KPI kinh doanh cấp cao** (ví dụ số lượt bắt đầu stream mỗi giây). Alert kêu thì on-call engineer CORE đánh giá phạm vi, xác định service liên quan, gọi team sở hữu, rồi **làm Incident Manager**.
 - Incident Manager làm hoặc giao: điều phối, ra quyết định (ví dụ có sơ tán một region không), ghi chép, hỗ trợ điều tra kỹ thuật, liên lạc với các bộ phận khác. Không theo mô hình ITIL.
 - Sau incident: hầu hết đi qua bước **"memorialization"** (viết lại diễn biến, giảm thiểu, việc tiếp theo); incident đặc biệt có Incident Review hoặc điều tra dài. Phân tích tập trung vào khía cạnh **sociotechnical**, chia sẻ ra ngoài nhóm liên quan.
 - Ngoài giờ trực: sửa dashboard, alert, automation; tư vấn độ tin cậy (kiến trúc, observability, sức khoẻ on-call); cùng các team tìm và sửa rủi ro hệ thống mà incident lộ ra; xây công cụ incident.

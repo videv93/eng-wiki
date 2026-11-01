@@ -20,7 +20,7 @@ fulltext: true
 
 ## Bối cảnh
 - Data store của Appian (nền tảng low-code) chọn **Consistency** khi phải đánh đổi theo CAP và cam kết **linearizability**: ghi xong thì mọi lần đọc bắt đầu sau đó phải thấy giá trị đó hoặc mới hơn; cộng read-your-own-writes, monotonic reads/writes.
-- Các bảo đảm này đã được test kỹ trên **một node**. Cấu hình HA đặt ra bài toán mới: ghi chỉ đi vào **leader**, replica chỉ phục vụ đọc và tự đuổi theo giao dịch theo nhịp riêng. Khi leader chết phải bầu leader mới nhanh dưới tải nặng; replica có thể chưa kịp có giao dịch mới nhất, nên read-your-own-writes phải được kiểm dưới nhiều kiểu lỗi.
+- Các bảo đảm này đã được test kỹ trên **một node**. Cấu hình HA đặt ra bài toán mới: ghi chỉ đi vào **leader**, replica chỉ phục vụ đọc và tự đuổi theo giao dịch theo nhịp riêng. Khi leader chết phải chạy leader election nhanh dưới tải nặng; replica có thể chưa kịp có giao dịch mới nhất, nên read-your-own-writes phải được kiểm dưới nhiều kiểu lỗi.
 
 ## Thay đổi chính
 - Chọn **Jepsen**: sinh ngẫu nhiên thao tác đọc/ghi, ghi lại thời điểm và thời lượng từng thao tác, đồng thời gây lỗi (network, giết thành phần, tải ngẫu nhiên); sau đó dùng model **Knossos** để chứng minh lịch sử thao tác có linearizable hay không.

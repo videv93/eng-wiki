@@ -35,5 +35,5 @@ fulltext: true
 - Xác định core flow trước rồi mới bàn degrade cái gì.
 
 ## Liên quan
-- [[linkedin-2018-linkedout-failure-injection]] (chi tiết LinkedOut) · [[linkedin-2017-multi-cluster-monolith]] (cùng năm, cô lập lỗi bằng cluster theo vertical) · [[linkedin-2020-dark-canaries]]
+- [[linkedin-2018-linkedout-failure-injection]] (chi tiết LinkedOut) · [[linkedin-2017-multi-cluster-monolith]] (cùng năm, fault isolation bằng cluster theo vertical) · [[linkedin-2020-dark-canaries]]
 - [[kiem-thu-do-tin-cay]] · [[do-tin-cay-va-multi-region]] · [[load-shedding-va-backpressure]]

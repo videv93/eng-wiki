@@ -25,16 +25,16 @@ read_via: browser
 - Đo bằng `_stats/search`: thời gian chia **40/60 giữa phase query và fetch**, nghĩa là fetch đáng tối ưu.
 - Đổi cách lấy trường từ `_source` (đọc cả JSON gốc rồi lọc) sang **doc values** (lưu theo cột, lấy đúng trường cần). A/B 50% rồi rollout: CPU rt-recs **−38,7%**, dropout Elasticsearch **−54,7%**, latency **−11,5% p50, −22,2% p95, −25,6% p99**, giảm phí truyền dữ liệu AWS.
 - Cache: không dùng request cache của ES (đã có Redis cho cả response); **query cache** đạt **63% hit** nhờ UI có các khoảng giá/diện tích gợi ý sẵn.
-- Ưu tiên latency đọc hơn độ tươi: cập nhật từ streaming được **rate limit và gom bulk** (kích thước bulk tìm bằng load test); **tăng refresh interval** (mặc định 1 s) để query cache sống lâu hơn, chấp nhận dữ liệu cũ một chút.
+- Ưu tiên latency đọc hơn freshness: cập nhật từ streaming được **rate limit và gom bulk** (kích thước bulk tìm bằng load test); **tăng refresh interval** (mặc định 1 s) để query cache sống lâu hơn, chấp nhận dữ liệu cũ một chút.
 
 ## Vì sao
 - Elasticsearch được chọn vì cần sắp xếp theo điểm liên quan tuỳ biến cho từng request ([[ha-tang-tim-kiem]]).
-- Mỗi lần refresh làm mất query cache, nên đổi độ tươi lấy tỉ lệ hit ([[cache-va-invalidation]]); gom ghi thành bulk để bớt áp lực lên cluster phục vụ đọc ([[batching-va-round-trip]]).
+- Mỗi lần refresh làm mất query cache, nên đổi freshness lấy hit rate ([[cache-va-invalidation]]); gom ghi thành bulk để bớt áp lực lên cluster phục vụ đọc ([[batching-va-round-trip]]).
 
 ## Bài học cho SWE
 - Đo thời gian theo từng phase trước khi tối ưu; ở đây phase fetch, không phải query, là chỗ đáng sửa.
 - Chỉ lấy đúng trường cần từ store dạng cột thay vì lấy cả document.
-- Ghi rõ đánh đổi độ tươi/latency và tinh chỉnh bằng load test.
+- Ghi rõ đánh đổi freshness/latency và tinh chỉnh bằng load test.
 
 ## Liên quan
 - [[zillow-2018-event-logging-race-condition]] · [[zillow-2025-user-memory]] · [[zillow-2024-next-best-action]]

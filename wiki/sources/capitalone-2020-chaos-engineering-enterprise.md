@@ -35,7 +35,7 @@ fulltext: true
 - Theo tác giả, giả định về độ tin cậy của dependency (nội bộ và bên ngoài) thường không được kiểm; chaos biến giả định thành bằng chứng.
 
 ## Bài học cho SWE
-- Danh sách lỗi cần thử không dừng ở máy và network: chứng chỉ, quy trình khôi phục, người trực cũng là điểm hỏng.
+- Danh sách lỗi cần thử không dừng ở máy và network: chứng chỉ, quy trình khôi phục, on-call engineer cũng là điểm hỏng.
 - Không có baseline thì không đọc được kết quả thí nghiệm.
 
 ## Liên quan

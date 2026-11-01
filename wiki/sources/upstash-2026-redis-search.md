@@ -27,14 +27,14 @@ fulltext: true
 - **Tantivy trên kho KV được nhân bản:** lõi là Tantivy (thư viện search Rust). Tantivy chỉ cần một `Directory` ghi file một lần và đọc theo khoảng, nên Upstash viết `Directory` trên chính **kho key-value được nhân bản toàn cầu** của họ: chia file thành trang 8 KB, mỗi trang một key. Segment bất biến được nhân bản như dữ liệu thường, nên index ở `us-east-1` query được từ region khác.
 - **Ranh giới Go ↔ Rust:** DB viết bằng Go gọi Tantivy qua cgo, và Tantivy lại gọi ngược về Go để đọc/ghi trang. Không giữ con trỏ Go trong Rust được (chỉ được ghim trong thời gian một lời gọi; map, channel, interface không ghim được), nên dùng **`cgo.Handle`** (một số nguyên Go tự ánh xạ về giá trị).
 - **Fork Tantivy cho multi-tenant:** mặc định Tantivy chạy nhiều thread index và thread merge cho mỗi index; một tiến trình Upstash chứa hàng nghìn DB, mỗi DB nhiều index, nên không scale. Họ fork, mở vài struct nội bộ để viết **writer chạy hoàn toàn foreground**: một segment mở, append tới khi đạt kích thước, chạy trên thread của goroutine bảo trì của index đó; giữ phần fork nhỏ để dễ bảo trì.
-- **Commit:** segment đang chờ được commit theo thời gian hoặc khi người dùng yêu cầu; commit xong thì file bất biến, **cắt queue trên đĩa tới sequence đã commit**, reload searcher. Crash giữa lúc ghi segment thì không phân tích từng trường hợp ghi dở: tạo segment mới và **phát lại queue từ lần commit cuối**.
+- **Commit:** segment đang chờ được commit theo thời gian hoặc khi người dùng yêu cầu; commit xong thì file bất biến, **cắt queue trên đĩa tới sequence đã commit**, reload searcher. Crash giữa lúc ghi segment thì không phân tích từng trường hợp ghi dở: tạo segment mới và **replay queue từ lần commit cuối**.
 
 ## Vì sao
 - Theo Upstash, search nằm trong DB và dùng chung storage nhân bản thì không cần hệ search riêng, không cần sync hai nơi; index là dữ liệu dẫn xuất có thể dựng lại từ queue ([[ha-tang-tim-kiem]], [[tach-compute-va-storage]]).
 - Gom tài liệu vào một segment mở rồi commit theo lô, thay vì mỗi tài liệu một segment ([[batching-va-round-trip]]).
 
 ## Bài học cho SWE
-- Ghi việc dẫn xuất vào log bền trước khi trả lời, xử lý bất đồng bộ sau, và giữ log tới khi kết quả đã commit; phục hồi = phát lại.
+- Ghi việc dẫn xuất vào durable log trước khi trả lời, xử lý bất đồng bộ sau, và giữ log tới khi kết quả đã commit; phục hồi = replay.
 - Một thư viện có abstraction layer storage tốt (Directory) cho phép đặt nó lên hạ tầng bền sẵn có.
 - Mô hình thread mặc định của thư viện có thể không hợp với multi-tenant; fork tối thiểu thay vì viết lại.
 

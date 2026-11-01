@@ -38,7 +38,7 @@ Cuối 2018, Stack Overflow vẫn chạy ASP.NET MVC5 và đang chuyển sang .N
   - Điểm tác giả thích nhất: **chạy thử alert trên dữ liệu lịch sử** để thấy nó sẽ bắn lúc nào trước khi bật.
   - Phân cấp: lỗi nghiêm trọng (site offline theo Pingdom, tỉ lệ lỗi cao) gọi thẳng PagerDuty cho SRE on-call; lỗi khẩn (tạo Team lỗi, scheduled task lỗi) đẩy vào chat; còn lại gửi email, kèm sẵn truy vấn SQL/Elasticsearch để chi tiết và 10 lần alert gần nhất.
 - **Grafana** (plugin Bosun) để xem lịch sử.
-- **Client timings:** lấy navigation timing từ 5% request, lưu vào columnstore, xem phân vị 95. Theo tác giả, trang câu hỏi render trên server mất 18 ms (2018), nhưng **chỉ tốc độ user cảm nhận mới quan trọng**.
+- **Client timings:** lấy navigation timing từ 5% request, lưu vào columnstore, xem percentile 95. Theo tác giả, trang câu hỏi render trên server mất 18 ms (2018), nhưng **chỉ tốc độ user cảm nhận mới quan trọng**.
 - **MiniProfiler trên mọi trang:** hiện thời gian render ở góc trang, mở ra được cây thời gian từng SQL, Redis, HTTP. Chạy trên mọi request; giữ **100 profile chậm nhất của mỗi route trong Redis** (sorted set). ID của MiniProfiler được dùng làm Request ID, ghi cả vào log HAProxy và exception để nối các nguồn với nhau.
 - **Opserver:** dashboard tự viết sau một lần SQL Server AlwaysOn báo xanh trong khi replica đã mấy ngày không nhận dữ liệu mới (thread pool HADR cạn, view trạng thái không còn cập nhật). Bài học: **trạng thái lưu lại phải có timestamp**; quá lâu không cập nhật thì coi là đỏ. Opserver hỏi trực tiếp từng node SQL thay vì tin node primary, và có thêm trang cho Redis, Elasticsearch, HAProxy (rút máy khỏi rotation), exception.
 

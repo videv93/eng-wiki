@@ -39,7 +39,7 @@ read_via: browser
 
 ## Bài học cho SWE
 - Một hạ tầng index chung phục vụ được cả search có query lẫn tính năng **không có query** (feed khám phá, trang hashtag) ([[ha-tang-tim-kiem]]).
-- Cặp **luồng sự kiện best-effort + dựng lại định kỳ từ snapshot** cho index dẫn xuất: luồng giữ độ tươi, base build sửa phần mất. Không cần exactly-once ([[event-driven-va-message-queue]]).
+- Cặp **luồng sự kiện best-effort + dựng lại định kỳ từ snapshot** cho index dẫn xuất: luồng giữ freshness, base build sửa phần mất. Không cần exactly-once ([[event-driven-va-message-queue]]).
 - Sự kiện mang sẵn dữ liệu denormalize giúp consumer không phải gọi ngược về DB chính.
 
 ## Liên quan

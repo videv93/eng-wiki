@@ -27,7 +27,7 @@ fulltext: true
   1. Test API chạy tay vì không có cách chạy service trong test runner. Gộp `SpringRunner` với runner `DataProviderRunner` đang dùng thành một runner, dùng `@SpringBootTest`, rồi đưa vào pipeline. Khoảng một ngày công, chi phí chạy thêm 0 USD vì runner còn dư capacity.
   2. Chỉ có UI site test, chạy tay; runner không được cài browser theo chính sách. Dựng Jenkins trên một VM có Chrome, chạy theo trigger và lịch, gia cố test cho trạng thái site thay đổi. Chi phí một VM cộng khoảng một ngày dựng.
   3. Test API site chạy tay vì database "khó giả". Dùng database in-memory của Hibernate (ba dòng cấu hình), biến site test thành module test chạy trong pipeline; khác database thật nhưng vẫn đáng.
-  4. Ứng dụng desktop nguyên khối đa luồng, có UI test trên pipeline nhưng sửa đâu vỡ đó. Refactor thành module storage, business logic, background, UI, giữ UI test làm lưới an toàn và thêm module test; mất khoảng hai tháng.
+  4. Ứng dụng desktop nguyên khối multi-threaded, có UI test trên pipeline nhưng sửa đâu vỡ đó. Refactor thành module storage, business logic, background, UI, giữ UI test làm lưới an toàn và thêm module test; mất khoảng hai tháng.
 
 ## Vì sao
 - Lỗi bắt ở nguồn rẻ nhất, developer ít bị kéo về việc cũ. Khi test không chạy trong pipeline, tester liên tục vá test vỡ và thành "ném qua tường"; theo tác giả, bắt đầu dự án với mọi test trong pipeline dễ hơn đưa vào sau.

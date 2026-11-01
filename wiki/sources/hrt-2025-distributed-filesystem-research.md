@@ -17,7 +17,7 @@ fulltext: true
 **[[hudson-river-trading]] · 2025 · 3. Quy mô lớn · Độ khó: Khó** — [bài gốc](https://www.hudsonrivertrading.com/hrtbeat/distributed-filesystem-for-scalable-research/)
 
 ## Bối cảnh
-- HRT nạp lượng dữ liệu lớn; researcher dùng nó để phát triển và kiểm ý tưởng, ý tưởng tốt thành chiến lược giao dịch. Phần lớn hạ tầng on-premises, trước đây trộn Lustre, NFS filer và vài hệ mã nguồn mở tự vận hành.
+- HRT nạp lượng dữ liệu lớn; researcher dùng nó để phát triển và kiểm ý tưởng, ý tưởng tốt thành chiến lược giao dịch. Phần lớn hạ tầng on-premises, trước đây trộn Lustre, NFS filer và vài hệ open source tự vận hành.
 - Giới hạn chạm phải (theo HRT): **chi phí** mua appliance cho hàng trăm petabyte; **quy mô** (HRT sẽ thành một trong những người dùng lớn nhất Ceph hay Lustre); **khó scale** (có hệ không scale nổi); **multi-tenancy**: chống noisy neighbor bằng cách giới hạn concurrency hoặc cấp hẳn hệ lưu trữ riêng, để lại dung lượng và bandwidth bị bỏ không; **kiểm soát**: sửa lỗi nhanh thay vì chờ vòng debug của vendor.
 
 ## Thay đổi chính

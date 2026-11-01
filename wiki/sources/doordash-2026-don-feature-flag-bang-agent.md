@@ -36,7 +36,7 @@ fulltext: true
 
 ## Bài học cho SWE
 - Vòng đời feature flag cần cả bước xoá; xoá đúng cần dữ liệu vận hành (trạng thái rollout), không chỉ code.
-- Agent sửa code ở quy mô lớn cần: source of truth bên ngoài code, môi trường cô lập để thất bại thì vứt đi được, và cổng kiểm tất định trước khi mở PR.
+- Agent sửa code ở quy mô lớn cần: source of truth bên ngoài code, môi trường cô lập để thất bại thì vứt đi được, và cổng kiểm deterministic trước khi mở PR.
 - Thiết kế sao cho khi thất bại thì thất bại an toàn (bỏ sót, không làm hỏng).
 
 ## Liên quan

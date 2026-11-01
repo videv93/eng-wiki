@@ -35,7 +35,7 @@ Inngest chạy durable workflow cho khách; lõi là một **queue đa tenant** 
 ## Bài học cho SWE
 - Thiết kế đúng trên lý thuyết và qua test vẫn có thể **sai ở tổng thể khi cardinality cực đoan**: chi phí trên mỗi queue nhân với số queue ([[event-driven-va-message-queue]]).
 - Publish lên broker có thể **lỗi im lặng**; cần metric so sánh lượng publish và subscribe.
-- Shard queue theo tenant và có **công cụ dời tenant giữa shard** là cách gỡ shard nóng; dời theo lô, bắt đầu bằng account của chính mình ([[sharding-va-tach-database]]).
+- Shard queue theo tenant và có **công cụ dời tenant giữa shard** là cách gỡ hot shard; dời theo lô, bắt đầu bằng account của chính mình ([[sharding-va-tach-database]]).
 - Pub-sub có bộ lọc theo biểu thức: chi phí là ghép, không phải giao; một biểu thức xấu đủ làm backlog (cùng ý với Atlassian 2026 [[atlassian-2026-events-rail-webhook]]).
 - Một tháng nhiều thay đổi hạ tầng liên tiếp cho ra nhiều incident nhỏ ([[su-co-va-postmortem]]).
 

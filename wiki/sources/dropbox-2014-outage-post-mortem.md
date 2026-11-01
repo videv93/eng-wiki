@@ -25,7 +25,7 @@ fulltext: true
 
 ## Vì sao (bài học Dropbox rút ra)
 - Script kiểm trạng thái **từ xa** đã sai; Dropbox thêm lớp kiểm **trên chính máy đích**: máy tự nhận biết đang chạy process quan trọng thì từ chối lệnh có tính phá huỷ.
-- Công cụ chuẩn khôi phục MySQL từ backup chậm với dữ liệu lớn; họ viết công cụ **replay binlog song song** (hẹn mở mã nguồn).
+- Công cụ chuẩn khôi phục MySQL từ backup chậm với dữ liệu lớn; họ viết công cụ **replay binlog song song** (hẹn open source).
 
 ## Bài học cho SWE
 - Replica bảo vệ khỏi hỏng phần cứng, không bảo vệ khỏi automation chạy nhầm lên cả master lẫn replica; thời gian khôi phục từ backup mới là RTO thật.

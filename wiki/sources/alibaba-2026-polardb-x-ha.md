@@ -25,7 +25,7 @@ fulltext: true
 - **So sánh replication** (theo bài): sync (RPO = 0, chậm, mất phân vùng là ngừng); bất đồng bộ (nhanh, mất dữ liệu, failover cần người kiểm); semi-sync (gần 0, khi trễ thì **tụt về bất đồng bộ** nên vẫn có thể mất); đồng thuận đa số Paxos/Raft (RPO = 0, failover tự động trong vài giây, sống nếu còn đa số).
 
 ## Kiến trúc PolarDB-X
-- Compute node không trạng thái (2PC cho distributed transaction), data node (DN) chạy **Paxos**, metadata và bộ cấp timestamp toàn cục (GMS) là một cluster DN, node CDC và node columnar có trạng thái lưu ở GMS/OSS nên dựng lại được. HA của cả cluster rốt cuộc dựa vào HA của DN: theo bài RPO = 0, RTO dưới 8 giây.
+- Compute node stateless (2PC cho distributed transaction), data node (DN) chạy **Paxos**, metadata và bộ cấp timestamp toàn cục (GMS) là một cluster DN, node CDC và node columnar stateful lưu ở GMS/OSS nên dựng lại được. HA của cả cluster rốt cuộc dựa vào HA của DN: theo bài RPO = 0, RTO dưới 8 giây.
 - **XPaxos** (bản Paxos mở rộng): leader mạnh, tự failover khi số node hỏng chưa quá nửa; **trọng số bầu** để định trước thứ tự leader; replica **logger** (chỉ giữ log, không dữ liệu, rẻ) và **learner** (không bầu, phục vụ đọc); leader mới không bắt kịp trong cửa sổ cho phép thì tự chuyển cho node không trễ; dùng binlog làm log Paxos (bỏ bước relay log).
 - **Topology triển khai** theo mức rủi ro, thường 2 replica đầy đủ + 1 logger với trọng số 9/9/1:
   - một máy (chỉ cho test); nhiều máy trong một DC;

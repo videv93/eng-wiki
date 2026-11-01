@@ -22,7 +22,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 | 2019 | 3. Quy mô lớn | Load test cho Swipe Night: môi trường 1/30, traffic production có kill switch, diễn tập bằng push toàn quốc (bài 1/2020). | [[tinder-2020-ultimate-load-test]] |
 | 2019 | 3. Quy mô lớn | Phoenix (experimentation): assignment bằng hash có salt, experiment family, feature gating khác thí nghiệm (phần 1). | [[tinder-2019-phoenix-experimentation-phan-1]] |
 | 2019 | 3. Quy mô lớn | Levers: remote config cho iOS/Android/Web, manifest kiểu + giá trị dự phòng; tách giao trải nghiệm khỏi bản phát hành app (phần 2). | [[tinder-2019-phoenix-experimentation-phan-2]] |
-| 2020 | 3. Quy mô lớn | Pipeline metric thí nghiệm: hơn 80 job Spark/ngày trên EMR, Airflow, kết quả ra RDS; chỉ hiện ý nghĩa thống kê sau 2 tuần (phần 3). | [[tinder-2020-phoenix-experimentation-phan-3]] |
+| 2020 | 3. Quy mô lớn | Pipeline metric thí nghiệm: hơn 80 job Spark/ngày trên EMR, Airflow, kết quả ra RDS; chỉ hiện statistical significance sau 2 tuần (phần 3). | [[tinder-2020-phoenix-experimentation-phan-3]] |
 | 2022 | 3. Quy mô lớn | TAG: gateway chung trên Spring Cloud Gateway thay nhiều gateway bên thứ ba; mỗi team dựng instance bằng cấu hình. | [[tinder-2022-api-gateway]] |
 
 ## Concept liên quan

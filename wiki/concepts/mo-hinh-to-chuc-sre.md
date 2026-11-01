@@ -11,7 +11,7 @@ Lúc nhỏ, một team ops hay SRE tập trung trực và vận hành mọi th�
 - Làm sao **nhân rộng thực hành** (SLO, error budget, on-call, playbook) khi không đủ người cho từng team?
 - Hỗ trợ được **chia theo tiêu chí gì**: đều cho mọi team, theo độ quan trọng kinh doanh, hay theo team đang gặp khó?
 
-Trang này nói về **vị trí và cách làm việc của đội reliability trong tổ chức**. Lịch trực, vai trò khi có incident và công cụ quy trình nằm ở [[xu-ly-su-co-va-on-call]]; công cụ dùng chung do team nền tảng làm nằm ở [[nen-tang-noi-bo-cho-service]].
+Trang này nói về **vị trí và cách làm việc của đội reliability trong tổ chức**. Lịch on-call, vai trò khi có incident và công cụ quy trình nằm ở [[xu-ly-su-co-va-on-call]]; công cụ dùng chung do team nền tảng làm nằm ở [[nen-tang-noi-bo-cho-service]].
 
 ## Diễn tiến theo thời gian
 - **2019 · Booking.com:** hàng chục team sản phẩm cùng đẩy code vào một hệ, ai cũng kỳ vọng team reliability làm hết. **Reliability Collaboration Model** liệt kê mọi việc vận hành và chia theo ba **mức hỗ trợ**: mặc định mức 3 (team sản phẩm tự lo), mức 1 thì team reliability nhận gần hết, nhưng **pager luôn chia chung** với developer. Mức do lãnh đạo sản phẩm chọn theo độ quan trọng; **Ownership Map** lộ hệ được hỗ trợ thừa hoặc thiếu. [[booking-2019-reliability-va-product-team]]
@@ -43,4 +43,4 @@ Trang này nói về **vị trí và cách làm việc của đội reliability 
 - Tỉ lệ SRE trên số engineer hay số team chưa nguồn nào nêu; Mercari chỉ nói "quá ít so với số team".
 - Mercari (2022) đang thử nhúng theo division và nêu ba hướng lâu dài (enabling team, chuyên complicated subsystem, nhập vào Platform); chưa có bài tiếp kể kết quả.
 - Ngưỡng tổ chức để chuyển từ nhóm trực chung sang team tự trực: Monzo đổi ở khoảng 100–150 engineer ([[monzo-2022-scaling-on-call]]); xem thêm câu hỏi mở ở [[xu-ly-su-co-va-on-call]].
-- Liên hệ: [[xu-ly-su-co-va-on-call]] (lịch trực, vai trò khi có incident), [[nen-tang-noi-bo-cho-service]] (công cụ và mặc định do team nền tảng cung cấp), [[observability-va-monitoring]] (dashboard, alert mặc định), [[deploy-va-release-an-toan]] (SLO và canary như điều kiện release).
+- Liên hệ: [[xu-ly-su-co-va-on-call]] (lịch on-call, vai trò khi có incident), [[nen-tang-noi-bo-cho-service]] (công cụ và mặc định do team nền tảng cung cấp), [[observability-va-monitoring]] (dashboard, alert mặc định), [[deploy-va-release-an-toan]] (SLO và canary như điều kiện release).

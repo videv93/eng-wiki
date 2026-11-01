@@ -14,7 +14,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 
 | Năm | Giai đoạn | Thay đổi | Nguồn |
 |---|---|---|---|
-| 2013 | 3. Quy mô lớn | Kafka 0.8 (thiết kế replication): ISR co về một node rồi bầu leader mới, mất 520/987 ghi đã ack. | [[jepsen-2013-kafka-0-8]] |
+| 2013 | 3. Quy mô lớn | Kafka 0.8 (thiết kế replication): ISR co về một node rồi chạy leader election, mất 520/987 ghi đã ack. | [[jepsen-2013-kafka-0-8]] |
 | 2013 | 3. Quy mô lớn | Cassandra 2.0.0: last-write-wins mất 28% ghi khi sửa cell, row isolation theo xác suất, lightweight transaction mất 1–5% ghi. | [[jepsen-2013-cassandra-2-0]] |
 | 2020 | 3. Quy mô lớn | PostgreSQL 12.3: repeatable read là snapshot isolation; serializable có G2-item do bug phát hiện xung đột (có từ 2011), vá trong bản phụ 8/2020. | [[jepsen-2020-postgresql-12-3]] |
 | 2022 | 3. Quy mô lớn | Redpanda 21.10.1: 10 vấn đề (ghi trùng mặc định, aborted read, mất ghi transaction); transaction Kafka không cô lập ghi. | [[jepsen-2022-redpanda-21-10-1]] |

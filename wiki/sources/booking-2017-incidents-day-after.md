@@ -23,7 +23,7 @@ fulltext: true
 - **Nguyên tắc dẫn đường: "Escalations are cheap"**: ai không chắc vấn đề đã được kiểm soát thì cứ escalate để gọi nhóm phản ứng nhanh (**firefighters**). Chống quá tải bằng giao tiếp và **"tự do rời đi"**: ai thấy mình không giúp được hoặc tình hình đã ổn thì rời.
 - Vòng đời: bắt đầu escalate → tập hợp → **khôi phục cho khách trước** → đóng escalation → làm giải pháp lâu dài → postmortem.
 - Vai trò: **Incident Leader** chỉ điều phối và giao mọi việc, kể cả việc nhỏ nhất; **Comms** lo cập nhật bên liên quan và mang phản hồi bên ngoài vào, để người xử lý không phải viết email.
-- Cạm bẫy lớn nhất (theo Booking): lao vào tìm nguyên nhân gốc ngay. Ổn định bệnh nhân trước, chữa vết thương sau.
+- Cạm bẫy lớn nhất (theo Booking): lao vào tìm root cause ngay. Ổn định bệnh nhân trước, chữa vết thương sau.
 - Incident chỉ xong khi hệ "về bình thường": giải pháp tạm phải được thay bằng bản sửa ổn định; nếu lâu thì team sở hữu làm như việc ưu tiên rồi mới đóng.
 - **Postmortem** giao cho team sở hữu vùng nghi là nguyên nhân (coi là ghi nhận chuyên môn, không phải phạt). Văn bản **RFO** (Reason For Outage): không đổ lỗi, **không tên người, không cả tên team**; người ít bối cảnh đọc hiểu được; follow-up đã có người nhận; timeline vừa đủ; nêu rõ ảnh hưởng.
 

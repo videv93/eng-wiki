@@ -25,7 +25,7 @@ fulltext: true
 - **ITEMS**: model hai tháp (bi-encoder, Sentence Transformers) chiếu query và sản phẩm vào cùng không gian vector. Hai tháp độc lập nên **embedding sản phẩm không phụ thuộc query** và tính trước được. Huấn luyện từ log tìm kiếm (thêm vào giỏ sau khi tìm), lọc nhiễu "mua kèm" bằng ngưỡng tần suất, thêm query tổng hợp cho sản phẩm chưa có lượt mua.
 - **Phục vụ** qua nền tảng MLOps Griffin: job chấm điểm **offline hằng ngày** tính embedding cho query và sản phẩm mới; embedding sản phẩm được đánh index bằng **FAISS** trong một service **ANN**, index cập nhật hằng ngày. Embedding query theo kiểu lai: hơn 95% query lấy sẵn từ **feature store**, phần còn lại (chưa có trong cache) tính ngay lúc request; phủ 100% query với latency dưới 8 ms.
 - **Embedding-based retrieval (EBR)** chạy **bổ sung** cho retrieval theo từ khoá và theo danh mục, mạnh nhất với query dài hoặc mơ hồ; điểm embedding còn là một feature trong hàm xếp hạng (cân relevance, độ phổ biến, sở thích cá nhân).
-- Dùng lại cùng embedding để **khử trùng lặp ngữ nghĩa** trong autocomplete ("fresh bananas" và "bananas fresh").
+- Dùng lại cùng embedding để **dedup ngữ nghĩa** trong autocomplete ("fresh bananas" và "bananas fresh").
 - Theo Instacart, A/B test: MRR của sản phẩm mua đầu tiên +1,2%, số lần thêm vào giỏ mỗi lượt tìm +4,1%, GMV tăng đáng kể.
 
 ## Vì sao

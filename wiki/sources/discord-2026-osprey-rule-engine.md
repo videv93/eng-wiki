@@ -16,7 +16,7 @@ fulltext: true
 
 **[[discord]] · 2026 · 3. Quy mô lớn · Độ khó: Trung bình** — [bài gốc](https://discord.com/blog/osprey-open-sourcing-our-rule-engine)
 
-> Bài công bố mã nguồn mở công cụ safety; phần nghiệp vụ chống lạm dụng chỉ tóm tắt ngắn, giữ phần kiến trúc.
+> Bài công bố open source công cụ safety; phần nghiệp vụ chống lạm dụng chỉ tóm tắt ngắn, giữ phần kiến trúc.
 
 ## Bối cảnh
 - Discord cần một hệ đánh giá hoạt động của user theo thời gian thực để phát hiện lạm dụng: xử lý hàng nghìn event mỗi giây, cho team viết luật có hiệu lực trong vài phút, trả về phán quyết rõ ràng, cho thấy luật đã chạy thế nào, và nối kết quả điều tra trở lại thành luật mới.
@@ -27,7 +27,7 @@ fulltext: true
   - Action vào **sync qua gRPC** hoặc **bất đồng bộ qua message queue** (Pub/Sub hoặc Kafka).
   - **Osprey Coordinator** đứng giữa và một fleet rules worker, cân bằng hai loại và **ưu tiên action sync khi có đợt dâng action bất đồng bộ**.
   - Rules worker giữ bản luật mount cục bộ; ở Discord luật được **phân phối qua etcd** nên đẩy luật mới lên production không cần deploy.
-  - Kết quả đi ra các *output sink* tuỳ chọn; sink mặc định đẩy vào Kafka → Druid cho UI điều tra (luồng event, chuỗi thời gian, Top N, trang lịch sử của từng entity). Ở Discord còn ghi mọi kết quả vào BigQuery.
+  - Kết quả đi ra các *output sink* tuỳ chọn; sink mặc định đẩy vào Kafka → Druid cho UI điều tra (luồng event, time series, Top N, trang lịch sử của từng entity). Ở Discord còn ghi mọi kết quả vào BigQuery.
 - **Quy mô (12/2025):** khoảng **400 triệu action/ngày**, 204 loại action, 2.288 luật, mỗi action trung bình kích hoạt khoảng 500 luật, 99 UDF (nhiều UDF gọi RPC sang dịch vụ nội bộ). Scale bằng cách thêm rules worker.
 - **Tách để open source:** bản gốc dùng thư viện nội bộ. Họ cắt dần đến bản tối thiểu: nhận event cả qua gRPC lẫn queue (không bắt buộc qua Coordinator), hỗ trợ thay thế mở cho phụ thuộc độc quyền (Kafka bên cạnh Pub/Sub), nạp luật từ file lúc build (etcd thành tuỳ chọn), UDF và output sink cắm qua thư viện Pluggy. Phần cấu hình nội bộ chuyển ra sau các plugin đó, thay từng phụ thuộc một và deploy dần vào production của chính Discord (không làm cùng lúc) để giữ tương đương. Năm kỹ sư mất vài tháng; ví như "sửa động cơ khi đang chạy trên cao tốc".
 - Không mở được: bộ UDF/luật đầy đủ (ví dụ dịch vụ Counter gắn chặt với Scylla nội bộ) và các sink như BigQuery.

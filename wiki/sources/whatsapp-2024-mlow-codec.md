@@ -27,7 +27,7 @@ fulltext: true
 ## Thay đổi chính
 - Bắt đầu cuối 2021, gần hai năm phát triển: **MLow** cho chất lượng gấp đôi Opus ở 6 kbps (POLQA MOS 3,9 so với 1,89, băng rộng) với độ phức tạp tính toán **thấp hơn 10%**.
 - Bên trong: nền CELP cổ điển, cải tiến cách sinh excitation, lượng tử hoá tham số và mã hoá; tách tín hiệu thành hai băng thấp/cao mã hoá riêng nhưng dùng chung thông tin, băng cao tốn rất ít bit nên đạt SuperWideBand (32 kHz) ở bitrate thấp; cuối cùng qua range encoder.
-- Bitrate thấp cho phép nhét FEC (sửa lỗi trước) ở mức Opus không làm được: Opus cần tối thiểu 19 kbps để có FEC trong băng ở 10% mất gói; MLow chịu được 30% mất gói ở 14 kbps.
+- Bitrate thấp cho phép nhét FEC (sửa lỗi trước) ở mức Opus không làm được: Opus cần tối thiểu 19 kbps để có FEC trong băng ở 10% packet loss; MLow chịu được 30% packet loss ở 14 kbps.
 - Đã rollout hết cho Instagram và Messenger, đang rollout WhatsApp (6/2024); cuộc gọi vẫn mã hoá đầu cuối.
 
 ## Vì sao

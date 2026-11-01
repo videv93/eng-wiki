@@ -26,7 +26,7 @@ fulltext: true
   - **Isolate cache** trong bộ nhớ của V8: hashtable khoá theo **nội dung mã nguồn**, chỉ trong một process (gần như "cùng site, cùng tab"). Rẻ, "best effort", theo V8 đạt khoảng **80% hit** ngoài thực tế.
   - **Cache trên đĩa** do Chrome (Blink) quản lý, gắn vào HTTP resource cache sẵn có, khoá theo **URL script**: lần tải đầu (cold) chỉ lưu file; lần hai (warm) compile rồi đính bytecode làm metadata của file trong cache; lần ba (hot) deserialize, bỏ qua compile.
 - Code cache chỉ serialize **sau khi script chạy xong**, để gồm cả hàm compile lười trong lúc chạy.
-- Hệ quả cho người viết web (theo V8): mỗi lần deploy code mới là cache nguội (200 thay vì 304); đổi URL, kể cả query string, là một entry mới; nhánh A/B ngẫu nhiên lúc chạy làm cache chỉ chứa một nhánh; cache theo cả script nên thư viện ổn định nằm chung file với logic hay đổi thì bị vô hiệu theo. Lời khuyên ngược nhau tuỳ trường hợp: tách thư viện ổn định ra file riêng, hoặc gộp thư viện với code dùng nó để cache "thấy" các hàm lười. Hàm trong IIFE bị compile sớm nên được cache.
+- Hệ quả cho người viết web (theo V8): mỗi lần deploy code mới là cold cache (200 thay vì 304); đổi URL, kể cả query string, là một entry mới; nhánh A/B ngẫu nhiên lúc chạy làm cache chỉ chứa một nhánh; cache theo cả script nên thư viện ổn định nằm chung file với logic hay đổi thì bị vô hiệu theo. Lời khuyên ngược nhau tuỳ trường hợp: tách thư viện ổn định ra file riêng, hoặc gộp thư viện với code dùng nó để cache "thấy" các hàm lười. Hàm trong IIFE bị compile sớm nên được cache.
 - V8 nhấn mạnh các heuristic này là chi tiết cài đặt và sẽ đổi (có thể chuyển sang khoá theo nội dung).
 
 ## Vì sao

@@ -25,7 +25,7 @@ fulltext: true
   - Latency đo hai đầu không khớp.
 
   Sau ~1 tháng họ **bỏ hẳn hướng này** và chuyển logic thật sang Go. Nhân tiện tách một số module thành service riêng cho các team khác nhau sở hữu.
-- **Load test:** phát lại log của ngày đông nhất trong tháng vào staging.
+- **Load test:** replay log của ngày đông nhất trong tháng vào staging.
 - **Shadow test:** Rails xử lý như bình thường rồi gửi bản sao request + response sang Go; Go tự xử lý và so sánh bằng một JSON tokenizer tự viết. Lệch thì báo vào statsd và Slack.
   - Với PUT/POST/DELETE: bọc DAO bằng mock, chỉ *tính* hàng DB dự kiến rồi so với hàng thật, để không ghi đôi.
   - Lệch do trạng thái booking đổi giữa hai lần xử lý: hiếm, kiểm tra bằng tay.

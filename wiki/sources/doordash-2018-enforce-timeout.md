@@ -24,7 +24,7 @@ fulltext: true
 - Đặt timeout theo kiến trúc upstream/downstream: **timeout của request con không được vượt timeout của cha** (quy tắc "Tower of Hanoi timeouts"), nếu không timeout ở cha che mất lỗi lẽ ra bắt được ở con.
 - Với database: CPU và I/O là tài nguyên chịu nặng nhất từ query chậm. Thử vài query nặng nhất trên staging, AWS Performance Insights gợi ý cần instance lớn gấp 1.000 lần. Trên **Aurora** còn quan trọng hơn: mọi node dùng chung storage layer, I/O bất ngờ có thể khiến replica tự khởi động lại khi thấy mình lag quá nhiều.
 - Hạ `statement_timeout` của DB chính từ 30 giây (dài hơn cả Harakiri của uwsgi) xuống **2 giây** trong khoảng một năm, vẫn đang hạ tiếp (cảm hứng từ Thumbtack hạ xuống 1 giây).
-- Vòng phản hồi: PgAnalyze lấy thời gian từng query từ `pg_stat_activity`; lỗi do chạm timeout hiện trong Sentry và New Relic; xem tỉ lệ lỗi hằng tuần, có ủng hộ của tổ chức để sửa.
+- Feedback loop: PgAnalyze lấy thời gian từng query từ `pg_stat_activity`; lỗi do chạm timeout hiện trong Sentry và New Relic; xem tỉ lệ lỗi hằng tuần, có ủng hộ của tổ chức để sửa.
 
 ## Vì sao
 - Timeout biến lỗi tràn tài nguyên âm thầm thành lỗi nhìn thấy được, sửa được, và giữ bán kính hỏng nhỏ.

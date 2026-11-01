@@ -28,7 +28,7 @@ fulltext: true
 
 ## Vì sao
 - Kết quả mô phỏng: 30% job nhanh lên (đều là interactive), 10% chậm đi (đều là batch). Mức sử dụng hiệu dụng (chỉ tính task không bị preempt) giảm dưới 2% trung bình; giảm nhiều nhất vào buổi sáng, khi batch chạy đêm chưa xong mà người dùng đã tới văn phòng chạy interactive.
-- 2016: Cook đã chạy production khoảng 1,5 năm; mở mã nguồn.
+- 2016: Cook đã chạy production khoảng 1,5 năm; đã open source.
 
 ## Bài học cho SWE
 - Nhiều người dùng chung một cluster: công bằng + preemption giải được mâu thuẫn "cho batch dùng hết" và "giữ chỗ cho interactive" mà không cần đoán tải.

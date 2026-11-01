@@ -20,7 +20,7 @@ fulltext: true
 
 ## Bối cảnh
 - Vitess ra đời ở **YouTube** để scale MySQL (theo bài tháng 3/2015 cùng tác giả: metadata cho hàng tỉ lượt xem mỗi ngày, 300 giờ video mới mỗi phút), giấu độ phức tạp của sharding khỏi application layer. Con đường quen thuộc: thêm replica để đọc → shard để ghi → pool replica riêng cho batch và backup → nhân bản sang nhiều data center.
-- Mục tiêu năm 2015: làm cho scale datastore có trạng thái trên Kubernetes **đơn giản như scale app server stateless**.
+- Mục tiêu năm 2015: làm cho scale datastore stateful trên Kubernetes **đơn giản như scale app server stateless**.
 - Theo bài, sharding là "thuốc đắng" (dẫn Asana): làm phức tạp logic ứng dụng và nhân việc quản trị; nhưng trên cloud thì càng cần, vì một node chỉ lớn được tới mức nào đó.
 
 ## Thay đổi chính

@@ -41,7 +41,7 @@ Trang này giữ phần **agent làm việc engineering trên code và hạ tầ
 | Đặc tả bằng test suite hay bản cũ đang chạy | Kiểm được máy móc, không phải viết đặc tả | Chỉ có khi đã có test hoặc bản tham chiếu; repo thiếu test thì phải test tay | [[cloudflare-2026-vinext-nextjs-bang-ai]] [[shopify-2026-helix-native-migration]] [[spotify-2026-honk-migrate-dataset]] |
 | Ví dụ trước/sau, bảng ánh xạ tường minh | Kết quả dự đoán được với bất kỳ model nào | Phải viết trước; phần cần phán đoán vẫn để người | [[allegro-2026-agent-migrate-koin-hilt]] [[spotify-2026-honk-migrate-dataset]] |
 | Đọc trạng thái thật qua MCP | Giá trị đúng nằm ngoài repo (rollout đang chạy) | Thêm tích hợp và quyền cho agent | [[doordash-2026-don-feature-flag-bang-agent]] |
-| Cổng tất định (build, test, coverage, lint) | Không PR hỏng nào lọt; agent tự sửa tới khi qua | Không bắt được bỏ sót ngoài phạm vi test | [[doordash-2026-don-feature-flag-bang-agent]] |
+| Cổng deterministic (build, test, coverage, lint) | Không PR hỏng nào lọt; agent tự sửa tới khi qua | Không bắt được bỏ sót ngoài phạm vi test | [[doordash-2026-don-feature-flag-bang-agent]] |
 | Cổng bằng model khác (so ảnh, review đối kháng) | Bắt được thứ khó đặc tả (UI, kiến trúc) | Tốn token, cần tài liệu chuẩn để đối chiếu | [[shopify-2026-helix-native-migration]] |
 | Lát nhỏ + người duyệt sớm | Phản hồi sớm, diff nhỏ dễ review | Chậm hơn chạy một phát | [[shopify-2026-helix-native-migration]] |
 | Worktree riêng mỗi agent | Chạy song song không sửa chồng | Tốn đĩa/bộ nhớ, công cụ build phải không chia sẻ trạng thái | [[coinbase-2026-mux-concurrency]] [[doordash-2026-don-feature-flag-bang-agent]] |

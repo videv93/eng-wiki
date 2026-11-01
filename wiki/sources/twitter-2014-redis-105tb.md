@@ -24,7 +24,7 @@ fulltext: true
 
 ## Thay đổi chính
 - **Fork Redis 2.4**, thêm hai kiểu dữ liệu, quản lý cluster và log nội bộ (đổi lại bị kẹt ở bản cũ):
-  - **Hybrid List** = danh sách liên kết của các ziplist kích thước cố định theo byte: tránh realloc/memmove ziplist lớn, tránh phải đuổi hàng loạt timeline nhỏ để có chỗ liền cho một timeline lớn, nên latency ghi khi fan-out dự đoán được.
+  - **Hybrid List** = linked list của các ziplist kích thước cố định theo byte: tránh realloc/memmove ziplist lớn, tránh phải đuổi hàng loạt timeline nhỏ để có chỗ liền cho một timeline lớn, nên latency ghi khi fan-out dự đoán được.
   - **BTree** cho range query trên khoá phụ (lấy từ BSD); tốn bộ nhớ metadata.
 - **Cluster bằng proxy**: không để server tự đồng thuận (giữ server "đơn giản, ngốc, nhanh"), không làm ở client (gần 100 project, đẩy thay đổi mất hàng năm). Tách đường dữ liệu nhanh khỏi đường điều khiển chậm; proxy stateless, một cluster leader giữ cái nhìn toàn cục. Theo đo đạc của họ, hop thêm không đáng kể: qua Redis dưới 0,5 ms, qua Finagle (JVM) gần 10 ms; proxy C++ nhanh hơn rõ nên proxy layer chuyển về C/C++.
 - **Insight**: cache ghi log mọi lệnh (chỉ metadata) nhưng **tổng hợp ngay trên máy** rồi gửi bản tóm tắt (Storm tổng hợp) vì gửi log thô tốn khoảng 10% bandwidth; trả lời được top key, traffic gai, số khoá duy nhất. Theo Yao Yue, phần lớn lần "cache lỗi" thật ra là client cấu hình sai hoặc lạm dụng, và cần dữ liệu để chứng minh.

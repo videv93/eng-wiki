@@ -18,7 +18,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 | 2021 | 3. Quy mô lớn | Một cluster 7.500 node: network pod native, 5 API server, EndpointSlices, preflight GPU, team taints, gang scheduling. | [[openai-2021-kubernetes-7500-node]] |
 | 2023 | 3. Quy mô lớn | Incident ChatGPT 20/3: kết nối Redis bẩn khi request bị huỷ trả dữ liệu của user khác; thêm kiểm tra chủ sở hữu. | [[openai-2023-su-co-chatgpt-20-3]] |
 | 2024 | 3. Quy mô lớn | Incident 11/12: service telemetry làm quá tải API server Kubernetes, DNS hỏng, mọi dịch vụ ngừng khoảng 4 giờ; bị khoá ngoài control plane. | [[openai-2024-su-co-12-12]] |
-| 2026 | 4. Điều chỉnh | Symphony: board Linear làm control plane cho Codex, mỗi issue mở luôn có một agent chạy; mở mã nguồn dạng SPEC.md (năm theo Wayback). | [[openai-2026-symphony]] |
+| 2026 | 4. Điều chỉnh | Symphony: board Linear làm control plane cho Codex, mỗi issue mở luôn có một agent chạy; open source dạng SPEC.md (năm theo Wayback). | [[openai-2026-symphony]] |
 
 ## Concept liên quan
 - [[cache-va-invalidation]]

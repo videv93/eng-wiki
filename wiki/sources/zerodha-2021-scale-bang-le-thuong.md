@@ -32,7 +32,7 @@ fulltext: true
 - **Interface ổn định quan trọng hơn cài đặt:** API nội bộ cần được chăm như API công khai, vì nó cho phép thay hẳn hệ thống bên dưới. API sạch của Kite trở thành **Kite Connect**, một nền tảng "brokerage as a platform" cho công ty khác xây sản phẩm.
 - **Thực dụng hơn hoàn hảo:** ví dụ năm 2020 cơ quan quản lý cho khoảng 4 tuần để đổi toàn bộ quy trình bán cổ phiếu, rồi thêm OTP, rồi đổi hiệu lực uỷ quyền.
 - **"Kết nối bằng cách ngắt kết nối":** network API sync dữ liệu khách giữa nhiều phòng ban được thay bằng **PubSub**. Hệ thống không còn biết nhau, nên thêm, sửa, bỏ một hệ ít gây xáo trộn.
-- **Tự host phần mềm mã nguồn mở:** tự chạy Postgres, MySQL, ClickHouse, Redis, Kafka, ELK, Sentry, Grafana, GitLab... Theo Zerodha, cách này vừa rẻ (ví dụ hệ ticket hỗ trợ cho hơn 1.000 người dưới 10.000 USD/năm) vừa cho phép đổi nhanh theo quy định. Họ cảnh báo về hoá đơn SaaS tăng dần và bị khoá vào nhà cung cấp.
+- **Tự host phần mềm open source:** tự chạy Postgres, MySQL, ClickHouse, Redis, Kafka, ELK, Sentry, Grafana, GitLab... Theo Zerodha, cách này vừa rẻ (ví dụ hệ ticket hỗ trợ cho hơn 1.000 người dưới 10.000 USD/năm) vừa cho phép đổi nhanh theo quy định. Họ cảnh báo về hoá đơn SaaS tăng dần và bị khoá vào nhà cung cấp.
 - **Hệ thống luôn có lúc sập:** sự kiện chưa từng thấy (giá dầu âm năm 2020, các nghiệp vụ doanh nghiệp phức tạp) phá hệ thống. Họ canh thời gian batch cuối ngày để còn chỗ xử lý.
 
 ## Bài học cho SWE

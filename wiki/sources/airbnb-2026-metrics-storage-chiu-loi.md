@@ -16,7 +16,7 @@ fulltext: true
 
 **[[airbnb]] · 2026 · 3. Quy mô lớn · Độ khó: Khó** — [bài gốc](https://airbnb.tech/infrastructure/building-a-fault-tolerant-metrics-storage-system-at-airbnb/)
 
-> Bài không nêu tên hệ storage mã nguồn mở bên dưới (chỉ nhắc rollout operator của Grafana và Promxy). Bối cảnh rời vendor: [[airbnb-2026-tu-vendor-den-tu-van-hanh-observability]].
+> Bài không nêu tên hệ storage open source bên dưới (chỉ nhắc rollout operator của Grafana và Promxy). Bối cảnh rời vendor: [[airbnb-2026-tu-vendor-den-tu-van-hanh-observability]].
 
 ## Bối cảnh
 - Airbnb chuyển từ nhà cung cấp metrics hosted sang tự vận hành. Quy mô (2026): **1,3 tỷ time series active** trung bình, **50 triệu sample/giây**, **2,5 PB** dữ liệu logic.

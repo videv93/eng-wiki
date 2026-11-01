@@ -18,7 +18,7 @@ fulltext: true
 
 ## Bối cảnh
 - Mảng Transaction Banking của Goldman Sachs phải **chứng minh với cơ quan quản lý và kiểm toán** rằng hệ thống vẫn chạy khi mất cả một vùng địa lý hoặc khi nhà cung cấp cloud incident lớn.
-- Theo bài, "lên cloud không tự giải quyết mọi thứ", nhất là với **dịch vụ có trạng thái như DB quan hệ**. Họ có nhiều DB quan hệ (RDS Oracle, Aurora PostgreSQL) vì phần mềm bên thứ ba và quy định.
+- Theo bài, "lên cloud không tự giải quyết mọi thứ", nhất là với **dịch vụ stateful như DB quan hệ**. Họ có nhiều DB quan hệ (RDS Oracle, Aurora PostgreSQL) vì phần mềm bên thứ ba và quy định.
 - **Trong một region:** dùng Multi-AZ. RDS Oracle có bản sao sync ở AZ thứ hai; Aurora lưu 6 bản trên 3 AZ, ghi cần quorum 4/6, gồm 1 writer và 2 reader.
 - **Giữa các region:** AWS ra cross-region read replica cho RDS Oracle (cuối 2019) và global database cho Aurora PostgreSQL (đầu 2020). Cả hai **replicate bất đồng bộ**.
 

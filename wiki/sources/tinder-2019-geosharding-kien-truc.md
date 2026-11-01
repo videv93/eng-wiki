@@ -27,7 +27,7 @@ Phần 1 đã chốt thuật toán chia geoshard trên S2 và đóng gói thành
   - lấy gợi ý → tầng logic tính số shard cần query theo vị trí và bán kính → query song song → gộp kết quả.
 - **Multi-index trong một cluster, không multi-cluster.**
   - Multi-cluster cách ly tốt hơn, scale riêng từng shard dễ hơn, nhưng Elasticsearch khi đó chưa query được qua nhiều cluster, nên phải tự fan-out và tự dời document giữa cluster.
-  - Họ chọn multi-index vì đơn giản hơn nhiều cho server và vận hành; shard nóng thì thêm replica.
+  - Họ chọn multi-index vì đơn giản hơn nhiều cho server và vận hành; hot shard thì thêm replica.
 - **Chọn cỡ bằng performance test (JMeter)**, chốt từng biến một thay vì thử mọi tổ hợp:
   - bắt đầu từ cỡ shard: gom vùng đông user nhất vào một shard để giảm query xuyên shard;
   - seed dữ liệu giả theo phân bố tuổi và bộ lọc tuổi thật;

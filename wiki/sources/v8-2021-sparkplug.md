@@ -24,7 +24,7 @@ fulltext: true
 - **Thêm một tầng giữa** Ignition và TurboFan: Sparkplug, compiler không tối ưu (V8 9.1, Chrome 91).
 - **Biên dịch cực nhanh** để có thể lên tầng gần như bất cứ lúc nào: dịch từ bytecode (phần khó như phân giải biến đã làm xong), không có IR, một lượt tuyến tính trên bytecode ("một `switch` trong vòng `for`"). Cái giá là phải port riêng cho từng kiến trúc CPU và gần như không tối ưu, nhưng compiler đơn giản thì dễ port, và tối ưu đã có TurboFan lo.
 - **Giữ khung stack giống hệt interpreter:** debugger, profiler, unwind exception, stack trace, on-stack replacement (OSR) đều chạy gần như không đổi vì với chúng đó vẫn là khung của interpreter; chuyển qua lại giữa interpreter và Sparkplug gần như không tốn chi phí dịch khung. Chỉ khác: ô bytecode offset được thay bằng bảng ánh xạ hai chiều địa chỉ code ↔ offset, và ô trống dùng để cache feedback vector.
-- **Gọi builtin thay vì sinh code:** phần lớn code Sparkplug chỉ là gọi các builtin dùng chung với interpreter cộng control flow; nhờ vậy biên dịch nhanh, ít bộ nhớ, không phải viết lại ngữ nghĩa JavaScript (ít bug, ít attack surface). Thực chất là "tuần tự hoá" việc interpreter làm để bỏ chi phí giải mã và dispatch.
+- **Gọi builtin thay vì sinh code:** phần lớn code Sparkplug chỉ là gọi các builtin dùng chung với interpreter cộng control flow; nhờ vậy biên dịch nhanh, ít bộ nhớ, không phải viết lại ngữ nghĩa JavaScript (ít bug, ít attack surface). Thực chất là "serialize" việc interpreter làm để bỏ chi phí giải mã và dispatch.
 
 ## Vì sao
 - Kết quả (2021): Speedometer tốt hơn 5–10%, thời gian V8 trên main thread trong các benchmark duyệt web ghi lại từ trang thật giảm khoảng 5–15% (theo V8, tuỳ máy và trang).

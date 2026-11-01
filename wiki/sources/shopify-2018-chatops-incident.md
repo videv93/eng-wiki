@@ -18,7 +18,7 @@ year_note: "datePublished 2018-02-13 trên shopify.engineering; bài nhắc talk
 
 ## Bối cảnh
 - Production engineer (PE) của Shopify được coi là chuyên gia xử lý incident, nhưng xử lý incident vẫn rối và mệt: gặp lỗi mới, bám vào triệu chứng, quên các thói quen tốt khi bị áp lực.
-- Shopify có lịch trực riêng cho **IMOC** (incident manager on call) và một chatbot hỗ trợ IMOC.
+- Shopify có lịch on-call riêng cho **IMOC** (incident manager on call) và một chatbot hỗ trợ IMOC.
 
 ## Thay đổi chính
 - **Mô hình vai trò** rút gọn từ Incident Command System (ICS):
@@ -41,7 +41,7 @@ year_note: "datePublished 2018-02-13 trên shopify.engineering; bài nhắc talk
 ## Bài học cho SWE
 - Tách vai **chỉ huy** khỏi vai **sửa**: người chỉ huy giữ bức tranh chung và liên lạc, không chui vào debug ([[xu-ly-su-co-va-on-call]]).
 - Đưa thao tác giảm thiểu (failover, deploy lock) vào kênh chat vừa nhanh vừa để lại dấu vết công khai ([[tu-dong-hoa-van-hanh]]).
-- Mệt mỏi của người trực là rủi ro vận hành; có thể phát hiện bằng thời lượng và tự gọi người thay.
+- Mệt mỏi của on-call engineer là rủi ro vận hành; có thể phát hiện bằng thời lượng và tự gọi người thay.
 
 ## Liên quan
 - [[shopify-2018-pods]] (cùng năm: pod và failover data center mà Spy gọi được)

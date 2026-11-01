@@ -16,7 +16,7 @@ fulltext: true
 
 **[[vitess]] · 2026 · 4. Điều chỉnh · Độ khó: Nâng cao** — [bài gốc](https://vitess.io/blog/2026-09-23-hardening-emergency-reparent-shard/)
 
-> Bài của dự án mã nguồn mở; mọi nhận định là theo các maintainer.
+> Bài của dự án open source; mọi nhận định là theo các maintainer.
 
 ## Bối cảnh
 - **EmergencyReparentShard (ERS)** là failover của Vitess khi primary của shard chết hoặc không liên lạc được. VTOrc dùng ERS để tự xử lý nhiều incident. Primary chết thì shard không ghi được, nên càng nhanh càng tốt, nhưng phải chắc giữ đúng lịch sử transaction.

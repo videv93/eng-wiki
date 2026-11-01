@@ -7,7 +7,7 @@ sources: 4
 # Go
 
 ## Mạch tiến hoá
-Năm 2023, thư viện chuẩn thêm log có cấu trúc `log/slog` sau hơn một năm thiết kế công khai, tách frontend Logger khỏi backend Handler để các thư viện log sẵn có (logrus, zap, logr) dùng chung một backend thay vì bị thay thế [[go-2023-structured-logging-slog]]. Năm 2025, Go 1.24 thêm thử nghiệm `testing/synctest`: goroutine trong một bubble chạy trên đồng hồ giả, để test code đồng thời vừa nhanh vừa tất định [[go-2025-testing-synctest]]. Năm 2024, bài về `math/rand/v2` đặt nguyên tắc đổi thư viện chuẩn khi bị ràng buộc tương thích: sửa v1 tới mức có thể, rồi mới ra v2 chạy song song với v1 [[go-2024-math-rand-v2]]. Sớm hơn cả (12/2013), Playground chạy code không tin cậy trong sandbox và giả lập thời gian, file, network ngay trong runtime [[go-2013-go-playground]].
+Năm 2023, thư viện chuẩn thêm log có cấu trúc `log/slog` sau hơn một năm thiết kế công khai, tách frontend Logger khỏi backend Handler để các thư viện log sẵn có (logrus, zap, logr) dùng chung một backend thay vì bị thay thế [[go-2023-structured-logging-slog]]. Năm 2025, Go 1.24 thêm thử nghiệm `testing/synctest`: goroutine trong một bubble chạy trên đồng hồ giả, để test code đồng thời vừa nhanh vừa deterministic [[go-2025-testing-synctest]]. Năm 2024, bài về `math/rand/v2` đặt nguyên tắc đổi thư viện chuẩn khi bị ràng buộc tương thích: sửa v1 tới mức có thể, rồi mới ra v2 chạy song song với v1 [[go-2024-math-rand-v2]]. Sớm hơn cả (12/2013), Playground chạy code không tin cậy trong sandbox và giả lập thời gian, file, network ngay trong runtime [[go-2013-go-playground]].
 
 ## Timeline
 Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).

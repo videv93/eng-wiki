@@ -22,8 +22,8 @@ fulltext: true
 
 ## Thay đổi chính
 So sánh ba cách:
-- **Prompt**: thêm chỉ dẫn từ chối câu liên quan nhóm được bảo vệ. Dễ làm, recall cao nhưng quá thận trọng (từ chối cả câu hợp lệ), và không tất định.
-- **Stop list**: khớp từ khoá cho các trường hợp nặng nhất, tất định; nhưng không hiểu ngữ cảnh ("Indian" chặn luôn thành phố Indian Wells).
+- **Prompt**: thêm chỉ dẫn từ chối câu liên quan nhóm được bảo vệ. Dễ làm, recall cao nhưng quá thận trọng (từ chối cả câu hợp lệ), và non-deterministic.
+- **Stop list**: khớp từ khoá cho các trường hợp nặng nhất, deterministic; nhưng không hiểu ngữ cảnh ("Indian" chặn luôn thành phố Indian Wells).
 - **Classifier**: BERT tinh chỉnh, nhanh, chỉnh được ngưỡng precision/recall. Không có dữ liệu sẵn nên tự dựng: query thật về bất động sản, chèn cụm từ phân biệt để tạo mẫu vi phạm, mẫu do chuyên gia pháp lý viết; sinh câu trả lời bằng LLM rồi **gán nhãn theo từng câu** (câu trả lời dài thường chỉ có một câu vi phạm); LLM gán nhãn yếu rồi người duyệt; tăng dữ liệu bằng dịch ngược, diễn đạt lại. Thêm dữ liệu câu trả lời làm precision tăng ở cùng recall.
 
 **Guardrail kết hợp cả ba**, đang thử nội bộ:
@@ -31,11 +31,11 @@ So sánh ba cách:
 - Vòng cải tiến: phản hồi người dùng và mẫu ngẫu nhiên cho người duyệt; sai thì cập nhật stop list và thêm mẫu gần biên quyết định cho classifier. Service dùng được cho cả việc khác như phân tích transcript cuộc gọi.
 
 ## Vì sao
-- LLM là xác suất; ràng buộc pháp lý cần một lớp kiểm soát tất định và đo được bên ngoài model ([[ha-tang-llm-inference]]).
+- LLM là xác suất; ràng buộc pháp lý cần một lớp kiểm soát deterministic và đo được bên ngoài model ([[ha-tang-llm-inference]]).
 
 ## Bài học cho SWE
 - Guardrail nên là service riêng chạy cả trước lẫn sau model, không chỉ là câu trong prompt.
-- Kết hợp luật tất định cho ca nặng và classifier chỉnh ngưỡng cho ca mơ hồ.
+- Kết hợp luật deterministic cho ca nặng và classifier chỉnh ngưỡng cho ca mơ hồ.
 - Gán nhãn ở mức câu cho đầu ra dài.
 
 ## Liên quan

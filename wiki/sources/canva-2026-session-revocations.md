@@ -26,7 +26,7 @@ fulltext: true
 - **Định dạng nhị phân:** mỗi thu hồi (principal + mốc thời gian đăng nhập, vài bit cờ cho các loại thu hồi khác) gói vào **16 byte**; mỗi khối là **mảng phẳng đã sắp xếp**, tra bằng binary search ngay trên byte tải về, không cần chuyển đổi. Bộ nhớ giảm **87,5%** (8 lần) so với giữ nhiều object Java mỗi bản ghi.
 - **Worker bất đồng bộ** quét DB, lấy lô thu hồi mới, chèn vào khối mới nhất rồi ghi lại lên S3.
   - Chạy nhiều bản worker để high availability; tránh mất cập nhật bằng **PUT có điều kiện** (optimistic concurrency): chỉ ghi nếu khối chưa đổi từ lúc đọc.
-  - **Bầu leader bằng ZooKeeper chỉ là tối ưu** để bớt xung đột, **không phải cơ chế đúng đắn**: một node có thể dừng tạm lâu rồi tỉnh dậy ghi đè, chỉ có điều kiện PUT chặn được.
+  - **Leader election bằng ZooKeeper chỉ là tối ưu** để bớt xung đột, **không phải cơ chế đúng đắn**: một node có thể dừng tạm lâu rồi tỉnh dậy ghi đè, chỉ có điều kiện PUT chặn được.
   - Độ phức tạp O(N²) trên lý thuyết, nhưng gom vài trăm bản ghi mỗi lô thì vẫn đạt **hơn 2.000 thu hồi/giây**, dư so với nhu cầu; bottleneck thực tế là network latency.
 - **Gateway cập nhật liên tục** bằng **GET có điều kiện** (chỉ tải lại khối nếu đã đổi): kể cả 1 triệu thu hồi trong 30 phút cũng chỉ 16 MB, vài lần mỗi phút. Khối cũ hơn 12 giờ thì bỏ.
 - Kết quả: deploy nhanh hơn; **chỉ còn 2 read replica** (để dự phòng); tải DB giờ theo tốc độ ghi và traffic, không còn theo số pod khởi động cùng lúc.

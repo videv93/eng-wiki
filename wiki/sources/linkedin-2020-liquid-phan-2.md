@@ -21,7 +21,7 @@ fulltext: true
 - Workload của LinkedIn là **browsing**: một trang cần một subgraph nhỏ nhưng phức tạp, tức query có hàng chục tới hàng trăm ràng buộc cạnh, toàn là self-join và lookup ngẫu nhiên.
 
 ## Thay đổi chính
-- **Index băm thay vì B-tree:** ở quy mô terabyte, một lần dò B-tree tốn hàng chục L3 cache miss; index băm + VList của LIquid tốn 2–3 miss. Kích thước tập (fan-out) lưu sẵn ở bảng băm cấp trên, đọc được trong 1 miss, nên phát hiện skew (đỉnh có fan-out cực lớn) trước khi trả giá.
+- **Index băm thay vì B-tree:** ở quy mô terabyte, một lần dò B-tree tốn hàng chục L3 cache miss; index băm + VList của LIquid tốn 2–3 miss. Kích thước tập (fan-out) lưu sẵn ở hash table cấp trên, đọc được trong 1 miss, nên phát hiện skew (đỉnh có fan-out cực lớn) trước khi trả giá.
 - **Không dùng đại số quan hệ để thực thi:** kết quả dạng bảng sinh tích Descartes giả (cặp (Java, Oracle) lặp nhiều lần dù chỉ có một cạnh); với query có chu trình (tam giác) thì plan select-project-join chậm hơn tối ưu về tiệm cận (worst-case optimal join).
 - **Query planner động** dựa trên thoả mãn ràng buộc: plan không cố định từ đầu, mỗi bước thoả ràng buộc rẻ nhất còn lại, dựa vào kích thước tập tra được trong thời gian hằng.
 - **Ngôn ngữ là Datalog**, chỉ cho khẳng định quan hệ Edge, mọi rule quy về Edge; ghép được (composable). Kết quả là bảng như SQL hoặc subgraph.

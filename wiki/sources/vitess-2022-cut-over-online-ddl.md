@@ -16,7 +16,7 @@ fulltext: true
 
 **[[vitess]] · 2022 · 3. Quy mô lớn · Độ khó: Nâng cao** — [bài gốc](https://vitess.io/blog/2022-04-06-online-ddl-vitess-cut-over/)
 
-> Bài kỹ thuật của dự án mã nguồn mở Vitess, không phải câu chuyện của một công ty. Wiki giữ vì nó giải thích bước khó nhất của online schema change, thứ mà GoCardless, GitHub, Etsy đều phải đối mặt.
+> Bài kỹ thuật của dự án open source Vitess, không phải câu chuyện của một công ty. Wiki giữ vì nó giải thích bước khó nhất của online schema change, thứ mà GoCardless, GitHub, Etsy đều phải đối mặt.
 
 ## Bối cảnh
 - **Online DDL** (pt-online-schema-change, fb-osc, gh-ost, Vitess): tạo **bảng bóng** với schema mới, chép dữ liệu, bắt kịp thay đổi, rồi **cut-over**: đổi tên bảng gốc đi và đưa bảng bóng vào chỗ.

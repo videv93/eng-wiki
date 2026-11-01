@@ -26,7 +26,7 @@ fulltext: true
   - **Instagram (2012):** khoảng 30 triệu user, shard logic bằng hàng nghìn schema trên vài máy vật lý, ánh xạ trong ứng dụng, không proxy. Đổi lại, query xuyên shard và việc dời schema do ứng dụng lo, và gắn với ID kiểu riêng ([[instagram-2011-sharding-ids]]).
 - **Đưa vào Postgres:** **Citus** (fork năm 2011, thành extension năm 2016), mô hình coordinator/worker. Theo PlanetScale: coordinator thành bottleneck, quản lý shard và backup nửa thủ công. PgDog, Aurora Limitless thì làm proxy hoặc router; resharding và schema change vẫn nặng tay.
 - **Giấu khoá shard:** Spanner (paper 2012, dịch vụ 2017), CockroachDB, Yugabyte tự chia và dời dữ liệu. Theo PlanetScale, vì không phải Postgres thật nên hạn chế extension và tính năng, và khó đoán vị trí dữ liệu: các dòng liên quan có thể trôi sang nơi khác, làm latency tăng.
-- **Lập trường của PlanetScale:** shard tường minh (người dùng kiểm soát) trên Postgres thật, router không trạng thái scale ngang, và tự lo backup, failover, schema change. Đây là lập luận cho sản phẩm Neki của họ.
+- **Lập trường của PlanetScale:** shard tường minh (người dùng kiểm soát) trên Postgres thật, router stateless scale ngang, và tự lo backup, failover, schema change. Đây là lập luận cho sản phẩm Neki của họ.
 
 ## Bài học cho SWE
 - Mẫu lặp lại ở nhiều công ty: **một primary → replica → shard trong ứng dụng → tách tầng định tuyến thành hệ thống riêng** (YouTube/Vitess, Facebook/TAO, Figma/DBProxy). Xem [[sharding-va-tach-database]].

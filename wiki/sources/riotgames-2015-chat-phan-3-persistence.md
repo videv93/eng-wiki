@@ -19,7 +19,7 @@ fulltext: true
 > Phần 3/3 của series chat League of Legends. Phần 2 (server): [[riotgames-2015-chat-phan-2-servers]].
 
 ## Bối cảnh
-- Chat dựng trên ejabberd (mã nguồn mở), vốn chỉ hỗ trợ Mnesia hoặc ODBC. Lúc đầu chọn **MySQL** vì quy mô chưa là vấn đề và team quen. Mỗi shard ba máy MySQL: primary, backup, ETL. Dữ liệu: danh sách bạn (roster) và metadata, danh sách chặn, tin nhắn offline.
+- Chat dựng trên ejabberd (open source), vốn chỉ hỗ trợ Mnesia hoặc ODBC. Lúc đầu chọn **MySQL** vì quy mô chưa là vấn đề và team quen. Mỗi shard ba máy MySQL: primary, backup, ETL. Dữ liệu: danh sách bạn (roster) và metadata, blocklist, tin nhắn offline.
 - Khi người chơi tăng, primary quá tải: user không tải được danh sách bạn, không mời bạn được. Ba nỗi đau:
   - chỉ **scale dọc** được (thêm RAM, ổ FusionIO rất đắt);
   - primary là **single point of failure**; trục trặc nhỏ không đủ kích hoạt failover vẫn gây timeout, incident lớn thành downtime và nhiều việc tay;

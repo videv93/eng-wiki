@@ -16,7 +16,7 @@ fulltext: true
 
 **[[openai]] · 2026 · 4. Điều chỉnh · Độ khó: Trung bình** — [bài gốc](https://openai.com/index/open-source-codex-orchestration-symphony/)
 
-> Bài của nhà phát triển Codex kể công cụ nội bộ của chính mình rồi mở mã nguồn; số liệu do OpenAI tự báo, mọi nhận định là theo OpenAI.
+> Bài của nhà phát triển Codex kể công cụ nội bộ của chính mình rồi open source; số liệu do OpenAI tự báo, mọi nhận định là theo OpenAI.
 
 ## Bối cảnh
 - Sáu tháng trước bài này, một team ở OpenAI quyết định repo của một công cụ nội bộ **không có dòng code nào do người viết**, mọi thứ do Codex sinh ra; họ dựng repo thân thiện với agent, đầu tư mạnh vào test tự động và guardrail.
@@ -29,7 +29,7 @@ fulltext: true
 - **Kết quả, theo OpenAI:** số PR được merge ở vài team tăng 500% trong ba tuần đầu; product manager và designer tự tạo yêu cầu tính năng và nhận lại gói review kèm video chạy tính năng trong sản phẩm thật; việc thăm dò rẻ tới mức tạo ticket thử rồi bỏ là bình thường.
 - **Đánh đổi:** giao ở mức ticket thì mất khả năng chỉnh agent giữa chừng; khi kết quả lệch hẳn, team không sửa tay mà **thêm guardrail và skill** (chạy test e2e, điều khiển app qua Chrome DevTools, smoke test QA), viết lại tài liệu cho rõ "thế nào là tốt". Việc mơ hồ, cần phán đoán vẫn làm bằng phiên tương tác.
 - **Mục tiêu thay vì chuyển trạng thái cứng:** bản đầu chỉ bảo agent "implement task"; sau cho agent công cụ (`gh`, đọc log CI) và giao mục tiêu (đóng PR cũ, báo cáo việc xong và việc bỏ).
-- **Chính Symphony:** bản đầu là một phiên Codex trong `tmux` poll Linear và sinh sub-agent, không ổn định; bản hai nằm trong repo chính đã có harness; bản mở mã nguồn là một file `SPEC.md` cộng bản tham chiếu bằng Elixir (chọn vì nguyên thuỷ giám sát tiến trình đồng thời), do Codex viết; Codex được nhờ implement spec bằng TypeScript, Go, Rust, Java, Python để tìm chỗ mơ hồ. Quy trình làm việc trước đây người làm theo mà không viết ra nay nằm trong `WORKFLOW.md`. Nói chuyện với Codex qua **App Server** (JSON-RPC, chế độ headless); token Linear không lộ cho sub-agent nhờ dynamic tool call `linear_graphql` thay vì đưa token vào container.
+- **Chính Symphony:** bản đầu là một phiên Codex trong `tmux` poll Linear và sinh sub-agent, không ổn định; bản hai nằm trong repo chính đã có harness; bản open source là một file `SPEC.md` cộng bản tham chiếu bằng Elixir (chọn vì nguyên thuỷ giám sát tiến trình đồng thời), do Codex viết; Codex được nhờ implement spec bằng TypeScript, Go, Rust, Java, Python để tìm chỗ mơ hồ. Quy trình làm việc trước đây người làm theo mà không viết ra nay nằm trong `WORKFLOW.md`. Nói chuyện với Codex qua **App Server** (JSON-RPC, chế độ headless); token Linear không lộ cho sub-agent nhờ dynamic tool call `linear_graphql` thay vì đưa token vào container.
 
 ## Vì sao
 - Theo OpenAI, phiên và PR chỉ là phương tiện; công việc vốn được tổ chức theo đầu việc (issue, milestone), nên đặt điều phối ở đó thì người không phải giám sát từng phiên.

@@ -8,7 +8,7 @@ difficulty: "Khó"
 assessed_by: wiki
 roadmap: "3. Vận hành & độ tin cậy"
 url: "https://airbnb.tech/infrastructure/beyond-synthetic-testing-capturing-and-replaying-real-database-workloads-at-airbnb/"
-tags: "capture and replay, ProxySQL query logging, Log Mover sidecar, Log Processor, bucket 5 phút, rewrite last_insert_id, replay only, replay and compare, expected start time, MySQL 5.7 sang 8.0, query cache, innodb_autoinc_lock_mode, ORDER BY không tất định"
+tags: "capture and replay, ProxySQL query logging, Log Mover sidecar, Log Processor, bucket 5 phút, rewrite last_insert_id, replay only, replay and compare, expected start time, MySQL 5.7 sang 8.0, query cache, innodb_autoinc_lock_mode, ORDER BY non-deterministic"
 concepts: ["load-test-va-capacity", "migration-khong-downtime"]
 fulltext: true
 ---

@@ -24,7 +24,7 @@ read_via: browser
 ## Thay đổi chính
 - Dùng **dbt** biến đổi **hàng trăm bảng** thành **vài chục certified dataset** mỗi vài giờ, ví dụ bảng session có sẵn cột "Submitted"; tỉ lệ gửi là trung bình một cột.
 - Certified: định nghĩa metric do nhóm liên chức năng thống nhất, có test tự động, có tài liệu từng trường.
-- Một biến thể bảng session gắn sẵn thí nghiệm và nhánh, nên đọc kết quả A/B chỉ cần group by; dashboard nhập tên test là ra metric chuẩn và kiểm định ý nghĩa thống kê.
+- Một biến thể bảng session gắn sẵn thí nghiệm và nhánh, nên đọc kết quả A/B chỉ cần group by; dashboard nhập tên test là ra metric chuẩn và kiểm định statistical significance.
 - Prototype mô hình dự đoán lead thành giao dịch trong **chưa tới một ngày** nhờ dataset sẵn.
 - Self-serve theo ba hướng: dashboard certified cho khoảng 80% câu hỏi lặp lại; "80-20 analytics" (dùng proxy để trả lời nhanh phần lớn câu hỏi mới); đào tạo stakeholder biết SQL.
 

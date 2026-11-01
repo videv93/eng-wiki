@@ -22,7 +22,7 @@ fulltext: true
 
 ## Thay đổi chính
 - **Danh sách server ảo hoá:** bản cũ giữ mọi view và icon (cả icon động) trong bộ nhớ dù không hiển thị. Bản mới chỉ giữ phần đang thấy: người có hơn 100 server giảm 14% bộ nhớ lúc khởi động, khởi động nhanh hơn 10%.
-- **Chat list (vốn đã native):** tái sử dụng (recycle) component và mosaic ảnh, nạp lười phần ít dùng (spoiler, overlay upload), đo kích thước nhanh hơn, đổ sẵn pool recycle trước khi người dùng mở chat: tới 60% ít frame chậm hơn, khoảng 12% ít bộ nhớ hơn.
+- **Chat list (vốn đã native):** tái sử dụng (recycle) component và mosaic ảnh, lazy load phần ít dùng (spoiler, overlay upload), đo kích thước nhanh hơn, đổ sẵn pool recycle trước khi người dùng mở chat: tới 60% ít frame chậm hơn, khoảng 12% ít bộ nhớ hơn.
 - **Emoji picker Android viết lại native:** bản React Native hiện khung trắng khi cuộn nhanh trên máy yếu, có khi hết bộ nhớ. Theo Discord, tối ưu từng phần không đủ nên chấp nhận Android native, iOS vẫn React Native; sẽ xem lại khi lên New Architecture của React Native.
 - Media proxy hỗ trợ WebP động (2024): đổi emoji động từ GIF sang WebP, máy yếu hiện được 60 fps.
 - **Danh sách:** năm 2023 chuyển ChannelList sang FlashList của Shopify (không cần biết trước kích thước phần tử), nhưng nó hay trắng khung trên Android yếu nên quay lại FastList tự viết. Viết thêm FastestList dùng RecyclerView native và "view portaling": phía native dời view JS đã render khi vào viewport, nên biết lúc không còn view để vẽ placeholder thay vì trắng khung chờ JS. Dùng cho GIF/sticker picker, danh sách DM, danh sách thành viên.

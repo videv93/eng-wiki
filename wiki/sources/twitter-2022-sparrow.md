@@ -8,7 +8,7 @@ difficulty: "Cơ bản"
 assessed_by: wiki
 roadmap: "2. Lõi dữ liệu & mở rộng"
 url: "https://blog.x.com/engineering/en_us/topics/infrastructure/2022/twitter-sparrow-tackles-data-storage-challenges-of-scale"
-tags: "log pipeline, batch sang streaming, Kafka, Google Pub/Sub, Apache Beam, Dataflow, BigQuery, GCS, độ tươi dữ liệu"
+tags: "log pipeline, batch sang streaming, Kafka, Google Pub/Sub, Apache Beam, Dataflow, BigQuery, GCS, freshness dữ liệu"
 concepts: ["pipeline-du-lieu-va-analytics", "stream-processing"]
 fulltext: true
 ---

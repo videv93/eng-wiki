@@ -24,8 +24,8 @@ fulltext: true
 ## Thay đổi chính
 - **Web:** NetScaler load balancing và cache tĩnh, Apache + mod_fastcgi, app server Python; Python không phải bottleneck vì chủ yếu chờ RPC; dưới 100 ms mỗi trang. Cache nhiều tầng: HTML dựng sẵn, cache dòng trong DB, object Python, giá trị tính sẵn đẩy vào bộ nhớ từng app server.
 - **Video:** mỗi video nằm trên một mini-cluster nhiều máy; lighttpd thay Apache (epoll, nhiều process). Video phổ biến đẩy lên **CDN**; video ít xem (1–20 lượt/ngày) phục vụ từ colo của YouTube, nơi truy cập đĩa ngẫu nhiên kiểu long tail nên **cache ít tác dụng**, phải tune RAID và bộ nhớ.
-- **Thumbnail** khó hơn video: số lượng gấp khoảng 4, nhiều file nhỏ gây seek, giới hạn file mỗi thư mục của ext3; squid trước Apache từ 300 xuống 20 request/giây khi tải tăng; máy mới dựng mất hơn 24 giờ, reboot mất 6–10 giờ làm ấm cache. Giải bằng **BigTable** (gom file nhỏ, cache nhiều tầng xuyên colo).
-- **Database:** một server → master + nhiều read slave → partition → **shard theo user**. Slave đơn luồng tụt sau master; tạm thời tách hai cluster: pool phục vụ xem video được ưu tiên, tính năng mạng xã hội sang cluster kém hơn. Sharding giảm 30% phần cứng và replica lag về 0.
+- **Thumbnail** khó hơn video: số lượng gấp khoảng 4, nhiều file nhỏ gây seek, giới hạn file mỗi thư mục của ext3; squid trước Apache từ 300 xuống 20 request/giây khi tải tăng; máy mới dựng mất hơn 24 giờ, reboot mất 6–10 giờ cache warming. Giải bằng **BigTable** (gom file nhỏ, cache nhiều tầng xuyên colo).
+- **Database:** một server → master + nhiều read slave → partition → **shard theo user**. Slave single-threaded tụt sau master; tạm thời tách hai cluster: pool phục vụ xem video được ưu tiên, tính năng mạng xã hội sang cluster kém hơn. Sharding giảm 30% phần cứng và replica lag về 0.
 - **Data center:** từ managed hosting (sống bằng thẻ tín dụng) sang colocation để tự quyết phần cứng và hợp đồng network; 5–6 DC cộng CDN.
 
 ## Vì sao
@@ -34,7 +34,7 @@ fulltext: true
 ## Bài học cho SWE
 - Với workload long tail, thêm cache không cứu được; tối ưu đường đĩa ngẫu nhiên.
 - Hàng triệu file nhỏ là bài toán khác hẳn file lớn.
-- Replica đọc mua được thời gian nhưng không mua được write; khi lag do slave đơn luồng, shard là bước tiếp.
+- Replica đọc mua được thời gian nhưng không mua được write; khi lag do slave single-threaded, shard là bước tiếp.
 
 ## Liên quan
 - [[sharding-va-tach-database]] · [[cache-va-invalidation]] · [[chi-phi-ha-tang]]

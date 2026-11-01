@@ -16,7 +16,7 @@ fulltext: true
 
 **[[basecamp]] · 2019 · 3. Quy mô lớn · Độ khó: Cơ bản** — [bài gốc](https://m.signalvnoise.com/basecamp-2-and-basecamp-3-search-outage-report/)
 
-> Báo cáo gửi khách kèm timeline cập nhật theo giờ; không nêu tên nhà cung cấp hay nguyên nhân gốc.
+> Báo cáo gửi khách kèm timeline cập nhật theo giờ; không nêu tên nhà cung cấp hay root cause.
 
 ## Bối cảnh
 - Basecamp 2 và tính năng search của Basecamp 3 phụ thuộc vào các kết nối network tới một nhà cung cấp cloud.

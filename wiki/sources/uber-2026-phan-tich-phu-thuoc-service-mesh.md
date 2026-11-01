@@ -19,7 +19,7 @@ fulltext: true
 > Bài đầu của một cặp; bài sau dùng kết quả này để chặn retry storm: [[uber-2026-chong-retry-storm]].
 
 ## Bối cảnh
-- Trong kiến trúc microservice của Uber, khi một request lỗi ở service gốc, khó biết phụ thuộc hạ nguồn nào gây ra; không thể trông vào service owner nhớ hết phụ thuộc (nhất là gián tiếp) vì chúng đổi liên tục. Biết phụ thuộc nào là **fail-close** (hỏng là kéo service gọi hỏng theo, lan tới gốc) và nào là **fail-open** cho phép alert theo phụ thuộc, tìm nguyên nhân gốc nhanh hơn, giảm alert gọi người, và chọn đường gọi đáng đầu tư.
+- Trong kiến trúc microservice của Uber, khi một request lỗi ở service gốc, khó biết phụ thuộc hạ nguồn nào gây ra; không thể trông vào service owner nhớ hết phụ thuộc (nhất là gián tiếp) vì chúng đổi liên tục. Biết phụ thuộc nào là **fail-close** (hỏng là kéo service gọi hỏng theo, lan tới gốc) và nào là **fail-open** cho phép alert theo phụ thuộc, tìm root cause nhanh hơn, giảm alert gọi người, và chọn đường gọi đáng đầu tư.
 - **Vì sao không dùng tracing:** lấy mẫu trace 0,01% và API có availability 99,9% thì xác suất lấy được một request lỗi là 1 trên 10 triệu; API 500 request/giây cần khoảng 5,5 giờ cho một mẫu lỗi, và khoảng 2 ngày 8 giờ cho 10 mẫu lỗi của một phụ thuộc (API có hàng trăm phụ thuộc), lúc đó đường gọi có thể đã đổi nhiều lần. Lấy mẫu toàn bộ quá đắt (hơn 99,9% request không lỗi); tail sampling (lỗi mới lấy) theo Uber không dễ làm và hạ tầng quá tốn.
 - Proxy trên host (**Muttley**) có metric thành công/lỗi nhưng chỉ biết service gọi, không biết endpoint nào của service gọi đang xử lý, nên tương quan chỉ ở mức gộp, độ phân giải thấp.
 
