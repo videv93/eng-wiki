@@ -240,5 +240,17 @@ class ShapeTerms(unittest.TestCase):
         self.assertTrue(hits("đổi hình dạng tải", review=True))
 
 
+class FalsePositiveTerms(unittest.TestCase):
+    def test_true_positives(self):
+        self.assertEqual("bloom filter có false positive nên", fixed("bloom filter có dương tính giả nên"))
+        self.assertEqual("chỉnh tỉ lệ false positive của Bloom filter", fixed("chỉnh tỉ lệ dương tính giả của Bloom filter"))
+        self.assertEqual("false positive và false negative", fixed("dương tính sai và âm tính giả"))
+        self.assertEqual("ít false negative", fixed("ít âm tính sai"))
+
+    def test_false_positives(self):
+        for s in ["false positive và false negative giữ nguyên", "theo dõi tỉ lệ dự đoán dương tính", "ghi lại như một thử nghiệm âm tính", "hệ trung tâm tính tiền", "tâm tính giả vờ"]:
+            self.assertEqual([], hits(s), s)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=1)

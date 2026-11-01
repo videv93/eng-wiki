@@ -22,7 +22,7 @@ fulltext: true
 - Hệ tracing dựa trên OpenTelemetry theo request từ app của member xuống mọi service. **Lấy mẫu đầu 1%** mà vẫn sinh khoảng **0,8 nghìn tỉ span và 200 TB chưa nén mỗi ngày**.
 - Mục tiêu: ingest đầu-cuối dưới 10 giây; liệt kê trace trong cửa sổ 2 giờ p99 dưới 2,5 giây; lấy một trace theo ID dưới 750 ms; giữ 7 ngày, storage phân tầng, index tuỳ chỉnh, cô lập workload query, hỗ trợ KQL.
 - Kiến trúc: 3 data center, mỗi nơi một cluster ClickHouse 22 shard, nạp từ PubSub qua tầng ingester. **Red-black:** ghi vào hai cluster, đọc một, cluster kia sẵn sàng thay; cluster thứ ba để kiểm tra. Schema phẳng, thuộc tính span đi kèm; replication cục bộ 3 bản; nén khoảng 5 lần; mỗi node nhận 350.000 span/giây ổn định, đỉnh hơn 1,2 triệu.
-- Tối ưu: xếp cột cardinality thấp lên đầu khoá sắp xếp, partition lại theo trường thật sự hay query, chỉnh tỉ lệ dương tính giả của Bloom filter ở cột rẻ: query dưới 2 giây.
+- Tối ưu: xếp cột cardinality thấp lên đầu khoá sắp xếp, partition lại theo trường thật sự hay query, chỉnh tỉ lệ false positive của Bloom filter ở cột rẻ: query dưới 2 giây.
 
 ## Phần 2: metadata của metric (2025–2026)
 - Di sản RRDtool: mỗi metric vẫn được gọi bằng một chuỗi ghép 2–6 chiều (ví dụ `my-server/responses.status.200.rrd`), user dùng regex trên chuỗi để vẽ nhiều series. **Hơn 13 tỉ metric**, khoảng 30% thay mới mỗi ngày, hàng triệu graph và alert, hàng chục công cụ phụ thuộc.
