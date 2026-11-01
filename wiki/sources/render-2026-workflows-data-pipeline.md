@@ -40,7 +40,7 @@ fulltext: true
 - Pipeline xếp theo **khoảng cách thời gian** thay vì phụ thuộc thật sẽ vừa chạy thừa vừa khó gỡ lỗi; một **sentinel** từ bước trước là thay đổi nhỏ nhất có giá trị nhất ([[pipeline-du-lieu-va-analytics]]).
 - Chạy lại cả pipeline "cho chắc" là chi phí ẩn của việc không biết dữ liệu đã sẵn chưa ([[chi-phi-ha-tang]]).
 - Chọn bộ điều phối theo cỡ team: Airflow hợp với hàng trăm DAG ([[shopify-2022-airflow]]), quá nặng cho hai người.
-- Câu hỏi "dữ liệu xong chưa?" của người dùng là tín hiệu về độ tươi chưa được đo; ghi event mỗi task cho phép trả lời bằng dữ liệu.
+- Câu hỏi "dữ liệu xong chưa?" của người dùng là tín hiệu về freshness chưa được đo; ghi event mỗi task cho phép trả lời bằng dữ liệu.
 - Tách lõi logic khỏi SDK của nền tảng điều phối giữ đường lui khi phải đổi công cụ.
 
 ## Liên quan

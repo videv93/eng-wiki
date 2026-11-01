@@ -29,7 +29,7 @@ fulltext: true
 
 ## Bài học cho SWE
 - Migration không nhất thiết phải chuyển hết dữ liệu cũ: để nguồn cũ read-only, chỉ chuyển khi có thay đổi, và **chia không gian định danh** (đánh số từ 30000) để tránh nhập nhằng ([[migration-khong-downtime]]).
-- CI là hạ tầng sản xuất của một dự án mã nguồn mở; khi nó do bên thứ ba vận hành và không can thiệp được, cách sửa có thể là đổi nhà cung cấp chứ không phải thêm tài nguyên.
+- CI là hạ tầng sản xuất của một dự án open source; khi nó do bên thứ ba vận hành và không can thiệp được, cách sửa có thể là đổi nhà cung cấp chứ không phải thêm tài nguyên.
 - Phụ thuộc vào một nền tảng không chỉ là kỹ thuật: dòng tiền (Sponsors) cũng là một điểm khoá.
 
 ## Liên quan

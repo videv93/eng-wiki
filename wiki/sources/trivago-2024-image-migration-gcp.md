@@ -31,7 +31,7 @@ fulltext: true
   - liệt kê stakeholder, yêu cầu, pipeline và giới hạn theo luồng dữ liệu (hơn một tháng);
   - **API trước**: thống nhất schema Swagger với hai team dùng để họ làm song song;
   - MySQL managed, chuẩn hoá bảng, **sinh ID ảnh ngay trong DB**, bỏ pipeline ID đắt tiền chạy trên AWS;
-  - ingest batch bằng **Apache Beam (Dataflow)**; ID thống nhất giúp khử trùng ảnh cùng URL hay từ nhiều đối tác; ảnh ở GCS sau CDN;
+  - ingest batch bằng **Apache Beam (Dataflow)**; ID thống nhất giúp dedup ảnh cùng URL hay từ nhiều đối tác; ảnh ở GCS sau CDN;
   - thống nhất schema topic Kafka với các team consumer.
 - **Go-live theo giai đoạn qua A/B test:** staging nối với staging của các team liên quan vài tuần; production theo thứ tự API (công cụ admin, Business Studio) → pipeline ảnh chính → gallery. Phải viết thêm thành phần **làm nóng cache CDN** để nhóm dùng hạ tầng mới không bị bất lợi so với control.
 - **Kết quả:** khách sạn đổi ảnh chính thấy trên trivago sau vài giây, so với khoảng một ngày ở hạ tầng AWS cũ.

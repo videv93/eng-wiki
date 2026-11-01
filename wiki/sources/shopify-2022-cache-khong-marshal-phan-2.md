@@ -28,7 +28,7 @@ fulltext: true
 - **Bản mã hoá riêng cho ActiveRecord**, gồm cả association và tham chiếu vòng; khi đọc mà tên class hay association không còn, ném lỗi rõ ràng và coi như cache miss. Hệ quả: trong lúc deploy đổi tên class, các key liên quan bị vô hiệu và phải nạp lại, chấp nhận được vì sau deploy cache chạy lại bình thường.
 - Gặp bug của `msgpack-ruby` (extension type không áp cho lớp con của Hash như `HashWithIndifferentAccess`), gửi PR sửa (bản 1.4.3).
 - **95% payload** mã hoá được ngay; 5% cuối là long tail. Thêm type cho `TimeWithZone`, `Set`, rồi một type bắt mọi object có `as_pack`/`from_pack`, và module cho Struct/T::Struct. Khi log xác nhận không còn payload Marshal, bỏ hẳn Marshal.
-- Kết quả: cache **an toàn mặc định**; tỉ lệ đầy của memcached giảm rõ (MessagePack gọn hơn). Mở mã nguồn thành thư viện Paquito.
+- Kết quả: cache **an toàn mặc định**; tỉ lệ đầy của memcached giảm rõ (MessagePack gọn hơn). Open source thành thư viện Paquito.
 
 ## Vì sao
 - Định dạng có tiền tố phiên bản và danh sách kiểu tường minh biến lỗi tương thích từ "sập" thành "cache miss" ([[cache-va-invalidation]]).

@@ -16,7 +16,7 @@ fulltext: true
 
 **[[go]] · 2013 · 2. Tăng trưởng · Độ khó: Nâng cao** — [bài gốc](https://go.dev/blog/playground)
 
-> Dự án ngôn ngữ mã nguồn mở. Bài tự ghi chú là không còn mô tả bản Playground hiện tại.
+> Dự án ngôn ngữ open source. Bài tự ghi chú là không còn mô tả bản Playground hiện tại.
 
 ## Bối cảnh
 - Playground (9/2010) cho chạy chương trình Go bất kỳ từ trình duyệt, dùng trong tài liệu, tour, slide. Ba phần: backend trên máy của Google (compile + chạy, trả output qua RPC), frontend trên App Engine (nhận HTTP, gọi backend, có cache), client JavaScript.

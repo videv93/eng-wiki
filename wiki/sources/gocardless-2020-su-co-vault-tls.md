@@ -23,7 +23,7 @@ fulltext: true
 
 ## Diễn biến
 - **25/10/2020, sập toàn bộ 22 phút (07:32–07:54 GMT):** API, dashboard, trang thanh toán.
-- **Nguyên nhân gốc rất đơn giản:** chứng chỉ TLS của Vault hết hạn. Thực ra cert-manager **đã gia hạn**, nhưng Vault không tự nạp lại chứng chỉ (cần restart hoặc `SIGHUP`), và họ chưa có automation cho việc đó.
+- **Root cause rất đơn giản:** chứng chỉ TLS của Vault hết hạn. Thực ra cert-manager **đã gia hạn**, nhưng Vault không tự nạp lại chứng chỉ (cần restart hoặc `SIGHUP`), và họ chưa có automation cho việc đó.
 - **Bộ khuếch đại:** dù chạy `-once`, envconsul vẫn định kỳ gia hạn lease với Vault. Gia hạn thất bại thì nó thoát, **kéo theo process app đang khoẻ**. Không có retry, nên các pod đang phục vụ traffic chết dần từng cái khi lease hết hạn.
 - **Ứng phó:**
   - **Chẩn đoán sai:** tưởng chứng chỉ chưa được gia hạn nên ép cert-manager tạo lại, mất vài phút vì xác thực DNS. Thực ra chỉ cần restart Vault.

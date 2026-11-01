@@ -16,7 +16,7 @@ fulltext: true
 **[[gitlab]] · 2019 · 3. Quy mô lớn · Độ khó: Trung bình** — [bài gốc](https://about.gitlab.com/blog/2019/02/13/delayed-replication-for-disaster-recovery-with-postgresql/)
 
 ## Bối cảnh
-- GitLab.com (2/2019): khoảng 3 triệu user, gần 7 triệu project; theo GitLab là một trong những site SaaS single-tenant mã nguồn mở lớn nhất. Postgres là thành phần sống còn.
+- GitLab.com (2/2019): khoảng 3 triệu user, gần 7 triệu project; theo GitLab là một trong những site SaaS single-tenant open source lớn nhất. Postgres là thành phần sống còn.
 - **Incident cụ thể:** một user xoá nhầm một label của project `gitlab-ce`, kéo theo mất liên kết của label với issue và merge request.
 - **Replication không phải backup:** một lệnh `DELETE`/`DROP TABLE` được replicate gần như ngay tới mọi replica.
 

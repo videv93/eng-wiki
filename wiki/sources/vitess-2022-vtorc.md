@@ -16,7 +16,7 @@ fulltext: true
 
 **[[vitess]] · 2022 · 3. Quy mô lớn · Độ khó: Trung bình** — [bài gốc](https://vitess.io/blog/2022-09-21-vtorc-vitess-native-orchestrator/)
 
-> Bài của dự án mã nguồn mở Vitess; mọi nhận định là theo các maintainer.
+> Bài của dự án open source Vitess; mọi nhận định là theo các maintainer.
 
 ## Bối cảnh
 - **Orchestrator** là công cụ phát hiện và sửa lỗi cho MySQL với gần như mọi topology (kể cả replication nhiều tầng). Vitess từng tích hợp với nó từ bên ngoài, nhưng phần tích hợp **cồng kềnh và từng gây bug**.

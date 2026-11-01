@@ -25,7 +25,7 @@ read_via: browser
 - **Reliability Collaboration Model (RCM):** liệt kê đầy đủ mọi việc giữ một hệ ổn định, chia bốn nhóm (vận hành cơ bản, disaster recovery, observability, vận hành nâng cao: capacity planning, quản lý dependency, nâng cấp server…), và ba **mức hỗ trợ** chia việc khác nhau:
   - **Mức 3, Product Autonomy (mặc định):** team sản phẩm lo mọi thứ, **giữ pager**; team reliability hỗ trợ khi có thể. Hợp với hệ ít quan trọng (hỏng một, hai ngày cũng được). Team reliability làm tài liệu, công cụ tự động, đào tạo cho từng mục để team sản phẩm tự làm được.
   - **Mức 2, Partial:** team reliability nhận khoảng một nửa việc; team sản phẩm vẫn lo alert và pager.
-  - **Mức 1, Full:** team reliability nhận hết, **trừ pager vẫn chia chung**: theo Booking, bắt buộc phải có developer sản phẩm trong lịch trực để họ thấy trọn vòng từ deploy code xấu tới bị gọi dậy.
+  - **Mức 1, Full:** team reliability nhận hết, **trừ pager vẫn chia chung**: theo Booking, bắt buộc phải có developer sản phẩm trong lịch on-call để họ thấy trọn vòng từ deploy code xấu tới bị gọi dậy.
   - Mức 1, 2 không "tốt hơn": kèm chuẩn bắt buộc và họp định kỳ, làm chậm tốc độ phát triển.
 - **Độ quan trọng do lãnh đạo sản phẩm quyết**, không phải team reliability: "bạn có N engineer reliability, tự chọn đặt hệ nào ở mức nào". Hệ mới luôn bắt đầu ở mức 3 (giống mô hình engagement SRE của Google).
 - **Nâng mức** phải chứng minh độ quan trọng hoặc lưu lượng; nếu team reliability không đủ người thì phía sản phẩm gửi người sang hoặc hạ mức hệ khác. **Hạ mức** khi hệ liên tục vi phạm SLO, alert giả do thay đổi của team sản phẩm, vi phạm chuẩn bảo mật/kỹ thuật, hoặc để đổi chỗ. Hạ mức nghĩa là team sản phẩm nhận lại pager.
@@ -38,7 +38,7 @@ read_via: browser
 
 ## Bài học cho SWE
 - Liệt kê tường minh việc vận hành và chia theo mức giúp tránh "SRE làm hết" ([[xu-ly-su-co-va-on-call]]).
-- Developer nên ở trong lịch trực ngay cả khi có team reliability.
+- Developer nên ở trong lịch on-call ngay cả khi có team reliability.
 - Mặc định tự chủ + công cụ, tài liệu, đào tạo từ nhóm nền tảng ([[nen-tang-noi-bo-cho-service]]).
 
 ## Liên quan

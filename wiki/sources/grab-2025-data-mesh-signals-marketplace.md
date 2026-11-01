@@ -25,10 +25,10 @@ fulltext: true
 
 ## Thay đổi chính
 - **Data mesh:** dữ liệu là sản phẩm, do team domain sở hữu và phục vụ.
-- **Chứng nhận (certification)** là trục chính: bảng được chứng nhận có cam kết rõ, như SLA của một service (schema, chất lượng, độ tươi).
+- **Chứng nhận (certification)** là trục chính: bảng được chứng nhận có cam kết rõ, như SLA của một service (schema, chất lượng, freshness).
 - Điều kiện để chứng nhận:
   - **Sở hữu:** mỗi tài sản dữ liệu thuộc một Data Domain, có Business Data Owner và Technical Data Owner (TDO). Lúc đầu gán tự động theo team của người tạo bảng; người tạo đã đổi team hoặc nghỉ việc thì Domain Lead rà lại.
-  - **Data contract:** schema, SLA (độ tươi, đầy đủ, thời gian lưu), thời gian báo trước khi đổi, kênh liên lạc.
+  - **Data contract:** schema, SLA (freshness, đầy đủ, thời gian lưu), thời gian báo trước khi đổi, kênh liên lạc.
 - **DPI (Data Production Incident) tự động:** test chất lượng vi phạm hợp đồng thì tự mở ticket giao cho TDO (chi tiết ở phần 3).
 - **Chỉ số north star:** tỉ lệ query chạm vào tài sản đã chứng nhận. Chỉ số này đẩy hai phía cùng lúc: bên sản xuất chứng nhận các bảng được dùng nhiều nhất, bên dùng chỉ query bảng đã chứng nhận.
 - Cách triển khai: lãnh đạo cam kết, chiến dịch toàn công ty có mục tiêu đo được, dashboard chỉ cho từng team bảng nào được dùng nhiều nhất để chứng nhận trước.

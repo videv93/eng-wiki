@@ -44,7 +44,7 @@ fulltext: true
 ## Bài học cho SWE
 - Ở quy mô lớn, **chi phí của chính pipeline quan sát** (CPU collector) có thể là khoản lớn; đo nó như mọi hệ khác ([[chi-phi-ha-tang]], [[observability-va-monitoring]]).
 - Chuẩn chung (OTel) hợp cho đa số nguồn và cho lúc service hỏng; nguồn lớn nhất, có cấu trúc thì đáng một đường riêng. Hai đường bổ sung nhau.
-- Pull có độ trễ cố định so với thời gian thực đổi độ tươi lấy độ đầy đủ và khả năng backfill.
+- Pull có độ trễ cố định so với thời gian thực đổi freshness lấy độ đầy đủ và khả năng backfill.
 - Wide event + kho cột thay cho metric tiền tổng hợp khi câu hỏi điều tra không biết trước; đổi lại cần kho lưu và truy vấn đủ rẻ.
 
 ## Liên quan

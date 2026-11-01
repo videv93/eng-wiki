@@ -19,7 +19,7 @@ read_via: browser
 
 ## Bối cảnh
 - Nền tảng Delta của Netflix giữ nhiều kho dữ liệu sync: một kho là source of truth (MySQL), các kho khác dẫn xuất (Elasticsearch). CDC thay cho dual write và transaction phân tán.
-- Transaction log có thời hạn lưu nên cần thêm **dump** để có toàn bộ trạng thái. Các công cụ mã nguồn mở (Maxwell, SpinalTap, MySQL Streamer của Yelp, Debezium) có ít nhất một hạn chế: dừng xử lý log khi đang dump, không dump theo yêu cầu được, table lock (chặn ghi), hoặc dùng tính năng riêng của một DB.
+- Transaction log có thời hạn lưu nên cần thêm **dump** để có toàn bộ trạng thái. Các công cụ open source (Maxwell, SpinalTap, MySQL Streamer của Yelp, Debezium) có ít nhất một hạn chế: dừng xử lý log khi đang dump, không dump theo yêu cầu được, table lock (chặn ghi), hoặc dùng tính năng riêng của một DB.
 
 ## Thay đổi chính
 - **DBLog** (Java): xử lý log theo thứ tự commit, và dump bất cứ lúc nào qua API (cả DB, một bảng, hoặc một số primary key), để bootstrap kho dẫn xuất mới hoặc sửa dữ liệu hỏng.

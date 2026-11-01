@@ -19,7 +19,7 @@ fulltext: true
 > Số liệu là "theo Facebook", năm 2019.
 
 ## Bối cảnh
-- Hàng triệu máy sinh vài PB log mỗi giờ, cần chuyển tới warehouse và hệ stream processing ở nơi khác. Scribe (hơn mười năm tuổi) nhận hơn 2,5 TB/giây và trả ra hơn 7 TB/giây. Kiến trúc đã thành hơn 40 thành phần, nên bản mã nguồn mở bị lưu trữ.
+- Hàng triệu máy sinh vài PB log mỗi giờ, cần chuyển tới warehouse và hệ stream processing ở nơi khác. Scribe (hơn mười năm tuổi) nhận hơn 2,5 TB/giây và trả ra hơn 7 TB/giây. Kiến trúc đã thành hơn 40 thành phần, nên bản open source bị lưu trữ.
 
 ## Thay đổi chính
 - **Hai write path:** qua daemon local Scribed (buffer trên RAM và đĩa khi mất network) hoặc thẳng tới Write Service để latency thấp hơn và không phụ thuộc một process local, đổi lại queue trong RAM của producer đầy thì mất log.

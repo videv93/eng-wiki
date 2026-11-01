@@ -17,7 +17,7 @@ fulltext: true
 **[[monzo]] · 2020 · 3. Quy mô lớn · Độ khó: Trung bình** — [bài gốc](https://monzo.com/blog/2020/10/19/autoscaling-monzo)
 
 ## Bối cảnh
-- Gần như mọi hệ thống của Monzo chạy microservice trên Kubernetes (trừ vài hạ tầng có trạng thái như Cassandra, etcd). Mỗi service build từ cùng một framework, deploy cùng một kiểu: một container service + một sidecar **envoy** của service mesh.
+- Gần như mọi hệ thống của Monzo chạy microservice trên Kubernetes (trừ vài hạ tầng stateful như Cassandra, etcd). Mỗi service build từ cùng một framework, deploy cùng một kiểu: một container service + một sidecar **envoy** của service mesh.
 - Chọn kích thước cho service thường là: đoán, sai, chờ cạn tài nguyên, thêm biên rộng "để không bao giờ lặp lại" (rồi vẫn lặp lại). Đánh đổi giữa **hiệu quả** (càng nhỏ càng rẻ) và **khả năng chịu đựng** (cần headroom).
 
 ## Thay đổi chính
@@ -44,7 +44,7 @@ fulltext: true
 - Đặt kích thước tài nguyên nên là việc của **nền tảng**, có mặc định tốt, không phải của từng service owner ([[nen-tang-noi-bo-cho-service]]).
 - Chạy hệ tự động ở chế độ chỉ-gợi-ý trước khi cho nó hành động; khi bật thì có **rate limit** cho hành động.
 - Mọi cơ chế tự động có quyền dừng pod cần một giới hạn chung (PDB) để không đánh sập cả service.
-- Autoscaler tự scale chính nó tạo vòng phản hồi xấu khi dữ liệu đầu vào hỏng.
+- Autoscaler tự scale chính nó tạo feedback loop xấu khi dữ liệu đầu vào hỏng.
 - Right-sizing là bài toán chi phí lẫn độ tin cậy ([[chi-phi-ha-tang]]).
 
 ## Liên quan

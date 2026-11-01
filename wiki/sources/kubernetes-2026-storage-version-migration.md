@@ -32,13 +32,13 @@ fulltext: true
 - Tác giả CRD có thể **đóng gói migration cùng manifest nâng cấp CRD**.
 
 ## Vì sao
-- Biến một việc thủ công, dễ quên thành một API khai báo có trạng thái quan sát được, nằm trong lõi.
+- Biến một việc thủ công, dễ quên thành một API khai báo stateful quan sát được, nằm trong lõi.
 
 ## Bài học cho SWE
 - Đổi schema/định dạng lưu trữ có **hai pha**: đọc được cả hai dạng và ghi dạng mới (dễ), rồi **ghi lại toàn bộ dữ liệu cũ** (hay bị quên). Chỉ sau pha hai mới gỡ được code đọc dạng cũ ([[migration-khong-downtime]]).
 - Cùng cơ chế áp dụng cho mã hoá: bật mã hoá không bảo vệ dữ liệu đã có cho tới khi nó được ghi lại.
 - Cần một tín hiệu "đã xong" đáng tin (ở đây là `storedVersions`) trước khi bỏ đường cũ; nếu dữ liệu bị đổi trong lúc migrate thì phải chạy lại.
-- Migration nên là thứ khai báo, có trạng thái, đi cùng thay đổi gây ra nó, thay vì script chạy tay.
+- Migration nên là thứ khai báo, stateful, đi cùng thay đổi gây ra nó, thay vì script chạy tay.
 
 ## Liên quan
 - [[kubernetes-2026-controller-runtime-cache]] · [[kubernetes-2026-viet-lai-image-promoter]] · [[etcd-2017-trien-khai-tren-aws]]

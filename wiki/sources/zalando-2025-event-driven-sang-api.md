@@ -19,7 +19,7 @@ fulltext: true
 ## Bối cảnh
 - **2016:** Zalando dựng microservices với các CRUD API riêng cho từng phần dữ liệu sản phẩm. Mỗi sản phẩm hoàn chỉnh được phát thành **event**; ai cần dữ liệu thì phải "subscribe stream, replay từ đầu, tự dựng kho riêng". **Không có read API.**
 - **Hệ quả:**
-  - team có nhân lực thì tự biến đổi dữ liệu rồi phát lại;
+  - team có nhân lực thì tự biến đổi dữ liệu rồi replay;
   - team không có thì dựa vào bản của người khác (ví dụ Presentation API).
 
   Kết quả là **nhiều source of truth cạnh tranh nhau**, giống trò "tam sao thất bản", và không truy được nguồn gốc thuộc tính.
@@ -50,7 +50,7 @@ fulltext: true
   - client DynamoDB chính timeout 10 ms, client dự phòng 100 ms.
 - **Migration cho khoảng 350 team:**
   - PRAPI **nhận luôn mọi định dạng cũ** qua header `Accept`;
-  - component tạm phát lại định dạng Alpha/Beta lên stream cũ, nên gỡ được ứng dụng cũ ngay, rồi cho các team một hạn sunset cố định.
+  - component tạm replay định dạng Alpha/Beta lên stream cũ, nên gỡ được ứng dụng cũ ngay, rồi cho các team một hạn sunset cố định.
 - **Tổ chức theo CQRS và Conway:** tách thành hai team, ingestion (command) và serving (query).
 
 ## Kết quả

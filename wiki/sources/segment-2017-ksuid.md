@@ -26,7 +26,7 @@ Bài giới thiệu **KSUID**, thư viện Go sinh ID của Segment. Phần lớ
 - **MAC trong UUID là rủi ro:** MAC không thật sự duy nhất và làm lộ máy (tác giả virus Melissa bị lần ra qua MAC trong UUID). Vì vậy **UUIDv4** (122 bit ngẫu nhiên) phổ biến.
 - **Rủi ro va chạm của v4 nằm ở cài đặt, không ở toán:** nguồn ngẫu nhiên kém (thiết bị di động), bug fork của OpenSSL làm một thư viện UUID PHP va chạm nhiều. Với 122 bit, phải có tới ~2^46 UUID thì xác suất va chạm mới ở mức 1/50 tỷ.
 - **ID có thời gian:**
-  - Cassandra TimeUUID: lộ host, có vấn đề khi lệch đồng hồ.
+  - Cassandra TimeUUID: lộ host, có vấn đề khi có clock skew.
   - Twitter Snowflake: 64 bit, k-sorted, cần ZooKeeper ([[twitter-2010-snowflake]]).
   - Boundary **Flake** (2012): 128 bit, sắp theo thứ tự từ điển, base62, nhưng vẫn lộ host và phụ thuộc đồng hồ tiến lên.
 

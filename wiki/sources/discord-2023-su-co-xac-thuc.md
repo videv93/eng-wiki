@@ -28,7 +28,7 @@ fulltext: true
 - **Sau incident:** nhân đôi cluster; thay disk suy giảm và làm cách phát hiện suy giảm disk ở mức chưa làm tăng latency chung; đưa thao tác nâng cấp vào **control plane tự động** kiểm được cả cache hit rate; cluster nhỏ nhưng tối quan trọng sẽ vận hành khác cluster lớn (tăng replication factor, hoặc cluster hot-standby ở region khác, cái sau làm phức tạp mô hình nhất quán của xác thực).
 
 ## Vì sao
-- "Chịu được mất một zone" chỉ đúng khi phần còn lại khoẻ; một thao tác cố ý bỏ một zone làm biên an toàn bằng 0, và lỗi thứ hai (disk suy giảm, cache nguội) không có chỗ đứng.
+- "Chịu được mất một zone" chỉ đúng khi phần còn lại khoẻ; một thao tác cố ý bỏ một zone làm biên an toàn bằng 0, và lỗi thứ hai (disk suy giảm, cold cache) không có chỗ đứng.
 
 ## Bài học cho SWE
 - Thao tác bảo trì theo zone nên kiểm trạng thái thật của phần còn lại (disk, cache hit) trước mỗi bước, không chỉ thời gian chờ cố định; tín hiệu lạ trong lúc thao tác là lý do dừng.
@@ -38,4 +38,4 @@ fulltext: true
 ## Liên quan
 - [[su-co-va-postmortem]] · [[hot-partition-va-thundering-herd]] · [[tu-dong-hoa-van-hanh]]
 - Cùng công ty: [[discord-2023-trillions-messages]] · [[discord-2026-voice-outage]]
-- Cache nguội sau restart: [[netflix-2018-evcache-ram-sang-ssd]]
+- Cold cache sau restart: [[netflix-2018-evcache-ram-sang-ssd]]

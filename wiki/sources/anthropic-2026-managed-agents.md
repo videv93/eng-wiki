@@ -16,7 +16,7 @@ fulltext: true
 
 **[[anthropic]] · 2026 · 3. Quy mô lớn · Độ khó: Trung bình** — [bài gốc](https://www.anthropic.com/engineering/managed-agents)
 
-> Bài về hạ tầng chạy agent dài hạn (Claude Managed Agents). Phần context engineering cho model chỉ tóm tắt ngắn; trọng tâm ở đây là việc tách một container chứa tất cả thành ba thành phần có trạng thái riêng.
+> Bài về hạ tầng chạy agent dài hạn (Claude Managed Agents). Phần context engineering cho model chỉ tóm tắt ngắn; trọng tâm ở đây là việc tách một container chứa tất cả thành ba thành phần stateful riêng.
 
 ## Bối cảnh
 - Harness (vòng lặp gọi model và chuyển tool call tới hạ tầng) chứa giả định về những gì model chưa tự làm được, và giả định đó **cũ đi** khi model tốt lên. Anthropic muốn một dịch vụ có interface bền hơn mọi cách cài đặt cụ thể, giống OS ảo hoá phần cứng thành *process*, *file*.
@@ -24,7 +24,7 @@ fulltext: true
 
 ## Thiết kế ban đầu: một container chứa tất cả
 - Session, harness, sandbox chung một container: sửa file là syscall trực tiếp, không có ranh giới service phải thiết kế.
-- Nhưng container thành **pet**: container chết là mất session; container treo thì phải "chăm" cho sống lại. Cửa sổ duy nhất để nhìn vào là luồng sự kiện WebSocket, không cho biết lỗi ở đâu (bug harness, mất gói, container offline trông như nhau). Muốn gỡ thì phải mở shell vào container, mà container chứa dữ liệu user, nên thực tế là **không gỡ lỗi được**.
+- Nhưng container thành **pet**: container chết là mất session; container treo thì phải "chăm" cho sống lại. Cửa sổ duy nhất để nhìn vào là luồng sự kiện WebSocket, không cho biết lỗi ở đâu (bug harness, packet loss, container offline trông như nhau). Muốn gỡ thì phải mở shell vào container, mà container chứa dữ liệu user, nên thực tế là **không gỡ lỗi được**.
 - Harness giả định mọi thứ model làm việc nằm cùng container; khách muốn nối vào VPC của họ thì phải peer network hoặc tự chạy harness.
 
 ## Thay đổi chính

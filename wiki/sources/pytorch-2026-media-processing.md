@@ -16,7 +16,7 @@ fulltext: true
 
 **[[pytorch]] · 2026 · 4. Điều chỉnh · Độ khó: Dễ** — [bài gốc](https://pytorch.org/blog/evolution-of-the-pytorch-media-processing-landscape/)
 
-> Dự án mã nguồn mở (Meta/Linux Foundation); wiki giữ phần gộp thư viện và tách lịch phát hành.
+> Dự án open source (Meta/Linux Foundation); wiki giữ phần gộp thư viện và tách lịch phát hành.
 
 ## Bối cảnh
 - Vài năm trước, giải mã/mã hoá media rải rác và trùng lặp giữa TorchVision và TorchAudio, mỗi bên một stack. TorchVision riêng có nhiều lối vào (`read_video`, `VideoReader`) trên ba backend (PyAV, FFmpeg C++, CUDA/NVCUVID), chỉ PyAV dùng được ngay, hai cái kia phải tự build.

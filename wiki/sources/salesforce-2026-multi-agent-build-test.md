@@ -31,7 +31,7 @@ fulltext: true
 
 ## Vì sao
 - Theo Salesforce: thời gian dựng một đội agent từ 2–4 giờ xuống khoảng 15–30 phút; khoảng 200 engineer Marketing Cloud bắt đầu làm theo mô hình "quản lý agent".
-- Vòng tự sửa không giới hạn có thể đốt lượt và tiền trong khi làm hệ tệ hơn nếu chẩn đoán sai; vì chẩn đoán không tất định, **hành vi dừng quan trọng ngang hành vi sửa**.
+- Vòng tự sửa không giới hạn có thể đốt lượt và tiền trong khi làm hệ tệ hơn nếu chẩn đoán sai; vì chẩn đoán non-deterministic, **hành vi dừng quan trọng ngang hành vi sửa**.
 
 ## Bài học cho SWE
 - Tách quyền điều phối khỏi quyền ghi: bên quyết định không tự làm, bên làm không tự duyệt.

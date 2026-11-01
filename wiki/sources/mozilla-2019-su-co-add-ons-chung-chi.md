@@ -22,7 +22,7 @@ fulltext: true
 Đầu 5/2019, **chứng chỉ trung gian** dùng để ký add-on hết hạn, làm add-on trên rất nhiều bản Firefox bị vô hiệu hoá.
 
 ## Kết quả postmortem (theo Mozilla)
-- **Nguyên nhân gốc không chỉ là "quên gia hạn":**
+- **Root cause không chỉ là "quên gia hạn":**
   - team phụ trách hệ thống ký **biết** chứng chỉ sắp hết hạn, nhưng tin (sai) rằng Firefox bỏ qua ngày hết hạn;
   - hiểu nhầm này đến từ một incident trước đó, khi kiểm tra chứng chỉ end-entity bị tắt, gây lẫn lộn về chứng chỉ trung gian;
   - kế hoạch QA không có kịch bản test chứng chỉ hết hạn.

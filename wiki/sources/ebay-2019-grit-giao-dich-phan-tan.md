@@ -25,7 +25,7 @@ fulltext: true
 ## Thay đổi chính: protocol GRIT
 Kết hợp **optimistic concurrency control (OCC)**, 2PC và ý tưởng **deterministic database**.
 - **Thành phần:**
-  - GTM/GTL: quản lý và log giao dịch toàn cục; thứ tự trong GTL quyết định thứ tự tuần tự hoá giữa các giao dịch toàn cục;
+  - GTM/GTL: quản lý và log giao dịch toàn cục; thứ tự trong GTL quyết định thứ tự serialization giữa các giao dịch toàn cục;
   - DBTM/DBTL: quản lý và log giao dịch của từng DB; DBTM kiểm tra xung đột và ra quyết định commit cục bộ;
   - LogPlayer: áp log xuống storage theo thứ tự.
 - **Ba pha:**

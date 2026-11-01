@@ -23,7 +23,7 @@ fulltext: true
 - **Plugin tự viết** chỉ cần đổi vài lời gọi API sang bản tương thích Rspack, không phải viết lại.
 - **Cấu hình kiểu adapter:** chép nguyên cấu hình Webpack rồi chỉ thay những giá trị/plugin không tương thích. Cấu hình gốc không bị đụng, mọi khác biệt hiện rõ, và hai cấu hình cùng sống trong lúc chuyển.
 - **Chuyển dần:** developer tự bật Rspack cho công cụ dev, và bật bundling bằng Rspack trên CI theo từng trang; xác minh bằng **deployment preview** trên production; sau khi các trang chính ổn thì đổi mặc định. Theo Yelp, monorepo làm việc này dễ hơn nhiều so với nhiều repo, và tránh được một PR sống lâu.
-- **Tối ưu sau khi chuyển:** riêng việc chuyển đã nhanh hơn khoảng 25% với build SSR đầy đủ. Codemod đổi star re-export trong barrel file sang named re-export; codemod đổi "import rồi export" sang re-export thật (bỏ được khoảng 30 giây). **Persistent cache** của Webpack chứa đường dẫn tuyệt đối nên không dùng được trên CI; cache của Rspack di chuyển được, cache ấm giảm tới **80%** thời gian build.
+- **Tối ưu sau khi chuyển:** riêng việc chuyển đã nhanh hơn khoảng 25% với build SSR đầy đủ. Codemod đổi star re-export trong barrel file sang named re-export; codemod đổi "import rồi export" sang re-export thật (bỏ được khoảng 30 giây). **Persistent cache** của Webpack chứa đường dẫn tuyệt đối nên không dùng được trên CI; cache của Rspack di chuyển được, warm cache giảm tới **80%** thời gian build.
 
 ## Kết quả (theo Yelp)
 - Build tích hợp trung bình nhanh hơn khoảng **52%**. Với Storybook, lớp Rsbuild (bộ mặc định dựng trên Rspack) lại thừa vì cấu hình của họ đã đầy đủ.

@@ -25,7 +25,7 @@ fulltext: true
 - Kết quả đầu tệ hơn zlib (MESSAGE_CREATE khoảng 250 byte với zlib, hơn 750 byte với zstd) vì zlib nén **streaming** (giữ ngữ cảnh suốt kết nối) còn zstd nén từng message nhỏ. Fork thư viện `ezstd` thêm streaming (đóng góp ngược upstream): tỉ lệ nén từ 6 lên gần 10, payload 270 → 166 byte, thời gian nén mỗi byte thấp hơn zlib.
 - Tinh chỉnh tham số (level 6, chainlog/hashlog 16, windowlog 18) vẫn vừa bộ nhớ một node gateway.
 - **Dictionary** (train từ 120.000 message đã ẩn danh, hai bộ cho JSON và ETF): lợi rõ với payload rất nhỏ nhưng production cho kết quả lẫn lộn, có loại còn tệ hơn; bỏ vì độ phức tạp ở server lẫn client không đáng.
-- **Nâng buffer giờ thấp điểm** bằng vòng phản hồi theo bộ nhớ từng node: chỉ đạt tỉ lệ nâng khoảng 30% (mong 70%) vì phân mảnh bộ nhớ của allocator BEAM; chỉnh allocator tốn công nên gỡ bỏ.
+- **Nâng buffer giờ thấp điểm** bằng feedback loop theo bộ nhớ từng node: chỉ đạt tỉ lệ nâng khoảng 30% (mong 70%) vì phân mảnh bộ nhớ của allocator BEAM; chỉnh allocator tốn công nên gỡ bỏ.
 - Rollout zstd cho cả desktop và mobile sau experiment (để rollback nhanh, kiểm kết quả, theo dõi metric nền). Phải tự viết binding cho iOS.
 - Metric từ dark launch lộ ra `PASSIVE_UPDATE_V1` chiếm hơn 30% bandwidth gateway dù chỉ khoảng 2% số dispatch, vì gửi lại toàn bộ danh sách khi một phần tử đổi. V2 chỉ gửi delta: từ 35% xuống 5% bandwidth gateway.
 - Tổng: giảm gần **40%** bandwidth gateway (1–8/2024).

@@ -34,7 +34,7 @@ fulltext: true
   1. gom và ghi lại mọi biến thể logic playlist đang có ở các BFF, xin góp ý rồi mới viết service;
   2. unit test cho mọi kịch bản fetch/phân quyền, integration test cho format response;
   3. **chuyển hơn 50 endpoint playlist** của các BFF chính sang VAS, từng endpoint một, **so sánh response giữa hai bản cài đặt**. Bước này mất thời gian hơn cả viết service.
-- VAS gọi VAS được (thêm track vào playlist thì Playlists VAS hỏi Tracks VAS xem track có được thấy không), nhưng phải tách để không có phụ thuộc vòng.
+- VAS gọi VAS được (thêm track vào playlist thì Playlists VAS hỏi Tracks VAS xem track có được thấy không), nhưng phải tách để không có circular dependency.
 
 ## Vì sao (theo SoundCloud)
 - Hết code trùng lặp ở các BFF; tối ưu và refactor ở một chỗ.

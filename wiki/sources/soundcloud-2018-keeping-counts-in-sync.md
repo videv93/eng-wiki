@@ -28,7 +28,7 @@ fulltext: true
 
 ## Các phương án đã thử (chưa đổi)
 - **Đếm thẳng mọi lúc** (từ thời đầu: một database lớn chứa mọi event): không khả thi; database phân tích cột (Redshift, BigQuery, Kudu, Vertica) trả lời trong giây chứ không phải mili giây.
-- **Tiền tổng hợp kiểu khác** (cây Fenwick, prefix sum, dịch vụ có trạng thái đọc partition Kafka): latency kém hơn Cassandra và code phức tạp hơn nhiều, "gần như viết lại một database".
+- **Tiền tổng hợp kiểu khác** (cây Fenwick, prefix sum, dịch vụ stateful đọc partition Kafka): latency kém hơn Cassandra và code phức tạp hơn nhiều, "gần như viết lại một database".
 - Chỉ tổng hợp phần được hỏi (cache thích ứng).
 - Theo SoundCloud: chưa phương án nào đủ đột phá để bù chi phí vận hành và latency tăng thêm.
 

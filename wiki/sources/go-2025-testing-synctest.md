@@ -16,7 +16,7 @@ fulltext: true
 
 **[[go]] · 2025 · 3. Quy mô lớn · Độ khó: Trung bình** — [bài gốc](https://go.dev/blog/synctest)
 
-> Bài của đội ngôn ngữ Go giới thiệu một package thử nghiệm trong Go 1.24 (bật bằng `GOEXPERIMENT=synctest`, chưa thuộc cam kết tương thích). Ghi lại vì nó đưa ý "mô phỏng tất định" vào runtime của ngôn ngữ.
+> Bài của đội ngôn ngữ Go giới thiệu một package thử nghiệm trong Go 1.24 (bật bằng `GOEXPERIMENT=synctest`, chưa thuộc cam kết tương thích). Ghi lại vì nó đưa ý "deterministic simulation" vào runtime của ngôn ngữ.
 
 ## Bối cảnh
 - Test code đồng thời thường phải chứng minh một điều **không** xảy ra (hàm chưa được gọi trước khi context huỷ). Cách hay dùng là ngủ một khoảng rồi kiểm: 10 ms thì chậm khi cộng dồn nhiều test, mà vẫn flaky vì CI dùng chung có thể khựng vài giây. Theo bài, chỉ chọn được nhanh hoặc tin cậy, không được cả hai.
@@ -26,7 +26,7 @@ fulltext: true
 - Package chỉ có hai hàm. `synctest.Run` chạy một hàm trong goroutine mới; nó và mọi goroutine nó sinh ra nằm trong một **bubble**. `synctest.Wait` chờ tới khi mọi goroutine trong bubble đều bị chặn bởi goroutine khác trong bubble.
 - Trong bubble, package `time` chạy trên **đồng hồ giả**: thời gian chỉ tiến khi mọi goroutine đều bị chặn bền (durably blocked); khi đó `Wait` trả về nếu đang có người chờ, nếu không thì thời gian nhảy tới mốc gần nhất có thể đánh thức một goroutine, và nếu không còn mốc nào thì bubble deadlock và `Run` panic.
 - "Chặn bền" chỉ gồm các thao tác chỉ goroutine trong bubble mới gỡ được: kênh tạo trong bubble, `select` toàn nhánh chặn bền, `time.Sleep`, `sync.Cond.Wait`, `sync.WaitGroup.Wait`. Mutex không tính (có thể bị giữ bởi goroutine ngoài bubble, như cache toàn cục trong `reflect`); I/O network thật không tính, nên test client/server dùng network trong bộ nhớ (`net.Pipe`). Thao tác trên kênh của bubble từ bên ngoài thì panic.
-- Race detector hiểu `Wait`: thiếu một lần `Wait` thì báo data race đúng chỗ. Ví dụ trong bài: test hành vi `Expect: 100-continue` của `net/http` tất định, không cần sửa code được test.
+- Race detector hiểu `Wait`: thiếu một lần `Wait` thì báo data race đúng chỗ. Ví dụ trong bài: test hành vi `Expect: 100-continue` của `net/http` deterministic, không cần sửa code được test.
 
 ## Vì sao
 - Mục tiêu theo bài: test code đồng thời đơn giản, nhanh và tin cậy mà không bắt code production phải thiết kế quanh clock giả.
@@ -37,4 +37,4 @@ fulltext: true
 
 ## Liên quan
 - [[kiem-thu-do-tin-cay]]
-- [[tigerbeetle-2026-protocol-aware-dst]] (mô phỏng tất định cả hệ) · [[reddit-2024-flaky-tests]] · [[go-2023-structured-logging-slog]]
+- [[tigerbeetle-2026-protocol-aware-dst]] (deterministic simulation cả hệ) · [[reddit-2024-flaky-tests]] · [[go-2023-structured-logging-slog]]

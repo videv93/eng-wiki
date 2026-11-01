@@ -16,7 +16,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 |---|---|---|---|
 | 2024 | 2. Tăng trưởng | (Nhà cung cấp) Lý do ra đời: payments switch tốn 10–20 câu SQL mỗi giao dịch trong khi giữ row lock; debit/credit là primitive, 8000 giao dịch/request. | [[tigerbeetle-2024-transaction-processing]] |
 | 2026 | 3. Quy mô lớn | Demo một nghìn tỷ giao dịch: RSM + LSM + object storage để MTTR có trần. | [[tigerbeetle-2026-trillion-transactions]] |
-| 2026 | 3. Quy mô lớn | Mô phỏng tất định có hiểu giao thức: kiểm bất biến an toàn và liveness của từng replica, ngoài Jepsen. | [[tigerbeetle-2026-protocol-aware-dst]] |
+| 2026 | 3. Quy mô lớn | Deterministic simulation có hiểu giao thức: kiểm bất biến an toàn và liveness của từng replica, ngoài Jepsen. | [[tigerbeetle-2026-protocol-aware-dst]] |
 
 ## Concept liên quan
 - [[batching-va-round-trip]]

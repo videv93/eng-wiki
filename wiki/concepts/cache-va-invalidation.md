@@ -8,7 +8,7 @@ sources: [instagram-2011-what-powers-instagram, instagram-2015-multi-datacenter,
 ## Bài toán
 Cache là cách rẻ nhất để một DB chịu được lượng đọc tăng nhiều lần. Vì vậy nó xuất hiện ngay từ giai đoạn đầu (Instagram 2011, Facebook 2004–2010). Cái giá đến sau, và lặp lại ở hầu hết các nguồn:
 1. **Invalidation:** cache cũ khi dữ liệu đổi, nhất là khi có nhiều region.
-2. **Miss đồng loạt:** nhiều request cùng miss một key nóng và dồn xuống DB (thundering herd).
+2. **Miss đồng loạt:** nhiều request cùng miss một hot key và dồn xuống DB (thundering herd).
 3. **Chi phí và dung lượng:** working set lớn hơn RAM; đa region nhân bản cache.
 4. **Vận hành:** đến một quy mô, cache trở thành một dịch vụ tier-0 có team, sidecar và SLA riêng.
 
@@ -49,7 +49,7 @@ Cache là cách rẻ nhất để một DB chịu được lượng đọc tăng
 - **2017→2022 · Dropbox:** chiều ngược lại: bỏ SSD **write-back cache** của Magic Pocket vì nó thành bottleneck ghi; bỏ luôn cache đọc cho block mới mà p99 không đổi đáng kể. Cache cũng có lúc nên gỡ. [[dropbox-2022-magic-pocket-bo-ssd-cache]]
 - **2017 · Slack:** Flannel, cache application layer ở edge PoP: client nhận snapshot rút gọn rồi lazy loading user/channel, Flannel đẩy trước dữ liệu sắp cần; consistent hashing theo team để cùng team vào cùng instance. Payload khởi động giảm tới 44 lần; cache đỡ bão kết nối lại. [[slack-2017-flannel-edge-cache]]
 - **2017 · Etsy:** memcached + Varnish hàng terabyte, hàng triệu lookup/giây: consistent hashing (Ketama) để đổi kích thước pool không làm tụt hit rate như modulo (4→5 máy chỉ 20% key còn chỗ cũ). [[etsy-2017-consistent-hashing-cache-smearing]]
-- **2017 · LinkedIn:** EntityFeatureStore: Bloom filter trước cache Caffeine + RocksDB cho feature thưa (hơn 99,99999% lookup là rỗng), danh sách key nóng lưu riêng để khởi động lại không bị cold cache. [[linkedin-2017-activity-graph-phan-2]]
+- **2017 · LinkedIn:** EntityFeatureStore: Bloom filter trước cache Caffeine + RocksDB cho feature thưa (hơn 99,99999% lookup là rỗng), danh sách hot key lưu riêng để khởi động lại không bị cold cache. [[linkedin-2017-activity-graph-phan-2]]
 - **2018 · Slack:** cache cả object workspace nên **đổi một tuỳ chọn là invalidate cả khối**. Họ tách ra cache từng tuỳ chọn. Hạt cache to quá thì invalidate cũng to theo. [[slack-2018-workspace-preferences-eav]]
 - **2018 · Pinterest:** Scorpion (xếp hạng ML) cache feature tĩnh ngay trên node, **shard để cache hit trên 90%**, và chặn thundering herd khi miss bằng sync ở mức object. [[pinterest-2018-kien-truc-feed]]
 - **2018 · SoundCloud:** tăng song song counter Cassandra và Memcached; pipeline at-least-once và không giao dịch nên hai bên trôi dần, chặn bằng **xoá toàn bộ cache mỗi ngày** với TTL ngẫu nhiên. [[soundcloud-2018-keeping-counts-in-sync]]
@@ -99,7 +99,7 @@ Cache là cách rẻ nhất để một DB chịu được lượng đọc tăng
 - **2025 · Vercel:** Khoá cache của `use cache` do compiler suy từ phụ thuộc, kể cả biến closure; theo Vercel, `cache()` ở runtime buộc ghi khoá tay nên dễ va chạm hoặc để dữ liệu nhạy cảm lọt vào khoá. [[vercel-2025-composable-caching]]
 - **2025 · Replicate (nhà cung cấp):** Theo Replicate (thông báo ngắn): cache artifact biên dịch `torch.compile` theo version model, lưu gần node GPU, để container khởi động không phải biên dịch lại; cold boot giảm 2–3 lần theo số đo của họ. [[replicate-2025-torch-compile-caching]]
 - **2025 · Vercel (release note):** Next.js 16 Cache Components: cache hoàn toàn opt-in qua `"use cache"`; tách API theo mức nhất quán: `revalidateTag()` trả dữ liệu cũ khi làm mới ở nền, `updateTag()` (chỉ trong Server Action) cho read-your-writes trong cùng request, `refresh()` chỉ làm mới phần không cache. [[vercel-2025-next-16-cache-components]]
-- **2026 · Airbnb:** cache chỉ để chống hot key: mỗi dispatcher đếm top-k key, key nóng thì phục vụ từ **LRU cục bộ TTL khoảng 3 giây** và **gộp request đang bay**, nên mỗi pod chỉ gửi khoảng một request cho mỗi hot key xuống storage. Không cần cache toàn cục. [[airbnb-2026-adaptive-traffic-kv-store]]
+- **2026 · Airbnb:** cache chỉ để chống hot key: mỗi dispatcher đếm top-k key, hot key thì phục vụ từ **LRU cục bộ TTL khoảng 3 giây** và **gộp request đang bay**, nên mỗi pod chỉ gửi khoảng một request cho mỗi hot key xuống storage. Không cần cache toàn cục. [[airbnb-2026-adaptive-traffic-kv-store]]
 - **2026 · Railway:** một thay đổi cấu hình CDN (bật Surrogate Keys) vô tình bật cache cho khoảng 0,05% domain đã tắt CDN; trong 52 phút, response GET không có header cache tường minh bị cache mặc định, nên **user có thể thấy trang của user khác**. Origin ghi `Cache-Control` thì an toàn. [[railway-2026-su-co-cache-du-lieu-user]]
 - **2026 · Cloudflare:** khi `.de` phát hành chữ ký DNSSEC sai, tỉ lệ trả lời đúng của 1.1.1.1 giữ được nhờ **serve stale** (RFC 8767): upstream lỗi thì tiếp tục trả bản ghi đã hết TTL. SERVFAIL tăng dần trong ba giờ theo nhịp cache hết hạn. [[cloudflare-2026-dnssec-de-tld]]
 - **2026 · Canva:** danh sách thu hồi session (12 giờ, hơn một triệu bản ghi) giữ trong bộ nhớ gateway. Bỏ nạp từ MySQL, chuyển sang **khối 30 phút trên S3**, mảng 16 byte đã sắp xếp (bộ nhớ giảm 87,5%); worker ghi bằng PUT có điều kiện, gateway cập nhật bằng GET có điều kiện. Không chọn Redis vì theo Canva chỉ dời vấn đề sang kho khác. [[canva-2026-session-revocations]]
@@ -126,7 +126,7 @@ Cache là cách rẻ nhất để một DB chịu được lượng đọc tăng
 
 ## Quy tắc rút ra
 1. **Có nhiều region thì cache không còn "cập nhật trực tiếp" được.** Invalidation phải đi theo luồng replication hoặc qua một kênh phát tin (Instagram, Facebook, Atlassian). Xem [[do-tin-cay-va-multi-region]].
-2. **Mọi cache nóng cần cơ chế chặn miss đồng loạt** (lease, single-flight, refresh nền). Thiếu nó thì cache hết hạn đúng lúc tải cao là incident. Xem [[hot-partition-va-thundering-herd]].
+2. **Mọi hot cache cần cơ chế chặn miss đồng loạt** (lease, single-flight, refresh nền). Thiếu nó thì cache hết hạn đúng lúc tải cao là incident. Xem [[hot-partition-va-thundering-herd]].
 3. **Hạt cache quyết định độ lớn invalidation:** cache cả object thì đổi một trường cũng xoá cả object (Slack).
 4. **Đến một quy mô, cache là một dịch vụ** với sidecar, cấu hình tập trung, SLA tier-0 (Netflix, Pinterest). Xem [[nen-tang-noi-bo-cho-service]].
 5. **Đa region nhân bản cả cache**, và RAM thì đắt: flash (extstore) là bước quen thuộc tiếp theo. Xem [[chi-phi-ha-tang]].
@@ -141,7 +141,7 @@ Cache là cách rẻ nhất để một DB chịu được lượng đọc tăng
 14. **Dữ liệu trong cache phải tương thích giữa hai phiên bản code đang cùng chạy lúc deploy:** đừng dùng định dạng serialize ghi chi tiết nội bộ (tên class); dùng kiểu tường minh + tiền tố phiên bản để dữ liệu không hiểu được thành cache miss thay vì exception (Shopify 2022). [[shopify-2022-cache-khong-marshal-phan-1]] [[shopify-2022-cache-khong-marshal-phan-2]]
 15. **Cache có đường quay về thì được phép rẻ:** không bền, không replica, eventual consistency; kiểm hợp lệ bằng trạng thái lưu kèm và TTL theo hành vi user (eBay 2020 prefetch). [[ebay-2020-prefetch-cache-item]]
 16. **Muốn cache được ở mọi tầng thì response phải giống nhau giữa người dùng:** tách phần cá nhân ra một request nhỏ riêng; bước "cache rồi vá phần riêng" chỉ là trung gian (Wix 2019→2021). [[wix-2021-hieu-nang-website-ha-tang]]
-17. **Output dùng làm khoá cache phải tất định:** không đường dẫn tuyệt đối, không phụ thuộc thứ tự, không cờ theo môi trường; khác biệt môi trường đặt ở lúc chạy, không ở lúc build. [[soundcloud-2019-gradle-cache-miss-phan-1]] [[soundcloud-2019-gradle-cache-miss-phan-2]]
+17. **Output dùng làm khoá cache phải deterministic:** không đường dẫn tuyệt đối, không phụ thuộc thứ tự, không cờ theo môi trường; khác biệt môi trường đặt ở lúc chạy, không ở lúc build. [[soundcloud-2019-gradle-cache-miss-phan-1]] [[soundcloud-2019-gradle-cache-miss-phan-2]]
 18. **Cache nhất quán = tách "biết dữ liệu đã đổi chưa" khỏi "giữ dữ liệu":** một dịch vụ nhỏ giữ timestamp lần thử ghi gần nhất (DB từ chối commit vượt timestamp đó), cache giá trị được phép mất hay cũ; theo Dropbox, nếu được chọn từ đầu, đừng chiều client bằng read-after-write mà họ không thật cần. [[dropbox-2024-chrono-metadata-cache]]
 19. **Cache gần client có thể thay snapshot lúc khởi động:** lazy loading theo nhu cầu, đẩy trước dữ liệu sắp cần, affinity theo nhóm dùng chung dữ liệu để cache đỡ cả bão kết nối lại. [[slack-2017-flannel-edge-cache]]
 20. **Query đắt mà chỉ chạy được nhờ cache là một phụ thuộc ẩn:** khi hit rate tụt (rollout, network incident làm rớt nhiều node cache) tải xuống DB tăng siêu tuyến tính và query timeout làm cache không nạp lại được; rà các query đứng sau cache, nhất là query scatter qua mọi shard, và đừng để control plane thay node cache nhanh hơn tốc độ cache kịp ấm (Slack 2022). [[slack-2022-su-co-2-22-22]]

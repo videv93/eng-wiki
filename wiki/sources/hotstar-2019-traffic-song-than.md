@@ -29,7 +29,7 @@ read_via: browser   # Medium chặn crawler; đã đọc toàn văn qua trình d
 - **Hai chính sách:**
   - *theo traffic* cho service có metric request/luồng đang xử lý, hợp với tải khó đoán;
   - *theo bậc thang* (mặc định) theo mỗi 1 triệu user đồng thời (1M, 2M… 25M), hợp với tải đoán được.
-- **"Infradashboard"**: app nội bộ để các team khai báo chính sách và tham số; hệ thống scale gọi API nên không phụ thuộc nhà cung cấp hạ tầng.
+- **"Infradashboard"**: app nội bộ để các team khai báo chính sách và tham số; hệ thống scale gọi API nên không bị lock-in vào nhà cung cấp hạ tầng.
 - **Con số:** thêm node ~90 giây + tạo container và khởi động app ~75 giây + thu thập metric và ra quyết định, tổng **~4 phút**, tức là "lỡ khoảng 2 triệu người". Vì vậy trong sự kiện live, buffer được đặt cao: **+2 triệu user** với chính sách bậc thang, **+30% traffic** với chính sách theo traffic.
 
 ## Kết quả

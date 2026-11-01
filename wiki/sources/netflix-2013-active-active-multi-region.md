@@ -41,7 +41,7 @@ fulltext: true
 
 ## Bài học cho SWE
 - Active-active đòi kỷ luật ở application layer: stateless, tài nguyên cục bộ, không gọi xuyên region trên hot path; sao chép dồn về data layer.
-- Chuyển traffic sang region kia là tự tạo thundering herd lên cache nguội và service chưa scale: cần trần traffic ở edge và chuyển từ từ.
+- Chuyển traffic sang region kia là tự tạo thundering herd lên cold cache và service chưa scale: cần trần traffic ở edge và chuyển từ từ.
 - Cache đa region có thể giữ đơn giản bằng invalidation xuyên region thay vì sao chép dữ liệu cache.
 - Chỉ tin được failover đã diễn tập ở production, kể cả kịch bản cắt network giữa region.
 

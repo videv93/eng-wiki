@@ -32,7 +32,7 @@ fulltext: true
 
 ### 2. Hơn 30 bản sửa trong ba tháng
 - **DB của control plane** (Postgres): sửa các lần query plan bị thoái hoá và chặn tái diễn, chặn transaction chạy lâu, tắt parallel query (gây lỗi plan và runtime).
-- **Bug và giá trị mặc định**: thư viện mã nguồn mở, xử lý queue, TCP timeout, mặc định của connection pool. Phần lớn không phải code của Neon mà là mặc định thừa hưởng, không hợp với control plane quản lý hàng triệu DB.
+- **Bug và giá trị mặc định**: thư viện open source, xử lý queue, TCP timeout, mặc định của connection pool. Phần lớn không phải code của Neon mà là mặc định thừa hưởng, không hợp với control plane quản lý hàng triệu DB.
 - **Thiết kế:** cơ chế **backpressure không hoạt động** như mong đợi; dưới tải có **starvation** và mất công bằng giữa các loại việc.
 
 ### 3. Tìm lỗi sớm hơn: điểm rủi ro cho mỗi thay đổi

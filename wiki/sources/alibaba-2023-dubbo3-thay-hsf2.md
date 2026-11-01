@@ -19,7 +19,7 @@ fulltext: true
 > Bài trên blog của dự án Apache Dubbo, giọng tổng kết/quảng bá, chủ yếu là danh sách kết quả; không có chi tiết cách chuyển. Mọi số liệu theo Alibaba.
 
 ## Bối cảnh
-- Sau khi đưa toàn bộ lên cloud, Alibaba muốn stack microservice nội bộ chạy trên middleware mã nguồn mở thay cho framework RPC nội bộ **HSF** (và Dubbo2 ở Alibaba Cloud).
+- Sau khi đưa toàn bộ lên cloud, Alibaba muốn stack microservice nội bộ chạy trên middleware open source thay cho framework RPC nội bộ **HSF** (và Dubbo2 ở Alibaba Cloud).
 
 ## Thay đổi chính
 - Ứng dụng lõi của thương mại điện tử (giao dịch, gợi ý...) lên Dubbo3, thay HSF; dịp 618 và Double 11 năm 2022: **hơn 2.000 ứng dụng, 400.000 node** chạy Dubbo3.
@@ -31,7 +31,7 @@ fulltext: true
 
 ## Vì sao
 - Đăng ký theo interface làm lượng dữ liệu registry tăng theo số interface × số instance; đổi đơn vị đăng ký sang ứng dụng là cách giảm tải registry ở quy mô hàng trăm nghìn node ([[nen-tang-noi-bo-cho-service]]).
-- Dùng chung một framework mã nguồn mở thay cho nhiều hệ tự xây (HSF, hệ của Ele.me) giúp các công ty con nói chuyện được với nhau ([[migration-khong-downtime]]).
+- Dùng chung một framework open source thay cho nhiều hệ tự xây (HSF, hệ của Ele.me) giúp các công ty con nói chuyện được với nhau ([[migration-khong-downtime]]).
 
 ## Bài học cho SWE
 - Ở quy mô lớn, chi phí của service discovery (đẩy địa chỉ) có thể thành bottleneck lúc đỉnh; xem lại đơn vị đăng ký.

@@ -27,7 +27,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 | 2013 | 3. Quy mô lớn | TAO: service đồ thị xã hội với cache write-through hai tầng và MySQL chia hàng trăm nghìn shard; API nhỏ, eventual consistency mặc định. | [[meta-2013-tao]] |
 | 2013 | 3. Quy mô lớn | Wormhole: pub/sub đọc binlog database, một stream mỗi shard, at-least-once, rewind; phát invalidation cho cache. Hơn 1 nghìn tỉ message/ngày. | [[meta-2013-wormhole-pubsub]] |
 | 2013 | 3. Quy mô lớn | Presto: SQL tương tác trên warehouse hơn 300 PB, pipeline stage trong bộ nhớ thay MapReduce; theo Facebook hơn Hive khoảng 10 lần. | [[meta-2013-presto]] |
-| 2013 | 3. Quy mô lớn | RocksDB: embedded key-value store LSM cho flash, fork từ LevelDB, ít lock, compaction đa luồng, các phần cắm thay được. | [[meta-2013-rocksdb]] |
+| 2013 | 3. Quy mô lớn | RocksDB: embedded key-value store LSM cho flash, fork từ LevelDB, ít lock, compaction multi-threaded, các phần cắm thay được. | [[meta-2013-rocksdb]] |
 | 2014 | 3. Quy mô lớn | GTID trên mọi MySQL (fb-mysql), báo 12 bug lên upstream; failover trong 30 giây không mất dữ liệu. | [[meta-2014-mysql-gtid]] |
 | 2014 | 3. Quy mô lớn | Data center fabric: bỏ cluster, dùng pod 48 rack và bốn spine plane độc lập, cấu hình ở mức toàn network, tự phát hiện thiết bị, auto-remediation. | [[meta-2014-data-center-fabric]] |
 | 2014 | 3. Quy mô lớn | Warehouse Hive 300 PB đổi RCFile sang ORCFile tự sửa: dictionary encoding thích ứng, giải nén lười; nén từ 5 lên 8 lần, lấy lại hàng chục PB. | [[meta-2014-data-warehouse-300-pb]] |

@@ -23,14 +23,14 @@ fulltext: true
 ## Thay đổi chính
 - **Bỏ khoá thừa:** thao tác đắt (DNS) nằm trong khối `synchronized`; đưa ra ngoài được khoảng 10%.
 - **Định nghĩa lại công bằng:** Capacity Scheduler ưu tiên queue dùng ít nhất; queue job ngắn churn nhanh (MapReduce của partition phụ) luôn trông "ít dùng" nên giữ scheduler, queue job Spark dài chờ hàng giờ. Vá tạm: **chọn queue ngẫu nhiên đều**, đóng góp upstream (YARN-9770).
-- **Nguyên nhân gốc:** khi một node heartbeat, scheduler vẫn thử khớp các ứng dụng xin partition kia với node đó dù chắc chắn thất bại. Sửa để chỉ xét ứng dụng cùng partition với node; trường hợp xấu nhất nhanh 9 lần (YARN-9730).
+- **Root cause:** khi một node heartbeat, scheduler vẫn thử khớp các ứng dụng xin partition kia với node đó dù chắc chắn thất bại. Sửa để chỉ xét ứng dụng cùng partition với node; trường hợp xấu nhất nhanh 9 lần (YARN-9730).
 - **Đo và báo:** ứng dụng đang chờ, throughput cấp container (thấp kéo dài 30 phút là dấu hiệu, nhưng phải phân biệt với cluster đầy), tốc độ xử lý heartbeat (từng bắt được một tính năng serialize thừa trạng thái container).
-- **DynoYARN:** giả lập cluster YARN cỡ tuỳ ý bên trong YARN (30 NodeManager giả trong một container 50 GB; cluster 1.200 node chỉ cần 8 máy) và phát lại audit log production, có thể **nhân workload** 1,5–2 lần. Kết quả: mục tiêu p95 chờ dưới 10 phút giữ được tới khoảng **11.000 node**, 12.000 node thì gần 20 phút; từ tốc độ tăng gấp đôi suy ra còn bao lâu. Mở mã nguồn.
-- **Không dùng YARN Federation:** control plane là CLI làm tay, thêm phụ thuộc (MySQL, ZooKeeper) và nhiều tính năng chưa từng chạy. Global Scheduling đa luồng không cải thiện trong mô phỏng.
+- **DynoYARN:** giả lập cluster YARN cỡ tuỳ ý bên trong YARN (30 NodeManager giả trong một container 50 GB; cluster 1.200 node chỉ cần 8 máy) và replay audit log production, có thể **nhân workload** 1,5–2 lần. Kết quả: mục tiêu p95 chờ dưới 10 phút giữ được tới khoảng **11.000 node**, 12.000 node thì gần 20 phút; từ tốc độ tăng gấp đôi suy ra còn bao lâu. Đã open source.
+- **Không dùng YARN Federation:** control plane là CLI làm tay, thêm phụ thuộc (MySQL, ZooKeeper) và nhiều tính năng chưa từng chạy. Global Scheduling multi-threaded không cải thiện trong mô phỏng.
 - **Robin:** chia thành các sub-cluster khoảng 5.000 node; mỗi job nằm trọn trong một sub-cluster. Robin là "load balancer cho YARN" với REST API trả về cluster cho mỗi job; Azkaban hỏi Robin trước khi submit nên người dùng vẫn thấy một cluster logic. Robin stateless, chạy trên Kubernetes, quyết định theo snapshot tài nguyên định kỳ. Chính sách thắng trong mô phỏng: cluster có **nhiều tài nguyên tuyệt đối nhất**. Hai sub-cluster YARN dùng chung một HDFS; **chia máy mỗi rack đều cho hai bên** (rack-striping) để giữ data locality.
 
 ## Vì sao
-- Scheduler đơn luồng có trần cứng; tối ưu chỉ đẩy trần lên ít so với tốc độ tăng gấp đôi, nên phải scale ngang bằng cách chia cluster.
+- Scheduler single-threaded có trần cứng; tối ưu chỉ đẩy trần lên ít so với tốc độ tăng gấp đôi, nên phải scale ngang bằng cách chia cluster.
 
 ## Bài học cho SWE
 - Gộp hai cluster có workload khác hẳn có thể làm lộ giả định công bằng của scheduler.

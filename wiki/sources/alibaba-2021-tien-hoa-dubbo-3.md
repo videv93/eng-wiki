@@ -19,7 +19,7 @@ fulltext: true
 > Bài trên blog Alibaba Cloud, giọng giới thiệu kế hoạch; phần lớn là thiết kế và lộ trình, ít số liệu đo. Kết quả hai năm sau (Dubbo3 thay hẳn HSF2) ở [[alibaba-2023-dubbo3-thay-hsf2]]. Mọi số liệu theo Alibaba.
 
 ## Bối cảnh
-- Cuối 2020 Alibaba đặt mục tiêu hợp nhất công nghệ nội bộ, mã nguồn mở và sản phẩm thương mại. Bên trong dùng framework RPC **HSF** (đã qua nhiều mùa Double 11), bên ngoài là **Dubbo** mã nguồn mở. Dubbo 3.0 là bản hợp nhất hai bên, đã chạy lớn ở Kaola (2021).
+- Cuối 2020 Alibaba đặt mục tiêu hợp nhất công nghệ nội bộ, open source và sản phẩm thương mại. Bên trong dùng framework RPC **HSF** (đã qua nhiều mùa Double 11), bên ngoài là **Dubbo** open source. Dubbo 3.0 là bản hợp nhất hai bên, đã chạy lớn ở Kaola (2021).
 - Dubbo 2.7 trở về trước đăng ký và khám phá service **theo từng interface**: mỗi interface là một bản ghi trên registry, mỗi máy đăng ký metadata riêng (serialization, timeout, data center). Một gateway phụ thuộc 30 interface của một ứng dụng upstream thì mỗi lần upstream release có 30 danh sách địa chỉ lên xuống.
 - Giao thức Dubbo 2 là nhị phân riêng: gateway, mesh, client mobile phải chuyển đổi giao thức; chỉ có request/response, không stream.
 

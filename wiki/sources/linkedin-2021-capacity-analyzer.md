@@ -25,11 +25,11 @@ fulltext: true
 - **Thêm tín hiệu:** ngoài latency còn mức dùng threadpool, CPU, **số lần và thời gian GC** (dịch vụ JVM có GC bất thường là dấu hiệu sớm). Dựng **golden dataset** hơn ba tháng hồi quy capacity đã xác nhận để đánh giá.
 - **Các kỹ thuật cuối cùng:**
   - *Latency severity score:* baseline latency theo Site QPS cho mỗi endpoint, chấm độ lệch, trọng số theo độ quan trọng học từ CallGraph.
-  - *Call path grouping + leaf node:* hồi quy ở nút lá của đồ thị gọi có xác suất là nguyên nhân gốc cao hơn nhiều; top 10 cải thiện 71%.
+  - *Call path grouping + leaf node:* hồi quy ở nút lá của đồ thị gọi có xác suất là root cause cao hơn nhiều; top 10 cải thiện 71%.
   - *Slope change filter:* so độ dốc latency theo QPS trong cửa sổ test với trước đó, kiểm định t hai mẫu.
-  - *Generalized severity:* LSTM autoencoder trên chuỗi thời gian nhiều chiều; kèm slope filter, top 10 cải thiện gần 80%.
-  - *MetaRank:* XGBoost (100 cây, sâu 3) xếp hạng lại từ các bảng xếp hạng trên, học từ nhãn nguyên nhân gốc của 34 lần load test; top 5 cải thiện hơn 150%.
-- Kết quả: tỉ lệ qua load test **trên 95%**; incident do thiếu capacity **giảm 73%**. Thử nghiệm phân tích tác động phía dưới tìm đúng nguyên nhân gốc ở hơn 77% lần load test.
+  - *Generalized severity:* LSTM autoencoder trên time series nhiều chiều; kèm slope filter, top 10 cải thiện gần 80%.
+  - *MetaRank:* XGBoost (100 cây, sâu 3) xếp hạng lại từ các bảng xếp hạng trên, học từ nhãn root cause của 34 lần load test; top 5 cải thiện hơn 150%.
+- Kết quả: tỉ lệ qua load test **trên 95%**; incident do thiếu capacity **giảm 73%**. Thử nghiệm phân tích tác động phía dưới tìm đúng root cause ở hơn 77% lần load test.
 
 ## Vì sao
 - Load test chỉ báo qua/trượt; cần biết service nào sẽ vỡ ở mục tiêu tiếp theo để sửa trước.

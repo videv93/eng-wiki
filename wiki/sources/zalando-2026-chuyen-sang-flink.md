@@ -48,7 +48,7 @@ Nhờ checkpoint, autoscale an toàn: trung bình từ 20 pod cố định xuố
 - **Thiếu checkpoint buộc phải cấp dư:** khi rescale làm mất trạng thái thì không ai dám rescale. Thêm khả năng phục hồi trạng thái mới làm autoscale và tiết kiệm chi phí khả thi ([[chi-phi-ha-tang]]).
 - Toán tử cấp cao của framework có thể **sai về thuật toán** cho workload của mình. Flame graph chỉ ra được, và hạ xuống API cấp thấp thì giải quyết được.
 - Hai autoscaler (Kubernetes và Flink) cùng điều khiển một thứ sẽ đá nhau.
-- Migration stream có trạng thái: shadow pipeline với output riêng, tiêu chí so sánh định lượng, rồi A/B theo kết quả kinh doanh, cùng tinh thần parallel run của chính Zalando ([[zalando-2021-parallel-run]], [[migration-khong-downtime]]).
+- Migration stream stateful: shadow pipeline với output riêng, tiêu chí so sánh định lượng, rồi A/B theo kết quả kinh doanh, cùng tinh thần parallel run của chính Zalando ([[zalando-2021-parallel-run]], [[migration-khong-downtime]]).
 
 ## Liên quan
 - [[migration-khong-downtime]]

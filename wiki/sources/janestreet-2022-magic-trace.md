@@ -27,7 +27,7 @@ fulltext: true
 - Bản hai dùng thẳng `perf_event_open` + `libipt` để decode tới mức lệnh (theo bài, không thấy ai từng ghép hai thứ này).
 - **Attach vào process đang chạy** bằng **hardware breakpoint** qua `perf_event_open`: không cần process hợp tác, không tốn gì khi không attach, dùng được với bất kỳ hàm nào, đọc được thanh ghi để lấy tham số.
 - Gặp một bug kernel (null pointer với một tổ hợp tính năng IPT hiếm) và nghi một erratum phần cứng (SKL171) làm mất packet trên một thế hệ CPU.
-- Fork Perfetto UI để zoom tới mức nanosecond; mở mã nguồn.
+- Fork Perfetto UI để zoom tới mức nanosecond; đã open source.
 
 ## Vì sao
 - Sau khoảng một tháng dùng nội bộ: tìm ra một regression 100 ns do một hàm thôi được inline, và lý do một phiên bản compiler mới làm hệ giao dịch chậm đi (cũng do quyết định inline).

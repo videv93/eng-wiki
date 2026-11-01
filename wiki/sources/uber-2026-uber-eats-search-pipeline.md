@@ -34,7 +34,7 @@ fulltext: true
 ## Bài học cho SWE
 - Chọn metric người dùng thật sự cảm thấy (màn hình đầu hiện xong), không chỉ latency của một tầng.
 - Hydrate sau khi lọc, và tách dữ liệu cần cho quyết định khỏi dữ liệu cần cho hiển thị.
-- Rà DAG tìm phụ thuộc giả: chúng tích tụ theo thời gian và tuần tự hoá việc song song được.
+- Rà DAG tìm phụ thuộc giả: chúng tích tụ theo thời gian và serialize việc song song được.
 - Hedging hiệu quả khi chậm là dao động độc lập của từng instance; vô ích khi chậm đồng loạt.
 - Giới hạn ẩn của hạ tầng chung (một kết nối mỗi đích, trần in-flight) có thể là bottleneck lớn nhất.
 - Agent tối ưu hiệu quả khi có vòng kiểm nhanh cả hiệu năng lẫn chất lượng trước khi merge.

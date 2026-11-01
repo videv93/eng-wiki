@@ -25,7 +25,7 @@ fulltext: true
 - Tách static-all thành nhiều **bundle theo tính năng** (không theo team), mỗi bundle chứa mọi file tĩnh của tính năng; phụ thuộc giữa bundle được phép nhưng **một chiều**; build task dùng chung.
 - Kiểm kê từng file trong một bảng "Ownership Map", gán team; code cũ ít dùng (trang SEO long tail) để lại.
 - Quy trình mỗi bundle: tạo repo, chuyển file, xoá bản gốc. JS không phải sửa tham chiếu vì **dịch vụ JS loader** biết mọi module theo tên duy nhất, trang tham chiếu theo tên bundle.
-- Test tự động qua endpoint kiểm tra của loader: **trùng module** (copy mà quên xoá), **thiếu phụ thuộc**, và **phụ thuộc vòng** (công cụ vẽ đồ thị từ hack week).
+- Test tự động qua endpoint kiểm tra của loader: **trùng module** (copy mà quên xoá), **thiếu phụ thuộc**, và **circular dependency** (công cụ vẽ đồ thị từ hack week).
 - Các team chia đợt theo roadmap; kênh Slack, email, wiki, epic JIRA.
 - Sau dự án: static-all khoá quyền, chỉ vài gatekeeper được xoá. Số bundle **1 → 60**, build static-all **30 → 8 phút**, thay đổi mỗi tháng trong static-all **300 → 12**, người commit mỗi tháng **75 → 3**.
 
@@ -34,7 +34,7 @@ fulltext: true
 - Indirection layer (loader theo tên module) làm việc dời file gần như không phải sửa code gọi ([[kien-truc-frontend]]).
 
 ## Bài học cho SWE
-- Tách theo tính năng, giữ phụ thuộc một chiều, và có test tự động bắt phụ thuộc vòng mới.
+- Tách theo tính năng, giữ phụ thuộc một chiều, và có test tự động bắt circular dependency mới.
 - Không cần chuyển hết code cũ: khoá repo cũ để nó chỉ còn được xoá.
 - Dự án chạm mọi team cần lịch theo đợt và kênh truyền thông riêng.
 

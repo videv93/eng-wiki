@@ -18,7 +18,7 @@ fulltext: true
 
 ## Bối cảnh
 - Một sản phẩm Salesforce sắp GA, ghép từ nhiều microservice do nhiều team sở hữu. Câu hỏi đơn giản "sản phẩm có đang dùng được không?" nằm rải trong các service.
-- Hai luồng: **truy vấn dữ liệu** (sync, nhanh) và **ingest ETL** (bất đồng bộ, từ vài giây tới hàng giờ, phát lại được từng phần).
+- Hai luồng: **truy vấn dữ liệu** (sync, nhanh) và **ingest ETL** (bất đồng bộ, từ vài giây tới hàng giờ, replay được từng phần).
 
 ## Thay đổi chính
 - **Từ trên xuống:** định nghĩa khả dụng ở mức sản phẩm (khách kết nối được và các chức năng chính chạy), rồi mới suy ra cần đo gì ở service. Đi ngược từ service lên gần như không làm được vì mỗi service một kiểu.

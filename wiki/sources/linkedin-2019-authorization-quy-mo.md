@@ -38,5 +38,5 @@ fulltext: true
 - Quyền khẩn cấp nên là cơ chế có duyệt và tự hết hạn, không phải cấp tay rồi quên thu hồi.
 
 ## Liên quan
-- [[linkedin-2018-project-star-on-call]] (một hệ khác của LinkedIn dùng ACL làm nguồn danh sách người trực) · [[airbnb-2021-himeji-authorization]] (tập trung cả việc check) · [[uber-2023-abac-charter]] (cũng phân phối chính sách xuống thư viện tại chỗ)
+- [[linkedin-2018-project-star-on-call]] (một hệ khác của LinkedIn dùng ACL làm nguồn danh sách on-call engineer) · [[airbnb-2021-himeji-authorization]] (tập trung cả việc check) · [[uber-2023-abac-charter]] (cũng phân phối chính sách xuống thư viện tại chỗ)
 - [[xac-thuc-va-phan-quyen]] · [[cache-va-invalidation]]

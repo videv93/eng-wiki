@@ -30,7 +30,7 @@ fulltext: true
 - `<html lang="en-TW">` và `link rel="alternate" hreflang` cho mọi biến thể để các subdomain không cạnh tranh nhau trên kết quả search.
 
 ## Vì sao
-- Mỗi trang phải tất định theo URL để SEO và QA được; logic điều phối nhân ba trên ba client là nguồn chậm và lỗi.
+- Mỗi trang phải deterministic theo URL để SEO và QA được; logic điều phối nhân ba trên ba client là nguồn chậm và lỗi.
 
 ## Bài học cho SWE
 - Dùng lại sản phẩm cũ cho thị trường mới là đường nhanh nhất để kiểm nhu cầu; khi đã chứng minh, chi phí đắp thêm tăng nhanh hơn chi phí làm lại.

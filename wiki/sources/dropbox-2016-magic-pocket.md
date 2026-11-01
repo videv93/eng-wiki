@@ -24,14 +24,14 @@ Tự xây hệ thống lưu trữ block **Magic Pocket** và chuyển nội dung
 - **27/2/2015:** lần đầu tiên lưu và phục vụ file hoàn toàn in-house. Mục tiêu tiếp: hơn 500 PB trong 6 tháng.
 - **"BASE Jump" (từ 30/4/2015):** lắp server ở 3 vùng nhanh kịp với luồng dữ liệu, internal network đạt đỉnh hơn 0,5 Tbps. Giới hạn thực tế là số rack vừa bến bốc hàng.
 - **7/10/2015:** 90% dữ liệu phục vụ từ hạ tầng riêng, sớm gần 1 tháng so với hạn, không incident lớn, không mất dữ liệu.
-- Thiết kế cho độ bền dữ liệu năm hơn 99,9999999999% và availability hơn 99,99%; mã hoá khi lưu.
+- Thiết kế cho độ bền dữ liệu năm hơn 99,9999999999% và availability hơn 99,99%; encryption at rest.
 
 ## Vì sao
 Theo Dropbox, có hai lý do:
 1. **Hiệu năng** là điểm khác biệt của sản phẩm; tự làm thì tuỳ biến được cả stack.
 2. **Unit economics:** workload block storage của họ đặc thù, quy mô đủ lớn để tuỳ biến cả phần cứng lẫn phần mềm.
 
-Họ tự viết từ đầu vì cho rằng chưa có giải pháp mã nguồn mở nào được chứng minh ở quy mô exabyte. Họ **không rời AWS hoàn toàn**: vẫn dùng ở nơi hợp lý, ví dụ lưu dữ liệu ở Đức cho khách doanh nghiệp châu Âu.
+Họ tự viết từ đầu vì cho rằng chưa có giải pháp open source nào được chứng minh ở quy mô exabyte. Họ **không rời AWS hoàn toàn**: vẫn dùng ở nơi hợp lý, ví dụ lưu dữ liệu ở Đức cho khách doanh nghiệp châu Âu.
 
 ## Bài học cho SWE
 - **Build vs buy phụ thuộc quy mô.** Dùng cloud để lớn nhanh; chỉ tự xây khi quy mô và workload đặc thù đủ bù chi phí. Dropbox đợi tới khoảng 500 PB.

@@ -25,7 +25,7 @@ fulltext: true
 ## Ba khối xây dựng
 - **Event trigger:** chạy khi có DDL (`CREATE`, `ALTER`, `DROP`), **trong cùng transaction** với DDL: trigger lỗi thì thay đổi schema rollback.
 - **LISTEN/NOTIFY:** pub/sub có từ Postgres 6.4, payload tới 8 KB, giao dưới mili giây cho mọi listener đang nối. Notification **mất nếu không ai nghe**.
-- **Outbox:** event trigger ghi một dòng vào bảng outbox rồi `NOTIFY`; worker đọc bảng, đánh dấu xong. Worker chết thì sự kiện vẫn nằm đó: **at-least-once** chỉ bằng bảng Postgres. Theo bài, outbox hơn NOTIFY ở ba điểm: bền, phát lại được sau khi sửa bug, query được (schema nào đổi nhiều, automation nào chậm, cái gì lỗi).
+- **Outbox:** event trigger ghi một dòng vào bảng outbox rồi `NOTIFY`; worker đọc bảng, đánh dấu xong. Worker chết thì sự kiện vẫn nằm đó: **at-least-once** chỉ bằng bảng Postgres. Theo bài, outbox hơn NOTIFY ở ba điểm: bền, replay được sau khi sửa bug, query được (schema nào đổi nhiều, automation nào chậm, cái gì lỗi).
 - Worker lai: NOTIFY cho low latency khi mọi thứ chạy, **tự rơi về poll bảng** khi mất kết nối listener.
 
 ## Chi tiết đáng chú ý
@@ -36,8 +36,8 @@ fulltext: true
 
 ## Bài học cho SWE
 - Outbox là cách ghép "thay đổi trạng thái" với "phát sự kiện" vào cùng một transaction; tín hiệu nhanh (NOTIFY) chỉ là gợi ý đánh thức, source of truth là bảng ([[event-driven-va-message-queue]]).
-- Hệ phản ứng với sự kiện của chính nó phải chặn vòng phản hồi do mình gây ra.
-- So với [[allegro-2024-db-sang-data-warehouse]]: Allegro bỏ outbox + CDC cho pipeline analytics vì, theo Allegro, lỗi kết nối hay consumer gây mất hoặc trùng; ở đây outbox dùng cho automation nội bộ, nơi at-least-once và phát lại là đủ.
+- Hệ phản ứng với sự kiện của chính nó phải chặn feedback loop do mình gây ra.
+- So với [[allegro-2024-db-sang-data-warehouse]]: Allegro bỏ outbox + CDC cho pipeline analytics vì, theo Allegro, lỗi kết nối hay consumer gây mất hoặc trùng; ở đây outbox dùng cho automation nội bộ, nơi at-least-once và replay là đủ.
 
 ## Liên quan
 - [[allegro-2024-db-sang-data-warehouse]] · [[neon-2026-restore-theo-branch]]

@@ -24,7 +24,7 @@ fulltext: true
 - Agent coding chung chỉ đi được nửa đường: không hiểu component, không điều khiển được công cụ test, không nhìn vào được phần quan trọng của hệ, không biết code của mình sai, nên lấp chỗ trống bằng workaround không nên qua review. Theo Optiver, phần lớn lỗi nằm ở workflow xung quanh chứ không ở model.
 - Sửa: viết lại một phần component để bỏ mặc định ngầm vốn thành lỗi runtime; siết spec để thứ tự thao tác không mơ hồ; **framework điều phối chạy agent qua từng pha, có cổng kiểm chứng giữa các pha**, chỉ bơm context của pha hiện tại.
 - Context ba loại: về hệ (component làm gì, ràng buộc), về miền (sàn thật sự phản ứng thế nào, lấy từ **traffic thật đã bắt**, vì tài liệu sàn chỉ nói có message nào), về cách làm (giải bài này thế nào, test ra sao, thế nào là tốt). Thiếu loại nào thì ra kiểu lỗi khác.
-- Lấy quyền tự chấm khỏi agent ("agent sẽ nói nó thành công cả khi chưa"): test ứng dụng dựng từ traffic đã bắt, kịch bản end-to-end trên môi trường không phải production cho kết quả đạt/không đạt, framework kiểm sản phẩm từng pha bằng code. Agent tự do ở phần sáng tạo (giao thức, cài đặt, edge case), bị ràng chặt ở phần tất định (build, test, kịch bản).
+- Lấy quyền tự chấm khỏi agent ("agent sẽ nói nó thành công cả khi chưa"): test ứng dụng dựng từ traffic đã bắt, kịch bản end-to-end trên môi trường không phải production cho kết quả đạt/không đạt, framework kiểm sản phẩm từng pha bằng code. Agent tự do ở phần sáng tạo (giao thức, cài đặt, edge case), bị ràng chặt ở phần deterministic (build, test, kịch bản).
 - Công cụ nội bộ vốn giả định người ngồi terminal (log viewer tương tác, config theo từng checkout, đặt máy bằng tay) được làm lại thành lệnh không tương tác; "Claude dùng được mà không cần giúp" thành yêu cầu.
 - Kết quả theo Optiver: thời gian ra thị trường giảm 75%, công engineering giảm 85%, khoảng 90% output sẵn sàng review.
 
@@ -33,7 +33,7 @@ fulltext: true
 - Chọn việc lặp đi lặp lại nên tác động của mỗi cải tiến hiện ra nhanh.
 
 ## Bài học cho SWE
-- Muốn agent làm việc tất định thì biến mỗi bước thành nước đi hiển nhiên hoặc được ghi rõ, và để code kiểm kết quả từng bước.
+- Muốn agent làm việc deterministic thì biến mỗi bước thành nước đi hiển nhiên hoặc được ghi rõ, và để code kiểm kết quả từng bước.
 - Công cụ tốt cho agent (config chuẩn, ít prompt, lệnh đạt/không đạt) thường tốt hơn cho người.
 - Bước tiếp của Optiver: tổng quát hoá framework cho việc dài hơi có cấu trúc khác, đầu tư eval, sandbox, governance (danh tính, audit, policy), giữ người ở review kiến trúc, quyết định rủi ro và miền mới.
 

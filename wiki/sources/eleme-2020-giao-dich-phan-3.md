@@ -24,7 +24,7 @@ Team giao dịch chưa từng có kỹ sư test; mọi thứ do R&D tự test b�
 ## Thay đổi chính
 - **Test tích hợp tự động (WeBot):** Robot Framework (keyword-driven) + Jenkins + giao diện Django để ghép test case như khối lắp ghép. Nền tảng giao diện **thất bại** vì thiếu người làm frontend. Phần còn lại (Jenkins + Robot, test case trong Git, chạy mỗi sáng trên nhánh mới) thì giữ được và là chỗ dựa cho các đợt tách và refactor sau.
 - **Performance test riêng** bằng Locust (Python, gắn được với framework SOA, khác với full-pipeline test bằng JMeter của công ty cho lễ hội "517" năm 2016). Chặn được các API mở có điều kiện query phức tạp trước khi lên production.
-- **Diễn tập lỗi ngẫu nhiên:** bản đầu là mock server + gắn nhãn traffic để giả lập timeout, nghẽn. Sau đó xây **Kennel** theo mô hình Chaos Monkey (khoảng 10/2016): mất gói, fault injection vào interface, gỡ node, giết process.
+- **Diễn tập lỗi ngẫu nhiên:** bản đầu là mock server + gắn nhãn traffic để giả lập timeout, nghẽn. Sau đó xây **Kennel** theo mô hình Chaos Monkey (khoảng 10/2016): packet loss, fault injection vào interface, gỡ node, giết process.
 - **Phát hiện khi diễn tập (11/2016):**
   - giết node thì service registry không tự gỡ node đó;
   - cân tải lệch, CPU một số máy quá cao; một node quá tải mà vẫn nhận traffic, vì circuit breaker của SOA Python đặt ở phía server chứ không ở phía client;

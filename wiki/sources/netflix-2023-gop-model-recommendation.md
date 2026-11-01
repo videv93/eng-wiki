@@ -21,7 +21,7 @@ fulltext: true
 
 ## Thay đổi chính
 - **Offline:** chỉ bước chuẩn bị nhãn còn riêng theo use case; phần còn lại thành một pipeline và **một model multi-task**. *Request context* hợp nhất là **hợp của mọi trường ngữ cảnh** các task (query, nước, ngôn ngữ, item nguồn...), trường thiếu điền giá trị sentinel, thêm biến phân loại `task_type` cho model biết đang phục vụ task nào. Dữ liệu nhãn từ các canvas gộp lại có phân tầng.
-- **Online:** **cùng một model, triển khai ở nhiều môi trường theo use case**, mỗi môi trường có "núm" chỉnh latency, độ tươi dữ liệu model, chính sách cache, mức song song khi chạy. Bên ngoài là **một API không phụ thuộc canvas**: nhận ngữ cảnh và tập ứng viên dị loại (user, video, thể loại...), cấu hình timeout và fallback theo bên gọi.
+- **Online:** **cùng một model, triển khai ở nhiều môi trường theo use case**, mỗi môi trường có "núm" chỉnh latency, freshness dữ liệu model, chính sách cache, mức song song khi chạy. Bên ngoài là **một API không phụ thuộc canvas**: nhận ngữ cảnh và tập ứng viên dị loại (user, video, thể loại...), cấu hình timeout và fallback theo bên gọi.
 - Mục tiêu online là phục vụ các SLA, mức sẵn sàng, ngân sách inference và logic nghiệp vụ khác nhau mà không kéo model về "mẫu số chung thấp nhất".
 
 ## Vì sao

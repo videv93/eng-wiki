@@ -6,7 +6,7 @@ sources: [meta-2020-facebook-com-tech-stack, wix-2021-hieu-nang-website-ha-tang,
 # Kiến trúc frontend
 
 ## Bài toán
-Frontend bắt đầu là vài trang render ở server; lớn lên thành ứng dụng có trạng thái, nhiều team cùng sửa, và mỗi tính năng thêm vào là thêm byte phải tải. Ba trục lặp lại trong các nguồn: **render ở đâu** (server, client, hay lai), **tài nguyên gửi đi bao nhiêu và lúc nào** (kích thước bundle, round-trip, cache), và **nhiều team deploy độc lập thế nào** khi tất cả cùng nằm trong một trang.
+Frontend bắt đầu là vài trang render ở server; lớn lên thành ứng dụng stateful, nhiều team cùng sửa, và mỗi tính năng thêm vào là thêm byte phải tải. Ba trục lặp lại trong các nguồn: **render ở đâu** (server, client, hay lai), **tài nguyên gửi đi bao nhiêu và lúc nào** (kích thước bundle, round-trip, cache), và **nhiều team deploy độc lập thế nào** khi tất cả cùng nằm trong một trang.
 
 Trang này giữ phần kiến trúc và hạ tầng phía frontend. Công cụ build và CI ở [[ci-va-build-quy-mo-lon]]; đổi ngôn ngữ kiểu (Flow → TypeScript, strict null checks) ở [[quan-ly-fleet-va-migrate-code]]. App mobile (React Native, Flutter, SwiftUI, server-driven UI) cũng nằm ở đây vì gặp cùng ba trục, cộng thêm ràng buộc của thiết bị yếu và phiên bản client sống lâu.
 
@@ -24,7 +24,7 @@ Trang này giữ phần kiến trúc và hạ tầng phía frontend. Công cụ 
 - **2017 · Etsy:** chất lượng JPEG chọn theo từng ảnh thay hằng số 85 (tìm nhị phân theo điểm SSIM lúc upload, thêm khoảng 500 ms): chất lượng trung bình khoảng 73, dung lượng ảnh −25–30%. Sau khi js/css/font đã cache, khoảng 92% byte của trang listing là ảnh. [[etsy-2017-giam-kich-thuoc-anh]]
 - **2018 · Bumble:** lỗi client của web và app Badoo/Bumble (web phát hành 1–2 lần/ngày, app một lần/tuần) gom về một hệ tự host; bản tổng hợp lỗi theo phiên bản là một bước của mỗi lần phát hành, so hai phiên bản để thấy lỗi mới và hồi quy. Lỗi client đến theo cơn (SDK Facebook iOS 10/7/2020 làm nhiều app sập) nên API nhận chỉ kiểm định dạng rồi đẩy vào queue. Bài 12/2020. [[bumble-2020-error-tracking-client]]
 - **2019 · Tinder:** remote config (Levers) cho iOS, Android, Web: client khai báo manifest mọi Lever và kiểu, bỏ giá trị sai kiểu, có giá trị dự phòng khi backend đã bỏ Lever, chính sách khoá theo session; mỗi lần đọc Lever tự ghi metric. Client không revert được như server nên cấu hình từ xa là cơ chế rollback chính. [[tinder-2019-phoenix-experimentation-phan-2]]
-- **2019 · V8:** code cache của Chrome gắn với URL script và cả file: tách thư viện ổn định khỏi logic hay đổi, rate limiting deploy, giữ đường chạy tất định để cache nóng; V8 nhắc các heuristic này sẽ đổi. [[v8-2019-code-caching]]
+- **2019 · V8:** code cache của Chrome gắn với URL script và cả file: tách thư viện ổn định khỏi logic hay đổi, rate limiting deploy, giữ đường chạy deterministic để cache nóng; V8 nhắc các heuristic này sẽ đổi. [[v8-2019-code-caching]]
 - **2019 · Zillow:** chat trong Rental Manager: server GraphQL ghép schema theo tính năng (mỗi tính năng một thư mục schema/resolver/test) từ ba module, để nhiều team góp vào một API front-end. [[zillow-2019-federated-graphql]]
 - **2019 · Vercel:** `next build` cho project hàng trăm trang vượt heap 1,4 GB của Node.js: webpack ghi mọi asset cùng lúc (một lần cấp phát 548 MB); giới hạn 15 file đồng thời rồi bỏ cache `CachedSource` vô ích, sửa ngay ở thượng nguồn webpack. [[vercel-2019-webpack-memory]]
 - **2020 · Zillow:** ghép panorama 3D Home chuyển từ cloud (70 MB mỗi panorama, chờ vài phút) lên iPhone: 540 frame, chỉ giữ dải dọc, nén JPEG khi đang chạy để nằm trong vài trăm MB bộ nhớ, lưu xuống đĩa và ghép tiếp khi app bị đưa vào nền. [[zillow-2020-on-device-stitching]]
@@ -94,7 +94,7 @@ Trang này giữ phần kiến trúc và hạ tầng phía frontend. Công cụ 
 11. **Khi tài nguyên tĩnh đã được cache, ảnh là phần lớn byte còn lại;** nén theo từng ảnh bằng thước đo gần mắt người thay vì một hằng số chung. [[etsy-2017-giam-kich-thuoc-anh]] Xem [[chi-phi-ha-tang]].
 12. **Phần hay đổi phải nằm ngoài binary của app:** gắn điểm mở rộng (content zone, thành phần được phép) một lần, phát nội dung và targeting qua cấu hình có version; định danh và quyết định giữ ở server. [[salesforce-2026-ca-nhan-hoa-mobile-realtime]] [[yelp-2026-server-driven-ui-nhat-quan]]
 13. **Dùng lại nền, không dùng lại tính năng:** app mới trong cùng monorepo lấy design system, client dịch vụ nội bộ, hạ tầng build; module tính năng thì viết lại dù hai app đang giống nhau, vì dùng lại không có định hướng sinh trừu tượng sai. Chọn framework theo tài sản nội bộ dùng lại được, không theo lợi thế trên giấy. [[mercari-2025-ios-monorepo]] [[mercari-2025-chien-luoc-android-global]]
-14. **Nội dung của một URL phải tất định:** suy vùng hay tiền tệ từ IP người gọi phá SEO, cache và QA; đưa vùng vào URL (subdomain) và để BFF nhận nó như tham số. [[mercari-2025-global-web-app]]
+14. **Nội dung của một URL phải deterministic:** suy vùng hay tiền tệ từ IP người gọi phá SEO, cache và QA; đưa vùng vào URL (subdomain) và để BFF nhận nó như tham số. [[mercari-2025-global-web-app]]
 
 ## Câu hỏi mở
 - Chưa có nguồn đo chi phí server của SSR so với CSR theo quy mô.

@@ -16,7 +16,7 @@ fulltext: true
 
 **[[kubernetes]] · 2024 · 3. Quy mô lớn · Độ khó: Khó** — [bài gốc](https://kubernetes.io/blog/2024/11/21/dynamic-kubernetes-api-server-for-cozystack/)
 
-> Bài khách trên blog Kubernetes, do tác giả của **Cozystack** (PaaS mã nguồn mở, Andrei Kvapil) viết; "chúng tôi" là team Cozystack. Company ghi Kubernetes theo sheet.
+> Bài khách trên blog Kubernetes, do tác giả của **Cozystack** (PaaS open source, Andrei Kvapil) viết; "chúng tôi" là team Cozystack. Company ghi Kubernetes theo sheet.
 
 ## Bối cảnh
 - Mở rộng Kubernetes thường bằng **CRD + controller** (kubebuilder, operator-sdk): khai báo resource, controller reconcile. Cách khác là **API aggregation layer**: viết một *extension API server* chạy riêng, đăng ký bằng `APIService`; API server chính chuyển mọi request của một API group sang nó.

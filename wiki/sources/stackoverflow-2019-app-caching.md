@@ -37,7 +37,7 @@ fulltext: true
   - hàm lookup nhận giá trị cũ, nên lỗi thì log rồi trả lại giá trị cũ. Theo tác giả, dữ liệu hơi cũ luôn tốt hơn trang lỗi (trừ khi tính năng không cho phép).
 - **Không dùng DTO riêng cho cache:** cache thẳng kiểu mà Dapper trả về, serialize bằng protobuf-net. Ít kiểu dữ liệu thì ít allocation hơn.
 - **Kiểu dữ liệu Redis khác:** List làm queue (gộp sự kiện, thao tác tài khoản), Set, Hash (ngày hoạt động mới nhất của từng site để quyết định có chạy badge không), Sorted Set (100 trace chậm nhất mỗi route). Pub/sub cũng dùng cho websocket.
-- **Bỏ output cache:** nhiều năm họ cache nguyên HTML của trang chủ, trang câu hỏi, RSS. Nhưng phải tách theo nhiều biến thể (ẩn danh, mobile, kiểu nén), và **khoảng 80% câu hỏi được xem trong mỗi hai tuần**, nên tỉ lệ hit thấp. Còn chi phí bộ nhớ và GC (chuỗi lớn vào large object heap) thì cao. Kết quả là cache "hại nhiều hơn lợi"; nay không output cache gì, trừ vài route RSS có tỉ lệ hit cao.
+- **Bỏ output cache:** nhiều năm họ cache nguyên HTML của trang chủ, trang câu hỏi, RSS. Nhưng phải tách theo nhiều biến thể (ẩn danh, mobile, kiểu nén), và **khoảng 80% câu hỏi được xem trong mỗi hai tuần**, nên hit rate thấp. Còn chi phí bộ nhớ và GC (chuỗi lớn vào large object heap) thì cao. Kết quả là cache "hại nhiều hơn lợi"; nay không output cache gì, trừ vài route RSS có hit rate cao.
 
 ## Incident được kể lại
 - Nhân bản Redis sang server mới khi cache đã 90 GB trên máy 96 GB: `BGSAVE` fork bộ nhớ, Redis hết RAM rồi sập, mọi site offline vì web server lâu năm không chạy khi thiếu Redis. Phải dựng lại với cache rỗng.
@@ -53,7 +53,7 @@ fulltext: true
 ## Bài học cho SWE
 - Cache 2 tầng (RAM + Redis) cùng pub/sub để xoá bản trong RAM là mẫu đơn giản cho một web tier vài chục máy.
 - Phục vụ dữ liệu cũ trong khi refresh, cộng với khoá theo key để gộp các lần miss, chống được thundering herd khi cache hết hạn.
-- Trước khi cache, ước lượng tỉ lệ hit theo số biến thể; cache có hit thấp có thể làm hệ chậm đi.
+- Trước khi cache, ước lượng hit rate theo số biến thể; cache có hit thấp có thể làm hệ chậm đi.
 - Đặt cache sao cho không có nó hệ vẫn chạy được (Redis không phải source of truth của thứ gì), nhưng vẫn phải tập chạy khi không có nó.
 
 ## Liên quan

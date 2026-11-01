@@ -25,7 +25,7 @@ fulltext: true
 - **Đổi repo web Nhật thành monorepo** thay vì thêm một repo nữa cho Global: pnpm (workspace protocol cho phụ thuộc nội bộ, catalog để ghim một phiên bản React cho cả repo) + Turborepo cho pipeline build.
 - **Tầng module** giống cách backend chia tầng: App (Next.js, cấu hình toàn cục, nối route) → Feature (logic + UI một tính năng) → Domain (logic riêng của ứng dụng dùng chung giữa feature) → Core (thư viện không chứa nghiệp vụ). Ban đầu có 5 tầng, bỏ tầng Page vì khả năng dùng lại thấp.
 - **i18n theo module:** i18next không hỗ trợ module hoá. Import tay từng file dịch của từng feature cho từng ngôn ngữ là cấu hình N×M (hơn 10 module, dự kiến 50 vùng). Thay vào đó mỗi module xuất một hàm dùng **webpack import context** (`import(\`./translations/${lang}.json\`)`), app chỉ liệt kê feature và ngôn ngữ (N+M), chỉ lấy bản dịch cần lúc build và đóng vào image Docker.
-- Để module Core dùng bản dịch của app mà không phụ thuộc vòng, dùng **bundler alias**: `@alias/i18n-config` trỏ tới file cấu hình của từng app trong `next.config.js`. Hai API: client (React Context khởi tạo ở root layout) và server (RSC).
+- Để module Core dùng bản dịch của app mà không tạo circular dependency, dùng **bundler alias**: `@alias/i18n-config` trỏ tới file cấu hình của từng app trong `next.config.js`. Hai API: client (React Context khởi tạo ở root layout) và server (RSC).
 - Định áp dụng cùng cách cho module thí nghiệm: app khai báo feature flag, Core đọc trực tiếp qua alias, bỏ các module Domain chỉ bọc Core với chút cấu hình.
 
 ## Vì sao

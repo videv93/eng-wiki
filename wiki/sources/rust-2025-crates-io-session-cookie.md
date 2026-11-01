@@ -27,7 +27,7 @@ fulltext: true
 
 ## Bài học cho SWE
 - Hệ giám sát lỗi và log là nơi secret lọt ra ngoài phổ biến: payload request được gửi nguyên văn trừ khi có quy tắc che.
-- Che theo danh sách cho phép (chỉ gửi trường đã biết là an toàn) bền hơn che theo danh sách cấm; ở đây header được che nhưng cookie thì không.
+- Che theo allowlist (chỉ gửi trường đã biết là an toàn) bền hơn che theo danh sách cấm; ở đây header được che nhưng cookie thì không.
 - Khi không chắc credential có bị dùng hay chưa, vô hiệu hoá toàn bộ (đổi khoá ký, đăng xuất mọi người) rẻ hơn điều tra.
 
 ## Liên quan

@@ -22,7 +22,7 @@ fulltext: true
 
 ## Thay đổi chính (quá trình gỡ)
 - Kiểm `rpc_gssd` (daemon root lấy credential Kerberos hộ kernel qua `rpc_pipefs`): kernel không xin credential mới, credential còn hạn, nên không phải hết hạn khoá.
-- Chạy ghi chậm qua cuối tuần, rồi chép file khoảng 200 GB giữa hai mount NFS: không tái hiện. Để tăng song song mà không tốn bandwidth và đĩa, viết một **filesystem FUSE** bằng crate `fuser` sinh byte ngẫu nhiên theo hàm băm, "chứa" file khổng lồ trong RAM (khoảng 20 phút với trợ giúp của Claude; theo tác giả, không có trợ lý AI thì đã không thử).
+- Chạy ghi chậm qua cuối tuần, rồi chép file khoảng 200 GB giữa hai mount NFS: không tái hiện. Để tăng song song mà không tốn bandwidth và đĩa, viết một **filesystem FUSE** bằng crate `fuser` sinh byte ngẫu nhiên theo hash function, "chứa" file khổng lồ trong RAM (khoảng 20 phút với trợ giúp của Claude; theo tác giả, không có trợ lý AI thì đã không thử).
 - Chuẩn bị sẵn script **bpftrace** in stack kernel khi các hàm GSS trả `-13`, và bắt PCAP quanh thời điểm lỗi.
 - Tái hiện được, một phần ba số máy fail cùng lúc: `gss_validate` trả `GSS_S_BAD_SIG`. NFS server test nhỏ bị quá tải, latency hàng trăm giây, nhiều retransmission.
 - Viết plugin Wireshark tính lại checksum: checksum trong gói đúng hay sai tuỳ chọn request nào trong hai request trùng XID.

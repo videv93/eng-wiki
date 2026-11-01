@@ -25,7 +25,7 @@ fulltext: true
 - **Lấy ORCFile của HortonWorks làm nền:** stripe 256 MB, mã hoá theo cột trước khi nén, index mỗi 10.000 row kèm min/max để bỏ qua row khi lọc, dùng offset thay ký tự phân cách.
 - **Mã hoá thích ứng:** bật dictionary encoding cho mọi cột chuỗi thì bảng có entropy cao lại phình ra, nên writer chỉ bật khi số giá trị khác nhau trong stripe dưới ngưỡng và xét cả tập ký tự. Chuỗi chiếm khoảng 80% số cột. Số nguyên lớn dùng dictionary thay run-length.
 - **Writer nhanh hơn:** hash map thay cây đỏ-đen cho dictionary (RAM giảm 30%, ghi nhanh 1,4 lần), quyết định encoding theo vài stripe đầu rồi dùng lại, hạ mức nén Zlib.
-- **Reader:** giải nén và decode lười, chỉ cho row qua filter; truy vấn chọn lọc nhanh gấp ba bản ORCFile mã nguồn mở.
+- **Reader:** giải nén và decode lười, chỉ cho row qua filter; truy vấn chọn lọc nhanh gấp ba bản ORCFile open source.
 
 ## Vì sao
 - Kết quả theo Facebook: nén từ 5 lần lên 8 lần, lấy lại hàng chục PB khi chuyển từ RCFile. Họ cũng thử stripe lớn hơn và run-length thích ứng nhưng không được lợi hoặc làm chậm ghi.

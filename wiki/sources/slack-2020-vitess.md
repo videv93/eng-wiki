@@ -33,7 +33,7 @@ fulltext: true
   - Tự xây sharding linh hoạt trong webapp đã được prototype, nhưng logic app dính chặt vào cách lưu dữ liệu; cách này cũng không giải vấn đề vận hành và replica.
   - Loại NoSQL (DynamoDB, Cassandra) và NewSQL (Spanner, CockroachDB) vì có hàng nghìn query, nhiều cú pháp riêng của MySQL, và nhiều năm quy trình vận hành viết cho MySQL.
   - Theo Slack: họ bảo thủ với công nghệ mới ở phần sống còn, và đội infra nhỏ ưu tiên ít thành phần.
-- **Chọn Vitess:** lõi vẫn là MySQL; sharding linh hoạt không cần logic trong app; tự failover và backup; mã nguồn mở (Go), sửa được.
+- **Chọn Vitess:** lõi vẫn là MySQL; sharding linh hoạt không cần logic trong app; tự failover và backup; open source (Go), sửa được.
 - **Prototype end-to-end** bằng một tính năng nhỏ (RSS feed vào channel). Phải làm lại quy trình provisioning, service discovery, backup, topology, credential. Họ xây: điểm tích hợp để route query, **backfill + dual write**, **dual read và so sánh (diff)** để chắc hai bên cùng ngữ nghĩa.
 - Slack thành một trong những người đóng góp lớn nhất cho Vitess (topology multi-region, tương thích MySQL, công cụ migrate, load test).
 - **Khoá shard mới theo dữ liệu**, ví dụ tin nhắn shard theo channel id thay vì workspace. Mỗi *keyspace* gom dữ liệu tăng cùng một hệ số (user, team, channel). Về sau họ đổi từ migrate từng bảng sang migrate cả shard.

@@ -32,11 +32,11 @@ fulltext: true
 - Thời gian build trung bình từ **49,55 giây** xuống **36,84 giây** dù codebase lớn thêm bốn tháng; mỗi developer trung bình khoảng **40 build/ngày**. Theo họ, lợi ích của module hoá được nhân lên khi cache hit.
 
 ## Vì sao
-- Mọi nguồn không tất định trong input (cờ IDE, thư mục rỗng, đường dẫn tuyệt đối, thứ tự) đều phá cache chia sẻ; ép đồng nhất bằng build fail rẻ hơn thuyết phục từng người ([[cache-va-invalidation]], [[ci-va-build-quy-mo-lon]]).
+- Mọi nguồn non-deterministic trong input (cờ IDE, thư mục rỗng, đường dẫn tuyệt đối, thứ tự) đều phá cache chia sẻ; ép đồng nhất bằng build fail rẻ hơn thuyết phục từng người ([[cache-va-invalidation]], [[ci-va-build-quy-mo-lon]]).
 
 ## Bài học cho SWE
 - Một quy tắc quan trọng cho hiệu năng build nên được ép bằng build fail có thông báo sửa, không bằng wiki.
-- Output sinh ra phải tất định: không đường dẫn tuyệt đối, không phụ thuộc thứ tự.
+- Output sinh ra phải deterministic: không đường dẫn tuyệt đối, không phụ thuộc thứ tự.
 - Đo chi phí của chính kiểm tra trước khi thêm vào mọi build.
 
 ## Liên quan

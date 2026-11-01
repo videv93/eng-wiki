@@ -25,7 +25,7 @@ fulltext: true
   - *Python:* `ngapi` là monolith HTTP đứng trước các service Java, framework tự viết trên gevent. Tự viết tracer theo OpenTracing, sinh span cho mọi lời gọi Thrift, Memcache, HTTP. Vì là monorepo + deploy một khối, bật tracing chỉ một lần deploy.
   - *Java:* "service framework" bọc Finagle, vốn có tracer Zipkin; chỉ thêm logger gửi span qua Singer. Phần khó nhất là đổi cấu hình chung rồi cập nhật và deploy **hàng trăm app** khắp tổ chức.
 - **Sampling:** instrumentation thêm ít latency nhưng tốn CPU hai chữ số phần trăm khi ghi span, và lưu trace tốn tiền. Chỉ trace 0–1% request (thường 0,3%), chỉnh động qua hệ cấu hình; máy dev thì trace 100%.
-- **Backend:** span ghi ra file cục bộ, daemon Singer đọc và đẩy lên Kafka. OpenZipkin backend chuẩn không đủ: cần sửa hoặc bỏ span lỗi của instrumentation hỏng, và lấy mẫu thêm lúc ingest để chỉ giữ trace giá trị cao. Họ viết **Pintrace collector** bằng Spark Streaming: kiểm chất lượng span → lọc → gộp theo trace ID hoặc theo cửa sổ thời gian → lưu Elasticsearch, xem bằng Zipkin UI. Mở mã nguồn vào OpenZipkin (zipkin-sparkstreaming).
+- **Backend:** span ghi ra file cục bộ, daemon Singer đọc và đẩy lên Kafka. OpenZipkin backend chuẩn không đủ: cần sửa hoặc bỏ span lỗi của instrumentation hỏng, và lấy mẫu thêm lúc ingest để chỉ giữ trace giá trị cao. Họ viết **Pintrace collector** bằng Spark Streaming: kiểm chất lượng span → lọc → gộp theo trace ID hoặc theo cửa sổ thời gian → lưu Elasticsearch, xem bằng Zipkin UI. Open source vào OpenZipkin (zipkin-sparkstreaming).
 
 ## Vì sao
 - Framework dùng chung theo ngôn ngữ là đòn bẩy: tracing chỉ phủ được nhanh ở chỗ có framework chung ([[tracing-phan-tan]]).

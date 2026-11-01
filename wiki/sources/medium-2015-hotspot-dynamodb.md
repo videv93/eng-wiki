@@ -31,7 +31,7 @@ read_via: browser
 ## Bài học cho SWE
 - Capacity tổng không nói gì khi tải lệch: phải nhìn **theo key/partition** ([[hot-partition-va-thundering-herd]]).
 - Dịch vụ managed giấu số partition thì tự đo phía client bằng access log của chính mình.
-- Biết key nóng là gì thì mới chọn đúng cách chữa (sửa truy cập, cache) thay vì chỉ tăng capacity; cùng bài toán với Segment 2017 ([[segment-2017-dynamodb-trieu-do]]).
+- Biết hot key là gì thì mới chọn đúng cách chữa (sửa truy cập, cache) thay vì chỉ tăng capacity; cùng bài toán với Segment 2017 ([[segment-2017-dynamodb-trieu-do]]).
 
 ## Liên quan
 - [[hot-partition-va-thundering-herd]]

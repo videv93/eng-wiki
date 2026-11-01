@@ -34,7 +34,7 @@ read_via: browser
 
 ## Bài học cho SWE
 - Dạng **lambda** gọn: stream giữ trạng thái mới nhất trong kho chịu ghi, batch định kỳ dựng bảng gộp cho BI ([[pipeline-du-lieu-va-analytics]]).
-- Chọn kho cho nhánh ghi theo mẫu truy cập (upsert dày + quét toàn bảng định kỳ) ([[chon-database-theo-workload]]).
+- Chọn kho cho nhánh ghi theo mẫu truy cập (upsert dày + full table scan định kỳ) ([[chon-database-theo-workload]]).
 - Bài không nói về xử lý trùng, trễ hay lỗi giữa hai nhánh; xem [[allegro-2024-db-sang-data-warehouse]] cho lý do chọn batch để kiểm được tính đầy đủ.
 
 ## Liên quan

@@ -29,7 +29,7 @@ fulltext: true
   - Ticket: 1d + 2h, burn rate 3 (10%); 3d + 6h, burn rate 1 (10%), `for` 1 giờ.
   - Ví dụ: SLO 0,1% thì page khi hơn 1,44% 5xx trong cả 1 giờ *và* 5 phút gần nhất. Backend lỗi 100% đột ngột thì sau khoảng 52 giây đã vượt ngưỡng giờ. Cửa sổ ngắn giúp alert tắt nhanh sau khi sửa (và bắn lại được nếu tái phát).
 - **Khác SRE Workbook:** thêm `for` ngắn (Workbook khuyên không dùng vì làm chậm phát hiện) để tránh nhiễu từ dao động rất ngắn.
-- **Định tuyến theo nhãn `system`:** một registry ghi team nào sở hữu system nào; cấu hình Alertmanager được **sinh tự động** từ đó để alert tới đúng lịch trực; mọi thứ gắn nhãn được (pod Kubernetes...) đều có nhãn `system`. Mỗi alert có link runbook.
+- **Định tuyến theo nhãn `system`:** một registry ghi team nào sở hữu system nào; cấu hình Alertmanager được **sinh tự động** từ đó để alert tới đúng lịch on-call; mọi thứ gắn nhãn được (pod Kubernetes...) đều có nhãn `system`. Mỗi alert có link runbook.
 
 ## Vì sao
 - Burn rate cho page nhanh khi ngân sách cháy nhanh, ticket khi cháy chậm: không bỏ sót, không đánh thức người vì chuyện chờ được ([[xu-ly-su-co-va-on-call]], [[observability-va-monitoring]]).

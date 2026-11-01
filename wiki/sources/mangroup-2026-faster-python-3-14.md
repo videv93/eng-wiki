@@ -28,7 +28,7 @@ fulltext: true
 - Khi profile pip, 5–10% thời gian `pip install` là tính CRC. liblzma đã dùng lệnh CRC tối ưu còn zlib thì không; PR cho Python dùng bản nhanh hơn.
 
 ## Vì sao
-- Theo Man Group, Spark của họ hưởng lợi lớn: Spark tuần tự hoá hàng GB giữa các node với lựa chọn chỉ là deflate hoặc không nén; zlib level 1 thì CPU chờ hàng phút, không nén thì network gánh gấp ba dữ liệu.
+- Theo Man Group, Spark của họ hưởng lợi lớn: Spark serialize hàng GB giữa các node với lựa chọn chỉ là deflate hoặc không nén; zlib level 1 thì CPU chờ hàng phút, không nén thì network gánh gấp ba dữ liệu.
 
 ## Bài học cho SWE
 - Phần mềm "ổn định" có thể chỉ là không ai bảo trì; đánh giá lại ràng buộc khi phần cứng đã đổi (lệnh CRC có 15 năm mà phần mềm chưa dùng).

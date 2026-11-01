@@ -26,7 +26,7 @@ fulltext: true
 - BlockHound không thấy lời gọi blocking; metric scheduler không thấy pool nào đầy; JFR cho thấy mọi thread gần như rảnh.
 - Đổi sang spring-kafka thì hết lag, nhưng đó là mô hình push, mất backpressure của mô hình pull mà họ cần. Đổi sang reactor-kafka (commit ở thread riêng) cũng không đủ.
 
-## Nguyên nhân gốc: ba vấn đề cùng lúc
+## Root cause: ba vấn đề cùng lúc
 1. Consumer tự viết (2019, khi reactor-kafka chưa ổn định) chỉ auto-commit lúc `poll()`; xử lý chạm trần thì nó **ngừng gọi `poll()`, nên cũng ngừng commit**.
 2. Một `Mono.delayElement` giữ mỗi message ít nhất **75 giây** (để downstream kịp chuẩn bị dữ liệu); không blocking nhưng bị chặn trần bởi concurrency của `flatMap` (mặc định 256): tối đa khoảng concurrency / số giây trễ.
 3. Thread pool của gRPC client chỉ 15 thread trong khi server có latency trung bình 7 giây, tối đa 30 giây, throughput 250 msg/giây.

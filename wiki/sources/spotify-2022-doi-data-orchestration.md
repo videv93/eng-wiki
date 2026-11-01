@@ -26,7 +26,7 @@ fulltext: true
 ## Thay đổi chính
 - Từ 2019, mục tiêu: nâng cấp không ma sát (đẩy nhiều chức năng nhất có thể xuống nền tảng để tự động áp cho mọi người) và mở đường cho tự động hoá (tự backfill phía sau, hành động theo event, huỷ khi có alert, báo consumer khi workflow trễ/hỏng), mà cần **nhìn thấy** task và workflow.
 - **Từ thư viện sang dịch vụ:** điều phối do một dịch vụ được quản lý làm; code nghiệp vụ chạy trong môi trường nền tảng kiểm soát; user định nghĩa workflow bằng SDK mỏng do nền tảng phát hành.
-- Tiêu chí chọn: công migrate, làm mới hay dùng sản phẩm có sẵn, gánh bảo trì, khả năng mở rộng, nhìn được bên trong workflow, hỗ trợ nhiều ngôn ngữ. Chọn **Flyte**: mô hình thực thể gần với Luigi/Flo (dễ migrate), task là công dân hạng nhất, SDK mỏng vì logic ở backend, tách khỏi phần còn lại của hệ sinh thái, mở rộng được, đã chạy ở quy mô tương tự, mã nguồn mở (Spotify góp vào). Workflow đăng ký cả vào Flyte Admin lẫn Styx.
+- Tiêu chí chọn: công migrate, làm mới hay dùng sản phẩm có sẵn, gánh bảo trì, khả năng mở rộng, nhìn được bên trong workflow, hỗ trợ nhiều ngôn ngữ. Chọn **Flyte**: mô hình thực thể gần với Luigi/Flo (dễ migrate), task là công dân hạng nhất, SDK mỏng vì logic ở backend, tách khỏi phần còn lại của hệ sinh thái, mở rộng được, đã chạy ở quy mô tương tự, open source (Spotify góp vào). Workflow đăng ký cả vào Flyte Admin lẫn Styx.
 - Lúc viết đã chạy pipeline quan trọng trên Flyte, còn phải chuyển hết pipeline cũ từ Luigi.
 
 ## Vì sao

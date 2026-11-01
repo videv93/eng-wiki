@@ -33,7 +33,7 @@ Mục tiêu đổi từ "không sập" sang **tối đa goodput**: làm được
   Theo Airbnb, thời gian hồi phục giảm khoảng một nửa.
 - **Phát hiện hot key và chống DDoS:**
   - mỗi dispatcher đếm top-k key bằng thuật toán **Space-Saving**, chỉ tốn vài MB;
-  - key nóng thì phục vụ từ **LRU cache cục bộ, TTL khoảng 3 giây**;
+  - hot key thì phục vụ từ **LRU cache cục bộ, TTL khoảng 3 giây**;
   - **gộp request trùng (coalescing):** request đến sau bám vào future của request đang bay, nên mỗi pod chỉ gửi khoảng một request cho mỗi hot key xuống storage.
 
   Trong một buổi diễn tập DDoS cỡ khoảng một triệu QPS nhắm vào vài key, backend gần như không nhận thấy.

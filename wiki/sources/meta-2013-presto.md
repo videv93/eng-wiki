@@ -2,7 +2,7 @@
 type: "source"
 company: "Meta"
 year: 2013
-year_note: "Ngày đăng 2013-11-06 (trong URL), lúc mở mã nguồn; Presto bắt đầu mùa thu 2012 và triển khai toàn công ty mùa xuân 2013. Bài ngoài sheet."
+year_note: "Ngày đăng 2013-11-06 (trong URL), lúc open source; Presto bắt đầu mùa thu 2012 và triển khai toàn công ty mùa xuân 2013. Bài ngoài sheet."
 stage: "3. Quy mô lớn"
 difficulty: "Trung bình"
 assessed_by: wiki

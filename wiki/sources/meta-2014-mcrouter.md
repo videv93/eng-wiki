@@ -2,7 +2,7 @@
 type: "source"
 company: "Meta"
 year: 2014
-year_note: "Ngày đăng 2014-09-15 (trong URL), bài công bố mã nguồn mở. Bài ngoài sheet, lấy cho dòng thời gian của Meta (đợt 60)."
+year_note: "Ngày đăng 2014-09-15 (trong URL), bài công bố open source. Bài ngoài sheet, lấy cho dòng thời gian của Meta (đợt 60)."
 stage: "3. Quy mô lớn"
 difficulty: "Trung bình"
 assessed_by: wiki
@@ -16,7 +16,7 @@ fulltext: true
 
 **[[meta]] · 2014 · 3. Quy mô lớn · Độ khó: Trung bình** — [bài gốc](https://engineering.fb.com/2014/09/15/web/introducing-mcrouter-a-memcached-protocol-router-for-scaling-memcached-deployments/)
 
-> Bài công bố mã nguồn mở; số đo là "theo Facebook", năm 2014.
+> Bài công bố open source; số đo là "theo Facebook", năm 2014.
 
 ## Bối cảnh
 - Khi cache chuyển từ tối ưu thành điều kiện bắt buộc, việc định tuyến tới hàng nghìn cache server trong hàng chục cluster trở thành một hệ phân tán riêng. Facebook đưa logic đó ra một proxy nói protocol memcached: mcrouter, lúc cao điểm xử lý gần 5 tỉ request/giây.

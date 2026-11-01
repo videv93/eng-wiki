@@ -37,7 +37,7 @@ fulltext: true
 6. **Scale chậm và không đối xứng:** đĩa chỉ tăng được không giảm được; nâng instance là rolling restart khoảng 15 phút/broker; broker mới không đỡ được topic nóng cho tới khi rebalance (mà rebalance lại thêm tải).
 
 ## Cách họ gia cố
-- Capacity planning theo **broker nóng nhất**, không theo trung bình cluster; giữ CPU dưới ngưỡng thận trọng; coi headroom là tính năng độ tin cậy, không phải lãng phí.
+- Capacity planning theo **hottest broker**, không theo trung bình cluster; giữ CPU dưới ngưỡng thận trọng; coi headroom là tính năng độ tin cậy, không phải lãng phí.
 - Scale theo bội số AZ; cân lại partition và leader liên tục.
 - Đổi retention như một thao tác production rủi ro: segment lớn hơn, ít hơn; giãn thay đổi; đủ buffer đĩa.
 - **Rate limit và quarantine ở API ingest:** giới hạn động theo tenant, topic, producer, loại traffic; traffic lỗi lặp lại thì đưa sang đường giữ an toàn thay vì retry mãi trên hot path.

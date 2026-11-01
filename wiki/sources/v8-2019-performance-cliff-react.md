@@ -22,8 +22,8 @@ fulltext: true
 - Đội React, khi profile một ứng dụng thật, gặp một "vách hiệu năng" trong lõi React (issue #14365).
 
 ## Thay đổi chính
-- **Nguyên nhân:** mỗi `FiberNode` có các trường thời gian cho profiling, khởi tạo `0` hoặc `-1` (`Smi`), sau đó nhận timestamp thực từ `performance.now()` (phải thành `Double`); constructor còn gọi `Object.preventExtensions(this)`. Khi đổi representation, V8 tìm "split shape" để phát lại chuỗi transition, nhưng split shape còn extensible trong khi shape hiện tại thì không; V8 không biết phát lại nên **bỏ cuộc, tạo một shape mồ côi riêng cho từng object**. Ứng dụng React có hàng chục nghìn `FiberNode` → hàng chục nghìn shape rời rạc, inline cache vô dụng.
-- **Sửa ở cả hai phía:** V8 7.4 phát lại đúng transition qua bước non-extensible, nên các node cùng trỏ về shape mới và nhánh deprecated được GC dọn. React tự giảm nhẹ bằng cách gán `Number.NaN` cho các trường thời gian trong constructor để chúng mang representation `Double` ngay từ đầu, rồi mới gán giá trị thật.
+- **Nguyên nhân:** mỗi `FiberNode` có các trường thời gian cho profiling, khởi tạo `0` hoặc `-1` (`Smi`), sau đó nhận timestamp thực từ `performance.now()` (phải thành `Double`); constructor còn gọi `Object.preventExtensions(this)`. Khi đổi representation, V8 tìm "split shape" để replay chuỗi transition, nhưng split shape còn extensible trong khi shape hiện tại thì không; V8 không biết replay nên **bỏ cuộc, tạo một shape mồ côi riêng cho từng object**. Ứng dụng React có hàng chục nghìn `FiberNode` → hàng chục nghìn shape rời rạc, inline cache vô dụng.
+- **Sửa ở cả hai phía:** V8 7.4 replay đúng transition qua bước non-extensible, nên các node cùng trỏ về shape mới và nhánh deprecated được GC dọn. React tự giảm nhẹ bằng cách gán `Number.NaN` cho các trường thời gian trong constructor để chúng mang representation `Double` ngay từ đầu, rồi mới gán giá trị thật.
 - V8 nghi rằng cơ chế deprecate/migrate shape gây hại nhiều hơn lợi trên web thật (hiệu năng, bộ nhớ, độ phức tạp), nhất là khi pointer compression ra đời, và đang tìm cách làm việc đổi representation rẻ hơn.
 
 ## Vì sao

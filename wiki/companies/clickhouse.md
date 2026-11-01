@@ -20,7 +20,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 | 2024 | 3. Quy mô lớn | Observability dựa trên SQL một năm sau: kiểu JSON viết lại thay Map cho thuộc tính OTel, materialized view, TimeSeries engine thử nghiệm cho Prometheus. | [[clickhouse-2024-tien-hoa-observability-sql]] |
 | 2025 | 3. Quy mô lớn | LogHouse lên 100 PB: thay OpenTelemetry bằng SysEx (pull system tables, chép byte nguyên bản) cho nguồn lớn nhất; wide event (bài nhà cung cấp). | [[clickhouse-2025-observability-100pb]] |
 | 2025 | 2. Tăng trưởng | (Bài sản phẩm) CDC từ Postgres/TimescaleDB sang ClickHouse: snapshot song song theo ctid, xử lý chunk của hypertable, theo dõi replication slot. | [[clickhouse-2025-cdc-timescale]] |
-| 2025 | 3. Quy mô lớn | kubenetmon: đo lưu lượng từng kết nối bằng conntrack, gắn nhãn Kubernetes ở server không trạng thái, SummingMergeTree; tìm ra egress và cross-AZ đắt. | [[clickhouse-2025-kubenetmon]] |
+| 2025 | 3. Quy mô lớn | kubenetmon: đo lưu lượng từng kết nối bằng conntrack, gắn nhãn Kubernetes ở server stateless, SummingMergeTree; tìm ra egress và cross-AZ đắt. | [[clickhouse-2025-kubenetmon]] |
 | 2026 | 4. Điều chỉnh | WAL-RUS: viết lại WAL-G bằng Rust cho bộ nhớ dự đoán được, tương thích archive hai chiều. | [[clickhouse-2026-wal-rus]] |
 | 2026 | 3. Quy mô lớn | ClickStack: benchmark cố định rồi đổi primary key (bucket 5 phút), text index thay bloom filter, index cho Map, rollup autocomplete; query nhanh hơn 5 lần. | [[clickhouse-2026-clickstack-nhanh-5-lan]] |
 

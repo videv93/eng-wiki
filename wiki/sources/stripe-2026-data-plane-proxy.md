@@ -32,7 +32,7 @@ fulltext: true
 - Kiểm thử: unit, end-to-end, synthetic test trước khi deploy. Tiếp theo: phát hiện bất thường và định tuyến thông minh.
 
 ## Vì sao
-- Theo Stripe, mesh nội bộ đã đủ phức tạp và riêng nên tự xây lại tin cậy hơn vận hành dự án mã nguồn mở đã được kiểm chứng; điều này ngược trực giác và họ thừa nhận vậy.
+- Theo Stripe, mesh nội bộ đã đủ phức tạp và riêng nên tự xây lại tin cậy hơn vận hành dự án open source đã được kiểm chứng; điều này ngược trực giác và họ thừa nhận vậy.
 
 ## Bài học cho SWE
 - Mô hình threading của proxy quyết định số kết nối mà service phía sau phải chịu; chi phí ẩn tăng theo số core của cả fleet.

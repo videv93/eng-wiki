@@ -20,7 +20,7 @@ fulltext: true
 - Data center của Facebook (2021) có **hàng triệu linh kiện PCIe** (ASIC tăng tốc video và inference, GPU, NIC, SSD), nhiều nhà cung cấp, nhiều bản firmware, chạy các ứng dụng có mức chịu lỗi khác nhau. Lỗi có thể từ phần cứng, firmware hay phần mềm; nhiều lỗi chỉ làm **chậm** chứ không làm hỏng hẳn.
 
 ## Thay đổi chính
-- **Công cụ:** PCIcrawler (mã nguồn mở, đọc topology và lỗi AER, xuất JSON cho máy đọc), **MachineChecker** (đánh giá máy có đủ tiêu chuẩn production không; chạy định kỳ như service trên toàn fleet), dịch vụ parse dmesg và SEL ghi **tốc độ lỗi corrected** theo các cửa sổ 10 phút tới 1 ngày, **FBAR** (auto-remediation: rút máy lỗi khỏi production và tạo yêu cầu sửa phần cứng mà không cần người), Scuba để phân tích.
+- **Công cụ:** PCIcrawler (open source, đọc topology và lỗi AER, xuất JSON cho máy đọc), **MachineChecker** (đánh giá máy có đủ tiêu chuẩn production không; chạy định kỳ như service trên toàn fleet), dịch vụ parse dmesg và SEL ghi **tốc độ lỗi corrected** theo các cửa sổ 10 phút tới 1 ngày, **FBAR** (auto-remediation: rút máy lỗi khỏi production và tạo yêu cầu sửa phần cứng mà không cần người), Scuba để phân tích.
 - **Phân loại lỗi:**
   - Lỗi **uncorrected** (fatal hay nonfatal): một lần là đủ đánh dấu hỏng; theo Facebook thay linh kiện (đôi khi cả bo mạch) là cách hiệu quả nhất.
   - Lỗi **corrected**: theo định nghĩa không ảnh hưởng chức năng, nhưng **tốc độ** lỗi vượt ngưỡng thì gây chậm không chấp nhận được với một số ứng dụng. Ngưỡng được xác định bằng cách tương quan lỗi với stall hệ thống trong Scuba, **riêng cho từng nền tảng**, lưu trong Configerator để chỉnh dễ.

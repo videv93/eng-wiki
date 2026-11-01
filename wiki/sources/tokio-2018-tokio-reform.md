@@ -16,7 +16,7 @@ fulltext: true
 
 **[[tokio]] · 2018 · 2. Tăng trưởng · Độ khó: Trung bình** — [bài gốc](https://tokio.rs/blog/2018-02-tokio-reform-shipped)
 
-> Bài thông báo phát hành ngắn của dự án mã nguồn mở Tokio; wiki giữ phần thay đổi thiết kế và cách phát hành để ít làm vỡ hệ sinh thái.
+> Bài thông báo phát hành ngắn của dự án open source Tokio; wiki giữ phần thay đổi thiết kế và cách phát hành để ít làm vỡ hệ sinh thái.
 
 ## Bối cảnh
 - Trước bản này, người dùng phải tự tạo và quản lý event loop, dù hầu hết đều làm giống nhau; chạy code trên thread của reactor khác hẳn chạy từ thread khác (thread pool). Reactor của Tokio vừa lo I/O vừa **thực thi task** của người dùng.

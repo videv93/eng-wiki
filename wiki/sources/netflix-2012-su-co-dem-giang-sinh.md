@@ -16,7 +16,7 @@ fulltext: true
 
 **[[netflix]] · 2012 · 3. Quy mô lớn · Độ khó: Dễ** — [bài gốc](https://netflixtechblog.com/a-closer-look-at-the-christmas-eve-outage-d7b409a529ee)
 
-> Bài ngoài sheet. Netflix kể lại incident của chính một dịch vụ AWS mà họ phụ thuộc; nguyên nhân gốc trích từ postmortem của AWS. Phần tiếp: [[netflix-2013-active-active-multi-region]].
+> Bài ngoài sheet. Netflix kể lại incident của chính một dịch vụ AWS mà họ phụ thuộc; root cause trích từ postmortem của AWS. Phần tiếp: [[netflix-2013-active-active-multi-region]].
 
 ## Bối cảnh
 - Cuối 2012, Netflix dùng **hàng trăm ELB**, mỗi cái cho một service hoặc một phiên bản service; mỗi nhóm thiết bị (trong hơn một nghìn loại thiết bị) phụ thuộc vào một số ELB riêng. Kiến trúc chịu được mất một phần hoặc cả một AZ (chạy ba AZ, đủ chức năng với hai); các region (Mỹ, châu Âu) được cô lập để không kéo nhau sập, nhưng **chưa chịu được mất một region**.

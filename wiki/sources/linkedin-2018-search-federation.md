@@ -38,7 +38,7 @@ fulltext: true
 Lợi ích họ nêu: gom logic chung để tái sử dụng, dễ dùng hơn (không phải sửa và deploy nhiều service), cô lập vertical, iterate nhanh. Coverage lên 87% và phần lớn service deploy được hằng ngày. Mặt trái họ tự nhận: seas-federated-search giờ là **một service monolith** ôm nhiều vertical, nên một vertical lỗi có thể chặn release hoặc làm chậm cả hệ. Đây là việc cần làm tiếp.
 
 ## Bài học cho SWE
-- Không phải lúc nào cũng tách: ở đây **gộp service** mới giải được trùng lặp. Đổi lại, cô lập lỗi lại thành bài toán mới.
+- Không phải lúc nào cũng tách: ở đây **gộp service** mới giải được trùng lặp. Đổi lại, fault isolation lại thành bài toán mới.
 - Migration logic nghiệp vụ cần **parity check tự động** giữa cũ và mới trước khi đưa cho user, cùng tinh thần shadow/parallel run ([[zalando-2021-parallel-run]]).
 - Cùng thời kỳ, LinkedIn chọn giữ monolith API và chia cluster ([[linkedin-2017-multi-cluster-monolith]]).
 

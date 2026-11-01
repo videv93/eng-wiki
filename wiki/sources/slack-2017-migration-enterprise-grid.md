@@ -25,7 +25,7 @@ fulltext: true
 - **Migration dữ liệu cũ:** DM, group DM chuyển từ shard team sang shard organization; mọi team ID trong cột hoặc trong blob phẳng đổi thành organization ID; mọi user ID cũ đổi thành ID mới.
 - **Khung handler chung thay cho script dùng một lần:** mỗi loại dữ liệu (file, kênh, user, emoji tuỳ chỉnh…, tìm ra bằng rà soát code backend) có handler với ba giao diện **validate, transform, insert**; loại mới chỉ cần "điền chỗ trống". Mọi handler **idempotent**, lỗi giữa chừng thì chạy lại handler đó.
 - **Tốc độ an toàn:** ứng dụng chạy nhanh hơn sức DB chịu; theo dõi CPU, replication lag, số thread, iowait. **Dùng lại hệ rate limit vốn để chặn request bên ngoài** cho chính migration nội bộ; có GUI để đội Customer Experience tự chỉnh tốc độ mà không cần kỹ sư.
-- **Chạy trên job queue** ([[slack-2017-scale-job-queue]]) với **queue và pool worker riêng** để không ảnh hưởng job khác. Thêm **job queue inspector**: gắn tag cho task của từng migration, đếm việc còn lại, alert khi task lỗi, tự chuyển pha; nhờ đó migration chạy tự động không cần người trực.
+- **Chạy trên job queue** ([[slack-2017-scale-job-queue]]) với **queue và pool worker riêng** để không ảnh hưởng job khác. Thêm **job queue inspector**: gắn tag cho task của từng migration, đếm việc còn lại, alert khi task lỗi, tự chuyển pha; nhờ đó migration chạy tự động không cần on-call engineer.
 - **Báo cho người khác:** bot đăng lịch, phê duyệt, tiến độ (cập nhật mỗi phút bằng `chat.update`) vào kênh công khai cho Sales/Customer Success; metric qua StatsD → Graphite → Grafana.
 - Migrate team nội bộ của Slack trước, thêm kiểm tra dữ liệu tự động sau migration; theo Slack, từ cuối 2016 đã chuyển nhiều khách hàng lớn nhất với downtime tối thiểu và không mất dữ liệu.
 

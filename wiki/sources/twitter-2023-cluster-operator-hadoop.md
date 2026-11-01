@@ -32,7 +32,7 @@ fulltext: true
 - Theo Twitter: biến thao tác nhiều bước dễ sai thành một bước có theo dõi, giảm lỗi và thời gian của SRE.
 
 ## Bài học cho SWE
-- Tự động hoá vận hành nên là **service có trạng thái và job ID**, chạy qua workflow engine có retry, không phải script rời ([[tu-dong-hoa-van-hanh]]).
+- Tự động hoá vận hành nên là **service stateful và job ID**, chạy qua workflow engine có retry, không phải script rời ([[tu-dong-hoa-van-hanh]]).
 - Callback + poll dự phòng tránh mất trạng thái khi chính công cụ điều khiển tạm chết.
 - Công cụ control plane đứng ngoài đường dữ liệu thì có thể có SLO thấp hơn hệ nó quản lý.
 

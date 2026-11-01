@@ -31,7 +31,7 @@ fulltext: true
   - *failed* (lỗi tạm thời 5xx, không tính).
 
   Mỗi endpoint có **ngưỡng nhất quán riêng**, vì sửa vài phần trăm cuối thường tốn hơn giá trị nó mang lại.
-- **Rollout:** chuyển từng endpoint qua proxy **Skipper** (mã nguồn mở của Zalando); rollback chỉ cần đổi proxy, không phải deploy lại.
+- **Rollout:** chuyển từng endpoint qua proxy **Skipper** (open source của Zalando); rollback chỉ cần đổi proxy, không phải deploy lại.
 - **Dọn dẹp:** gỡ ~700 dòng code và ~1.300 dòng test của cơ chế so sánh.
 
 ## Vì sao (ưu và nhược theo Zalando)

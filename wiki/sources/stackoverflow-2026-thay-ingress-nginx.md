@@ -29,7 +29,7 @@ fulltext: true
 - **Chọn Istio** vì ổn định và hiệu năng xuyên suốt các test.
 
 ## Vì sao
-- Thành phần hạ tầng mã nguồn mở bị khai tử là migration bắt buộc theo lịch của người khác; nền tảng phải có quy trình đánh giá nhanh và thực tế ([[nen-tang-noi-bo-cho-service]], [[migration-khong-downtime]]).
+- Thành phần hạ tầng open source bị khai tử là migration bắt buộc theo lịch của người khác; nền tảng phải có quy trình đánh giá nhanh và thực tế ([[nen-tang-noi-bo-cho-service]], [[migration-khong-downtime]]).
 
 ## Bài học cho SWE
 - Đánh giá theo yêu cầu của chính mình (use case lấy từ cấu hình production, mục tiêu tải có khoảng dư) thay vì benchmark tổng quát.

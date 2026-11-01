@@ -16,7 +16,7 @@ fulltext: true
 
 **[[segment]] · 2018 · 3. Quy mô lớn · Độ khó: Khó** — [bài gốc](https://segment.com/blog/introducing-centrifuge/)
 
-> Bài ngoài sheet. Centrifuge là bước 1 trong [[segment-2018-goodbye-microservices]] (thay cho 140+ queue riêng); bài này cho thấy nó giữ lại cô lập lỗi **phía đích**, còn cô lập trước bug crash trong service đã gộp thì bài đó vẫn để ngỏ.
+> Bài ngoài sheet. Centrifuge là bước 1 trong [[segment-2018-goodbye-microservices]] (thay cho 140+ queue riêng); bài này cho thấy nó giữ lại fault isolation **phía đích**, còn cô lập trước bug crash trong service đã gộp thì bài đó vẫn để ngỏ.
 
 ## Bối cảnh
 - Segment nhận hàng trăm nghìn event mỗi giây và chuyển tới hàng trăm đích (Google Analytics, Salesforce, webhook của khách). Bất kỳ lúc nào cũng có vài chục đích đang hỏng: latency tăng 10 lần, 5xx, rate limit với từng khách lớn.
@@ -37,7 +37,7 @@ fulltext: true
 
 ## Bài học cho SWE
 - Queue chỉ có push/pop; khi cần đổi thứ tự, ưu tiên, hay cô lập theo tenant ở số lượng lớn, một DB làm queue có thể linh hoạt hơn.
-- Cô lập lỗi phía đích không nhất thiết đến từ việc tách service: ở đây nó đến từ queue ảo theo (khách, đích).
+- Fault isolation phía đích không nhất thiết đến từ việc tách service: ở đây nó đến từ queue ảo theo (khách, đích).
 - Dữ liệu ngắn hạn có thể xoá theo cả bảng (xoay vòng DB) thay vì từng dòng.
 - Retry giúp giao thêm dữ liệu nhưng cũng là tải dồn vào đối tác đang yếu; cần giới hạn.
 

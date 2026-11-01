@@ -19,10 +19,10 @@ fulltext: true
 > Bài khuyến nghị dựa trên kinh nghiệm của tác giả ở Nubank; không có số liệu MTTA/MTTR cụ thể.
 
 ## Bối cảnh
-- Đo chất lượng trực bằng **MTTA** (sức khoẻ của lịch trực) và **MTTR** (chất lượng công cụ và tài liệu). Tự nhiên nhất là team xây hệ nào trực hệ đó, nhưng team chỉ 2–8 người nên mỗi người trực nhiều ngày mỗi tháng, mà trực thì mệt.
+- Đo chất lượng trực bằng **MTTA** (sức khoẻ của lịch on-call) và **MTTR** (chất lượng công cụ và tài liệu). Tự nhiên nhất là team xây hệ nào trực hệ đó, nhưng team chỉ 2–8 người nên mỗi on-call engineer nhiều ngày mỗi tháng, mà trực thì mệt.
 
 ## Thay đổi chính
-- **Gộp nhiều team vào một lịch trực chung** cho cả nhóm hệ thống, nên người trực không nhất thiết là người làm hệ đó. Điều kiện bắt buộc:
+- **Gộp nhiều team vào một lịch on-call chung** cho cả nhóm hệ thống, nên on-call engineer không nhất thiết là người làm hệ đó. Điều kiện bắt buộc:
   - Dashboard và công cụ điều tra dễ hiểu.
   - **Không alert nào thiếu runbook**; runbook viết và thử với người ngoài team (người đọc đang căng thẳng; "connect vào server production" có thể vô nghĩa với họ); mở đầu bằng link dashboard chứa dữ liệu đã kích alert.
   - **Tuyệt đối không có alert chập chờn**: team tự trực quen bỏ qua alert "tự hết sau 3 phút", người team khác thì bị đánh thức vô ích.
@@ -35,8 +35,8 @@ fulltext: true
 - Giảm số ngày trực mỗi người cần pool lớn hơn team; muốn người ngoài trực được thì tri thức phải nằm trong runbook và alert phải đáng tin ([[xu-ly-su-co-va-on-call]]).
 
 ## Bài học cho SWE
-- Trước khi gộp lịch trực, dọn alert: bỏ alert chập chờn, viết runbook cho mọi alert còn lại.
-- Mục tiêu của người trực là khôi phục dịch vụ theo runbook rồi leo thang, không phải sửa bug gốc.
+- Trước khi gộp lịch on-call, dọn alert: bỏ alert chập chờn, viết runbook cho mọi alert còn lại.
+- Mục tiêu của on-call engineer là khôi phục dịch vụ theo runbook rồi leo thang, không phải sửa bug gốc.
 - Có cơ chế trả team về tự trực nếu team đó gây quá nhiều alert.
 
 ## Liên quan

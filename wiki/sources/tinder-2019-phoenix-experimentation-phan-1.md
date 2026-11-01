@@ -36,7 +36,7 @@ read_via: browser
 - Nhiều team cùng thử nghiệm trên một sản phẩm; không có family và salt thì các thí nghiệm nhiễm lẫn nhau và cùng một nhóm user luôn gánh control.
 
 ## Bài học cho SWE
-- Phân bổ bằng hash là tất định và không cần lưu trạng thái, nhưng phải chọn salt cẩn thận để các thí nghiệm độc lập, và để dành một núm (shuffle ID) cho lúc cần xáo lại.
+- Phân bổ bằng hash là deterministic và không cần lưu trạng thái, nhưng phải chọn salt cẩn thận để các thí nghiệm độc lập, và để dành một núm (shuffle ID) cho lúc cần xáo lại.
 - Tách rõ feature flag dùng để kiểm soát rollout và thí nghiệm dùng để đo; dùng lẫn thì kết luận đo lường bị nhiễu. Cờ dùng xong cũng thành nợ cần dọn ([[doordash-2026-don-feature-flag-bang-agent]]).
 
 ## Liên quan

@@ -16,7 +16,7 @@ fulltext: true
 
 **[[go]] · 2024 · 4. Điều chỉnh · Độ khó: Trung bình** — [bài gốc](https://go.dev/blog/randv2)
 
-> Dự án ngôn ngữ mã nguồn mở, không phải hệ của một công ty. Wiki giữ phần cách đổi một API dùng rộng khi bị ràng buộc bởi cam kết tương thích.
+> Dự án ngôn ngữ open source, không phải hệ của một công ty. Wiki giữ phần cách đổi một API dùng rộng khi bị ràng buộc bởi cam kết tương thích.
 
 ## Bối cảnh
 - Từ Go 1 (3/2012), thư viện chuẩn bị ràng buộc bởi cam kết tương thích. Với `math/rand`, cam kết còn gồm **chuỗi số sinh ra từ một seed**: Go 1.2 thử đổi và làm hỏng test của người dùng, nên từ đó output theo seed được coi là API (có test giữ).

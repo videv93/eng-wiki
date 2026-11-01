@@ -20,7 +20,7 @@ read_via: browser   # Medium chặn crawler; đã đọc toàn văn qua trình d
 
 ## Thay đổi chính (4 lần thử)
 1. **Giả thuyết refcount trên code object** ("copy-on-read": đọc object cũng tăng refcount, tức là ghi vào page). Họ vá CPython để tắt refcount cho code object. **Không có tác dụng**, và cũng không có metric nào chứng minh giả thuyết. Bài học họ tự rút ra: chứng minh giả thuyết trước khi làm.
-2. **Đo page fault bằng `perf`:** thủ phạm là `collect` trong `gcmodule.c`. GC xáo trộn danh sách liên kết các thế hệ object, mà header GC nằm ngay trong object, nên page bị CoW. `gc.disable()` không ăn thua vì thư viện msgpack tự `gc.enable()` lại. Dùng `gc.set_threshold(0)` thì được: shared memory 140→225MB, **tiết kiệm 8GB RAM mỗi máy (~25% RAM của fleet Django)**, throughput tầng Django tăng >10%.
+2. **Đo page fault bằng `perf`:** thủ phạm là `collect` trong `gcmodule.c`. GC xáo trộn linked list các thế hệ object, mà header GC nằm ngay trong object, nên page bị CoW. `gc.disable()` không ăn thua vì thư viện msgpack tự `gc.enable()` lại. Dùng `gc.set_threshold(0)` thì được: shared memory 140→225MB, **tiết kiệm 8GB RAM mỗi máy (~25% RAM của fleet Django)**, throughput tầng Django tăng >10%.
 3. **Lên cả cluster thì restart chậm** (từ <10 giây lên >60 giây). Nguyên nhân: Python chạy một lần GC cuối trong `Py_Finalize` lúc tắt, làm bộ nhớ vọt lên. Họ thêm cờ runtime vào CPython để tắt GC hoàn toàn, nhưng máy CPU đời cũ (Sandybridge) vẫn lỗi vì các bước dọn dẹp khác lúc tắt.
 4. **Giải pháp cuối, 2 dòng:** `gc.set_threshold(0)` + `atexit.register(os._exit, 0)`, tức là tự thoát ngay sau các atexit hook của app, bỏ qua dọn dẹp của CPython. Kết quả: **~10% capacity toàn cầu**.
 

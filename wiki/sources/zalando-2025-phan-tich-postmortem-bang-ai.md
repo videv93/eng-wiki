@@ -23,14 +23,14 @@ fulltext: true
 
 ## Thay đổi chính
 - **Thử NotebookLM trước:** tóm tắt nhanh gấp 3 nhưng vẫn mất hàng tuần cho một nhóm chuyên gia, và có ảo giác nặng, mất ngữ cảnh incident.
-- **Pipeline nhiều tầng thay vì một model context lớn** (tránh "lost in the middle", latency và chi phí): mỗi tầng một mục tiêu, theo kiểu map-fold (map từng tài liệu độc lập, fold bằng LLM hoặc hàm tất định):
-  1. *Tóm tắt* theo 5 mục cố định (chuyện gì, nguyên nhân gốc, tác động, xử lý, phòng ngừa), cấm đoán, thiếu thì ghi rõ là thiếu.
+- **Pipeline nhiều tầng thay vì một model context lớn** (tránh "lost in the middle", latency và chi phí): mỗi tầng một mục tiêu, theo kiểu map-fold (map từng tài liệu độc lập, fold bằng LLM hoặc hàm deterministic):
+  1. *Tóm tắt* theo 5 mục cố định (chuyện gì, root cause, tác động, xử lý, phòng ngừa), cấm đoán, thiếu thì ghi rõ là thiếu.
   2. *Phân loại*: công nghệ nào **trực tiếp** góp vào incident, hoặc "None"; có ví dụ phủ định.
   3. *Analyzer*: digest 3–5 câu về vai trò của công nghệ trong incident, đọc trong 30–60 giây.
   4. *Patterns*: đưa toàn bộ digest vào một prompt ra báo cáo một trang về các mẫu lặp lại.
   5. *Opportunity*: từ mẫu ra cơ hội đầu tư.
 - **Người kiểm ở mọi tầng:** lúc phát triển, 100% output được người upvote/downvote so với bản gốc; khi ổn định giảm xuống 10–20% mẫu ngẫu nhiên mỗi lô; báo cáo cuối vẫn do người biên tập.
-- Model: bắt đầu bằng model mở 3B–27B tự host (LM Studio), sau chuyển sang Claude Sonnet 4 trên Bedrock, chủ yếu vì yêu cầu pháp lý (postmortem có PII của người trực, số GMV).
+- Model: bắt đầu bằng model mở 3B–27B tự host (LM Studio), sau chuyển sang Claude Sonnet 4 trên Bedrock, chủ yếu vì yêu cầu pháp lý (postmortem có PII của on-call engineer, số GMV).
 
 ## Vì sao (kết quả hai năm, theo Zalando)
 - Nguyên nhân chính của incident datastore là **cách dùng**, không phải công nghệ hỏng: cấu hình và deploy, capacity và scaling. S3: lỗi cấu hình artifact deploy làm app mất quyền vào bucket → dựng kiểm chứng tự động cho thay đổi IaC, chặn được 25% incident datastore về sau. ElastiCache: lặp lại mẫu CPU 80% làm tăng latency lúc cao điểm → định hướng capacity planning và chọn instance. Các mẫu lặp khác: không có kiểm chứng tự động cho cấu hình/IaC, thay đổi thủ công tuỳ hứng, không progressive delivery cho datastore, đánh giá thấp traffic, scale chậm.

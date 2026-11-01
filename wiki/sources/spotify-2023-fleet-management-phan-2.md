@@ -24,7 +24,7 @@ fulltext: true
 
 ## Thay đổi chính
 - **Ràng buộc chọn giải pháp:** (1) GitOps: cấu hình nằm cùng source, được review, có lịch sử; (2) **xem được lúc chạy**: liệt kê mọi DB trong công ty, tìm cái vi phạm chính sách và chủ của nó, có break-glass cho SRE; (3) **cấu hình là dữ liệu** (YAML/JSON) chứ không phải code (HCL, Starlark, TypeScript), vì sửa dữ liệu bằng máy thì dễ, sửa code sao cho kết quả đánh giá ra đúng hạ tầng thì theo bài là khó như bài toán dừng; (4) nhập được hạ tầng sẵn có (hàng trăm nghìn resource) mà không đụng tới trạng thái hiện tại. Theo bài, Terraform không đáp ứng (2) và (3).
-- **Chọn Kubernetes làm mặt điều khiển:** mỗi loại resource là một CRD; chạy trên cluster Kubernetes riêng (operator nặng về API server, khác workload stateless nặng về node). Hơn 3.000 project GCP; một namespace cho mỗi project, một service account CI cho mỗi repo để giới hạn quyền.
+- **Chọn Kubernetes làm control plane:** mỗi loại resource là một CRD; chạy trên cluster Kubernetes riêng (operator nặng về API server, khác workload stateless nặng về node). Hơn 3.000 project GCP; một namespace cho mỗi project, một service account CI cho mỗi repo để giới hạn quyền.
 - **Luồng:** manifest trong repo được CI áp vào cluster (bước kpt kiểm và biến đổi nhẹ), chờ reconcile xong (ví dụ cache đã tạo) rồi báo kết quả vào log build và PR; build review chạy dry-run cho biết sẽ thêm/sửa/xoá gì. Tạo manifest qua plugin Backstage nhập resource sẵn có (Config Connector), plugin sinh manifest theo best practice, plugin IDE.
 - Quyền mặc định của user chỉ là đọc; sửa/xoá qua cơ chế break-glass.
 - **Trừu tượng cao hơn:** từ resource cloud thô dần sang resource tự định nghĩa do khoảng 20 operator nội bộ quản lý (DB managed, cache managed như Locus nhiều region, data job).

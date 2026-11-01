@@ -19,7 +19,7 @@ fulltext: true
 > Bài giới thiệu ngắn một paper (FSE 2026 Industry Track) của team Messaging của Alibaba Cloud, đồng thời quảng bá ApsaraMQ for RocketMQ. Bài không có số liệu cụ thể ngoài "phút → giây" và "hàng chục nghìn lần diễn tập"; mọi nhận định ghi "theo Alibaba". Cùng hướng với [[alibaba-2025-polardb-smooth-switchover]] (lease và fence trên storage chia sẻ).
 
 ## Bối cảnh
-- Alibaba Cloud chạy **hàng nghìn cluster RocketMQ** tách theo tenant. Theo bài, dịch vụ có trạng thái trên cloud muốn ba thứ vốn kéo ngược nhau: **rẻ, hiệu năng ổn định, phục hồi nhanh**.
+- Alibaba Cloud chạy **hàng nghìn cluster RocketMQ** tách theo tenant. Theo bài, dịch vụ stateful trên cloud muốn ba thứ vốn kéo ngược nhau: **rẻ, hiệu năng ổn định, phục hồi nhanh**.
 - Cấu hình một replica trên cloud disk trong Kubernetes phục hồi mất **vài phút** khi node chết. Cách thường thấy để nhanh hơn là thêm replica dữ liệu ở application layer (tốn gấp đôi, thêm write amplification) hoặc làm node thành stateless (viết lại storage engine, WAL chung, object storage).
 
 ## Thay đổi chính

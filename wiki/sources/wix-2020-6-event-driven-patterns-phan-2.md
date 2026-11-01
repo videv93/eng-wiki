@@ -19,7 +19,7 @@ fulltext: true
 > Phần 2/2 (phần tiếp, không có trong sheet). Phần 1: [[wix-2020-6-event-driven-patterns-phan-1]].
 
 ## Bối cảnh
-Ba mẫu tiếp theo của team data-streams (Kafka cho hơn 1.400 microservice), dựng trên thư viện consumer **Greyhound** do Wix tự viết và mở mã nguồn.
+Ba mẫu tiếp theo của team data-streams (Kafka cho hơn 1.400 microservice), dựng trên thư viện consumer **Greyhound** do Wix tự viết và open source.
 
 ## Thay đổi chính
 4. **Schedule and Forget** (job định kỳ phải *cuối cùng* chạy xong):
@@ -28,7 +28,7 @@ Ba mẫu tiếp theo của team data-streams (Kafka cho hơn 1.400 microservice)
    - Cần giữ thứ tự thì dùng **blocking retry** (ngủ theo exponential backoff); lỗi kéo dài thì lag tăng, có dashboard để gỡ chặn và bỏ qua message.
    - Không cần thứ tự thì **non-blocking retry**: mỗi khoảng retry một **retry topic**, header ghi latency trước lần gọi tiếp; hết lượt thì vào **dead-letter queue** chờ người xem. Cơ chế này lấy cảm hứng từ một bài của Uber.
 5. **Events in Transactions** (khi khó làm idempotent):
-   - luồng mua hàng: Payments phát *Order Purchase Completed* → Checkout consume và phát *Order Checkout Completed* → Delivery, Inventory, Invoices consume. Nếu Checkout phát trùng thì giao hàng hai lần hoặc trừ kho sai, nên mọi consumer phía sau phải tự lưu trạng thái khử trùng;
+   - luồng mua hàng: Payments phát *Order Purchase Completed* → Checkout consume và phát *Order Checkout Completed* → Delivery, Inventory, Invoices consume. Nếu Checkout phát trùng thì giao hàng hai lần hoặc trừ kho sai, nên mọi consumer phía sau phải tự lưu trạng thái dedup;
    - dùng **transaction của Kafka**: Checkout gói việc gửi event mới **cùng offset của message vừa đọc** trong một producer transaction; consumer phía sau chỉ thấy message khi transaction xong. Producer đầu luồng (Payments) bật **idempotent producer** để broker bỏ bản trùng. Kết quả là exactly-once cho cặp consume-produce.
 6. **Events Aggregation** (biết khi nào một batch đã xong hết):
    - file CSV lớn chia thành nhiều job chạy song song; đếm số job xong trong RAM thì mất khi pod restart, cập nhật đồng thời thì có race;

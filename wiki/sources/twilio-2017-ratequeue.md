@@ -19,7 +19,7 @@ fulltext: true
 ## Bối cảnh
 - Tin nhắn gửi đi của Twilio có thể bị rate limiting (quy định nhà mạng, hợp đồng, năng lực), nên mỗi sender ID có một **queue tạm** và được dequeue theo tốc độ cho phép.
 - **Ratequeue** là hệ queue + rate limit tự viết, lưu trên **Redis**, **shard ngang** (mỗi instance Ratequeue có Redis cục bộ riêng, nên một shard hỏng không ảnh hưởng shard khác); mỗi shard có primary + replica.
-- **Vấn đề:** primary hỏng thì tin nhắn trong shard đó đứng yên tới khi người trực thức dậy, vào VPN, đọc runbook, tìm replica cùng shard, promote, đưa vào load balancer, dựng replica mới. Mất **20 phút trở lên** và dễ sai.
+- **Vấn đề:** primary hỏng thì tin nhắn trong shard đó đứng yên tới khi on-call engineer thức dậy, vào VPN, đọc runbook, tìm replica cùng shard, promote, đưa vào load balancer, dựng replica mới. Mất **20 phút trở lên** và dễ sai.
 
 ## Thay đổi chính
 - **Ba mục tiêu:** phát hiện primary hỏng; promote replica nếu primary *có vẻ* đã chết; **không mất dữ liệu**. Nếu primary chưa chết thật (network partition), khi bị rút khỏi load balancer nó vào **chế độ xả** (drain), đẩy item sang shard khoẻ.

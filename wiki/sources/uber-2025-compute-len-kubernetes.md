@@ -46,7 +46,7 @@ Hàng nghìn phiên tương tác của hơn 2.000 user (bài nhắc khoảng 3.5
 
 ## Bài học cho SWE
 - **Tầng federation phía trên các cluster** đổi "gửi việc vào cluster X" thành "gửi việc vào region": vừa HA vừa cân tải, và tách team nền tảng khỏi vòng đời cluster ([[nen-tang-noi-bo-cho-service]]).
-- Migration workload có trạng thái của người dùng: tìm thứ user thật sự đau khi mất (package đã cài) rồi bảo tồn đúng thứ đó, thay vì cố checkpoint cả container ([[migration-khong-downtime]]).
+- Migration workload stateful của người dùng: tìm thứ user thật sự đau khi mất (package đã cài) rồi bảo tồn đúng thứ đó, thay vì cố checkpoint cả container ([[migration-khong-downtime]]).
 - Đổi nền tảng thì phải giữ cả công cụ quan sát mà user quen dùng.
 - Cùng mạch "tự xây rồi quay về chuẩn ngành": Peloton → Kubernetes, giống Twitter Gizzard → Vitess.
 

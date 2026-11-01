@@ -29,7 +29,7 @@ fulltext: true
 
 ## Bài học cho SWE
 - Dữ liệu thưa: Bloom filter trước cache rẻ hơn nhiều so với cache cả kết quả rỗng.
-- Lưu danh sách key nóng để khởi động lại không phải trả giá cold cache.
+- Lưu danh sách hot key để khởi động lại không phải trả giá cold cache.
 - Dữ liệu chuẩn hoá bằng tham chiếu thì phải tính chi phí "decorate" lúc đọc; biết trước đường tham chiếu là gom được round-trip.
 
 ## Liên quan

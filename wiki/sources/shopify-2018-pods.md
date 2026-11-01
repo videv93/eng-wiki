@@ -30,7 +30,7 @@ fulltext: true
 Theo Shopify: shard thì scale được nhưng chưa đủ; phải cô lập từng shard để lỗi không lan thành incident toàn nền tảng. Thêm pod mới cũng không ảnh hưởng tới pod cũ.
 
 ## Bài học cho SWE
-- **Sharding mà vẫn có thao tác "lặp qua mọi shard" thì không cô lập lỗi được.** Shard nào hỏng cũng kéo theo tất cả.
+- **Sharding mà vẫn có thao tác "lặp qua mọi shard" thì không có fault isolation.** Shard nào hỏng cũng kéo theo tất cả.
 - **Cô lập theo tenant**, tức mỗi request chỉ chạm một pod, giúp scale ngang và chịu lỗi cùng lúc. Đây là bulkhead ở mức kiến trúc dữ liệu.
 - Lấy đơn vị cô lập (pod) làm "nguyên tử" cho disaster recovery: thao tác nhỏ, lặp được, tự động hoá được.
 - Đối chiếu: Slack chọn hướng ngược lại, bỏ shard theo khách hàng vì khách lớn tạo hot spot ([[slack-2020-vitess]]). Bài Shopify không nói cách xử lý shop rất lớn trong một pod.

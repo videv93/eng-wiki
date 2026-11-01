@@ -36,7 +36,7 @@ fulltext: true
 
 ## Bài học cho SWE
 - Cache dùng để scale khác cache dùng để tăng tốc: nếu source of truth không chịu nổi tải khi cache sập thì cache phải có HA, đầy đủ dữ liệu và không được fallback.
-- Nhiều bên cùng ghi cache cần một đồng hồ logic từ nguồn (SCN, LSN) để so thứ tự, và tombstone thay cho xoá cứng.
+- Nhiều bên cùng ghi cache cần một logical clock từ nguồn (SCN, LSN) để so thứ tự, và tombstone thay cho xoá cứng.
 - TTL hữu hạn + bootstrap định kỳ là lưới an toàn cho mọi sự kiện CDC bị mất.
 
 ## Liên quan

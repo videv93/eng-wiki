@@ -30,17 +30,17 @@ fulltext: true
   - *Git nhanh hơn:* snapshot Git làm mới định kỳ, tải nguyên khối về máy trước khi checkout; chỉ fetch các commit sau snapshot.
   - *Container sống lâu:* giữ container và Bazel server giữa các shard, định danh theo phiên bản Bazel, hash image, tên job: CTC nhanh hơn gần **60%**.
   - *Cache trên host:* snapshot module cache Go (cho `go mod tidy` mỗi job) và output base của Bazel, job đầu trên máy tải về rồi chia cho job sau; làm nóng đồ thị build trước CTC.
-- **Remote cache:** một package dùng chung bởi nhiều root target vẫn bị build trên nhiều shard. Bazel build theo artifact và (giả định) tất định, nên artifact và **kết quả test** được đẩy lên cache chung: HTTP tự viết → gRPC trên GCS (P95 từ dao động 40 đến hơn 100 phút về ổn định dưới 40 phút) → **Buildfarm** năm 2021 (thời gian build giảm khoảng một nửa). Kết quả test lúc review được dùng lại lúc land nếu không phụ thuộc nào đổi; chỉ test bị thay đổi khác land trước làm ảnh hưởng mới chạy lại.
+- **Remote cache:** một package dùng chung bởi nhiều root target vẫn bị build trên nhiều shard. Bazel build theo artifact và (giả định) deterministic, nên artifact và **kết quả test** được đẩy lên cache chung: HTTP tự viết → gRPC trên GCS (P95 từ dao động 40 đến hơn 100 phút về ổn định dưới 40 phút) → **Buildfarm** năm 2021 (thời gian build giảm khoảng một nửa). Kết quả test lúc review được dùng lại lúc land nếu không phụ thuộc nào đổi; chỉ test bị thay đổi khác land trước làm ảnh hưởng mới chạy lại.
 
 ## Kết quả (theo Uber)
 - Với khoảng 50 thay đổi mỗi giờ, một thay đổi ảnh hưởng **toàn repo vẫn land được dưới 15 phút**.
 
 ## Vì sao
 - Thời gian của một thay đổi trong monorepo không chỉ là thời gian build của nó mà còn là thời gian chờ sau những thay đổi xung đột phía trước; big change biến queue thành tuần tự ([[ci-va-build-quy-mo-lon]]).
-- Build tất định theo nội dung cho phép cache cả artifact lẫn kết quả test giữa máy, giữa pipeline, giữa lúc review và lúc land ([[cache-va-invalidation]]).
+- Build deterministic theo nội dung cho phép cache cả artifact lẫn kết quả test giữa máy, giữa pipeline, giữa lúc review và lúc land ([[cache-va-invalidation]]).
 
 ## Bài học cho SWE
-- Một lệnh chặn thô (không land big change giờ cao điểm) mua thời gian, nhưng chi phí của nó (chờ, dậy sớm, ít người trực) nhắc rằng phải sửa gốc.
+- Một lệnh chặn thô (không land big change giờ cao điểm) mua thời gian, nhưng chi phí của nó (chờ, dậy sớm, ít on-call engineer) nhắc rằng phải sửa gốc.
 - Chia việc theo cấu trúc phụ thuộc (root target), không chia đều theo số lượng.
 - Tối ưu cho trường hợp phổ biến: cách ly sạch từng shard làm đuôi tốt lên mà trung vị xấu đi, vì phần lớn thay đổi nhỏ và bị chi phí dựng môi trường chi phối.
 - Kết quả test cũng là artifact cache được, nếu khoá là hash của mọi đầu vào.

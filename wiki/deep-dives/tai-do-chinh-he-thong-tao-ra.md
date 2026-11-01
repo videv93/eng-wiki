@@ -24,7 +24,7 @@ Trang concept [[hot-partition-va-thundering-herd]] đã ghi từng mốc theo n�
 
 1. **Một lực đồng bộ hoá**: thứ làm nhiều tác nhân độc lập hành động *cùng một lúc*. Đồng hồ (NTP làm cron khắp thế giới chạy đúng giây 0), deploy (mọi pod khởi động trong vài phút), incident (mọi kết nối rớt cùng giây), sản phẩm (push gửi cho mọi người).
 2. **Một bộ khuếch đại**: thứ biến một việc thành nhiều việc. Retry ở nhiều tầng, cache miss biến thành query trên mọi shard, mỗi instance nạp toàn bộ dữ liệu, mỗi process chết gửi thông báo tới mọi process theo dõi nó.
-3. **Một trần ẩn**: giới hạn không ai nhìn tới vì bình thường còn xa. `MaxStartups` của sshd (GitLab 2019), hai supervisor đơn luồng (Discord 2026), một lock trong thư viện telemetry (Canva 2024), queue SQS 500 event/giây (Medium 2020).
+3. **Một trần ẩn**: giới hạn không ai nhìn tới vì bình thường còn xa. `MaxStartups` của sshd (GitLab 2019), hai supervisor single-threaded (Discord 2026), một lock trong thư viện telemetry (Canva 2024), queue SQS 500 event/giây (Medium 2020).
 
 Cách đọc này khớp với mẫu "thay đổi nhỏ + bộ khuếch đại + giới hạn ẩn" ở [[su-co-va-postmortem]], nhưng nhấn vào một điều: **lực đồng bộ thường đến từ một việc vận hành hoàn toàn bình thường**. Không ai sai khi deploy, khi đặt cron `0 * * * *`, hay khi restart một service đang lỗi.
 
@@ -34,7 +34,7 @@ Sự kiện của từng công ty đã nằm trong các mốc và quy tắc 12�
 
 | Nguồn đồng bộ | Dấu hiệu nhận ra | Cách phá đồng bộ đã được dùng | Mở đọc |
 |---|---|---|---|
-| **Đồng hồ và lịch** | Lỗi gom theo **giây trong phút**, đỉnh ở mốc tròn | Jitter phía client; lịch ngẫu nhiên **tất định** (băm từ định danh); rate limiting tính từ tổng khối việc | [[gitlab-2019-tyranny-of-the-clock]], [[shopify-2022-airflow]], [[cloudflare-2026-scaling-security-scans]] |
+| **Đồng hồ và lịch** | Lỗi gom theo **giây trong phút**, đỉnh ở mốc tròn | Jitter phía client; lịch ngẫu nhiên **deterministic** (băm từ định danh); rate limiting tính từ tổng khối việc | [[gitlab-2019-tyranny-of-the-clock]], [[shopify-2022-airflow]], [[cloudflare-2026-scaling-security-scans]] |
 | **Deploy và khởi động** | Tải DB/control plane tăng theo **lịch deploy**, không theo traffic | Đưa đường nạp ra khỏi DB nguồn (object storage + GET có điều kiện); tách lớp giữ kết nối khỏi lớp hay deploy; dàn đều việc thêm node | [[canva-2026-session-revocations]], [[postman-2020-trieu-ket-noi-dong-thoi]], [[openai-2021-kubernetes-7500-node]] |
 | **Phục hồi sau incident** | Incident có **đợt hai** ngay sau khi "sửa" | Chặn hoặc rate limit đầu vào trước khi restart; mở lại từng phần; kiểm cache hit trước bước tiếp | [[cloudflare-2025-outage-dashboard-api]], [[discord-2026-voice-outage]], [[discord-2023-su-co-xac-thuc]] |
 | **Retry** | Traffic vào service lỗi **tăng** khi lỗi tăng | Chỉ retry ở nơi lỗi phát sinh; budget theo đích; đánh dấu request là retry | [[uber-2026-chong-retry-storm]], [[linkedin-2018-feed-chiu-tai-dinh]], [[slack-2022-su-co-2-22-22]] |
@@ -86,13 +86,13 @@ Mẫu chung (nhận định của wiki): mỗi cơ chế bảo vệ được thi
 Tổng hợp của wiki từ các nguồn trên; mỗi dòng ghi nguồn gợi ý nó.
 
 **Lịch và job định kỳ**
-- [ ] Không có job nào dùng mốc tròn (`:00`, nửa đêm) cho tác vụ chạy trên nhiều bản ghi hoặc nhiều khách; dùng độ lệch tất định theo định danh ([[shopify-2022-airflow]]).
+- [ ] Không có job nào dùng mốc tròn (`:00`, nửa đêm) cho tác vụ chạy trên nhiều bản ghi hoặc nhiều khách; dùng độ lệch deterministic theo định danh ([[shopify-2022-airflow]]).
 - [ ] Scheduler "đến hạn thì chạy" có rate limiting tính từ tổng khối việc, và được tính lại khi đổi chu kỳ hay số khách tăng ([[cloudflare-2026-scaling-security-scans]]).
 - [ ] Nếu bạn là nhà cung cấp, có biểu đồ lỗi theo **giây trong phút** ([[gitlab-2019-tyranny-of-the-clock]]).
 
 **Deploy và khởi động**
 - [ ] Biết tải mà một lần deploy toàn bộ gây lên DB và control plane, theo số instance hiện tại và gấp đôi ([[canva-2026-session-revocations]], [[openai-2021-kubernetes-7500-node]]).
-- [ ] Kết nối bền (websocket) không nằm chung process với code deploy nhiều lần mỗi ngày ([[postman-2020-trieu-ket-noi-dong-thoi]]).
+- [ ] Persistent connection (websocket) không nằm chung process với code deploy nhiều lần mỗi ngày ([[postman-2020-trieu-ket-noi-dong-thoi]]).
 - [ ] Scale-down chờ bàn giao trạng thái xong, không chỉ chờ một grace period cố định ([[discord-2026-voice-outage]]).
 
 **Retry và timeout**
@@ -105,7 +105,7 @@ Tổng hợp của wiki từ các nguồn trên; mỗi dòng ghi nguồn gợi �
 - [ ] Biết những query nào chỉ chạy nổi nhờ cache, và chúng tốn bao nhiêu khi cache trống ([[slack-2022-su-co-2-22-22]]).
 - [ ] Thao tác restart từng node kiểm cache hit rate trước bước tiếp, không chỉ chờ thời gian cố định ([[discord-2023-su-co-xac-thuc]]).
 - [ ] Coalescing có timeout: request chờ chung không được chờ vô hạn ([[canva-2024-su-co-api-gateway]]).
-- [ ] Có cách tìm và trải key nóng (ví dụ cache smearing) ([[etsy-2017-consistent-hashing-cache-smearing]]).
+- [ ] Có cách tìm và trải hot key (ví dụ cache smearing) ([[etsy-2017-consistent-hashing-cache-smearing]]).
 
 **Sản phẩm và client**
 - [ ] Trước khi gửi push cho mọi người, biết tải mà nó tạo ra và có kế hoạch rải ([[monzo-2023-giam-tai-khi-spike]]).
@@ -165,7 +165,7 @@ Cách đọc: bước 1 và 4 cho thấy tải dựa vào **số instance** và 
 | 3 | Queue mỗi service so với capacity × timeout? | Số cấu hình thực tế đặt cạnh phép tính | [[linkedin-2018-feed-chiu-tai-dinh]] |
 | 4 | Tải một lần deploy toàn bộ lên DB và control plane, với số instance hiện tại và gấp đôi? | Số instance × dữ liệu nạp | [[canva-2026-session-revocations]] |
 | 5 | Query nào chỉ chạy nổi nhờ cache, tốn bao nhiêu khi cache trống? | Danh sách query + số shard mỗi lần miss | [[slack-2022-su-co-2-22-22]] |
-| 6 | Job định kỳ nào dùng mốc tròn, có jitter tất định chưa? | Danh sách lịch; biểu đồ lỗi theo giây trong phút | [[gitlab-2019-tyranny-of-the-clock]], [[shopify-2022-airflow]] |
+| 6 | Job định kỳ nào dùng mốc tròn, có jitter deterministic chưa? | Danh sách lịch; biểu đồ lỗi theo giây trong phút | [[gitlab-2019-tyranny-of-the-clock]], [[shopify-2022-airflow]] |
 | 7 | Có nút giảm cầu hẹp (throttle theo loại request, vùng, phiên) đã thử trước khi cần? | Nút tồn tại, đã diễn tập | [[slack-2022-su-co-2-22-22]], [[canva-2024-su-co-api-gateway]] |
 | 8 | Request retry và lý do request có được đánh dấu để tách khỏi request mới? | Header hoặc nhãn trong log | [[cloudflare-2025-outage-dashboard-api]], [[monzo-2023-giam-tai-khi-spike]] |
 
@@ -184,7 +184,7 @@ Thứ tự gợi ý của wiki, từ dễ nhận ra tới khó. Mỗi bước c�
 **Chặng 2: deploy, restart và cache (Trung bình → Khó)**
 5. [[postman-2020-trieu-ket-noi-dong-thoi]] (2020, Trung bình): deploy là thundering herd.
 6. [[canva-2026-session-revocations]] (2026, Khó): tải khởi động tỉ lệ số instance, và lời giải bằng object storage.
-7. [[discord-2023-su-co-xac-thuc]] (2023, Trung bình): cache nguội sau restart, retry storm, biên an toàn bằng 0.
+7. [[discord-2023-su-co-xac-thuc]] (2023, Trung bình): cold cache sau restart, retry storm, biên an toàn bằng 0.
 8. [[etsy-2017-consistent-hashing-cache-smearing]] (2017, Trung bình): bài đối chiếu, tải dồn vào một key phổ biến thay vì một thời điểm.
 
 **Chặng 3: khuếch đại và trạng thái siêu bền (Trung bình → Nâng cao)**

@@ -32,7 +32,7 @@ fulltext: true
 
 ## Giới hạn (theo bài)
 - Eventual consistency và tách đọc cache/ghi API: object vừa tạo có thể chưa hiện với chính bên tạo ra nó. Khi lỗi, phải gỡ đồng thời object Kubernetes, trạng thái DB, metric, thao tác volume, có khi cả cloud.
-- Mô hình khai báo gặp khó với thao tác vốn **mệnh lệnh và có trạng thái**: failover, nâng major version, migrate dữ liệu; phải biến hành động chặn, không idempotent thành idempotent.
+- Mô hình khai báo gặp khó với thao tác vốn **mệnh lệnh và stateful**: failover, nâng major version, migrate dữ liệu; phải biến hành động chặn, không idempotent thành idempotent.
 - "Operator không gỡ bỏ độ phức tạp, chúng dời nó vào code mà ai đó phải hiểu." Không cần quy mô, chấp nhận mất availability thì có thể không cần bộ máy này.
 
 ## Bài học cho SWE

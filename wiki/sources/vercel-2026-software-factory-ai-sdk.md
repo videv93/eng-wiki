@@ -19,7 +19,7 @@ fulltext: true
 > Vercel vừa làm framework Next.js vừa bán nền tảng chạy nó; nhận định về sản phẩm của họ trong trang này đều là "theo Vercel". Dự án đang dùng chính sản phẩm của Vercel (Sandbox, Queues, eve), nên mọi kết quả đều theo Vercel.
 
 ## Bối cảnh
-- AI SDK (repo mã nguồn mở lớn của Vercel, hơn 20 triệu lượt tải npm mỗi tuần) phải theo bốn thứ luôn đổi: provider mô hình, framework UI, sandbox, harness của agent. Mỗi tháng có hơn 100 issue mới; cuối tháng 6 có hơn 1.000 issue mở và gần 800 PR.
+- AI SDK (repo open source lớn của Vercel, hơn 20 triệu lượt tải npm mỗi tuần) phải theo bốn thứ luôn đổi: provider mô hình, framework UI, sandbox, harness của agent. Mỗi tháng có hơn 100 issue mới; cuối tháng 6 có hơn 1.000 issue mở và gần 800 PR.
 - Theo Vercel, đây không phải vấn đề kỷ luật: dù có agent, mọi giải pháp vẫn dồn mọi thay đổi qua sự chú ý của một người, nên họ xây "software factory" lấy hiệu quả của người duyệt làm nguyên tắc. AI SDK là hạ tầng nền nên cần gần phía cẩn thận: tự động hoá chu trình quanh con người, không bỏ con người; độ sâu review tỉ lệ với rủi ro (sửa tài liệu liếc nhanh, đổi provider kiểm tập trung, API công khai mới duyệt sâu).
 
 ## Thay đổi chính

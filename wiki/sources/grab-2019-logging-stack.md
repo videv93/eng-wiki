@@ -29,7 +29,7 @@ fulltext: true
   - *Segment memory:* OOM vì quá nhiều shard trên một node; tính ra khoảng 8 TB shard cho node heap 32 GB nếu giữ segment memory khoảng 50%. Node data 16 TB là cấu hình sai.
   - *Mapping:* đo bộ nhớ theo từng trường, sửa trường lẽ ra là integer mà để keyword, bỏ index trường không ai tìm.
   - *Analyzer:* Standard Analyzer tách chuỗi chữ-số (ví dụ ID) thành nhiều token, trong khi không ai tìm một phần ID; chuyển sang khớp nguyên chuỗi bớt 1 GB index memory, tương đương bỏ 8 node. Đổi analyzer trên production làm user bối rối vì kết quả đổi.
-  - **Phí traffic giữa AZ:** chuyển shard nóng → ấm → lạnh liên tục giữa các AZ chiếm khoảng **30% tổng chi phí cluster**. Tạo index riêng cho mỗi zone và ghim log ở zone sinh ra nó: giảm mạnh chi phí, và khoanh vùng incident theo zone.
+  - **Phí traffic giữa AZ:** chuyển shard hot → warm → cold liên tục giữa các AZ chiếm khoảng **30% tổng chi phí cluster**. Tạo index riêng cho mỗi zone và ghim log ở zone sinh ra nó: giảm mạnh chi phí, và khoanh vùng incident theo zone.
 
 ## Vì sao
 - Log là một hệ dữ liệu cỡ PB với kiểu truy vấn ad-hoc; mặc định của công cụ (field data, analyzer, nén) dành cho quy mô nhỏ hơn ([[observability-va-monitoring]], [[ha-tang-tim-kiem]]).

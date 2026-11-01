@@ -18,8 +18,8 @@ fulltext: true
 > Phần 2 của series. Phần 1 (lý do chọn): [[inngest-2026-foundationdb-phan-1]]; phần 3 (rollout, benchmark) chưa đăng. Bài viết khi đang rollout, chưa có kết quả.
 
 ## Bối cảnh
-- Inngest (nền tảng durable execution) chuyển **queue** từ **Valkey** (bản fork của Redis, chạy trong RAM, thao tác queue đơn luồng) sang **FoundationDB** (KV có transaction, dữ liệu trên đĩa).
-- Lý do nêu trong bài: backlog lớn trên RAM là "tình trạng khẩn cấp về bộ nhớ"; đơn luồng giới hạn lượng queue có thể xem cùng lúc.
+- Inngest (nền tảng durable execution) chuyển **queue** từ **Valkey** (bản fork của Redis, chạy trong RAM, thao tác queue single-threaded) sang **FoundationDB** (KV có transaction, dữ liệu trên đĩa).
+- Lý do nêu trong bài: backlog lớn trên RAM là "tình trạng khẩn cấp về bộ nhớ"; single-threaded giới hạn lượng queue có thể xem cùng lúc.
 
 ## Thay đổi chính
 - **Hai cấp thay vì ba:** thiết kế đầu có ba cấp account → function → tenant queue, nên mỗi lần enqueue/dequeue phải cập nhật cả ba. Thiết kế mới có index các **function pointer** sắp theo thời điểm đến hạn, và tenant queue con chỉ ở function nào có ràng buộc concurrency theo key. Công bằng giữa account chuyển sang tầng scanner.
@@ -31,7 +31,7 @@ fulltext: true
   - cùng database: chỉ đổi quyền sở hữu, **không chép item**. Trước khi dời phải chờ không còn lease đang xử lý hay item đang bay, rồi lock queue nguồn;
   - khác database: chép từng item (thêm ở đích trước, xoá ở nguồn sau). Hai database không chung transaction được, nên dựa vào ID ổn định và xử lý trùng.
   - Item giữ nguyên thời điểm đến hạn. Hiện rebalancing làm bằng tay; tự động theo tải là bước tiếp.
-- **Công bằng khi không còn đơn luồng:** nhiều executor cùng lease việc, mỗi bước claim/xoá là một transaction FDB. Để account nhiều function không chiếm hết executor, họ dùng hai kiểu scan:
+- **Công bằng khi không còn single-threaded:** nhiều executor cùng lease việc, mỗi bước claim/xoá là một transaction FDB. Để account nhiều function không chiếm hết executor, họ dùng hai kiểu scan:
   - **weighted scan** theo cây account → môi trường → function → key, chọn theo trọng số;
   - **sequential scan** theo thời gian để việc cũ không bị bỏ đói.
 

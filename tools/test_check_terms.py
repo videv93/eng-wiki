@@ -265,5 +265,105 @@ class PositiveRateTerms(unittest.TestCase):
             self.assertEqual([], hits(s), s)
 
 
+class AuditTerms20261101(unittest.TestCase):
+    """Audit toàn wiki 1/11: 52 mục high-confidence + người trực/lịch trực."""
+
+    def test_hot_cold_word_order(self):
+        self.assertEqual("xử lý hot key, mỗi hot shard", fixed("xử lý key nóng, mỗi shard nóng"))
+        self.assertEqual("với vài key hot nhất", fixed("với vài key nóng nhất"))
+        self.assertEqual("lập năng lực theo hottest broker", fixed("lập năng lực theo broker nóng nhất"))
+        self.assertEqual("Hot cache key làm bão hoà network card", fixed("Key cache nóng làm bão hoà network card"))
+        self.assertEqual("singleflight cho hot cache key hết hạn", fixed("singleflight cho khoá cache nóng hết hạn"))
+        self.assertEqual("chuyển shard hot → warm → cold liên tục", fixed("chuyển shard nóng → ấm → lạnh liên tục"))
+        self.assertEqual("hot shard khác cold shard", fixed("shard nóng khác shard nguội"))
+        self.assertEqual("thì có hot broker, và", fixed("thì broker nóng, và"))
+        self.assertEqual("rollout làm cache cold", fixed("rollout làm cache nguội"))
+        self.assertEqual("tới khi cache warm lại", fixed("tới khi cache ấm lại"))
+        self.assertEqual("Cold cache sau restart", fixed("Cache nguội sau restart"))
+
+    def test_hot_cache_predicate_left_alone(self):
+        for s in ["giữ đường chạy ổn định để cache nóng", "hai nhánh công bằng (cache nóng như nhau)"]:
+            self.assertEqual([], hits(s), s)
+
+    def test_stateful_guards(self):
+        self.assertEqual("dịch vụ stateful", fixed("dịch vụ có trạng thái"))
+        self.assertEqual("tách thành phần stateful/stateless", fixed("tách thành phần có/không trạng thái"))
+        for s in ["chạy trên một máy không có trạng thái phân tán", "đặt điều khiển ở nơi có trạng thái",
+                  "mỗi pha có trạng thái, xử lý và chuyển trạng thái"]:
+            self.assertEqual([], hits(s), s)
+
+    def test_deterministic_forms(self):
+        self.assertEqual("deterministic simulation chạy code thật", fixed("mô phỏng tất định chạy code thật"))
+        self.assertEqual("agent non-deterministic", fixed("agent không tất định"))
+        self.assertEqual("Determinism là điều kiện thiết kế", fixed("Tính tất định là điều kiện thiết kế"))
+        self.assertEqual("Deterministic replay (xuất file)", fixed("Phát lại tất định (xuất file)"))
+        # tiêu đề trang kiem-thu-do-tin-cay giữ nguyên
+        self.assertEqual([], hits("Kiểm thử độ tin cậy (chaos, fault injection, mô phỏng tất định)"))
+
+    def test_replay_vs_playback(self):
+        self.assertEqual("replay WAL tới thời điểm bất kỳ", fixed("phát lại WAL tới thời điểm bất kỳ"))
+        self.assertEqual("không cần replay lưu lượng nạp", fixed("không cần phát lại lưu lượng nạp"))
+        for s in ["output kèm mốc thời gian để client phát lại đúng nhịp", "output phát lại theo nhịp", "**Phát lại output:** mỗi lần ghi",
+                  "đài phát lại video trận chung kết", "kênh phát lại chương trình tối qua"]:
+            self.assertEqual([], hits(s), s)
+
+    def test_dedup_vs_disinfect(self):
+        self.assertEqual("dedup ở downstream", fixed("khử trùng ở downstream"))
+        self.assertEqual("id duy nhất để dedup", fixed("id duy nhất để khử trùng lặp"))
+        for s in ["khử trùng dụng cụ y tế", "khử trùng tay trước khi vào", "khử trùng nước uống"]:
+            self.assertEqual([], hits(s), s)
+
+    def test_freshness_vs_food(self):
+        self.assertEqual("đổi freshness lấy hit rate", fixed("đổi độ tươi lấy tỉ lệ hit"))
+        for s in ["độ tươi của rau trong kho", "kiểm độ tươi thực phẩm", "độ tươi trái cây"]:
+            self.assertEqual([], hits(s), s)
+
+    def test_verb_phrasings(self):
+        self.assertEqual("mỗi service một queue để có fault isolation", fixed("mỗi service một queue để cô lập lỗi"))
+        self.assertEqual("khi leader chết phải chạy leader election", fixed("khi leader chết phải bầu leader mới"))
+        self.assertEqual("thêm multithreading; Hadoop", fixed("thêm đa luồng; Hadoop"))
+        self.assertEqual("không tạo circular dependency", fixed("không phụ thuộc vòng"))
+        self.assertEqual("thứ tự serialization giữa giao dịch", fixed("thứ tự tuần tự hoá giữa giao dịch"))
+        self.assertEqual("không bị lock-in vào nhà cung cấp", fixed("không phụ thuộc nhà cung cấp"))
+        self.assertEqual("báo tác động statistically significant", fixed("báo tác động có ý nghĩa thống kê"))
+        self.assertEqual("positive feedback loop sau failover", fixed("vòng phản hồi dương sau failover"))
+        self.assertEqual("blocklist/allowlist", fixed("danh sách đen/trắng"))
+
+    def test_serializability_not_eaten(self):
+        self.assertEqual("đảm bảo serializability", fixed("đảm bảo khả năng tuần tự hoá"))
+
+    def test_on_call(self):
+        self.assertEqual("gọi thẳng on-call engineer payments", fixed("gọi thẳng người trực payments"))
+        self.assertEqual("On-call engineer làm ngay", fixed("Người trực làm ngay"))
+        self.assertEqual("gộp nhiều team vào một lịch on-call chung", fixed("gộp nhiều team vào một lịch trực chung"))
+        self.assertEqual("Lịch on-call tự động", fixed("Lịch trực tự động"))
+        # "trực" đơn lẻ không tự sửa
+        for s in ["trực theo tuần, ngoài giờ chỉ ticket", "manager trực gửi nhận xét"]:
+            self.assertEqual([], hits(s), s)
+
+
+class OpenSourceTerms(unittest.TestCase):
+    """Vị duyệt 1/11: mở mã / mở mã nguồn / mã nguồn mở -> open source."""
+
+    def test_verb(self):
+        self.assertEqual("open source CloudWeGo", fixed("mở mã nguồn CloudWeGo"))
+        self.assertEqual("codemod được open source.", fixed("codemod được mở mã nguồn."))
+        self.assertEqual("tách lõi để open source mà vẫn dùng", fixed("tách lõi để mở mã mà vẫn dùng"))
+        self.assertEqual("Open source thành Cloud Inquisitor", fixed("Mở mã thành Cloud Inquisitor"))
+
+    def test_adjective_and_noun(self):
+        self.assertEqual("hội tụ về Dubbo3 open source", fixed("hội tụ về Dubbo3 mã nguồn mở"))
+        self.assertEqual("tự host phần mềm open source", fixed("tự host phần mềm mã nguồn mở"))
+        self.assertEqual("tổng kết một năm open source Kitex", fixed("tổng kết một năm mở mã Kitex"))
+
+    def test_encryption_and_unlock_not_matched(self):
+        for s in ["mở mã hoá đầu cuối cho chat", "bật mở mã hóa ổ đĩa", "mo ma hoa du lieu", "quét để mở mã QR", "nhập mở mã khoá cửa",
+                  "giải mã và mã hoá", "mã nguồn đóng"]:
+            self.assertEqual([], hits(s), s)
+
+    def test_unaccented_open_source(self):
+        self.assertEqual(1, len(hits("du an ma nguon mo cua cong ty")))
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=1)

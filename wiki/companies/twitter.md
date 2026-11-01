@@ -15,7 +15,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 | Năm | Giai đoạn | Thay đổi | Nguồn |
 |---|---|---|---|
 | 2010 | 2. Tăng trưởng | World Cup 2010: liên tục không truy cập được; bắt đầu kiến trúc lại. | [[twitter-2013-tweets-per-second]] |
-| 2010 | 2. Tăng trưởng | Snowflake: ID 64 bit = timestamp + worker + sequence, không phối hợp; mã nguồn mở (alpha). | [[twitter-2010-snowflake]] |
+| 2010 | 2. Tăng trưởng | Snowflake: ID 64 bit = timestamp + worker + sequence, không phối hợp; đã open source (alpha). | [[twitter-2010-snowflake]] |
 | 2013 | 3. Quy mô lớn | Ruby → JVM theo service; Finagle, Viz/Zipkin, Decider; T-Bird (Gizzard + MySQL, hash). Đỉnh 143.199 TPS, số máy giảm 5–12 lần. | [[twitter-2013-tweets-per-second]] |
 | 2013 | 3. Quy mô lớn | (Qua HighScalability) Home timeline fan-out lúc ghi vào Redis (3 bản, 800 phần tử); search ngược lại; tài khoản rất lớn chuyển sang trộn lúc đọc. | [[twitter-2013-timeline-fan-out]] |
 | 2014 | 3. Quy mô lớn | (Qua HighScalability, talk Yao Yue) Redis 105 TB RAM, 39 triệu QPS: fork 2.4 thêm Hybrid List và BTree, cluster qua proxy, log tổng hợp tại máy. | [[twitter-2014-redis-105tb]] |

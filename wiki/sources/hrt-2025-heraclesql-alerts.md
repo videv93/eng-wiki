@@ -21,7 +21,7 @@ fulltext: true
 - Ba vấn đề khi số team tăng: **trùng lặp** (không chia sẻ được gì giữa các alert; hai team cùng alert dung lượng đĩa với ngưỡng khác phải viết gần như hai alert giống nhau; templating bằng text dễ sai), **khó diễn đạt** khi query phức tạp, và **bẫy ngầm**.
 
 ## Thay đổi chính
-- **HeraclesQL**: một DSL Python sinh MetricsQL, vai trò giống SQLAlchemy với SQL; mở mã nguồn (MIT). Cú pháp gần MetricsQL, kiểu tĩnh kiểm bằng MyPy/Pyright (ví dụ truyền instant vector vào `rate` bị báo lỗi trong editor). Biểu diễn nội bộ là AST; sinh file rule gốc của VictoriaMetrics.
+- **HeraclesQL**: một DSL Python sinh MetricsQL, vai trò giống SQLAlchemy với SQL; open source (MIT). Cú pháp gần MetricsQL, kiểu tĩnh kiểm bằng MyPy/Pyright (ví dụ truyền instant vector vào `rate` bị báo lỗi trong editor). Biểu diễn nội bộ là AST; sinh file rule gốc của VictoriaMetrics.
 - **Chống trùng lặp:** hàm có tham số thay cho copy-paste; một hàm alert gắn nhiều decorator để đăng ký nhiều biến thể; cú pháp `extends` để team khác mở rộng; recording rule khai báo gọn bằng `rules.record`.
 - **Meta-alert từ AST:** bẫy hay gặp nhất là series không tồn tại (metric đăng ký động, ví dụ job chưa chạy lần nào) nên alert không bao giờ bắn. Context `AlertForMissingData` duyệt AST và tự sinh alert `absent()` cho từng selector. Theo HRT, trước đó alert hiếm khi xử lý đúng việc thiếu series. Phép `+` giữa hai vector vừa là cộng vừa là lọc theo nhãn; annotation `no_cardinality_change` sinh meta-alert khi số series thay đổi ngoài ý muốn.
 - **Ví dụ Jenkins:** plugin xuất hai metric kết quả build với mã khác nhau (bản ordinal lấy 0 là thành công); team dùng lẫn lộn, quên kiểm absent, kiểm sai mã. Gói thành một enum Python và một hàm alert dùng chung.

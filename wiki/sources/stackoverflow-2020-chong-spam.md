@@ -35,7 +35,7 @@ Theo tác giả, spam đến theo đợt; lúc đỉnh, người gắn cờ khô
 
 ## Bài học cho SWE
 - Chống lạm dụng là *defense in depth*: rate limit rẻ ở rìa, phân loại nội dung trong app, cuối cùng là con người.
-- Vòng phản hồi từ quyết định của người (cờ, moderator) về bộ lọc tự động quan trọng ngang chính bộ lọc.
+- Feedback loop từ quyết định của người (cờ, moderator) về bộ lọc tự động quan trọng ngang chính bộ lọc.
 - Một luồng sự kiện công khai (websocket realtime) cho phép cộng đồng xây công cụ bên ngoài mà không cần truy cập nội bộ.
 
 ## Liên quan

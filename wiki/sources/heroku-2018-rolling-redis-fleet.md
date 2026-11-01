@@ -30,7 +30,7 @@ fulltext: true
 
 ## Bài học cho SWE
 - Có sẵn standby và image bất biến thì vá bảo mật cả fleet là một lần failover có kiểm soát.
-- Lịch chạy automation nên theo giờ làm việc của người trực, không chỉ theo tải hệ thống.
+- Lịch chạy automation nên theo giờ làm việc của on-call engineer, không chỉ theo tải hệ thống.
 
 ## Liên quan
 - [[tu-dong-hoa-van-hanh]] · [[failover-va-replica]] · [[bao-mat-ha-tang-va-secret]] · [[xu-ly-su-co-va-on-call]]

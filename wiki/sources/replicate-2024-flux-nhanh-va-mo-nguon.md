@@ -8,7 +8,7 @@ difficulty: "Trung bình"
 assessed_by: wiki
 roadmap: "2. Lõi dữ liệu & mở rộng"
 url: "https://replicate.com/blog/flux-is-fast-and-open-source"
-tags: "FLUX, torch.compile, fp8, cuDNN attention, synchronous API, go_fast, mã nguồn mở, latency P90, kiểm chất lượng"
+tags: "FLUX, torch.compile, fp8, cuDNN attention, synchronous API, go_fast, open source, latency P90, kiểm chất lượng"
 concepts: ["nen-tang-ml", "ha-tang-llm-inference"]
 fulltext: true
 ---

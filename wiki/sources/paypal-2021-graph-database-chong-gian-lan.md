@@ -24,7 +24,7 @@ fulltext: true
 
 ## Thay đổi chính
 - **Ba tầng nền tảng đồ thị** theo yêu cầu latency: *real-time* (dưới một giây, trả feature cho luật rủi ro hoặc embedding cho model, dùng chặn gian lận online); *interactive* (vài giây đến vài phút, có trực quan hoá, cho back office và điều tra rửa tiền); *analytics* (thuật toán đồ thị, tạo feature/embedding, train graph ML).
-- **Build thay vì buy:** đánh giá nhiều vendor và dự án mã nguồn mở graph, không cái nào đạt yêu cầu về scale và hiệu năng query, nên tự xây graph database real-time. Yêu cầu: API query tuỳ biến, latency dưới giây, độ tươi dữ liệu tính bằng giây, scale ngang có chịu lỗi, **khoảng một triệu QPS**, backfill linh hoạt từ offline lên online, đáp ứng yêu cầu bảo mật và riêng tư.
+- **Build thay vì buy:** đánh giá nhiều vendor và dự án open source graph, không cái nào đạt yêu cầu về scale và hiệu năng query, nên tự xây graph database real-time. Yêu cầu: API query tuỳ biến, latency dưới giây, freshness dữ liệu tính bằng giây, scale ngang có chịu lỗi, **khoảng một triệu QPS**, backfill linh hoạt từ offline lên online, đáp ứng yêu cầu bảo mật và riêng tư.
 - **Write path hai kênh** gói trong một service xử lý dữ liệu đồ thị: kênh **offline** nạp snapshot ban đầu, delta hằng ngày/tuần, và nạp lịch sử khi thêm loại đỉnh/cạnh/thuộc tính mới (cũng là đường khôi phục khi có thảm hoạ); kênh **event** tiêu thụ các message nghiệp vụ (đăng nhập, giao dịch...) để tạo đỉnh, cạnh mới trong vài giây.
 - **Read path:** Gremlin (Apache TinkerPop) làm ngôn ngữ query chung; đội viết lại storage layer của Gremlin trên **Aerospike** cùng các tối ưu song song, batch, cache. Query 2 bước nhảy trung bình khoảng 10 ms; query service bọc Gremlin thành API dạng template cho các microservice quyết định rủi ro, SLA 100 ms.
 - **Graph viewer** chạy Gremlin trên web, được agent, analyst, data scientist dùng rộng rãi. **Mirror graph** sinh lân cận nhiều bước nhảy song song để tính embedding đồ thị.
@@ -36,7 +36,7 @@ fulltext: true
 
 ## Bài học cho SWE
 - Dữ liệu dạng đồ thị đọc theo bước nhảy có latency khó đạt trên DB quan hệ; nhưng "graph database" ở đây là lớp query đồ thị trên một kho KV nhanh, không phải một engine mới hoàn toàn.
-- Hệ cần cả độ tươi tính bằng giây lẫn đổi schema thì cần hai đường nạp: event cho dữ liệu mới, batch cho backfill và khôi phục.
+- Hệ cần cả freshness tính bằng giây lẫn đổi schema thì cần hai đường nạp: event cho dữ liệu mới, batch cho backfill và khôi phục.
 - Bài không nêu số node, dung lượng đồ thị hay chi phí so với phương án mua.
 
 ## Liên quan

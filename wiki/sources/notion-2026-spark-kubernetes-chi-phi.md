@@ -27,7 +27,7 @@ fulltext: true
   - Thử dựa vào cảnh báo hai phút trước khi thu hồi: Karpenter drain node hợp service stateless, không hợp Spark; tính năng decommission của Spark chép dữ liệu đi không kịp với job lớn. Kết luận của Notion: không phải chuyện cấu hình.
 - **Spot Balancer:** admission webhook của Kubernetes chặn lúc tạo executor và gắn nhãn spot hay on-demand theo **tỉ lệ mục tiêu của từng job** (ví dụ 70% spot, 30% on-demand), lưu số executor theo loại trong Redis. Một lần thu hồi chỉ mất một phần nhỏ, đã biết trước, số executor; Spark tự retry phần còn lại. Job dài hay quan trọng thì nhiều on-demand hơn.
 - Giao diện cho người dùng là vài **mức đặt tên** (ví dụ `RELIABILITY_OVER_COST`) thay cho số từ 0 tới 1, để engineer chọn có chủ ý thay vì luôn chọn mức an toàn nhất.
-- Kết quả theo Notion: chi phí compute Spark giảm **60–90%** tuỳ workload mà không mất độ tin cậy; Spot Balancer được mở mã nguồn cùng AWS.
+- Kết quả theo Notion: chi phí compute Spark giảm **60–90%** tuỳ workload mà không mất độ tin cậy; Spot Balancer được open source cùng AWS.
 
 ## Vì sao
 - Tối ưu ở cấp cluster (bin packing) và tính chịu lỗi ở cấp job (Spark chịu mất ít executor) va nhau: xếp càng chặt thì một lần mất máy càng giết nhiều phần của cùng một job.
@@ -35,7 +35,7 @@ fulltext: true
 ## Bài học cho SWE
 - Gom workload về một nền tảng chung trước, rồi mới tối ưu chi phí một lần cho tất cả ([[nen-tang-noi-bo-cho-service]]).
 - Dùng capacity rẻ mà dễ mất thì **giới hạn phần của mỗi job** nằm trên nó, theo đúng mức job chịu mất được ([[chi-phi-ha-tang]]).
-- Cảnh báo trước khi thu hồi chỉ cứu được tải stateless; tải có trạng thái lớn cần thiết kế ở tầng đặt chỗ.
+- Cảnh báo trước khi thu hồi chỉ cứu được tải stateless; tải stateful lớn cần thiết kế ở tầng đặt chỗ.
 - Đưa đánh đổi chi phí/độ tin cậy ra giao diện có tên rõ ràng, để chủ job tự chọn và thấy cái giá.
 - Cùng hướng với Hotstar 2018 dùng EC2 Spot cho tải chịu được mất máy ([[hotstar-2018-ec2-spot]]).
 

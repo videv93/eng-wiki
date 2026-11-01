@@ -28,10 +28,10 @@ fulltext: true
   - Batch cho biến đổi lớn trên kiến trúc medallion, kèm **phát hiện thay đổi** để chỉ ghi bản ghi đã đổi: số bản ghi ghi mỗi lần chạy từ hàng trăm triệu xuống **dưới một triệu**, thời gian cập nhật từ hơn một giờ xuống **dưới năm phút**. Cơ sở: chỉ khoảng **1–5% giá trị feature đổi trong một cửa sổ 15 phút** thông thường.
   - Streaming cho tín hiệu nhanh (hoạt động cộng tác, tương tác nội dung).
   - **Ghi thẳng** cho feature nhẹ hoặc tính sẵn, ví dụ điểm relevance từ một pipeline đánh giá bằng LLM, vào online store trong vài giây thay vì chờ chu kỳ batch.
-- Quanh lõi có giám sát job hỏng, theo dõi độ tươi, lineage.
+- Quanh lõi có giám sát job hỏng, theo dõi freshness, lineage.
 
 ## Vì sao
-- Theo Dropbox, con đường giữa (nền mã nguồn mở + hạ tầng nội bộ, chỉnh từng lớp theo ràng buộc thật) hợp hơn tự viết hết hay dùng nguyên một sản phẩm vendor.
+- Theo Dropbox, con đường giữa (nền open source + hạ tầng nội bộ, chỉnh từng lớp theo ràng buộc thật) hợp hơn tự viết hết hay dùng nguyên một sản phẩm vendor.
 
 ## Bài học cho SWE
 - Hiểu mẫu truy cập đáng giá ngang đổi hạ tầng: biết chỉ vài phần trăm dữ liệu đổi mỗi chu kỳ thì ghi phần thay đổi, không ghi lại toàn bộ.

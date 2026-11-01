@@ -17,7 +17,7 @@ fulltext: true
 **[[jane-street]] · 2025 · 4. Điều chỉnh · Độ khó: Trung bình** — [bài gốc](https://blog.janestreet.com/how-we-accidentally-built-a-better-build-system-for-ocaml-index/)
 
 ## Bối cảnh
-- Khoảng **2012**, không hài lòng với OMake, Jane Street tự viết build system **Jenga**. Họ mở mã nguồn, nhưng gần như không ai dùng: không chạy trên Windows, và dùng Jenga là phải theo cả "cách Jane Street build OCaml". Họ thậm chí rút lại khỏi open source.
+- Khoảng **2012**, không hài lòng với OMake, Jane Street tự viết build system **Jenga**. Họ open source, nhưng gần như không ai dùng: không chạy trên Windows, và dùng Jenga là phải theo cả "cách Jane Street build OCaml". Họ thậm chí rút lại khỏi open source.
 - **2016:** viết **Jbuilder**, một công cụ nhỏ đa nền tảng để người ngoài build được code của họ mà không cần Jenga. Jbuilder đọc file `jbuild` và chạy mọi lệnh biên dịch theo thứ tự topo, chạy lại hết mỗi lần, không phải build system theo nghĩa thông thường.
 
 ## Thay đổi chính

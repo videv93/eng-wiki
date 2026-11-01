@@ -22,7 +22,7 @@ read_via: browser
 ## Bối cảnh
 - Theo Coinbase (5/2018): deploy hàng trăm lần mỗi ngày trên hàng trăm project; một tính năng đi từ ý tưởng tới production dưới một giờ.
 - Khoảng 12/2017 traffic tăng gấp 20 lần so với một tháng trước (thành website lớn thứ 40 ở Mỹ, app iOS đứng đầu), nên mọi ứng dụng phải scale nhanh.
-- Odin là bản mới, mã nguồn mở, của một deployer Ruby nội bộ; lúc viết bài vẫn đang alpha ở Coinbase.
+- Odin là bản mới, open source, của một deployer Ruby nội bộ; lúc viết bài vẫn đang alpha ở Coinbase.
 
 ## Thay đổi chính
 - **Mục tiêu thiết kế:** blue/green "dùng một lần" (tạo service mới, chờ khoẻ, xoá cái cũ); khai báo (mô tả release thành công trông thế nào, không mô tả cách deploy); scale cả dọc lẫn ngang; an toàn; thất bại êm; cấu hình giống nhau giữa môi trường; không cần cấu hình sau khi cài; một deployer cho mọi tài khoản AWS.
@@ -30,7 +30,7 @@ read_via: browser
 - **Release dạng JSON khai báo:** project, config (môi trường), subnet, AMI, user data, và từng service với instance type, security group, ELB, target group, autoscaling. Mọi tài nguyên tham chiếu bằng **tag**, không bằng ID, để cùng file chạy được ở mọi môi trường.
 - **State machine:** Validate → Lock (không cho deploy đồng thời cùng project/config) → ValidateResources (tài nguyên phải được tag cho đúng project/config/service) → Deploy (tạo ASG mới mỗi service) → CheckHealthy (ASG, ELB, target group; thấy instance đang bị terminate là dừng ngay) → CleanUpSuccess (xoá ASG cũ) hoặc CleanUpFailure (xoá ASG mới). Kết thúc ở Success, FailureClean, hoặc FailureDirty (dọn thất bại, cần alert; theo bài là không nên xảy ra). Mặc định chờ khoẻ 10 phút.
 - **Bảo mật của deployer:** chỉ Odin được deploy và chỉ người được chọn gọi được Step Function; tag giới hạn tài nguyên nào dùng được cho project nào; chống replay/MITM bằng kiểm tra ngày tạo còn mới và so release với bản đã upload lên S3; audit từ log của Step Function và Lambda.
-- **Codeflow** (nội bộ, chưa mở mã nguồn) quản lý cấu hình và gọi Odin; cho **mọi engineer deploy** miễn là code và cấu hình đã được review, thay vì chỉ nhóm "tin cậy".
+- **Codeflow** (nội bộ, chưa open source) quản lý cấu hình và gọi Odin; cho **mọi engineer deploy** miễn là code và cấu hình đã được review, thay vì chỉ nhóm "tin cậy".
 
 ## Vì sao
 - Blue/green dùng một lần giúp thực thi chính sách tuổi máy 30 ngày: mục tiêu 98% instance dưới 30 ngày tuổi.

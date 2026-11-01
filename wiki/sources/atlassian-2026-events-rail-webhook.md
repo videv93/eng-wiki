@@ -26,18 +26,18 @@ fulltext: true
 ## Thay đổi chính
 - **Producer không gọi thẳng**: sản phẩm publish lên một event substrate nội bộ (kiểm schema, lưu bền), substrate fan-out vào Events Queue của rail.
 - **Hai giai đoạn, hai queue:**
-  - *Event Matching* (CPU-bound): tra registry subscription, đánh giá tiêu chí của producer (event nhạy cảm chỉ giao cho app có quyền hẹp) và của consumer (bộ lọc), ghi bản khớp vào Webhooks Queue. Một pod matching đánh giá hàng chục nghìn lần/giây khi cache ấm.
+  - *Event Matching* (CPU-bound): tra registry subscription, đánh giá tiêu chí của producer (event nhạy cảm chỉ giao cho app có quyền hẹp) và của consumer (bộ lọc), ghi bản khớp vào Webhooks Queue. Một pod matching đánh giá hàng chục nghìn lần/giây khi cache warm.
   - *Event Delivery* (network-bound): giữ hàng trăm HTTP exchange đồng thời mỗi pod; recipient phản hồi từ vài chục ms tới vài giây.
   - Thế hệ trước chạy chung một process, nên **một recipient chậm làm tắc cả vòng matching**. Tách hai giai đoạn là để sửa đúng lỗi đó.
   - Mỗi stage autoscale theo độ sâu queue của nó. Pod giữ một **permit** cho mỗi delivery đang bay, nên delivery chậm tự hãm tốc độ kéo việc.
 - **Một lõi, nhiều loại event:** lõi chỉ có interface (matching, delivery, retry policy); mỗi "surface" (product event, lifecycle, repository hook, audit log, workflow) tự khai báo cách tra đích, định tuyến, lọc, xử lý lỗi. Thêm surface là thay đổi tự chứa, không phải sửa lõi.
 - **Công bằng nhiều lớp, không tập trung** (mỗi lớp bắt một kiểu áp lực mà lớp trước bỏ sót):
-  1. **Negative-lookup cache**: lưu câu trả lời "không có subscription" với TTL ngắn, chỉ cho loại event có tỉ lệ không khớp cao. TTL là cần gạt giữa hit rate và độ tươi khi có subscription mới.
+  1. **Negative-lookup cache**: lưu câu trả lời "không có subscription" với TTL ngắn, chỉ cho loại event có tỉ lệ không khớp cao. TTL là cần gạt giữa hit rate và freshness khi có subscription mới.
   2. **Cô lập queue**: mỗi pipeline (product event, lifecycle, repository hook, audit log...) có queue và fleet worker riêng, deploy riêng, nên burst của pipeline này không có đường làm chậm pipeline kia. Tiêu chí tách là đặc tính vận hành (timeout, retry, cách hồi phục), không phải nhãn "nhanh/chậm".
   3. **Rate limit theo app+môi trường và theo tenant**, dịch vụ dùng chung toàn cluster, hai bucket đều phải còn. Hết thì **hoãn, không bỏ**.
   4. **Giới hạn concurrency theo recipient**: recipient trả lời 10 giây mỗi request không bao giờ chạm rate limit, nhưng chiếm dần năng lực giao. Đếm số delivery đang bay trong counter dùng chung toàn cluster; mỗi lượt giữ chỗ có hạn ngắn để pod chết không làm kẹt vĩnh viễn.
 - **Giữ cho delivery tin cậy:**
-  - mỗi delivery có **ID ổn định qua các lần retry** (theo event, không theo lần thử) để recipient khử trùng;
+  - mỗi delivery có **ID ổn định qua các lần retry** (theo event, không theo lần thử) để recipient dedup;
   - retry exponential backoff có jitter, vài lần rồi vào **DLQ riêng mỗi pipeline** để xem và replay;
   - **backpressure bất đối xứng**: lùi nhanh, mở lại chậm, giống congestion control của TCP;
   - **circuit breaker** quanh các upstream nội bộ (tra extension, phân giải đích, rate limiter) để fail fast thay vì treo thread.

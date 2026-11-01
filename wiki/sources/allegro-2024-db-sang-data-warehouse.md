@@ -38,8 +38,8 @@ fulltext: true
 
 ## Bài học cho SWE
 - Với dữ liệu chỉ thêm, **copy theo khoảng thời gian + load idempotent + đối chiếu số dòng** là pipeline nhỏ nhất mà vẫn chứng minh được không mất dữ liệu ([[pipeline-du-lieu-va-analytics]]).
-- Chọn stream hay batch theo yêu cầu độ tươi và độ đầy đủ, không theo mốt; outbox/CDC đổi latency lấy thêm trạng thái phải lo ([[event-driven-va-message-queue]]).
-- Bảng task có trạng thái biến pipeline thành thứ chạy lại thủ công được cho một khoảng bất kỳ (backfill).
+- Chọn stream hay batch theo yêu cầu freshness và độ đầy đủ, không theo mốt; outbox/CDC đổi latency lấy thêm trạng thái phải lo ([[event-driven-va-message-queue]]).
+- Bảng task stateful biến pipeline thành thứ chạy lại thủ công được cho một khoảng bất kỳ (backfill).
 
 ## Liên quan
 - Cùng công ty: [[allegro-2015-tien-hoa-kien-truc]] · [[allegro-2016-chuyen-data-center-dc5]] · [[allegro-2023-3tb-xuong-100gb]] · [[allegro-2024-circuit-breaker]]

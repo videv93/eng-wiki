@@ -34,7 +34,7 @@ fulltext: true
 ## Bài học cho SWE
 - Đơn vị gán ngẫu nhiên (user) khác đơn vị chia sẻ tài nguyên (ngân sách nhà quảng cáo) là dấu hiệu SUTVA sẽ gãy; cách sửa là **chia luôn tài nguyên dùng chung** theo biến thể, không chỉ chia user.
 - Chạy song song nhiều thí nghiệm cần trực giao hoá cả tài nguyên, không chỉ traffic.
-- Các vòng phản hồi tự động (auto-bidding, model huấn luyện lại, người vận hành) vẫn nối hai biến thể với nhau; liệt kê chúng ra như rủi ro đã biết.
+- Các feedback loop tự động (auto-bidding, model huấn luyện lại, người vận hành) vẫn nối hai biến thể với nhau; liệt kê chúng ra như rủi ro đã biết.
 
 ## Liên quan
 - [[thu-nghiem-ab-va-experimentation]]

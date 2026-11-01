@@ -23,7 +23,7 @@ fulltext: true
 
 ## Thay đổi chính
 - **Tạm thời:** dừng mirroring ngay khi bản vá được merge, bật lại khi release xong. Hết rò, nhưng "dừng thế giới": fork Security tụt lại, dễ xung đột giữa tính năng mới và bản vá. Phương án ẩn SHA khỏi trang Help bị loại vì chỉ là che giấu.
-- **Nguyên nhân gốc:** một staff engineer nhận ra branch dùng `fetch` còn tag thì dùng `ls-remote` (chỉ liệt kê ref, không tải object). Dùng `ls-remote` cho cả branch thì commit của mirror không còn nằm trên đĩa repo công khai.
+- **Root cause:** một staff engineer nhận ra branch dùng `fetch` còn tag thì dùng `ls-remote` (chỉ liệt kê ref, không tải object). Dùng `ls-remote` cho cả branch thì commit của mirror không còn nằm trên đĩa repo công khai.
 - **Đổi thận trọng vì mirroring là critical path:**
   1. *Thí nghiệm:* giữ nguyên hành vi cũ, khi bật feature flag thì **lấy thêm** thông tin bằng `ls-remote`, so với kết quả cũ, log khác biệt. Chạy trên GitLab.com khoảng một tháng, không có khác biệt lớn.
   2. *Tách hai đường theo flag:* tắt là đường cũ, bật là đường mới; bật và theo dõi hai tuần.

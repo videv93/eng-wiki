@@ -36,7 +36,7 @@ fulltext: true
 - Đường cong throughput–recall của index dựng bằng GPU trùng với bản CPU, nên đồ thị dựng trên GPU không làm giảm chất lượng tìm kiếm.
 
 ## Vì sao
-- Theo Elastic, một cluster có thể vừa nhận dữ liệu thời gian thực vừa trả lời search latency thấp, không phải chọn giữa độ tươi và hiệu năng.
+- Theo Elastic, một cluster có thể vừa nhận dữ liệu thời gian thực vừa trả lời search latency thấp, không phải chọn giữa freshness và hiệu năng.
 
 ## Bài học cho SWE
 - Với index ANN, chi phí *dựng và gộp* index là một trục vận hành riêng (tần suất dựng lại, tranh CPU với query, thời gian hồi phục sau merge), không chỉ latency query.

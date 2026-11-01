@@ -16,7 +16,7 @@ fulltext: true
 
 **[[dropbox]] · 2020 · 4. Điều chỉnh · Độ khó: Trung bình** — [bài gốc](https://dropbox.tech/infrastructure/how-we-migrated-dropbox-from-nginx-to-envoy)
 
-> Theo nhóm tác giả, nhiều so sánh gắn với cách làm riêng của Dropbox (Bazel, gRPC, C++/Go) và chỉ xét Nginx bản mã nguồn mở.
+> Theo nhóm tác giả, nhiều so sánh gắn với cách làm riêng của Dropbox (Bazel, gRPC, C++/Go) và chỉ xét Nginx bản open source.
 
 ## Bối cảnh
 - Hạ tầng traffic dựa trên Nginx gần mười năm: hàng chục triệu kết nối mở, hàng triệu request/giây, hàng terabit bandwidth. Cấu hình phần lớn tĩnh, sinh bằng Python 2 + Jinja2 + YAML (cả ba đều cho logic, không có mô hình dữ liệu sạch), mọi thay đổi phải deploy lại; phần động (quản lý upstream, xuất stats) viết bằng Lua; logic phức tạp đẩy xuống proxy layer Go phía sau (**Bandaid**).

@@ -37,7 +37,7 @@ Kiểm dữ liệu nhiều cách, cho chạy vài ngày, lặp lại lần 2, l�
 
 ## Bài học cho SWE
 - Replica logic tách được "chuyển dữ liệu" khỏi "chuyển máy": đổi engine version, mã hoá, schema mà chỉ cần dừng ghi một lúc ngắn khi promote ([[migration-khong-downtime]]).
-- Bỏ được bước copy toàn bộ nếu khớp được vị trí log của snapshot với vị trí của slot: snapshot + phát lại từ điểm đó, cùng khung "backfill + CDC" với [[atlassian-2026-opensearch-aosc]].
+- Bỏ được bước copy toàn bộ nếu khớp được vị trí log của snapshot với vị trí của slot: snapshot + replay từ điểm đó, cùng khung "backfill + CDC" với [[atlassian-2026-opensearch-aosc]].
 - Promote replica logic cần nhớ những thứ không đi theo replication logic, như **sequence**.
 - Slot chưa có subscriber giữ WAL trên primary; cần theo dõi (xem [[planetscale-2025-postgres-ha-cdc]]).
 

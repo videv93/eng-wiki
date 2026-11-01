@@ -28,7 +28,7 @@ fulltext: true
 - **Tự động hoá test vì người làm tay không đáng tin:** cứ thêm log, thêm terminal là lỗi biến mất; test trong code tốt dần, test trong đầu kém dần.
 - **Lỗi tìm được:**
   - *`redis://:0`:* rCluster thu hồi IP của container chết; ở production ít thay đổi nên container mới hay nhận lại đúng IP cũ nhưng UUID mới, driver Redisson rối và ghi node là `:0`. Node hỏng nằm im ở vai secondary như **quả bom hẹn giờ**, chỉ nổ khi primary chết và nó được promote: trông như mất hai node cùng lúc. Sửa cùng tác giả Redisson (bản 3.7.2). Dev không thấy vì IP ít khi lặp lại.
-  - *Bầu leader treo:* mọi instance đua ghi "tôi đầu tiên" vào server "trung tâm", nhưng đó là Discoverous (service discovery, 3 node, **eventual consistency**), nên hai instance có thể cùng thắng ở hai node. Không có dịch vụ lock strong consistency kiểu Chubby, họ cố định cluster 7 node, chờ đủ 7 trong Discoverous rồi sắp IP: thấp nhất là primary. Yêu cầu: test xoá và dựng lại cluster phải qua **100 lần liên tiếp**.
+  - *Leader election treo:* mọi instance đua ghi "tôi đầu tiên" vào server "trung tâm", nhưng đó là Discoverous (service discovery, 3 node, **eventual consistency**), nên hai instance có thể cùng thắng ở hai node. Không có dịch vụ lock strong consistency kiểu Chubby, họ cố định cluster 7 node, chờ đủ 7 trong Discoverous rồi sắp IP: thấp nhất là primary. Yêu cầu: test xoá và dựng lại cluster phải qua **100 lần liên tiếp**.
   - *Khác:* client hỏi trạng thái cluster từ một node có thể nhận tin cũ, phải hỏi từng node; master đầy bộ nhớ bị OOM thì replica (đầy cùng tốc độ) chết theo ngay sau; Docker chỉ giám sát PID 1 nên sidecar phải tự theo dõi tiến trình con.
 - **Lên production theo hai mốc:** qua 100 lần liên tiếp, rồi chạy ở production (giờ hành chính trước, sau đó 24/7, một tuần không lỗi mới bật thật). Hiện khoảng 100 test/ngày trên production (7 cluster × 16 test). Test phá huỷ (dừng cả cluster) chỉ chạy ở QA.
 - **Test không tự phán pass/fail:** ban đầu test tự kiểm sức khoẻ cluster; sau đổi sang để monitoring sẵn có phán. Không có alert khi fault injection nghĩa là hệ rất tốt hoặc monitoring có lỗ: họ phát hiện không thấy được cluster *suy giảm* (chỉ thấy khi cả primary lẫn secondary chết), nên thêm kiểm từng node. Slack chỉ báo khi cần người xem (100 tin/ngày thì sau một tuần không ai đọc).
@@ -40,7 +40,7 @@ fulltext: true
 
 ## Bài học cho SWE
 - Phần mềm thiết kế cho IP tĩnh và máy sống lâu cần được kiểm riêng dưới điều kiện container: IP tái dùng, restart liên tục.
-- Bầu leader trên kho eventual consistency không an toàn; hoặc dùng kho strong consistency, hoặc biến thành quyết định tất định từ tập thành viên đã biết.
+- Leader election trên kho eventual consistency không an toàn; hoặc dùng kho strong consistency, hoặc biến thành quyết định deterministic từ tập thành viên đã biết.
 - Lỗi ở secondary chỉ lộ khi failover: phải fault injection đủ nhiều lần để đi qua đường promote.
 - Kill -9 thường xuyên làm cho kill -9 thành đường tắt máy đã được kiểm; tắt "nhẹ nhàng" lại thành đường rủi ro.
 

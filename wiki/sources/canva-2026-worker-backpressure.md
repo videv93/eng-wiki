@@ -31,7 +31,7 @@ fulltext: true
 | Adaptive backoff (client-side throttling trong sách SRE của Google) | Một team đã dùng tốt và là nguồn cảm hứng, nhưng nằm ngoài thư viện queue chung và cố định một thuật toán |
 
 ## Thay đổi chính
-**Worker Backpressure** là một **vòng phản hồi** dựng sẵn trong thư viện `queue`:
+**Worker Backpressure** là một **feedback loop** dựng sẵn trong thư viện `queue`:
 1. **Signal:** sau mỗi message, ghi kết quả thành công hay thất bại.
 2. **Controller** (một interface, thay thuật toán được) giữ một số duy nhất, **backoff factor** từ 0,0 (tốc độ tối đa) tới 1,0 (lùi hẳn), so với một **set point** là tỉ lệ lỗi coi như nhiễu nền (mặc định 5%). Dưới set point thì không làm gì.
 3. **Permit:** trước mỗi lần poll, worker hỏi controller được kéo bao nhiêu message đồng thời; con số này giảm theo backoff factor.

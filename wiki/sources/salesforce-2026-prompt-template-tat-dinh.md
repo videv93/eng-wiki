@@ -26,8 +26,8 @@ fulltext: true
 - **Router + ba sub-agent** trên Agent Graph (framework điều phối của Agentforce): `generate_template`, `refine_template`, và `clarify_request` cho tin nhắn không phải yêu cầu soạn (không gọi tool, không sinh template). Một prompt lớn làm hết dễ tràn ngữ cảnh và nhận nhầm ý định.
 - **Trạng thái tách khỏi model:** biến ngoài (chế độ soạn, loại template, nội dung và JSON hiện có, input) do client gửi; biến trong (node kế, data provider tìm được, output thô) do runtime giữ; **bound input** chỉ đưa đúng phần trạng thái cần vào mỗi tool, để LLM chỉ diễn giải yêu cầu chứ không phải chép lại payload có cấu trúc.
 - **Thứ tự tool do graph quyết:** hook `beforeReasoning` lấy dữ liệu grounding trước vòng LLM; sinh hoặc sửa nhận ngữ cảnh qua trạng thái; bước `transpose` chỉ mở khi đã có output. Bỏ được một lượt quyết định của model và một vòng gọi tool khỏi critical path.
-- **Ba ranh giới tất định:**
-  - Định tuyến: model chỉ báo ý định qua biến trạng thái; graph kiểm **guard** tất định trước khi chuyển node; chế độ tạo hay sửa do client cung cấp.
+- **Ba ranh giới deterministic:**
+  - Định tuyến: model chỉ báo ý định qua biến trạng thái; graph kiểm **guard** deterministic trước khi chuyển node; chế độ tạo hay sửa do client cung cấp.
   - Định danh bản ghi: model **không bao giờ cầm ID**; nó viết theo developer name ổn định, lớp `transpose` phía server khớp với bản ghi có sẵn và gắn lại đúng ID.
   - Định dạng output: server bọc metadata trong **thẻ sentinel**, client chỉ lấy phần được bọc rồi parse JSON; parse lỗi thì trả lỗi, không đoán.
 - **Grounding như allowlist:** nguồn dữ liệu (field SObject, snapshot bản ghi, related list, flow, Apex, retriever, action) mỗi loại một schema và quy ước tên; dịch vụ discovery chuẩn hoá về một dạng kèm tên tham chiếu đúng, **chạy trong ngữ cảnh của người dùng hiện tại** và lọc theo quyền đọc từng field, rồi thu về tập liên quan; bước sinh coi tập đó là allowlist, không được giả định field tồn tại hay bịa tên API.

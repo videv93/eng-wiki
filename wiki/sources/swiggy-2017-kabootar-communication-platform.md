@@ -37,7 +37,7 @@ read_via: browser
 - Thử trên 4 máy m4.xlarge, mỗi service một instance: **1 triệu message trong 15 phút**; theo bài thêm instance sẽ rút ngắn đáng kể.
 
 ## Bài học cho SWE
-- Message tự chứa trạng thái tiến trình (kể cả kế hoạch retry/fallback) làm worker không trạng thái và dễ scale; cái giá là message to hơn và đổi kế hoạch giữa chừng khó hơn.
+- Message tự chứa trạng thái tiến trình (kể cả kế hoạch retry/fallback) làm worker stateless và dễ scale; cái giá là message to hơn và đổi kế hoạch giữa chừng khó hơn.
 - State machine được lưu là cách đơn giản để phục hồi việc dở dang sau khi node chết, tương tự ý tưởng của workflow engine về sau ([[netflix-2021-observability-async-workflow]]).
 - Tách bên "biết user" (dịch vụ tổng hợp) khỏi bên "gửi tin" giữ nền tảng chung không dính nghiệp vụ.
 

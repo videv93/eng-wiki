@@ -34,7 +34,7 @@ fulltext: true
 - **Tự động hoá** quy trình xin lại quyền (cổng self-service) để bỏ thao tác tay lặp lại.
 
 ## Bài học cho SWE
-- Theo trivago, nguyên nhân gốc là lỗi người trong một **việc tay lặp lại**; việc lặp lại sớm muộn sẽ sai, nên tự động hoá nó ([[tu-dong-hoa-van-hanh]]).
+- Theo trivago, root cause là lỗi người trong một **việc tay lặp lại**; việc lặp lại sớm muộn sẽ sai, nên tự động hoá nó ([[tu-dong-hoa-van-hanh]]).
 - Sync tự động không phân biệt "xoá nhầm" và "xoá thật"; một thao tác nhỏ ở nguồn thành tác động toàn bộ ở đích. Thao tác có blast radius lớn cần bước xác nhận hay quyền riêng.
 - Giữ một **đường vào khẩn cấp** nằm ngoài cơ chế tự động (bot account, admin gán trực tiếp) ([[su-co-va-postmortem]]).
 - Kiểm tra trước: thứ gì không có cơ chế khôi phục (ở đây là security group) thì tự backup.

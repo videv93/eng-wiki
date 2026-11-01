@@ -25,7 +25,7 @@ Một sự kiện (tin nhắn, ảnh, tweet, vote) phải tới rất nhiều ng
 - **2015 · Riot Games:** chat LoL khoảng 1 tỷ event/ngày trên Erlang: mỗi player một process, tra bảng định tuyến nhân bản trong RAM rồi gửi bằng message passing; viết lại 10% phần xử lý chuỗi bằng C giảm CPU hơn 60% và bộ nhớ mỗi session từ 150 kB còn 25 kB. [[riotgames-2015-chat-phan-2-servers]]
 - **2016 · Stack Overflow:** ~500.000 websocket đồng thời cho thông báo, vote, câu trả lời mới; chạy ngay trên web tier, thay polling; dùng Redis pub/sub. Vấn đề gặp phải: cạn ephemeral port và file handle ở load balancer. [[stackoverflow-2016-architecture]]
 - **2016→2025 · Zalando:** chiều ngược lại: kiến trúc "chỉ có event, không có read API" (2016) buộc mỗi team replay stream và tự dựng kho, sinh nhiều source of truth; event Offer gộp product không đổi nên trễ tới 30 phút dịp Cyber Week. Năm 2022 họ dựng **Product Read API** (p99 dưới 10 ms), vẫn phục vụ định dạng cũ trong thời hạn sunset. [[zalando-2025-event-driven-sang-api]]
-- **2016 · Zomato:** Food Feed (review, ảnh của bạn bè, ưu đãi) từ Redis sang Cassandra như dữ liệu chuỗi thời gian; schema thiết kế để **đọc feed trong một lần** thay vì đọc hàng trăm key. [[zomato-2016-feed-redis-sang-cassandra]]
+- **2016 · Zomato:** Food Feed (review, ảnh của bạn bè, ưu đãi) từ Redis sang Cassandra như dữ liệu time series; schema thiết kế để **đọc feed trong một lần** thay vì đọc hàng trăm key. [[zomato-2016-feed-redis-sang-cassandra]]
 - **2016→2023 · LinkedIn:** **network cấp 2** (thường ≥50.000 entity) không materialize được vì mỗi lần ghi khuếch đại khoảng 250 lần; LIquid làm cho việc tính lúc đọc đủ rẻ (index đồ thị trong RAM, mỗi cạnh vài L3 miss). PYMK chuyển từ GAIA sang LIquid: 120 → 18.000 QPS, dưới 50 ms (2023). [[linkedin-2020-liquid-phan-1]] [[linkedin-2023-liquid-ket-noi]]
 - **2017 · Discord:** mỗi user một process session, mỗi guild một process; sự kiện trong guild fan-out tới mọi session. Với guild 30.000 người online, mỗi lần publish mất 0,9–2,1 giây. **Manifold** gom theo node đích (một message cho mỗi node) và phân phối theo core, vẫn giữ thứ tự. Thêm FastGlobal và Semaphore cho các hot path khác. [[discord-2017-elixir-5m-users]]
 - **2017 · Slack:** team hàng chục nghìn người làm snapshot `rtm.start` quá nặng; Flannel ở edge phục vụ 4 triệu kết nối đồng thời, kế hoạch chuyển fan-out vào Flannel (một bản cho mỗi server thay vì mỗi người dùng) và chuyển client sang pub/sub theo màn hình (presence: số event giảm 5 lần). [[slack-2017-flannel-edge-cache]]
@@ -60,7 +60,7 @@ Một sự kiện (tin nhắn, ảnh, tweet, vote) phải tới rất nhiều ng
 |---|---|---|
 | Giữ nhiều kết nối dài | WhatsApp, Stack Overflow, Discord | Runtime nhẹ (BEAM), nâng giới hạn kernel, websocket thay polling |
 | Fan-out một → nhiều | Instagram, Discord | Đẩy ra queue; gom theo node đích |
-| Đỉnh đột biến | Twitter | Thiết kế cho đỉnh, cô lập lỗi |
+| Đỉnh đột biến | Twitter | Thiết kế cho đỉnh, fault isolation |
 | Bật lại hàng loạt (reconnect storm) | Discord | Lookup không copy, semaphore |
 
 ## Quy tắc rút ra
@@ -69,7 +69,7 @@ Một sự kiện (tin nhắn, ảnh, tweet, vote) phải tới rất nhiều ng
 3. Nhóm cực lớn (guild, tài khoản nhiều follower) là trường hợp riêng, cần đường xử lý riêng. Cùng gốc với [[hot-partition-va-thundering-herd]].
 4. Runtime actor model (Erlang/Elixir) lặp lại ở bài toán này. Xem [[doi-ngon-ngu-va-runtime]].
 5. Giữ thứ tự sự kiện là ràng buộc thật; Discord loại phương án "mỗi publish một process" chính vì lý do này.
-6. **Sinh sẵn hay sinh lúc đọc là đánh đổi giữa chi phí lưu trữ/độ tươi và latency đọc** (Pinterest 2015 → 2018).
+6. **Sinh sẵn hay sinh lúc đọc là đánh đổi giữa chi phí lưu trữ/freshness và latency đọc** (Pinterest 2015 → 2018).
 7. **Tách lớp giữ kết nối khỏi lớp logic:** gateway giữ socket mỏng và ít deploy, logic deploy tự do; không thì mỗi lần deploy là một đợt kết nối lại hàng loạt (Postman 2019). Với broadcast một nguồn, để node lá tự kéo tin thay vì cluster sync trạng thái (Hotstar 2019). [[postman-2020-trieu-ket-noi-dong-thoi]] [[hotstar-2019-pubsub-50m-ket-noi]]
 8. **Luồng thay đổi có con trỏ thay cho hệ thông báo riêng:** khi dữ liệu đã bền trong DB, đọc WAL (replication slot) và long poll theo transaction ID cho phép subscribe sau sự kiện và tự bắt kịp (Trigger.dev 2025). [[triggerdev-2025-realtime-20000-update]]
 

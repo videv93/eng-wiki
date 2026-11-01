@@ -16,14 +16,14 @@ fulltext: true
 
 **[[spotify]] · 2021 · 3. Quy mô lớn · Độ khó: Dễ** — [bài gốc](https://engineering.atspotify.com/2021/03/01/designing-a-better-kubernetes-experience-for-developers/)
 
-> Bài ngắn, nửa giới thiệu plugin mã nguồn mở của Backstage. Không có số liệu quy mô; ý chính là sự tách vai giữa team hạ tầng và người sở hữu service.
+> Bài ngắn, nửa giới thiệu plugin open source của Backstage. Không có số liệu quy mô; ý chính là sự tách vai giữa team hạ tầng và người sở hữu service.
 
 ## Bối cảnh
 - Theo Spotify, lúc đầu người dựng cluster Kubernetes cũng là người sở hữu service chạy trên nó. Khi Kubernetes phổ biến, tổ chức tách ra **team hạ tầng** dựng và giữ cluster (thường nhiều region để giảm latency), còn team tính năng chỉ deploy lên.
 - Hệ quả cho người sở hữu service: muốn biết service của mình có khoẻ không phải đổi nhiều context `kubectl`, nhiều UI, tìm xem nó được deploy ở cluster nào. Công cụ có sẵn hướng về **quản trị cluster**: khó với nhiều cluster, đòi quyền toàn cluster, hiện mọi thứ trên cluster kể cả thứ không phải của mình.
 
 ## Thay đổi chính
-- Viết plugin **Kubernetes cho Backstage** (developer portal nội bộ, nay mã nguồn mở): một góc nhìn **theo service** thay vì theo cluster, gom trạng thái từ mọi cluster/region vào một trang.
+- Viết plugin **Kubernetes cho Backstage** (developer portal nội bộ, nay open source): một góc nhìn **theo service** thay vì theo cluster, gom trạng thái từ mọi cluster/region vào một trang.
 - Hiện lỗi do Kubernetes báo, **mức gần giới hạn autoscaler**, số lần container restart, trạng thái từng pod; không cần ra CLI.
 - Gắn vào **service catalog** của Backstage, nơi đã có API, tài liệu, chủ sở hữu của mỗi service. Plugin gọi thẳng Kubernetes API nên không phụ thuộc cloud (Spotify dùng GKE).
 

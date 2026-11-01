@@ -24,7 +24,7 @@ fulltext: true
 ## Thay đổi chính
 - **MyRocks:** gắn RocksDB làm storage engine của MySQL, vì RocksDB một mình không có replication hay SQL.
 - **Lợi thế của LSM:** không có page cố định nên nén sát kích thước thật; ghi tuần tự thay vì đọc/ghi ngẫu nhiên của B+ tree; bỏ prefix trùng của key và metadata nén được. Thêm replication không cần đọc (read-free) và bulk load ghi thẳng vào tầng dưới cùng, bỏ qua compaction.
-- **Migration không downtime:** dừng một secondary InnoDB, dump logic đổ sang instance MyRocks, rồi chạy cả hai làm secondary vì replication của MySQL là logic. Kiểm liên tục bằng checksum toàn index và shadow query (phát lại SELECT trên cả hai engine, so kết quả) tại cùng vị trí GTID.
+- **Migration không downtime:** dừng một secondary InnoDB, dump logic đổ sang instance MyRocks, rồi chạy cả hai làm secondary vì replication của MySQL là logic. Kiểm liên tục bằng checksum toàn index và shadow query (replay SELECT trên cả hai engine, so kết quả) tại cùng vị trí GTID.
 - **Lên primary khó hơn:** MyRocks không có gap lock, nên phải dùng binlog theo row và sửa các query dựa vào gap lock; InnoDB được thêm tuỳ chọn ghi log hoặc báo lỗi cho các query đó.
 
 ## Vì sao

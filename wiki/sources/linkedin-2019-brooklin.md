@@ -26,7 +26,7 @@ fulltext: true
   - **Streaming bridge:** giữa cloud (Kinesis, Azure), giữa cluster, giữa data center; có thể áp chính sách toàn công ty tại một chỗ (định dạng vào, mã hoá ra).
   - **CDC:** stream thay đổi từ Oracle, Espresso, MySQL để ứng dụng không phải query DB online; có bootstrap snapshot và giữ ranh giới transaction. **Thay Databus** cho Espresso và Oracle.
 - **Thay hoàn toàn KMM:** một cluster Brooklin phục vụ nhiều pipeline (**multitenant**); tạo hoặc sửa pipeline (danh sách topic được mirror) bằng **một HTTP call**, không phải sửa và deploy config tĩnh; pause/resume theo pipeline, topic hoặc partition; endpoint chẩn đoán gom lag và lỗi từng partition cả cluster.
-- **Cô lập lỗi:** phát hiện lỗi ở mức partition và **tự pause** partition đó, tự resume sau một khoảng; partition khác chạy tiếp. Chế độ **flushless produce** checkpoint theo partition thay vì gọi flush.
+- **Fault isolation:** phát hiện lỗi ở mức partition và **tự pause** partition đó, tự resume sau một khoảng; partition khác chạy tiếp. Chế độ **flushless produce** checkpoint theo partition thay vì gọi flush.
 - Kết quả: số cluster mirror **từ hàng trăm xuống khoảng một chục**; hàng nghìn stream, **hơn 2 nghìn tỷ message/ngày**.
 
 ## Vì sao
@@ -34,7 +34,7 @@ fulltext: true
 
 ## Bài học cho SWE
 - Công cụ mỗi cặp nguồn-đích một cluster sẽ nổ số cluster; thiết kế multitenant với cấu hình động từ đầu.
-- Đơn vị cô lập lỗi nên nhỏ nhất có thể (partition), kèm tự phục hồi cho lỗi tạm thời.
+- Đơn vị fault isolation nên nhỏ nhất có thể (partition), kèm tự phục hồi cho lỗi tạm thời.
 
 ## Liên quan
 - [[linkedin-2015-kafka-at-scale]] (mô hình local/aggregate với MirrorMaker) · [[linkedin-2013-the-log]] (Databus) · [[linkedin-2015-espresso]] · [[linkedin-2019-authorization-quy-mo]] (CDC Brooklin xoá cache ACL)

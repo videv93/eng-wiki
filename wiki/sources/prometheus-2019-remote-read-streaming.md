@@ -16,7 +16,7 @@ fulltext: true
 
 **[[prometheus]] · 2019 · 3. Quy mô lớn · Độ khó: Trung bình** — [bài gốc](https://prometheus.io/blog/2019/10/10/remote-read-meets-streaming/)
 
-> Bài của dự án mã nguồn mở (tác giả là maintainer của Prometheus và Thanos), giải thích một thay đổi giao thức trong Prometheus 2.13.0. Benchmark chạy trên laptop với dữ liệu sinh giả.
+> Bài của dự án open source (tác giả là maintainer của Prometheus và Thanos), giải thích một thay đổi giao thức trong Prometheus 2.13.0. Benchmark chạy trên laptop với dữ liệu sinh giả.
 
 ## Bối cảnh
 - Prometheus có **remote API** từ bản 1.x: *write* (Prometheus đẩy sample ra hệ khác, cách phổ biến để lưu dài hạn) và *read* (hệ khác đọc thẳng dữ liệu trong TSDB của Prometheus, không qua PromQL). Remote read có từ 3/2017, dùng để: nâng cấp giữa hai định dạng lưu trữ (Prometheus đọc từ Prometheus), Prometheus đọc từ kho dài hạn, hoặc hệ khác như **Thanos** đọc từ Prometheus.

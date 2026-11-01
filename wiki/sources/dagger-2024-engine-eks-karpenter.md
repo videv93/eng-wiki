@@ -35,7 +35,7 @@ fulltext: true
 - Gom nhiều job vào một engine trên một máy lớn đổi lấy cache dùng chung; co giãn node theo queue bỏ chi phí máy nhàn rỗi ([[chi-phi-ha-tang]]).
 
 ## Bài học cho SWE
-- Cho phép nhiều phiên bản hạ tầng CI cùng chạy và để người dùng chọn, thay vì nâng cấp tại chỗ cho mọi người cùng lúc.
+- Cho phép nhiều phiên bản hạ tầng CI cùng chạy và để người dùng chọn, thay vì in-place upgrade cho mọi người cùng lúc.
 - Đánh đổi cache với chi phí: máy lớn dùng chung cache tốt hơn nhưng chỉ đáng khi tải đủ dày.
 - Đặt request tài nguyên ở runner (thứ developer chọn) chứ không ở engine dùng chung.
 

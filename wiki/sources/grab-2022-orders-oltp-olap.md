@@ -29,7 +29,7 @@ fulltext: true
 - **DynamoDB chi tiết:**
   - Partition key là `order_id`.
   - Truy vấn "đơn đang chạy của khách" dùng **GSI dạng sparse index**: khi đơn hoàn thành thì xoá `pax_id_gsi`, nên GSI chỉ chứa đơn đang chạy.
-  - **Adaptive capacity** xử lý hot key, mỗi key nóng được dùng hết sức của một partition.
+  - **Adaptive capacity** xử lý hot key, mỗi hot key được dùng hết sức của một partition.
   - Bật TTL thẳng trên bảng lớn có thể làm quá tải bộ quét nền và gây incident. Họ chỉ gắn TTL cho item mới, tự xoá item cũ bằng script, rồi mới bật TTL.
 - **MySQL RDS** (không chọn Aurora): RDS đã chín, đủ cho việc ít quan trọng; Aurora tính tiền theo IOPS. Bảng partition theo tháng, drop partition cũ hơn 6 tháng.
 - **Pipeline Kafka nối hai DB:**
@@ -39,7 +39,7 @@ fulltext: true
   - Sai thứ tự: chỉ cập nhật nếu bản mới hơn (version theo micro giây); update tới trước create thì giả lập upsert.
 
 ## Vì sao
-Theo Grab: một DB không tối ưu được cả hai mẫu truy vấn; tách ra thì chọn được DB hợp từng loại và cô lập lỗi. Kết quả nêu trong bài: tiết kiệm đáng kể chi phí cloud, nhưng không có con số.
+Theo Grab: một DB không tối ưu được cả hai mẫu truy vấn; tách ra thì chọn được DB hợp từng loại và có fault isolation. Kết quả nêu trong bài: tiết kiệm đáng kể chi phí cloud, nhưng không có con số.
 
 ## Bài học cho SWE
 - **Bắt đầu từ mẫu truy vấn và traffic**, rồi mới chọn DB.

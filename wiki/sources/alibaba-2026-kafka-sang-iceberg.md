@@ -31,13 +31,13 @@ fulltext: true
 - **File nhỏ xử lý nhiều tầng:** gộp trong bộ đệm, micro-batch 32 MB, file đích 64 MB, cuối cùng compaction nền. Partition theo trường, theo thời gian, bucket, truncate, kết hợp nhiều chiều.
 
 ## Vì sao
-- Theo Alibaba: đường dài thì nhiều ranh giới hệ thống, bề mặt lỗi lớn, đường phục hồi phức tạp; chi phí còn tiến tới "Kafka + object storage" thay vì "Kafka + ETL + object storage". Độ tươi dữ liệu xuống mức phút, có lúc gần mức giây.
+- Theo Alibaba: đường dài thì nhiều ranh giới hệ thống, bề mặt lỗi lớn, đường phục hồi phức tạp; chi phí còn tiến tới "Kafka + object storage" thay vì "Kafka + ETL + object storage". Freshness dữ liệu xuống mức phút, có lúc gần mức giây.
 - Giới hạn tự nêu: tổng hợp theo cửa sổ, join nhiều stream, tra bảng chiều, state lớn thì **vẫn cần Flink/Spark**. Hai bên là phân công, không thay thế.
 
 ## Bài học cho SWE
 - Một job stream chỉ để "chép từ Kafka vào bảng" là ứng viên để thay bằng năng lực có sẵn của nền tảng; job tính toán thật thì giữ ([[pipeline-du-lieu-va-analytics]]).
 - Ghi liên tục vào lake sinh **file nhỏ**: phải kiểm soát từ lúc ghi (gom batch, kích thước đích), không chỉ trông vào compaction sau.
-- Đánh đổi kinh điển giữa tần suất commit (độ tươi) và chi phí metadata (throughput) có thể nới bằng cách làm phần nặng trước, commit phần nhỏ sau.
+- Đánh đổi kinh điển giữa tần suất commit (freshness) và chi phí metadata (throughput) có thể nới bằng cách làm phần nặng trước, commit phần nhỏ sau.
 - Khi lưu trữ bền nằm ở object storage, replica của tầng compute chỉ cần là standby nhẹ, không cần giao thức data replication nặng ([[tach-compute-va-storage]]).
 
 ## Liên quan

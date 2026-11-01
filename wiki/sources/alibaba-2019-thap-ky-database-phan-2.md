@@ -29,8 +29,8 @@ fulltext: true
   Double 11 năm 2018 dùng tách compute/storage trên diện rộng.
 
 ## Bài học cho SWE
-- **Hot key ở cache** không giải được bằng consistent hashing; phải nhân bản hoặc băm riêng key nóng. Cùng nhận định của Pinterest, và cách khác với bounded load của Zalando, cache cục bộ của Airbnb ([[hot-partition-va-thundering-herd]], [[cache-va-invalidation]]).
-- **Cold start trước đỉnh tải biết trước** có thể tránh bằng làm ấm cache, DB và ứng dụng.
+- **Hot key ở cache** không giải được bằng consistent hashing; phải nhân bản hoặc băm riêng hot key. Cùng nhận định của Pinterest, và cách khác với bounded load của Zalando, cache cục bộ của Airbnb ([[hot-partition-va-thundering-herd]], [[cache-va-invalidation]]).
+- **Cold start trước đỉnh tải biết trước** có thể tránh bằng cache warming, DB và ứng dụng.
 - Tách compute khỏi storage là điều kiện để mượn tài nguyên co giãn cho đỉnh tải, đổi lại cần network rất nhanh ([[chon-database-theo-workload]]).
 
 ## Liên quan

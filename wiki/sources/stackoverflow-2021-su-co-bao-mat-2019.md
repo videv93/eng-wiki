@@ -21,7 +21,7 @@ fulltext: true
 - Truy vết được nhờ một **DB ghi lại toàn bộ traffic vào các site công khai**: từ ID tài khoản lần ra IP và dấu vết khác, dựng lại hành trình từ 30/4.
 
 ## Chuỗi tấn công (12 ngày)
-- Dò hạ tầng build, source control, môi trường dev; thử xin mã nguồn qua ticket hỗ trợ giả làm khách Enterprise (bị từ chối); dùng URL repo GitHub Enterprise vô tình lộ trong một repo mã nguồn mở.
+- Dò hạ tầng build, source control, môi trường dev; thử xin mã nguồn qua ticket hỗ trợ giả làm khách Enterprise (bị từ chối); dùng URL repo GitHub Enterprise vô tình lộ trong một repo open source.
 - Vào được **tầng dev** qua một đường đăng nhập thiếu kiểm tra access key. Tầng dev cho phép **giả danh mọi user** để test, nên leo lên quyền Community Manager; dùng một route trên dev hiển thị nội dung email để lấy magic link khôi phục tài khoản developer.
 - Trong **site settings** của dev có credential của một service account TeamCity: chức năng dùng nó đã bỏ từ lâu nhưng credential vẫn còn hiệu lực. TeamCity mở ra Internet, và do một cấu hình nhóm mặc định sai từ nhiều năm, user mới nhận ngay **quyền admin**.
 - Trang chẩn đoán của TeamCity cho duyệt file hệ thống, nơi có **SSH key dạng plaintext** mà build agent dùng để kéo code từ GitHub Enterprise; trong vài phút đã clone nhiều repo chính, kèm script dựng môi trường và wiki vận hành.

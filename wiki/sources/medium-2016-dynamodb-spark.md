@@ -17,14 +17,14 @@ read_via: browser
 
 **[[medium]] · 2016 · 2. Tăng trưởng · Độ khó: Dễ** — [bài gốc](https://medium.engineering/mediums-dynamodb-data-source-for-apache-spark-62c6599a6dfd)
 
-> Bài rất ngắn, công bố một thư viện mã nguồn mở. Đọc qua trình duyệt (Medium chặn crawler); ghi chú bằng lời của wiki.
+> Bài rất ngắn, công bố một thư viện open source. Đọc qua trình duyệt (Medium chặn crawler); ghi chú bằng lời của wiki.
 
 ## Bối cảnh
 - Năm 2016, dữ liệu production của Medium nằm trên **DynamoDB**, còn xử lý dữ liệu phía sau dùng **Spark**. Data warehouse cần một đường đưa dữ liệu từ DynamoDB sang Spark nhanh và tin cậy. Theo tác giả, nhiều công ty có cặp này và đều tự viết công cụ nội bộ tương tự.
 - Một năm trước, Medium từng gặp hot partition trên DynamoDB ([[medium-2015-hotspot-dynamodb]]).
 
 ## Thay đổi chính
-- Mở mã nguồn một **data source của Spark cho DynamoDB**: nạp bảng thành DataFrame hoặc RDD.
+- Open source một **data source của Spark cho DynamoDB**: nạp bảng thành DataFrame hoặc RDD.
 - **Scan song song** theo khuyến nghị của Amazon: driver của Spark tạo các mô tả scan (mỗi cái một phần của bảng, kèm projection/filter) rồi chia cho worker scan song song. Vì bảng DynamoDB đã chia partition, chỉ scan song song mới dùng hết read capacity đã mua. Theo Medium, thời gian scan cải thiện khoảng 75%.
 - **Rate limiting** (rate limit) cho lần scan, để job analytics không ăn hết capacity của bảng đang phục vụ người dùng.
 - Use case chính: **backup bảng DynamoDB ra S3** dạng JSON bằng Spark; các job Spark khác nạp bản backup vào Redshift, Databricks. Medium chọn cách này thay vì AWS Data Pipeline để mọi job ETL và phân tích có cùng một kiểu viết.

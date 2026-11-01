@@ -19,7 +19,7 @@ fulltext: true
 > Bài ngoài sheet. Clear Street là công ty hạ tầng môi giới chứng khoán (thành lập 2018). Bài hứa có phần sau kể các vấn đề gặp phải, nhưng wiki chưa tìm thấy (kiểm 2026-10-19).
 
 ## Bối cảnh
-- Từ khi bắt đầu năm 2018, mỗi microservice có hai API: gRPC cho CRUD, và một **API streaming qua Kafka** phát lại chính các thay đổi đó để service phía sau khỏi phải poll.
+- Từ khi bắt đầu năm 2018, mỗi microservice có hai API: gRPC cho CRUD, và một **API streaming qua Kafka** replay chính các thay đổi đó để service phía sau khỏi phải poll.
 - Bài toán: thao tác CRUD nằm trong một giao dịch PostgreSQL, còn publish lên Kafka là **tác dụng phụ**; làm sao để Kafka không lệch với DB khi có lỗi. Theo Clear Street, 2PC giải được về nguyên tắc nhưng chậm và phức tạp.
 
 ## Thay đổi chính

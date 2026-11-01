@@ -23,7 +23,7 @@ read_via: browser   # blog.twitter.com → blog.x.com chặn crawler; đã đọ
   - "Ném máy vào vấn đề"; code bị hy sinh tính dễ đọc để lấy hiệu năng.
 
 ## Thay đổi chính
-- **Mục tiêu:** giảm latency (cả median lẫn outlier), **giảm 10 lần số máy**, cô lập lỗi; ranh giới logic rõ ràng; team nhỏ ra tính năng độc lập.
+- **Mục tiêu:** giảm latency (cả median lẫn outlier), **giảm 10 lần số máy**, fault isolation; ranh giới logic rõ ràng; team nhỏ ra tính năng độc lập.
 - **Ruby VM → JVM:** Rails chỉ đạt 200–300 request/giây/host (mỗi process xử lý một request, nhân bản process bằng Unicorn). Họ đã có kinh nghiệm JVM (search viết bằng Java; Streaming API và Flock viết bằng Scala). Sau khi viết lại: **10–20K request/giây/host**.
 - **Một mô hình lập trình thống nhất:** khi mỗi team tự làm concurrency/networking theo cách riêng, họ gặp *thundering herd* do client retry dồn dập vào service chậm và không có back-pressure nhất quán. Họ xây **Futures + Finagle** (thư viện client/server chung có pool kết nối, failover, load balancing).
 - **Tách service theo "danh từ lõi":** Tweet, timeline, user.

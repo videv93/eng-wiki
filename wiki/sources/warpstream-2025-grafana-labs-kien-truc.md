@@ -19,8 +19,8 @@ fulltext: true
 > Bài do Grafana Labs viết (giọng "chúng tôi" là Grafana), đăng lại trên blog WarpStream. Kiến trúc mới đang được rollout lúc viết, chưa có kết quả vận hành; mọi nhận định ghi "theo Grafana Labs".
 
 ## Bối cảnh
-- **Grafana Mimir** (2025): TSDB mã nguồn mở, scale ngang, multi-tenant, tương thích Prometheus; đã chạy tới 1 tỷ active series. Là nền của Grafana Cloud Metrics.
-- Kiến trúc cũ: node **ingester** có trạng thái, giữ TSDB trong bộ nhớ cộng **WAL cục bộ** trên persistent volume; mỗi điểm dữ liệu replicate ra 3 volume, crash thì nạp snapshot rồi replay WAL.
+- **Grafana Mimir** (2025): TSDB open source, scale ngang, multi-tenant, tương thích Prometheus; đã chạy tới 1 tỷ active series. Là nền của Grafana Cloud Metrics.
+- Kiến trúc cũ: node **ingester** stateful, giữ TSDB trong bộ nhớ cộng **WAL cục bộ** trên persistent volume; mỗi điểm dữ liệu replicate ra 3 volume, crash thì nạp snapshot rồi replay WAL.
 - Hai đánh đổi của thiết kế đó:
   1. Ingester tham gia cả write path lẫn read path, nên **query nặng làm nhiễu ghi**.
   2. Ingester rất stateful (volume WAL cục bộ), vận hành phải cẩn thận.
@@ -33,10 +33,10 @@ fulltext: true
 - Rollout dần cho Grafana Cloud Metrics; khi đủ tin cậy mới đưa lên bản ổn định của Mimir OSS.
 
 ## Vì sao
-- Theo Grafana Labs: hệ mới chịu spike query và spike ingest tốt hơn nhiều, vì write path chỉ cần ghi vào log bền, không phải phục vụ query.
+- Theo Grafana Labs: hệ mới chịu spike query và spike ingest tốt hơn nhiều, vì write path chỉ cần ghi vào durable log, không phải phục vụ query.
 
 ## Bài học cho SWE
-- Khi một thành phần vừa nhận ghi vừa phục vụ đọc, query nặng sẽ làm hỏng ghi. Đặt một log bền (Kafka) ở giữa để hai đường scale và hỏng độc lập ([[tach-compute-va-storage]]).
+- Khi một thành phần vừa nhận ghi vừa phục vụ đọc, query nặng sẽ làm hỏng ghi. Đặt một durable log (Kafka) ở giữa để hai đường scale và hỏng độc lập ([[tach-compute-va-storage]]).
 - WAL cục bộ trên volume làm node thành "thú cưng"; chuyển độ bền ra ngoài (log, object storage) thì node đơn giản lại.
 - Multi-AZ không chỉ là câu hỏi kỹ thuật mà là câu hỏi **chi phí network**: replicate giữa AZ có thể đắt tới mức không làm diện rộng được ([[chi-phi-ha-tang]], [[do-tin-cay-va-multi-region]]).
 - Hạ tầng observability ở quy mô lớn gặp đúng các bài toán của hệ dữ liệu sản phẩm ([[observability-va-monitoring]]).

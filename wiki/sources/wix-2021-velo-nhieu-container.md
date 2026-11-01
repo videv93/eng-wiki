@@ -22,7 +22,7 @@ fulltext: true
 
 ## Thay đổi chính
 - **Hai cách ngây thơ không dùng được** vì Wix có ràng buộc thời gian phản hồi chặt: tạo pod khi có request thì request đầu chậm (cold start); giữ một pod cho mỗi site thì lãng phí vì phân bố long tail (ít site nhiều traffic, rất nhiều site ít traffic).
-- **Pool pod ấm:** pod ở trạng thái "pooled" đã sẵn mọi thứ để phục vụ nhưng chưa gắn với site nào. Request tới: Dispatcher hỏi Scheduler theo `site_id`; chưa có pod thì Scheduler chọn ngẫu nhiên một pod pooled, khoá nó cho site, ghi vào **Pod Cache**; pod cài code của người dùng rồi phục vụ. Pod chỉ phục vụ site đó tới khi bị **thu hồi sau vài phút**; còn traffic thì lấy pod pooled khác.
+- **Pool warm pod:** pod ở trạng thái "pooled" đã sẵn mọi thứ để phục vụ nhưng chưa gắn với site nào. Request tới: Dispatcher hỏi Scheduler theo `site_id`; chưa có pod thì Scheduler chọn ngẫu nhiên một pod pooled, khoá nó cho site, ghi vào **Pod Cache**; pod cài code của người dùng rồi phục vụ. Pod chỉ phục vụ site đó tới khi bị **thu hồi sau vài phút**; còn traffic thì lấy pod pooled khác.
 - **"Scale miễn phí":** nhiều Scheduler không biết nhau; hai request đồng thời cho một site chưa có pod có thể tạo ra hai pod. Wix coi đó là hành vi bình thường: Pod Cache có nhiều pod cho một site thì chọn ngẫu nhiên.
 - **Site nhiều pod:** một service cấu hình số pod tối đa cho mỗi site. Việc thêm pod chạy **bất đồng bộ** ngoài đường tìm dịch vụ chính: so số pod đang chạy (Pod Cache) với số tối đa; thiếu thì chỉ thêm **đúng một pod** mỗi lần, để tăng dần và tránh nhiều Scheduler cùng cấp thừa. Chấp nhận thừa vài pod vì lợi cho ổn định.
 

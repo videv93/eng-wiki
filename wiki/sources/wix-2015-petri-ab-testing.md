@@ -18,12 +18,12 @@ fulltext: true
 
 ## Bối cảnh
 - Wix làm continuous delivery: code đẩy lên là chạy production. Theo Wix, vì code tồi cũng lên production ngay, một **hệ thống experiment** (A/B test và feature toggle) là điều kiện cần của CD: đánh dấu code là thử nghiệm, bật/tắt cho một nhóm người dùng.
-- Sau hai thế hệ hệ thống experiment, Wix viết thế hệ thứ ba từ đầu: PETRI (Product Experiments and Toggles Report Infrastructure), làm TDD hoàn toàn, định mở mã nguồn từ đầu.
+- Sau hai thế hệ hệ thống experiment, Wix viết thế hệ thứ ba từ đầu: PETRI (Product Experiments and Toggles Report Infrastructure), làm TDD hoàn toàn, định open source từ đầu.
 
 ## Thay đổi chính
-- **Một khái niệm cho cả hai:** mọi A/B test (có trạng thái, ghi nhận ai đã tham gia) và feature toggle (không trạng thái) đều là một `Experiment` với danh sách *eligibility filter* (ngôn ngữ, địa lý, user id, ngày đăng ký). Đủ điều kiện thì nhận A hoặc B theo tỉ lệ; không đủ thì nhận giá trị dự phòng (thường là A).
+- **Một khái niệm cho cả hai:** mọi A/B test (stateful, ghi nhận ai đã tham gia) và feature toggle (stateless) đều là một `Experiment` với danh sách *eligibility filter* (ngôn ngữ, địa lý, user id, ngày đăng ký). Đủ điều kiện thì nhận A hoặc B theo tỉ lệ; không đủ thì nhận giá trị dự phòng (thường là A).
 - **Server quản lý, client tự quyết:** PETRI server lưu experiment; thư viện Laboratory nhúng trong mỗi ứng dụng lấy danh sách experiment đang chạy và tự chạy thuật toán tung đồng xu và lọc theo ngữ cảnh request (ví dụ đọc header `Accept-Language`).
-- **Mở mã nguồn:** tách module lõi (dùng chung giữa repo công khai và nội bộ) khỏi module tích hợp với hệ thống riêng của Wix (vòng đời request, RPC); bản công khai có module cho servlet-api. Test hợp đồng chạy cùng bộ test trên fake server (RAM) và server thật (H2) nên tách module "gần như không đau".
+- **Open source:** tách module lõi (dùng chung giữa repo công khai và nội bộ) khỏi module tích hợp với hệ thống riêng của Wix (vòng đời request, RPC); bản công khai có module cho servlet-api. Test hợp đồng chạy cùng bộ test trên fake server (RAM) và server thật (H2) nên tách module "gần như không đau".
 - **Incident forward compatibility:** experiment được serialize gửi xuống client, và client bỏ qua *trường* lạ, nhưng không tính tới *loại filter* mới. Khi server tạo experiment đầu tiên có loại filter mới, mọi service chưa deploy bản mới đều lỗi deserialize và **kẹt ở danh sách experiment cuối cùng đọc được**, không nhận cập nhật nào nữa. Giảm nhẹ: dừng experiment đó (server chỉ gửi experiment đang chạy). Sửa hẳn: loại filter lạ được deserialize thành `UnrecognizedFilter`; experiment chứa nó bị coi là không hợp lệ (không ai đủ điều kiện), khi bị gọi thì báo lỗi cho chủ service và trả giá trị dự phòng.
 
 ## Vì sao

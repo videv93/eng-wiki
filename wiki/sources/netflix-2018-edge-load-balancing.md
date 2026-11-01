@@ -2,7 +2,7 @@
 type: "source"
 company: "Netflix"
 year: 2018
-year_note: "Năm theo sheet (2018); bản Wayback 2026 không có metadata ngày. Bài nhắc Zuul 2 vừa mã nguồn mở (2018). Ngoài Roadmap đọc (sheet 'Tất cả bài')."
+year_note: "Năm theo sheet (2018); bản Wayback 2026 không có metadata ngày. Bài nhắc Zuul 2 vừa open source (2018). Ngoài Roadmap đọc (sheet 'Tất cả bài')."
 stage: "3. Quy mô lớn"
 difficulty: "Nâng cao"
 assessed_by: wiki
@@ -30,7 +30,7 @@ fulltext: true
 - Load test tổng hợp (Zuul 200 node → origin 20 instance + nhóm 20 instance chậm): giảm load-shedding và lỗi kết nối nhiều bậc độ lớn so với round-robin, latency trung bình và đuôi giảm khoảng 3 lần; riêng utilization do server báo đóng góp một bậc giảm lỗi và phần lớn giảm latency. Nhóm chậm chỉ nhận khoảng 15% traffic thay vì 50%.
 
 ## Vì sao
-- Ở quy mô hơn một triệu request/giây, tỉ lệ lỗi thấp vẫn ảnh hưởng nhiều hội viên; định tuyến quanh server suy giảm tự động đỡ phải đánh thức người trực.
+- Ở quy mô hơn một triệu request/giây, tỉ lệ lỗi thấp vẫn ảnh hưởng nhiều hội viên; định tuyến quanh server suy giảm tự động đỡ phải đánh thức on-call engineer.
 
 ## Bài học cho SWE
 - Tác động vận hành: phân phối request không còn đều nên canary phải so RPS kèm CPU; nhóm deploy mới có regression nhận dưới 50% traffic; phát hiện server lạc loài khó hơn vì chúng nhận ít traffic.

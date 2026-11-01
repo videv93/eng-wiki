@@ -16,7 +16,7 @@ fulltext: true
 
 **[[clickhouse]] · 2026 · 4. Điều chỉnh · Độ khó: Trung bình** — [bài gốc](https://clickhouse.com/blog/walrus-postgres-backups-in-rust)
 
-> Bài của nhà cung cấp (Managed Postgres trong ClickHouse Cloud), giới thiệu công cụ mã nguồn mở của họ; số liệu benchmark do chính họ đo. Mọi nhận định dưới đây là theo ClickHouse.
+> Bài của nhà cung cấp (Managed Postgres trong ClickHouse Cloud), giới thiệu công cụ open source của họ; số liệu benchmark do chính họ đo. Mọi nhận định dưới đây là theo ClickHouse.
 
 ## Bối cảnh
 - Với Postgres managed, **lưu trữ WAL liên tục** (WAL archival) là thứ bảo đảm độ bền và khả năng khôi phục. Họ dùng **WAL-G** (viết bằng Go), công cụ trưởng thành và ổn định.

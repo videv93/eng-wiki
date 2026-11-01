@@ -35,7 +35,7 @@ fulltext: true
 - **Mnesia không dùng transaction:** băm record về một partition → một fragment → một worker, nên mọi truy cập một record đi qua một process; mỗi fragment chỉ được ghi trên một node nên replication một chiều. Patch OTP cho nhiều transaction manager `async_dirty`, cho thư mục Mnesia trải nhiều ổ đĩa; thu "đảo" Mnesia về 2 node để thao tác schema chạy được khi có tải. Network partition: báo động nhanh, chạy tiếp, rồi gộp lại bằng tay.
 
 ## Tối ưu và patch
-- Kho offline từng nghẽn khi tải tăng đột ngột. Khoảng 50% tin được đọc trong 60 giây, nên họ thêm **write-back cache**: giao tin trước khi ghi xuống file system, tỉ lệ hit 98%; khi I/O nghẽn, cache làm bộ đệm.
+- Kho offline từng nghẽn khi tải tăng đột ngột. Khoảng 50% tin được đọc trong 60 giây, nên họ thêm **write-back cache**: giao tin trước khi ghi xuống file system, hit rate 98%; khi I/O nghẽn, cache làm bộ đệm.
 - Mailbox quá lớn (user ở rất nhiều group, hàng nghìn tin/giờ) bị **đẩy khỏi cache** vì làm bẩn cache.
 - Bảng account 512 fragment: tăng gấp đôi số host lại làm throughput giảm, vì cách băm tạo chuỗi băm dài hơn 2K (mục tiêu 7). Sửa hai dòng, nhanh gấp 4.
 - Patch BEAM: nhiều timer wheel thay cho một (hàng trăm nghìn lần đặt/xoá timer mỗi giây); round-robin file I/O bất đồng bộ qua các luồng; seed hash ETS; Mnesia nạp từ node gần thay vì bên kia lục địa; không xếp hàng dump khi đang dump.

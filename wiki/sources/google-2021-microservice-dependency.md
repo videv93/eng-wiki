@@ -28,9 +28,9 @@ year_note: "Bài InfoQ ngày 2021-08-31 (bản Wayback sớm nhất cùng ngày)
 - Ở Furland, **tải DB tăng 60% mà không có thêm khách nào**: khách Furland vốn thích mèo, giờ dùng nhiều hơn hẳn. DB lên 80%, lỗi 500, phải rollback; thêm CPU cho DB không xong trong ngày.
 - Bài học: **tăng số khách khác với tăng mức tương tác**; hành vi khác nhau theo vùng. Thử nghiệm ở mọi vùng, và cho backend đủ thời gian cấp tài nguyên (mua máy, lắp đặt).
 
-**2. Cô lập lỗi**
+**2. Fault isolation**
 - DB toàn cục là shared point of failure: thay đổi ở vùng này làm hỏng vùng kia.
-- **Cache cục bộ có giới hạn** ở từng vùng: giảm latency và tải DB, kích thước theo traffic vùng, và **trả dữ liệu cũ khi backend hỏng** (xuống cấp nhẹ nhàng). Đổi lại: độ tươi, nhất quán giữa các cache; service không được phụ thuộc vào cache mới phục vụ được.
+- **Cache cục bộ có giới hạn** ở từng vùng: giảm latency và tải DB, kích thước theo traffic vùng, và **trả dữ liệu cũ khi backend hỏng** (xuống cấp nhẹ nhàng). Đổi lại: freshness, nhất quán giữa các cache; service không được phụ thuộc vào cache mới phục vụ được.
 - Thành phần Control (kiểm duyệt ảnh bằng ML) giới hạn 500/1.000 thread cho việc kiểm duyệt, nhưng một khách tải ảnh hàng loạt làm 500 thread đó **ăn hết CPU và RAM**, cả hai vùng chậm. Cách sửa: mỗi vùng một instance Control riêng.
 - Theo tác giả: **chạy trên cloud nhiều vùng không tự động là cô lập**; một service nhiều vùng vẫn có thể hành xử như service toàn cục. Service stateless dễ cô lập; DB khó hơn, có thể đọc cục bộ qua cache và chấp nhận nhất quán chậm giữa vùng.
 
@@ -41,7 +41,7 @@ year_note: "Bài InfoQ ngày 2021-08-31 (bản Wayback sớm nhất cùng ngày)
 
 ## Bài học cho SWE
 - Đặt các thành phần của một stack **cùng chỗ và cùng miền lỗi**; phụ thuộc chéo vùng thì cần xuống cấp nhẹ nhàng ([[do-tin-cay-va-multi-region]]).
-- Microservices cho phép cô lập lỗi, nhưng chỉ khi kiến trúc chủ động cắt miền lỗi ([[monolith-va-microservices]]).
+- Microservices cho phép fault isolation, nhưng chỉ khi kiến trúc chủ động cắt miền lỗi ([[monolith-va-microservices]]).
 - Cache cục bộ vừa là công cụ hiệu năng vừa là lớp đệm khi backend hỏng ([[cache-va-invalidation]]).
 
 ## Liên quan

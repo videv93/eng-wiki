@@ -29,7 +29,7 @@ fulltext: true
 Theo Discord: bottleneck nằm ở mô hình bộ nhớ và GC của Go, không phải ở code. Ngay cả bản Rust chỉ tối ưu sơ bộ cũng đã hơn bản Go tinh chỉnh kỹ; sau khi profile, bản Rust tốt hơn ở mọi chỉ số (latency, CPU, bộ nhớ).
 
 ## Bài học cho SWE
-- **Đi tới tận nguyên nhân gốc** (đọc source runtime Go) trước khi quyết định viết lại.
+- **Đi tới tận root cause** (đọc source runtime Go) trước khi quyết định viết lại.
 - Viết lại **đúng một** service nhỏ, có số liệu trước/sau và load test. Chính Discord ghi chú: không nên viết lại mọi thứ bằng Rust "chỉ vì thích".
 - Bỏ được ràng buộc runtime thì thiết kế cũng thay đổi theo (cache lớn hơn hẳn).
 - Bối cảnh tổ chức (theo Discord): 250+ triệu user với dưới 50 kỹ sư, và văn hoá chịu dùng công nghệ mới (Elixir, React Native, Scylla).

@@ -30,7 +30,7 @@ read_via: browser
 - **API nhiều phiên bản điểm:** query chỉ định phiên bản, nên điều phối shopper dùng điểm real-time, còn giỏ hàng dùng điểm dự đoán cho thời điểm giao.
 
 ## Vì sao
-- Độ tươi chỉ đáng tiền ở phần nhỏ item thay đổi nhiều; chấm đều mọi thứ với cùng tần suất là lãng phí.
+- Freshness chỉ đáng tiền ở phần nhỏ item thay đổi nhiều; chấm đều mọi thứ với cùng tần suất là lãng phí.
 
 ## Bài học cho SWE
 - **Tần suất tính lại theo mức thay đổi**, không đồng loạt: phần nóng tính thường xuyên, phần đuôi tính thưa ([[pipeline-du-lieu-va-analytics]] · [[chi-phi-ha-tang]]).

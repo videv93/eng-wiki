@@ -8,7 +8,7 @@ difficulty: "Trung bình"
 assessed_by: wiki   # sheet "Roadmap đọc" không có stage/difficulty
 roadmap: "3. Vận hành & độ tin cậy"
 url: "https://www.coinbase.com/blog/a-postmortem-of-our-july-14-2026-incident"
-tags: "Postmortem, Kubernetes, Istio, Config change, Phụ thuộc vòng, Break-glass"
+tags: "Postmortem, Kubernetes, Istio, Config change, Circular dependency, Break-glass"
 concepts: ["su-co-va-postmortem", "deploy-va-release-an-toan"]
 fulltext: false
 read_via: browser   # crawler bị chặn; đọc qua trình duyệt ngày 2026-10-17
@@ -31,7 +31,7 @@ read_via: browser   # crawler bị chặn; đọc qua trình duyệt ngày 2026-
 
 ## Vì sao khôi phục chậm hơn cần thiết
 Cách sửa đơn giản: deploy lại gateway bản ổn định gần nhất. Hai thứ làm nó khó:
-1. **Phụ thuộc vòng:** truy cập network của kỹ sư tới công cụ deploy lại đi qua chính ingress gateway vừa hỏng, nên không rollback được theo quy trình thường.
+1. **Circular dependency:** truy cập network của kỹ sư tới công cụ deploy lại đi qua chính ingress gateway vừa hỏng, nên không rollback được theo quy trình thường.
 2. **Đường break-glass có ma sát có chủ đích:** kỹ sư phải gọi tay workflow rollback trong cloud provider bằng quyền đặc quyền cấp tạm (just-in-time). Đường này chạy được, nhưng các bước kiểm tra quyền và thủ tục làm tốn thêm thời gian.
 
 ## Khắc phục

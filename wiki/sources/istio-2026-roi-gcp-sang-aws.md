@@ -16,7 +16,7 @@ fulltext: true
 
 **[[istio]] · 2026 · 4. Điều chỉnh · Độ khó: Cơ bản** — [bài gốc](https://istio.io/latest/blog/2026/retirement-of-gcp/)
 
-> Thông báo ngắn của dự án mã nguồn mở gửi người dùng; giá trị nằm ở cách họ tắt đường cũ (scream test với thời lượng tăng dần), không có chi tiết hạ tầng bên trong.
+> Thông báo ngắn của dự án open source gửi người dùng; giá trị nằm ở cách họ tắt đường cũ (scream test với thời lượng tăng dần), không có chi tiết hạ tầng bên trong.
 
 ## Bối cảnh
 - Năm 2026, do mô hình tài trợ thay đổi, Istio dời toàn bộ hạ tầng từ GCP sang AWS. Người dùng khắp nơi đang kéo image, Helm chart và artifact phát hành (RPM, DEB, mã nguồn, SPDX, `istioctl`) từ các địa chỉ do GCP host: `gcr.io/istio-release`, `registry.istio.io`, `istio-release.storage.googleapis.com`.

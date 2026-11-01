@@ -23,7 +23,7 @@ fulltext: true
 - OCaml 4.11 (2020) thêm hỗ trợ **profile bộ nhớ thống kê** trong runtime (Jacques-Henri Jourdan ở CNRS và Stephen Dolan của Jane Street): callback trên sự kiện GC cho một *mẫu* các lần cấp phát.
 
 ## Thay đổi chính
-- Thư viện **Memtrace** ghi sự kiện cấp phát/thu hồi của mẫu đó vào định dạng nhị phân gọn; **Memtrace viewer** phân tích và hiển thị. Cả hai mở mã nguồn.
+- Thư viện **Memtrace** ghi sự kiện cấp phát/thu hồi của mẫu đó vào định dạng nhị phân gọn; **Memtrace viewer** phân tích và hiển thị. Cả hai open source.
 - Bật bằng biến môi trường `MEMTRACE` sau một dòng `Memtrace.trace_if_requested ()`; dùng compiler thường, mọi nền tảng, overhead đủ thấp để **chạy trong production**.
 - Viewer: icicle graph theo nơi cấp phát (chia ngược về caller), đồ thị heap theo thời gian, lọc theo "còn sống trong khoảng t1–t2" và "cấp phát trong khoảng t3–t4" để tách object sống lâu hợp lệ khỏi leak.
 - Thư viện cho phép viết phân tích riêng, ví dụ phân bố tuổi thọ object tạo trong một hàm queue để thấy producer nhanh hơn consumer mà không có backpressure.
@@ -37,5 +37,5 @@ fulltext: true
 - Leak và queue dồn trông giống nhau trên đồ thị heap; phải xem tuổi thọ object chứ không chỉ tổng.
 
 ## Liên quan
-- [[janestreet-2022-magic-trace]] (cùng hướng: công cụ quan sát nội bộ rồi mở mã nguồn) · [[janestreet-2020-memory-allocator-showdown]] · [[janestreet-2015-lower-latency-gc]]
+- [[janestreet-2022-magic-trace]] (cùng hướng: công cụ quan sát nội bộ rồi open source) · [[janestreet-2020-memory-allocator-showdown]] · [[janestreet-2015-lower-latency-gc]]
 - [[observability-va-monitoring]] · [[doi-ngon-ngu-va-runtime]]

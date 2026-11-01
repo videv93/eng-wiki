@@ -24,8 +24,8 @@ fulltext: true
 - Đổi mô hình sang **fan-in on read**: mỗi hành động chỉ là **một lần append vào outbox** của người làm; khi xem stream thì đọc các event mới nhất từ outbox của mọi người mình follow rồi merge. Ghi nhanh, lưu ít, stream luôn phản ánh graph hiện tại.
 - Cái khó dồn sang đọc: follow hàng nghìn người là hàng nghìn lần đọc song song, sắp xếp, merge, cắt trong deadline của một request. Theo SoundCloud, họ không biết ai ở quy mô tương tự dựng timeline bằng fan-in on read.
 - Dữ liệu toàn bộ chỉ dự kiến **cỡ trăm GB**, nên đặt **hết trong bộ nhớ** trên máy thường.
-- Dùng **CRDT** (thao tác kết hợp, giao hoán, idempotent) để có eventual consistency khi lỗi mà không phải tự lo điều phối phức tạp: một kiểu set gần **LWW-element-set** có dọn rác nội tuyến, lưu trạng thái trong **Redis ZSET**, tầng vận hành không trạng thái phía trên tự sửa khi đọc và ghi.
-- **Roshi**: khoảng 5.000 dòng Go (2.300 dòng test), khoảng 6 tháng-người, mã nguồn mở; lúc viết bài đang rollout.
+- Dùng **CRDT** (thao tác kết hợp, giao hoán, idempotent) để có eventual consistency khi lỗi mà không phải tự lo điều phối phức tạp: một kiểu set gần **LWW-element-set** có dọn rác nội tuyến, lưu trạng thái trong **Redis ZSET**, tầng vận hành stateless phía trên tự sửa khi đọc và ghi.
+- **Roshi**: khoảng 5.000 dòng Go (2.300 dòng test), khoảng 6 tháng-người, đã open source; lúc viết bài đang rollout.
 
 ## Vì sao (theo SoundCloud)
 Câu hỏi hiển nhiên là "sao không dùng Cassandra hay hệ có sẵn?". Theo SoundCloud, cái giá của hệ tổng quát hay bị đánh giá thấp: dịch bài toán sang ngôn ngữ chung của hệ, học chi tiết cài đặt, vận hành ở quy mô lớn, gặp bug do use case lạ. Với bài toán xác định rõ, lời giải chuyên biệt có thể rẻ hơn. Đây là quan điểm riêng của SoundCloud.

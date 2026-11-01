@@ -25,7 +25,7 @@ read_via: browser
 
 ## Thay đổi chính
 - **Giao thức:** so Socket.io, NATS, MQTT bằng prototype và benchmark, chọn **MQTT**. Bỏ gRPC streaming vì server push của HTTP/2 vốn để đẩy tài nguyên trước, và ELB của AWS (lúc đó) không hỗ trợ backend HTTP/2.
-- **Broker mã nguồn mở** (để tự tối ưu): VerneMQ và EMQX. Tiêu chí test fan-out: 1 publisher, tin 1 KB mỗi giây, N subscriber; số kết nối và subscription đủ, latency pub→sub trung bình khoảng 500 ms (dưới 1 giây) và không tăng dần, tin nhận = tin gửi × N.
+- **Broker open source** (để tự tối ưu): VerneMQ và EMQX. Tiêu chí test fan-out: 1 publisher, tin 1 KB mỗi giây, N subscriber; số kết nối và subscription đủ, latency pub→sub trung bình khoảng 500 ms (dưới 1 giây) và không tăng dần, tin nhận = tin gửi × N.
   - VerneMQ ở 50.000 sub: thêm subscription không phải O(1), subscription tới trễ khoảng 20 giây.
   - EMQX một node c5.4xlarge: tới 250.000 sub trong ngưỡng; 500.000 vẫn giao đủ, chỉ chậm hơn. Có bug kẹt routing sau mỗi lần test, họ học Erlang và tự sửa.
 - **Cluster:** latency tăng tuyến tính theo số node (thêm bước nhảy giữa node). **Tách node publish riêng** (chỉ chuyển tiếp tới các node subscribe) thì latency không đổi theo số node: 2 triệu sub. Nhưng chỉ tới khoảng 8 node, do Mnesia (DB phân tán của Erlang) thiết kế cho ít node.
@@ -41,7 +41,7 @@ read_via: browser
 ## Bài học cho SWE
 - Định nghĩa tiêu chí pass/fail của load test trước (số kết nối, latency không tăng dần, tin nhận đủ), rồi tìm giới hạn của một node trước khi lên cluster.
 - Với fan-out một nguồn, đổi push từ trung tâm thành pull từ mỗi node lá biến hệ cứng nhắc thành hệ co giãn được.
-- Load balancer cũng là một tầng có trần với kết nối bền: pre-warm, chia nhiều LB, hoặc cân tải phía client.
+- Load balancer cũng là một tầng có trần với persistent connection: pre-warm, chia nhiều LB, hoặc cân tải phía client.
 
 ## Liên quan
 - [[load-test-va-capacity]]

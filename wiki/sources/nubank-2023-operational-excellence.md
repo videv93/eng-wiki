@@ -23,18 +23,18 @@ fulltext: true
 - Theo tác giả, cái khó là giữa hai cực: quy trình quá nặng hoặc không có quy trình.
 
 ## Thay đổi chính
-- **Mục tiêu gắn metric:** học từ lỗi (metric: số nguyên nhân gốc *tạo mới so với đã giải*), có thêm thời gian cho giá trị kinh doanh (metric: số ticket mức thấp/cao, nhiều ticket thấp thì nên ưu tiên nợ kỹ thuật), trải nghiệm khách (tỉ lệ lỗi, thời gian phản hồi).
+- **Mục tiêu gắn metric:** học từ lỗi (metric: số root cause *tạo mới so với đã giải*), có thêm thời gian cho giá trị kinh doanh (metric: số ticket mức thấp/cao, nhiều ticket thấp thì nên ưu tiên nợ kỹ thuật), trải nghiệm khách (tỉ lệ lỗi, thời gian phản hồi).
 - **Lập kế hoạch:** mỗi tính năng có SLI/SLO từ lúc thiết kế, kèm playbook và dashboard; metric và dashboard mặc định có sẵn nên chi phí thấp.
-- **Vận hành:** trực theo tuần (đổi ca trưa thứ Tư), trong giờ làm việc như thường, ngoài giờ chỉ nhận ticket mức cao đã định nghĩa lúc thiết kế; bàn giao ticket còn dở cho ca sau. **Mọi vi phạm ngưỡng SLO tự mở ticket** có mức độ; support cũng mở ticket; tất cả về một nền tảng theo dõi, báo vào kênh Slack, mức cao thì gọi người trực phải vào trong thời gian cam kết.
-- **Playbook:** gặp lỗi đã biết thì làm theo SOP để giảm nhẹ nhanh; người trực phải viết playbook cho lỗi mới và cập nhật playbook cũ trong ca của mình.
-- **Cải tiến:** họp tổng kết mỗi ca (số ticket, mức độ, tác động, nguyên nhân gốc mới và đã giải), postmortem theo five whys, mỗi cuộc họp ra action item có chủ và hạn (thường là cuộc họp tuần sau).
+- **Vận hành:** trực theo tuần (đổi ca trưa thứ Tư), trong giờ làm việc như thường, ngoài giờ chỉ nhận ticket mức cao đã định nghĩa lúc thiết kế; bàn giao ticket còn dở cho ca sau. **Mọi vi phạm ngưỡng SLO tự mở ticket** có mức độ; support cũng mở ticket; tất cả về một nền tảng theo dõi, báo vào kênh Slack, mức cao thì gọi on-call engineer phải vào trong thời gian cam kết.
+- **Playbook:** gặp lỗi đã biết thì làm theo SOP để giảm nhẹ nhanh; on-call engineer phải viết playbook cho lỗi mới và cập nhật playbook cũ trong ca của mình.
+- **Cải tiến:** họp tổng kết mỗi ca (số ticket, mức độ, tác động, root cause mới và đã giải), postmortem theo five whys, mỗi cuộc họp ra action item có chủ và hạn (thường là cuộc họp tuần sau).
 
 ## Vì sao
 - Theo Nubank: nguồn ticket chung (SLO + support) cho dữ liệu để đo các mục tiêu; "cơ chế" (alarm, guard rail, kiểm tra) đáng tin hơn thiện chí.
 
 ## Bài học cho SWE
 - Đặt SLO lúc thiết kế và để vi phạm SLO tự sinh ticket thì on-call có queue việc đo được, không chỉ alert.
-- Theo dõi tỉ lệ nguyên nhân gốc tạo mới/đã giải để biết team đang trả nợ hay tích nợ.
+- Theo dõi tỉ lệ root cause tạo mới/đã giải để biết team đang trả nợ hay tích nợ.
 - Viết playbook là việc của ca trực, không là dự án riêng.
 
 ## Liên quan

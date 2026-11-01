@@ -22,7 +22,7 @@ fulltext: true
 ## Thay đổi chính
 **Phát hiện**
 - Hệ metric **Vortex** (thiết kế lại 2018): trễ ingest vài giây, lấy mẫu 10 giây; nền tảng RPC Courier sinh sẵn metric, tracing cho mọi ngôn ngữ. **Phụ thuộc giữa alert**: tắt page của mình nếu lỗi nằm ở dependency chung.
-- **Tự động khai báo SEV availability:** trước đây người trực phải tự hỏi "có đủ mức SEV chưa?", tra dashboard, tra bảng; mất vài phút, có lần không ai khai báo nên IMOC/BMOC không vào cuộc. Giờ DropSEV tự phát hiện mức ảnh hưởng và mở quy trình.
+- **Tự động khai báo SEV availability:** trước đây on-call engineer phải tự hỏi "có đủ mức SEV chưa?", tra dashboard, tra bảng; mất vài phút, có lần không ai khai báo nên IMOC/BMOC không vào cuộc. Giờ DropSEV tự phát hiện mức ảnh hưởng và mở quy trình.
 
 **Chẩn đoán**
 - **Kiểm tra cấu hình on-call bắt buộc, không ngoại lệ:** dịch vụ nội bộ đọc API PagerDuty, so cấu hình escalation và kênh thông báo của từng team với chuẩn chung (mức khác nhau theo độ quan trọng).

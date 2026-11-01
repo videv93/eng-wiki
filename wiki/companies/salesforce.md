@@ -21,7 +21,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 | 2026 | 3. Quy mô lớn | Agent Designer (Marketing Cloud): orchestrator + 7 agent dựng và kiểm đội agent; verifier PASS/WARN/FAIL, tự sửa tối đa 2 lần và 3 USD (bài 9/2026). | [[salesforce-2026-multi-agent-build-test]] |
 | 2026 | 3. Quy mô lớn | Cá nhân hoá mobile real-time trên iOS/Android/React Native/Flutter: content zone gắn một lần, cấu hình qua CDN, định danh ở server (bài 9/2026). | [[salesforce-2026-ca-nhan-hoa-mobile-realtime]] |
 | 2026 | 3. Quy mô lớn | Agentforce Health Monitoring: metric khả dụng đầu–cuối cho agent hỏng âm thầm, ghép telemetry từ 5–6 chỗ, alert từ khoảng 20 phút xuống vài phút (bài 9/2026). | [[salesforce-2026-agent-observability]] |
-| 2026 | 3. Quy mô lớn | Assistive Authoring: LLM sinh prompt template trong ranh giới tất định (router + guard, server gắn ID, grounding theo quyền làm allowlist, output chỉ là nháp) (bài 9/2026). | [[salesforce-2026-prompt-template-tat-dinh]] |
+| 2026 | 3. Quy mô lớn | Assistive Authoring: LLM sinh prompt template trong ranh giới deterministic (router + guard, server gắn ID, grounding theo quyền làm allowlist, output chỉ là nháp) (bài 9/2026). | [[salesforce-2026-prompt-template-tat-dinh]] |
 
 ## Concept liên quan
 - [[chi-phi-ha-tang]]

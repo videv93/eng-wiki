@@ -35,7 +35,7 @@ fulltext: true
 ## Bài học cho SWE
 - Viết alert một lần theo template, sinh theo inventory; metadata sở hữu gắn với host/role quyết định ai bị gọi.
 - Sync kiểu "so khác rồi chỉ sửa phần khác" + chạy định kỳ để cấu hình bám hạ tầng đang đổi.
-- Message của alert nên có bước xử lý; đó là thứ người trực đọc đầu tiên.
+- Message của alert nên có bước xử lý; đó là thứ on-call engineer đọc đầu tiên.
 
 ## Liên quan
 - [[airbnb-2026-tu-vendor-den-tu-van-hanh-observability]] · [[airbnb-2026-monitoring-reliably]] · [[loveholidays-2021-alert-routing-theo-team]] (định tuyến alert theo team) · [[airbnb-2022-incident-management-slack]]
