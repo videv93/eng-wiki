@@ -2146,6 +2146,28 @@ for k, add, story in [
  " Đợt 59 (đợt đầu của luồng timeline theo công ty, chỉ bài quyết định kỹ thuật và incident) dựng thêm nền móng. Lưu trữ đi từ Haystack cho ảnh [[meta-2009-haystack-luu-tru-anh]] tới TAO cho đồ thị [[meta-2013-tao]], Wormhole để phát thay đổi và invalidation [[meta-2013-wormhole-pubsub]], Presto cho phân tích [[meta-2013-presto]]. Database chuyển từ InnoDB sang MyRocks [[meta-2017-innodb-sang-myrocks]] [[meta-2018-messenger-storage]], lên MySQL 8 [[meta-2021-mysql-8]] và đổi replication sang Raft [[meta-2023-mysql-raft]]; ở giữa là Delos [[meta-2019-delos]] và ZippyDB [[meta-2021-zippydb]]. Lớp nền tảng gồm Twine [[meta-2019-twine]] và Shard Manager [[meta-2020-shard-manager]]; network có data center fabric [[meta-2014-data-center-fabric]]. Ba incident cho bài học liên quan nhau: config tự sửa gây thundering herd [[meta-2010-outage-config-error]], link nghẽn thành metastable do chính sách connection pool [[meta-2014-link-imbalance-metastable]] và outage backbone cùng DNS [[meta-2021-outage-4-thang-10]]."),
 ]:
     name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
+# Đợt 60 (2026-11-01): luồng timeline theo công ty, Meta đợt 2: 16 bài quyết định kỹ thuật và incident từ engineering.fb.com; không có công ty mới
+for k, add, story in [
+ ("meta", [
+ (2008, "2. Tăng trưởng", "memcached hơn 800 server, 28 TB RAM: buffer chung theo thread, get qua UDP, sửa lock và interrupt trong kernel; từ 50 nghìn lên 200 nghìn request UDP/giây (theo Meta).", "meta-2008-scaling-memcached"),
+ (2009, "2. Tăng trưởng", "Chat cho 175 triệu user: channel server Erlang, presence nén zlib; incident chập chờn vì load balancer chạm trần connection và client reconnect khuếch đại tải.", "meta-2009-chat-stability"),
+ (2011, "3. Quy mô lớn", "Messages back end: cell gồm application server + ZooKeeper + HBase, consistent hash ring trong cell, cache write-through vì một server là chủ duy nhất của mỗi user.", "meta-2011-messages-back-end"),
+ (2011, "3. Quy mô lớn", "Đo lỗi user nhìn thấy ở server và browser (mẫu 1%, Scribe, Hive), pipeline gần realtime và phát hiện bất thường; lỗi user thấy giảm 5 lần (theo Meta).", "meta-2011-reliable-while-moving-fast"),
+ (2013, "3. Quy mô lớn", "RocksDB: embedded key-value store LSM cho flash, fork từ LevelDB, ít lock, compaction đa luồng, các phần cắm thay được.", "meta-2013-rocksdb"),
+ (2014, "3. Quy mô lớn", "Warehouse Hive 300 PB đổi RCFile sang ORCFile tự sửa: dictionary encoding thích ứng, giải nén lười; nén từ 5 lên 8 lần, lấy lại hàng chục PB.", "meta-2014-data-warehouse-300-pb"),
+ (2014, "3. Quy mô lớn", "HydraBase: mỗi region HBase do một quorum Raft phục vụ, witness chỉ giữ WAL, failover theo region qua nhiều data center (đang thử lúc viết).", "meta-2014-hydrabase"),
+ (2014, "3. Quy mô lớn", "mcrouter: proxy protocol memcached cho mọi traffic cache, gần 5 tỉ request/giây; pool replicated, shadow traffic, warm-up, delete stream tin cậy.", "meta-2014-mcrouter"),
+ (2015, "3. Quy mô lớn", "Cold storage cho ảnh cũ: tòa nhà ít điện, mỗi khay một ổ chạy, erasure coding 1,4 lần, quét chống bit rot, rebalancer khi thêm capacity.", "meta-2015-cold-storage"),
+ (2016, "3. Quy mô lớn", "NetNORAD: server ping UDP lẫn nhau đo loss/RTT theo cluster và khoảng cách, alert trong 20–30 giây, bắt gray failure mà SNMP không thấy.", "meta-2016-netnorad"),
+ (2016, "3. Quy mô lớn", "FBLearner Flow: nền tảng ML với workflow Python, DAG dựng bằng futures, UI sinh từ hệ kiểu; hơn một triệu model đã train (theo Meta).", "meta-2016-fblearner-flow"),
+ (2016, "3. Quy mô lớn", "MyRocks: RocksDB làm storage engine của MySQL, UDB dùng ít hơn một nửa dung lượng so với InnoDB nén; chạy song song làm secondary và so kết quả.", "meta-2016-myrocks"),
+ (2017, "3. Quy mô lớn", "LogDevice: store cho log, tách sequencer khỏi nơi lưu bản sao, LSN theo epoch, rebuild nhiều-nhiều, LogsDB trên RocksDB.", "meta-2017-logdevice"),
+ (2018, "3. Quy mô lớn", "Akkio: microshard đặt ở khoảng ba region gần nơi truy cập thay vì nhân bản mọi region; footprint −40%, traffic WAN −50% (theo Meta).", "meta-2018-akkio"),
+ (2019, "3. Quy mô lớn", "F16, HGRID và Minipack: 16 plane 100G thay 4 plane 400G vì điện và optics, gấp 4 capacity, network phẳng hơn, region lên sáu tòa nhà.", "meta-2019-f16-minipack"),
+ (2019, "3. Quy mô lớn", "Scribe chuyển storage từ HDFS sang LogDevice: hơn 2,5 TB/giây vào, nới thứ tự và cho mất ít log để giữ availability, write quota theo category.", "meta-2019-scribe"),],
+ " Đợt 60 lấp các hệ thống nền còn thiếu. Cache đi từ việc sửa memcached và kernel [[meta-2008-scaling-memcached]] tới proxy mcrouter [[meta-2014-mcrouter]]. Storage có RocksDB [[meta-2013-rocksdb]] rồi MyRocks [[meta-2016-myrocks]] (dẫn tới migration UDB 2017), HBase cho Messages theo cell [[meta-2011-messages-back-end]] và HydraBase [[meta-2014-hydrabase]], cold storage cho ảnh cũ [[meta-2015-cold-storage]], warehouse 300 PB [[meta-2014-data-warehouse-300-pb]]. Log và dữ liệu chuyển động có LogDevice [[meta-2017-logdevice]] và Scribe [[meta-2019-scribe]]; đặt dữ liệu theo người dùng có Akkio [[meta-2018-akkio]]. Network có F16 [[meta-2019-f16-minipack]] và NetNORAD [[meta-2016-netnorad]]. Vận hành có Chat 2009 với incident load balancer [[meta-2009-chat-stability]] và chương trình đo lỗi user nhìn thấy [[meta-2011-reliable-while-moving-fast]]; ML có FBLearner Flow [[meta-2016-fblearner-flow]]."),
+]:
+    name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
 for slug, (name, story, rows) in C.items():
     p = W / "companies" / f"{slug}.md"
     srcs = sorted({r[3] for r in rows}); assert all(s in src for s in srcs), slug
