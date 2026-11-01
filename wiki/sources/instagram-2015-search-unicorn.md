@@ -17,11 +17,11 @@ read_via: browser
 
 **[[instagram]] · 2015 · 3. Quy mô lớn · Độ khó: Trung bình** — [bài gốc](https://instagram-engineering.com/search-architecture-eeb34a936d3a)
 
-> Instagram dùng lại Unicorn, search engine của Facebook (xem [[meta-2013-graph-search]]). Site chặn crawler; ghi chú viết từ bản đọc qua trình duyệt.
+> Instagram dùng lại Unicorn, search engine của Meta (xem [[meta-2013-graph-search]]). Site chặn crawler; ghi chú viết từ bản đọc qua trình duyệt.
 
 ## Bối cảnh
-- Đầu 2015, Instagram chuyển **toàn bộ** hạ tầng search từ Elasticsearch sang **Unicorn**, hạ tầng search có nhận biết social graph của Facebook, đã chạy với index hàng nghìn tỉ document. Cùng giai đoạn, traffic search tăng 65% (user tăng, cộng 12% nhiều người dùng search hơn mỗi lần mở app).
-- Theo Instagram, được ở trong một công ty lớn nghĩa là có thể "nhảy cóc" tới thứ Facebook mất mười năm xây.
+- Đầu 2015, Instagram chuyển **toàn bộ** hạ tầng search từ Elasticsearch sang **Unicorn**, hạ tầng search có nhận biết social graph của Meta, đã chạy với index hàng nghìn tỉ document. Cùng giai đoạn, traffic search tăng 65% (user tăng, cộng 12% nhiều người dùng search hơn mỗi lần mở app).
+- Theo Instagram, được ở trong một công ty lớn nghĩa là có thể "nhảy cóc" tới thứ Meta mất mười năm xây.
 
 ## Thay đổi chính
 - **Mô hình:** một kho **denormalize** mọi thực thể (hashtag, địa điểm, user, media) thành document, gom thành tập theo term; query là phép tập (AND, OR, NOT) rồi xếp hạng và cắt.

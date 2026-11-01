@@ -15,12 +15,12 @@ read_via: browser   # Medium chặn crawler; đã đọc toàn văn qua trình d
 **[[instagram]] · 2015 · 3. Quy mô lớn · Độ khó: Nâng cao** — [bài gốc](https://instagram-engineering.com/instagration-pt-2-scaling-our-infrastructure-to-multiple-data-centers-5745cbad7834)
 
 ## Bối cảnh
-- 2013, khoảng một năm sau khi về Facebook: 200 triệu user/tháng, 20 tỷ ảnh. Họ bắt đầu "Instagration", chuyển từ AWS sang hạ tầng Facebook.
+- 2013, khoảng một năm sau khi về Meta: 200 triệu user/tháng, 20 tỷ ảnh. Họ bắt đầu "Instagration", chuyển từ AWS sang hạ tầng Meta.
 - 2015: **400 triệu MAU, 40 tỷ ảnh/video, hơn 1 triệu request/giây**.
 - Động lực:
   - Năm 2012 một cơn bão ở Virginia làm sập gần nửa số instance, đội nhỏ mất 36 giờ dựng lại hạ tầng.
   - Incident cục bộ (mất điện một rack memcache) cũng cần đường lui.
-  - Mở rộng dung lượng linh hoạt hơn ở các data center của Facebook.
+  - Mở rộng dung lượng linh hoạt hơn ở các data center của Meta.
 
 ## Thay đổi chính
 Từ 1 lên 3 data center ở Mỹ. Ý chính: **phân biệt dữ liệu global (phải replicate) và dữ liệu local** (ví dụ job async chỉ dùng trong vùng).
@@ -33,7 +33,7 @@ Từ 1 lên 3 data center ở Mỹ. Ý chính: **phân biệt dữ liệu global
 - **Latency 60ms giữa các vùng** làm read replica mới không bắt kịp primary (đọc log từ storage xa chậm hơn tốc độ sinh log). Sửa: chạy thêm một streamer ghi log ra đĩa local ngay khi bắt đầu copy snapshot. Thời gian dựng replica giảm một nửa.
 
 ## Vì sao
-Theo Instagram: chịu được mất cả một data center, linh hoạt dung lượng. Không lâu sau khi chuyển xong, Facebook chủ động tắt một data center vào giờ cao điểm (diễn tập thảm hoạ) và user không nhận ra.
+Theo Instagram: chịu được mất cả một data center, linh hoạt dung lượng. Không lâu sau khi chuyển xong, Meta chủ động tắt một data center vào giờ cao điểm (diễn tập thảm hoạ) và user không nhận ra.
 
 ## Bài học cho SWE
 - **Multi-region phá vỡ giả định "cache cập nhật trực tiếp".** Phải chuyển sang invalidate theo luồng replication.

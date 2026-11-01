@@ -21,7 +21,7 @@ fulltext: true
 - Còn thiếu: khám phá dữ liệu tương tác, latency thấp, trên toàn bộ dữ liệu ở S3. DW khoảng **10 PB**; user ở nhiều bộ phận truy vấn đủ loại dataset trên khoảng thời gian dài, nên **cache một dataset trong bộ nhớ không hiệu quả** (tỉ lệ trúng rất thấp trừ khi cache to vô lý).
 
 ## Thay đổi chính
-- **Chọn Presto** (Facebook vừa mở mã): kiến trúc DAG dạng streaming hợp với kiểu khám phá rời rạc; connector thân thiện Hadoop nên cắm được file system S3 (một tháng làm cùng Facebook là chạy thử); ANSI SQL; đã chạy production ở Facebook; họ benchmark, stress test và đọc code trước khi quyết.
+- **Chọn Presto** (Meta vừa mở mã): kiến trúc DAG dạng streaming hợp với kiểu khám phá rời rạc; connector thân thiện Hadoop nên cắm được file system S3 (một tháng làm cùng Meta là chạy thử); ANSI SQL; đã chạy production ở Meta; họ benchmark, stress test và đọc code trước khi quyết.
 - **Production (bảy tháng):** khoảng **250 worker m2.4xlarge**, coordinator r3.4xlarge, khoảng **2.500 query mỗi ngày làm việc**. Cluster Presto **cách ly hoàn toàn** khỏi các cluster Hadoop, nhưng cùng đọc DW trên S3. Không dùng đĩa (không HDFS). Hầu hết job nghẽn CPU; bộ nhớ task đặt cao (7 GB, chấp nhận rủi ro nhỏ quá cấp) cho join lớn.
 - **Phân vai:** user vào Presto trước để có câu trả lời nhanh; Presto không làm được (join/aggregation vượt bộ nhớ, UDF thiếu) thì quay về Hive/Pig. Presto **không dùng cho pipeline production quan trọng**; muốn đưa query vào production phải viết lại bằng HiveQL hay Pig.
 - **Benchmark trên dữ liệu và query thật của họ** (không dùng TPC-H/TPC-DS): query một–hai pha MapReduce nhanh hơn **10–100 lần** trên Presto, tỉ lệ thuận với số job MR; query chỉ quét bảng thì phụ thuộc tốc độ đọc của format file.

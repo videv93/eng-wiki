@@ -21,7 +21,7 @@ fulltext: true
 - **2018:** môi trường Conda dùng chung đầu tiên. Hai vấn đề: (1) đặt trên NFS, mà NFS chậm khi đọc hàng chục nghìn file liên tục; khởi động kernel kèm import mất vài phút so với dưới một giây từ đĩa local. (2) Không tái lập được: cách build ghi trên một trang wiki không đầy đủ, người dùng ngại cài thêm gói vì sợ làm hỏng mà không quay lại được. Docker không dùng được vì cần quyền trên host quá lớn.
 
 ## Thay đổi chính
-- **XAR** (định dạng của Facebook, trên squashfs + Zstd): cả hệ file đóng trong một file, mount ra như cây thư mục. Với NFS chỉ là một file nên đọc nhanh. Bỏ Conda (khó build cô lập, khó di chuyển) và tự dựng môi trường kiểu virtualenv trong entrypoint của XAR: định dạng **js-python**.
+- **XAR** (định dạng của Meta, trên squashfs + Zstd): cả hệ file đóng trong một file, mount ra như cây thư mục. Với NFS chỉ là một file nên đọc nhanh. Bỏ Conda (khó build cô lập, khó di chuyển) và tự dựng môi trường kiểu virtualenv trong entrypoint của XAR: định dạng **js-python**.
 - **Liên kết tĩnh:** ban đầu XAR chỉ chứa interpreter và thư viện bên thứ ba; thư viện Python nội bộ và binding OCaml phát hành riêng, như liên kết động. Thay đổi trải ba thành phần khó test, khó rollback, khó tra lịch sử deploy. Họ đưa cả hai vào môi trường, thêm luật build Python vào build system để khai báo phụ thuộc giữa Python và OCaml.
 - **Tag nightly và stable:** nightly deploy liên tục; stable tạo theo lịch và không bao giờ đổi. Cả hai hiện ra như kernel notebook nên người dùng "du hành thời gian" giữa các phiên bản.
 - Một môi trường được mô tả đúng bằng revision code nó được build từ; roll là roll tất cả, rollback cũng vậy.

@@ -25,7 +25,7 @@ fulltext: true
 - **Hai tier:** tier mới "cold", hệ cũ đổi tên "warm"; dữ liệu nguội được chuyển nền, bất đồng bộ. Yêu cầu: không hi sinh độ bền (chịu mất cả một region cộng nhiều rack ở region còn lại), không hi sinh availability đọc, **không cần availability ghi** (ghi của user vào warm, nên có thể dừng ghi vào cold bất cứ lúc nào), chấp nhận thêm ít latency.
 - **Hai thiết kế bị bỏ:**
   - **Một erasure code trải qua mọi region** trong một phần mềm duy nhất: prototype chạy được trên stage, nhưng **một bug phần mềm có thể xoá mọi thứ** vì không còn ranh giới logic giữa các region; độ phức tạp làm chậm các dự án storage khác. **Huỷ sau hơn 9 tháng làm.**
-  - **Kiểu f4 của Facebook** (ghép cặp block ở hai region, XOR lưu ở region thứ ba): phải duy trì một cấu trúc ghép cặp toàn cục, và kiểu xoá khó đoán của Dropbox làm việc thu hồi chỗ phức tạp.
+  - **Kiểu f4 của Meta** (ghép cặp block ở hai region, XOR lưu ở region thứ ba): phải duy trì một cấu trúc ghép cặp toàn cục, và kiểu xoá khó đoán của Dropbox làm việc thu hồi chỗ phức tạp.
 - **Thiết kế chọn:** bỏ giả định "một block phải đọc xong trong một region khi mọi region đều sống". Mỗi block chia thành **fragment**: ví dụ 3 region thì 2 fragment dữ liệu ở region 1, 2 và XOR của chúng ở region 3 (tổng quát hoá bằng Reed-Solomon). Không đổi gì bên trong mỗi region.
   - **Put:** chuyển nền nên nếu một region chết thì dừng migration đến khi cả ba sống lại.
   - **Get:** gửi cả ba region, **lấy 2 phản hồi nhanh nhất**, huỷ cái còn lại.

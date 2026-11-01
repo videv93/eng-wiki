@@ -19,8 +19,8 @@ fulltext: true
 > Bài phỏng vấn hai đồng sáng lập MemSQL (sau này đổi tên thành SingleStore) do Todd Hoff (HighScalability) viết lại, tức là **theo MemSQL qua lời kể của HighScalability**. Lúc đó là bản phát hành đầu: chưa có sharding (dự kiến cuối 9/2012), SQL rất hạn chế. Benchmark của MemSQL bị cộng đồng MySQL phản bác (bài "MySQL is bazillion times faster than MemSQL" của Domas Mituzas).
 
 ## Bối cảnh
-- Hai nhà sáng lập từng ở Facebook (nền tảng, hạ tầng; một người từng làm lõi SQL Server). Theo họ, Facebook scale được nhờ hai thứ: **Memcached** (KV trong RAM) và **sinh code** (HipHop dịch PHP sang C++). Ghép hai ý vào database: DB trong RAM nhưng giao diện là SQL thay vì KV.
-- Đối tác của Facebook đụng scale rất nhanh (game thêm 2–3 triệu user trong vài tuần). Theo họ, đọc nhanh từ RAM đã được Memcached giải; **ghi nhanh** thì chưa.
+- Hai nhà sáng lập từng ở Meta (nền tảng, hạ tầng; một người từng làm lõi SQL Server). Theo họ, Meta scale được nhờ hai thứ: **Memcached** (KV trong RAM) và **sinh code** (HipHop dịch PHP sang C++). Ghép hai ý vào database: DB trong RAM nhưng giao diện là SQL thay vì KV.
+- Đối tác của Meta đụng scale rất nhanh (game thêm 2–3 triệu user trong vài tuần). Theo họ, đọc nhanh từ RAM đã được Memcached giải; **ghi nhanh** thì chưa.
 - Số liệu họ công bố (2012): 200K TPS trên một EC2 lớn, 1,2 triệu TPS trên máy 64 core; cluster lớn nhất 500 node; 20 tỉ bản ghi một bảng trên một máy.
 
 ## Thiết kế

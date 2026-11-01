@@ -14,7 +14,7 @@ fulltext: true
 **[[slack]] · 2016 · 2. Tăng trưởng · Độ khó: Dễ** — [bài gốc](https://slack.engineering/taking-php-seriously/)
 
 ## Bối cảnh
-- Slack viết phần lớn logic server bằng PHP. Đây là lựa chọn lạ vào năm 2016, dù Facebook, Wikipedia, WordPress, Etsy… đều thành công với nó.
+- Slack viết phần lớn logic server bằng PHP. Đây là lựa chọn lạ vào năm 2016, dù Meta, Wikipedia, WordPress, Etsy… đều thành công với nó.
 - Đây là bài bình luận/lập luận, không phải postmortem; gần như không có số liệu của chính Slack.
 
 ## Thay đổi chính
@@ -24,7 +24,7 @@ fulltext: true
   3. **Workflow:** "nghĩ, sửa, tải lại trang", không phải khởi động lại server. Năng suất cộng dồn qua vòng đời dự án.
 - **Thừa nhận các lỗi của ngôn ngữ:** ép kiểu bất ngờ (`123 == "123foo"` là true), ngữ nghĩa tham chiếu/giá trị lẫn lộn, triết lý "cố chạy tiếp bằng mọi giá" (chia cho 0 trả về false), thư viện chuẩn không nhất quán.
 - **Đường nâng cấp:**
-  - **HHVM** (JIT): Facebook báo hiệu quả CPU tăng 11,6 lần, Wikipedia 6 lần. Slack đã chuyển môi trường web sang HHVM và thấy latency giảm rõ ở mọi endpoint, nhưng chưa có số đo CPU so sánh tương đương.
+  - **HHVM** (JIT): Meta báo hiệu quả CPU tăng 11,6 lần, Wikipedia 6 lần. Slack đã chuyển môi trường web sang HHVM và thấy latency giảm rõ ở mọi endpoint, nhưng chưa có số đo CPU so sánh tương đương.
   - **Hack:** kiểu tĩnh *dần dần* (gradual typing), áp cho từng phần codebase; type checker chạy nền nên vẫn giữ workflow "tải lại trang". Lúc viết bài Slack mới bắt đầu chuyển sang Hack.
 
 ## Vì sao

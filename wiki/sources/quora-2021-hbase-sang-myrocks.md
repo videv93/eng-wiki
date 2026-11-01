@@ -20,7 +20,7 @@ read_via: browser   # Quora chặn crawler; đã đọc toàn văn qua trình du
 ## Bối cảnh
 - Quora có hai kho dữ liệu chính, **MySQL** (đã tự shard dọc và ngang) và **HBase** (key-value, 3 cluster để cô lập). Hai hệ rất phức tạp và **không chia sẻ được kiến thức hay công cụ** với nhau.
 - HBase được truy cập từ Python và C++ (qua Thrift) với p99 rất "giật".
-- **Lý do chuyển sang MyRocks (MySQL + RocksDB):** ngắn hạn là p99 đọc tốt hơn, ít timeout hơn; dài hạn là **gom về một họ công nghệ** để dùng chung kiến thức và công cụ với MySQL. Đây cũng là lý do chọn MyRocks thay vì một hệ RocksDB khác (Rocksandra, Rocksplicator). Họ được truyền cảm hứng từ việc Facebook cũng chuyển HBase sang MyRocks.
+- **Lý do chuyển sang MyRocks (MySQL + RocksDB):** ngắn hạn là p99 đọc tốt hơn, ít timeout hơn; dài hạn là **gom về một họ công nghệ** để dùng chung kiến thức và công cụ với MySQL. Đây cũng là lý do chọn MyRocks thay vì một hệ RocksDB khác (Rocksandra, Rocksplicator). Họ được truyền cảm hứng từ việc Meta cũng chuyển HBase sang MyRocks.
 
 ## Thay đổi chính
 - **Schema:** khoá chính `(rowkey, column family, column, timestamp)`, tương ứng mô hình của HBase. Đơn giản và linh hoạt; đã cân nhắc rồi loại các phương án gộp cột vào JSON (khó versioning) hay mỗi column family một bảng. **64 shard cố định, shard theo hash của rowkey** để cân tải.

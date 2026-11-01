@@ -41,7 +41,7 @@ fulltext: true
 - Patch BEAM: nhiều timer wheel thay cho một (hàng trăm nghìn lần đặt/xoá timer mỗi giây); round-robin file I/O bất đồng bộ qua các luồng; seed hash ETS; Mnesia nạp từ node gần thay vì bên kia lục địa; không xếp hàng dump khi đang dump.
 
 ## Incident 22/2/2014
-- 210 phút downtime ngay sau thương vụ Facebook, không do tải: một router backend bỏ một VLAN, cả cluster mất kết nối rồi nối lại hàng loạt, rơi vào trạng thái chưa từng gặp.
+- 210 phút downtime ngay sau thương vụ Meta mua WhatsApp, không do tải: một router backend bỏ một VLAN, cả cluster mất kết nối rồi nối lại hàng loạt, rơi vào trạng thái chưa từng gặp.
 - Phải dừng toàn bộ rồi khởi động lại, việc nhiều năm không làm. Phát hiện `pg2` khi mất/nối kết nối có thể nhắn tin theo bậc n³: queue tăng từ 0 lên 4 triệu trong vài giây.
 
 ## Phát hành

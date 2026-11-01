@@ -16,7 +16,7 @@ fulltext: true
 
 **[[linkedin]] · 2014 · 3. Quy mô lớn · Độ khó: Khó** — [bài gốc](https://engineering.linkedin.com/search/did-you-mean-galene)
 
-> Đồng tác giả Sriram Sankar cũng là đồng tác giả bài Unicorn của Facebook năm 2013 ([[meta-2013-graph-search]]); hai thiết kế giống nhau ở nhiều chỗ (static rank, index dựng offline + live update).
+> Đồng tác giả Sriram Sankar cũng là đồng tác giả bài Unicorn của Meta năm 2013 ([[meta-2013-graph-search]]); hai thiết kế giống nhau ở nhiều chỗ (static rank, index dựng offline + live update).
 
 ## Bối cảnh
 - Search của LinkedIn (hơn 300 triệu member, 2014) dựng trên **Lucene**, rồi **đắp thêm từng lớp** mỗi khi gặp giới hạn: **Sensei** (sharding, quản lý cluster), **Search Content Store** (giữ mọi term của entity, vì Lucene cập nhật bằng xoá rồi thêm cả entity), **Zoie** (bản trong bộ nhớ cho phần chưa commit), cùng Bobo, Cleo, Krati, Norbert, đều mở mã nguồn.
