@@ -73,7 +73,7 @@ python3 tools/check_sync.py --fix-mapping   # đồng bộ source↔concept, raw
 
 - **Deep-dive trả phí** (từ 2026-10-28, mỗi thứ Tư): nằm ở `wiki/deep-dives/<slug>.md`, frontmatter `type: deep-dive`, `is_premium: true`, `written`, `concepts`, `sources`; là tổng hợp riêng của wiki (bài học xuyên sự cố, concept, lộ trình đọc), không dịch hay tóm một bài; mọi chi tiết dẫn `[[source]]`, cuối trang có bảng ghi công kèm link bài gốc. `difficulty` chỉ một giá trị hợp lệ (xem CLAUDE.md); `build_index.py` liệt kê chúng ở mục Deep-dives, **chỉ tiêu đề + "(trả phí)"**, không mô tả hay kết luận (index nằm phía miễn phí); thêm ít nhất một link vào từ overview hoặc concept để không mồ côi. Đã có: `tai-do-chinh-he-thong-tao-ra`.
 
-- **Giọng văn kỹ sư** (Vị duyệt 2026-11-02): source page và deep-dive từ đợt 63 theo 14 quy tắc ở CLAUDE.md ("Giọng văn kỹ sư"), chi tiết ở `docs/style/engineer-writing.md`; không viết lại trang cũ.
+- **Giọng văn kỹ sư** (Vị duyệt 2026-11-02): source page và deep-dive từ đợt 63 theo khối bắt buộc ở CLAUDE.md ("Giọng văn kỹ sư": chỉ viết điều bài gốc nói + 5 quy tắc), R1–R14 đầy đủ, ví dụ và checklist review ở `docs/style/engineer-writing.md`; không viết lại trang cũ. Thêm `docs/style/engineer-writing.md` vào `check_terms.py --files` khi sửa file này.
 
 ## 4. Việc tiếp theo (ưu tiên giảm dần)
 
