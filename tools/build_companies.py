@@ -18,7 +18,7 @@ for p in (W / "sources").glob("*.md"):
 
 # (năm hiển thị, giai đoạn, thay đổi, nguồn). Năm = năm sự kiện theo bài, có thể sớm hơn năm đăng.
 C = {
-"discord": ("Discord", """Hiếm có công ty nào kể **cùng một bài toán qua 6 năm** như Discord. Năm 2015 họ cố ý dùng một replica set MongoDB để ra sản phẩm trong 2 tháng, kèm đường thoát. Họ phân tích workload rồi chuyển sang Cassandra 12 node với partition key `(channel, bucket)` [[discord-2017-billions-messages]]. Đến 2022 cluster đó lên 177 node và nhiều toil (hot partition, compaction, GC của JVM). Họ thêm data service Rust gộp request, rồi migrate sang ScyllaDB 72 node trong 9 ngày [[discord-2023-trillions-messages]].
+"discord": ("Discord", """Hiếm có công ty nào kể **cùng một bài toán qua 6 năm** như Discord. Năm 2015 họ cố ý dùng một replica set MongoDB để ra sản phẩm trong 2 tháng, kèm đường thoát. Họ phân tích workload rồi chuyển sang Cassandra 12 node với partition key `(channel, bucket)` [[discord-2017-billions-messages]]. Đến 2022 cluster đó lên 177 node và nhiều toil (hot partition, compaction, GC của JVM). Họ thêm data service Rust làm request coalescing, rồi migrate sang ScyllaDB 72 node trong 9 ngày [[discord-2023-trillions-messages]].
 
 Song song là mạch về runtime. Elixir/BEAM được giữ và tối ưu bằng thư viện riêng cho fan-out và các hot path [[discord-2017-elixir-5m-users]]. Rust vào từ một service duy nhất (Read States) vì GC của Go [[discord-2020-go-sang-rust]] và đến 2022 thành ngôn ngữ của tầng data service. Theo Discord, họ đạt 250+ triệu user với dưới 50 kỹ sư (2020).""", [
  (2015, "1. Khởi đầu", "Bản đầu viết trong <2 tháng; mọi dữ liệu trên một replica set MongoDB (cố ý). 11/2015: 100 triệu tin, dữ liệu + index không còn vừa RAM.", "discord-2017-billions-messages"),
@@ -246,7 +246,7 @@ C.update({
 "eleme": ("Ele.me", """Nền tảng giao đồ ăn (sau thuộc Alibaba). Năm 2012 mọi module lõi nằm trong một ứng dụng Python tên Zeus. Năm 2015 team đơn hàng 4 người tách Zeus thành các service qua sáu bước, từ module trong repo chung tới deploy vật lý riêng (3/2016), không gây incident nào [[eleme-2020-tien-hoa-he-thong-giao-dich]].""", [
  (2012, "1. Khởi đầu", "Zeus: một ứng dụng Python gom đơn hàng, user, nhà hàng; commit đầu của module đơn hàng 9/2012.", "eleme-2020-tien-hoa-he-thong-giao-dich"),
  (2015, "2. Tăng trưởng", "Tách Zeus: module → proxy + registry chuyển traffic → tách repo → tách config → deploy riêng (3/2016).", "eleme-2020-tien-hoa-he-thong-giao-dich")]),
-"canva": ("Canva", """Báo cáo incident công khai đầu tiên của Canva (2024): một deploy editor thường lệ, network CDN bị packet loss và cơ chế gộp request của Cloudflare dồn 270.000 request rồi thả cùng lúc, cộng một bug lock trong telemetry, làm API Gateway sập toàn bộ khoảng 50 phút [[canva-2024-su-co-api-gateway]].""", [
+"canva": ("Canva", """Báo cáo incident công khai đầu tiên của Canva (2024): một deploy editor thường lệ, network CDN bị packet loss và cơ chế request coalescing của Cloudflare dồn 270.000 request rồi thả cùng lúc, cộng một bug lock trong telemetry, làm API Gateway sập toàn bộ khoảng 50 phút [[canva-2024-su-co-api-gateway]].""", [
  (2024, "3. Quy mô lớn", "Incident API Gateway: thundering herd 1,5 triệu req/s, OOM toàn bộ task; chặn ở CDN rồi mở dần.", "canva-2024-su-co-api-gateway")]),
 "coinbase": ("Coinbase", """Năm 2026, mất một AZ của AWS us-east-1 (hỏng hệ làm lạnh) biến thành khoảng 8 giờ gián đoạn: matching engine Raft dồn trong một placement group mất quorum mà không có failover tự động, còn Kafka managed (MSK) không bầu lại leader được [[coinbase-2026-postmortem-thang-5]].""", [
  (2026, "3. Quy mô lớn", "Mất AZ use1-az4: matching engine mất quorum, MSK kẹt; khoảng 8 giờ gián đoạn, 12 giờ để hồi phục hết.", "coinbase-2026-postmortem-thang-5")]),
@@ -277,7 +277,7 @@ C.update({
  (2016, "2. Tăng trưởng", "Feed Redis → Cassandra (2 DC × 3 node, khoảng 60 triệu key); dual write; EBS là bottleneck.", "zomato-2016-feed-redis-sang-cassandra")]),
 })
 for k, add, story in [
- ("airbnb", [(2026, "4. Điều chỉnh", "Mussel (KV store): rate limit theo request unit, load shedding theo mức quan trọng, phát hiện hot key + cache 3 giây + gộp request.", "airbnb-2026-adaptive-traffic-kv-store")],
+ ("airbnb", [(2026, "4. Điều chỉnh", "Mussel (KV store): rate limit theo request unit, load shedding theo mức quan trọng, phát hiện hot key + cache 3 giây + request coalescing.", "airbnb-2026-adaptive-traffic-kv-store")],
   " Ở data layer, kho key-value Mussel đi từ quota QPS tĩnh sang quản lý traffic thích ứng: tính phí theo chi phí thật, cắt tải theo mức quan trọng, chặn hot key [[airbnb-2026-adaptive-traffic-kv-store]]."),
  ("gocardless", [(2020, "3. Quy mô lớn", "Sập 22 phút: chứng chỉ TLS của Vault đã gia hạn nhưng chưa được nạp; envconsul kéo chết app khi gia hạn lease thất bại.", "gocardless-2020-su-co-vault-tls")],
   " Năm 2020, một chứng chỉ TLS của Vault (phụ thuộc của gần mọi service) không được nạp lại sau khi gia hạn, kéo sập toàn bộ dịch vụ 22 phút [[gocardless-2020-su-co-vault-tls]]."),
