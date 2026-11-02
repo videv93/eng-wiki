@@ -127,7 +127,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - [[memgraph]]: Memgraph (2026–2026, 3 nguồn)
 - [[memsql]]: MemSQL (SingleStore) (2012–2012, 1 nguồn)
 - [[mercari]]: Mercari (2019–2026, 25 nguồn)
-- [[meta]]: Meta (2008–2026, 61 nguồn)
+- [[meta]]: Meta (2008–2026, 77 nguồn)
 - [[microsoft]]: Microsoft (2021–2021, 1 nguồn)
 - [[miro]]: Miro (2020–2023, 4 nguồn)
 - [[monzo]]: Monzo (2019–2024, 9 nguồn)
@@ -204,22 +204,35 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2006 · [[google-2006-chubby]]: The Chubby lock service for loosely-coupled distributed systems
 - 2007 · [[plentyoffish-2007-highscalability-kien-truc]]: PlentyOfFish Architecture
 - 2007 · [[youtube-2007-highscalability-kien-truc]]: YouTube Architecture
+- 2008 · [[meta-2008-cassandra]]: Cassandra – A structured storage system on a P2P Network (2008)
 - 2008 · [[meta-2008-scaling-memcached]]: Scaling memcached at Facebook (2008)
+- 2008 · [[meta-2008-scaling-out-virginia]]: Scaling Out (2008)
 - 2009 · [[linkedin-2009-voldemort-phan-1]]: Project Voldemort: Scaling Simple Storage at LinkedIn
 - 2009 · [[meta-2009-chat-stability]]: Chat Stability and Scalability (2009)
 - 2009 · [[meta-2009-haystack-luu-tru-anh]]: Needle in a haystack: efficient storage of billions of photos (2009)
+- 2009 · [[meta-2009-hive]]: Hive – A Petabyte Scale Data Warehouse using Hadoop (2009)
 - 2009 · [[stackoverflow-2009-architecture]]: Stack Overflow Architecture (2009)
+- 2010 · [[meta-2010-bigpipe]]: BigPipe: Pipelining web pages for high performance (2010)
 - 2010 · [[meta-2010-outage-config-error]]: More Details on Today's Outage (2010)
+- 2010 · [[meta-2010-typeahead]]: The Life of a Typeahead Query (2010)
 - 2010 · [[twitter-2010-snowflake]]: Announcing Snowflake
 - 2011 · [[airbnb-2011-aws-outage]]: When The Cloud Gets Dark — How Amazon's Outage Affected Airbnb
 - 2011 · [[instagram-2011-sharding-ids]]: Sharding & IDs at Instagram
 - 2011 · [[instagram-2011-what-powers-instagram]]: What Powers Instagram: Hundreds of Instances, Dozens of Technologies
 - 2011 · [[lmax-2011-lmax-architecture]]: The LMAX Architecture
+- 2011 · [[meta-2011-data-center-prineville]]: Designing a Very Efficient Data Center (2011)
+- 2011 · [[meta-2011-fbar-tu-sua-loi]]: Making Facebook Self-Healing (2011)
+- 2011 · [[meta-2011-live-commenting]]: Live Commenting: Behind the Scenes (2011)
+- 2011 · [[meta-2011-messages-application-server]]: Inside Facebook Messages' Application Server (2011)
 - 2011 · [[meta-2011-messages-back-end]]: Scaling the Messages Application Back End (2011)
+- 2011 · [[meta-2011-migrate-hadoop-30-pb]]: Moving an Elephant: Large Scale Hadoop Data Migration at Facebook (2011)
+- 2011 · [[meta-2011-mysql-backup-xtrabackup]]: Hybrid Incremental MySQL Backups (2011)
+- 2011 · [[meta-2011-project-triforce]]: How Project Triforce Prepared our Software Stack for Prineville (2011)
 - 2011 · [[meta-2011-reliable-while-moving-fast]]: Keeping the Site Reliable While Moving Fast (2011)
 - 2011 · [[netflix-2011-bai-hoc-aws-outage]]: Lessons Netflix Learned from the AWS Outage
 - 2011 · [[twilio-2011-ha-cloud]]: Scaling High-Availability Infrastructure in the Cloud
 - 2012 · [[memsql-2012-kien-truc]]: MemSQL Architecture - The Fast (MVCC, InMem, LockFree, CodeGen) And Familiar (SQL)
+- 2012 · [[meta-2012-timeline]]: Building Timeline: Scaling up to hold your life story (2012)
 - 2012 · [[netflix-2012-su-co-dem-giang-sinh]]: A Closer Look at the Christmas Eve Outage
 - 2012 · [[whatsapp-2012-2-trieu-ket-noi]]: 1 million is so 2011
 - 2012 · [[zillow-2012-paparazzi-charts]]: Paparazzi Charts
@@ -960,6 +973,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2025 · [[mercari-2025-readability-modular-monolith]]: モジュラモノリスの品質を支えるリーダビリティチーム ― AI時代のスケーラブルなコード管理 (Readability team for a modular monolith in the AI era)
 - 2025 · [[mercari-2025-search-backend-global-app]]: グローバルなメルカリの検索バックエンド設計と検索基盤拡充 (Search backend for the Global App and extending the search platform)
 - 2025 · [[mercari-2025-tich-hop-san-pham-b2c]]: From Local to Global: Building Seamless B2C Product Integration at Mercari
+- 2025 · [[meta-2025-do-tin-cay-phan-cung-ai]]: How Meta keeps its AI hardware reliable (2025)
 - 2025 · [[meta-2025-drp-root-cause]]: DrP: Meta's Root Cause Analysis Platform at Scale
 - 2025 · [[meta-2025-tien-hoa-ha-tang]]: Meta's Infrastructure Evolution and the Advent of AI
 - 2025 · [[neon-2025-aws-cni-outage]]: AWS CNI lessons from a Production Outage
@@ -1086,9 +1100,11 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2026 · [[mercari-2026-cache-ci-image-runner-tam]]: A Kubernetes Resource That Doesn't Exist: Caching CI Images on Ephemeral Runners
 - 2026 · [[mercari-2026-turborepo-remote-cache]]: Turborepo Remote Cache: Accelerating CI to Move Fast
 - 2026 · [[meta-2026-agent-capacity-efficiency]]: Capacity Efficiency at Meta: How Unified AI Agents Optimize Performance at Hyperscale
+- 2026 · [[meta-2026-instant-power-loss-storm]]: Lights Out, Systems On: Validating Instant Power Loss Readiness (2026)
 - 2026 · [[meta-2026-kernelevolve]]: KernelEvolve: How Meta's Ranking Engineer Agent Optimizes AI Infrastructure
 - 2026 · [[meta-2026-migrate-data-ingestion]]: Migrating Data Ingestion Systems at Meta Scale
 - 2026 · [[meta-2026-world-cup-ky-luc-traffic]]: 2026 World Cup: record traffic, reliability at scale
+- 2026 · [[meta-2026-zgateway]]: ZGateway: Learnings from Putting a Proxy in Front of ZippyDB (2026)
 - 2026 · [[neon-2026-cai-thien-do-tin-cay]]: How we systematically improved our reliability
 - 2026 · [[neon-2026-restore-theo-branch]]: Inside branch-based restores in Lakebase Postgres
 - 2026 · [[notion-2026-dlq-explorer]]: Building observability into Notion's dead-letter queue
