@@ -126,7 +126,7 @@ Each rule has a Vietnamese before/after. Every "after" was checked against the r
 
 **R14. Cut filler and newsletter voice. Never end on a teaser.**
 - Trước (typical): "Đây là một hệ thống khá là phức tạp, giúp cải thiện đáng kể độ tin cậy một cách hiệu quả. Mời bạn đọc bài gốc để biết thêm."
-- Sau: "Service vào FBAR tin cậy hơn hẳn (theo Facebook, 2011; bài không nêu số)."
+- Sau: "Service vào FBAR tin cậy hơn hẳn (theo Facebook, 2011)."
 
 **Budget rule (applies to all of the above):** pages near the cap (FBAR started at 0.294) have no room to grow. Engineer style there means **swapping** words for structure: cut repetition, adjectives and history, and spend the words on steps, numbers and the "Bài không nêu" line. Don't lengthen the page. Các ví dụ "Sau" ở trên minh hoạ cấu trúc, không phải độ dài; khi áp dụng, cắt phần khác để giữ ≤0,30.
 
