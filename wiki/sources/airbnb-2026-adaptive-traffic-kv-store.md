@@ -34,7 +34,7 @@ Mục tiêu đổi từ "không sập" sang **tối đa goodput**: làm được
 - **Phát hiện hot key và chống DDoS:**
   - mỗi dispatcher đếm top-k key bằng thuật toán **Space-Saving**, chỉ tốn vài MB;
   - hot key thì phục vụ từ **LRU cache cục bộ, TTL khoảng 3 giây**;
-  - **gộp request trùng (coalescing):** request đến sau bám vào future của request đang bay, nên mỗi pod chỉ gửi khoảng một request cho mỗi hot key xuống storage.
+  - **request coalescing:** request đến sau bám vào future của request đang bay, nên mỗi pod chỉ gửi khoảng một request cho mỗi hot key xuống storage.
 
   Trong một buổi diễn tập DDoS cỡ khoảng một triệu QPS nhắm vào vài key, backend gần như không nhận thấy.
 
@@ -46,7 +46,7 @@ Mục tiêu đổi từ "không sập" sang **tối đa goodput**: làm được
 
 ## Bài học cho SWE
 - **Đếm request không đủ:** quota phải phản ánh chi phí thật (dòng, byte, latency), giống capacity unit của DynamoDB.
-- Isolation theo caller không giải được hot key; cần lớp phát hiện theo **key** cộng cache ngắn hạn và gộp request. Cùng họ với memcache lease của Instagram và bounded load của Zalando ([[cache-va-invalidation]]).
+- Isolation theo caller không giải được hot key; cần lớp phát hiện theo **key** cộng cache ngắn hạn và request coalescing. Cùng họ với memcache lease của Instagram và bounded load của Zalando ([[cache-va-invalidation]]).
 - Load shedding cần biết **mức quan trọng** của traffic, giống Monzo xếp chính sách cắt tải theo mức ảnh hưởng ([[monzo-2023-giam-tai-khi-spike]]).
 
 ## Liên quan

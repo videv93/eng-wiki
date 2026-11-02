@@ -67,6 +67,15 @@ class FalsePositives(unittest.TestCase):
             self.assertEqual([], hits(f"Dùng {s} này."), s)
         self.assertTrue(hits("Dùng bộ nhớ này.", review=True))
 
+    def test_request_coalescing_is_review_only(self):
+        # "gộp request" có thể là coalescing hoặc batching: chỉ báo cho người xem (review), không phải vi phạm, --fix không sửa.
+        for s in ["Cloudflare gộp request trùng cho một asset.", "data service gộp request", "gộp các yêu cầu lại"]:
+            self.assertEqual([], hits(s), s)
+            self.assertEqual(s, fixed(s), s)
+        rv = hits("data service gộp request đang bay", review=True)
+        self.assertEqual([("gộp request đang bay", "request coalescing")], [(h[0], h[1]) for h in rv])
+        self.assertEqual([], hits("dùng request coalescing ở CDN", review=True))
+
     def test_not_inside_other_words(self):
         self.assertEqual([], hits("Công ty Hàng đợi Xanh?"[:0] + "cache trung gian giữa hai tầng"))  # không dấu ≠ 'cache trúng'
         self.assertEqual([], hits("Lãnh đạo ký sau cuộc họp."))

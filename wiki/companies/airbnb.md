@@ -27,7 +27,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 | 2021 | 3. Quy mô lớn | Experiment Guardrails (từ 2019): Impact, Power, Stat Sig Negative; escalation khoảng 25 thí nghiệm/tháng, 20% bị dừng. | [[airbnb-2021-experimentation-guardrails]] |
 | 2022 | 3. Quy mô lớn | Bot Slack incident management cho hơn 1.000 microservice: ticket, kênh, page qua PagerDuty, timeline; Log4j page hơn 300 team. | [[airbnb-2022-incident-management-slack]] |
 | 2025 | 4. Điều chỉnh | Summer Release (Homes + Experiences + Services); nguyên tắc mô hình dữ liệu "tách hay gộp, cấm lai". | [[airbnb-2025-du-lieu-da-san-pham]] |
-| 2026 | 4. Điều chỉnh | Mussel (KV store): rate limit theo request unit, load shedding theo mức quan trọng, phát hiện hot key + cache 3 giây + gộp request. | [[airbnb-2026-adaptive-traffic-kv-store]] |
+| 2026 | 4. Điều chỉnh | Mussel (KV store): rate limit theo request unit, load shedding theo mức quan trọng, phát hiện hot key + cache 3 giây + request coalescing. | [[airbnb-2026-adaptive-traffic-kv-store]] |
 | 2026 | 3. Quy mô lớn | Gỡ circular dependency của metrics platform: cluster riêng, ingress Envoy ngoài service mesh, meta-monitoring, dead man's switch. | [[airbnb-2026-monitoring-reliably]] |
 | 2026 | 4. Điều chỉnh | Rời nhà cung cấp observability sang Prometheus tự vận hành: 1.000 service, 300 triệu timeseries, hơn 300.000 alert; dịch ý định query, thay khung alert. | [[airbnb-2026-tu-vendor-den-tu-van-hanh-observability]] |
 | 2026 | 3. Quy mô lớn | Capture ở ProxySQL và replay traffic DB thật cho load test và nâng MySQL 5.7 → 8.0 (replay-and-compare hai đích). | [[airbnb-2026-replay-database-workload]] |

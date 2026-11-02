@@ -72,7 +72,7 @@ Bài học rút ra cho runbook (tổng hợp của wiki): thứ tự là **chặ
 
 Phần đáng đọc nhất của nhóm nguồn này là các trường hợp **một cơ chế tốt trở thành bộ khuếch đại**:
 
-- **Gộp request (coalescing)** vốn chống thundering herd ở cache. Ở Canva 2024, chính nó giữ hơn 270.000 request chờ một luồng tải bị kẹt rồi thả tất cả cùng lúc, tạo khoảng 1,5 triệu req/s, gấp 3 đỉnh thường ([[canva-2024-su-co-api-gateway]]).
+- **Request coalescing** vốn chống thundering herd ở cache. Ở Canva 2024, chính nó giữ hơn 270.000 request chờ một luồng tải bị kẹt rồi thả tất cả cùng lúc, tạo khoảng 1,5 triệu req/s, gấp 3 đỉnh thường ([[canva-2024-su-co-api-gateway]]).
 - **Control plane cache tốt hơn**: theo Slack, Mcrib góp phần vào incident không phải vì sai mà vì thay node chết nhanh hơn, làm cache churn nhiều hơn ([[slack-2022-su-co-2-22-22]]).
 - **Bỏ việc vô ích**: Medium 2020 bỏ event no-op để tiết kiệm, nhưng chính các no-op từng làm phẳng tải cho service gợi ý phía sau; bỏ chúng thì request tới đó thành cluster đỉnh mỗi 10 phút ([[medium-2020-email-digest]]).
 - **Retry budget**: LinkedIn 2018 giới hạn tổng lần thử 2 và 3 ở khoảng 2,5% traffic, nhưng vì giới hạn là toàn cục nên vẫn đủ để dội gấp đôi tải vào đúng nhóm máy đang yếu ([[linkedin-2018-feed-chiu-tai-dinh]]).

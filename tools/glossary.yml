@@ -539,6 +539,10 @@
 - term: "cache stampede"
   status: keep_english
   bad_vi: ["đổ dồn cache -> cache stampede", "đổ xô vào cache -> cache stampede"]
+- term: "request coalescing"
+  status: review
+  bad_vi: ["gộp request trùng", "gộp request đang bay", "gộp các request", "gộp request", "gộp yêu cầu", "gộp các yêu cầu"]
+  note: "Gộp các request giống nhau đang chờ thành một lần gọi (single-flight) thì viết request coalescing / coalesce request; nếu là gom nhiều request khác nhau thành một lô thì là batching, giữ nguyên. Không tự sửa (Vị chốt 2/11)"
 - term: "thundering herd"
   status: keep_english
   bad_vi: ["bầy đàn sấm sét -> thundering herd", "đàn sấm sét -> thundering herd", "hiệu ứng bầy đàn -> thundering herd"]
