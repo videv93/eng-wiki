@@ -111,6 +111,31 @@ read_via: browser           # (tuỳ chọn) site chặn crawler: đã đọc to
 ```
 Các mục: Bối cảnh · Thay đổi chính · Vì sao · Bài học cho SWE · Liên quan.
 
+#### Giọng văn kỹ sư (từ đợt 63)
+Áp dụng cho source page của các đợt ingest và deep-dive **từ đợt 63 trở đi**; trang đã có **không viết lại** (chỉ sửa khi tình cờ phải đụng vì lý do khác). Bản đầy đủ (lý do, ví dụ trước/sau cho từng quy tắc, điều không học theo): `docs/style/engineer-writing.md`. Mọi quy tắc cũ vẫn giữ: tỉ lệ từ ≤0,30 so với bài gốc, không dịch sát, thuật ngữ kỹ thuật giữ tiếng Anh, tên công ty theo thời điểm bài (Facebook trước 28/10/2021, Meta từ đó). Văn phong kỹ sư **không làm trang dài hơn**: đổi tính từ, câu lặp, chuyện lịch sử lấy bước, số và dòng "Bài không nêu…" trong cùng ngân sách từ.
+
+1. **Bối cảnh = constraint + số + năm:** nói cái gì giới hạn hệ thống cũ, không chỉ "không đủ".
+2. **Cách hiển nhiên vì sao không đủ:** một câu, đặt trước thiết kế mới.
+3. **Chuỗi bước là list đánh số, mỗi bước mở đầu bằng component hành động** (request path, alert path, failover, migration); không nhồi vào một bullet nối bằng dấu chấm phẩy.
+4. **Chữ in đậm nêu quyết định, không chỉ tên component:** đọc lướt phần in đậm là thấy thiết kế.
+5. **Câu nào cũng có chủ ngữ và động từ:** không viết cụt để tiết kiệm từ.
+6. **Động từ cụ thể:** "an toàn / hiệu quả / cải thiện / tối ưu / đáng kể / một cách" chỉ dùng khi có ngay *bằng cách nào*.
+7. **Số nào cũng có đơn vị, mốc so sánh, năm, ai đo và đo thế nào** (percentile, số lần đo, cold/warm cache); số tự báo ghi "theo <công ty>".
+8. **"Vì sao" nêu nguyên nhân (cơ chế → hệ quả) trước, kết quả sau;** chỉ có kết quả thì chuyển sang Thay đổi chính.
+9. **Nêu cái giá hoặc trade-off;** bài không nêu thì viết một dòng "Bài không nêu …".
+10. **Nêu failure mode và cách thiết kế khoanh vùng nó.**
+11. **"Bài học cho SWE" là quy tắc có điều kiện:** "Khi X thì làm Y (vì Z)", không phải khẩu hiệu.
+12. **Kịch bản cụ thể chỉ khi bài gốc có;** kịch bản tự dựng chỉ ở concept/deep-dive, ghi nhãn "Minh hoạ của wiki".
+13. **Nói rõ ai sở hữu gì:** component nào quyết định, component nào thực thi, team nào viết phần nào.
+14. **Bỏ từ đệm và giọng newsletter** ("khá là", "Như các bạn đã biết", "Nghe có vẻ đơn giản nhưng"); không kết bằng lời mời đọc bài gốc.
+
+Ví dụ ngắn (trước → sau):
+- R3: "**Luồng:** monitoring phát alert; vòng Alert Fetch lấy alert, đưa vào job queue; Job Engine chạy plugin…" → "1. Alert Fetch Loop lấy alert từ monitoring, đẩy job vào job queue. 2. Job Engine chạy plugin theo thứ tự ưu tiên. 3. …"
+- R9: (không có gì) → "Bài không nêu MTTR hay rate limit của FBAR."
+- R11: "Tự động hoá việc lặp lại trước." → "Chọn việc để tự động hoá theo tần suất, không theo độ khó."
+
+Editor kiểm năm điểm khi review: chuỗi bước có đánh số? "Vì sao" có nguyên nhân? số có ngữ cảnh? có dòng cái giá hoặc "Bài không nêu"? bài học có điều kiện?
+
 ### companies/<co>.md
 Frontmatter `type: company`. Mục: Mạch tiến hoá (đoạn văn) · Timeline (bảng năm/giai đoạn/thay đổi/nguồn) · Concept liên quan.
 
