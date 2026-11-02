@@ -4455,6 +4455,77 @@
    "do-tin-cay-va-multi-region",
    "migration-khong-downtime",
    "hot-partition-va-thundering-herd"
+  ],
+  "meta-2008-cassandra": [
+   "chon-database-theo-workload",
+   "sharding-va-tach-database"
+  ],
+  "meta-2011-migrate-hadoop-30-pb": [
+   "migration-khong-downtime",
+   "pipeline-du-lieu-va-analytics",
+   "failover-va-replica"
+  ],
+  "meta-2011-mysql-backup-xtrabackup": [
+   "failover-va-replica",
+   "chi-phi-ha-tang"
+  ],
+  "meta-2026-zgateway": [
+   "batching-va-round-trip",
+   "load-shedding-va-backpressure",
+   "multi-tenancy-va-co-lap-tenant",
+   "hot-partition-va-thundering-herd"
+  ],
+  "meta-2011-messages-application-server": [
+   "chon-database-theo-workload",
+   "migration-khong-downtime",
+   "cache-va-invalidation"
+  ],
+  "meta-2010-typeahead": [
+   "ha-tang-tim-kiem",
+   "load-test-va-capacity"
+  ],
+  "meta-2011-data-center-prineville": [
+   "chi-phi-ha-tang"
+  ],
+  "meta-2026-instant-power-loss-storm": [
+   "kiem-thu-do-tin-cay",
+   "do-tin-cay-va-multi-region"
+  ],
+  "meta-2009-hive": [
+   "pipeline-du-lieu-va-analytics",
+   "query-planner-va-hieu-nang-truy-van"
+  ],
+  "meta-2011-project-triforce": [
+   "do-tin-cay-va-multi-region",
+   "kiem-thu-do-tin-cay",
+   "tu-dong-hoa-van-hanh"
+  ],
+  "meta-2010-bigpipe": [
+   "kien-truc-frontend",
+   "batching-va-round-trip"
+  ],
+  "meta-2008-scaling-out-virginia": [
+   "cache-va-invalidation",
+   "do-tin-cay-va-multi-region",
+   "failover-va-replica"
+  ],
+  "meta-2011-fbar-tu-sua-loi": [
+   "tu-dong-hoa-van-hanh",
+   "xu-ly-su-co-va-on-call"
+  ],
+  "meta-2011-live-commenting": [
+   "realtime-va-fan-out",
+   "do-tin-cay-va-multi-region"
+  ],
+  "meta-2012-timeline": [
+   "migration-khong-downtime",
+   "cache-va-invalidation",
+   "chon-database-theo-workload"
+  ],
+  "meta-2025-do-tin-cay-phan-cung-ai": [
+   "kiem-thu-do-tin-cay",
+   "nen-tang-ml",
+   "quan-ly-fleet-va-migrate-code"
   ]
  },
  "url_slug": {
@@ -5463,7 +5534,23 @@
   "https://engineering.fb.com/2022/03/17/production-engineering/silent-errors/": "meta-2022-silent-errors",
   "https://engineering.fb.com/2022/05/04/data-infrastructure/delta/": "meta-2022-delta",
   "https://engineering.fb.com/2022/07/14/data-infrastructure/owl-distributing-content-at-meta-scale/": "meta-2022-owl",
-  "https://engineering.fb.com/2023/12/19/core-infra/how-meta-built-the-infrastructure-for-threads/": "meta-2023-ha-tang-threads"
+  "https://engineering.fb.com/2023/12/19/core-infra/how-meta-built-the-infrastructure-for-threads/": "meta-2023-ha-tang-threads",
+  "https://engineering.fb.com/2025/07/22/data-infrastructure/how-meta-keeps-its-ai-hardware-reliable/": "meta-2025-do-tin-cay-phan-cung-ai",
+  "https://engineering.fb.com/2026/06/03/data-center-engineering/lights-out-systems-on-validating-instant-power-loss-readiness/": "meta-2026-instant-power-loss-storm",
+  "https://engineering.fb.com/2026/09/03/core-infra/zgateway-proxy-zippydb-meta/": "meta-2026-zgateway",
+  "https://engineering.fb.com/2008/08/20/core-infra/scaling-out/": "meta-2008-scaling-out-virginia",
+  "https://engineering.fb.com/2008/08/25/core-infra/cassandra-a-structured-storage-system-on-a-p2p-network/": "meta-2008-cassandra",
+  "https://engineering.fb.com/2009/06/10/web/hive-a-petabyte-scale-data-warehouse-using-hadoop/": "meta-2009-hive",
+  "https://engineering.fb.com/2010/05/17/web/the-life-of-a-typeahead-query/": "meta-2010-typeahead",
+  "https://engineering.fb.com/2010/06/04/web/bigpipe-pipelining-web-pages-for-high-performance/": "meta-2010-bigpipe",
+  "https://engineering.fb.com/2011/02/07/core-infra/live-commenting-behind-the-scenes/": "meta-2011-live-commenting",
+  "https://engineering.fb.com/2011/03/01/web/hybrid-incremental-mysql-backups/": "meta-2011-mysql-backup-xtrabackup",
+  "https://engineering.fb.com/2011/04/14/core-infra/designing-a-very-efficient-data-center/": "meta-2011-data-center-prineville",
+  "https://engineering.fb.com/2011/04/28/core-infra/inside-facebook-messages-application-server/": "meta-2011-messages-application-server",
+  "https://engineering.fb.com/2011/05/16/core-infra/how-project-triforce-prepared-our-software-stack-for-prineville/": "meta-2011-project-triforce",
+  "https://engineering.fb.com/2011/07/27/core-infra/moving-an-elephant-large-scale-hadoop-data-migration-at-facebook/": "meta-2011-migrate-hadoop-30-pb",
+  "https://engineering.fb.com/2011/09/15/data-center-engineering/making-facebook-self-healing/": "meta-2011-fbar-tu-sua-loi",
+  "https://engineering.fb.com/2012/01/05/web/building-timeline-scaling-up-to-hold-your-life-story/": "meta-2012-timeline"
  },
  "skipped": {
   "https://engineering.zalando.com/posts/2016/07/scaling-our-tech-organization-and-architecture.html": "chỉ là link video talk, không có nội dung",
@@ -5476,7 +5563,7 @@
   "https://quoraengineering.quora.com/Ensuring-Quoras-Resilience-to-Disaster": "trùng quora-2016-chiu-tham-hoa (cùng bài, khác domain)",
   "https://blog.cloudflare.com/elephants-in-tunnels-how-hyperdrive-connects-to-databases-inside-your-vpc-networks/": "tính năng sản phẩm (kết nối DB qua tunnel), không phải tiến hoá hệ thống",
   "https://building.nubank.com.br/distributing-the-data-team-to-boost-innovation-reliably/": "tổ chức và governance của data team, lệch chủ đề",
-  "https://building.nubank.com.br/how-we-deal-with-incidents/": "quy trình xử lý sự cố (process), không có kiến trúc",
+  "https://building.nubank.com.br/how-we-deal-with-incidents/": "quy trình xử lý incident (process), không có kiến trúc",
   "https://technology.doximity.com/articles/modularizing-rails-monoliths-one-bite-at-a-time": "Chỉ là trang giới thiệu talk Rocky Mountain Ruby 2023 (video) + podcast, không có nội dung bài viết",
   "https://www.infoq.com/presentations/quora-analytics": "video talk trên InfoQ, không phải bài blog",
   "https://yahooeng.tumblr.com/post/68823943185/nodejs-high-availability": "Bài hướng dẫn dùng thư viện npm (monitr/process-watcher), quá mỏng về tiến hoá hệ thống",
@@ -5659,9 +5746,15 @@
   "https://replicate.com/blog/fine-tune-video": "hướng dẫn hoặc bài thực hành/giới thiệu model (tutorial, không phải engineering hệ thống); loại theo tiêu đề và độ dài, chỉ tải để đếm từ, chưa đọc kỹ",
   "https://nextjs.org/blog/nextjs-security-update-october-14-2026": "advisory bảo mật (danh sách CVE + phiên bản vá, không nêu cơ chế hay thay đổi hệ thống); đã đọc toàn bài (đợt 58)",
   "https://nextjs.org/blog/building-app-like-experiences-with-nextjs-16-3": "hướng dẫn qua bốn app demo cho tính năng 16.3 (Instant Navigations, đã có ở vercel-2026-next-16-3-instant-navigations); đã đọc đầu bài và các mục (đợt 58)",
-  "https://engineering.fb.com/2021/10/04/networking-traffic/outage/": "bản tin ngắn đăng trong ngày sự cố (4/10/2021), ý chính nằm ở bài \"More details about the October 4 outage\" (đợt 59)",
+  "https://engineering.fb.com/2021/10/04/networking-traffic/outage/": "bản tin ngắn đăng trong ngày incident (4/10/2021), ý chính nằm ở bài \"More details about the October 4 outage\" (đợt 59)",
   "https://engineering.fb.com/2010/07/21/core-infra/scaling-facebook-to-500-million-users-and-beyond/": "bài nguyên tắc chung (scale ngang, thay đổi nhỏ, đo mọi thứ, team nhỏ, ai viết code thì chịu trách nhiệm), chủ yếu văn hoá và tổ chức, không kể một quyết định kỹ thuật hay incident cụ thể; đã đọc toàn bài (đợt 60)",
-  "https://engineering.fb.com/2021/09/02/open-source/cachelib/": "thông báo mở mã nguồn CacheLib và CacheBench (đối tác, cộng đồng), gần như không có thiết kế hay quyết định kỹ thuật; thiết kế nằm ở paper OSDI 2020; đã đọc toàn bài (đợt 61)",
-  "https://engineering.fb.com/2023/11/06/android/how-meta-built-threads-in-5-months/": "trang giới thiệu một tập Meta Tech Podcast, không có văn bản kỹ thuật (khoảng 900 ký tự); hạ tầng Threads lấy từ bài 12/2023 (đợt 61)"
+  "https://engineering.fb.com/2021/09/02/open-source/cachelib/": "thông báo open source CacheLib và CacheBench (đối tác, cộng đồng), gần như không có thiết kế hay quyết định kỹ thuật; thiết kế nằm ở paper OSDI 2020; đã đọc toàn bài (đợt 61)",
+  "https://engineering.fb.com/2023/11/06/android/how-meta-built-threads-in-5-months/": "trang giới thiệu một tập Meta Tech Podcast, không có văn bản kỹ thuật (khoảng 900 ký tự); hạ tầng Threads lấy từ bài 12/2023 (đợt 61)",
+  "https://engineering.fb.com/2026/04/08/security/trust-but-canary-configuration-safety-at-scale-meta-tech-podcast/": "trang podcast Meta Tech Podcast (khoảng 170 từ mô tả tập), không có văn bản kỹ thuật (đợt 62)",
+  "https://engineering.fb.com/2008/06/04/core-infra/hadoop/": "bài ngắn (567 từ) thông báo áp dụng Hadoop; quyết định chính (SQL trên Hadoop, Hive) được trình bày đầy đủ ở Hive 2009 (meta-2009-hive, đợt 62)",
+  "https://engineering.fb.com/2008/10/14/core-infra/10-billion-photos/": "bài mốc số liệu (10 tỉ ảnh, 163 từ), không có quyết định kỹ thuật; hệ lưu ảnh ở meta-2009-haystack-luu-tru-anh (đợt 62)",
+  "https://engineering.fb.com/2009/06/15/web/chat-reaches-1-billion-messages-sent-per-day/": "bài mốc số liệu (1 tỉ tin/ngày, 308 từ), chi tiết kỹ thuật duy nhất là bỏ header HTTP để giảm memory; kiến trúc Chat ở meta-2009-chat-stability (đợt 62)",
+  "https://engineering.fb.com/2010/02/08/data-center-engineering/site-reliability-engineering-at-facebook/": "bài giới thiệu team SRE (vai trò, tỉ lệ user/kỹ sư), không có quyết định kỹ thuật cụ thể (đợt 62)",
+  "https://engineering.fb.com/2010/12/02/core-infra/the-full-stack-part-i/": "bài luận chung về tư duy full-stack và hiệu năng (ví dụ giả định), không mô tả hệ thống hay quyết định của Facebook (đợt 62)"
  }
 }

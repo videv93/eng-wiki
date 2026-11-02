@@ -2197,6 +2197,28 @@ for k, add, story in [
  " Đợt 61 thêm lớp nền tảng và vận hành của giai đoạn 2020–2023. Năng lực và chi phí có throughput autoscaling cho web tier [[meta-2020-throughput-autoscaling]] và network hose cho backbone [[meta-2021-network-hose]]. Network và phân phối có QUIC [[meta-2020-quic]], Live streaming [[meta-2020-live-streaming]], peering tự động [[meta-2021-peering-automation]] và Owl [[meta-2022-owl]]. Queue có FOQS [[meta-2021-foqs]], rồi bản global sau bão Florence [[meta-2022-foqs-disaster-ready]]; stream có Turbine [[meta-2020-turbine]]. Storage có Kangaroo [[meta-2021-kangaroo]], Delta cho bootstrap [[meta-2022-delta]] và bản sửa Flexible Paxos của LogDevice [[meta-2022-logdevice-flexible-paxos]]. Độ tin cậy phần cứng có incident silent data corruption [[meta-2021-silent-data-corruption]], cách tìm nó trên cả fleet [[meta-2022-silent-errors]] và Power Loss Siren [[meta-2021-power-loss-siren]]. Từ 10/2021 công ty mang tên Meta; năm 2023 hạ tầng chung đỡ Threads mà không cần hệ riêng [[meta-2023-ha-tang-threads]]."),
 ]:
     name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
+# Đợt 62 (2026-11-02): luồng timeline theo công ty, Meta đợt 4: 16 bài quyết định kỹ thuật và incident (2008–2012, 2025–2026); không có công ty mới
+for k, add, story in [
+ ("meta", [
+ (2008, "2. Tăng trưởng", "Data center thứ hai ở Virginia, MySQL secondary chỉ đọc: secondary xoá memcache khi áp dụng replication stream; load balancer Layer 7 gửi trang chỉ đọc sang Virginia, vừa ghi thì về California 20 giây.", "meta-2008-scaling-out-virginia"),
+ (2008, "2. Tăng trưởng", "Cassandra cho Inbox Search: column family, consistent hashing giữ thứ tự, gossip, eventual consistency và replication giữa data center.", "meta-2008-cassandra"),
+ (2009, "2. Tăng trưởng", "Hive đưa table, partition và SQL lên Hadoop thay warehouse RDBMS thương mại; 2 PB, 15 TB nạp mỗi ngày.", "meta-2009-hive"),
+ (2010, "2. Tăng trưởng", "Typeahead: cache sẵn ở browser, aggregator Thrift không state gọi song song các leaf service chuyên biệt; dark test bằng typeahead cũ.", "meta-2010-typeahead"),
+ (2010, "2. Tăng trưởng", "BigPipe chia trang thành pagelet và pipeline giữa server và browser; latency cảm nhận giảm khoảng một nửa.", "meta-2010-bigpipe"),
+ (2011, "3. Quy mô lớn", "Live commenting: push thay polling, write locally read globally cho 16 triệu association người xem mỗi giây.", "meta-2011-live-commenting"),
+ (2011, "3. Quy mô lớn", "Backup MySQL từ mysqldump sang physical backup XtraBackup: full hằng tuần, incremental hybrid hằng ngày, restore từng table.", "meta-2011-mysql-backup-xtrabackup"),
+ (2011, "3. Quy mô lớn", "Data center Prineville tự thiết kế (Open Compute): bỏ UPS tập trung, PDU và chiller; PUE 1,07, CapEx giảm 45%.", "meta-2011-data-center-prineville"),
+ (2011, "3. Quy mô lớn", "Application server của Messages trên HBase: mỗi user một row và một app server, index ở application layer, action log để replay khi đổi schema hay migration.", "meta-2011-messages-application-server"),
+ (2011, "3. Quy mô lớn", "Project Triforce giả lập region thứ ba bằng một cluster ở Virginia với traffic thật; Kobold bật cluster mới trong dưới 30 ngày.", "meta-2011-project-triforce"),
+ (2011, "3. Quy mô lớn", "Dời warehouse Hadoop 30 PB sang data center mới: bulk copy DistCp, replicate theo audit log của Hive, cutover bằng DNS.", "meta-2011-migrate-hadoop-30-pb"),
+ (2011, "3. Quy mô lớn", "FBAR tự khắc phục lỗi server từ alert monitoring bằng workflow plugin; làm việc của khoảng 200 sysadmin.", "meta-2011-fbar-tu-sua-loi"),
+ (2012, "3. Quy mô lớn", "Timeline: denormalize dữ liệu nhiều năm, row sắp theo (user, time), aggregator chạy trên máy database, chỉ dùng công nghệ đã chứng minh.", "meta-2012-timeline"),
+ (2025, "4. Điều chỉnh", "Reliability phần cứng AI: Fleetscanner, Ripple, Hardware Sentinel tìm silent data corruption; reductive triage, hyper-checkpointing cho training.", "meta-2025-do-tin-cay-phan-cung-ai"),
+ (2026, "4. Điều chỉnh", "Instantaneous PowerLoss Storm: tắt điện tức thì cả region; Belljar và recovery kit cho circular dependency khi bootstrap Twine.", "meta-2026-instant-power-loss-storm"),
+ (2026, "4. Điều chỉnh", "ZGateway: proxy không state trước ZippyDB, fan-in bị chặn, batching và coalescing giữa client, load shedding theo tenant.", "meta-2026-zgateway")],
+ " Đợt 62 lấp giai đoạn 2008–2012 và thêm ba bài 2025–2026. Thời Facebook: data center thứ hai ở Virginia với cache invalidation theo replication stream [[meta-2008-scaling-out-virginia]], Cassandra cho Inbox Search [[meta-2008-cassandra]], Hive trên Hadoop [[meta-2009-hive]] rồi cuộc dời warehouse 30 PB [[meta-2011-migrate-hadoop-30-pb]]. Ở tầng web có typeahead [[meta-2010-typeahead]], BigPipe [[meta-2010-bigpipe]], live commenting [[meta-2011-live-commenting]] và Timeline [[meta-2012-timeline]]; Messages có application server trên HBase [[meta-2011-messages-application-server]]; MySQL có backup physical [[meta-2011-mysql-backup-xtrabackup]]. Năm 2011 Facebook tự thiết kế data center Prineville [[meta-2011-data-center-prineville]], chuẩn bị phần mềm bằng region giả lập Triforce [[meta-2011-project-triforce]] và tự động khắc phục lỗi server bằng FBAR [[meta-2011-fbar-tu-sua-loi]]. Thời Meta: reliability phần cứng AI [[meta-2025-do-tin-cay-phan-cung-ai]], bài tắt điện tức thì cả region [[meta-2026-instant-power-loss-storm]] và proxy ZGateway trước ZippyDB [[meta-2026-zgateway]]."),
+]:
+    name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
 for slug, (name, story, rows) in C.items():
     p = W / "companies" / f"{slug}.md"
     srcs = sorted({r[3] for r in rows}); assert all(s in src for s in srcs), slug
