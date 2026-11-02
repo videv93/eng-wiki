@@ -11,7 +11,7 @@ Nguồn sự thật: tools/glossary.yml (term, status, bad_vi, note). Quy tắc:
   python3 tools/check_terms.py --review-report    # thống kê các thuật ngữ status=review (số lần, ví dụ câu)
   python3 tools/check_terms.py --fix [--dry-run]  # tự sửa các mục "x" / "x -> y" (bỏ qua "?x" và review)
 
-Bỏ qua: khối code rào (``` / ~~~), inline code, URL, đích của link markdown và wikilink [[đích|chữ]],
+Bỏ qua: khối code rào (``` / ~~~), inline code, URL, đích của link markdown và wikilink [[đích|chữ]], slug trần (a-b-c),
 các key frontmatter không phải văn xuôi (url, concepts, sources, ...). So khớp không phân biệt dấu/hoa thường,
 theo ranh giới từ (không khớp giữa một từ khác). Chỉ dùng thư viện chuẩn.
 """
@@ -157,21 +157,26 @@ INLINE = re.compile(r"(`+)(.+?)\1")
 URL = re.compile(r"https?://[^\s)>\]]+|<https?://[^>]+>")
 LINKTARGET = re.compile(r"\]\([^)]*\)")
 WIKI = re.compile(r"\[\[([^\]|#]*)([#|]?)")  # che phần đích; giữ phần alias hiển thị
+# Slug trần (ngoài wikilink), ví dụ khoá/giá trị trong tools/mapping.json hay tên file: chữ thường ASCII nối bằng
+# ít nhất hai dấu gạch ngang (công-ty-năm-...). Chữ có dấu không khớp, nên văn xuôi tiếng Việt không bị che.
+SLUG = re.compile(r"(?<![\w-])[a-z0-9]+(?:-[a-z0-9]+){2,}(?![\w-])")
 HTMLC = re.compile(r"<!--.*?-->")
 
 
 def mask_line(line):
     m = list(line)
 
-    def blank(a, b):
+    def blank(a, b, ch="\x00"):
         for i in range(a, b):
-            m[i] = "\x00"  # không phải khoảng trắng: cụm từ không khớp xuyên qua đoạn bị che
+            m[i] = ch  # không phải khoảng trắng: cụm từ không khớp xuyên qua đoạn bị che
 
     for rx in (INLINE, URL, LINKTARGET, HTMLC):
         for x in rx.finditer(line):
             blank(*x.span())
     for x in WIKI.finditer(line):
         blank(x.start(1), x.end(1))
+    for x in SLUG.finditer(line):
+        blank(*x.span(), ch="\x01")  # khác "\x00" để Rule.accept không coi slug là inline code ("code ...")
     return "".join(m)
 
 
