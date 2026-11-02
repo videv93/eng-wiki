@@ -55,6 +55,16 @@ class FalsePositives(unittest.TestCase):
     def test_wikilink_alias_text_is_scanned_but_target_not(self):
         self.assertEqual(["hàng đợi"], [h[0] for h in hits("[[queue-slug|hàng đợi]]")])
 
+    def test_bare_slug_skipped(self):
+        # Slug không dấu trong mapping.json/tên file không phải văn xuôi: "mang" ở cuối slug không bị đọc là "mạng".
+        self.assertEqual([], hits('"twitter-2022-do-tac-dong-latency-mang": ['))
+        self.assertEqual([], hits('"https://x.com/a": "twitter-2022-do-tac-dong-latency-mang",'))
+        self.assertEqual([], hits("xem wiki/sources/twitter-2022-do-tac-dong-latency-mang.md"))
+        # Văn xuôi vẫn bị quét: chữ có dấu nối gạch ngang không phải slug; từ không dấu đứng riêng cũng không bị che.
+        self.assertEqual(["mạng"], [h[0] for h in hits("lỗi mạng-nội-bộ")])
+        self.assertEqual(["độ trễ", "mạng"], [h[0] for h in hits("độ trễ-mạng")])
+        self.assertEqual(["do tre"], [h[0] for h in hits("Toi muon giam do tre cua he thong nay, xem twitter-2022-do-tac-dong-latency-mang")])
+
     def test_inline_code_does_not_bridge(self):
         self.assertEqual([], hits("thử `destroy` lại"))
 
