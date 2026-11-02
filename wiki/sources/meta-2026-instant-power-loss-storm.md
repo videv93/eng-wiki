@@ -25,7 +25,7 @@ fulltext: true
 ## Thay đổi chính
 - **Bootstrap cả region:** hàng triệu service khởi động cùng lúc và tự tìm nhau. Control plane của Twine (Scheduler, Allocator, Broker, Zelos) phải chạy trước mọi thứ, nên circular dependency là rủi ro lớn nhất. Cách xử lý hai lớp: test Belljar trong CI/CD phát hiện dependency lúc khởi động trước khi lên production, và một bộ recovery kit riêng để "jumpstart" chính các service của Twine khi vẫn lọt vòng lặp.
 - **Vấn đề "boomerang":** UE dùng để tắt service lại tắt luôn control plane, để lại service mồ côi không được dọn. Cách đơn giản được chọn: cho control plane bỏ qua tín hiệu shutdown của UE liên quan tới điện.
-- **Vạch ranh giới chịu đựng:** không chấp nhận mất dữ liệu storage/database, hỏng cơ điện vĩnh viễn, hay ảnh hưởng lan ra ngoài một region; chấp nhận lỗi tạm thời, rack hỏng trong ngưỡng, routing table hoặc phát hiện region chết bị trễ có giới hạn.
+- **Vạch ranh giới chịu đựng:** không chấp nhận mất dữ liệu storage/database, hỏng cơ điện vĩnh viễn, hay ảnh hưởng kéo dài (sustained) lan ra ngoài một region; chấp nhận lỗi tạm thời, rack hỏng trong ngưỡng, routing table hoặc phát hiện region chết bị trễ có giới hạn.
 - **Kiểm chứng tăng dần:** thử dependency khi bật region mới, thử ở region "shadow" mô phỏng production, rồi region production nhỏ nhất, cuối cùng tắt điện cả region lớn chứa storage, AI và data warehouse. Không làm gì chuẩn bị trước; sau một MTTR giống incident thật thì drain region khỏi các controller toàn cục.
 
 ## Vì sao

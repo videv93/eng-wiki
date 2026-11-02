@@ -23,12 +23,12 @@ fulltext: true
 - Cấu hình mới chưa thử: hai instance MySQL trên một máy (nhờ Flashcache, throughput gấp đôi, chi phí storage tier giảm một nửa).
 
 ## Thay đổi chính
-- **Giả lập region thứ ba trước:** cấu hình lại một cluster production hàng nghìn máy ở Virginia thành "Triforce", chạy traffic thật; latency tới California còn lớn hơn của Prineville nên thử nặng hơn thực tế. Chỉ database là giả lập: replica gần đó được làm cho trông như replica local, để khỏi copy toàn bộ database.
+- **Giả lập region thứ ba trước:** cấu hình lại một cluster production hàng nghìn máy ở Virginia thành "Triforce", chạy traffic thật; latency tới California còn lớn hơn của Prineville nên thử nặng hơn thực tế. Chỉ database là giả lập: replica gần đó đóng vai replica local.
 - **Kobold:** bộ công cụ tự động cấu hình và bootstrap cluster, chạy load test và power test không ảnh hưởng user. Hàng chục nghìn server online trong dưới 30 ngày, nhận traffic production trong 60 ngày; bật traffic chỉ cần một người, dưới 10 phút.
-- Sau đó Triforce vẫn nhận traffic production để chặn các thay đổi không chạy được với nhiều data center hơn.
+- Sau launch, Triforce vẫn nhận traffic để chặn thay đổi không chạy được với nhiều data center hơn.
 
 ## Vì sao
-- Thử từng thành phần riêng không bắt được tương tác bất ngờ giữa chúng; phải thử cả hạ tầng trong môi trường giống thật.
+- Thử từng thành phần riêng không bắt được tương tác bất ngờ giữa chúng; phải thử cả hạ tầng trong môi trường thật.
 
 ## Bài học cho SWE
 - Muốn đổi số lượng (region, shard, replica) thì chạy thử với số mới trên traffic thật trước; giả định ngầm về số lượng chỉ lộ ra khi đó.

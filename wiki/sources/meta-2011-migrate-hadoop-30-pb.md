@@ -29,7 +29,7 @@ fulltext: true
 
 ## Vì sao
 - Theo Facebook, replicate nhanh là điều quý nhất: file hỏng chỉ cần copy lại mà không trễ lịch, và downtime lúc cutover phụ thuộc vào thời gian để hai cluster giống hệt nhau.
-- Hệ replicate cũng là một lời giải DR cho warehouse HDFS, vốn không có sẵn cơ chế khôi phục như SAN/NAS.
+- Hệ replicate cũng cho thấy một lời giải DR tiềm năng cho warehouse HDFS, vốn không có sẵn cơ chế khôi phục như SAN/NAS.
 
 ## Bài học cho SWE
 - Migration dữ liệu sống: bulk copy, rồi replicate thay đổi từ log, rồi dừng ghi ngắn và đổi trỏ (DNS).

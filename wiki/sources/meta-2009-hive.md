@@ -23,7 +23,7 @@ fulltext: true
 - Chuyển sang Hadoop (open source, đã chạy ở mức PB trên phần cứng thường) thì các job đó còn vài giờ. Nhưng mọi việc, kể cả đếm hay tính trung bình, đều phải viết map/reduce; người phân tích mất hàng giờ tới hàng ngày cho một phân tích bình thường.
 
 ## Thay đổi chính
-- **Hive:** đưa table, column, partition và một tập con SQL lên Hadoop mà vẫn giữ khả năng mở rộng của Hadoop.
+- **Hive:** đưa table, column, partition và một tập con SQL lên Hadoop mà vẫn giữ extensibility và flexibility của Hadoop.
 - **Data model:** table và partition là thư mục trên HDFS (ví dụ partition theo ngày `ds=...`); query chỉ một ngày thì bỏ qua dữ liệu ngày khác, dữ liệu cũ dễ chuyển sang storage rẻ. Trong partition có thể chia bucket (ngẫu nhiên hoặc hash theo cột) để lấy mẫu nhanh.
 - **Thành phần:** metastore (schema, vị trí dữ liệu, SerDe, bucket); query compiler chuyển SQL thành chuỗi job map/reduce rồi chạy theo thứ tự dependency; SerDe/ObjectInspector cho định dạng và kiểu riêng; UDF/UDAF; CLI và web UI.
 - **Tối ưu trong compiler:** predicate pushdown, column pruning, gộp nhiều job thành một, aggregation và join phía map. Group by trên cột bị skew có thể tách thành hai job: job đầu tính partial aggregate với dữ liệu rải ngẫu nhiên, job sau hash theo cột để ra kết quả cuối.

@@ -24,7 +24,7 @@ fulltext: true
 ## Thay đổi chính
 - **FBAR (Facebook Auto-Remediation):** từ các script cá nhân, tách phần chung thành API mô hình hoá hạ tầng, phần còn lại thành plugin khắc phục cho từng thành phần backend, và một daemon chạy workflow gồm các plugin đó.
 - **Luồng:** monitoring phát alert; vòng Alert Fetch liên tục lấy alert mới, tính workflow, đưa vào job queue; Job Engine chạy plugin theo thứ tự ưu tiên. API cho plugin truy cập dữ liệu phần cứng và cấu hình của host, alert, điều khiển nguồn, chạy lệnh trên host và cấu hình service toàn site.
-- **Ví dụ ổ cứng hỏng trên web server:** plugin đầu xác nhận và phân loại lỗi `hard_drive`; workflow rẽ nhánh: rút máy khỏi production, đánh dấu cần thay linh kiện. Kỹ thuật viên thay ổ rồi đánh dấu đã sửa; FBAR kiểm tra và đưa máy trở lại. Người chỉ chạm vào phần cứng.
+- **Ví dụ ổ cứng hỏng trên web server:** plugin đầu xác nhận và phân loại lỗi `hard_drive`; workflow rẽ nhánh: rút máy khỏi production, đánh dấu cần thay linh kiện. Kỹ thuật viên thay ổ rồi đánh dấu đã sửa; FBAR kiểm tra và đưa máy trở lại. Con người chỉ thay ổ cứng; mọi bước khác đều tự động.
 
 ## Vì sao
 - Theo Facebook, hai kỹ sư duy trì FBAR làm việc của khoảng 200 system administrator; FBAR quản lý hơn 50% hạ tầng, và service nào vào FBAR thì độ tin cậy tăng rõ.

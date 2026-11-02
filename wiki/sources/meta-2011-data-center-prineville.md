@@ -19,7 +19,7 @@ fulltext: true
 > Số liệu là "theo Facebook", năm 2011; độ sẵn sàng là ước tính theo giả định của họ.
 
 ## Bối cảnh
-- Data center Prineville (Oregon) là data center đầu tiên Facebook tự thiết kế, trong Open Compute Project. Câu hỏi thiết kế: bỏ được gì khỏi data center truyền thống (UPS tập trung, PDU, chiller)?
+- Data center Prineville (Oregon) được Facebook thiết kế trong Open Compute Project. Câu hỏi thiết kế: bỏ được gì khỏi data center truyền thống (UPS tập trung, PDU, chiller)?
 - Data center truyền thống mất 21–27% điện qua các lần biến đổi: hạ áp xuống 480VAC (2%), UPS online đổi AC→DC→AC (6–12%), PDU 480→208VAC (3%), nguồn server hiệu suất 90% (10%).
 
 ## Thay đổi chính

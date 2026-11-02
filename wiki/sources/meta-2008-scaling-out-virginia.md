@@ -19,7 +19,7 @@ fulltext: true
 > Số liệu là "theo Facebook", năm 2008.
 
 ## Bối cảnh
-- Năm 2007 Facebook chỉ chạy ở các data center California. Lý do mở thêm data center ở Virginia: chủ yếu là latency (gửi một packet qua nước Mỹ mất khoảng 70 ms, nên user bờ Đông và châu Âu bị chậm), sau đó là hết chỗ, hết điện, và chỉ có một nơi thì một thảm hoạ có thể làm site chết lâu.
+- Năm 2007 Facebook chỉ chạy ở các data center California. Lý do mở thêm data center ở Virginia: chủ yếu là latency (gửi một packet qua nước Mỹ mất khoảng 70 ms, nên user bờ Đông và châu Âu bị chậm), sau đó là sắp hết chỗ, sắp hết điện, và chỉ có một nơi thì một thảm hoạ có thể làm site chết lâu.
 - Virginia dựng lại đúng mô hình ba tầng: web server, memcache, MySQL. MySQL ở Virginia là secondary, nhận replication từ primary ở California. Hai bài toán ở application layer: cache consistency và routing.
 
 ## Thay đổi chính

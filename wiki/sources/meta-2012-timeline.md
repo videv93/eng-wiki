@@ -27,10 +27,10 @@ fulltext: true
 - Migration khó vì hàng chục định dạng cũ (một ngôn ngữ riêng cho luật chuyển đổi), dữ liệu cũ trên network storage chậm (hàng trăm server copy ra trong vài tuần) và join lớn (gom vào một tier database toàn flash, có proxy query song song).
 - **Aggregator chạy ngay trên mỗi máy database:** không gửi qua network dữ liệu không hiện lên trang; story generator viết bằng C++.
 - **Cache:** kết quả query lớn (ví dụ rank cả năm 2010) nhỏ và hầu như không đổi, cache lâu trong memcached; Recent Activity đổi nhiều nên dựa vào row cache, buffer pool InnoDB và Flashcache.
-- **Làm song song:** UI, frontend, backend và migration đều chạy trên bản giả lập hoặc mẫu của phần kia, kèm load test giả lập; sáu tháng tới load test 100% backend.
+- **Làm song song:** UI, frontend, backend và migration chạy trên bản giả lập hoặc mẫu của phần kia; sáu tháng tới load test 100% backend.
 
 ## Vì sao
-- Theo Facebook, giữ toàn bộ dữ liệu trong cache để rank là không thực tế; denormalize để vài request IO hiệu quả lấy đủ dữ liệu, tức là đặt dữ liệu theo đúng cách query đọc.
+- Theo Facebook, giữ toàn bộ dữ liệu trong cache để rank là không thực tế; denormalize để vài request IO lấy đủ dữ liệu.
 
 ## Bài học cho SWE
 - Dự án gấp thì chọn công nghệ quen để giảm rủi ro.
