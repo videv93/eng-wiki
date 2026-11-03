@@ -111,6 +111,16 @@ read_via: browser           # (tuỳ chọn) site chặn crawler: đã đọc to
 ```
 Các mục: Bối cảnh · Thay đổi chính · Vì sao · Bài học cho SWE · Liên quan.
 
+#### Giọng văn kỹ sư (từ đợt 63)
+Áp dụng cho source page và deep-dive từ đợt 63; trang cũ không viết lại. Quy tắc cũ thắng khi xung đột: tỉ lệ ≤0,30, không dịch sát, thuật ngữ giữ tiếng Anh, tên công ty theo thời điểm bài hoặc sự kiện (Facebook trước 28/10/2021, Meta từ đó). Văn phong kỹ sư đổi chữ lấy cấu trúc trong cùng ngân sách từ, không làm trang dài hơn.
+**Chỉ viết điều bài gốc nói:** nguyên nhân, failure mode, cái giá, người sở hữu và vế "vì Z" của bài học đều lấy từ bài; bài không nêu thì bỏ, hoặc gộp mọi chỗ thiếu vào **một** dòng "Bài không nêu …". Không tự suy.
+1. Chuỗi bước (request path, alert path, failover, migration) viết thành list đánh số, mỗi bước mở đầu bằng component hành động; tối đa khoảng 6 bước, bằng lời của wiki, không chép lại danh sách đánh số của bài gốc từng mục (gộp bước nhỏ).
+2. "Vì sao" nêu cơ chế → hệ quả trước, kết quả sau; bài chỉ có kết quả thì để kết quả ở Thay đổi chính và ghi "Bài không giải thích vì sao…" (tính vào dòng "Bài không nêu" duy nhất).
+3. Số chính có đơn vị, mốc so sánh và năm; cách đo (percentile, cold/warm cache) chỉ khi bài nêu. Banner "Số liệu là theo X" đủ cho attribution; "theo X" trong câu chỉ cho ước tính hoặc nhận định riêng.
+4. Có dòng cái giá/trade-off lấy từ bài, hoặc dòng "Bài không nêu …" ở trên (tối đa một dòng mỗi trang).
+5. Bài học cho SWE viết "Khi X thì làm Y (vì Z)"; tối đa 2 bài học khi bài gốc dưới 1.000 từ.
+Quy tắc còn lại (R1–R14 đầy đủ), ví dụ trước/sau và checklist review của Editor: `docs/style/engineer-writing.md`.
+
 ### companies/<co>.md
 Frontmatter `type: company`. Mục: Mạch tiến hoá (đoạn văn) · Timeline (bảng năm/giai đoạn/thay đổi/nguồn) · Concept liên quan.
 
@@ -155,4 +165,4 @@ Tổng hợp riêng của wiki, không dịch hay tóm một bài; mọi chi ti�
 - Source có `fulltext: false` → ưu tiên crawl toàn văn rồi ingest lại (thử `--only <slug> --force`; site chặn bot thì đọc qua trình duyệt, ghi `read_via: browser`).
 - Raw có xử lý đặc biệt (bỏ phần trafilatura trích lặp, thiếu khối mã nguồn, chọn một trong hai bản trích…) thì ghi `fulltext_note: "..."` (tuỳ chọn) vào frontmatter của raw; `tools/fetch_urls.py` tự bỏ phần lặp (`undouble`) nhưng không tự ghi note.
 - `stage`, `difficulty`, `tags` lấy theo sheet "Bài chọn lọc", không tự đặt. Nguồn từ "Roadmap đọc" (sheet không có hai cột này) thì wiki tự đánh giá và ghi `assessed_by: wiki` + `roadmap: <giai đoạn đọc>`. Bài không ghi ngày thì ghi `year_note` nói rõ năm lấy từ đâu. Năm trong timeline company phải có trong bài; không rõ thì ghi "(năm không nêu)".
-- Tên công ty dùng tên tại thời điểm bài viết hoặc sự kiện (ví dụ "Facebook" trước khi đổi tên 10/2021, "Meta" từ đó trở đi); trang company và slug dùng tên hiện tại (`wiki/companies/meta.md`, "Meta"); tên sản phẩm giữ nguyên.
+- Tên công ty dùng tên tại thời điểm bài viết hoặc sự kiện (ví dụ "Facebook" trước khi đổi tên ngày 28/10/2021, "Meta" từ đó trở đi); trang company và slug dùng tên hiện tại (`wiki/companies/meta.md`, "Meta"); tên sản phẩm giữ nguyên.
