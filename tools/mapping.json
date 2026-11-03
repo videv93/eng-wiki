@@ -4526,6 +4526,72 @@
    "kiem-thu-do-tin-cay",
    "nen-tang-ml",
    "quan-ly-fleet-va-migrate-code"
+  ],
+  "meta-2014-hdfs-raid": [
+   "chi-phi-ha-tang",
+   "pipeline-du-lieu-va-analytics"
+  ],
+  "meta-2014-autoscale-tiet-kiem-nang-luong": [
+   "chi-phi-ha-tang",
+   "tu-dong-hoa-van-hanh"
+  ],
+  "meta-2013-mysql-pool-scanner": [
+   "tu-dong-hoa-van-hanh",
+   "failover-va-replica",
+   "sharding-va-tach-database"
+  ],
+  "meta-2012-claspin-monitoring-cache": [
+   "observability-va-monitoring",
+   "cache-va-invalidation"
+  ],
+  "meta-2015-multifeed-redesign": [
+   "tach-compute-va-storage",
+   "chi-phi-ha-tang"
+  ],
+  "meta-2014-messenger-mobile-first": [
+   "realtime-va-fan-out",
+   "event-driven-va-message-queue"
+  ],
+  "meta-2013-mcdipper-flash-cache": [
+   "cache-va-invalidation",
+   "chi-phi-ha-tang"
+  ],
+  "meta-2013-giraph-trillion-edges": [
+   "pipeline-du-lieu-va-analytics",
+   "chon-database-theo-workload"
+  ],
+  "meta-2014-proxygen": [
+   "nen-tang-noi-bo-cho-service"
+  ],
+  "meta-2015-software-raid-wal": [
+   "batching-va-round-trip",
+   "failover-va-replica"
+  ],
+  "meta-2014-giraph-graph-partitioning": [
+   "sharding-va-tach-database",
+   "realtime-va-fan-out",
+   "pipeline-du-lieu-va-analytics"
+  ],
+  "meta-2014-audience-insights-query-engine": [
+   "query-planner-va-hieu-nang-truy-van",
+   "realtime-va-fan-out"
+  ],
+  "meta-2012-corona-mapreduce": [
+   "pipeline-du-lieu-va-analytics",
+   "multi-tenancy-va-co-lap-tenant",
+   "migration-khong-downtime"
+  ],
+  "meta-2013-flashcache": [
+   "cache-va-invalidation",
+   "chi-phi-ha-tang"
+  ],
+  "meta-2012-hdfs-avatarnode": [
+   "failover-va-replica",
+   "pipeline-du-lieu-va-analytics"
+  ],
+  "meta-2013-windex-provisioning": [
+   "tu-dong-hoa-van-hanh",
+   "quan-ly-fleet-va-migrate-code"
   ]
  },
  "url_slug": {
@@ -5550,7 +5616,23 @@
   "https://engineering.fb.com/2011/05/16/core-infra/how-project-triforce-prepared-our-software-stack-for-prineville/": "meta-2011-project-triforce",
   "https://engineering.fb.com/2011/07/27/core-infra/moving-an-elephant-large-scale-hadoop-data-migration-at-facebook/": "meta-2011-migrate-hadoop-30-pb",
   "https://engineering.fb.com/2011/09/15/data-center-engineering/making-facebook-self-healing/": "meta-2011-fbar-tu-sua-loi",
-  "https://engineering.fb.com/2012/01/05/web/building-timeline-scaling-up-to-hold-your-life-story/": "meta-2012-timeline"
+  "https://engineering.fb.com/2012/01/05/web/building-timeline-scaling-up-to-hold-your-life-story/": "meta-2012-timeline",
+  "https://engineering.fb.com/2012/06/13/core-infra/under-the-hood-hadoop-distributed-filesystem-reliability-with-namenode-and-avatarnode/": "meta-2012-hdfs-avatarnode",
+  "https://engineering.fb.com/2012/09/19/core-infra/monitoring-cache-with-claspin/": "meta-2012-claspin-monitoring-cache",
+  "https://engineering.fb.com/2012/11/08/core-infra/under-the-hood-scheduling-mapreduce-jobs-more-efficiently-with-corona/": "meta-2012-corona-mapreduce",
+  "https://engineering.fb.com/2013/03/05/web/mcdipper-a-key-value-cache-for-flash-storage/": "meta-2013-mcdipper-flash-cache",
+  "https://engineering.fb.com/2013/07/11/core-infra/windex-automation-for-database-provisioning/": "meta-2013-windex-provisioning",
+  "https://engineering.fb.com/2013/08/14/core-infra/scaling-apache-giraph-to-a-trillion-edges/": "meta-2013-giraph-trillion-edges",
+  "https://engineering.fb.com/2013/10/09/core-infra/flashcache-at-facebook-from-2010-to-2013-and-beyond/": "meta-2013-flashcache",
+  "https://engineering.fb.com/2013/10/22/core-infra/under-the-hood-mysql-pool-scanner-mps/": "meta-2013-mysql-pool-scanner",
+  "https://engineering.fb.com/2014/04/09/core-infra/large-scale-graph-partitioning-with-apache-giraph/": "meta-2014-giraph-graph-partitioning",
+  "https://engineering.fb.com/2014/06/05/core-infra/saving-capacity-with-hdfs-raid/": "meta-2014-hdfs-raid",
+  "https://engineering.fb.com/2014/08/08/production-engineering/making-facebook-s-software-infrastructure-more-energy-efficient-with-autoscale/": "meta-2014-autoscale-tiet-kiem-nang-luong",
+  "https://engineering.fb.com/2014/10/09/production-engineering/building-mobile-first-infrastructure-for-messenger/": "meta-2014-messenger-mobile-first",
+  "https://engineering.fb.com/2014/11/05/production-engineering/introducing-proxygen-facebook-s-c-http-framework/": "meta-2014-proxygen",
+  "https://engineering.fb.com/2014/11/10/web/audience-insights-query-engine-in-memory-integer-store-for-social-analytics/": "meta-2014-audience-insights-query-engine",
+  "https://engineering.fb.com/2015/03/10/production-engineering/serving-facebook-multifeed-efficiency-performance-gains-through-redesign/": "meta-2015-multifeed-redesign",
+  "https://engineering.fb.com/2015/12/28/core-infra/improving-software-raid-with-a-write-ahead-log/": "meta-2015-software-raid-wal"
  },
  "skipped": {
   "https://engineering.zalando.com/posts/2016/07/scaling-our-tech-organization-and-architecture.html": "chỉ là link video talk, không có nội dung",
@@ -5755,6 +5837,8 @@
   "https://engineering.fb.com/2008/10/14/core-infra/10-billion-photos/": "bài mốc số liệu (10 tỉ ảnh, 163 từ), không có quyết định kỹ thuật; hệ lưu ảnh ở meta-2009-haystack-luu-tru-anh (đợt 62)",
   "https://engineering.fb.com/2009/06/15/web/chat-reaches-1-billion-messages-sent-per-day/": "bài mốc số liệu (1 tỉ tin/ngày, 308 từ), chi tiết kỹ thuật duy nhất là bỏ header HTTP để giảm memory; kiến trúc Chat ở meta-2009-chat-stability (đợt 62)",
   "https://engineering.fb.com/2010/02/08/data-center-engineering/site-reliability-engineering-at-facebook/": "bài giới thiệu team SRE (vai trò, tỉ lệ user/kỹ sư), không có quyết định kỹ thuật cụ thể (đợt 62)",
-  "https://engineering.fb.com/2010/12/02/core-infra/the-full-stack-part-i/": "bài luận chung về tư duy full-stack và hiệu năng (ví dụ giả định), không mô tả hệ thống hay quyết định của Facebook (đợt 62)"
+  "https://engineering.fb.com/2010/12/02/core-infra/the-full-stack-part-i/": "bài luận chung về tư duy full-stack và hiệu năng (ví dụ giả định), không mô tả hệ thống hay quyết định của Facebook (đợt 62)",
+  "https://engineering.fb.com/2012/03/19/core-infra/the-2012-facebook-hacker-cup-world-champion-is-crowned/": "Meta queue đợt 63: tin kết quả cuộc thi lập trình Hacker Cup 2012, không phải bài kỹ thuật",
+  "https://engineering.fb.com/2013/12/10/android/under-the-hood-building-and-open-sourcing-the-rebound-animation-library-for-android/": "Meta queue đợt 63: thư viện animation UI Android (open source), không phải quyết định kỹ thuật hệ thống hay incident"
  }
 }

@@ -2219,6 +2219,28 @@ for k, add, story in [
  " Đợt 62 lấp giai đoạn 2008–2012 và thêm ba bài 2025–2026. Thời Facebook: data center thứ hai ở Virginia với cache invalidation theo replication stream [[meta-2008-scaling-out-virginia]], Cassandra cho Inbox Search [[meta-2008-cassandra]], Hive trên Hadoop [[meta-2009-hive]] rồi cuộc dời warehouse 30 PB [[meta-2011-migrate-hadoop-30-pb]]. Ở tầng web có typeahead [[meta-2010-typeahead]], BigPipe [[meta-2010-bigpipe]], live commenting [[meta-2011-live-commenting]] và Timeline [[meta-2012-timeline]]; Messages có application server trên HBase [[meta-2011-messages-application-server]]; MySQL có backup physical [[meta-2011-mysql-backup-xtrabackup]]. Năm 2011 Facebook tự thiết kế data center Prineville [[meta-2011-data-center-prineville]], chuẩn bị phần mềm bằng region giả lập Triforce [[meta-2011-project-triforce]] và tự động khắc phục lỗi server bằng FBAR [[meta-2011-fbar-tu-sua-loi]]. Thời Meta: reliability phần cứng AI [[meta-2025-do-tin-cay-phan-cung-ai]], bài tắt điện tức thì cả region [[meta-2026-instant-power-loss-storm]] và proxy ZGateway trước ZippyDB [[meta-2026-zgateway]]."),
 ]:
     name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
+# Đợt 63 (2026-11-03): luồng timeline theo công ty, Meta đợt 5: 16 bài priority 2 kế tiếp (2012–2015); không có công ty mới
+for k, add, story in [
+ ("meta", [
+ (2012, "3. Quy mô lớn", "Avatarnode: Namenode HDFS có Standby nóng qua ZooKeeper, Datanode gửi block report cho cả hai, failover làm tay; bỏ khoảng 50% downtime bảo trì.", "meta-2012-hdfs-avatarnode"),
+ (2012, "3. Quy mô lớn", "Claspin: heatmap mỗi pixel một host, màu theo stat nóng nhất so với threshold, để giám sát memcache và TAO.", "meta-2012-claspin-monitoring-cache"),
+ (2012, "3. Quy mô lớn", "Corona thay scheduler Hadoop MapReduce: cluster manager tách khỏi job tracker mỗi job, push thay heartbeat, rollout theo team trong ba tháng.", "meta-2012-corona-mapreduce"),
+ (2013, "3. Quy mô lớn", "McDipper: cache trên flash nói protocol memcache, delete hold-off; giảm tới 90% server ở pool lớn, hai tier McDipper cache ảnh trước Haystack.", "meta-2013-mcdipper-flash-cache"),
+ (2013, "3. Quy mô lớn", "Windex: state machine cấp lại host MySQL cho spare pool, retry có giới hạn, kiểm tra lại state trước mỗi bước.", "meta-2013-windex-provisioning"),
+ (2013, "3. Quy mô lớn", "Giraph cho graph 1.000 tỉ cạnh: input tách vertex và edge, HiveIO, byte array thay object, sharded aggregator.", "meta-2013-giraph-trillion-edges"),
+ (2010, "3. Quy mô lớn", "Flashcache: flash trước disk dưới MySQL bằng device mapper (từ 2010); bản 3.x năm 2013 nâng hit rate từ 60% lên 80%.", "meta-2013-flashcache"),
+ (2013, "3. Quy mô lớn", "MPS: state machine không state riêng tự động copy, promote, replace MySQL theo decision matrix (state, problem).", "meta-2013-mysql-pool-scanner"),
+ (2014, "3. Quy mô lớn", "Graph partitioning trên Giraph để shard theo bạn bè thay hash ID; 76–77% cạnh cục bộ, page rank nhanh gấp đôi.", "meta-2014-giraph-graph-partitioning"),
+ (2013, "3. Quy mô lớn", "HDFS RAID theo thư mục (XOR rồi Reed-Solomon theo tuổi dữ liệu) giải small file problem; hàng chục PB tiết kiệm tới cuối 2013.", "meta-2014-hdfs-raid"),
+ (2014, "3. Quy mô lớn", "Autoscale: load balancer dồn tải vào active pool do PI controller chọn cỡ; điện web cluster giảm 10–15% mỗi ngày.", "meta-2014-autoscale-tiet-kiem-nang-luong"),
+ (2014, "3. Quy mô lớn", "Messenger mobile-first: snapshot + delta qua MQTT, Thrift thay JSON, Iris là queue có thứ tự với con trỏ riêng cho app và storage.", "meta-2014-messenger-mobile-first"),
+ (2011, "3. Quy mô lớn", "Proxygen: HTTP stack C++ tự viết (session, codec, transaction, handler) làm lõi chung cho load balancer và hơn một chục hệ (từ 2011).", "meta-2014-proxygen"),
+ (2014, "3. Quy mô lớn", "Query engine Audience Insights: số nguyên trong memory, bitmap cộng dồn, fan-out cắt leaf chậm; p99 giảm hơn 90%.", "meta-2014-audience-insights-query-engine"),
+ (2015, "3. Quy mô lớn", "Multifeed tách aggregator nặng CPU và leaf nặng memory ra hai loại server; RAM giảm 75–80%.", "meta-2015-multifeed-redesign"),
+ (2015, "3. Quy mô lớn", "Software RAID 5 với write-ahead log trên SSD bịt write hole, rebuild chỉ replay log; merge vào Linux 4.4.", "meta-2015-software-raid-wal")],
+ " Đợt 63 lấp giai đoạn 2012–2015, vẫn thời Facebook. Dữ liệu lớn: Standby cho Namenode [[meta-2012-hdfs-avatarnode]], scheduler Corona [[meta-2012-corona-mapreduce]], Giraph cho graph 1.000 tỉ cạnh [[meta-2013-giraph-trillion-edges]] rồi graph partitioning để shard theo bạn bè [[meta-2014-giraph-graph-partitioning]], HDFS RAID [[meta-2014-hdfs-raid]] và query engine Audience Insights [[meta-2014-audience-insights-query-engine]]. Cache và storage: heatmap Claspin [[meta-2012-claspin-monitoring-cache]], McDipper trên flash [[meta-2013-mcdipper-flash-cache]], Flashcache dưới MySQL [[meta-2013-flashcache]], write-ahead log cho software RAID [[meta-2015-software-raid-wal]]. MySQL được vận hành tự động bằng MPS [[meta-2013-mysql-pool-scanner]] và Windex [[meta-2013-windex-provisioning]]. Ở serving layer: Proxygen [[meta-2014-proxygen]], Autoscale tiết kiệm điện [[meta-2014-autoscale-tiet-kiem-nang-luong]], Messenger mobile-first với Iris [[meta-2014-messenger-mobile-first]] và Multifeed tách aggregator khỏi leaf [[meta-2015-multifeed-redesign]]."),
+]:
+    name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
 for slug, (name, story, rows) in C.items():
     p = W / "companies" / f"{slug}.md"
     srcs = sorted({r[3] for r in rows}); assert all(s in src for s in srcs), slug

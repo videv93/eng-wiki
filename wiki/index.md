@@ -127,7 +127,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - [[memgraph]]: Memgraph (2026–2026, 3 nguồn)
 - [[memsql]]: MemSQL (SingleStore) (2012–2012, 1 nguồn)
 - [[mercari]]: Mercari (2019–2026, 25 nguồn)
-- [[meta]]: Meta (2008–2026, 77 nguồn)
+- [[meta]]: Meta (2008–2026, 93 nguồn)
 - [[microsoft]]: Microsoft (2021–2021, 1 nguồn)
 - [[miro]]: Miro (2020–2023, 4 nguồn)
 - [[monzo]]: Monzo (2019–2024, 9 nguồn)
@@ -232,6 +232,9 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2011 · [[netflix-2011-bai-hoc-aws-outage]]: Lessons Netflix Learned from the AWS Outage
 - 2011 · [[twilio-2011-ha-cloud]]: Scaling High-Availability Infrastructure in the Cloud
 - 2012 · [[memsql-2012-kien-truc]]: MemSQL Architecture - The Fast (MVCC, InMem, LockFree, CodeGen) And Familiar (SQL)
+- 2012 · [[meta-2012-claspin-monitoring-cache]]: Monitoring cache with Claspin (2012)
+- 2012 · [[meta-2012-corona-mapreduce]]: Under the Hood: Scheduling MapReduce jobs more efficiently with Corona (2012)
+- 2012 · [[meta-2012-hdfs-avatarnode]]: Under the Hood: HDFS reliability with Namenode and Avatarnode (2012)
 - 2012 · [[meta-2012-timeline]]: Building Timeline: Scaling up to hold your life story (2012)
 - 2012 · [[netflix-2012-su-co-dem-giang-sinh]]: A Closer Look at the Christmas Eve Outage
 - 2012 · [[whatsapp-2012-2-trieu-ket-noi]]: 1 million is so 2011
@@ -244,10 +247,15 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2013 · [[linkedin-2013-databus]]: Open sourcing Databus: LinkedIn's low latency change data capture system
 - 2013 · [[linkedin-2013-restli]]: Rest.li: RESTful Service Architecture at Scale
 - 2013 · [[linkedin-2013-the-log]]: The Log: What every software engineer should know about real-time data's unifying abstraction
+- 2013 · [[meta-2013-flashcache]]: Flashcache at Facebook: From 2010 to 2013 and beyond (2013)
+- 2013 · [[meta-2013-giraph-trillion-edges]]: Scaling Apache Giraph to a trillion edges (2013)
 - 2013 · [[meta-2013-graph-search]]: Under the Hood: Building out the infrastructure for Graph Search
+- 2013 · [[meta-2013-mcdipper-flash-cache]]: McDipper: A key-value cache for Flash storage (2013)
+- 2013 · [[meta-2013-mysql-pool-scanner]]: Under the hood: MySQL Pool Scanner (MPS) (2013)
 - 2013 · [[meta-2013-presto]]: Presto: interacting with petabytes of data at Facebook (2013)
 - 2013 · [[meta-2013-rocksdb]]: Under the Hood: Building and open-sourcing RocksDB (2013)
 - 2013 · [[meta-2013-tao]]: TAO: the power of the graph (2013)
+- 2013 · [[meta-2013-windex-provisioning]]: Windex: Automation for database provisioning (2013)
 - 2013 · [[meta-2013-wormhole-pubsub]]: Wormhole pub/sub system (2013)
 - 2013 · [[netflix-2013-active-active-multi-region]]: Active-Active for Multi-Regional Resiliency
 - 2013 · [[netflix-2013-scryer-predictive-autoscaling]]: Scryer: Netflix's Predictive Auto Scaling Engine
@@ -265,12 +273,18 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2014 · [[linkedin-2014-network-distribution]]: Maximizing Our Publishing Platform Reach with Network Distribution
 - 2014 · [[linkedin-2014-pinot]]: Real-time Analytics at Massive Scale with Pinot
 - 2014 · [[linkedin-2014-questioning-lambda]]: Questioning the Lambda Architecture
+- 2014 · [[meta-2014-audience-insights-query-engine]]: Audience Insights query engine: In-memory integer store for social analytics (2014)
+- 2014 · [[meta-2014-autoscale-tiet-kiem-nang-luong]]: Making Facebook's software infrastructure more energy efficient with Autoscale (2014)
 - 2014 · [[meta-2014-data-center-fabric]]: Introducing data center fabric: the next-generation Facebook data center network (2014)
 - 2014 · [[meta-2014-data-warehouse-300-pb]]: Scaling the Facebook data warehouse to 300 PB (2014)
+- 2014 · [[meta-2014-giraph-graph-partitioning]]: Large-scale graph partitioning with Apache Giraph (2014)
+- 2014 · [[meta-2014-hdfs-raid]]: Saving capacity with HDFS RAID (2014)
 - 2014 · [[meta-2014-hydrabase]]: HydraBase – The evolution of HBase@Facebook (2014)
 - 2014 · [[meta-2014-link-imbalance-metastable]]: Solving the mystery of link imbalance: a metastable failure state at scale (2014)
 - 2014 · [[meta-2014-mcrouter]]: Introducing mcrouter: A memcached protocol router (2014)
+- 2014 · [[meta-2014-messenger-mobile-first]]: Building Mobile-First Infrastructure for Messenger (2014)
 - 2014 · [[meta-2014-mysql-gtid]]: Lessons from Deploying MySQL GTID at Scale
+- 2014 · [[meta-2014-proxygen]]: Introducing Proxygen, Facebook's C++ HTTP framework (2014)
 - 2014 · [[netflix-2014-presto-tren-aws]]: Using Presto in our Big Data Platform on AWS
 - 2014 · [[pinterest-2014-analytics-pipeline]]: Behind the Pins: Building Analytics
 - 2014 · [[soundcloud-2014-roshi]]: Roshi: a CRDT system for timestamped events
@@ -297,6 +311,8 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2015 · [[linkedin-2015-restli-2x-nang-cap-giao-thuc]]: Rest.li 2.x and a Protocol Upgrade Story
 - 2015 · [[medium-2015-hotspot-dynamodb]]: How Medium Detects Hotspots in DynamoDB using ElasticSearch, Logstash and Kibana
 - 2015 · [[meta-2015-cold-storage]]: Under the hood: Facebook's cold storage system (2015)
+- 2015 · [[meta-2015-multifeed-redesign]]: Serving Facebook Multifeed: Efficiency, performance gains through redesign (2015)
+- 2015 · [[meta-2015-software-raid-wal]]: Improving software RAID with a write-ahead log (2015)
 - 2015 · [[pinterest-2015-sharding-mysql]]: Sharding Pinterest: How we scaled our MySQL fleet
 - 2015 · [[pinterest-2015-yeu-mysql]]: Learn to stop using shiny new things and love MySQL
 - 2015 · [[riotgames-2015-chat-phan-2-servers]]: Chat Service Architecture: Servers
