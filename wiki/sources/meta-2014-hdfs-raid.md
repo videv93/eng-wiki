@@ -20,7 +20,7 @@ fulltext: true
 
 ## Bối cảnh
 - HDFS mặc định replicate 3 lần. HDFS RAID dùng erasure code giảm replication thực tế, an toàn nhờ parity: XOR giữ file ở replication 2 cộng 1 parity block mỗi 10 block (2,2); Reed-Solomon giữ replication 1 cộng 4 parity block (1,4).
-- Trên production, dung lượng tiết kiệm thấp hơn dự kiến nhiều vì "small file problem": file dưới ba block không tiết kiệm được gì, mà hơn 50% file trong cluster là file nhỏ.
+- Trên production, tiết kiệm thấp hơn dự kiến vì "small file problem": file dưới ba block không tiết kiệm được gì, mà hơn 50% file là file nhỏ.
 
 ## Thay đổi chính
 - **Directory RAID:** file trong thư mục lá của Hive hầu như không đổi sau khi tạo, nên Facebook coi cả thư mục như một file nhiều block (xếp theo chữ cái) với một parity file.

@@ -20,7 +20,7 @@ fulltext: true
 
 ## Bối cảnh
 - Protocol cũ là pull: app nhận push notification nhẹ, rồi gửi query HTTPS phức tạp và nhận JSON rất lớn chứa cả conversation, tốn data trên network đắt và bandwidth thấp.
-- Server ghi message xuống disk rồi app mới đọc từ disk, nên một storage tier vừa phục vụ realtime vừa giữ toàn bộ lịch sử; cách này không scale cho sync realtime.
+- Server ghi message xuống disk rồi app mới đọc từ disk, nên một storage tier vừa phục vụ realtime vừa giữ toàn bộ lịch sử, không scale cho sync realtime.
 
 ## Thay đổi chính
 - **Client: snapshot + delta push qua MQTT.** App lấy snapshot một lần (thường là lần pull HTTPS duy nhất), rồi nhận delta qua MQTT, áp vào bản local. Payload đổi từ JSON sang Thrift, nhỏ đi khoảng 50%.
