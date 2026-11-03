@@ -1,7 +1,7 @@
 ---
 type: concept
 name: Query planner và hiệu năng truy vấn
-sources: [gocardless-2019-postgres-query-planner, zerodha-2021-working-with-postgresql, render-2024-postgres-stats, neon-2026-cai-thien-do-tin-cay, render-2024-postgres-query-don-gian, tigerdata-2026-chi-phi-mot-insert, tigerdata-2026-composite-index-chi-phi-ghi, clickhouse-2026-clickstack-nhanh-5-lan, snowflake-2026-optima-planning, tigerdata-2026-sizing-bang-iiot, elastic-2026-knn-filter-post-filtering, qdrant-2026-filtered-vector-search-acorn, uber-2026-export-workload-tiet-kiem, doordash-2018-enforce-timeout, linkedin-2020-liquid-phan-2, meta-2009-hive]
+sources: [gocardless-2019-postgres-query-planner, zerodha-2021-working-with-postgresql, render-2024-postgres-stats, neon-2026-cai-thien-do-tin-cay, render-2024-postgres-query-don-gian, tigerdata-2026-chi-phi-mot-insert, tigerdata-2026-composite-index-chi-phi-ghi, clickhouse-2026-clickstack-nhanh-5-lan, snowflake-2026-optima-planning, tigerdata-2026-sizing-bang-iiot, elastic-2026-knn-filter-post-filtering, qdrant-2026-filtered-vector-search-acorn, uber-2026-export-workload-tiet-kiem, doordash-2018-enforce-timeout, linkedin-2020-liquid-phan-2, meta-2009-hive, meta-2014-audience-insights-query-engine]
 ---
 # Query planner và hiệu năng truy vấn
 
@@ -18,6 +18,7 @@ Trang này nói về **plan, thống kê và chi phí của index** trong một 
 
 ## Diễn tiến theo thời gian
 - **2009 · Facebook:** compiler của Hive dịch SQL thành chuỗi job map/reduce với predicate pushdown, column pruning, join phía map; group by trên cột skew tách hai job (partial aggregate ngẫu nhiên rồi hash theo cột). [[meta-2009-hive]]
+- **2014 · Facebook:** query engine của Audience Insights trên số nguyên trong memory: bitmap cộng dồn biến lọc khoảng thành một XOR (lọc từ khoảng 50 ms xuống dưới 5 ms), layout theo cột, ID 32-bit liên tục để bỏ hash khi group-by. [[meta-2014-audience-insights-query-engine]]
 - **2018 · DoorDash:** Query nặng nhất trên staging theo Performance Insights cần instance lớn gấp 1.000 lần; trên Aurora, I/O bất ngờ có thể làm replica tự khởi động lại. `statement_timeout` thấp chặn query xấu trước khi bão hoà CPU/I/O. [[doordash-2018-enforce-timeout]]
 - **2019 · GoCardless:** DB Postgres khoảng 2 TB, bảng `payment_transitions` gần nửa tỉ dòng. Query `WHERE payout_id = … ORDER BY id LIMIT 1` đột ngột chậm vì `n_distinct` của `payout_id` bị ước **25.650 thay vì khoảng 3,5 triệu**; planner tưởng mỗi payout có khoảng 2.600 dòng nên chọn quét primary key "để dừng sớm", thực tế quét khoảng 17,5 triệu dòng. Root cause: `ANALYZE` lấy mẫu theo page, mà các dòng cùng payout nằm cạnh nhau trên đĩa, nên mẫu bị lệch; phải tăng statistics target của cột lên 5.000 mới ổn định. [[gocardless-2019-postgres-query-planner]]
 - **2020 · LinkedIn:** LIquid: planner tĩnh theo thống kê cấp bảng thua self-join trên dữ liệu skew; planner động thoả ràng buộc rẻ nhất trước, dựa trên kích thước tập đọc được trong 1 L3 miss; tránh tích Descartes giả bằng trả subgraph. [[linkedin-2020-liquid-phan-2]]
