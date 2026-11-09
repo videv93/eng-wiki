@@ -127,7 +127,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - [[memgraph]]: Memgraph (2026–2026, 3 nguồn)
 - [[memsql]]: MemSQL (SingleStore) (2012–2012, 1 nguồn)
 - [[mercari]]: Mercari (2019–2026, 25 nguồn)
-- [[meta]]: Meta (2008–2026, 93 nguồn)
+- [[meta]]: Meta (2008–2026, 109 nguồn)
 - [[microsoft]]: Microsoft (2021–2021, 1 nguồn)
 - [[miro]]: Miro (2020–2023, 4 nguồn)
 - [[monzo]]: Monzo (2019–2024, 9 nguồn)
@@ -339,7 +339,10 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2016 · [[medium-2016-tech-stack]]: The Stack That Helped Medium Drive 2.6 Millennia of Reading Time
 - 2016 · [[meta-2016-fblearner-flow]]: Introducing FBLearner Flow: Facebook's AI backbone (2016)
 - 2016 · [[meta-2016-myrocks]]: MyRocks: A space- and write-optimized MySQL database (2016)
+- 2016 · [[meta-2016-mysql-backup-validation]]: Continuous MySQL backup validation: Restoring backups (2016)
 - 2016 · [[meta-2016-netnorad]]: NetNORAD: Troubleshooting networks via end-to-end probing (2016)
+- 2016 · [[meta-2016-open-r]]: Introducing Open/R — a new modular routing platform (2016)
+- 2016 · [[meta-2016-zstandard]]: Smaller and faster data compression with Zstandard (2016)
 - 2016 · [[netflix-2016-billing-migration-phan-1]]: Netflix Billing Migration to AWS
 - 2016 · [[netflix-2016-billing-migration-phan-2]]: Netflix Billing Migration to AWS — Part II
 - 2016 · [[netflix-2016-billing-migration-phan-3]]: Netflix Billing Migration to AWS — Part III
@@ -383,6 +386,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2017 · [[linkedin-2017-multi-cluster-monolith]]: Improving Resiliency and Stability of a Large-scale Monolithic API Service
 - 2017 · [[linkedin-2017-project-waterbear]]: Resilience Engineering at LinkedIn with Project Waterbear
 - 2017 · [[linkedin-2017-venice-helix]]: Building Venice with Apache Helix
+- 2017 · [[meta-2017-beringei-time-series]]: Beringei: A high-performance time series storage engine (2017)
 - 2017 · [[meta-2017-innodb-sang-myrocks]]: Migrating a database from InnoDB to MyRocks (2017)
 - 2017 · [[meta-2017-logdevice]]: LogDevice: a distributed data store for logs (2017)
 - 2017 · [[pinterest-2017-distributed-tracing]]: Distributed tracing at Pinterest with new open source tools
@@ -432,8 +436,16 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2018 · [[lyft-2018-fraud-shallow-sang-deep]]: From shallow to deep learning in fraud
 - 2018 · [[medium-2018-microservice-architecture]]: Microservice Architecture at Medium
 - 2018 · [[meta-2018-akkio]]: Managing data store locality at scale with Akkio (2018)
+- 2018 · [[meta-2018-backbone-zero-touch-provisioning]]: Scaling the Facebook backbone through Zero Touch Provisioning (2018)
+- 2018 · [[meta-2018-fabric-aggregator]]: Fabric Aggregator: A flexible solution to our traffic demand (2018)
+- 2018 · [[meta-2018-fizz-tls13]]: Deploying TLS 1.3 at scale with Fizz, a performant open source TLS library (2018)
+- 2018 · [[meta-2018-hyperloglog-presto]]: HyperLogLog in Presto: A significantly faster way to handle cardinality estimation (2018)
+- 2018 · [[meta-2018-katran-l4-load-balancer]]: Open-sourcing Katran, a scalable network load balancer (2018)
+- 2018 · [[meta-2018-location-aware-distribution]]: Location-Aware Distribution: Configuring servers at scale (2018)
 - 2018 · [[meta-2018-messenger-storage]]: Migrating Messenger storage to optimize performance (2018)
+- 2018 · [[meta-2018-oomd]]: Open-sourcing oomd, a new approach to handling OOMs (2018)
 - 2018 · [[meta-2018-predictive-test-selection]]: Predictive test selection
+- 2018 · [[meta-2018-spiral-self-tuning]]: Spiral: Self-tuning services via real-time machine learning (2018)
 - 2018 · [[mozilla-2018-firefox-sync-private-by-design]]: Private by Design: How we built Firefox Sync
 - 2018 · [[netflix-2018-bai-hoc-cong-cu-observability]]: Lessons from Building Observability Tools at Netflix
 - 2018 · [[netflix-2018-edge-load-balancing]]: Rethinking Netflix's Edge Load Balancing
@@ -504,9 +516,12 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2019 · [[linkedin-2019-thirdeye-smart-alerts]]: Smart alerts in ThirdEye, LinkedIn's real-time monitoring platform
 - 2019 · [[lyft-2019-amundsen]]: Amundsen — Lyft's data discovery & metadata engine
 - 2019 · [[mercari-2019-giao-dich-thanh-toan]]: Payment Transaction Management in Microservices
+- 2019 · [[meta-2019-aria-presto]]: Aria Presto: Making table scan more efficient (2019)
 - 2019 · [[meta-2019-delos]]: Delos: simple, flexible storage for the Facebook control plane (2019)
+- 2019 · [[meta-2019-dhcplb-server]]: Extending DHCPLB: The path from load balancer to server (2019)
 - 2019 · [[meta-2019-f16-minipack]]: Reinventing Facebook's data center network (2019)
 - 2019 · [[meta-2019-scribe]]: Scribe: Transporting petabytes per hour via a distributed, buffered queueing system (2019)
+- 2019 · [[meta-2019-service-encryption]]: Building Facebook's service encryption infrastructure (2019)
 - 2019 · [[meta-2019-twine]]: Efficient, reliable cluster management at scale with Twine (2019)
 - 2019 · [[monzo-2019-quan-ly-secret]]: How our security team handle secrets
 - 2019 · [[monzo-2019-tien-hoa-on-call]]: How we've evolved on-call
@@ -590,6 +605,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2020 · [[medium-2020-email-digest]]: Scaling Email Infrastructure for Medium Digest
 - 2020 · [[meta-2020-facebook-com-tech-stack]]: Rebuilding our tech stack for the new Facebook.com
 - 2020 · [[meta-2020-live-streaming]]: How we scale Live streaming for millions of viewers simultaneously (2020)
+- 2020 · [[meta-2020-messenger-lightspeed]]: Project LightSpeed: Rewriting the Messenger codebase for a faster, smaller, and simpler messaging app (2020)
 - 2020 · [[meta-2020-quic]]: How Facebook is bringing QUIC to billions (2020)
 - 2020 · [[meta-2020-shard-manager]]: Scaling services with Shard Manager (2020)
 - 2020 · [[meta-2020-throughput-autoscaling]]: Throughput autoscaling: Dynamic sizing for Facebook.com (2020)
