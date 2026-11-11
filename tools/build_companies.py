@@ -2286,6 +2286,29 @@ for k, add, story in [
 ]:
     name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
 
+# Đợt 66 (2026-11-11): luồng timeline theo công ty, Meta đợt 8: 16 bài priority 2 kế tiếp (2022–2024); không có công ty mới
+for k, add, story in [
+ ("meta", [
+ (2022, "3. Quy mô lớn", "Tầng DPP tách khỏi trainer cho data ingestion của ML; feature flattening, reordering và FlatMaps cắt 35–45% power budget cho ingestion.", "meta-2022-ml-data-ingestion"),
+ (2022, "3. Quy mô lớn", "Instagram đóng gói lại frame progressive thành ABR cơ bản thay vì transcode: chi phí giảm 94%, watch time encoding advanced tăng 33%.", "meta-2022-instagram-video-compute"),
+ (2022, "3. Quy mô lớn", "Tulip: format logging binary trên Thrift, field ID do hệ thống gán và giữ vĩnh viễn, thay Hive Text và JSON.", "meta-2022-tulip"),
+ (2022, "3. Quy mô lớn", "Code review: metric P75 Time In Review kèm guardrail Eyeball Time; Next Reviewable Diff, reviewer recommendation mới, Nudgebot.", "meta-2022-code-review-time"),
+ (2022, "3. Quy mô lớn", "Quyết định đưa PTP vào mọi data center thay NTP: hardware timestamp, chỉ transparent clock, Time Appliance tự làm.", "meta-2022-ptp-future-computing"),
+ (2022, "3. Quy mô lớn", "Kiến trúc PTP: Time Card, server ptp4u bằng Go hơn một triệu client mỗi máy, API fbclock trả Window of Uncertainty, linearizability check.", "meta-2022-ptp-deployment"),
+ (2023, "3. Quy mô lớn", "Migrate hơn 30.000 logging schema sang Tulip: mixed mode trên cùng stream, Reader cho consumer, shadow logger, tự chọn schema đã sẵn sàng.", "meta-2023-tulip-migration"),
+ (2023, "3. Quy mô lớn", "Async tier làm lại: tailer cho từng nguồn push tới scheduler chung, delay service để stream giữ at-least-once.", "meta-2023-async-computing-learnings"),
+ (2014, "3. Quy mô lớn", "FBiOS 2014–2020: ComponentKit thay Core Data/MVC, dylib lazy load cho startup, plugin system sinh từ Buck, giấu C++ để dùng Swift (bài 2023).", "meta-2023-facebook-ios-architecture"),
+ (2023, "3. Quy mô lớn", "Buck2 viết lại bằng Rust: rule Starlark tách khỏi core, một dependency graph incremental; build nhanh gấp đôi Buck1.", "meta-2023-buck2"),
+ (2023, "3. Quy mô lớn", "Millisampler: tc filter eBPF lấy mẫu traffic ở chu kỳ 100 µs tới 10 ms trên mọi server.", "meta-2023-millisampler"),
+ (2023, "3. Quy mô lớn", "Instagram Explore: retrieval Two Tower với ANN, rank hai tầng (distillation, MTML), tính sẵn giờ thấp điểm.", "meta-2023-instagram-explore"),
+ (2024, "3. Quy mô lớn", "Hai cluster 24.576 GPU H100 (RoCE và InfiniBand) cho Llama 3; storage checkpoint trên Tectonic, scheduler theo topology.", "meta-2024-genai-infrastructure"),
+ (2024, "3. Quy mô lớn", "Logarithm: service log multi-tenant hơn 100 GB/s, tách ingestion, query, storage theo tầng, dùng cho debug training AI.", "meta-2024-logarithm"),
+ (2024, "3. Quy mô lớn", "Composable data management: execution engine Velox dùng chung cho hơn 10 engine, Presto hiệu quả hơn 3–10 lần.", "meta-2024-composable-data-management"),
+ (2024, "3. Quy mô lớn", "Training LLM: Grand Teton sửa cho H100 700 W, capacity dự phòng để restart job, collective theo topology trên RoCE và InfiniBand.", "meta-2024-llm-training-at-scale")],
+ " Đợt 66 đi tiếp giai đoạn 2022–2024 (Meta). Dữ liệu: ingestion cho training ML [[meta-2022-ml-data-ingestion]], format logging Tulip [[meta-2022-tulip]] và cuộc migration của nó [[meta-2023-tulip-migration]], execution engine Velox dùng chung [[meta-2024-composable-data-management]]. Hạ tầng AI: cluster GPU cho GenAI [[meta-2024-genai-infrastructure]], training LLM [[meta-2024-llm-training-at-scale]], gợi ý Instagram Explore [[meta-2023-instagram-explore]]. Thời gian và network: PTP [[meta-2022-ptp-future-computing]] [[meta-2022-ptp-deployment]], đo traffic dưới millisecond [[meta-2023-millisampler]]. Nền tảng và vận hành: Async tier làm lại [[meta-2023-async-computing-learnings]], log Logarithm [[meta-2024-logarithm]], compute video Instagram [[meta-2022-instagram-video-compute]]. Công cụ kỹ sư: code review [[meta-2022-code-review-time]], Buck2 [[meta-2023-buck2]], kiến trúc app iOS từ thời Facebook [[meta-2023-facebook-ios-architecture]]."),
+]:
+    name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
+
 for slug, (name, story, rows) in C.items():
     p = W / "companies" / f"{slug}.md"
     srcs = sorted({r[3] for r in rows}); assert all(s in src for s in srcs), slug
