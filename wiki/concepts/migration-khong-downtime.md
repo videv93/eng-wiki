@@ -188,6 +188,8 @@ Hệ thống đang chạy thật (gọi xe, chat, thiết kế) không được 
 27. **Cầu nối chạy được hai chiều cho phép đổi cả lá lẫn khung mà không có cutover;** "xong" là lúc giàn giáo cũ hết việc. [[doximity-2026-newsfeed-ios-sang-swiftui]]
 28. **Giả định ngầm về latency của kho cũ cũng phải migrate:** shadow read khớp giá trị và latency từng truy vấn vẫn bỏ sót vòng lặp N+1 vốn được Redis che; theo dõi thêm thời gian của vòng việc, và bỏ yêu cầu latency khỏi thiết kế (gọi đồng thời, chịu ảnh chụp trạng thái hơi cũ) thay vì chọn hằng số gom batch gắn với số đo hôm nay. [[vercel-2026-migrate-database-moi-build]]
 
+- Đọc sâu (trả phí): [[mysql-o-facebook-meta-2008-2023]] (15 năm MySQL ở Facebook/Meta: replica set là đơn vị migrate, so sánh bằng shadow và checksum, cái giá trả ở lần migration sau).
+
 ## Câu hỏi mở
 - Dual write (Discord, Slack, Shopify 2025, Wix, Quora) hay replication/CDC + cutover (GitHub, Figma, Cloudflare)? Figma tránh dual write vì nhất quán; Cloudflare tự viết CDC bằng trigger thay vì pgLogical vì cần chuyển được hai chiều và audit được. Các nguồn không so sánh trực tiếp. Tạm hiểu: dual write hợp khi đổi *loại* kho dữ liệu (không replicate được với nhau, như Cassandra → DynamoDB, HBase → MyRocks); replication/CDC hợp khi cùng engine.
 - Liên hệ: [[ha-tang-tim-kiem]] (reshape search index online, re-index), [[pipeline-du-lieu-va-analytics]] (shadow/reverse shadow cho pipeline dữ liệu, đổi định dạng data lake).

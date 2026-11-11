@@ -129,6 +129,8 @@ Trang này nói về cơ chế bên trong một cluster hay một kho dữ liệ
 20. **Hệ đồng thuận mạnh thêm node là thêm độ bền, không thêm tốc độ** (etcd 2017); và replica không thay được PITR khi lỗi logic đã nhân bản, nên thời gian restore phải được biết trước (Neon 2026). [[etcd-2017-trien-khai-tren-aws]] [[neon-2026-restore-theo-branch]]
 21. **Hot standby rẻ khi phần đắt nhất được tách khỏi vòng đời process và dùng chung;** trong cùng máy, cơ chế kernel tự dọn khi process chết (file lock) đủ để bầu active, không cần lease. [[nvidia-2026-dynamo-shadow-engine]]
 
+- Đọc sâu (trả phí): [[mysql-o-facebook-meta-2008-2023]] (failover MySQL ở Facebook/Meta từ GTID 2014 tới Raft 2023, và quyết định dời dần vào trong database).
+
 ## Câu hỏi mở
 - RPO=0 xuyên region có giá bao nhiêu latency? WarpStream nói khoảng 80–100 ms p50 ([[warpstream-2025-chiu-su-co-region]]); chưa có nguồn đối chiếu từ phía DB quan hệ.
 - Postmortem **mất dữ liệu thật**: đã có GitLab 2017 ([[gitlab-2017-postmortem-mat-du-lieu-db]]), nhưng gốc là thao tác tay khi dựng lại replica và backup hỏng, không phải failover sai. Vẫn thiếu nguồn về mất dữ liệu do promote replica trễ hay split-brain trong production.

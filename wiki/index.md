@@ -53,6 +53,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - [[xu-ly-su-co-va-on-call]]: Xử lý incident và on-call
 
 ## Deep-dives
+- [[mysql-o-facebook-meta-2008-2023]]: Giữ MySQL, thay mọi thứ bên dưới: 15 năm MySQL ở Facebook và Meta (2008–2023) (trả phí)
 - [[tai-do-chinh-he-thong-tao-ra]]: Khi chính hệ thống là đám đông: tải tự gây ra (2006–2026) (trả phí)
 
 ## Companies
