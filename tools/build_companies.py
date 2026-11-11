@@ -2241,6 +2241,28 @@ for k, add, story in [
  " Đợt 63 lấp giai đoạn 2012–2015, vẫn thời Facebook. Dữ liệu lớn: Standby cho Namenode [[meta-2012-hdfs-avatarnode]], scheduler Corona [[meta-2012-corona-mapreduce]], Giraph cho graph 1.000 tỉ cạnh [[meta-2013-giraph-trillion-edges]] rồi graph partitioning để shard theo bạn bè [[meta-2014-giraph-graph-partitioning]], HDFS RAID [[meta-2014-hdfs-raid]] và query engine Audience Insights [[meta-2014-audience-insights-query-engine]]. Cache và storage: heatmap Claspin [[meta-2012-claspin-monitoring-cache]], McDipper trên flash [[meta-2013-mcdipper-flash-cache]], Flashcache dưới MySQL [[meta-2013-flashcache]], write-ahead log cho software RAID [[meta-2015-software-raid-wal]]. MySQL được vận hành tự động bằng MPS [[meta-2013-mysql-pool-scanner]] và Windex [[meta-2013-windex-provisioning]]. Ở serving layer: Proxygen [[meta-2014-proxygen]], Autoscale tiết kiệm điện [[meta-2014-autoscale-tiet-kiem-nang-luong]], Messenger mobile-first với Iris [[meta-2014-messenger-mobile-first]] và Multifeed tách aggregator khỏi leaf [[meta-2015-multifeed-redesign]]."),
 ]:
     name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
+# Đợt 64 (2026-11-09): luồng timeline theo công ty, Meta đợt 6: 16 bài priority 2 kế tiếp (2016–2020); không có công ty mới
+for k, add, story in [
+ ("meta", [
+ (2016, "3. Quy mô lớn", "Open/R: routing platform tự viết, KV-STORE phát tán state làm message bus, SPF kèm loop-free alternate tính sẵn, FIB gỡ next-hop hỏng không chờ SPF.", "meta-2016-open-r"),
+ (2016, "3. Quy mô lớn", "Zstandard 1.0: format nén cho CPU hiện đại (stream song song, branchless, FSE), 22 level, dictionary cho dữ liệu nhỏ; giải nén gần gấp đôi zlib.", "meta-2016-zstandard"),
+ (2016, "3. Quy mô lớn", "ORC restore thử liên tục backup MySQL (dump + binlog), chọn binlog cần replay bằng so tập GTID.", "meta-2016-mysql-backup-validation"),
+ (2013, "3. Quy mô lớn", "Beringei/Gorilla (từ 2013, open source 2017): TSDB in-memory 24 giờ thay HBase, nén delta-of-delta + XOR ít nhất 90%; 10 tỉ series.", "meta-2017-beringei-time-series"),
+ (2018, "3. Quy mô lớn", "Fabric Aggregator: thay chassis bằng nhiều switch Wedge 100 chạy BGP, hai lớp subswitch east/west và north/south scale độc lập.", "meta-2018-fabric-aggregator"),
+ (2018, "3. Quy mô lớn", "Vending Machine: ZTP qua DHCP + Python agent, các bước của MOP thành step độc lập ghép workflow cho backbone.", "meta-2018-backbone-zero-touch-provisioning"),
+ (2018, "3. Quy mô lớn", "Katran: L4 load balancer trên XDP/eBPF thay IPVS, Maglev hash có trọng số, chạy chung host với backend trong PoP.", "meta-2018-katran-l4-load-balancer"),
+ (2018, "3. Quy mô lớn", "Spiral: classifier học online thay blocklist viết tay cho reactive cache; hỗ trợ query mới từ vài tuần xuống vài phút.", "meta-2018-spiral-self-tuning"),
+ (2018, "3. Quy mô lớn", "Location-Aware Distribution thay watch của ZooKeeper bằng cây peer-to-peer phân phối config; file tới 100 MB, khoảng 40.000 subscriber mỗi distributor.", "meta-2018-location-aware-distribution"),
+ (2018, "3. Quy mô lớn", "oomd: OOM killer ở userspace theo PSI và cgroup2, kill list theo workload; livelock 30 phút biến mất.", "meta-2018-oomd"),
+ (2018, "3. Quy mô lớn", "Fizz: TLS 1.3 C++ thay Zero protocol, async mặc định, state machine kiểm lúc compile, 0-RTT có allowlist và replay cache; hơn 50% traffic.", "meta-2018-fizz-tls13"),
+ (2018, "3. Quy mô lớn", "Presto mở sketch HyperLogLog (APPROX_SET, MERGE) để roll up và đếm distinct theo cửa sổ không quét lại dữ liệu; nhanh hơn 7–1.000 lần.", "meta-2018-hyperloglog-presto"),
+ (2019, "3. Quy mô lớn", "DHCPLB viết bằng Go thay Kea single-thread làm DHCP server, A/B test qua pool stable/candidate; ít hơn 10 lần server.", "meta-2019-dhcplb-server"),
+ (2012, "3. Quy mô lớn", "Encryption giữa service: Kerberos (từ 2012) sang mutual TLS, internal CA cấp certificate lúc dựng container và derive STEK theo identity (bài 2019).", "meta-2019-service-encryption"),
+ (2019, "3. Quy mô lớn", "Aria: table scan của Presto đẩy filter xuống connector, đổi thứ tự filter theo hiệu quả, skip dòng trong reader; prototype giảm khoảng 20% CPU.", "meta-2019-aria-presto"),
+ (2020, "4. Điều chỉnh", "Project LightSpeed: viết lại Messenger iOS quanh OS, SQLite/MSYS và server broker; core code từ 1,7 triệu xuống 360.000 dòng.", "meta-2020-messenger-lightspeed")],
+ " Đợt 64 đi tiếp giai đoạn 2016–2020, vẫn thời Facebook. Network: routing platform Open/R [[meta-2016-open-r]], Fabric Aggregator ghép từ switch nhỏ [[meta-2018-fabric-aggregator]], tự động build backbone bằng Vending Machine [[meta-2018-backbone-zero-touch-provisioning]], L4 load balancer Katran trên XDP [[meta-2018-katran-l4-load-balancer]] và DHCPLB thay Kea [[meta-2019-dhcplb-server]]. Bảo mật: TLS 1.3 với Fizz [[meta-2018-fizz-tls13]] và mutual TLS thay Kerberos giữa các service [[meta-2019-service-encryption]]. Dữ liệu: Zstandard [[meta-2016-zstandard]], restore thử backup MySQL liên tục [[meta-2016-mysql-backup-validation]], TSDB in-memory Beringei [[meta-2017-beringei-time-series]], sketch HyperLogLog [[meta-2018-hyperloglog-presto]] và table scan Aria [[meta-2019-aria-presto]] trong Presto. Vận hành: config phân phối theo cây LAD [[meta-2018-location-aware-distribution]], oomd ở userspace [[meta-2018-oomd]], heuristic tự học Spiral [[meta-2018-spiral-self-tuning]]. Client: Messenger iOS viết lại trong Project LightSpeed [[meta-2020-messenger-lightspeed]]."),
+]:
+    name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
 for slug, (name, story, rows) in C.items():
     p = W / "companies" / f"{slug}.md"
     srcs = sorted({r[3] for r in rows}); assert all(s in src for s in srcs), slug
