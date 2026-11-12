@@ -2309,6 +2309,29 @@ for k, add, story in [
 ]:
     name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
 
+# Đợt 67 (2026-11-12): luồng timeline theo công ty, Meta đợt 9: 16 bài priority 2 kế tiếp (2024–2026); không có công ty mới
+for k, add, story in [
+ ("meta", [
+ (2024, "3. Quy mô lớn", "Maintenance train và OpsPlanner cho AI cluster: upgrade host stack cuốn chiếu theo domain, job stack (CUDA) luôn nhất quán, khoảng một triệu thao tác mỗi ngày.", "meta-2024-maintaining-ai-capacity"),
+ (2024, "3. Quy mô lớn", "RCA bằng LLM: heuristic thu hẹp change trong monorepo, Llama 2 7B fine-tune xếp hạng; 42% có root cause trong top 5.", "meta-2024-ai-incident-response"),
+ (2024, "3. Quy mô lớn", "Prediction robustness cho ads: Snapshot Validator chặn snapshot hỏng trước khi nhận traffic (giảm 74%), tự chặn feature và label lỗi.", "meta-2024-ml-prediction-robustness"),
+ (2024, "3. Quy mô lớn", "Tail utilization của inference ads: polling load, load counter theo model, memory bandwidth khi đặt replica; thêm 35% load không thêm capacity.", "meta-2024-tail-utilization-ads-inference"),
+ (2024, "3. Quy mô lớn", "Backend network RoCEv2 cho training: AI Zone Clos hai tầng, E-ECMP hash theo queue pair, tắt DCQCN và để bên nhận cấp phép gửi.", "meta-2024-roce-ai-training"),
+ (2024, "3. Quy mô lớn", "Privacy Aware Infrastructure: Policy Zones kiểm luồng dữ liệu theo annotation ở runtime (HHVM, Presto, Spark) thay cho point checking.", "meta-2024-privacy-aware-infrastructure"),
+ (2024, "3. Quy mô lớn", "Video app Facebook: gộp Watch và Reels (data model, UI, rồi ranking 8/2024); prefetch và head load song song, dynamic pagination do ranking quyết.", "meta-2024-video-delivery-system"),
+ (2025, "3. Quy mô lớn", "Strobelight: orchestrator 42 profiler eBPF trên mọi host, dynamic sampling có trọng số, symbolize tập trung; LBR nuôi FDO cho 200 service lớn nhất.", "meta-2025-strobelight"),
+ (2025, "3. Quy mô lớn", "Instagram hơn 1.000 model: model registry với criticality tier, launch tự động bằng replay traffic, SLO model stability theo calibration và NE.", "meta-2025-instagram-1000-models"),
+ (2025, "3. Quy mô lớn", "10X Backbone: DC metro dựng sẵn, scale up và scale out Express Backbone, ZR giảm 80–90% điện; AI Backbone nối cluster nhiều campus.", "meta-2025-10x-backbone"),
+ (2025, "3. Quy mô lớn", "LLM inference: tensor parallelism với allreduce DDA, context parallelism cho 1M token, expert parallelism cho MoE.", "meta-2025-llm-inference-parallelism"),
+ (2025, "3. Quy mô lớn", "Disaggregated Scheduled Fabric: chassis tách thành RDSW/FDSW, rải cell trên mọi path theo credit, Input Balanced Mode khi link hỏng.", "meta-2025-disaggregated-scheduled-fabric"),
+ (2025, "3. Quy mô lớn", "GEM: foundation model cỡ LLM cho ads, chuyển kiến thức xuống hàng trăm vertical model; effective training FLOPS tăng 23 lần.", "meta-2025-gem-ads-model"),
+ (2025, "3. Quy mô lớn", "Zoomer: platform profiling và debug cho mọi job AI, tự profile quanh iteration 550–555, tìm straggler và bottleneck.", "meta-2025-zoomer"),
+ (2026, "3. Quy mô lớn", "Cluster Prometheus 1 GW: tầng backend aggregation nối L2 fabric DSF và NSF giữa các toà, deep buffer cho đoạn dài.", "meta-2026-prometheus-backend-aggregation"),
+ (2026, "3. Quy mô lớn", "Adaptive Ranking Model: model ads cỡ LLM ở latency khoảng 100 ms nhờ tính phần user một lần mỗi request, FP8 chọn lọc, embedding shard nhiều GPU.", "meta-2026-adaptive-ranking-model")],
+ " Đợt 67 đi tiếp giai đoạn 2024–2026 (Meta), chủ yếu hạ tầng AI. Network cho training: RoCE [[meta-2024-roce-ai-training]], fabric DSF [[meta-2025-disaggregated-scheduled-fabric]], backbone [[meta-2025-10x-backbone]] và tầng aggregation của cluster Prometheus [[meta-2026-prometheus-backend-aggregation]]. Vận hành AI capacity: bảo trì cluster [[meta-2024-maintaining-ai-capacity]], profiling [[meta-2025-strobelight]] [[meta-2025-zoomer]], RCA bằng LLM [[meta-2024-ai-incident-response]]. Ranking và model: robustness [[meta-2024-ml-prediction-robustness]], tail utilization của inference [[meta-2024-tail-utilization-ads-inference]], hơn 1.000 model Instagram [[meta-2025-instagram-1000-models]], foundation model GEM [[meta-2025-gem-ads-model]], Adaptive Ranking Model [[meta-2026-adaptive-ranking-model]], LLM inference [[meta-2025-llm-inference-parallelism]]. Ngoài ra: privacy theo luồng dữ liệu [[meta-2024-privacy-aware-infrastructure]] và video app Facebook [[meta-2024-video-delivery-system]]."),
+]:
+    name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
+
 for slug, (name, story, rows) in C.items():
     p = W / "companies" / f"{slug}.md"
     srcs = sorted({r[3] for r in rows}); assert all(s in src for s in srcs), slug
