@@ -4719,6 +4719,74 @@
   "meta-2021-enforcing-encryption": [
    "bao-mat-ha-tang-va-secret",
    "deploy-va-release-an-toan"
+  ],
+  "meta-2023-buck2": [
+   "ci-va-build-quy-mo-lon",
+   "doi-ngon-ngu-va-runtime"
+  ],
+  "meta-2023-facebook-ios-architecture": [
+   "kien-truc-frontend",
+   "ci-va-build-quy-mo-lon"
+  ],
+  "meta-2024-logarithm": [
+   "observability-va-monitoring",
+   "tach-compute-va-storage",
+   "nen-tang-noi-bo-cho-service"
+  ],
+  "meta-2022-ml-data-ingestion": [
+   "nen-tang-ml",
+   "tach-compute-va-storage",
+   "chi-phi-ha-tang"
+  ],
+  "meta-2022-instagram-video-compute": [
+   "chi-phi-ha-tang",
+   "thu-nghiem-ab-va-experimentation"
+  ],
+  "meta-2022-ptp-future-computing": [
+   "do-tin-cay-va-multi-region"
+  ],
+  "meta-2024-composable-data-management": [
+   "query-planner-va-hieu-nang-truy-van",
+   "pipeline-du-lieu-va-analytics"
+  ],
+  "meta-2023-async-computing-learnings": [
+   "event-driven-va-message-queue",
+   "load-shedding-va-backpressure",
+   "stream-processing"
+  ],
+  "meta-2022-code-review-time": [
+   "thu-nghiem-ab-va-experimentation",
+   "ci-va-build-quy-mo-lon"
+  ],
+  "meta-2024-genai-infrastructure": [
+   "nen-tang-ml",
+   "tach-compute-va-storage"
+  ],
+  "meta-2022-tulip": [
+   "pipeline-du-lieu-va-analytics",
+   "event-driven-va-message-queue"
+  ],
+  "meta-2024-llm-training-at-scale": [
+   "nen-tang-ml",
+   "do-tin-cay-va-multi-region"
+  ],
+  "meta-2022-ptp-deployment": [
+   "do-tin-cay-va-multi-region",
+   "observability-va-monitoring",
+   "giao-dich-phan-tan"
+  ],
+  "meta-2023-instagram-explore": [
+   "nen-tang-ml",
+   "vector-search-va-index-ann",
+   "cache-va-invalidation"
+  ],
+  "meta-2023-tulip-migration": [
+   "migration-khong-downtime",
+   "pipeline-du-lieu-va-analytics",
+   "quan-ly-fleet-va-migrate-code"
+  ],
+  "meta-2023-millisampler": [
+   "observability-va-monitoring"
   ]
  },
  "url_slug": {
@@ -5791,7 +5859,23 @@
   "https://engineering.fb.com/2022/05/05/developer-tools/belljar/": "meta-2022-belljar",
   "https://engineering.fb.com/2022/06/20/data-infrastructure/transparent-memory-offloading-more-memory-at-a-fraction-of-the-cost-and-power/": "meta-2022-transparent-memory-offloading",
   "https://engineering.fb.com/2022/09/06/data-center-engineering/viewing-the-world-as-a-computer-global-capacity-management/": "meta-2022-global-capacity-management",
-  "https://engineering.fb.com/2022/09/07/developer-tools/network-entitlement/": "meta-2022-network-entitlement"
+  "https://engineering.fb.com/2022/09/07/developer-tools/network-entitlement/": "meta-2022-network-entitlement",
+  "https://engineering.fb.com/2022/11/16/culture/meta-code-review-time-improving/": "meta-2022-code-review-time",
+  "https://engineering.fb.com/2022/11/21/production-engineering/future-computing-ptp/": "meta-2022-ptp-future-computing",
+  "https://engineering.fb.com/2022/11/21/production-engineering/precision-time-protocol-at-meta/": "meta-2022-ptp-deployment",
+  "https://engineering.fb.com/2023/01/26/data-infrastructure/tulip-modernizing-metas-data-platform/": "meta-2023-tulip-migration",
+  "https://engineering.fb.com/2023/01/31/production-engineering/meta-asynchronous-computing/": "meta-2023-async-computing-learnings",
+  "https://engineering.fb.com/2023/02/06/ios/facebook-ios-app-architecture/": "meta-2023-facebook-ios-architecture",
+  "https://engineering.fb.com/2023/04/06/open-source/buck2-open-source-large-scale-build-system/": "meta-2023-buck2",
+  "https://engineering.fb.com/2023/04/17/networking-traffic/millisampler-network-traffic-analysis/": "meta-2023-millisampler",
+  "https://engineering.fb.com/2023/08/09/ml-applications/scaling-instagram-explore-recommendations-system/": "meta-2023-instagram-explore",
+  "https://engineering.fb.com/2024/03/12/data-center-engineering/building-metas-genai-infrastructure/": "meta-2024-genai-infrastructure",
+  "https://engineering.fb.com/2024/03/18/data-infrastructure/logarithm-logging-engine-ai-training-workflows-services-meta/": "meta-2024-logarithm",
+  "https://engineering.fb.com/2024/05/22/data-infrastructure/composable-data-management-at-meta/": "meta-2024-composable-data-management",
+  "https://engineering.fb.com/2024/06/12/data-infrastructure/training-large-language-models-at-scale-meta/": "meta-2024-llm-training-at-scale",
+  "https://engineering.fb.com/2022/09/19/ml-applications/data-ingestion-machine-learning-training-meta/": "meta-2022-ml-data-ingestion",
+  "https://engineering.fb.com/2022/11/04/video-engineering/instagram-video-processing-encoding-reduction/": "meta-2022-instagram-video-compute",
+  "https://engineering.fb.com/2022/11/09/developer-tools/tulip-schematizing-metas-data-platform/": "meta-2022-tulip"
  },
  "skipped": {
   "https://engineering.zalando.com/posts/2016/07/scaling-our-tech-organization-and-architecture.html": "chỉ là link video talk, không có nội dung",
@@ -6000,6 +6084,7 @@
   "https://engineering.fb.com/2012/03/19/core-infra/the-2012-facebook-hacker-cup-world-champion-is-crowned/": "Meta queue đợt 63: tin kết quả cuộc thi lập trình Hacker Cup 2012, không phải bài kỹ thuật",
   "https://engineering.fb.com/2013/12/10/android/under-the-hood-building-and-open-sourcing-the-rebound-animation-library-for-android/": "Meta queue đợt 63: thư viện animation UI Android (open source), không phải quyết định kỹ thuật hệ thống hay incident",
   "https://engineering.fb.com/2019/09/25/networking-traffic/networking-scale-2019/": "Meta queue đợt 64: bài recap hội nghị Networking @Scale 2019 (tóm tắt nhiều talk + link video), aggregator, không phải bài giải thích một quyết định kỹ thuật",
-  "https://engineering.fb.com/2022/07/25/production-engineering/its-time-to-leave-the-leap-second-in-the-past/": "Meta 2022: bài vận động ngành bỏ leap second (lập trường, kể incident của công ty khác); phần kỹ thuật của Meta (smear leap second ở stratum 2) đã có trong meta-2020-ntp-time-service (đợt 65, queue Meta)"
+  "https://engineering.fb.com/2022/07/25/production-engineering/its-time-to-leave-the-leap-second-in-the-past/": "Meta 2022: bài vận động ngành bỏ leap second (lập trường, kể incident của công ty khác); phần kỹ thuật của Meta (smear leap second ở stratum 2) đã có trong meta-2020-ntp-time-service (đợt 65, queue Meta)",
+  "https://engineering.fb.com/2023/09/07/culture/threads-inside-story-metas-newest-social-app/": "bài kể chuyện ra mắt và văn hoá team Threads 2023, không giải thích quyết định kỹ thuật; phần hạ tầng đã có ở meta-2023-threads-infrastructure"
  }
 }
