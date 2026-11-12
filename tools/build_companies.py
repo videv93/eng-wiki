@@ -2263,6 +2263,29 @@ for k, add, story in [
  " Đợt 64 đi tiếp giai đoạn 2016–2020, vẫn thời Facebook. Network: routing platform Open/R [[meta-2016-open-r]], Fabric Aggregator ghép từ switch nhỏ [[meta-2018-fabric-aggregator]], tự động build backbone bằng Vending Machine [[meta-2018-backbone-zero-touch-provisioning]], L4 load balancer Katran trên XDP [[meta-2018-katran-l4-load-balancer]] và DHCPLB thay Kea [[meta-2019-dhcplb-server]]. Bảo mật: TLS 1.3 với Fizz [[meta-2018-fizz-tls13]] và mutual TLS thay Kerberos giữa các service [[meta-2019-service-encryption]]. Dữ liệu: Zstandard [[meta-2016-zstandard]], restore thử backup MySQL liên tục [[meta-2016-mysql-backup-validation]], TSDB in-memory Beringei [[meta-2017-beringei-time-series]], sketch HyperLogLog [[meta-2018-hyperloglog-presto]] và table scan Aria [[meta-2019-aria-presto]] trong Presto. Vận hành: config phân phối theo cây LAD [[meta-2018-location-aware-distribution]], oomd ở userspace [[meta-2018-oomd]], heuristic tự học Spiral [[meta-2018-spiral-self-tuning]]. Client: Messenger iOS viết lại trong Project LightSpeed [[meta-2020-messenger-lightspeed]]."),
 ]:
     name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
+# Đợt 65 (2026-11-10): luồng timeline theo công ty, Meta đợt 7: 16 bài priority 2 kế tiếp (2020–2022); không có công ty mới
+for k, add, story in [
+ ("meta", [
+ (2020, "3. Quy mô lớn", "Health Compass + Incident Tracker: một định nghĩa performance scenario cho mọi tool, phát hiện regression so release với release, gộp thành một task.", "meta-2020-health-compass-incident-tracker"),
+ (2020, "3. Quy mô lớn", "Thay ntpd bằng chrony cho cả fleet; kiểm bằng 1PPS và thiết bị GNSS, từ khoảng 10 ms xuống khoảng 100 µs; dịch vụ public time.facebook.com.", "meta-2020-ntp-time-service"),
+ (2020, "3. Quy mô lớn", "Async làm lại: delay tolerance mỗi job, queue riêng theo use case thay bảng MySQL, time shifting, batching, quota và rate limit trên pool multi-tenant.", "meta-2020-async-computing"),
+ (2020, "3. Quy mô lớn", "100% ZooKeeper lên Twine shared pool, kể cả ensemble Twine phụ thuộc: task controller NACK thao tác nguy hại quorum, lối thoát DR, kernel patch cho kswapd theo container.", "meta-2020-zookeeper-twine"),
+ (2017, "3. Quy mô lớn", "Sau incident Forest City 2017 (mất 3% capacity nhưng drain cả DC), chia fault domain, rải đều rack, service, replica và giữ buffer một domain (bài 2020).", "meta-2020-workload-placement-fault-tolerance"),
+ (2020, "3. Quy mô lớn", "Twine một control plane mỗi region tới một triệu máy, host profile, một loại máy nhỏ: tiết kiệm 18% điện, 17% TCO.", "meta-2020-twine-shared-infrastructure"),
+ (2020, "3. Quy mô lớn", "Sửa phần cứng theo tầng (MachineChecker, FBAR, Cyborg, ticket), báo lỗi memory lai CMCI + SMI, ML đoán cách sửa.", "meta-2020-hardware-remediation"),
+ (2021, "3. Quy mô lớn", "Minesweeper: root cause analysis cho bug app bằng sequential pattern mining so trace lỗi với trace không lỗi; khoảng 85% đúng.", "meta-2021-minesweeper"),
+ (2021, "3. Quy mô lớn", "Instagram Threads: route cả request ghi media tới region có backing store của write-through cache; send latency giảm khoảng 29%.", "meta-2021-send-latency"),
+ (2021, "3. Quy mô lớn", "Routing BGP trong data center: AS number dùng lại, summarization phân cấp, backup path định sẵn, BGP agent tự viết qua emulation và canary.", "meta-2021-bgp-data-center"),
+ (2021, "3. Quy mô lớn", "SSLWall bắt buộc encryption giữa service bằng eBPF trên mỗi host (passive trước, chặn sau); Transparent TLS cho phần đuôi qua proxy cục bộ.", "meta-2021-enforcing-encryption"),
+ (2019, "3. Quy mô lớn", "SLICK (dựng 2019, bài 12/2021): SLO store chung, dữ liệu một phút giữ hai năm trong MySQL đã shard, SLO làm tiêu chí incident; hơn 1.000 service.", "meta-2021-slick-slo"),
+ (2022, "3. Quy mô lớn", "BellJar: test khôi phục trong môi trường bị cắt mọi thứ, mở lại theo allowlist, runbook thành test trong CI.", "meta-2022-belljar"),
+ (2021, "3. Quy mô lớn", "TMO (production từ 2021, bài 2022): PSI + Senpai đẩy memory lạnh ra zswap hoặc SSD, thuật toán swap mới; tiết kiệm 20–32% memory mỗi server.", "meta-2022-transparent-memory-offloading"),
+ (2022, "3. Quy mô lớn", "Global capacity management cho 14 region: Global Reservations (solver MILP) và Regional Fluidity dời service theo demand source.", "meta-2022-global-capacity-management"),
+ (2022, "3. Quy mô lớn", "Network Entitlement: quota bandwidth backbone theo service, region, class kèm SLO; phần vượt bị hạ class, chỉ drop khi congestion.", "meta-2022-network-entitlement")],
+ " Đợt 65 đi tiếp giai đoạn 2020–2022 (Facebook tới 28/10/2021, Meta từ đó). Nền tảng và capacity: ZooKeeper lên chính Twine [[meta-2020-zookeeper-twine]], Twine một control plane mỗi region [[meta-2020-twine-shared-infrastructure]], rải workload qua fault domain [[meta-2020-workload-placement-fault-tolerance]], capacity toàn cầu [[meta-2022-global-capacity-management]] và memory offloading TMO [[meta-2022-transparent-memory-offloading]]. Network: BGP trong data center [[meta-2021-bgp-data-center]], quota bandwidth backbone [[meta-2022-network-entitlement]], route request theo vị trí backing store [[meta-2021-send-latency]], bắt buộc encryption bằng eBPF [[meta-2021-enforcing-encryption]], dịch vụ thời gian chrony [[meta-2020-ntp-time-service]]. Vận hành: job queue Async [[meta-2020-async-computing]], sửa phần cứng tự động [[meta-2020-hardware-remediation]], SLO store SLICK [[meta-2021-slick-slo]], test khôi phục BellJar [[meta-2022-belljar]], phát hiện regression [[meta-2020-health-compass-incident-tracker]] và root cause analysis Minesweeper [[meta-2021-minesweeper]]."),
+]:
+    name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
+
 for slug, (name, story, rows) in C.items():
     p = W / "companies" / f"{slug}.md"
     srcs = sorted({r[3] for r in rows}); assert all(s in src for s in srcs), slug

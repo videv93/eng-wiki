@@ -127,7 +127,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - [[memgraph]]: Memgraph (2026–2026, 3 nguồn)
 - [[memsql]]: MemSQL (SingleStore) (2012–2012, 1 nguồn)
 - [[mercari]]: Mercari (2019–2026, 25 nguồn)
-- [[meta]]: Meta (2008–2026, 109 nguồn)
+- [[meta]]: Meta (2008–2026, 125 nguồn)
 - [[microsoft]]: Microsoft (2021–2021, 1 nguồn)
 - [[miro]]: Miro (2020–2023, 4 nguồn)
 - [[monzo]]: Monzo (2019–2024, 9 nguồn)
@@ -603,13 +603,20 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2020 · [[linkedin-2020-metadata-architectures]]: DataHub: Popular metadata architectures explained
 - 2020 · [[linkedin-2020-t-rex-experimentation]]: Our Evolution Towards T-REX: The Prehistory of Experimentation Infrastructure at LinkedIn
 - 2020 · [[medium-2020-email-digest]]: Scaling Email Infrastructure for Medium Digest
+- 2020 · [[meta-2020-async-computing]]: Asynchronous computing @Facebook: Driving efficiency and developer productivity at Facebook scale (2020)
 - 2020 · [[meta-2020-facebook-com-tech-stack]]: Rebuilding our tech stack for the new Facebook.com
+- 2020 · [[meta-2020-hardware-remediation]]: How Facebook keeps its large-scale infrastructure hardware up and running (2020)
+- 2020 · [[meta-2020-health-compass-incident-tracker]]: Preventing performance regressions with Health Compass and Incident Tracker (2020)
 - 2020 · [[meta-2020-live-streaming]]: How we scale Live streaming for millions of viewers simultaneously (2020)
 - 2020 · [[meta-2020-messenger-lightspeed]]: Project LightSpeed: Rewriting the Messenger codebase for a faster, smaller, and simpler messaging app (2020)
+- 2020 · [[meta-2020-ntp-time-service]]: Building a more accurate time service at Facebook scale (2020)
 - 2020 · [[meta-2020-quic]]: How Facebook is bringing QUIC to billions (2020)
 - 2020 · [[meta-2020-shard-manager]]: Scaling services with Shard Manager (2020)
 - 2020 · [[meta-2020-throughput-autoscaling]]: Throughput autoscaling: Dynamic sizing for Facebook.com (2020)
 - 2020 · [[meta-2020-turbine]]: Turbine: Facebook’s service management platform for stream processing (2020)
+- 2020 · [[meta-2020-twine-shared-infrastructure]]: Building a ubiquitous shared infrastructure using Twine (2020)
+- 2020 · [[meta-2020-workload-placement-fault-tolerance]]: Fault tolerance through optimal workload placement (2020)
+- 2020 · [[meta-2020-zookeeper-twine]]: Containerizing ZooKeeper with Twine: Powering container orchestration from within (2020)
 - 2020 · [[miro-2020-ha-tang-load-test]]: Managing hundreds of servers for load testing: autoscaling, custom monitoring, DevOps culture
 - 2020 · [[miro-2020-load-test-dang-tin]]: Reliable load testing with regards to unexpected nuances
 - 2020 · [[miro-2020-prometheus-ha]]: Prometheus High Availability and Fault Tolerance Strategy, Long Term Storage with VictoriaMetrics
@@ -682,15 +689,20 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2021 · [[loveholidays-2021-policy-as-code-atlantis]]: Enforcing best practice on self-serve infrastructure with Terraform, Atlantis and Policy As Code
 - 2021 · [[lyft-2021-lyftlearn-training-kubernetes]]: LyftLearn: ML Model Training Infrastructure built on Kubernetes
 - 2021 · [[lyft-2021-ml-feature-serving]]: ML Feature Serving Infrastructure at Lyft
+- 2021 · [[meta-2021-bgp-data-center]]: Running Border Gateway Protocol in large-scale data centers (2021)
+- 2021 · [[meta-2021-enforcing-encryption]]: Enforcing encryption at scale (2021)
 - 2021 · [[meta-2021-foqs]]: FOQS: Scaling a distributed priority queue (2021)
 - 2021 · [[meta-2021-kangaroo]]: Kangaroo: A new flash cache optimized for tiny objects (2021)
+- 2021 · [[meta-2021-minesweeper]]: Minesweeper automates root cause analysis as a first-line defense against bugs (2021)
 - 2021 · [[meta-2021-mysql-8]]: Migrating Facebook to MySQL 8.0 (2021)
 - 2021 · [[meta-2021-network-hose]]: Network hose: Managing uncertain network demand with model simplicity (2021)
 - 2021 · [[meta-2021-outage-4-thang-10]]: More details about the October 4 outage (2021)
 - 2021 · [[meta-2021-pcie-faults]]: How Facebook deals with PCIe faults to keep our data centers running reliably
 - 2021 · [[meta-2021-peering-automation]]: Peering automation at Facebook (2021)
 - 2021 · [[meta-2021-power-loss-siren]]: Power Loss Siren: Making Meta resilient to power loss events (2021)
+- 2021 · [[meta-2021-send-latency]]: Cutting Threads' send latency in half (2021)
 - 2021 · [[meta-2021-silent-data-corruption]]: Mitigating the effects of silent data corruption at scale (2021)
+- 2021 · [[meta-2021-slick-slo]]: SLICK: Adopting SLOs for improved reliability (2021)
 - 2021 · [[meta-2021-zippydb]]: How we built a general purpose key-value store for Facebook with ZippyDB (2021)
 - 2021 · [[microsoft-2021-text-similarity]]: How we reduced our text similarity runtime by 99.96%
 - 2021 · [[mozilla-2021-mdn-autocomplete-search]]: How MDN's autocomplete search works
@@ -775,12 +787,16 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2022 · [[mercari-2022-giam-sat-he-giam-sat]]: Who Watches the Watchmen? Keeping an Eye on Our Monitoring Systems
 - 2022 · [[mercari-2022-gioi-thieu-embedded-sre]]: Embedded SRE at Mercari
 - 2022 · [[meta-2022-anonymous-credential-service]]: De-identified authentication at scale (Anonymous Credential Service)
+- 2022 · [[meta-2022-belljar]]: BellJar: A new framework for testing system recoverability at scale (2022)
 - 2022 · [[meta-2022-cache-made-consistent]]: Cache made consistent: Meta's cache invalidation solution
 - 2022 · [[meta-2022-delta]]: Delta: A highly available, strongly consistent storage service using chain replication (2022)
 - 2022 · [[meta-2022-foqs-disaster-ready]]: FOQS: Making a distributed priority queue disaster-ready (2022)
+- 2022 · [[meta-2022-global-capacity-management]]: Viewing the world as a computer: Global capacity management (2022)
 - 2022 · [[meta-2022-logdevice-flexible-paxos]]: Augmenting Flexible Paxos in LogDevice to improve read availability (2022)
+- 2022 · [[meta-2022-network-entitlement]]: Network Entitlement: A contract-based network sharing solution (2022)
 - 2022 · [[meta-2022-owl]]: Owl: Distributing content at Meta scale (2022)
 - 2022 · [[meta-2022-silent-errors]]: Detecting silent errors in the wild: Combining two novel approaches to quickly detect silent data corruptions at scale (2022)
+- 2022 · [[meta-2022-transparent-memory-offloading]]: Transparent memory offloading: more memory at a fraction of the cost and power (2022)
 - 2022 · [[monzo-2022-argo-rollouts]]: Argo Rollouts at scale: Bringing Automated Rollbacks to 2,100+ services at Monzo
 - 2022 · [[monzo-2022-deploy-100-lan-ngay]]: How we deploy to production over 100 times a day
 - 2022 · [[monzo-2022-scaling-on-call]]: Scaling our on-call process
