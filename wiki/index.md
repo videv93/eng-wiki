@@ -127,7 +127,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - [[memgraph]]: Memgraph (2026–2026, 3 nguồn)
 - [[memsql]]: MemSQL (SingleStore) (2012–2012, 1 nguồn)
 - [[mercari]]: Mercari (2019–2026, 25 nguồn)
-- [[meta]]: Meta (2008–2026, 157 nguồn)
+- [[meta]]: Meta (2008–2026, 163 nguồn)
 - [[microsoft]]: Microsoft (2021–2021, 1 nguồn)
 - [[miro]]: Miro (2020–2023, 4 nguồn)
 - [[monzo]]: Monzo (2019–2024, 9 nguồn)
@@ -1179,10 +1179,16 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2026 · [[mercari-2026-turborepo-remote-cache]]: Turborepo Remote Cache: Accelerating CI to Move Fast
 - 2026 · [[meta-2026-adaptive-ranking-model]]: Meta Adaptive Ranking Model: Bending the Inference Scaling Curve to Serve LLM-Scale Models for Ads (2026)
 - 2026 · [[meta-2026-agent-capacity-efficiency]]: Capacity Efficiency at Meta: How Unified AI Agents Optimize Performance at Hyperscale
+- 2026 · [[meta-2026-ai-storage-blueprint]]: Meta's AI Storage Blueprint at Scale (2026)
 - 2026 · [[meta-2026-instant-power-loss-storm]]: Lights Out, Systems On: Validating Instant Power Loss Readiness (2026)
 - 2026 · [[meta-2026-kernelevolve]]: KernelEvolve: How Meta's Ranking Engineer Agent Optimizes AI Infrastructure
+- 2026 · [[meta-2026-media-over-quic-instagram-live]]: Shipping Media Over QUIC at Meta Scale for Instagram Live Ingest (2026)
+- 2026 · [[meta-2026-metaroce-rdma-transport]]: MetaRoCE: A New RDMA Transport Built for AI-Scale Ethernet (2026)
 - 2026 · [[meta-2026-migrate-data-ingestion]]: Migrating Data Ingestion Systems at Meta Scale
+- 2026 · [[meta-2026-nts-authenticated-time]]: NTS: Authenticated Time at Meta (2026)
 - 2026 · [[meta-2026-prometheus-backend-aggregation]]: Building Prometheus: How Backend Aggregation Enables Gigawatt-Scale AI Clusters (2026)
+- 2026 · [[meta-2026-prometheus-gigawatt-supercluster]]: Inside Prometheus: Meta's Journey to a Gigawatt-Scale Supercluster (2026)
+- 2026 · [[meta-2026-silvertorch-index-as-model]]: SilverTorch: Index as Model — A New Retrieval Paradigm for Recommendation Systems (2026)
 - 2026 · [[meta-2026-world-cup-ky-luc-traffic]]: 2026 World Cup: record traffic, reliability at scale
 - 2026 · [[meta-2026-zgateway]]: ZGateway: Learnings from Putting a Proxy in Front of ZippyDB (2026)
 - 2026 · [[neon-2026-cai-thien-do-tin-cay]]: How we systematically improved our reliability
