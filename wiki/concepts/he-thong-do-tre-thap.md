@@ -1,7 +1,7 @@
 ---
 type: concept
 name: Hệ thống low latency
-sources: [lmax-2011-lmax-architecture, janestreet-2015-lower-latency-gc, janestreet-2026-flex-model-feature-engineering, janestreet-2022-magic-trace, hrt-2022-huge-pages-phan-1, hrt-2022-huge-pages-phan-2, janestreet-2026-message-bus-indexing, optiver-2026-market-data-deep-learning, hrt-2021-verify-custom-hardware, hrt-2026-systemverilog-language-server, janestreet-2025-introducing-oxcaml, optiver-2026-latency-and-iteration, meta-2020-quic, meta-2025-llm-inference-parallelism]
+sources: [lmax-2011-lmax-architecture, janestreet-2015-lower-latency-gc, janestreet-2026-flex-model-feature-engineering, janestreet-2022-magic-trace, hrt-2022-huge-pages-phan-1, hrt-2022-huge-pages-phan-2, janestreet-2026-message-bus-indexing, optiver-2026-market-data-deep-learning, hrt-2021-verify-custom-hardware, hrt-2026-systemverilog-language-server, janestreet-2025-introducing-oxcaml, optiver-2026-latency-and-iteration, meta-2020-quic, meta-2025-llm-inference-parallelism, meta-2026-metaroce-rdma-transport]
 ---
 # Hệ thống low latency
 
@@ -27,6 +27,7 @@ Trang này gom cách các công ty giao dịch thiết kế và đo hot path. La
 - **2026 · Jane Street:** message bus Aria (state machine replication, nhiều TB/ngày): lọc tip bằng quét tuyến tính thân thiện cache từng đủ, tới khi server lên 100% CPU vì nhiều client recovery cùng lúc. Index theo topic partition + block pool dùng chung giảm 30% CPU; server chưa có index vẫn có tail latency vài giây. [[janestreet-2026-message-bus-indexing]]
 - **2026 · Optiver:** model deep learning cho HFT vẫn phải nằm trong ngân sách latency production; có thể cần phần cứng inference riêng thiết kế cùng kỹ sư FPGA. [[optiver-2026-market-data-deep-learning]]
 - **2026 · Optiver (năm từng thế hệ không nêu):** stack HFT ở châu Á qua ba thế hệ: đồ thị trực quan (dễ đọc, latency không cạnh tranh) → định giá bằng ngôn ngữ cấp cao biên dịch thành code nhanh (mở đường cho ML, nhưng compiler thành bottleneck và ranh giới tổ chức) → native end-to-end với abstraction gần như không tốn runtime. Theo Optiver, chi phí lặp là đầu vào thiết kế ngang latency, và mô phỏng phải trung thực với production. [[optiver-2026-latency-and-iteration]]
+- **2026 · Meta:** MetaRoCE: transport RDMA rải packet qua nhiều path, mỗi packet mang địa chỉ đích nên ghi thẳng vào memory không cần reorder buffer, SACK 256 bit theo path để gửi lại đúng packet mất; fabric chỉ cần ECN và ECMP, không PFC. Theo Meta, trên 64 node giữ khoảng 86% throughput khi mất 1% gói. [[meta-2026-metaroce-rdma-transport]]
 
 ## Các lựa chọn và đánh đổi
 

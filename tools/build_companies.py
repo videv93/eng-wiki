@@ -2332,6 +2332,19 @@ for k, add, story in [
 ]:
     name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
 
+# Đợt 68 (2026-11-13): luồng timeline theo công ty, Meta đợt 10: 6 bài priority 2 cuối còn đọc được (2026); không có công ty mới
+for k, add, story in [
+ ("meta", [
+ (2026, "3. Quy mô lớn", "SilverTorch (Index as Model): user tower, ANN, filter và scoring gộp thành một model PyTorch trên GPU thay cho mesh microservice; compute cost efficiency 20,9 lần so với FAISS-CPU.", "meta-2026-silvertorch-index-as-model"),
+ (2026, "3. Quy mô lớn", "BLOB storage cho AI: metadata phẳng trên ZippyDB, SDK đọc thẳng Tectonic không qua proxy, cache trên GPU host, cache tầng L1–L3 và prefetch thay cho copy snapshot giữa region.", "meta-2026-ai-storage-blueprint"),
+ (2026, "3. Quy mô lớn", "MetaRoCE: transport RDMA rải packet qua nhiều path, ghi thẳng không cần reorder buffer, SACK theo path, không cần PFC; mở spec qua OCP.", "meta-2026-metaroce-rdma-transport"),
+ (2026, "3. Quy mô lớn", "NTS ở nts.meta.com: time service có xác thực, cookie niêm phong bằng khoá rút theo ngày nên server không giữ state.", "meta-2026-nts-authenticated-time"),
+ (2026, "3. Quy mô lớn", "Instagram Live ingest chuyển từ RUSH sang Media over QUIC: edge dịch về định dạng RUSH, rollout theo nhóm experiment ở server, đạt ngang RUSH.", "meta-2026-media-over-quic-instagram-live"),
+ (2026, "3. Quy mô lớn", "Prometheus: hàng trăm nghìn GPU GB200/GB300, 8 GPU spare mỗi NVL72, PAFT và checkpoint theo phạm vi lỗi; gián đoạn giảm 99% sau một năm.", "meta-2026-prometheus-gigawatt-supercluster")],
+ " Đợt 68 đóng phần priority 2 còn đọc được của Meta (2026). Retrieval recommendation thành một model [[meta-2026-silvertorch-index-as-model]]; storage cho AI [[meta-2026-ai-storage-blueprint]]; transport RDMA mới [[meta-2026-metaroce-rdma-transport]]; giờ có xác thực [[meta-2026-nts-authenticated-time]]; transport ingest live mới [[meta-2026-media-over-quic-instagram-live]]; vận hành supercluster Prometheus [[meta-2026-prometheus-gigawatt-supercluster]]."),
+]:
+    name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
+
 for slug, (name, story, rows) in C.items():
     p = W / "companies" / f"{slug}.md"
     srcs = sorted({r[3] for r in rows}); assert all(s in src for s in srcs), slug
