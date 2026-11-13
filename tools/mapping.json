@@ -4787,6 +4787,75 @@
   ],
   "meta-2023-millisampler": [
    "observability-va-monitoring"
+  ],
+  "meta-2024-tail-utilization-ads-inference": [
+   "load-shedding-va-backpressure",
+   "chi-phi-ha-tang",
+   "multi-tenancy-va-co-lap-tenant"
+  ],
+  "meta-2026-prometheus-backend-aggregation": [
+   "nen-tang-ml",
+   "do-tin-cay-va-multi-region"
+  ],
+  "meta-2025-gem-ads-model": [
+   "nen-tang-ml",
+   "chi-phi-ha-tang"
+  ],
+  "meta-2024-privacy-aware-infrastructure": [
+   "ma-hoa-dau-cuoi-va-quyen-rieng-tu",
+   "xac-thuc-va-phan-quyen"
+  ],
+  "meta-2025-instagram-1000-models": [
+   "nen-tang-ml",
+   "load-test-va-capacity",
+   "observability-va-monitoring"
+  ],
+  "meta-2024-video-delivery-system": [
+   "realtime-va-fan-out",
+   "kien-truc-frontend",
+   "migration-khong-downtime"
+  ],
+  "meta-2024-roce-ai-training": [
+   "nen-tang-ml",
+   "load-shedding-va-backpressure"
+  ],
+  "meta-2024-ai-incident-response": [
+   "xu-ly-su-co-va-on-call",
+   "observability-va-monitoring"
+  ],
+  "meta-2025-llm-inference-parallelism": [
+   "ha-tang-llm-inference",
+   "he-thong-do-tre-thap"
+  ],
+  "meta-2025-zoomer": [
+   "observability-va-monitoring",
+   "nen-tang-ml"
+  ],
+  "meta-2025-strobelight": [
+   "observability-va-monitoring",
+   "chi-phi-ha-tang"
+  ],
+  "meta-2024-ml-prediction-robustness": [
+   "nen-tang-ml",
+   "observability-va-monitoring"
+  ],
+  "meta-2026-adaptive-ranking-model": [
+   "ha-tang-llm-inference",
+   "nen-tang-ml",
+   "chi-phi-ha-tang"
+  ],
+  "meta-2025-10x-backbone": [
+   "do-tin-cay-va-multi-region",
+   "chi-phi-ha-tang"
+  ],
+  "meta-2024-maintaining-ai-capacity": [
+   "tu-dong-hoa-van-hanh",
+   "deploy-va-release-an-toan",
+   "quan-ly-fleet-va-migrate-code"
+  ],
+  "meta-2025-disaggregated-scheduled-fabric": [
+   "nen-tang-ml",
+   "load-shedding-va-backpressure"
   ]
  },
  "url_slug": {
@@ -5875,7 +5944,23 @@
   "https://engineering.fb.com/2024/06/12/data-infrastructure/training-large-language-models-at-scale-meta/": "meta-2024-llm-training-at-scale",
   "https://engineering.fb.com/2022/09/19/ml-applications/data-ingestion-machine-learning-training-meta/": "meta-2022-ml-data-ingestion",
   "https://engineering.fb.com/2022/11/04/video-engineering/instagram-video-processing-encoding-reduction/": "meta-2022-instagram-video-compute",
-  "https://engineering.fb.com/2022/11/09/developer-tools/tulip-schematizing-metas-data-platform/": "meta-2022-tulip"
+  "https://engineering.fb.com/2022/11/09/developer-tools/tulip-schematizing-metas-data-platform/": "meta-2022-tulip",
+  "https://engineering.fb.com/2024/07/10/data-infrastructure/machine-learning-ml-prediction-robustness-meta/": "meta-2024-ml-prediction-robustness",
+  "https://engineering.fb.com/2024/08/05/data-center-engineering/roce-network-distributed-ai-training-at-scale/": "meta-2024-roce-ai-training",
+  "https://engineering.fb.com/2024/08/27/security/privacy-aware-infrastructure-purpose-limitation-meta/": "meta-2024-privacy-aware-infrastructure",
+  "https://engineering.fb.com/2024/12/10/video-engineering/inside-facebooks-video-delivery-system/": "meta-2024-video-delivery-system",
+  "https://engineering.fb.com/2025/01/21/production-engineering/strobelight-a-profiling-service-built-on-open-source-technology/": "meta-2025-strobelight",
+  "https://engineering.fb.com/2025/05/21/production-engineering/journey-to-1000-models-scaling-instagrams-recommendation-system/": "meta-2025-instagram-1000-models",
+  "https://engineering.fb.com/2025/10/16/data-center-engineering/10x-backbone-how-meta-is-scaling-backbone-connectivity-for-ai/": "meta-2025-10x-backbone",
+  "https://engineering.fb.com/2025/10/17/ai-research/scaling-llm-inference-innovations-tensor-parallelism-context-parallelism-expert-parallelism/": "meta-2025-llm-inference-parallelism",
+  "https://engineering.fb.com/2025/10/20/data-center-engineering/disaggregated-scheduled-fabric-scaling-metas-ai-journey/": "meta-2025-disaggregated-scheduled-fabric",
+  "https://engineering.fb.com/2025/11/10/ml-applications/metas-generative-ads-model-gem-the-central-brain-accelerating-ads-recommendation-ai-innovation/": "meta-2025-gem-ads-model",
+  "https://engineering.fb.com/2025/11/21/data-infrastructure/zoomer-powering-ai-performance-meta-intelligent-debugging-optimization/": "meta-2025-zoomer",
+  "https://engineering.fb.com/2026/02/09/data-center-engineering/building-prometheus-how-backend-aggregation-enables-gigawatt-scale-ai-clusters/": "meta-2026-prometheus-backend-aggregation",
+  "https://engineering.fb.com/2026/03/31/ml-applications/meta-adaptive-ranking-model-bending-the-inference-scaling-curve-to-serve-llm-scale-models-for-ads/": "meta-2026-adaptive-ranking-model",
+  "https://engineering.fb.com/2024/06/12/production-engineering/maintaining-large-scale-ai-capacity-meta/": "meta-2024-maintaining-ai-capacity",
+  "https://engineering.fb.com/2024/06/24/data-infrastructure/leveraging-ai-for-efficient-incident-response/": "meta-2024-ai-incident-response",
+  "https://engineering.fb.com/2024/07/10/production-engineering/tail-utilization-ads-inference-meta/": "meta-2024-tail-utilization-ads-inference"
  },
  "skipped": {
   "https://engineering.zalando.com/posts/2016/07/scaling-our-tech-organization-and-architecture.html": "chỉ là link video talk, không có nội dung",
@@ -6085,6 +6170,7 @@
   "https://engineering.fb.com/2013/12/10/android/under-the-hood-building-and-open-sourcing-the-rebound-animation-library-for-android/": "Meta queue đợt 63: thư viện animation UI Android (open source), không phải quyết định kỹ thuật hệ thống hay incident",
   "https://engineering.fb.com/2019/09/25/networking-traffic/networking-scale-2019/": "Meta queue đợt 64: bài recap hội nghị Networking @Scale 2019 (tóm tắt nhiều talk + link video), aggregator, không phải bài giải thích một quyết định kỹ thuật",
   "https://engineering.fb.com/2022/07/25/production-engineering/its-time-to-leave-the-leap-second-in-the-past/": "Meta 2022: bài vận động ngành bỏ leap second (lập trường, kể incident của công ty khác); phần kỹ thuật của Meta (smear leap second ở stratum 2) đã có trong meta-2020-ntp-time-service (đợt 65, queue Meta)",
-  "https://engineering.fb.com/2023/09/07/culture/threads-inside-story-metas-newest-social-app/": "bài kể chuyện ra mắt và văn hoá team Threads 2023, không giải thích quyết định kỹ thuật; phần hạ tầng đã có ở meta-2023-threads-infrastructure"
+  "https://engineering.fb.com/2023/09/07/culture/threads-inside-story-metas-newest-social-app/": "bài kể chuyện ra mắt và văn hoá team Threads 2023, không giải thích quyết định kỹ thuật; phần hạ tầng đã có ở meta-2023-ha-tang-threads",
+  "https://engineering.fb.com/2026/03/02/data-infrastructure/investing-in-infrastructure-metas-renewed-commitment-to-jemalloc/": "thông báo cam kết duy trì jemalloc và roadmap (giảm technical debt, HPA, AArch64), không mô tả quyết định kỹ thuật hay incident cụ thể (đợt 67)"
  }
 }

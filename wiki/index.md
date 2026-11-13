@@ -127,7 +127,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - [[memgraph]]: Memgraph (2026–2026, 3 nguồn)
 - [[memsql]]: MemSQL (SingleStore) (2012–2012, 1 nguồn)
 - [[mercari]]: Mercari (2019–2026, 25 nguồn)
-- [[meta]]: Meta (2008–2026, 141 nguồn)
+- [[meta]]: Meta (2008–2026, 157 nguồn)
 - [[microsoft]]: Microsoft (2021–2021, 1 nguồn)
 - [[miro]]: Miro (2020–2023, 4 nguồn)
 - [[monzo]]: Monzo (2019–2024, 9 nguồn)
@@ -948,10 +948,17 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2024 · [[inngest-2024-queue-retrospective-thang-10]]: October 2024 queue retrospective
 - 2024 · [[kubernetes-2024-cozystack-api-server]]: How we built a dynamic Kubernetes API Server for the API Aggregation Layer in Cozystack
 - 2024 · [[kubernetes-2024-spdy-sang-websockets]]: Kubernetes 1.31: Streaming Transitions from SPDY to WebSockets
+- 2024 · [[meta-2024-ai-incident-response]]: Leveraging AI for efficient incident response (2024)
 - 2024 · [[meta-2024-composable-data-management]]: Composable data management at Meta (2024)
 - 2024 · [[meta-2024-genai-infrastructure]]: Building Meta's GenAI Infrastructure (2024)
 - 2024 · [[meta-2024-llm-training-at-scale]]: How Meta trains large language models at scale (2024)
 - 2024 · [[meta-2024-logarithm]]: Logarithm: A logging engine for AI training workflows and services (2024)
+- 2024 · [[meta-2024-maintaining-ai-capacity]]: Maintaining large-scale AI capacity at Meta (2024)
+- 2024 · [[meta-2024-ml-prediction-robustness]]: Meta’s approach to machine learning prediction robustness (2024)
+- 2024 · [[meta-2024-privacy-aware-infrastructure]]: How Meta enforces purpose limitation via Privacy Aware Infrastructure at scale (2024)
+- 2024 · [[meta-2024-roce-ai-training]]: RoCE networks for distributed AI training at scale (2024)
+- 2024 · [[meta-2024-tail-utilization-ads-inference]]: Taming the tail utilization of ads inference at Meta scale (2024)
+- 2024 · [[meta-2024-video-delivery-system]]: Inside Facebook’s video delivery system (2024)
 - 2024 · [[monzo-2024-queue-tren-kafka]]: How we built a queue on top of Kafka
 - 2024 · [[neon-2024-database-per-user]]: Database-per-User Architecture With Isolated Application Environments
 - 2024 · [[notion-2024-lich-su-data-catalog]]: A brief history of Notion's data catalog
@@ -1037,9 +1044,16 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2025 · [[mercari-2025-readability-modular-monolith]]: モジュラモノリスの品質を支えるリーダビリティチーム ― AI時代のスケーラブルなコード管理 (Readability team for a modular monolith in the AI era)
 - 2025 · [[mercari-2025-search-backend-global-app]]: グローバルなメルカリの検索バックエンド設計と検索基盤拡充 (Search backend for the Global App and extending the search platform)
 - 2025 · [[mercari-2025-tich-hop-san-pham-b2c]]: From Local to Global: Building Seamless B2C Product Integration at Mercari
+- 2025 · [[meta-2025-10x-backbone]]: 10X Backbone: How Meta Is Scaling Backbone Connectivity for AI (2025)
+- 2025 · [[meta-2025-disaggregated-scheduled-fabric]]: Disaggregated Scheduled Fabric: Scaling Meta’s AI Journey (2025)
 - 2025 · [[meta-2025-do-tin-cay-phan-cung-ai]]: How Meta keeps its AI hardware reliable (2025)
 - 2025 · [[meta-2025-drp-root-cause]]: DrP: Meta's Root Cause Analysis Platform at Scale
+- 2025 · [[meta-2025-gem-ads-model]]: Meta’s Generative Ads Model (GEM): The Central Brain Accelerating Ads Recommendation AI Innovation (2025)
+- 2025 · [[meta-2025-instagram-1000-models]]: Journey to 1000 models: Scaling Instagram’s recommendation system (2025)
+- 2025 · [[meta-2025-llm-inference-parallelism]]: Scaling LLM Inference: Innovations in Tensor Parallelism, Context Parallelism, and Expert Parallelism (2025)
+- 2025 · [[meta-2025-strobelight]]: Strobelight: A profiling service built on open source technology (2025)
 - 2025 · [[meta-2025-tien-hoa-ha-tang]]: Meta's Infrastructure Evolution and the Advent of AI
+- 2025 · [[meta-2025-zoomer]]: Zoomer: Powering AI Performance at Meta’s Scale Through Intelligent Debugging and Optimization (2025)
 - 2025 · [[neon-2025-aws-cni-outage]]: AWS CNI lessons from a Production Outage
 - 2025 · [[neon-2025-postgres-as-platform]]: Postgres as Your Platform: Building Event-Driven Systems with Schema Changes
 - 2025 · [[notion-2025-custom-emoji]]: How we built custom emoji
@@ -1163,10 +1177,12 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2026 · [[memgraph-2026-telemetry-stack]]: From Events to Insights: Memgraph Production Telemetry Stack with AWS, ClickHouse, and Grafana
 - 2026 · [[mercari-2026-cache-ci-image-runner-tam]]: A Kubernetes Resource That Doesn't Exist: Caching CI Images on Ephemeral Runners
 - 2026 · [[mercari-2026-turborepo-remote-cache]]: Turborepo Remote Cache: Accelerating CI to Move Fast
+- 2026 · [[meta-2026-adaptive-ranking-model]]: Meta Adaptive Ranking Model: Bending the Inference Scaling Curve to Serve LLM-Scale Models for Ads (2026)
 - 2026 · [[meta-2026-agent-capacity-efficiency]]: Capacity Efficiency at Meta: How Unified AI Agents Optimize Performance at Hyperscale
 - 2026 · [[meta-2026-instant-power-loss-storm]]: Lights Out, Systems On: Validating Instant Power Loss Readiness (2026)
 - 2026 · [[meta-2026-kernelevolve]]: KernelEvolve: How Meta's Ranking Engineer Agent Optimizes AI Infrastructure
 - 2026 · [[meta-2026-migrate-data-ingestion]]: Migrating Data Ingestion Systems at Meta Scale
+- 2026 · [[meta-2026-prometheus-backend-aggregation]]: Building Prometheus: How Backend Aggregation Enables Gigawatt-Scale AI Clusters (2026)
 - 2026 · [[meta-2026-world-cup-ky-luc-traffic]]: 2026 World Cup: record traffic, reliability at scale
 - 2026 · [[meta-2026-zgateway]]: ZGateway: Learnings from Putting a Proxy in Front of ZippyDB (2026)
 - 2026 · [[neon-2026-cai-thien-do-tin-cay]]: How we systematically improved our reliability
