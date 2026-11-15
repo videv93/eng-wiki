@@ -2345,6 +2345,29 @@ for k, add, story in [
 ]:
     name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
 
+# Đợt 69 (2026-11-15): luồng timeline theo công ty, Meta đợt 11: 16 bài priority 3 sớm nhất (2008–2011) qua đọc intro; không có công ty mới
+for k, add, story in [
+ ("meta", [
+ (2008, "2. Tăng trưởng", "Scribe bản đầu: server xếp thành directed graph, spool xuống disk khi mất kết nối nhưng không sync từng message; message chỉ là category + string; hơn 100 use case.", "meta-2008-scribe-open-source"),
+ (2008, "2. Tăng trưởng", "Counter bầu cử dựng trong khoảng 12 giờ: click vào Scribe, script gộp ghi một key memcached nhân 20 bản; hơn 3,6 tỉ request trong chưa tới 24 giờ.", "meta-2008-election-counter"),
+ (2009, "2. Tăng trưởng", "XHProfLive: profile mọi function PHP trên một sample request production, gộp theo page và data center, bot alert regression kèm diff report.", "meta-2009-xhproflive"),
+ (2009, "2. Tăng trưởng", "Live feed lễ nhậm chức (đỉnh hơn 1 triệu user đồng thời): tab chung qua memcache và CDN, dark launch JavaScript vài tuần trước, ba mươi lever giảm tải.", "meta-2009-live-feed-inauguration"),
+ (2009, "2. Tăng trưởng", "Launch username cho 200 triệu user: 1 TB memcache riêng, trang đăng ký tối giản, dark launch hai tuần, lever giảm tải và \"nuclear option\" không phải dùng.", "meta-2009-hammering-usernames"),
+ (2009, "2. Tăng trưởng", "Username: tier memcache replicate làm nguồn đọc chính khi kiểm tên, database quyết định cuối, optimistic concurrency control, dựng lại node từ log Scribe.", "meta-2009-username-land-rush"),
+ (2009, "2. Tăng trưởng", "Uploader ảnh bỏ ActiveX/Java applet, thay bằng plug-in chỉ cấp JavaScript API với local web server và kill switch theo version.", "meta-2009-photo-uploader-plugin"),
+ (2009, "2. Tăng trưởng", "Dyno đo capacity web node bằng traffic production (nhóm control và nhóm đổi một thành phần); Nehalem hơn Harpertown 62% RPS, chọn CPU theo performance per watt.", "meta-2009-real-world-benchmarking"),
+ (2010, "3. Quy mô lớn", "Capability browser mobile lấy từ survey hàng triệu user và experiment tự dò, ước lượng theo nhóm device, vá vào WURFL.", "meta-2010-crowdsource-mobile-device-capabilities"),
+ (2010, "3. Quy mô lớn", "Data center thuê thứ nhất: cold aisle containment, chỉnh fan server, tắt 15 CRAH, nâng nhiệt độ khí hồi và nước lạnh; gần 2,5 triệu kWh/năm.", "meta-2010-data-center-energy"),
+ (2010, "3. Quy mô lớn", "Data center thuê thứ hai: thay tấm sàn đục lỗ, nâng nhiệt độ cấp 51 lên 67 °F để dùng khí ngoài trời 6.800 giờ/năm.", "meta-2010-data-center-cooling"),
+ (2010, "3. Quy mô lớn", "Hadoop ba cách dùng (warehouse 30 PB, realtime HBase, backup MySQL) trên hai nhánh: AvatarNode, HDFS-RAID, append + sync cho HBase.", "meta-2010-hadoop-three-uses"),
+ (2010, "3. Quy mô lớn", "Hive tự đổi common join sang map join theo kích thước lúc chạy, phát bảng nhỏ qua distributed cache; nhanh hơn 12–26 lần trên benchmark.", "meta-2010-hive-join-optimization"),
+ (2011, "3. Quy mô lớn", "jemalloc: viết lại thread cache, mutex theo size class và nhả trước madvise, heap profiling trên production; nhanh hơn tcmalloc khoảng 4,5% trên server HipHop.", "meta-2011-jemalloc"),
+ (2011, "3. Quy mô lớn", "Một site mobile cho mọi máy thay m. và touch.: component XHP tự render theo capability WURFL.", "meta-2011-one-mobile-site"),
+ (2011, "3. Quy mô lớn", "Server Open Compute: nguồn 277VAC + 48VDC hiệu suất 94,5%, tủ pin thay UPS (giá 1/8), chassis 1,5U fan 60 mm, rack 90 server.", "meta-2011-open-compute-server")],
+ " Đợt 69 mở priority 3 của Meta, bắt đầu từ các bài sớm nhất (2008–2011). Gom log chung [[meta-2008-scribe-open-source]] và một counter dựng trên nó [[meta-2008-election-counter]]; profiling production [[meta-2009-xhproflive]]; hai sự kiện tải đỉnh được chuẩn bị bằng dark launch và lever giảm tải [[meta-2009-live-feed-inauguration]] [[meta-2009-hammering-usernames]] [[meta-2009-username-land-rush]]; uploader ảnh mới [[meta-2009-photo-uploader-plugin]]; đo hardware bằng traffic thật [[meta-2009-real-world-benchmarking]]; tiết kiệm điện ở data center thuê [[meta-2010-data-center-energy]] [[meta-2010-data-center-cooling]] trước server Open Compute [[meta-2011-open-compute-server]]; Hadoop và Hive [[meta-2010-hadoop-three-uses]] [[meta-2010-hive-join-optimization]]; allocator [[meta-2011-jemalloc]]; web mobile [[meta-2010-crowdsource-mobile-device-capabilities]] [[meta-2011-one-mobile-site]]."),
+]:
+    name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
+
 for slug, (name, story, rows) in C.items():
     p = W / "companies" / f"{slug}.md"
     srcs = sorted({r[3] for r in rows}); assert all(s in src for s in srcs), slug

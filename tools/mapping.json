@@ -4885,6 +4885,65 @@
    "do-tin-cay-va-multi-region",
    "load-test-va-capacity",
    "deploy-va-release-an-toan"
+  ],
+  "meta-2011-one-mobile-site": [
+   "kien-truc-frontend"
+  ],
+  "meta-2010-data-center-energy": [
+   "chi-phi-ha-tang"
+  ],
+  "meta-2010-hive-join-optimization": [
+   "query-planner-va-hieu-nang-truy-van",
+   "pipeline-du-lieu-va-analytics"
+  ],
+  "meta-2009-real-world-benchmarking": [
+   "load-test-va-capacity",
+   "chi-phi-ha-tang"
+  ],
+  "meta-2009-xhproflive": [
+   "observability-va-monitoring"
+  ],
+  "meta-2009-username-land-rush": [
+   "cache-va-invalidation",
+   "scale-doc-truoc",
+   "load-test-va-capacity"
+  ],
+  "meta-2008-scribe-open-source": [
+   "event-driven-va-message-queue",
+   "pipeline-du-lieu-va-analytics"
+  ],
+  "meta-2009-live-feed-inauguration": [
+   "load-test-va-capacity",
+   "realtime-va-fan-out",
+   "cache-va-invalidation"
+  ],
+  "meta-2010-hadoop-three-uses": [
+   "pipeline-du-lieu-va-analytics",
+   "failover-va-replica"
+  ],
+  "meta-2009-hammering-usernames": [
+   "load-test-va-capacity",
+   "load-shedding-va-backpressure"
+  ],
+  "meta-2009-photo-uploader-plugin": [
+   "kien-truc-frontend"
+  ],
+  "meta-2008-election-counter": [
+   "hot-partition-va-thundering-herd",
+   "realtime-va-fan-out"
+  ],
+  "meta-2011-open-compute-server": [
+   "chi-phi-ha-tang"
+  ],
+  "meta-2010-data-center-cooling": [
+   "chi-phi-ha-tang"
+  ],
+  "meta-2010-crowdsource-mobile-device-capabilities": [
+   "kien-truc-frontend"
+  ],
+  "meta-2011-jemalloc": [
+   "doi-ngon-ngu-va-runtime",
+   "observability-va-monitoring"
   ]
  },
  "url_slug": {
@@ -5995,7 +6054,23 @@
   "https://engineering.fb.com/2026/08/24/networking-traffic/metaroce-rdma-transport-ai-ethernet/": "meta-2026-metaroce-rdma-transport",
   "https://engineering.fb.com/2026/10/06/production-engineering/nts-authenticated-time-at-meta/": "meta-2026-nts-authenticated-time",
   "https://engineering.fb.com/2026/10/12/video-engineering/shipping-media-over-quic-at-meta-scale-for-instagram-live-ingest/": "meta-2026-media-over-quic-instagram-live",
-  "https://engineering.fb.com/2026/10/19/data-center-engineering/inside-prometheus-meta-gigawatt-scale-supercluster/": "meta-2026-prometheus-gigawatt-supercluster"
+  "https://engineering.fb.com/2026/10/19/data-center-engineering/inside-prometheus-meta-gigawatt-scale-supercluster/": "meta-2026-prometheus-gigawatt-supercluster",
+  "https://engineering.fb.com/2008/10/24/web/facebook-s-scribe-technology-now-open-source/": "meta-2008-scribe-open-source",
+  "https://engineering.fb.com/2008/11/19/web/how-to-hack-out-an-election-counter/": "meta-2008-election-counter",
+  "https://engineering.fb.com/2009/04/02/production-engineering/xhproflive-continuous-function-level-performance-stats-from-production/": "meta-2009-xhproflive",
+  "https://engineering.fb.com/2009/04/07/video-engineering/scaling-facebook-live-feed-for-the-inauguration/": "meta-2009-live-feed-inauguration",
+  "https://engineering.fb.com/2009/07/01/web/hammering-usernames/": "meta-2009-hammering-usernames",
+  "https://engineering.fb.com/2009/08/12/web/designing-the-facebook-username-land-rush/": "meta-2009-username-land-rush",
+  "https://engineering.fb.com/2009/11/18/web/building-a-better-photo-uploader/": "meta-2009-photo-uploader-plugin",
+  "https://engineering.fb.com/2009/12/16/core-infra/real-world-web-application-benchmarking/": "meta-2009-real-world-benchmarking",
+  "https://engineering.fb.com/2010/10/18/core-infra/crowdsourcing-mobile-device-capabilities/": "meta-2010-crowdsource-mobile-device-capabilities",
+  "https://engineering.fb.com/2010/10/20/data-center-engineering/optimizing-data-center-energy-usage/": "meta-2010-data-center-energy",
+  "https://engineering.fb.com/2010/11/04/data-center-engineering/new-cooling-strategies-for-greater-data-center-energy-efficiency/": "meta-2010-data-center-cooling",
+  "https://engineering.fb.com/2010/12/10/core-infra/looking-at-the-code-behind-our-three-uses-of-apache-hadoop/": "meta-2010-hadoop-three-uses",
+  "https://engineering.fb.com/2010/12/15/core-infra/join-optimization-in-apache-hive/": "meta-2010-hive-join-optimization",
+  "https://engineering.fb.com/2011/01/03/core-infra/scalable-memory-allocation-using-jemalloc/": "meta-2011-jemalloc",
+  "https://engineering.fb.com/2011/03/31/android/one-mobile-site-to-serve-thousands-of-phones/": "meta-2011-one-mobile-site",
+  "https://engineering.fb.com/2011/04/08/core-infra/inside-the-open-compute-project-server/": "meta-2011-open-compute-server"
  },
  "skipped": {
   "https://engineering.zalando.com/posts/2016/07/scaling-our-tech-organization-and-architecture.html": "chỉ là link video talk, không có nội dung",
