@@ -1,7 +1,7 @@
 ---
 type: concept
 name: Query planner và hiệu năng truy vấn
-sources: [gocardless-2019-postgres-query-planner, zerodha-2021-working-with-postgresql, render-2024-postgres-stats, neon-2026-cai-thien-do-tin-cay, render-2024-postgres-query-don-gian, tigerdata-2026-chi-phi-mot-insert, tigerdata-2026-composite-index-chi-phi-ghi, clickhouse-2026-clickstack-nhanh-5-lan, snowflake-2026-optima-planning, tigerdata-2026-sizing-bang-iiot, elastic-2026-knn-filter-post-filtering, qdrant-2026-filtered-vector-search-acorn, uber-2026-export-workload-tiet-kiem, doordash-2018-enforce-timeout, linkedin-2020-liquid-phan-2, meta-2009-hive, meta-2014-audience-insights-query-engine, meta-2018-hyperloglog-presto, meta-2019-aria-presto, meta-2024-composable-data-management]
+sources: [gocardless-2019-postgres-query-planner, zerodha-2021-working-with-postgresql, render-2024-postgres-stats, neon-2026-cai-thien-do-tin-cay, render-2024-postgres-query-don-gian, tigerdata-2026-chi-phi-mot-insert, tigerdata-2026-composite-index-chi-phi-ghi, clickhouse-2026-clickstack-nhanh-5-lan, snowflake-2026-optima-planning, tigerdata-2026-sizing-bang-iiot, elastic-2026-knn-filter-post-filtering, qdrant-2026-filtered-vector-search-acorn, uber-2026-export-workload-tiet-kiem, doordash-2018-enforce-timeout, linkedin-2020-liquid-phan-2, meta-2009-hive, meta-2014-audience-insights-query-engine, meta-2018-hyperloglog-presto, meta-2019-aria-presto, meta-2024-composable-data-management, meta-2010-hive-join-optimization]
 ---
 # Query planner và hiệu năng truy vấn
 
@@ -18,6 +18,7 @@ Trang này nói về **plan, thống kê và chi phí của index** trong một 
 
 ## Diễn tiến theo thời gian
 - **2009 · Facebook:** compiler của Hive dịch SQL thành chuỗi job map/reduce với predicate pushdown, column pruning, join phía map; group by trên cột skew tách hai job (partial aggregate ngẫu nhiên rồi hash theo cột). [[meta-2009-hive]]
+- **2010 · Facebook:** Hive tự đổi common join sang map join: lúc compile sinh conditional task cho mỗi giả định "bảng nào lớn", lúc chạy chọn theo kích thước thật (ngưỡng 25 MB); bảng nhỏ phát qua distributed cache thay vì hàng nghìn mapper cùng đọc HDFS. [[meta-2010-hive-join-optimization]]
 - **2014 · Facebook:** query engine của Audience Insights trên số nguyên trong memory: bitmap cộng dồn biến lọc khoảng thành một XOR (lọc từ khoảng 50 ms xuống dưới 5 ms), layout theo cột, ID 32-bit liên tục để bỏ hash khi group-by. [[meta-2014-audience-insights-query-engine]]
 - **2018 · DoorDash:** Query nặng nhất trên staging theo Performance Insights cần instance lớn gấp 1.000 lần; trên Aurora, I/O bất ngờ có thể làm replica tự khởi động lại. `statement_timeout` thấp chặn query xấu trước khi bão hoà CPU/I/O. [[doordash-2018-enforce-timeout]]
 - **2018 · Facebook:** Presto mở sketch HyperLogLog ra cho người dùng (`APPROX_SET`, `MERGE`, `CARDINALITY`): sketch khoảng 1 KB, hợp không mất mát, nên quét một lần ở mức chi tiết nhất rồi roll up thay vì `GROUPING SETS` quét nhiều lần; nhanh hơn 7–1.000 lần, sai số khoảng 2,3% (1,6% với 4.096 bucket). [[meta-2018-hyperloglog-presto]]
