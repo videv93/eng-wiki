@@ -1,7 +1,7 @@
 ---
 type: concept
 name: Hệ thống low latency
-sources: [lmax-2011-lmax-architecture, janestreet-2015-lower-latency-gc, janestreet-2026-flex-model-feature-engineering, janestreet-2022-magic-trace, hrt-2022-huge-pages-phan-1, hrt-2022-huge-pages-phan-2, janestreet-2026-message-bus-indexing, optiver-2026-market-data-deep-learning, hrt-2021-verify-custom-hardware, hrt-2026-systemverilog-language-server, janestreet-2025-introducing-oxcaml, optiver-2026-latency-and-iteration, meta-2020-quic, meta-2025-llm-inference-parallelism, meta-2026-metaroce-rdma-transport]
+sources: [lmax-2011-lmax-architecture, janestreet-2015-lower-latency-gc, janestreet-2026-flex-model-feature-engineering, janestreet-2022-magic-trace, hrt-2022-huge-pages-phan-1, hrt-2022-huge-pages-phan-2, janestreet-2026-message-bus-indexing, optiver-2026-market-data-deep-learning, hrt-2021-verify-custom-hardware, hrt-2026-systemverilog-language-server, janestreet-2025-introducing-oxcaml, optiver-2026-latency-and-iteration, meta-2020-quic, meta-2025-llm-inference-parallelism, meta-2026-metaroce-rdma-transport, meta-2011-doppler-internet-radar]
 ---
 # Hệ thống low latency
 
@@ -16,6 +16,7 @@ Trang này gom cách các công ty giao dịch thiết kế và đo hot path. La
 
 ## Diễn tiến theo thời gian
 - **2011 · LMAX:** (theo LMAX qua lời kể của Martin Fowler) loại bỏ DB giao dịch trung tâm theo kinh nghiệm Betfair; prototype actor model/SEDA cho thấy CPU tốn nhiều thời gian quản lý queue hơn chạy logic. Kết quả: toàn bộ logic nghiệp vụ **trên một thread trong RAM**, 6 triệu lệnh/giây; độ bền bằng event sourcing (snapshot đêm, ba bản xử lý song song, chuyển trong micro giây); I/O quanh nó qua **Disruptor**, ring buffer không lock theo nguyên tắc một vị trí bộ nhớ chỉ một core ghi ("mechanical sympathy"). Theo LMAX, viết test hiệu năng có ý nghĩa khó hơn viết code production. [[lmax-2011-lmax-architecture]]
+- **2011 · Facebook:** Doppler join log đo phía client với log DNS server qua hostname ngẫu nhiên để có latency theo resolver, làm nền cho DNS load balancing theo network latency thay vì khoảng cách địa lý. [[meta-2011-doppler-internet-radar]]
 - **2015 · Jane Street:** thay vì pool mọi object, sửa GC của OCaml cùng tác giả của nó: aging, incremental hơn, tách major slice khỏi minor GC, kế toán công việc làm mượt, để **ứng dụng tự lên lịch GC vào lúc rảnh**. Tail latency giảm 3 lần trên một ứng dụng production gần như chưa tune. [[janestreet-2015-lower-latency-gc]]
 - **2019→2026 · Jane Street:** engine feature Flex Model tạo mọi cấu trúc dữ liệu lúc khởi động, hot path chỉ đọc/ghi bộ nhớ cấp sẵn, `[@zero_alloc]` do compiler kiểm và test fail nếu cấp phát; bỏ cutoff vì nhánh phụ thuộc dữ liệu thị trường đoán kém; float unboxed nhờ OxCaml giảm tail latency khoảng 25% trong một lần replay. [[janestreet-2026-flex-model-feature-engineering]]
 - **2020 · Facebook:** QUIC/HTTP/3 (implementation mvfst) tránh head-of-line blocking của TCP; với request GraphQL động trong app Facebook tail latency −20%, lỗi −6% so với HTTP/2; lúc viết hơn 75% traffic internet dùng QUIC. [[meta-2020-quic]]

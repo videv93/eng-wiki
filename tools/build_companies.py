@@ -2368,6 +2368,29 @@ for k, add, story in [
 ]:
     name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
 
+# Đợt 70 (2026-11-15): luồng timeline theo công ty, Meta đợt 12: 16 bài priority 3 kế tiếp (2011–2012) qua đọc intro; không có công ty mới
+for k, add, story in [
+ ("meta", [
+ (2011, "3. Quy mô lớn", "Video calling dựa trên Skype: plugin cài inline theo từng cặp OS/browser, user ID mã hoá khi gọi API Skype, JavaScript phân xử state giữa server và plugin.", "meta-2011-video-calling"),
+ (2011, "3. Quy mô lớn", "Doppler: probe JavaScript trên mẫu nhỏ page hit (5–50 triệu experiment/ngày) đo DNS latency và RTT tới từng data center, rollup theo quốc gia và autonomous system.", "meta-2011-doppler-internet-radar"),
+ (2011, "3. Quy mô lớn", "HPHPi nhanh hơn: dùng chung parse tree giữa sandbox, AST node chuyên biệt, type prediction, unit test chạy ở server mode; bench.php 72,33 xuống 33,5 giây.", "meta-2011-hphpi-faster"),
+ (2012, "3. Quy mô lớn", "Mobile Timeline một codebase HTML5 cho web và app: adaptive hardware acceleration theo viewport, ảnh đúng kích thước do CDN resize theo URL.", "meta-2012-mobile-timeline"),
+ (2012, "3. Quy mô lớn", "Site Integrity chống fake account, self-XSS rồi browser extension độc hại bằng automation giám sát tín hiệu tiêu cực của user.", "meta-2012-fighting-spam"),
+ (2012, "3. Quy mô lớn", "DMARC: publish record đầu tiên, dùng aggregate report để sửa DKIM/SPF, áp policy chặn theo phần trăm traffic.", "meta-2012-dmarc"),
+ (2012, "3. Quy mô lớn", "Messenger for Windows: thin client tải UI HTML/JavaScript từ server, một kết nối MQTT luôn mở, cập nhật nền bằng Omaha.", "meta-2012-messenger-for-windows"),
+ (2012, "3. Quy mô lớn", "Place search toàn cầu: index bốn cấp polygon cộng ba chữ cái đầu của tên; timeline map chia chunk ID cho nhiều server fetch và kiểm privacy.", "meta-2012-location-api"),
+ (2012, "3. Quy mô lớn", "Color profile sRGB rút từ 3 KB xuống 524 byte để gắn vào mọi ảnh kể cả thumbnail.", "meta-2012-improving-photos"),
+ (2012, "3. Quy mô lớn", "World IPv6 Launch: Layer 3 DSR bằng IP-in-IP, bản IPv6 cần IP6-in-IP6 và patch kernel; IPv6 tới tận server terminate kết nối.", "meta-2012-ipv6-launch-network"),
+ (2012, "3. Quy mô lớn", "Mercury project viết lại client chat/messages: module system kiểu CommonJS, coverage trên 85%, dữ liệu thuần qua continuation.", "meta-2012-mercury-messages-reliability"),
+ (2012, "3. Quy mô lớn", "Facebook for iOS viết lại từ HTML5 sang native: việc nặng rời main thread, module và dependency injection dùng chung code Messenger, fallback renderer.", "meta-2012-rebuilding-ios-app"),
+ (2012, "3. Quy mô lớn", "App mobile chuyển sang release theo lịch 4–8 tuần, sau khi cắt chỉ nhận fix có mục tiêu.", "meta-2012-timed-mobile-releases"),
+ (2012, "3. Quy mô lớn", "Gợi ý App Center: aggregator-leaf trên shard, latent feature từ matrix factorization, cập nhật index và feature theo thời gian thực.", "meta-2012-app-center-recommendation"),
+ (2012, "3. Quy mô lớn", "JavaScript SDK: guard bọc mọi entry point để báo lỗi từ site bên thứ ba, tách lỗi do callback của caller.", "meta-2012-js-sdk-error-handling"),
+ (2012, "3. Quy mô lớn", "JavaScript SDK transpile ES5 sang ES3 qua hàm ES5 và method cache, không sửa runtime dùng chung bằng polyfill.", "meta-2012-js-sdk-polyfills")],
+ " Đợt 70 đi tiếp priority 3 sang 2011–2012, giai đoạn Facebook chuyển lên mobile và client. Đo network từ phía user [[meta-2011-doppler-internet-radar]] và đưa IPv6 vào cluster L3 [[meta-2012-ipv6-launch-network]]; tool cho developer PHP [[meta-2011-hphpi-faster]]; client mới ngoài trang web: plugin video calling [[meta-2011-video-calling]], app desktop [[meta-2012-messenger-for-windows]], viết lại chat [[meta-2012-mercury-messages-reliability]]; mobile từ HTML5 [[meta-2012-mobile-timeline]] sang native [[meta-2012-rebuilding-ios-app]] cùng release theo lịch [[meta-2012-timed-mobile-releases]]; ảnh [[meta-2012-improving-photos]]; search và gợi ý [[meta-2012-location-api]] [[meta-2012-app-center-recommendation]]; SDK chạy trên site bên thứ ba [[meta-2012-js-sdk-error-handling]] [[meta-2012-js-sdk-polyfills]]; chống spam và phishing [[meta-2012-fighting-spam]] [[meta-2012-dmarc]]."),
+]:
+    name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
+
 for slug, (name, story, rows) in C.items():
     p = W / "companies" / f"{slug}.md"
     srcs = sorted({r[3] for r in rows}); assert all(s in src for s in srcs), slug
