@@ -127,7 +127,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - [[memgraph]]: Memgraph (2026–2026, 3 nguồn)
 - [[memsql]]: MemSQL (SingleStore) (2012–2012, 1 nguồn)
 - [[mercari]]: Mercari (2019–2026, 25 nguồn)
-- [[meta]]: Meta (2008–2026, 179 nguồn)
+- [[meta]]: Meta (2008–2026, 195 nguồn)
 - [[microsoft]]: Microsoft (2021–2021, 1 nguồn)
 - [[miro]]: Miro (2020–2023, 4 nguồn)
 - [[monzo]]: Monzo (2019–2024, 9 nguồn)
@@ -234,7 +234,9 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2011 · [[instagram-2011-what-powers-instagram]]: What Powers Instagram: Hundreds of Instances, Dozens of Technologies
 - 2011 · [[lmax-2011-lmax-architecture]]: The LMAX Architecture
 - 2011 · [[meta-2011-data-center-prineville]]: Designing a Very Efficient Data Center (2011)
+- 2011 · [[meta-2011-doppler-internet-radar]]: Doppler: Internet Radar (2011)
 - 2011 · [[meta-2011-fbar-tu-sua-loi]]: Making Facebook Self-Healing (2011)
+- 2011 · [[meta-2011-hphpi-faster]]: Making HPHPi Faster (2011)
 - 2011 · [[meta-2011-jemalloc]]: Scalable memory allocation using jemalloc (2011)
 - 2011 · [[meta-2011-live-commenting]]: Live Commenting: Behind the Scenes (2011)
 - 2011 · [[meta-2011-messages-application-server]]: Inside Facebook Messages' Application Server (2011)
@@ -245,12 +247,26 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2011 · [[meta-2011-open-compute-server]]: Inside the Open Compute Project Server (2011)
 - 2011 · [[meta-2011-project-triforce]]: How Project Triforce Prepared our Software Stack for Prineville (2011)
 - 2011 · [[meta-2011-reliable-while-moving-fast]]: Keeping the Site Reliable While Moving Fast (2011)
+- 2011 · [[meta-2011-video-calling]]: Building Video Calling (2011)
 - 2011 · [[netflix-2011-bai-hoc-aws-outage]]: Lessons Netflix Learned from the AWS Outage
 - 2011 · [[twilio-2011-ha-cloud]]: Scaling High-Availability Infrastructure in the Cloud
 - 2012 · [[memsql-2012-kien-truc]]: MemSQL Architecture - The Fast (MVCC, InMem, LockFree, CodeGen) And Familiar (SQL)
+- 2012 · [[meta-2012-app-center-recommendation]]: Under the Hood: Building the App Center recommendation engine (2012)
 - 2012 · [[meta-2012-claspin-monitoring-cache]]: Monitoring cache with Claspin (2012)
 - 2012 · [[meta-2012-corona-mapreduce]]: Under the Hood: Scheduling MapReduce jobs more efficiently with Corona (2012)
+- 2012 · [[meta-2012-dmarc]]: DMARC: Building Open-Source Email Authentication Technologies (2012)
+- 2012 · [[meta-2012-fighting-spam]]: My First Year Fighting Spam (2012)
 - 2012 · [[meta-2012-hdfs-avatarnode]]: Under the Hood: HDFS reliability with Namenode and Avatarnode (2012)
+- 2012 · [[meta-2012-improving-photos]]: Under the Hood: Improving Facebook Photos (2012)
+- 2012 · [[meta-2012-ipv6-launch-network]]: Under the Hood: Network implementation for World IPv6 Launch (2012)
+- 2012 · [[meta-2012-js-sdk-error-handling]]: Under the Hood: The JavaScript SDK – error handling (2012)
+- 2012 · [[meta-2012-js-sdk-polyfills]]: Under the Hood: The JavaScript SDK – The use of polyfills (2012)
+- 2012 · [[meta-2012-location-api]]: Under the Hood: Building the Location API (2012)
+- 2012 · [[meta-2012-mercury-messages-reliability]]: Under the hood: Improving messages (2012)
+- 2012 · [[meta-2012-messenger-for-windows]]: Under the Hood: Building Facebook Messenger for Windows (2012)
+- 2012 · [[meta-2012-mobile-timeline]]: Under the Hood: Mobile Timeline (2012)
+- 2012 · [[meta-2012-rebuilding-ios-app]]: Under the hood: Rebuilding Facebook for iOS (2012)
+- 2012 · [[meta-2012-timed-mobile-releases]]: Timed releases for mobile apps (2012)
 - 2012 · [[meta-2012-timeline]]: Building Timeline: Scaling up to hold your life story (2012)
 - 2012 · [[netflix-2012-su-co-dem-giang-sinh]]: A Closer Look at the Christmas Eve Outage
 - 2012 · [[whatsapp-2012-2-trieu-ket-noi]]: 1 million is so 2011

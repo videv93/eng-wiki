@@ -4944,6 +4944,61 @@
   "meta-2011-jemalloc": [
    "doi-ngon-ngu-va-runtime",
    "observability-va-monitoring"
+  ],
+  "meta-2012-messenger-for-windows": [
+   "kien-truc-frontend",
+   "realtime-va-fan-out"
+  ],
+  "meta-2011-doppler-internet-radar": [
+   "observability-va-monitoring",
+   "he-thong-do-tre-thap"
+  ],
+  "meta-2012-dmarc": [
+   "xac-thuc-va-phan-quyen",
+   "deploy-va-release-an-toan"
+  ],
+  "meta-2012-mercury-messages-reliability": [
+   "kien-truc-frontend",
+   "realtime-va-fan-out"
+  ],
+  "meta-2012-mobile-timeline": [
+   "kien-truc-frontend"
+  ],
+  "meta-2012-fighting-spam": [
+   "bao-mat-ha-tang-va-secret"
+  ],
+  "meta-2012-js-sdk-polyfills": [
+   "kien-truc-frontend"
+  ],
+  "meta-2012-improving-photos": [
+   "kien-truc-frontend"
+  ],
+  "meta-2012-app-center-recommendation": [
+   "nen-tang-ml",
+   "ha-tang-tim-kiem"
+  ],
+  "meta-2012-js-sdk-error-handling": [
+   "kien-truc-frontend",
+   "observability-va-monitoring"
+  ],
+  "meta-2011-hphpi-faster": [
+   "doi-ngon-ngu-va-runtime"
+  ],
+  "meta-2012-timed-mobile-releases": [
+   "deploy-va-release-an-toan"
+  ],
+  "meta-2012-location-api": [
+   "ha-tang-tim-kiem"
+  ],
+  "meta-2011-video-calling": [
+   "kien-truc-frontend"
+  ],
+  "meta-2012-ipv6-launch-network": [
+   "nen-tang-noi-bo-cho-service",
+   "migration-khong-downtime"
+  ],
+  "meta-2012-rebuilding-ios-app": [
+   "kien-truc-frontend"
   ]
  },
  "url_slug": {
@@ -6070,7 +6125,23 @@
   "https://engineering.fb.com/2010/12/15/core-infra/join-optimization-in-apache-hive/": "meta-2010-hive-join-optimization",
   "https://engineering.fb.com/2011/01/03/core-infra/scalable-memory-allocation-using-jemalloc/": "meta-2011-jemalloc",
   "https://engineering.fb.com/2011/03/31/android/one-mobile-site-to-serve-thousands-of-phones/": "meta-2011-one-mobile-site",
-  "https://engineering.fb.com/2011/04/08/core-infra/inside-the-open-compute-project-server/": "meta-2011-open-compute-server"
+  "https://engineering.fb.com/2011/04/08/core-infra/inside-the-open-compute-project-server/": "meta-2011-open-compute-server",
+  "https://engineering.fb.com/2011/07/06/web/building-video-calling/": "meta-2011-video-calling",
+  "https://engineering.fb.com/2011/07/20/web/doppler-internet-radar/": "meta-2011-doppler-internet-radar",
+  "https://engineering.fb.com/2011/10/18/web/making-hphpi-faster/": "meta-2011-hphpi-faster",
+  "https://engineering.fb.com/2012/01/19/core-infra/under-the-hood-mobile-timeline/": "meta-2012-mobile-timeline",
+  "https://engineering.fb.com/2012/01/26/security/my-first-year-fighting-spam/": "meta-2012-fighting-spam",
+  "https://engineering.fb.com/2012/02/01/security/dmarc-building-open-source-email-authentication-technologies/": "meta-2012-dmarc",
+  "https://engineering.fb.com/2012/03/08/web/under-the-hood-building-facebook-messenger-for-windows/": "meta-2012-messenger-for-windows",
+  "https://engineering.fb.com/2012/03/09/core-infra/under-the-hood-building-the-location-api/": "meta-2012-location-api",
+  "https://engineering.fb.com/2012/03/22/web/under-the-hood-improving-facebook-photos/": "meta-2012-improving-photos",
+  "https://engineering.fb.com/2012/06/06/networking-traffic/under-the-hood-network-implementation-for-world-ipv6-launch/": "meta-2012-ipv6-launch-network",
+  "https://engineering.fb.com/2012/08/22/developer-tools/under-the-hood-improving-messages/": "meta-2012-mercury-messages-reliability",
+  "https://engineering.fb.com/2012/08/23/ios/under-the-hood-rebuilding-facebook-for-ios/": "meta-2012-rebuilding-ios-app",
+  "https://engineering.fb.com/2012/09/20/android/timed-releases-for-mobile-apps/": "meta-2012-timed-mobile-releases",
+  "https://engineering.fb.com/2012/10/03/core-infra/under-the-hood-building-the-app-center-recommendation-engine/": "meta-2012-app-center-recommendation",
+  "https://engineering.fb.com/2012/11/01/developer-tools/under-the-hood-the-javascript-sdk-error-handling/": "meta-2012-js-sdk-error-handling",
+  "https://engineering.fb.com/2012/11/20/developer-tools/under-the-hood-the-javascript-sdk-the-use-of-polyfills/": "meta-2012-js-sdk-polyfills"
  },
  "skipped": {
   "https://engineering.zalando.com/posts/2016/07/scaling-our-tech-organization-and-architecture.html": "chỉ là link video talk, không có nội dung",
@@ -6281,6 +6352,21 @@
   "https://engineering.fb.com/2019/09/25/networking-traffic/networking-scale-2019/": "Meta queue đợt 64: bài recap hội nghị Networking @Scale 2019 (tóm tắt nhiều talk + link video), aggregator, không phải bài giải thích một quyết định kỹ thuật",
   "https://engineering.fb.com/2022/07/25/production-engineering/its-time-to-leave-the-leap-second-in-the-past/": "Meta 2022: bài vận động ngành bỏ leap second (lập trường, kể incident của công ty khác); phần kỹ thuật của Meta (smear leap second ở stratum 2) đã có trong meta-2020-ntp-time-service (đợt 65, queue Meta)",
   "https://engineering.fb.com/2023/09/07/culture/threads-inside-story-metas-newest-social-app/": "bài kể chuyện ra mắt và văn hoá team Threads 2023, không giải thích quyết định kỹ thuật; phần hạ tầng đã có ở meta-2023-ha-tang-threads",
-  "https://engineering.fb.com/2026/03/02/data-infrastructure/investing-in-infrastructure-metas-renewed-commitment-to-jemalloc/": "thông báo cam kết duy trì jemalloc và roadmap (giảm technical debt, HPA, AArch64), không mô tả quyết định kỹ thuật hay incident cụ thể (đợt 67)"
+  "https://engineering.fb.com/2026/03/02/data-infrastructure/investing-in-infrastructure-metas-renewed-commitment-to-jemalloc/": "thông báo cam kết duy trì jemalloc và roadmap (giảm technical debt, HPA, AArch64), không mô tả quyết định kỹ thuật hay incident cụ thể (đợt 67)",
+  "https://engineering.fb.com/2008/05/13/web/welcome-to-the-facebook-engineering-blog/": "Meta 2008: lời chào mở blog, 550 ký tự (đợt 69, queue Meta P3)",
+  "https://engineering.fb.com/2009/03/23/uncategorized/the-way-facebook-is-made/": "Meta 2009: bài luận release engineering, quá ngắn (đợt 69, queue Meta P3)",
+  "https://engineering.fb.com/2009/04/10/web/adapting-open-source-software/": "Meta 2009: chỉ trỏ video/slide, 1.077 ký tự (đợt 69, queue Meta P3)",
+  "https://engineering.fb.com/2009/07/29/core-infra/a-new-look-at-the-path-to-popularity/": "Meta 2009: nghiên cứu xã hội học, không phải hệ thống (đợt 69, queue Meta P3)",
+  "https://engineering.fb.com/2009/07/31/core-infra/10th-annual-system-administrator-appreciation-day/": "Meta 2009: bài sự kiện (đợt 69, queue Meta P3)",
+  "https://engineering.fb.com/2009/08/28/core-infra/every-millisecond-counts/": "Meta 2009: thí nghiệm hành vi user của thực tập sinh, không phải quyết định hệ thống (đợt 69, queue Meta P3)",
+  "https://engineering.fb.com/2009/11/19/production-engineering/facebook-engineering-bootcamp/": "Meta 2009: onboarding/văn hoá (đợt 69, queue Meta P3)",
+  "https://engineering.fb.com/2010/02/03/web/facebook-becomes-a-usenix-patron/": "Meta 2010: thông báo tài trợ (đợt 69, queue Meta P3)",
+  "https://engineering.fb.com/2010/03/04/production-engineering/working-with-zuck/": "Meta 2010: văn hoá (đợt 69, queue Meta P3)",
+  "https://engineering.fb.com/2010/05/13/android/touchscreens-are-fingerpaint/": "Meta 2010: thiết kế UI (đợt 69, queue Meta P3)",
+  "https://engineering.fb.com/2010/08/13/web/hiphop-for-php-six-months-later/": "Meta 2010: cập nhật tiến độ, 2.020 ký tự (đợt 69, queue Meta P3)",
+  "https://engineering.fb.com/2010/12/13/core-infra/visualizing-friendships/": "Meta 2010: trực quan hoá dữ liệu (đợt 69, queue Meta P3)",
+  "https://engineering.fb.com/2011/01/12/core-infra/world-ipv6-day-solving-the-ip-address-chicken-and-egg-challenge/": "Meta 2011: thông báo tham gia World IPv6 Day (đợt 69, queue Meta P3)",
+  "https://engineering.fb.com/2011/03/23/networking-traffic/accelerating-network-innovation-with-the-open-networking-foundation/": "Meta 2011: thông báo thành viên ONF (đợt 69, queue Meta P3)",
+  "https://engineering.fb.com/2011/04/07/data-center-engineering/building-efficient-data-centers-with-the-open-compute-project/": "Meta 2011: thông báo ra mắt OCP; nội dung kỹ thuật đã có ở meta-2011-data-center-prineville và meta-2011-open-compute-server (đợt 69, queue Meta P3)"
  }
 }
