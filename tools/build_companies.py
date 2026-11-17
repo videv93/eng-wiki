@@ -2391,6 +2391,29 @@ for k, add, story in [
 ]:
     name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
 
+# Đợt 71 (2026-11-15): luồng timeline theo công ty, Meta đợt 13: 16 bài priority 3 kế tiếp (12/2012–2014) qua đọc intro; không có công ty mới
+for k, add, story in [
+ ("meta", [
+ (2012, "3. Quy mô lớn", "Messenger for Firefox: WebSocket tới chat server chạy MQTT, Shared Worker fetch và sync state cho mọi panel.", "meta-2012-messenger-for-firefox"),
+ (2012, "3. Quy mô lớn", "JavaScript SDK tải bằng Friendly iFrame để không chặn `window.onload` của site nhúng.", "meta-2012-js-sdk-async-loading"),
+ (2012, "3. Quy mô lớn", "Facebook for Android sang native: giảm GC trên đường cuộn, event bus không reflection, bitmap ở native heap, recycler riêng.", "meta-2012-rebuilding-android-app"),
+ (2013, "3. Quy mô lớn", "Backup MySQL ba stage (RBU trong rack, Hadoop, region khác), restore liên tục để kiểm, điểm alert tăng luỹ thừa theo tuổi.", "meta-2013-mysql-automated-backups"),
+ (2013, "3. Quy mô lớn", "Graph Search beta: search có cấu trúc bằng tiêu đề trang, substring parser, gom ba hệ search về Unicorn, privacy check trên mọi cạnh.", "meta-2013-graph-search-beta"),
+ (2013, "3. Quy mô lớn", "Like Box viết lại: CSS inline, một JavaScript tải không chặn; first paint 2,1 xuống 0,3 giây.", "meta-2013-like-box-plugin"),
+ (2013, "3. Quy mô lớn", "Patch Dalvik: nhiều dex inject vào class loader, JNI thay buffer LinearAlloc 5 MB lúc khởi động, kiểm trên 70 model.", "meta-2013-dalvik-patch-android"),
+ (2013, "3. Quy mô lớn", "Ranking Graph Search trên Unicorn: vertical theo loại entity, top aggregator, weak-and/strong-or, result set scoring, blending.", "meta-2013-graph-search-ranking"),
+ (2013, "3. Quy mô lớn", "LinkBench: benchmark dựng từ trace workload MySQL của social graph để so database thay thế.", "meta-2013-linkbench"),
+ (2013, "3. Quy mô lớn", "Giao diện ngôn ngữ tự nhiên của Graph Search: weighted context-free grammar, n-gram entity detection, top K parse tree.", "meta-2013-graph-search-natural-language"),
+ (2013, "3. Quy mô lớn", "Buck thay Ant cho Android: module khai báo rẻ, build 3 phút 40 giây xuống 1 phút 30 giây.", "meta-2013-buck-android-build"),
+ (2013, "3. Quy mô lớn", "Watchman: service theo dõi filesystem cho build incremental; build time p50 giảm 60%.", "meta-2013-watchman"),
+ (2013, "3. Quy mô lớn", "Posts search: hơn 1.000 tỉ post, index dựng từ HBase bằng MapReduce, cập nhật qua Wormhole, phần lớn index trên flash.", "meta-2013-posts-search"),
+ (2013, "3. Quy mô lớn", "Messenger nhanh hơn: sửa bytecode để dependency injection không chậm 30%, test startup trên thiết bị thật mỗi diff.", "meta-2013-faster-messenger"),
+ (2014, "3. Quy mô lớn", "Monorepo sang Mercurial: status qua Watchman, remotefilelog lấy nội dung file qua memcache; clone/pull nhanh gấp 10.", "meta-2014-scaling-mercurial"),
+ (2014, "3. Quy mô lớn", "Crash corruption Core Data do SSL ghi vào file descriptor đã cấp lại; honeypot file và hook `write`; crash rate iOS giảm một nửa.", "meta-2014-ios-file-corruption")],
+ " Đợt 71 đi tiếp priority 3 sang 12/2012–2014. Client: Firefox [[meta-2012-messenger-for-firefox]], SDK nhúng [[meta-2012-js-sdk-async-loading]] [[meta-2013-like-box-plugin]], Android native [[meta-2012-rebuilding-android-app]] kéo theo patch Dalvik [[meta-2013-dalvik-patch-android]], tốc độ Messenger [[meta-2013-faster-messenger]] và một bug corruption trên iOS [[meta-2014-ios-file-corruption]]; tool cho engineer: Buck [[meta-2013-buck-android-build]], Watchman [[meta-2013-watchman]], Mercurial cho monorepo [[meta-2014-scaling-mercurial]]; series Graph Search [[meta-2013-graph-search-beta]] [[meta-2013-graph-search-ranking]] [[meta-2013-graph-search-natural-language]] [[meta-2013-posts-search]]; MySQL: backup tự động [[meta-2013-mysql-automated-backups]] và benchmark từ workload thật [[meta-2013-linkbench]]."),
+]:
+    name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
+
 for slug, (name, story, rows) in C.items():
     p = W / "companies" / f"{slug}.md"
     srcs = sorted({r[3] for r in rows}); assert all(s in src for s in srcs), slug

@@ -4999,6 +4999,63 @@
   ],
   "meta-2012-rebuilding-ios-app": [
    "kien-truc-frontend"
+  ],
+  "meta-2014-ios-file-corruption": [
+   "su-co-va-postmortem",
+   "kien-truc-frontend"
+  ],
+  "meta-2013-graph-search-beta": [
+   "ha-tang-tim-kiem",
+   "xac-thuc-va-phan-quyen"
+  ],
+  "meta-2012-rebuilding-android-app": [
+   "kien-truc-frontend"
+  ],
+  "meta-2013-like-box-plugin": [
+   "kien-truc-frontend"
+  ],
+  "meta-2014-scaling-mercurial": [
+   "ci-va-build-quy-mo-lon"
+  ],
+  "meta-2013-watchman": [
+   "ci-va-build-quy-mo-lon"
+  ],
+  "meta-2013-linkbench": [
+   "load-test-va-capacity",
+   "chon-database-theo-workload"
+  ],
+  "meta-2013-dalvik-patch-android": [
+   "kien-truc-frontend",
+   "doi-ngon-ngu-va-runtime"
+  ],
+  "meta-2013-mysql-automated-backups": [
+   "failover-va-replica",
+   "kiem-thu-do-tin-cay"
+  ],
+  "meta-2013-buck-android-build": [
+   "ci-va-build-quy-mo-lon"
+  ],
+  "meta-2013-graph-search-ranking": [
+   "ha-tang-tim-kiem",
+   "nen-tang-ml"
+  ],
+  "meta-2012-js-sdk-async-loading": [
+   "kien-truc-frontend"
+  ],
+  "meta-2013-posts-search": [
+   "ha-tang-tim-kiem",
+   "pipeline-du-lieu-va-analytics"
+  ],
+  "meta-2013-faster-messenger": [
+   "kien-truc-frontend",
+   "ci-va-build-quy-mo-lon"
+  ],
+  "meta-2013-graph-search-natural-language": [
+   "ha-tang-tim-kiem"
+  ],
+  "meta-2012-messenger-for-firefox": [
+   "kien-truc-frontend",
+   "realtime-va-fan-out"
   ]
  },
  "url_slug": {
@@ -6141,7 +6198,23 @@
   "https://engineering.fb.com/2012/09/20/android/timed-releases-for-mobile-apps/": "meta-2012-timed-mobile-releases",
   "https://engineering.fb.com/2012/10/03/core-infra/under-the-hood-building-the-app-center-recommendation-engine/": "meta-2012-app-center-recommendation",
   "https://engineering.fb.com/2012/11/01/developer-tools/under-the-hood-the-javascript-sdk-error-handling/": "meta-2012-js-sdk-error-handling",
-  "https://engineering.fb.com/2012/11/20/developer-tools/under-the-hood-the-javascript-sdk-the-use-of-polyfills/": "meta-2012-js-sdk-polyfills"
+  "https://engineering.fb.com/2012/11/20/developer-tools/under-the-hood-the-javascript-sdk-the-use-of-polyfills/": "meta-2012-js-sdk-polyfills",
+  "https://engineering.fb.com/2012/12/03/web/under-the-hood-facebook-messenger-for-firefox/": "meta-2012-messenger-for-firefox",
+  "https://engineering.fb.com/2012/12/08/developer-tools/under-the-hood-the-javascript-sdk-truly-asynchronous-loading/": "meta-2012-js-sdk-async-loading",
+  "https://engineering.fb.com/2012/12/13/android/under-the-hood-rebuilding-facebook-for-android/": "meta-2012-rebuilding-android-app",
+  "https://engineering.fb.com/2013/01/14/web/under-the-hood-automated-backups/": "meta-2013-mysql-automated-backups",
+  "https://engineering.fb.com/2013/01/15/core-infra/under-the-hood-building-graph-search-beta/": "meta-2013-graph-search-beta",
+  "https://engineering.fb.com/2013/02/26/web/like-box-plugin-now-2-4x-faster/": "meta-2013-like-box-plugin",
+  "https://engineering.fb.com/2013/03/04/android/under-the-hood-dalvik-patch-for-facebook-for-android/": "meta-2013-dalvik-patch-android",
+  "https://engineering.fb.com/2013/03/14/core-infra/under-the-hood-indexing-and-ranking-in-graph-search/": "meta-2013-graph-search-ranking",
+  "https://engineering.fb.com/2013/04/01/core-infra/linkbench-a-database-benchmark-for-the-social-graph/": "meta-2013-linkbench",
+  "https://engineering.fb.com/2013/04/29/web/under-the-hood-the-natural-language-interface-of-graph-search/": "meta-2013-graph-search-natural-language",
+  "https://engineering.fb.com/2013/05/14/android/buck-how-we-build-android-apps-at-facebook/": "meta-2013-buck-android-build",
+  "https://engineering.fb.com/2013/05/30/core-infra/watchman-faster-builds-with-large-source-trees/": "meta-2013-watchman",
+  "https://engineering.fb.com/2013/10/24/core-infra/under-the-hood-building-posts-search/": "meta-2013-posts-search",
+  "https://engineering.fb.com/2013/11/13/android/building-a-faster-messenger/": "meta-2013-faster-messenger",
+  "https://engineering.fb.com/2014/01/07/core-infra/scaling-mercurial-at-facebook/": "meta-2014-scaling-mercurial",
+  "https://engineering.fb.com/2014/08/12/ios/debugging-file-corruption-on-ios/": "meta-2014-ios-file-corruption"
  },
  "skipped": {
   "https://engineering.zalando.com/posts/2016/07/scaling-our-tech-organization-and-architecture.html": "chỉ là link video talk, không có nội dung",

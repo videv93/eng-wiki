@@ -127,7 +127,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - [[memgraph]]: Memgraph (2026–2026, 3 nguồn)
 - [[memsql]]: MemSQL (SingleStore) (2012–2012, 1 nguồn)
 - [[mercari]]: Mercari (2019–2026, 25 nguồn)
-- [[meta]]: Meta (2008–2026, 195 nguồn)
+- [[meta]]: Meta (2008–2026, 211 nguồn)
 - [[microsoft]]: Microsoft (2021–2021, 1 nguồn)
 - [[miro]]: Miro (2020–2023, 4 nguồn)
 - [[monzo]]: Monzo (2019–2024, 9 nguồn)
@@ -259,12 +259,15 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2012 · [[meta-2012-hdfs-avatarnode]]: Under the Hood: HDFS reliability with Namenode and Avatarnode (2012)
 - 2012 · [[meta-2012-improving-photos]]: Under the Hood: Improving Facebook Photos (2012)
 - 2012 · [[meta-2012-ipv6-launch-network]]: Under the Hood: Network implementation for World IPv6 Launch (2012)
+- 2012 · [[meta-2012-js-sdk-async-loading]]: Under the Hood: The JavaScript SDK – Truly Asynchronous Loading (2012)
 - 2012 · [[meta-2012-js-sdk-error-handling]]: Under the Hood: The JavaScript SDK – error handling (2012)
 - 2012 · [[meta-2012-js-sdk-polyfills]]: Under the Hood: The JavaScript SDK – The use of polyfills (2012)
 - 2012 · [[meta-2012-location-api]]: Under the Hood: Building the Location API (2012)
 - 2012 · [[meta-2012-mercury-messages-reliability]]: Under the hood: Improving messages (2012)
+- 2012 · [[meta-2012-messenger-for-firefox]]: Under the hood: Facebook Messenger for Firefox (2012)
 - 2012 · [[meta-2012-messenger-for-windows]]: Under the Hood: Building Facebook Messenger for Windows (2012)
 - 2012 · [[meta-2012-mobile-timeline]]: Under the Hood: Mobile Timeline (2012)
+- 2012 · [[meta-2012-rebuilding-android-app]]: Under the Hood: Rebuilding Facebook for Android (2012)
 - 2012 · [[meta-2012-rebuilding-ios-app]]: Under the hood: Rebuilding Facebook for iOS (2012)
 - 2012 · [[meta-2012-timed-mobile-releases]]: Timed releases for mobile apps (2012)
 - 2012 · [[meta-2012-timeline]]: Building Timeline: Scaling up to hold your life story (2012)
@@ -279,14 +282,25 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2013 · [[linkedin-2013-databus]]: Open sourcing Databus: LinkedIn's low latency change data capture system
 - 2013 · [[linkedin-2013-restli]]: Rest.li: RESTful Service Architecture at Scale
 - 2013 · [[linkedin-2013-the-log]]: The Log: What every software engineer should know about real-time data's unifying abstraction
+- 2013 · [[meta-2013-buck-android-build]]: Buck: How we build Android apps at Facebook (2013)
+- 2013 · [[meta-2013-dalvik-patch-android]]: Under the Hood: Dalvik patch for Facebook for Android (2013)
+- 2013 · [[meta-2013-faster-messenger]]: Building a faster Messenger (2013)
 - 2013 · [[meta-2013-flashcache]]: Flashcache at Facebook: From 2010 to 2013 and beyond (2013)
 - 2013 · [[meta-2013-giraph-trillion-edges]]: Scaling Apache Giraph to a trillion edges (2013)
 - 2013 · [[meta-2013-graph-search]]: Under the Hood: Building out the infrastructure for Graph Search
+- 2013 · [[meta-2013-graph-search-beta]]: Under the Hood: Building Graph Search Beta (2013)
+- 2013 · [[meta-2013-graph-search-natural-language]]: Under the Hood: The natural language interface of Graph Search (2013)
+- 2013 · [[meta-2013-graph-search-ranking]]: Under the Hood: Indexing and ranking in Graph Search (2013)
+- 2013 · [[meta-2013-like-box-plugin]]: Like Box plugin: Now 2-4x faster (2013)
+- 2013 · [[meta-2013-linkbench]]: LinkBench: A database benchmark for the social graph (2013)
 - 2013 · [[meta-2013-mcdipper-flash-cache]]: McDipper: A key-value cache for Flash storage (2013)
+- 2013 · [[meta-2013-mysql-automated-backups]]: Under the Hood: Automated backups (2013)
 - 2013 · [[meta-2013-mysql-pool-scanner]]: Under the hood: MySQL Pool Scanner (MPS) (2013)
+- 2013 · [[meta-2013-posts-search]]: Under the Hood: Building posts search (2013)
 - 2013 · [[meta-2013-presto]]: Presto: interacting with petabytes of data at Facebook (2013)
 - 2013 · [[meta-2013-rocksdb]]: Under the Hood: Building and open-sourcing RocksDB (2013)
 - 2013 · [[meta-2013-tao]]: TAO: the power of the graph (2013)
+- 2013 · [[meta-2013-watchman]]: Watchman: Faster builds with large source trees (2013)
 - 2013 · [[meta-2013-windex-provisioning]]: Windex: Automation for database provisioning (2013)
 - 2013 · [[meta-2013-wormhole-pubsub]]: Wormhole pub/sub system (2013)
 - 2013 · [[netflix-2013-active-active-multi-region]]: Active-Active for Multi-Regional Resiliency
@@ -312,11 +326,13 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2014 · [[meta-2014-giraph-graph-partitioning]]: Large-scale graph partitioning with Apache Giraph (2014)
 - 2014 · [[meta-2014-hdfs-raid]]: Saving capacity with HDFS RAID (2014)
 - 2014 · [[meta-2014-hydrabase]]: HydraBase – The evolution of HBase@Facebook (2014)
+- 2014 · [[meta-2014-ios-file-corruption]]: Debugging file corruption on iOS (2014)
 - 2014 · [[meta-2014-link-imbalance-metastable]]: Solving the mystery of link imbalance: a metastable failure state at scale (2014)
 - 2014 · [[meta-2014-mcrouter]]: Introducing mcrouter: A memcached protocol router (2014)
 - 2014 · [[meta-2014-messenger-mobile-first]]: Building Mobile-First Infrastructure for Messenger (2014)
 - 2014 · [[meta-2014-mysql-gtid]]: Lessons from Deploying MySQL GTID at Scale
 - 2014 · [[meta-2014-proxygen]]: Introducing Proxygen, Facebook's C++ HTTP framework (2014)
+- 2014 · [[meta-2014-scaling-mercurial]]: Scaling Mercurial at Facebook (2014)
 - 2014 · [[netflix-2014-presto-tren-aws]]: Using Presto in our Big Data Platform on AWS
 - 2014 · [[pinterest-2014-analytics-pipeline]]: Behind the Pins: Building Analytics
 - 2014 · [[soundcloud-2014-roshi]]: Roshi: a CRDT system for timestamped events
