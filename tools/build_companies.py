@@ -2414,6 +2414,29 @@ for k, add, story in [
 ]:
     name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
 
+# Đợt 72 (2026-11-23): luồng timeline theo công ty, Meta đợt 14: 16 bài priority 3 kế tiếp (10/2014–7/2015) qua đọc intro; không có công ty mới
+for k, add, story in [
+ ("meta", [
+ (2014, "3. Quy mô lớn", "Chef cho hàng trăm nghìn server: cookbook nhận cả file config dạng hash, quản lý cả file idempotent; Grocery Delivery sync Chef server từ repo.", "meta-2014-configuration-management-chef"),
+ (2014, "3. Quy mô lớn", "News Feed iOS bỏ Core Data: model immutable, lưu denormalized theo phần app, consistency opt-in chạy nền; nhanh gần gấp đôi.", "meta-2014-news-feed-ios-faster"),
+ (2014, "3. Quy mô lớn", "Flow: static type checker cho JavaScript, suy kiểu không cần annotation, check incremental qua persistent server.", "meta-2014-flow-type-checker"),
+ (2015, "3. Quy mô lớn", "FBOSS trên switch Wedge: bộ ứng dụng trên Linux, điều khiển qua thrift API thay CLI, chỉ L3/ECMP/BGP.", "meta-2015-fboss-wedge"),
+ (2015, "3. Quy mô lớn", "Reader ORC/DWRF mới cho Presto: đọc theo cột, predicate pushdown, lazy read; nhanh 2–4x so với reader cũ.", "meta-2015-presto-orc"),
+ (2015, "3. Quy mô lớn", "Augmented Traffic Control: Wi-Fi có shaping theo profile 2G/3G/LTE, có API cho test tự động; thay dự án dựng network 2G thật.", "meta-2015-augmented-traffic-control"),
+ (2015, "3. Quy mô lớn", "Year Class và Connection Class: gom máy Android và chất lượng network thành vài class cho analytics và code.", "meta-2015-android-device-network-classes"),
+ (2015, "3. Quy mô lớn", "React Native: React chạy trong JavaScriptCore, render component native, message bất đồng bộ batch theo frame.", "meta-2015-react-native"),
+ (2015, "3. Quy mô lớn", "CT-Scan: thí nghiệm hiệu năng mobile cho diff chưa commit, continuous experiment mỗi N diff rồi bisect và profile.", "meta-2015-ct-scan-mobile-performance"),
+ (2015, "3. Quy mô lớn", "Đo browser cache facebook.com: 25,5% request miss, cache desktop p50 không quá 47 giờ tuổi; release hai lần/ngày không phải nguyên nhân.", "meta-2015-web-cache-efficiency"),
+ (2015, "3. Quy mô lớn", "osquery: daemon log diff query theo lịch, pub/sub event trong máy lưu ở RocksDB nhúng, tự expire khi query.", "meta-2015-rocksdb-osquery"),
+ (2015, "3. Quy mô lớn", "Collaborative filtering trên Giraph cho 100 tỉ rating: quay phần item quanh vòng worker, top-K bằng ball tree.", "meta-2015-collaborative-filtering-giraph"),
+ (2015, "3. Quy mô lớn", "Moments: client sở hữu data model, server lưu blob không kiểu, optimistic update mặc định, logic chung bằng C++.", "meta-2015-moments-client-data-model"),
+ (2015, "3. Quy mô lớn", "Scroll News Feed iOS: app tự lấy backtrace main thread bằng signal khi đang scroll, trên build nội bộ.", "meta-2015-ios-scroll-performance"),
+ (2015, "3. Quy mô lớn", "Sigma đổi FXL sang Haskell: Haxl tự batch data fetch, hot-swap code, allocation limit; hơn 1 triệu request/giây.", "meta-2015-sigma-haskell"),
+ (2015, "3. Quy mô lớn", "Linux IPv6: routing cache /128 chỉ tạo khi có PMTU khác, route gateway riêng mỗi CPU; GC dọn 500 thay vì 200K entry.", "meta-2015-linux-ipv6-routing-cache")],
+ " Đợt 72 đi tiếp priority 3 sang 10/2014–7/2015. Client: model layer iOS mới [[meta-2014-news-feed-ios-faster]], React Native [[meta-2015-react-native]], data model do client sở hữu của Moments [[meta-2015-moments-client-data-model]], phân loại máy và network [[meta-2015-android-device-network-classes]], đo browser cache [[meta-2015-web-cache-efficiency]]; đo và chặn regression hiệu năng: CT-Scan [[meta-2015-ct-scan-mobile-performance]], profile scroll trên máy [[meta-2015-ios-scroll-performance]], network mô phỏng [[meta-2015-augmented-traffic-control]]; ngôn ngữ: Flow [[meta-2014-flow-type-checker]] và Haskell cho Sigma [[meta-2015-sigma-haskell]]; hạ tầng: Chef [[meta-2014-configuration-management-chef]], FBOSS/Wedge [[meta-2015-fboss-wedge]], routing cache IPv6 trong kernel [[meta-2015-linux-ipv6-routing-cache]], osquery trên RocksDB [[meta-2015-rocksdb-osquery]]; dữ liệu và ML: reader ORC của Presto [[meta-2015-presto-orc]], collaborative filtering trên Giraph [[meta-2015-collaborative-filtering-giraph]]."),
+]:
+    name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
+
 for slug, (name, story, rows) in C.items():
     p = W / "companies" / f"{slug}.md"
     srcs = sorted({r[3] for r in rows}); assert all(s in src for s in srcs), slug
