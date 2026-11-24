@@ -31,10 +31,10 @@ fulltext: true
 - Khác: memoization tự động theo từng request cho giá trị dùng chung giữa policy, heap lớn hơn (ít nhất 64 MB allocation area mỗi core) để giảm GC, chuyển nguồn package sang Stackage vì Hackage hay vỡ khi kết hợp version; sửa hai bug crash của GHC (GC, finalizer), sau đó không còn crash trên cả fleet.
 
 ## Vì sao
-- Concurrency ngầm để người viết policy chỉ nghĩ về logic chống spam, code không lẫn chi tiết hiệu năng. Kết quả: với workload điển hình, throughput tăng 20–30% trên cùng hardware; một số loại request nhanh tới 3 lần so với FXL. Cái giá theo bài: nhiều công profiling, phải sửa và đóng góp ngược vào GHC, tuỳ biến GHCi và build system để link cả dependency C++.
+- Concurrency ngầm để người viết policy chỉ nghĩ về logic chống spam, code không lẫn chi tiết hiệu năng. Riêng hiệu năng, theo bài là nhờ công profiling và gỡ bottleneck: với workload điển hình, throughput tăng 20–30% trên cùng hardware; một số loại request nhanh tới 3 lần so với FXL. Cái giá theo bài: nhiều công profiling, phải sửa và đóng góp ngược vào GHC, tuỳ biến GHCi và build system để link cả dependency C++.
 
 ## Bài học cho SWE
-- Khi nhiều người viết logic nghiệp vụ cần gọi nhiều service, đặt việc batch và chạy song song data fetch vào framework, vì để từng người tự viết concurrency sẽ vừa sai vừa làm code khó đọc.
+- Khi nhiều người viết logic nghiệp vụ cần gọi nhiều service, đặt việc batch và chạy song song data fetch vào framework, vì concurrency tự viết làm code lẫn chi tiết hiệu năng, che mất logic và khó sửa.
 - Khi đổi ngôn ngữ lõi của một service, giữ lại thành phần trưởng thành ở hai biên (server, client) và gọi qua FFI, vì viết lại chúng tạo thêm gánh bảo trì mà không thêm giá trị.
 - Khi một request bất thường có thể chiếm tài nguyên của cả máy, giới hạn tài nguyên theo request và huỷ nó an toàn, vì latency của mọi request khác phụ thuộc vào điều đó.
 

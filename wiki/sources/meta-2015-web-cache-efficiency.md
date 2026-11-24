@@ -27,11 +27,11 @@ fulltext: true
   2. Response đặt header buộc browser gửi conditional GET (`Cache-Control: no-cache`, `ETag`, `Last-Modified`; header riêng cho IE7/IE8 để né bug).
   3. Request không kèm `if-none-match`/`if-modified-since` là cache miss, trả 200 kèm ảnh; có kèm là hit, trả 304 với `Last-Modified` giữ nguyên.
   4. Thẻ `img` đặt cạnh thanh search, chỗ được render mỗi lần tải lại cả trang.
-- **Kết quả:** 25,5% request miss (desktop 24,8%, mobile 26,9%); trung bình 44,6% user gặp cache rỗng, gần mức của Yahoo năm 2007. Firefox từ v32 bị loại khỏi phép tính vì cache backend mới dùng lại response header nên endpoint không thấy hit; bỏ Firefox thì hit rate là 84,1%, so với khoảng 80% năm 2007.
+- **Kết quả:** 25,5% request miss (desktop 24,8%, mobile 26,9%); trung bình 44,6% user gặp cache rỗng, gần mức của Yahoo năm 2007. Firefox từ v32 bị loại khỏi phép tính vì cache backend mới dùng lại response header nên endpoint không thấy hit; bỏ Firefox v32 trở lên thì hit rate là 84,1%, so với khoảng 80% năm 2007.
 - **Tuổi của cache** (lấy `if-modified-since` trừ thời điểm hiện tại): trên desktop, 50% request có cache không quá 47 giờ tuổi, 25% có cache ít nhất 260 giờ; trên mobile, 50% không quá 12 giờ.
 
 ## Vì sao
-- Kết luận của team: release hai lần một ngày không phải nguyên nhân làm cache kém, vì cache vốn không sống lâu; trang nặng hơn (trang chủ Yahoo 168,1 KB năm 2007, 768 KB năm 2015) gây áp lực lên cache của browser. Bài không nêu thay đổi cụ thể nào được làm sau thí nghiệm.
+- Hit rate đã tăng so với 2007, và theo team, release hai lần một ngày không làm hại cache. Cache lại sống ngắn; bài giải thích bằng việc trang nặng lên (trang chủ Yahoo 168,1 KB năm 2007, 768 KB năm 2015), tạo thêm áp lực lên browser. Bài không nêu thay đổi cụ thể nào được làm sau thí nghiệm.
 
 ## Bài học cho SWE
 - Khi lo một quy trình (release dày) làm hỏng cache, đo hit rate và tuổi cache thật bằng một resource thăm dò trước khi đổi quy trình, vì giả định cũ có thể sai cả hai chiều.

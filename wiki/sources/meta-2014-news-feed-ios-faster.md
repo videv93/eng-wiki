@@ -19,21 +19,26 @@ fulltext: true
 > Số liệu là theo Facebook, 2014. Bản native đầu tiên: [[meta-2012-rebuilding-ios-app]].
 
 ## Bối cảnh
-- Sau khi chuyển app iOS từ HTML5 sang native (2012) rồi viết lại thêm Timeline, Groups, Pages, Search, News Feed chậm dần qua mỗi bản phát hành.
-- Instrument từng bước tải feed (network, parse, xử lý dữ liệu, layout, tạo view) cho thấy bottleneck ở model layer: Core Data đã phình từ vài chục lên hàng trăm entity, Pages có hơn 100 field.
+- Sau khi app iOS chuyển sang native (2012) và thêm nhiều phần, News Feed chậm dần qua mỗi bản.
+- Instrument từng bước tải feed cho thấy bottleneck ở model layer: Core Data đã phình lên hàng trăm entity.
 
 ## Thay đổi chính
 - Core Data lưu dạng normalized trên SQLite: mỗi object trong JSON là một fetch-or-create, mỗi lần lưu chạm hàng chục index. Facebook thay bằng model layer riêng ("PONSO") theo ba nguyên tắc:
   1. **Immutable:** đổi một field là tạo object mới, không cần lock, thread safety gần như miễn phí.
   2. **Denormalized:** serialize bằng NSCoding, mỗi phần app một cache riêng, hết tranh chấp một store chung.
-  3. **Consistency opt-in, asynchronous:** mặc định không đảm bảo; phần nào cần thì đưa model cho một consistency controller tính bản cập nhật trên background queue, không chặn main thread.
-- **Migration:** script sinh protocol cho từng loại object; cả object Core Data lẫn PONSO cùng adopt, code feed chuyển dần sang protocol để A/B test được. Rollout bằng Airlock; feed nhanh gần gấp đôi.
+  3. **Consistency opt-in, asynchronous:** phần cần consistency đưa model cho một consistency controller; bản cập nhật được tính trên background queue, không chặn main thread.
+- **Migration** (để A/B test được):
+  1. Script sinh một protocol cho từng loại object.
+  2. Object Core Data và PONSO cùng adopt protocol đó.
+  3. Code feed chuyển dần từ class Core Data sang protocol.
+  4. Rollout dần bằng Airlock. Theo Facebook, feed nhanh hơn khoảng 50% (tiêu đề bài); đoạn launch lại ghi "nearly twice as fast", bài không nói đo metric nào.
 
 ## Vì sao
-- App chỉ là cache của dữ liệu nằm trên server, dữ liệu tải về đã mới nhất, nên normalization đầy đủ và synchronous consistency của ORM là chi phí thừa; eventual consistency là đủ.
+- Theo Facebook, app chỉ là cache của dữ liệu trên server và dữ liệu tải về đã mới nhất, nên normalization đầy đủ và fetch-or-create không cần thiết.
+- Cái giá: bỏ synchronous consistency của Core Data, chấp nhận eventual consistency bất đồng bộ; mặc định không bảo đảm gì, phần nào cần thì opt-in.
 
 ## Bài học cho SWE
-- Khi client chỉ là cache của dữ liệu server, cân nhắc bỏ ORM normalized để dùng model immutable, lưu denormalized theo từng màn hình, vì mỗi lần ghi khi ấy không phải cập nhật index của cả object graph.
+- Khi client chỉ là cache của dữ liệu server, cân nhắc thay ORM normalized bằng model immutable lưu denormalized theo màn hình, vì mỗi lần ghi không còn chạm index của cả object graph.
 - Khi thay model layer dưới một màn hình lớn, đặt một interface chung cho cả bản cũ và mới rồi chuyển code dần, vì như vậy A/B test được trước khi bỏ hẳn bản cũ.
 
 ## Liên quan

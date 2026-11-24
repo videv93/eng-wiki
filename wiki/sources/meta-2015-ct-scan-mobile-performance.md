@@ -8,7 +8,7 @@ difficulty: "Trung bình"
 assessed_by: wiki
 roadmap: "3. Vận hành & độ tin cậy"
 url: "https://engineering.fb.com/2015/04/10/developer-tools/mobile-performance-tooling-infrastructure-at-facebook/"
-tags: "CT-Scan, Mobile performance, Performance regression, Continuous experiment, Bisect, Profiling, Sampling, Device lab"
+tags: "CT-Scan, Mobile performance, Performance regression, Continuous experiment, Regression range, Profiling, Sampling, Device lab"
 concepts: ["ci-va-build-quy-mo-lon", "observability-va-monitoring"]
 fulltext: true
 ---
@@ -31,10 +31,10 @@ fulltext: true
 - Hạ tầng: scheduling trên ZooKeeper, monitoring cho chính CT-Scan, device lab. Nửa sau 2014: hàng trăm nghìn continuous experiment, chặn hàng trăm regression.
 
 ## Vì sao
-- Báo "memory tăng sau diff X" thì engineer chưa biết làm gì; báo "tăng do cấp phát object Y ở call stack Z" thì sửa được ngay, nên mỗi giai đoạn gồm cả detection lẫn diagnostics. Chạy mỗi *N* diff rồi bisect vì thí nghiệm hiệu năng tốn tài nguyên. Bài thừa nhận chưa giải được việc làm test lab đủ đại diện cho thế giới thật.
+- Báo "memory tăng sau diff X" thì engineer chưa biết làm gì; báo "tăng do cấp phát object Y ở call stack Z" thì sửa được ngay, nên mỗi giai đoạn gồm cả detection lẫn diagnostics. Chạy mỗi *N* diff thay vì mỗi diff vì thí nghiệm hiệu năng tốn tài nguyên; thấy pattern đổi thì chạy lại từng revision trong khoảng để chỉ ra đúng diff. Bài thừa nhận chưa giải được việc làm test lab đủ đại diện cho thế giới thật.
 
 ## Bài học cho SWE
-- Khi thí nghiệm hiệu năng quá đắt để chạy mỗi commit, chạy theo khoảng *N* commit rồi tự bisect khi thấy thay đổi, vì vẫn chỉ ra đúng commit mà chi phí giảm theo *N*.
+- Khi thí nghiệm hiệu năng quá đắt để chạy mỗi commit, chạy theo khoảng *N* commit rồi tự chạy lại từng commit trong khoảng có thay đổi, vì vẫn tìm được đúng commit gây ra thay đổi.
 - Khi báo regression, kèm dữ liệu chẩn đoán (profile, call stack), vì con số đơn lẻ không cho biết sửa ở đâu.
 
 ## Liên quan

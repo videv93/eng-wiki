@@ -2418,14 +2418,14 @@ for k, add, story in [
 for k, add, story in [
  ("meta", [
  (2014, "3. Quy mô lớn", "Chef cho hàng trăm nghìn server: cookbook nhận cả file config dạng hash, quản lý cả file idempotent; Grocery Delivery sync Chef server từ repo.", "meta-2014-configuration-management-chef"),
- (2014, "3. Quy mô lớn", "News Feed iOS bỏ Core Data: model immutable, lưu denormalized theo phần app, consistency opt-in chạy nền; nhanh gần gấp đôi.", "meta-2014-news-feed-ios-faster"),
+ (2014, "3. Quy mô lớn", "News Feed iOS bỏ Core Data: model immutable, lưu denormalized theo phần app, consistency opt-in chạy nền; nhanh hơn khoảng 50% theo tiêu đề bài.", "meta-2014-news-feed-ios-faster"),
  (2014, "3. Quy mô lớn", "Flow: static type checker cho JavaScript, suy kiểu không cần annotation, check incremental qua persistent server.", "meta-2014-flow-type-checker"),
  (2015, "3. Quy mô lớn", "FBOSS trên switch Wedge: bộ ứng dụng trên Linux, điều khiển qua thrift API thay CLI, chỉ L3/ECMP/BGP.", "meta-2015-fboss-wedge"),
  (2015, "3. Quy mô lớn", "Reader ORC/DWRF mới cho Presto: đọc theo cột, predicate pushdown, lazy read; nhanh 2–4x so với reader cũ.", "meta-2015-presto-orc"),
  (2015, "3. Quy mô lớn", "Augmented Traffic Control: Wi-Fi có shaping theo profile 2G/3G/LTE, có API cho test tự động; thay dự án dựng network 2G thật.", "meta-2015-augmented-traffic-control"),
  (2015, "3. Quy mô lớn", "Year Class và Connection Class: gom máy Android và chất lượng network thành vài class cho analytics và code.", "meta-2015-android-device-network-classes"),
  (2015, "3. Quy mô lớn", "React Native: React chạy trong JavaScriptCore, render component native, message bất đồng bộ batch theo frame.", "meta-2015-react-native"),
- (2015, "3. Quy mô lớn", "CT-Scan: thí nghiệm hiệu năng mobile cho diff chưa commit, continuous experiment mỗi N diff rồi bisect và profile.", "meta-2015-ct-scan-mobile-performance"),
+ (2015, "3. Quy mô lớn", "CT-Scan: thí nghiệm hiệu năng mobile cho diff chưa commit, continuous experiment mỗi N diff, rồi chạy lại có profile từng diff trong khoảng.", "meta-2015-ct-scan-mobile-performance"),
  (2015, "3. Quy mô lớn", "Đo browser cache facebook.com: 25,5% request miss, cache desktop p50 không quá 47 giờ tuổi; release hai lần/ngày không phải nguyên nhân.", "meta-2015-web-cache-efficiency"),
  (2015, "3. Quy mô lớn", "osquery: daemon log diff query theo lịch, pub/sub event trong máy lưu ở RocksDB nhúng, tự expire khi query.", "meta-2015-rocksdb-osquery"),
  (2015, "3. Quy mô lớn", "Collaborative filtering trên Giraph cho 100 tỉ rating: quay phần item quanh vòng worker, top-K bằng ball tree.", "meta-2015-collaborative-filtering-giraph"),
