@@ -54,6 +54,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 
 ## Deep-dives
 - [[cluster-training-ai-o-meta]]: Hàng chục nghìn GPU chạy cùng một nhịp: Meta dựng cluster training AI (2022–2026) (trả phí)
+- [[dinh-tai-co-hen-truoc]]: Đỉnh tải có hẹn trước: chuẩn bị cho ngày sự kiện, từ Facebook 2008 tới Meta 2026 (trả phí)
 - [[tai-do-chinh-he-thong-tao-ra]]: Khi chính hệ thống là đám đông: tải tự gây ra (2006–2026) (trả phí)
 
 ## Companies
