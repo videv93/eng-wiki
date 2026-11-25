@@ -31,7 +31,7 @@ Concept [[load-test-va-capacity]] trả lời câu hỏi "test thế nào": sinh
 | 2008 | Facebook, counter "I voted!" ngày bầu cử Mỹ | Ngày bầu cử; tính năng chốt trước một ngày | Hơn 5,4 triệu click, hơn 3,6 tỉ request trong chưa tới 24 giờ | [[meta-2008-election-counter]] |
 | 2009 | Facebook, live feed lễ nhậm chức | Ngày lễ nhậm chức (20/1/2009) | 2 triệu status, đỉnh hơn 1 triệu user đồng thời | [[meta-2009-live-feed-inauguration]] |
 | 2009 | Facebook, mở đăng ký username | Facebook tự chọn giờ mở | Hơn 200.000 tên trong 3 phút đầu, hơn 1 triệu trong giờ đầu | [[meta-2009-hammering-usernames]], [[meta-2009-username-land-rush]] |
-| 2013 | Twitter, đỉnh tweet | Không có ngày cụ thể; bài kể việc thiết kế lại sau World Cup 2010 | 143.199 tweet/giây, khoảng 25 lần mức thường | [[twitter-2013-tweets-per-second]] |
+| 2013 | Twitter, đỉnh tweet | 3/8/2013, lúc TV Nhật chiếu *Castle in the Sky*; bài không kể chuẩn bị riêng cho buổi chiếu, chỉ kể việc thiết kế lại sau World Cup 2010 | 143.199 tweet/giây, khoảng 25 lần mức thường | [[twitter-2013-tweets-per-second]] |
 | 2019 | Hotstar, cricket (IPL) | Lịch thi đấu | Scale-up mất khoảng 4 phút, tức "lỡ khoảng 2 triệu người" | [[hotstar-2019-traffic-song-than]] |
 | 2019 | Tinder, Swipe Night | Tối 6/10/2019, khung 18h–24h | Mục tiêu 3 lần traffic Chủ nhật | [[tinder-2020-ultimate-load-test]] |
 | 2020 | Riot Games, ra mắt VALORANT | Ngày ra mắt (6/2020) | Mục tiêu 2 triệu người đồng thời mỗi shard | [[riotgames-2020-load-test-valorant]] |
@@ -63,7 +63,7 @@ Dòng Twitter là ngoại lệ có chủ ý: đó là con đường thứ hai, *
 Load test tổng hợp có, nhưng các nguồn coi trọng hơn việc **cho code của đêm sự kiện chạy trên traffic thật** từ trước:
 
 - **Dark launch.** Hai tuần trước khi mở username, Facebook cho một phần query của user gọi "im lặng" vào backend sẽ gánh traffic đêm launch ([[meta-2009-hammering-usernames]]). Vài tuần trước lễ nhậm chức, JavaScript của live feed được dark launch trên home.php, tăng giảm được rate, và client gửi stat về vì server không thấy phần đi qua CDN ([[meta-2009-live-feed-inauguration]]).
-- **Traffic production có kill switch.** Tinder gửi request fire-and-forget từ một service lúc mở app để giả lập người xem Swipe Night, tăng 1% → 10% → 25% → 100% trong khi theo dõi p50/p90/p99; buổi diễn tập cuối là gửi push thật tới mọi user ở Mỹ trong 5 phút ([[tinder-2020-ultimate-load-test]]).
+- **Traffic production có kill switch.** Tinder gửi request fire-and-forget từ một service lúc mở app để giả lập người xem Swipe Night, tăng 1% → 10% → 25% → 100% trong khi theo dõi p50/p90/p99; buổi diễn tập cuối là gửi push thật trong 5 phút tới mọi member ở Mỹ có bật loại notification đó ([[tinder-2020-ultimate-load-test]]).
 - **Replay chồng lên traffic thật.** "Scale day" của Etsy đầu 10/2020: hơn 15 đội nâng capacity cho 3 lần traffic tháng 8, rồi replay request chồng lên traffic thật, tăng dần ([[etsy-2021-chuan-bi-mua-le-2020]]).
 - **Game day theo mức dự báo.** Dream11 chạy game day bằng Torque để tìm điểm bão hoà và giới hạn của chính cloud provider ([[dream11-2021-scale-in-scale-out]]); Riot tăng gấp đôi từng bậc từ 1.000 người, lần 2 triệu người đầu tiên qua khi còn chưa tới hai tuần trước ngày ra mắt ([[riotgames-2020-load-test-valorant]]).
 
