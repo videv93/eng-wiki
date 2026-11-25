@@ -5056,6 +5056,67 @@
   "meta-2012-messenger-for-firefox": [
    "kien-truc-frontend",
    "realtime-va-fan-out"
+  ],
+  "meta-2015-collaborative-filtering-giraph": [
+   "nen-tang-ml",
+   "hot-partition-va-thundering-herd",
+   "vector-search-va-index-ann"
+  ],
+  "meta-2015-ct-scan-mobile-performance": [
+   "ci-va-build-quy-mo-lon",
+   "observability-va-monitoring"
+  ],
+  "meta-2014-configuration-management-chef": [
+   "tu-dong-hoa-van-hanh"
+  ],
+  "meta-2015-fboss-wedge": [
+   "tu-dong-hoa-van-hanh"
+  ],
+  "meta-2014-flow-type-checker": [
+   "doi-ngon-ngu-va-runtime",
+   "kien-truc-frontend"
+  ],
+  "meta-2015-web-cache-efficiency": [
+   "cache-va-invalidation",
+   "kien-truc-frontend"
+  ],
+  "meta-2015-augmented-traffic-control": [
+   "kiem-thu-do-tin-cay"
+  ],
+  "meta-2015-moments-client-data-model": [
+   "kien-truc-frontend",
+   "doi-ngon-ngu-va-runtime"
+  ],
+  "meta-2015-react-native": [
+   "kien-truc-frontend",
+   "batching-va-round-trip"
+  ],
+  "meta-2015-presto-orc": [
+   "query-planner-va-hieu-nang-truy-van",
+   "pipeline-du-lieu-va-analytics"
+  ],
+  "meta-2014-news-feed-ios-faster": [
+   "kien-truc-frontend",
+   "cache-va-invalidation"
+  ],
+  "meta-2015-android-device-network-classes": [
+   "kien-truc-frontend",
+   "observability-va-monitoring"
+  ],
+  "meta-2015-rocksdb-osquery": [
+   "observability-va-monitoring",
+   "event-driven-va-message-queue"
+  ],
+  "meta-2015-sigma-haskell": [
+   "doi-ngon-ngu-va-runtime",
+   "batching-va-round-trip"
+  ],
+  "meta-2015-ios-scroll-performance": [
+   "kien-truc-frontend",
+   "observability-va-monitoring"
+  ],
+  "meta-2015-linux-ipv6-routing-cache": [
+   "cache-va-invalidation"
   ]
  },
  "url_slug": {
@@ -6214,7 +6275,23 @@
   "https://engineering.fb.com/2013/10/24/core-infra/under-the-hood-building-posts-search/": "meta-2013-posts-search",
   "https://engineering.fb.com/2013/11/13/android/building-a-faster-messenger/": "meta-2013-faster-messenger",
   "https://engineering.fb.com/2014/01/07/core-infra/scaling-mercurial-at-facebook/": "meta-2014-scaling-mercurial",
-  "https://engineering.fb.com/2014/08/12/ios/debugging-file-corruption-on-ios/": "meta-2014-ios-file-corruption"
+  "https://engineering.fb.com/2014/08/12/ios/debugging-file-corruption-on-ios/": "meta-2014-ios-file-corruption",
+  "https://engineering.fb.com/2014/10/01/core-infra/facebook-configuration-management-community-and-open-source/": "meta-2014-configuration-management-chef",
+  "https://engineering.fb.com/2014/10/31/ios/making-news-feed-nearly-50-faster-on-ios/": "meta-2014-news-feed-ios-faster",
+  "https://engineering.fb.com/2014/11/18/web/flow-a-new-static-type-checker-for-javascript/": "meta-2014-flow-type-checker",
+  "https://engineering.fb.com/2015/03/10/data-center-engineering/facebook-open-switching-system-fboss-and-wedge-in-the-open/": "meta-2015-fboss-wedge",
+  "https://engineering.fb.com/2015/03/17/core-infra/even-faster-data-at-the-speed-of-presto-orc/": "meta-2015-presto-orc",
+  "https://engineering.fb.com/2015/03/23/production-engineering/augmented-traffic-control-a-tool-to-simulate-network-conditions/": "meta-2015-augmented-traffic-control",
+  "https://engineering.fb.com/2015/03/26/android/classes-performance-and-network-segmentation-on-android/": "meta-2015-android-device-network-classes",
+  "https://engineering.fb.com/2015/03/26/android/react-native-bringing-modern-web-techniques-to-mobile/": "meta-2015-react-native",
+  "https://engineering.fb.com/2015/04/10/developer-tools/mobile-performance-tooling-infrastructure-at-facebook/": "meta-2015-ct-scan-mobile-performance",
+  "https://engineering.fb.com/2015/04/13/web/web-performance-cache-efficiency-exercise/": "meta-2015-web-cache-efficiency",
+  "https://engineering.fb.com/2015/04/30/security/how-rocksdb-is-used-in-osquery/": "meta-2015-rocksdb-osquery",
+  "https://engineering.fb.com/2015/06/02/core-infra/recommending-items-to-more-than-a-billion-people/": "meta-2015-collaborative-filtering-giraph",
+  "https://engineering.fb.com/2015/06/15/android/under-the-hood-building-moments/": "meta-2015-moments-client-data-model",
+  "https://engineering.fb.com/2015/06/25/ios/delivering-high-scroll-performance/": "meta-2015-ios-scroll-performance",
+  "https://engineering.fb.com/2015/06/26/security/fighting-spam-with-haskell/": "meta-2015-sigma-haskell",
+  "https://engineering.fb.com/2015/07/27/networking-traffic/linux-ipv6-improvement-routing-cache-on-demand/": "meta-2015-linux-ipv6-routing-cache"
  },
  "skipped": {
   "https://engineering.zalando.com/posts/2016/07/scaling-our-tech-organization-and-architecture.html": "chỉ là link video talk, không có nội dung",
@@ -6440,6 +6517,47 @@
   "https://engineering.fb.com/2010/12/13/core-infra/visualizing-friendships/": "Meta 2010: trực quan hoá dữ liệu (đợt 69, queue Meta P3)",
   "https://engineering.fb.com/2011/01/12/core-infra/world-ipv6-day-solving-the-ip-address-chicken-and-egg-challenge/": "Meta 2011: thông báo tham gia World IPv6 Day (đợt 69, queue Meta P3)",
   "https://engineering.fb.com/2011/03/23/networking-traffic/accelerating-network-innovation-with-the-open-networking-foundation/": "Meta 2011: thông báo thành viên ONF (đợt 69, queue Meta P3)",
-  "https://engineering.fb.com/2011/04/07/data-center-engineering/building-efficient-data-centers-with-the-open-compute-project/": "Meta 2011: thông báo ra mắt OCP; nội dung kỹ thuật đã có ở meta-2011-data-center-prineville và meta-2011-open-compute-server (đợt 69, queue Meta P3)"
+  "https://engineering.fb.com/2011/04/07/data-center-engineering/building-efficient-data-centers-with-the-open-compute-project/": "Meta 2011: thông báo ra mắt OCP; nội dung kỹ thuật đã có ở meta-2011-data-center-prineville và meta-2011-open-compute-server (đợt 69, queue Meta P3)",
+  "https://engineering.fb.com/2011/05/02/web/building-the-send-button/": "Meta 2011: sản phẩm plugin (đợt 70, queue Meta P3)",
+  "https://engineering.fb.com/2011/06/05/core-infra/facebook-and-world-ipv6-day/": "Meta 2011: thông báo ngắn, kỹ thuật có ở meta-2012-ipv6-launch-network (đợt 70, queue Meta P3)",
+  "https://engineering.fb.com/2011/06/08/networking-traffic/exciting-results-from-world-ipv6-day/": "Meta 2011: kết quả ngắn, kỹ thuật có ở meta-2012-ipv6-launch-network (đợt 70, queue Meta P3)",
+  "https://engineering.fb.com/2011/06/22/core-infra/reflections-on-the-open-compute-summit/": "Meta 2011: recap sự kiện (đợt 70, queue Meta P3)",
+  "https://engineering.fb.com/2011/08/12/android/building-facebook-messenger/": "Meta 2011: câu chuyện sáng lập Beluga (đợt 70, queue Meta P3)",
+  "https://engineering.fb.com/2011/09/27/uncategorized/software-design-glossary/": "Meta 2011: bảng thuật ngữ (đợt 70, queue Meta P3)",
+  "https://engineering.fb.com/2011/11/22/core-infra/compassion-research-day/": "Meta 2011: sự kiện (đợt 70, queue Meta P3)",
+  "https://engineering.fb.com/2012/03/04/core-infra/mysql-and-database-engineering-mark-callaghan/": "Meta 2012: phỏng vấn Q&A (đợt 70, queue Meta P3)",
+  "https://engineering.fb.com/2012/03/25/web/a-hack-of-epic-proportions-building-a-qr-code-on-the-roof/": "Meta 2012: hackathon (đợt 70, queue Meta P3)",
+  "https://engineering.fb.com/2012/04/03/networking-traffic/moving-fast-and-staying-reliable-mary-pimenova/": "Meta 2012: phỏng vấn Q&A (đợt 70, queue Meta P3)",
+  "https://engineering.fb.com/2012/04/05/production-engineering/release-engineering-and-push-karma-chuck-rossi/": "Meta 2012: phỏng vấn Q&A (đợt 70, queue Meta P3)",
+  "https://engineering.fb.com/2012/05/15/uncategorized/back-end-build-systems-and-toolchain-adam-simpkins/": "Meta 2012: phỏng vấn Q&A (đợt 70, queue Meta P3)",
+  "https://engineering.fb.com/2012/06/02/developer-tools/folly-the-facebook-open-source-library/": "Meta 2012: thông báo open source (đợt 70, queue Meta P3)",
+  "https://engineering.fb.com/2012/07/06/web/under-the-hood-timeline-apps-behind-facebook-engineering/": "Meta 2012: dogfooding Open Graph app (đợt 70, queue Meta P3)",
+  "https://engineering.fb.com/2012/08/03/uncategorized/ship-early-and-ship-twice-as-often/": "Meta 2012: thông báo nhịp release, 1.671 ký tự (đợt 70, queue Meta P3)",
+  "https://engineering.fb.com/2012/08/08/uncategorized/building-and-testing-at-facebook/": "Meta 2012: triết lý sản phẩm (đợt 70, queue Meta P3)",
+  "https://engineering.fb.com/2012/08/28/ios/under-the-hood-building-facebook-camera/": "Meta 2012: câu chuyện sản phẩm (đợt 70, queue Meta P3)",
+  "https://engineering.fb.com/2012/09/26/web/building-the-wordpress-plugin/": "Meta 2012: tích hợp bên thứ ba (đợt 70, queue Meta P3)",
+  "https://engineering.fb.com/2012/10/31/android/product-engineering-at-facebook/": "Meta 2012: vai trò/tuyển dụng (đợt 70, queue Meta P3)",
+  "https://engineering.fb.com/2012/11/09/ios/under-the-hood-integrating-standalone-mobile-app-features-into-facebook-for-ios/": "Meta 2012: quy trình tổ chức, kỹ thuật đã có ở meta-2012-rebuilding-ios-app (đợt 70, queue Meta P3)",
+  "https://engineering.fb.com/2012/11/29/security/happy-hacktober/": "Meta 2012: đào tạo nhận thức security (đợt 70, queue Meta P3)",
+  "https://engineering.fb.com/2013/03/12/web/user-experience-lab-how-we-designed-a-new-news-feed-using-your-feedback/": "Meta 2013: nghiên cứu UX (đợt 71, queue Meta P3)",
+  "https://engineering.fb.com/2013/05/24/developer-tools/speaking-a-whole-new-language-dconf-2013-at-facebook/": "Meta 2013: recap hội nghị (đợt 71, queue Meta P3)",
+  "https://engineering.fb.com/2013/10/11/android/update-on-the-facebook-for-android-beta-testing-program/": "Meta 2013: chương trình beta, không có quyết định hệ thống (đợt 71, queue Meta P3)",
+  "https://engineering.fb.com/2013/11/12/core-infra/the-mature-optimization-handbook/": "Meta 2013: sách/bài luận (đợt 71, queue Meta P3)",
+  "https://engineering.fb.com/2014/02/03/web/under-the-hood-facebook-accessibility/": "Meta 2014: UI accessibility (đợt 71, queue Meta P3)",
+  "https://engineering.fb.com/2014/02/04/web/a-decade-of-building-facebook/": "Meta 2014: trang không có nội dung bài, 1.082 ký tự toàn menu (đợt 71, queue Meta P3)",
+  "https://engineering.fb.com/2014/03/05/developer-tools/building-and-open-sourcing-bolts-a-mobile-developer-tools-library/": "Meta 2014: thông báo open source + tutorial (đợt 71, queue Meta P3)",
+  "https://engineering.fb.com/2014/03/07/ios/building-paper/": "Meta 2014: giới thiệu series app, không có quyết định cụ thể (đợt 71, queue Meta P3)",
+  "https://engineering.fb.com/2014/03/27/core-infra/webscalesql-a-collaboration-to-build-upon-the-mysql-upstream/": "Meta 2014: thông báo hợp tác (đợt 71, queue Meta P3)",
+  "https://engineering.fb.com/2014/04/15/web/technical-program-managers-at-facebook/": "Meta 2014: vai trò (đợt 71, queue Meta P3)",
+  "https://engineering.fb.com/2014/06/30/core-infra/bewhoyoucansee-ming-hua/": "Meta 2014: profile (đợt 71, queue Meta P3)",
+  "https://engineering.fb.com/2015/01/07/web/inside-wikipedia-s-transition-to-hhvm/": "Meta 2015: trỏ sang bài của đội HHVM, 1.403 ký tự (đợt 72, queue Meta P3)",
+  "https://engineering.fb.com/2015/02/18/android/stetho-a-new-debugging-platform-for-android/": "Meta 2015: thông báo công cụ debug, không có quyết định hệ thống (đợt 72, queue Meta P3)",
+  "https://engineering.fb.com/2015/03/05/android/shimmer-for-android/": "Meta 2015: thư viện hiệu ứng UI (đợt 72, queue Meta P3)",
+  "https://engineering.fb.com/2015/04/17/data-center-engineering/hhvm-adoption-news/": "Meta 2015: tổng hợp tin công ty khác dùng HHVM (đợt 72, queue Meta P3)",
+  "https://engineering.fb.com/2015/06/03/security/embracing-open-source-security/": "Meta 2015: trỏ slide talk, không có quyết định kỹ thuật (đợt 72, queue Meta P3)",
+  "https://engineering.fb.com/2015/06/23/developer-tools/building-nuclide-a-unified-developer-experience/": "Meta 2015: giới thiệu IDE nội bộ, không có quyết định hệ thống (đợt 72, queue Meta P3)",
+  "https://engineering.fb.com/2015/06/25/ios/building-add-a-link/": "Meta 2015: câu chuyện tính năng từ hackathon (đợt 72, queue Meta P3)",
+  "https://engineering.fb.com/2015/07/07/data-center-engineering/facebook-in-fort-worth-our-newest-data-center/": "Meta 2015: thông báo địa điểm data center, 709 ký tự (đợt 72, queue Meta P3)",
+  "https://engineering.fb.com/2015/07/20/security/osquery-introducing-query-packs/": "Meta 2015: thông báo tính năng osquery (đợt 72, queue Meta P3)"
  }
 }

@@ -128,7 +128,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - [[memgraph]]: Memgraph (2026–2026, 3 nguồn)
 - [[memsql]]: MemSQL (SingleStore) (2012–2012, 1 nguồn)
 - [[mercari]]: Mercari (2019–2026, 25 nguồn)
-- [[meta]]: Meta (2008–2026, 211 nguồn)
+- [[meta]]: Meta (2008–2026, 227 nguồn)
 - [[microsoft]]: Microsoft (2021–2021, 1 nguồn)
 - [[miro]]: Miro (2020–2023, 4 nguồn)
 - [[monzo]]: Monzo (2019–2024, 9 nguồn)
@@ -322,8 +322,10 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2014 · [[linkedin-2014-questioning-lambda]]: Questioning the Lambda Architecture
 - 2014 · [[meta-2014-audience-insights-query-engine]]: Audience Insights query engine: In-memory integer store for social analytics (2014)
 - 2014 · [[meta-2014-autoscale-tiet-kiem-nang-luong]]: Making Facebook's software infrastructure more energy efficient with Autoscale (2014)
+- 2014 · [[meta-2014-configuration-management-chef]]: Facebook, configuration management, community, and open source (2014)
 - 2014 · [[meta-2014-data-center-fabric]]: Introducing data center fabric: the next-generation Facebook data center network (2014)
 - 2014 · [[meta-2014-data-warehouse-300-pb]]: Scaling the Facebook data warehouse to 300 PB (2014)
+- 2014 · [[meta-2014-flow-type-checker]]: Flow, a new static type checker for JavaScript (2014)
 - 2014 · [[meta-2014-giraph-graph-partitioning]]: Large-scale graph partitioning with Apache Giraph (2014)
 - 2014 · [[meta-2014-hdfs-raid]]: Saving capacity with HDFS RAID (2014)
 - 2014 · [[meta-2014-hydrabase]]: HydraBase – The evolution of HBase@Facebook (2014)
@@ -332,6 +334,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2014 · [[meta-2014-mcrouter]]: Introducing mcrouter: A memcached protocol router (2014)
 - 2014 · [[meta-2014-messenger-mobile-first]]: Building Mobile-First Infrastructure for Messenger (2014)
 - 2014 · [[meta-2014-mysql-gtid]]: Lessons from Deploying MySQL GTID at Scale
+- 2014 · [[meta-2014-news-feed-ios-faster]]: Making News Feed nearly 50% faster on iOS (2014)
 - 2014 · [[meta-2014-proxygen]]: Introducing Proxygen, Facebook's C++ HTTP framework (2014)
 - 2014 · [[meta-2014-scaling-mercurial]]: Scaling Mercurial at Facebook (2014)
 - 2014 · [[netflix-2014-presto-tren-aws]]: Using Presto in our Big Data Platform on AWS
@@ -359,9 +362,22 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2015 · [[linkedin-2015-real-time-distributed-tracing]]: Real-time Distributed Tracing for Website Performance and Efficiency Optimizations
 - 2015 · [[linkedin-2015-restli-2x-nang-cap-giao-thuc]]: Rest.li 2.x and a Protocol Upgrade Story
 - 2015 · [[medium-2015-hotspot-dynamodb]]: How Medium Detects Hotspots in DynamoDB using ElasticSearch, Logstash and Kibana
+- 2015 · [[meta-2015-android-device-network-classes]]: Classes: Performance and network segmentation on Android (2015)
+- 2015 · [[meta-2015-augmented-traffic-control]]: Augmented Traffic Control: A tool to simulate network conditions (2015)
 - 2015 · [[meta-2015-cold-storage]]: Under the hood: Facebook's cold storage system (2015)
+- 2015 · [[meta-2015-collaborative-filtering-giraph]]: Recommending items to more than a billion people (2015)
+- 2015 · [[meta-2015-ct-scan-mobile-performance]]: Mobile performance: Tooling infrastructure at Facebook (2015)
+- 2015 · [[meta-2015-fboss-wedge]]: Facebook Open Switching System ("FBOSS") and Wedge in the open (2015)
+- 2015 · [[meta-2015-ios-scroll-performance]]: Delivering high scroll performance (2015)
+- 2015 · [[meta-2015-linux-ipv6-routing-cache]]: Linux IPv6 improvement: Routing cache on demand (2015)
+- 2015 · [[meta-2015-moments-client-data-model]]: Under the hood: Building Moments (2015)
 - 2015 · [[meta-2015-multifeed-redesign]]: Serving Facebook Multifeed: Efficiency, performance gains through redesign (2015)
+- 2015 · [[meta-2015-presto-orc]]: Even faster: Data at the speed of Presto ORC (2015)
+- 2015 · [[meta-2015-react-native]]: React Native: Bringing modern web techniques to mobile (2015)
+- 2015 · [[meta-2015-rocksdb-osquery]]: How RocksDB is used in osquery (2015)
+- 2015 · [[meta-2015-sigma-haskell]]: Fighting spam with Haskell (2015)
 - 2015 · [[meta-2015-software-raid-wal]]: Improving software RAID with a write-ahead log (2015)
+- 2015 · [[meta-2015-web-cache-efficiency]]: Web performance: Cache efficiency exercise (2015)
 - 2015 · [[pinterest-2015-sharding-mysql]]: Sharding Pinterest: How we scaled our MySQL fleet
 - 2015 · [[pinterest-2015-yeu-mysql]]: Learn to stop using shiny new things and love MySQL
 - 2015 · [[riotgames-2015-chat-phan-2-servers]]: Chat Service Architecture: Servers
