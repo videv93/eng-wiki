@@ -16,7 +16,7 @@ fulltext: true
 
 **[[meta]] · 2015 · 3. Quy mô lớn · Độ khó: Khó** — [bài gốc](https://engineering.fb.com/2015/11/19/data-center-engineering/open-networking-advances-with-wedge-and-fboss/)
 
-> Theo Facebook, 2015: một năm sau khi giới thiệu Wedge/FBOSS ([[meta-2015-fboss-wedge]]), từ vài switch lên vài nghìn switch trong production. Fabric phía trên: [[meta-2014-data-center-fabric]]. Phần đóng góp thiết kế cho OCP wiki không tóm.
+> Theo Facebook, 2015: một năm sau khi giới thiệu Wedge/FBOSS (2014; bài open source 3/2015: [[meta-2015-fboss-wedge]]), từ vài switch lên vài nghìn switch trong production. Fabric phía trên: [[meta-2014-data-center-fabric]]. Phần đóng góp thiết kế cho OCP wiki không tóm.
 
 ## Bối cảnh
 - FBOSS phải nhận feature và bug fix mỗi tuần như service thường, trên hàng nghìn rack switch, mà không mất traffic.

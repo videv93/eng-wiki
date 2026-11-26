@@ -32,11 +32,11 @@ fulltext: true
 - Startup nhanh gấp đôi; phần lớn sửa ở tầng framework nên app khác được hưởng khi nâng version.
 
 ## Vì sao
-- Mỗi call qua bridge đều bất đồng bộ; khi chi phí cố định của call nhỏ, việc hoãn để batch chỉ cộng thêm thời gian chờ cho thread phía bên kia, còn batch những lần đọc cùng loại (nhiều key một lần) thì bỏ được I/O lặp. Bài không nêu cái giá của các thay đổi lazy.
+- Mỗi call qua bridge đều bất đồng bộ; khi chi phí cố định của call nhỏ, việc hoãn để batch chỉ cộng thêm thời gian chờ cho thread phía bên kia, còn gom đọc nhiều key của Relay cache thì cải thiện rõ. Phần giảm I/O đến từ incremental cache read: chỉ đọc phần cache mà query cần. Bài không nêu cái giá của các thay đổi lazy.
 
 ## Bài học cho SWE
 - Khi định batch call qua một ranh giới thì đo xem chi phí cố định mỗi call có thật là bottleneck không (vì hoãn để gom có thể làm phía nhận ngồi chờ).
-- Khi tối ưu startup thì đặt một test tự động không được regress và cho developer chạy trên từng commit (vì đo tay không giữ được kết quả khi nhiều team cùng sửa).
+- Khi tối ưu startup thì đặt một test tự động không được regress và cho developer chạy trên từng commit (vì test chạy liên tục bắt regression, và developer xem phân tích chi tiết của commit trước khi push).
 
 ## Liên quan
 - [[kien-truc-frontend]] · [[batching-va-round-trip]]

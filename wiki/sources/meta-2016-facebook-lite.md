@@ -32,11 +32,11 @@ fulltext: true
 - **Diff và push:** màn hình đã có chỉ nhận phần thay đổi (pull-to-refresh mà chỉ đổi số like); server chủ động push comment mới.
 
 ## Vì sao
-- APK 20 MB tải trên 2G mất hơn 30 phút và dễ đứt giữa chừng; product code ở server thì thêm tính năng không làm phình APK. Trên 2G dựng connection mất nhiều giây, gom mọi traffic vào một connection tránh trả giá đó nhiều lần; client luôn nói với cùng một server nên nén theo session và diff được.
-- Bài không nêu cái giá phía server (tải layout, trạng thái mỗi session).
+- APK 20 MB tải trên 2G mất hơn 30 phút và dễ đứt giữa chừng; product code ở server thì thêm tính năng không làm phình APK. Trên 2G dựng connection mất nhiều giây, gom phần lớn traffic vào một connection tránh trả giá đó nhiều lần; client luôn nói với cùng một server nên nén theo session và diff được.
+- Cái giá: client tránh animation và tương tác UI nặng; layout dồn về server.
 
 ## Bài học cho SWE
-- Khi client yếu và network đắt thì chuyển layout và product logic lên server và để client chỉ là runtime render (vì APK nhỏ và tính năng mới không cần cập nhật app).
+- Khi client yếu và network đắt thì chuyển layout và product logic lên server và để client chỉ là runtime render (vì product code ở server nên thêm tính năng không làm phình APK).
 - Khi client nói với cùng một server suốt phiên thì tận dụng điều đó để nén theo session, gửi diff và push (vì mỗi byte và mỗi lần dựng connection trên 2G đều đắt).
 
 ## Liên quan
