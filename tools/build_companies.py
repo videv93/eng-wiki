@@ -2437,6 +2437,29 @@ for k, add, story in [
 ]:
     name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
 
+# Đợt 73 (2026-11-24): luồng timeline theo công ty, Meta đợt 15: 16 bài priority 3 kế tiếp (7/2015–3/2016) qua đọc intro; không có công ty mới
+for k, add, story in [
+ ("meta", [
+  (2015, "3. Quy mô lớn", "App Android chuyển từ JSON sang FlatBuffers và Flat Models: UI đọc thẳng storage; load story từ disk cache 35 ms → 4 ms.", "meta-2015-flatbuffers-android"),
+  (2015, "3. Quy mô lớn", "Framework render của Place Tips: client khai báo style template nó hỗ trợ, server chỉ trả card dùng các style đó.", "meta-2015-place-tips-server-rendering"),
+  (2015, "3. Quy mô lớn", "Giảm FOOM trên iOS: đếm OOM bằng loại trừ, chuyển sang WKWebView, memory vào CT-Scan và allocation tracker trong app.", "meta-2015-ios-fooms"),
+  (2012, "3. Quy mô lớn", "GraphQL cho app native: client khai báo field, API không version; 2015 phục vụ gần 1.000 version app.", "meta-2015-graphql"),
+  (2015, "3. Quy mô lớn", "Ads Manager, app React Native cross-platform đầu tiên: khoảng 85% code chung, repo iOS là source of truth sync sang repo Android.", "meta-2015-react-native-android"),
+  (2015, "3. Quy mô lớn", "360 video: equirectangular → cube map ít hơn 25% pixel, distributed encoding trên tier máy riêng.", "meta-2015-360-video-cube-map"),
+  (2015, "3. Quy mô lớn", "Telemetry hiệu năng Android: bytecode rewriter chèn trace lúc build, nối async qua thread, lock-free ring buffer.", "meta-2015-android-performance-instrumentation"),
+  (2015, "3. Quy mô lớn", "Wedge/FBOSS lên vài nghìn switch: update tuần qua canary và Warm Boot, bỏ circular dependency, giới hạn traffic lên CPU switch.", "meta-2015-wedge-fboss-operations"),
+  (2015, "3. Quy mô lớn", "Cold start iOS: rút dependency của feed request, UDP priming, fetch story 1+1+X, hoãn việc không gấp; nhanh hơn nhiều giây.", "meta-2015-ios-start-time"),
+  (2015, "3. Quy mô lớn", "Live video: edge và origin cache với request coalescing cho triệu người xem; RTMP push chunk nhỏ, latency 2–3 giây.", "meta-2015-live-video-broadcasting"),
+  (2015, "3. Quy mô lớn", "Video web từ Flash sang HTML5: so log hai player, mở dần theo browser/version.", "meta-2015-html5-video"),
+  (2016, "3. Quy mô lớn", "Friends Day: load test pipeline sinh hàng trăm triệu video, chạy trên hạ tầng dùng chung có blocklist và throttle, rollout so le theo giờ thấp điểm.", "meta-2016-friendsday-videos"),
+  (2016, "3. Quy mô lớn", "Facebook Lite: thin client là VM, product code và layout ở server, một connection TLS nén theo session; APK dưới 1 MB.", "meta-2016-facebook-lite"),
+  (2016, "3. Quy mô lớn", "Web server Xeon-D một socket 65 W (Mono Lake, Yosemite): gấp đôi CPU mỗi rack trong cùng ngân sách 11 kW.", "meta-2016-front-end-server-mono-lake"),
+  (2016, "3. Quy mô lớn", "Dragon: graph query engine trên TAO, index một phần trong RocksDB, đặt bạn bè cùng cluster trên một host; query 1–2 ms.", "meta-2016-dragon-graph-query"),
+  (2016, "3. Quy mô lớn", "Startup React Native nhanh gấp đôi: test CT-Scan không được regress, lazy require, bỏ gom call qua bridge.", "meta-2016-react-native-performance")],
+ " Đợt 73 đi tiếp priority 3 sang 7/2015–3/2016. Client và API: GraphQL [[meta-2015-graphql]], FlatBuffers trên Android [[meta-2015-flatbuffers-android]], server-driven UI của Place Tips [[meta-2015-place-tips-server-rendering]] và Facebook Lite [[meta-2016-facebook-lite]], React Native cross-platform [[meta-2015-react-native-android]] rồi tối ưu startup [[meta-2016-react-native-performance]], cold start iOS [[meta-2015-ios-start-time]], FOOM trên iOS [[meta-2015-ios-fooms]], telemetry Android [[meta-2015-android-performance-instrumentation]], HTML5 video [[meta-2015-html5-video]]; video: 360 [[meta-2015-360-video-cube-map]], live cho triệu người xem [[meta-2015-live-video-broadcasting]], Friends Day [[meta-2016-friendsday-videos]]; hạ tầng: vận hành Wedge/FBOSS [[meta-2015-wedge-fboss-operations]], web server một socket [[meta-2016-front-end-server-mono-lake]]; dữ liệu: graph query engine Dragon [[meta-2016-dragon-graph-query]]."),
+]:
+    name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
+
 for slug, (name, story, rows) in C.items():
     p = W / "companies" / f"{slug}.md"
     srcs = sorted({r[3] for r in rows}); assert all(s in src for s in srcs), slug
