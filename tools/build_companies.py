@@ -2460,6 +2460,29 @@ for k, add, story in [
 ]:
     name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
 
+# Đợt 74 (2026-11-27): luồng timeline theo công ty, Meta đợt 16: 16 bài priority 3 kế tiếp (8/2015–10/2016) qua đọc intro; không có công ty mới
+for k, add, story in [
+ ("meta", [
+  (2015, "3. Quy mô lớn", "Parse SDK open source: API nội bộ dựa trên `Task` của Bolts; tách object instance, state, controller để thêm tính năng không breaking change.", "meta-2015-parse-sdk-architecture"),
+  (2016, "3. Quy mô lớn", "OpenBMC thêm storage Lightning: một BMC software cho switch, server và storage, thay tool độc quyền của từng hãng.", "meta-2016-openbmc"),
+  (2016, "3. Quy mô lớn", "6-pack chạy FBOSS như tập Wedge nối bằng BGP; test lab gây lỗi, route programming 300 s còn khoảng 5 s, reroute trong 2 ms.", "meta-2016-wedge-100-6-pack-testing"),
+  (2016, "3. Quy mô lớn", "App iOS tự dò retain cycle trên internal build, gom theo cycle tối thiểu, giao task qua blame; open source ba tool memory.", "meta-2016-ios-memory-leak-detection"),
+  (2016, "3. Quy mô lớn", "Remodel: sinh immutable value model Objective-C từ schema, có plugin builder/coding và algebraic data type.", "meta-2016-remodel-ios-models"),
+  (2016, "3. Quy mô lớn", "Safety Check: BFS trên social graph qua async tier, rate limit theo QPS, shadow launch mỗi 12 giờ, tool kích hoạt cho nhiều múi giờ.", "meta-2016-safety-check-deployment"),
+  (2016, "3. Quy mô lớn", "Post nhiều ngôn ngữ: mỗi bản dịch là TAO object riêng, server chọn bản theo ngôn ngữ người xem lúc tải feed.", "meta-2016-multilingual-posts"),
+  (2016, "3. Quy mô lớn", "Aggregate Maintenance Handlers và Dapper mở rộng FBAR lên maintenance cả rack: preflight check capacity rồi disable hàng loạt.", "meta-2016-rack-maintenance-automation"),
+  (2016, "3. Quy mô lớn", "Lab thiết bị ở Prineville: khoảng 60 rack EMI, 32 điện thoại mỗi rack, Chef quản lý máy cho test hiệu năng của CT-Scan.", "meta-2016-mobile-device-lab"),
+  (2016, "3. Quy mô lớn", "Robotron (FBNet từ 2008): quản lý network top-down, từ thiết kế sinh config theo vendor, deploy theo phase và monitor.", "meta-2016-robotron"),
+  (2016, "3. Quy mô lớn", "BrowserLab: khử nhiễu bằng proxy record/replay và random deterministic, bắt regression web 20 ms, tự bisect và chặn push.", "meta-2016-browserlab"),
+  (2016, "3. Quy mô lớn", "SSH vào production qua bastion bằng certificate do CA ký, principal theo security domain, accounting qua syslog vào Hive.", "meta-2016-ssh-certificates"),
+  (2016, "3. Quy mô lớn", "dhcplb đứng sau anycast VIP chia đều DHCP cho KEA (ECMP dồn tải về server gần nhất), thêm A/B RC/STABLE cho bản KEA mới.", "meta-2016-dhcplb-load-balancer"),
+  (2013, "3. Quy mô lớn", "HHVM JIT chuyển từ tracelet sang multi-gear có profile-guided optimization (làm từ hè 2013, rollout theo nấc 2014–2015), tính đến 2016 giảm khoảng 15% CPU.", "meta-2016-hhvm-jit-redesign"),
+  (2016, "3. Quy mô lớn", "Yarn thay npm client: lockfile, install deterministic, global cache offline; install vài project từ vài phút xuống vài giây.", "meta-2016-yarn"),
+  (2016, "3. Quy mô lớn", "News Feed mobile rank lại story trên client từ pool cache + server, ưu tiên story đã tải xong media.", "meta-2016-client-side-feed-ranking")],
+ " Đợt 74 đi tiếp priority 3 sang 8/2015–10/2016. Client: kiến trúc Parse SDK [[meta-2015-parse-sdk-architecture]], dò retain cycle trên iOS [[meta-2016-ios-memory-leak-detection]], immutable model sinh từ schema [[meta-2016-remodel-ios-models]], rank feed trên client [[meta-2016-client-side-feed-ranking]], post nhiều ngôn ngữ [[meta-2016-multilingual-posts]]; test và build: lab điện thoại ở Prineville [[meta-2016-mobile-device-lab]], BrowserLab cho web [[meta-2016-browserlab]], Yarn [[meta-2016-yarn]]; runtime: HHVM JIT dựa trên profile [[meta-2016-hhvm-jit-redesign]]; vận hành: maintenance cả rack [[meta-2016-rack-maintenance-automation]], Safety Check theo sự kiện [[meta-2016-safety-check-deployment]], SSH bằng certificate [[meta-2016-ssh-certificates]]; hạ tầng: OpenBMC cho mọi hardware [[meta-2016-openbmc]], test 6-pack/Wedge 100 trong network [[meta-2016-wedge-100-6-pack-testing]], Robotron [[meta-2016-robotron]], dhcplb [[meta-2016-dhcplb-load-balancer]]."),
+]:
+    name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
+
 for slug, (name, story, rows) in C.items():
     p = W / "companies" / f"{slug}.md"
     srcs = sorted({r[3] for r in rows}); assert all(s in src for s in srcs), slug
