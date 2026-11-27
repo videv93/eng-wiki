@@ -23,10 +23,8 @@ fulltext: true
 
 ## Thay đổi chính
 1. **Người lên lịch mô tả impact:** Aggregate Maintenance Handler nhận scope (danh sách server), loại (mất network, mất điện), giờ bắt đầu và thời lượng. Mỗi service dựng ma trận quyết định theo loại và độ dài: web server stateless chỉ cần rời load balancer pool; MySQL replica chịu được mất điện ngắn, nhưng mất network nhiều giờ thì tụt replication quá xa, nên thay replica trước.
-2. **Preflight check** kiểm các server không bị ảnh hưởng có đủ capacity không, trả true/false để chạy hoặc dừng; team gọi được nó lúc lên lịch.
-3. **Pre-disable** giữ cho host spare không bị đưa nhầm vào production khi thay nhiều host cùng lúc.
-4. **Host-level disable** chạy song song logic từng host kế thừa từ FBAR; **post-disable** kiểm kết quả, cho bỏ qua một số lỗi dưới ngưỡng. Enable đi ba bước tương ứng.
-5. **Dapper** cho team data center, TPM, infrastructure và production engineer lên lịch bằng cùng mô tả impact, điều phối automation với phần làm tay. Automation lỗi thì chủ service được báo và phải xác nhận tay trước khi maintenance chạy tiếp.
+2. **Kiểm trước, rồi mới disable:** preflight check (team gọi được ngay lúc lên lịch) xác nhận phần không bị ảnh hưởng còn đủ capacity rồi quyết chạy hay dừng. Sau đó automation khoá host spare khỏi production, chạy song song logic disable từng host kế thừa từ FBAR và kiểm lại kết quả, chấp nhận vài lỗi dưới ngưỡng; enable đi ngược lại theo cùng cách.
+3. **Dapper** cho team data center, TPM, infrastructure và production engineer lên lịch bằng cùng mô tả impact, điều phối automation với phần làm tay. Automation lỗi thì chủ service được báo và phải xác nhận tay trước khi maintenance chạy tiếp.
 
 Cái giá: automation cố ý bảo thủ, chọn can thiệp thủ công thay vì thao tác quy mô lớn có thể rủi ro; preflight fail hay service degraded thì maintenance chờ người.
 

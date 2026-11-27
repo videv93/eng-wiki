@@ -23,11 +23,9 @@ fulltext: true
 - Thời đầu Facebook cấu hình tay bằng script ad-hoc. Năm 2008 có FBNet, object store mô hình hoá ý định của operator; bộ tool quanh nó lớn dần thành Robotron.
 
 ## Thay đổi chính
-FBNet là source of truth (mỗi thành phần network là một object). Vòng đời:
-1. **Design tool chuyển thiết kế thành object:** engineer đưa topology mức cao (số rack mỗi cluster, số uplink mỗi ToR); Robotron tạo object ToR, circuit, interface, IP.
-2. **Config generation dựng config theo vendor** từ object, bằng template mở rộng khi có loại device mới.
-3. **Deployment đẩy config theo từng phase nhỏ** trước khi tới mọi device, để giảm rủi ro gián đoạn network.
-4. **Monitoring kiểm liên tục** để trạng thái thật không lệch thiết kế, ví dụ mọi circuit production phải up và có traffic.
+FBNet là source of truth (mỗi thành phần network là một object), và Robotron phủ cả vòng đời quanh nó:
+- **Từ thiết kế ra config:** engineer chỉ khai topology mức cao (số rack mỗi cluster, số uplink mỗi ToR); Robotron sinh object ToR, circuit, interface, IP rồi render config theo vendor bằng template, có loại device mới thì thêm template.
+- **Rollout rồi giám sát:** config ra từng phase nhỏ thay vì đổ một lần lên mọi device; sau đó monitoring liên tục so trạng thái thật với thiết kế (ví dụ circuit production phải up và có traffic).
 
 ## Vì sao
 - Robotron không bắt đầu top-down. FBNet lúc đầu chỉ lưu raw data thu từ device; data đó quá low-level, phụ thuộc vendor, khó dùng, nên team dựng model chuẩn hoá, vendor-agnostic để viết audit tìm misconfiguration và hỏng hardware.

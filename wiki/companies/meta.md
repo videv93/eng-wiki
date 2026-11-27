@@ -100,7 +100,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 | 2013 | 3. Quy mô lớn | Watchman: service theo dõi filesystem cho build incremental; build time p50 giảm 60%. | [[meta-2013-watchman]] |
 | 2013 | 3. Quy mô lớn | Posts search: hơn 1.000 tỉ post, index dựng từ HBase bằng MapReduce, cập nhật qua Wormhole, phần lớn index trên flash. | [[meta-2013-posts-search]] |
 | 2013 | 3. Quy mô lớn | Messenger nhanh hơn: sửa bytecode để dependency injection không chậm 30%, test startup trên thiết bị thật mỗi diff. | [[meta-2013-faster-messenger]] |
-| 2013 | 3. Quy mô lớn | HHVM JIT chuyển từ tracelet sang multi-gear có profile-guided optimization (làm từ hè 2013, bật mặc định 2015), giảm khoảng 15% CPU. | [[meta-2016-hhvm-jit-redesign]] |
+| 2013 | 3. Quy mô lớn | HHVM JIT chuyển từ tracelet sang multi-gear có profile-guided optimization (làm từ hè 2013, rollout theo nấc 2014–2015), tính đến 2016 giảm khoảng 15% CPU. | [[meta-2016-hhvm-jit-redesign]] |
 | 2014 | 3. Quy mô lớn | GTID trên mọi MySQL (fb-mysql), báo 12 bug lên upstream; failover trong 30 giây không mất dữ liệu. | [[meta-2014-mysql-gtid]] |
 | 2014 | 3. Quy mô lớn | Data center fabric: bỏ cluster, dùng pod 48 rack và bốn spine plane độc lập, cấu hình ở mức toàn network, tự phát hiện thiết bị, auto-remediation. | [[meta-2014-data-center-fabric]] |
 | 2014 | 3. Quy mô lớn | Warehouse Hive 300 PB đổi RCFile sang ORCFile tự sửa: dictionary encoding thích ứng, giải nén lười; nén từ 5 lên 8 lần, lấy lại hàng chục PB. | [[meta-2014-data-warehouse-300-pb]] |

@@ -31,7 +31,7 @@ fulltext: true
 
 ## Vì sao
 - Chọn ở server cho trải nghiệm giống nhau trên mọi platform mà không sửa app native, lặp nhanh hơn vì user nâng cấp app chậm, và chạy cả trên app cũ.
-- Cái giá: mỗi bản dịch là object riêng phải xử lý như một post, nên phải dựng interface chung và integration test cho từng loại post.
+- Cái giá: mỗi author translation phải qua validation và processing như một post, nên phải dựng interface chung tách storage khỏi validation; thêm integration test cho từng loại post vì mỗi loại có thể chạy code path khác.
 
 ## Bài học cho SWE
 - Khi dữ liệu vốn giả định "một giá trị" phải chứa nhiều biến thể thì lưu mỗi biến thể thành object riêng thay vì nối chuỗi kèm offset (vì sửa theo khoảng ký tự rất rối khi có đủ loại bộ ký tự).

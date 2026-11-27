@@ -33,7 +33,7 @@ fulltext: true
 ## Vì sao
 - Bạn bè thường gần nhau về địa lý, nên BFS từ một người trong vùng tìm ra người khác mà không cần index hay quét mọi profile.
 - Sản phẩm khác chạy hết code path trong 48–72 giờ sau deploy; Safety Check chạy hiếm và dồn, nên phải tự tạo traffic thử. Kích hoạt tay thì phụ thuộc vài người ở một múi giờ.
-- Cái giá: launch chạy ở QPS định sẵn chứ không hết tốc, và khoảng 5 giây đầu chưa schedule job.
+- Bài không nêu cái giá của cách BFS cộng rate limit; phương án bị loại là reverse index, vì tốn nhiều storage và compute cho một sản phẩm hiếm khi launch.
 
 ## Bài học cho SWE
 - Khi job đệ quy có thể nở theo cấp số thì đặt rate limit theo QPS chung mọi data center (vì throttling mặc định bắn alert buộc kỹ sư xử lý tay).

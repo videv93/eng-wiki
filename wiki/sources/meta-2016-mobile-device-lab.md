@@ -19,7 +19,7 @@ fulltext: true
 > Theo Facebook, 2016. Số liệu là theo Facebook. Dịch vụ chạy test là CT-Scan: [[meta-2015-ct-scan-mobile-performance]].
 
 ## Bối cảnh
-- App Facebook nhận hàng nghìn thay đổi mỗi tuần, dễ vô tình tăng data, memory hay battery. CT-Scan (2015) build mỗi commit rồi chạy test hiệu năng; ban đầu kỹ sư chạy nó trên một máy để bàn, trong khi phủ các tổ hợp phần cứng, OS và network cần hơn 2.000 thiết bị.
+- App Facebook nhận hàng nghìn thay đổi mỗi tuần, dễ vô tình tăng data, memory hay battery. CT-Scan (2015) build mỗi commit rồi chạy test hiệu năng; ban đầu mỗi kỹ sư chạy CT-Scan trên một thiết bị đặt ở bàn làm việc, trong khi phủ các tổ hợp phần cứng, OS và network cần hơn 2.000 thiết bị.
 - Team nhỏ trong Production Engineering chọn test trên máy thật thay vì simulator, vì simulator kiểm được hành vi đúng nhưng không bắt được regression hiệu năng 1%.
 
 ## Thay đổi chính

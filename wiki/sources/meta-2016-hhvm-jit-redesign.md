@@ -25,7 +25,7 @@ fulltext: true
 ## Thay đổi chính
 1. **Gear profiling dùng lại tracelet JIT:** một counter sau type guard của mỗi tracelet thu tần suất chạy block và type của input.
 2. **Gear tối ưu dịch lại:** đủ profile thì gộp các block nóng thành region lớn, bỏ hoặc kéo type check thừa ra khỏi loop.
-3. **Rollout theo nấc từ hè 2013:** nửa đầu 2014 bật mặc định trace thẳng dài hơn (vẫn là tracelet, không phá giả định của optimizer), cuối 2014 giảm khoảng 5% CPU ở web server. Mùa xuân 2015 JIT xử lý region có control flow bất kỳ và bật mặc định.
+3. **Làm từ hè 2013, rollout theo nấc 2014–2015:** nửa đầu 2014 bật mặc định trace thẳng dài hơn (vẫn là tracelet, không phá giả định của optimizer), cuối 2014 giảm khoảng 5% CPU ở web server. Mùa xuân 2015 JIT xử lý region có control flow bất kỳ và bật mặc định.
 4. **Khung PGO dùng tiếp** cho code layout, dynamic method dispatch, partial inlining, guard relaxation, specialize thao tác mảng và inline hàm có control flow bất kỳ.
 
 Cái giá: profile tốn thêm memory và CPU ngay trên web server đang phục vụ production traffic, nên overhead profiling phải giữ tối thiểu. Backend dựng quanh tracelet (acyclic, không merge point), nên phần lớn optimization pass phải sửa hoặc viết lại.
