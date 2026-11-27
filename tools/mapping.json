@@ -5180,6 +5180,70 @@
   "meta-2015-ios-fooms": [
    "observability-va-monitoring",
    "kien-truc-frontend"
+  ],
+  "meta-2016-robotron": [
+   "tu-dong-hoa-van-hanh",
+   "deploy-va-release-an-toan"
+  ],
+  "meta-2016-dhcplb-load-balancer": [
+   "hot-partition-va-thundering-herd",
+   "deploy-va-release-an-toan"
+  ],
+  "meta-2016-openbmc": [
+   "nen-tang-noi-bo-cho-service",
+   "quan-ly-fleet-va-migrate-code"
+  ],
+  "meta-2016-wedge-100-6-pack-testing": [
+   "kiem-thu-do-tin-cay",
+   "hot-partition-va-thundering-herd"
+  ],
+  "meta-2016-safety-check-deployment": [
+   "realtime-va-fan-out",
+   "load-shedding-va-backpressure",
+   "kiem-thu-do-tin-cay"
+  ],
+  "meta-2016-client-side-feed-ranking": [
+   "kien-truc-frontend",
+   "cache-va-invalidation"
+  ],
+  "meta-2016-remodel-ios-models": [
+   "kien-truc-frontend",
+   "doi-ngon-ngu-va-runtime"
+  ],
+  "meta-2015-parse-sdk-architecture": [
+   "kien-truc-frontend"
+  ],
+  "meta-2016-yarn": [
+   "ci-va-build-quy-mo-lon",
+   "bao-mat-ha-tang-va-secret"
+  ],
+  "meta-2016-mobile-device-lab": [
+   "ci-va-build-quy-mo-lon",
+   "tu-dong-hoa-van-hanh"
+  ],
+  "meta-2016-browserlab": [
+   "ci-va-build-quy-mo-lon",
+   "kien-truc-frontend"
+  ],
+  "meta-2016-ssh-certificates": [
+   "xac-thuc-va-phan-quyen",
+   "bao-mat-ha-tang-va-secret"
+  ],
+  "meta-2016-ios-memory-leak-detection": [
+   "observability-va-monitoring",
+   "kien-truc-frontend"
+  ],
+  "meta-2016-rack-maintenance-automation": [
+   "tu-dong-hoa-van-hanh",
+   "quan-ly-fleet-va-migrate-code"
+  ],
+  "meta-2016-multilingual-posts": [
+   "chon-database-theo-workload",
+   "kien-truc-frontend"
+  ],
+  "meta-2016-hhvm-jit-redesign": [
+   "doi-ngon-ngu-va-runtime",
+   "chi-phi-ha-tang"
   ]
  },
  "url_slug": {
@@ -6370,7 +6434,23 @@
   "https://engineering.fb.com/2016/03/09/android/how-we-built-facebook-lite-for-every-android-phone-and-network/": "meta-2016-facebook-lite",
   "https://engineering.fb.com/2016/03/09/data-center-engineering/facebook-s-new-front-end-server-design-delivers-on-performance-without-sucking-up-power/": "meta-2016-front-end-server-mono-lake",
   "https://engineering.fb.com/2016/03/18/data-infrastructure/dragon-a-distributed-graph-query-engine/": "meta-2016-dragon-graph-query",
-  "https://engineering.fb.com/2016/03/28/android/dive-into-react-native-performance/": "meta-2016-react-native-performance"
+  "https://engineering.fb.com/2016/03/28/android/dive-into-react-native-performance/": "meta-2016-react-native-performance",
+  "https://engineering.fb.com/2015/08/13/core-infra/the-parse-sdk-what-s-inside/": "meta-2015-parse-sdk-architecture",
+  "https://engineering.fb.com/2016/03/09/data-center-engineering/openbmc-one-board-management-software-for-all-hardware-at-facebook/": "meta-2016-openbmc",
+  "https://engineering.fb.com/2016/03/09/data-center-engineering/opening-designs-for-6-pack-and-wedge-100/": "meta-2016-wedge-100-6-pack-testing",
+  "https://engineering.fb.com/2016/04/13/ios/automatic-memory-leak-detection-on-ios/": "meta-2016-ios-memory-leak-detection",
+  "https://engineering.fb.com/2016/04/13/ios/building-and-managing-ios-model-objects-with-remodel/": "meta-2016-remodel-ios-models",
+  "https://engineering.fb.com/2016/06/02/web/safety-check-streamlining-deployment-around-the-world/": "meta-2016-safety-check-deployment",
+  "https://engineering.fb.com/2016/07/01/web/building-a-better-way-to-write-posts-in-multiple-languages/": "meta-2016-multilingual-posts",
+  "https://engineering.fb.com/2016/07/11/production-engineering/making-facebook-self-healing-automating-proactive-rack-maintenance/": "meta-2016-rack-maintenance-automation",
+  "https://engineering.fb.com/2016/07/13/android/the-mobile-device-lab-at-the-prineville-data-center/": "meta-2016-mobile-device-lab",
+  "https://engineering.fb.com/2016/08/24/data-center-engineering/robotron-top-down-network-management-at-scale/": "meta-2016-robotron",
+  "https://engineering.fb.com/2016/08/31/web/browserlab-automated-regression-detection-for-the-web/": "meta-2016-browserlab",
+  "https://engineering.fb.com/2016/09/12/security/scalable-and-secure-access-with-ssh/": "meta-2016-ssh-certificates",
+  "https://engineering.fb.com/2016/09/13/data-infrastructure/dhcplb-an-open-source-load-balancer/": "meta-2016-dhcplb-load-balancer",
+  "https://engineering.fb.com/2016/09/22/networking-traffic/redesigning-the-hhvm-jit-compiler-for-better-performance/": "meta-2016-hhvm-jit-redesign",
+  "https://engineering.fb.com/2016/10/11/web/yarn-a-new-package-manager-for-javascript/": "meta-2016-yarn",
+  "https://engineering.fb.com/2016/10/20/networking-traffic/client-side-ranking-to-more-efficiently-show-people-stories-in-feed/": "meta-2016-client-side-feed-ranking"
  },
  "skipped": {
   "https://engineering.zalando.com/posts/2016/07/scaling-our-tech-organization-and-architecture.html": "chỉ là link video talk, không có nội dung",
@@ -6653,6 +6733,16 @@
   "https://engineering.fb.com/2016/01/27/data-center-engineering/telecom-industry-embraces-open-compute-project/": "Meta 2016: thông báo OCP Telco, 110 từ (đợt 73, queue Meta P3)",
   "https://engineering.fb.com/2016/01/29/security/hardware-and-firmware-attacks-defending-detecting-and-responding/": "Meta 2016: hướng dẫn phòng thủ firmware chung, không phải quyết định hệ thống của Facebook (đợt 73, queue Meta P3)",
   "https://engineering.fb.com/2016/02/09/security/in-pursuit-of-secure-open-source-software/": "Meta 2016: quy trình bảo mật cho dự án open source osquery (đợt 73, queue Meta P3)",
-  "https://engineering.fb.com/2016/02/21/core-infra/connecting-the-world-with-better-maps/": "Meta 2016: nghiên cứu dữ liệu dân cư của Connectivity Lab (đợt 73, queue Meta P3)"
+  "https://engineering.fb.com/2016/02/21/core-infra/connecting-the-world-with-better-maps/": "Meta 2016: nghiên cứu dữ liệu dân cư của Connectivity Lab (đợt 73, queue Meta P3)",
+  "https://engineering.fb.com/2015/08/14/networking-traffic/openbmc-for-server-porting-and-supporting-new-features-for-yosemite/": "Meta 2015: phần lớn là danh sách tính năng port sang server Yosemite; ý chính (một BMC software cho mọi hardware) có ở meta-2016-openbmc (đợt 74, queue Meta P3)",
+  "https://engineering.fb.com/2016/04/04/ios/under-the-hood-building-accessibility-tools-for-the-visually-impaired-on-facebook/": "Meta 2016: tính năng sản phẩm accessibility (automatic alt text), không phải quyết định hệ thống (đợt 74, queue Meta P3)",
+  "https://engineering.fb.com/2016/04/06/data-center-engineering/breaking-ground-at-clonee/": "Meta 2016: thông báo xây data center Clonee, 84 từ (đợt 74, queue Meta P3)",
+  "https://engineering.fb.com/2016/04/15/core-infra/facebook-chef-cookbooks/": "Meta 2016: thông báo open source cookbook Chef kèm quick start; mô hình Chef đã có ở meta-2014-configuration-management-chef (đợt 74, queue Meta P3)",
+  "https://engineering.fb.com/2016/05/16/data-infrastructure/facebook-seattle-moves-into-dexter-station/": "Meta 2016: thông báo văn phòng Seattle (đợt 74, queue Meta P3)",
+  "https://engineering.fb.com/2016/06/16/networking-traffic/growing-the-wedge-wedge-100-community/": "Meta 2016: bài cộng đồng Wedge/OCP (đợt 74, queue Meta P3)",
+  "https://engineering.fb.com/2016/06/23/core-infra/lighting-the-way-to-deep-machine-learning/": "Meta 2016: thông báo open source Torchnet cho nghiên cứu deep learning (đợt 74, queue Meta P3)",
+  "https://engineering.fb.com/2016/07/26/video-engineering/surround-360-is-now-open-source/": "Meta 2016: thông báo open source camera Surround 360 (thiết kế camera và thuật toán stitching) (đợt 74, queue Meta P3)",
+  "https://engineering.fb.com/2016/09/14/data-center-engineering/facebook-in-los-lunas-our-newest-data-center/": "Meta 2016: thông báo data center Los Lunas, 104 từ (đợt 74, queue Meta P3)",
+  "https://engineering.fb.com/2016/10/17/android/android-accessibility-debugging-with-stetho/": "Meta 2016: hướng dẫn debug accessibility Android bằng Stetho (đợt 74, queue Meta P3)"
  }
 }
