@@ -58,7 +58,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 | 2011 | 3. Quy mô lớn | HPHPi nhanh hơn: dùng chung parse tree giữa sandbox, AST node chuyên biệt, type prediction, unit test chạy ở server mode; bench.php 72,33 xuống 33,5 giây. | [[meta-2011-hphpi-faster]] |
 | 2012 | 3. Quy mô lớn | Link imbalance kéo dài hơn hai năm: connection pool MRU của TAO biến một link nghẽn thành trạng thái metastable; sửa bằng LRU và giới hạn tuổi connection (bài 11/2014). | [[meta-2014-link-imbalance-metastable]] |
 | 2012 | 3. Quy mô lớn | Timeline: denormalize dữ liệu nhiều năm, row sắp theo (user, time), aggregator chạy trên máy database, chỉ dùng công nghệ đã chứng minh. | [[meta-2012-timeline]] |
-| 2012 | 3. Quy mô lớn | Avatarnode: Namenode HDFS có Standby nóng qua ZooKeeper, Datanode gửi block report cho cả hai, failover làm tay; bỏ khoảng 50% downtime bảo trì. | [[meta-2012-hdfs-avatarnode]] |
+| 2012 | 3. Quy mô lớn | Avatarnode: Namenode HDFS có Standby nóng qua ZooKeeper, Datanode gửi block report cho cả hai, failover làm tay; ước bỏ khoảng 50% downtime bảo trì. | [[meta-2012-hdfs-avatarnode]] |
 | 2012 | 3. Quy mô lớn | Claspin: heatmap mỗi pixel một host, màu theo stat nóng nhất so với threshold, để giám sát memcache và TAO. | [[meta-2012-claspin-monitoring-cache]] |
 | 2012 | 3. Quy mô lớn | Corona thay scheduler Hadoop MapReduce: cluster manager tách khỏi job tracker mỗi job, push thay heartbeat, rollout theo team trong ba tháng. | [[meta-2012-corona-mapreduce]] |
 | 2012 | 3. Quy mô lớn | Encryption giữa service: Kerberos (từ 2012) sang mutual TLS, internal CA cấp certificate lúc dựng container và derive STEK theo identity (bài 2019). | [[meta-2019-service-encryption]] |

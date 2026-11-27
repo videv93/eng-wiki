@@ -2222,7 +2222,7 @@ for k, add, story in [
 # Đợt 63 (2026-11-03): luồng timeline theo công ty, Meta đợt 5: 16 bài priority 2 kế tiếp (2012–2015); không có công ty mới
 for k, add, story in [
  ("meta", [
- (2012, "3. Quy mô lớn", "Avatarnode: Namenode HDFS có Standby nóng qua ZooKeeper, Datanode gửi block report cho cả hai, failover làm tay; bỏ khoảng 50% downtime bảo trì.", "meta-2012-hdfs-avatarnode"),
+ (2012, "3. Quy mô lớn", "Avatarnode: Namenode HDFS có Standby nóng qua ZooKeeper, Datanode gửi block report cho cả hai, failover làm tay; ước bỏ khoảng 50% downtime bảo trì.", "meta-2012-hdfs-avatarnode"),
  (2012, "3. Quy mô lớn", "Claspin: heatmap mỗi pixel một host, màu theo stat nóng nhất so với threshold, để giám sát memcache và TAO.", "meta-2012-claspin-monitoring-cache"),
  (2012, "3. Quy mô lớn", "Corona thay scheduler Hadoop MapReduce: cluster manager tách khỏi job tracker mỗi job, push thay heartbeat, rollout theo team trong ba tháng.", "meta-2012-corona-mapreduce"),
  (2013, "3. Quy mô lớn", "McDipper: cache trên flash nói protocol memcache, delete hold-off; giảm tới 90% server ở pool lớn, hai tier McDipper cache ảnh trước Haystack.", "meta-2013-mcdipper-flash-cache"),

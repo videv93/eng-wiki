@@ -30,9 +30,10 @@ fulltext: true
 4. **Kill list** là danh sách "thủ phạm quen" giết trước nếu vượt ngưỡng áp lực hay dung lượng, ví dụ một cache phụ trợ lớn hơn kích thước định sẵn.
 
 ## Vì sao
-- PSI đo áp lực trước khi workload bị ảnh hưởng, nên oomd hành động trước khi cả máy OOM, thay vì chờ kernel cạn bộ nhớ.
+- PSI đo áp lực trước khi workload bị ảnh hưởng, nên oomd hành động trước khi cả máy OOM.
 - Tiêu chí OOM khác nhau theo workload, nên chính sách phải tuỳ biến được; kernel chỉ có một chính sách chung.
-- Kết quả theo bài: livelock 30 phút biến mất, và livelock giảm trên build server, rack switch và compute dùng chung.
+- Kết quả theo bài: hết livelock 30 phút; livelock giảm trên build server, rack switch, compute dùng chung.
+- Bài không nêu tỉ lệ false kill hay overhead của PSI.
 
 ## Bài học cho SWE
 - Khi chạy overcommit, đo áp lực tài nguyên và giải phóng theo thứ tự ưu tiên của từng workload, vì chờ tới lúc kernel tự cứu nó sẽ giết nhầm thứ quan trọng hoặc treo máy.
