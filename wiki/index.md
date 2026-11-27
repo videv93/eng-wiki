@@ -128,7 +128,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - [[memgraph]]: Memgraph (2026–2026, 3 nguồn)
 - [[memsql]]: MemSQL (SingleStore) (2012–2012, 1 nguồn)
 - [[mercari]]: Mercari (2019–2026, 25 nguồn)
-- [[meta]]: Meta (2008–2026, 227 nguồn)
+- [[meta]]: Meta (2008–2026, 243 nguồn)
 - [[microsoft]]: Microsoft (2021–2021, 1 nguồn)
 - [[miro]]: Miro (2020–2023, 4 nguồn)
 - [[monzo]]: Monzo (2019–2024, 9 nguồn)
@@ -362,22 +362,33 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2015 · [[linkedin-2015-real-time-distributed-tracing]]: Real-time Distributed Tracing for Website Performance and Efficiency Optimizations
 - 2015 · [[linkedin-2015-restli-2x-nang-cap-giao-thuc]]: Rest.li 2.x and a Protocol Upgrade Story
 - 2015 · [[medium-2015-hotspot-dynamodb]]: How Medium Detects Hotspots in DynamoDB using ElasticSearch, Logstash and Kibana
+- 2015 · [[meta-2015-360-video-cube-map]]: Under the hood: Building 360 video (2015)
 - 2015 · [[meta-2015-android-device-network-classes]]: Classes: Performance and network segmentation on Android (2015)
+- 2015 · [[meta-2015-android-performance-instrumentation]]: Performance instrumentation for Android apps (2015)
 - 2015 · [[meta-2015-augmented-traffic-control]]: Augmented Traffic Control: A tool to simulate network conditions (2015)
 - 2015 · [[meta-2015-cold-storage]]: Under the hood: Facebook's cold storage system (2015)
 - 2015 · [[meta-2015-collaborative-filtering-giraph]]: Recommending items to more than a billion people (2015)
 - 2015 · [[meta-2015-ct-scan-mobile-performance]]: Mobile performance: Tooling infrastructure at Facebook (2015)
 - 2015 · [[meta-2015-fboss-wedge]]: Facebook Open Switching System ("FBOSS") and Wedge in the open (2015)
+- 2015 · [[meta-2015-flatbuffers-android]]: Improving Facebook's performance on Android with FlatBuffers (2015)
+- 2015 · [[meta-2015-graphql]]: GraphQL: A data query language (2015)
+- 2015 · [[meta-2015-html5-video]]: Why we chose to move to HTML5 video (2015)
+- 2015 · [[meta-2015-ios-fooms]]: Reducing FOOMs in the Facebook iOS app (2015)
 - 2015 · [[meta-2015-ios-scroll-performance]]: Delivering high scroll performance (2015)
+- 2015 · [[meta-2015-ios-start-time]]: Optimizing Facebook for iOS start time (2015)
 - 2015 · [[meta-2015-linux-ipv6-routing-cache]]: Linux IPv6 improvement: Routing cache on demand (2015)
+- 2015 · [[meta-2015-live-video-broadcasting]]: Under the hood: Broadcasting live video to millions (2015)
 - 2015 · [[meta-2015-moments-client-data-model]]: Under the hood: Building Moments (2015)
 - 2015 · [[meta-2015-multifeed-redesign]]: Serving Facebook Multifeed: Efficiency, performance gains through redesign (2015)
+- 2015 · [[meta-2015-place-tips-server-rendering]]: Under the hood: Place Tips at Lollapalooza (2015)
 - 2015 · [[meta-2015-presto-orc]]: Even faster: Data at the speed of Presto ORC (2015)
 - 2015 · [[meta-2015-react-native]]: React Native: Bringing modern web techniques to mobile (2015)
+- 2015 · [[meta-2015-react-native-android]]: React Native for Android: How we built the first cross-platform React Native app (2015)
 - 2015 · [[meta-2015-rocksdb-osquery]]: How RocksDB is used in osquery (2015)
 - 2015 · [[meta-2015-sigma-haskell]]: Fighting spam with Haskell (2015)
 - 2015 · [[meta-2015-software-raid-wal]]: Improving software RAID with a write-ahead log (2015)
 - 2015 · [[meta-2015-web-cache-efficiency]]: Web performance: Cache efficiency exercise (2015)
+- 2015 · [[meta-2015-wedge-fboss-operations]]: Open networking advances with Wedge and FBOSS (2015)
 - 2015 · [[pinterest-2015-sharding-mysql]]: Sharding Pinterest: How we scaled our MySQL fleet
 - 2015 · [[pinterest-2015-yeu-mysql]]: Learn to stop using shiny new things and love MySQL
 - 2015 · [[riotgames-2015-chat-phan-2-servers]]: Chat Service Architecture: Servers
@@ -402,11 +413,16 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2016 · [[linkedin-2016-followfeed]]: FollowFeed: LinkedIn's Feed Made Faster and Smarter
 - 2016 · [[medium-2016-dynamodb-spark]]: Medium’s DynamoDB Data Source for Apache Spark
 - 2016 · [[medium-2016-tech-stack]]: The Stack That Helped Medium Drive 2.6 Millennia of Reading Time
+- 2016 · [[meta-2016-dragon-graph-query]]: Dragon: A distributed graph query engine (2016)
+- 2016 · [[meta-2016-facebook-lite]]: How we built Facebook Lite for every Android phone and network (2016)
 - 2016 · [[meta-2016-fblearner-flow]]: Introducing FBLearner Flow: Facebook's AI backbone (2016)
+- 2016 · [[meta-2016-friendsday-videos]]: Under the hood: Shipping #friendsday videos (2016)
+- 2016 · [[meta-2016-front-end-server-mono-lake]]: Facebook's new front-end server design delivers on performance without sucking up power (2016)
 - 2016 · [[meta-2016-myrocks]]: MyRocks: A space- and write-optimized MySQL database (2016)
 - 2016 · [[meta-2016-mysql-backup-validation]]: Continuous MySQL backup validation: Restoring backups (2016)
 - 2016 · [[meta-2016-netnorad]]: NetNORAD: Troubleshooting networks via end-to-end probing (2016)
 - 2016 · [[meta-2016-open-r]]: Introducing Open/R — a new modular routing platform (2016)
+- 2016 · [[meta-2016-react-native-performance]]: Dive into React Native performance (2016)
 - 2016 · [[meta-2016-zstandard]]: Smaller and faster data compression with Zstandard (2016)
 - 2016 · [[netflix-2016-billing-migration-phan-1]]: Netflix Billing Migration to AWS
 - 2016 · [[netflix-2016-billing-migration-phan-2]]: Netflix Billing Migration to AWS — Part II
