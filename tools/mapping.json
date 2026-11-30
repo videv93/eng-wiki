@@ -5244,6 +5244,66 @@
   "meta-2016-hhvm-jit-redesign": [
    "doi-ngon-ngu-va-runtime",
    "chi-phi-ha-tang"
+  ],
+  "meta-2016-graph-processing-comparison": [
+   "pipeline-du-lieu-va-analytics",
+   "chi-phi-ha-tang"
+  ],
+  "meta-2017-ipv6-only-legacy-support": [
+   "migration-khong-downtime"
+  ],
+  "meta-2017-jupiter-job-matching": [
+   "ci-va-build-quy-mo-lon",
+   "nen-tang-noi-bo-cho-service"
+  ],
+  "meta-2017-halo-hardware-analytics": [
+   "observability-va-monitoring",
+   "tu-dong-hoa-van-hanh"
+  ],
+  "meta-2017-faiss-similarity-search": [
+   "vector-search-va-index-ann"
+  ],
+  "meta-2017-relay-modern": [
+   "kien-truc-frontend",
+   "batching-va-round-trip"
+  ],
+  "meta-2017-spark-language-model-training": [
+   "pipeline-du-lieu-va-analytics",
+   "hot-partition-va-thundering-herd"
+  ],
+  "meta-2017-100g-optical-connections": [
+   "chi-phi-ha-tang",
+   "kiem-thu-do-tin-cay"
+  ],
+  "meta-2016-components-for-android": [
+   "kien-truc-frontend"
+  ],
+  "meta-2016-wedge-100-production": [
+   "quan-ly-fleet-va-migrate-code",
+   "deploy-va-release-an-toan"
+  ],
+  "meta-2017-zero-protocol": [
+   "batching-va-round-trip",
+   "bao-mat-ha-tang-va-secret"
+  ],
+  "meta-2017-edge-fabric": [
+   "hot-partition-va-thundering-herd",
+   "load-shedding-va-backpressure"
+  ],
+  "meta-2017-browser-cache-revalidation": [
+   "cache-va-invalidation",
+   "kien-truc-frontend"
+  ],
+  "meta-2016-keyframes-animations": [
+   "kien-truc-frontend"
+  ],
+  "meta-2017-one-world-test-resources": [
+   "ci-va-build-quy-mo-lon",
+   "kiem-thu-do-tin-cay"
+  ],
+  "meta-2017-express-backbone": [
+   "do-tin-cay-va-multi-region",
+   "deploy-va-release-an-toan"
   ]
  },
  "url_slug": {
@@ -6450,7 +6510,23 @@
   "https://engineering.fb.com/2016/09/13/data-infrastructure/dhcplb-an-open-source-load-balancer/": "meta-2016-dhcplb-load-balancer",
   "https://engineering.fb.com/2016/09/22/networking-traffic/redesigning-the-hhvm-jit-compiler-for-better-performance/": "meta-2016-hhvm-jit-redesign",
   "https://engineering.fb.com/2016/10/11/web/yarn-a-new-package-manager-for-javascript/": "meta-2016-yarn",
-  "https://engineering.fb.com/2016/10/20/networking-traffic/client-side-ranking-to-more-efficiently-show-people-stories-in-feed/": "meta-2016-client-side-feed-ranking"
+  "https://engineering.fb.com/2016/10/20/networking-traffic/client-side-ranking-to-more-efficiently-show-people-stories-in-feed/": "meta-2016-client-side-feed-ranking",
+  "https://engineering.fb.com/2016/10/18/data-center-engineering/wedge-100-more-open-and-versatile-than-ever/": "meta-2016-wedge-100-production",
+  "https://engineering.fb.com/2016/10/19/core-infra/a-comparison-of-state-of-the-art-graph-processing-systems/": "meta-2016-graph-processing-comparison",
+  "https://engineering.fb.com/2016/10/26/android/components-for-android-a-declarative-framework-for-efficient-uis/": "meta-2016-components-for-android",
+  "https://engineering.fb.com/2016/11/22/android/keyframes-delivering-scalable-high-quality-animations-to-mobile-clients/": "meta-2016-keyframes-animations",
+  "https://engineering.fb.com/2017/01/17/production-engineering/legacy-support-on-ipv6-only-infra/": "meta-2017-ipv6-only-legacy-support",
+  "https://engineering.fb.com/2017/01/26/web/this-browser-tweak-saved-60-of-requests-to-facebook/": "meta-2017-browser-cache-revalidation",
+  "https://engineering.fb.com/2017/01/27/android/building-zero-protocol-for-fast-secure-mobile-connections/": "meta-2017-zero-protocol",
+  "https://engineering.fb.com/2017/02/07/core-infra/using-apache-spark-for-large-scale-language-model-training/": "meta-2017-spark-language-model-training",
+  "https://engineering.fb.com/2017/03/08/data-center-engineering/designing-100g-optical-connections/": "meta-2017-100g-optical-connections",
+  "https://engineering.fb.com/2017/03/21/data-center-engineering/hardware-analytics-and-lifecycle-optimization-halo-at-facebook/": "meta-2017-halo-hardware-analytics",
+  "https://engineering.fb.com/2017/03/29/data-infrastructure/faiss-a-library-for-efficient-similarity-search/": "meta-2017-faiss-similarity-search",
+  "https://engineering.fb.com/2017/04/18/web/relay-modern-simpler-faster-more-extensible/": "meta-2017-relay-modern",
+  "https://engineering.fb.com/2017/05/01/data-center-engineering/building-express-backbone-facebook-s-new-long-haul-network/": "meta-2017-express-backbone",
+  "https://engineering.fb.com/2017/05/24/android/managing-resources-for-large-scale-testing/": "meta-2017-one-world-test-resources",
+  "https://engineering.fb.com/2017/05/24/developer-tools/jupiter-a-high-performance-job-matching-service/": "meta-2017-jupiter-job-matching",
+  "https://engineering.fb.com/2017/08/21/networking-traffic/steering-oceans-of-content-to-the-world/": "meta-2017-edge-fabric"
  },
  "skipped": {
   "https://engineering.zalando.com/posts/2016/07/scaling-our-tech-organization-and-architecture.html": "chỉ là link video talk, không có nội dung",
@@ -6743,6 +6819,16 @@
   "https://engineering.fb.com/2016/06/23/core-infra/lighting-the-way-to-deep-machine-learning/": "Meta 2016: thông báo open source Torchnet cho nghiên cứu deep learning (đợt 74, queue Meta P3)",
   "https://engineering.fb.com/2016/07/26/video-engineering/surround-360-is-now-open-source/": "Meta 2016: thông báo open source camera Surround 360 (thiết kế camera và thuật toán stitching) (đợt 74, queue Meta P3)",
   "https://engineering.fb.com/2016/09/14/data-center-engineering/facebook-in-los-lunas-our-newest-data-center/": "Meta 2016: thông báo data center Los Lunas, 104 từ (đợt 74, queue Meta P3)",
-  "https://engineering.fb.com/2016/10/17/android/android-accessibility-debugging-with-stetho/": "Meta 2016: hướng dẫn debug accessibility Android bằng Stetho (đợt 74, queue Meta P3)"
+  "https://engineering.fb.com/2016/10/17/android/android-accessibility-debugging-with-stetho/": "Meta 2016: hướng dẫn debug accessibility Android bằng Stetho (đợt 74, queue Meta P3)",
+  "https://engineering.fb.com/2016/04/20/networking-traffic/wangle-an-asynchronous-c-networking-and-rpc-library/": "Meta 2016: thông báo open source thư viện RPC C++ Wangle, phần lớn là hướng dẫn API và ví dụ file streaming server (đợt 75, queue Meta P3)",
+  "https://engineering.fb.com/2016/05/27/production-engineering/python-in-production-engineering/": "Meta 2016: tổng quan việc dùng Python trong production engineering (số liệu, danh sách công cụ), không có quyết định kỹ thuật cụ thể; Python 3 chỉ là chính sách cho project mới (đợt 75, queue Meta P3)",
+  "https://engineering.fb.com/2016/11/15/core-infra/open-population-datasets-and-open-challenges/": "Meta 2016: chia sẻ dataset bản đồ dân cư của Connectivity Lab (nghiên cứu dữ liệu) (đợt 75, queue Meta P3)",
+  "https://engineering.fb.com/2016/12/07/android/yoga-a-cross-platform-layout-engine/": "Meta 2016: thông báo open source layout engine Yoga, 760 từ, không có quyết định hệ thống (đợt 75, queue Meta P3)",
+  "https://engineering.fb.com/2017/01/24/data-center-engineering/the-growing-ecosystem-around-open-networking-hardware/": "Meta 2017: bài hệ sinh thái/cộng đồng phần cứng networking mở (đợt 75, queue Meta P3)",
+  "https://engineering.fb.com/2017/03/08/data-center-engineering/the-end-to-end-refresh-of-our-server-hardware-fleet/": "Meta 2017: thông báo dòng server mới tại OCP Summit 2017 (danh sách sản phẩm) (đợt 75, queue Meta P3)",
+  "https://engineering.fb.com/2017/03/08/developer-tools/the-software-ecosystem-for-storage-hardware/": "Meta 2017: thông báo Disaggregate Lab và phần mềm storage của đối tác, 529 từ (đợt 75, queue Meta P3)",
+  "https://engineering.fb.com/2017/04/18/web/building-virtual-reality-experiences-on-the-web-with-react-vr/": "Meta 2017: thông báo framework React VR (đợt 75, queue Meta P3)",
+  "https://engineering.fb.com/2017/05/05/production-engineering/onlineschemachange-rebuilt-in-python/": "Meta 2017: thông báo bản Python của OnlineSchemaChange, 543 từ, chỉ liệt kê điểm mới (đợt 75, queue Meta P3)",
+  "https://engineering.fb.com/2017/06/08/core-infra/accelerating-machine-learning-for-computer-vision/": "Meta 2017: recap hội nghị Data @Scale, 224 từ (đợt 75, queue Meta P3)"
  }
 }

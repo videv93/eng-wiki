@@ -128,7 +128,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - [[memgraph]]: Memgraph (2026–2026, 3 nguồn)
 - [[memsql]]: MemSQL (SingleStore) (2012–2012, 1 nguồn)
 - [[mercari]]: Mercari (2019–2026, 25 nguồn)
-- [[meta]]: Meta (2008–2026, 259 nguồn)
+- [[meta]]: Meta (2008–2026, 275 nguồn)
 - [[microsoft]]: Microsoft (2021–2021, 1 nguồn)
 - [[miro]]: Miro (2020–2023, 4 nguồn)
 - [[monzo]]: Monzo (2019–2024, 9 nguồn)
@@ -416,14 +416,17 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2016 · [[medium-2016-tech-stack]]: The Stack That Helped Medium Drive 2.6 Millennia of Reading Time
 - 2016 · [[meta-2016-browserlab]]: BrowserLab: Automated regression detection for the web (2016)
 - 2016 · [[meta-2016-client-side-feed-ranking]]: Client-side ranking to more efficiently show people stories in feed (2016)
+- 2016 · [[meta-2016-components-for-android]]: Components for Android: A declarative framework for efficient UIs (2016)
 - 2016 · [[meta-2016-dhcplb-load-balancer]]: DHCPLB: An open source load balancer (2016)
 - 2016 · [[meta-2016-dragon-graph-query]]: Dragon: A distributed graph query engine (2016)
 - 2016 · [[meta-2016-facebook-lite]]: How we built Facebook Lite for every Android phone and network (2016)
 - 2016 · [[meta-2016-fblearner-flow]]: Introducing FBLearner Flow: Facebook's AI backbone (2016)
 - 2016 · [[meta-2016-friendsday-videos]]: Under the hood: Shipping #friendsday videos (2016)
 - 2016 · [[meta-2016-front-end-server-mono-lake]]: Facebook's new front-end server design delivers on performance without sucking up power (2016)
+- 2016 · [[meta-2016-graph-processing-comparison]]: A comparison of state-of-the-art graph processing systems (2016)
 - 2016 · [[meta-2016-hhvm-jit-redesign]]: Redesigning the HHVM JIT compiler for better performance (2016)
 - 2016 · [[meta-2016-ios-memory-leak-detection]]: Automatic memory leak detection on iOS (2016)
+- 2016 · [[meta-2016-keyframes-animations]]: Keyframes: Delivering scalable, high-quality animations to mobile clients (2016)
 - 2016 · [[meta-2016-mobile-device-lab]]: The mobile device lab at the Prineville data center (2016)
 - 2016 · [[meta-2016-multilingual-posts]]: Building a better way to write posts in multiple languages (2016)
 - 2016 · [[meta-2016-myrocks]]: MyRocks: A space- and write-optimized MySQL database (2016)
@@ -438,6 +441,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2016 · [[meta-2016-safety-check-deployment]]: Safety Check: Streamlining deployment around the world (2016)
 - 2016 · [[meta-2016-ssh-certificates]]: Scalable and secure access with SSH (2016)
 - 2016 · [[meta-2016-wedge-100-6-pack-testing]]: Opening designs for 6-pack and Wedge 100 (2016)
+- 2016 · [[meta-2016-wedge-100-production]]: Wedge 100: More open and versatile than ever (2016)
 - 2016 · [[meta-2016-yarn]]: Yarn: A new package manager for JavaScript (2016)
 - 2016 · [[meta-2016-zstandard]]: Smaller and faster data compression with Zstandard (2016)
 - 2016 · [[netflix-2016-billing-migration-phan-1]]: Netflix Billing Migration to AWS
@@ -483,9 +487,21 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2017 · [[linkedin-2017-multi-cluster-monolith]]: Improving Resiliency and Stability of a Large-scale Monolithic API Service
 - 2017 · [[linkedin-2017-project-waterbear]]: Resilience Engineering at LinkedIn with Project Waterbear
 - 2017 · [[linkedin-2017-venice-helix]]: Building Venice with Apache Helix
+- 2017 · [[meta-2017-100g-optical-connections]]: Designing 100G optical connections (2017)
 - 2017 · [[meta-2017-beringei-time-series]]: Beringei: A high-performance time series storage engine (2017)
+- 2017 · [[meta-2017-browser-cache-revalidation]]: This browser tweak saved 60% of requests to Facebook (2017)
+- 2017 · [[meta-2017-edge-fabric]]: Steering oceans of content to the world (2017)
+- 2017 · [[meta-2017-express-backbone]]: Building Express Backbone: Facebook's new long-haul network (2017)
+- 2017 · [[meta-2017-faiss-similarity-search]]: Faiss: A library for efficient similarity search (2017)
+- 2017 · [[meta-2017-halo-hardware-analytics]]: Hardware Analytics and Lifecycle Optimization (HALO) at Facebook (2017)
 - 2017 · [[meta-2017-innodb-sang-myrocks]]: Migrating a database from InnoDB to MyRocks (2017)
+- 2017 · [[meta-2017-ipv6-only-legacy-support]]: Legacy support on IPv6-only infra (2017)
+- 2017 · [[meta-2017-jupiter-job-matching]]: Jupiter: A high-performance job-matching service (2017)
 - 2017 · [[meta-2017-logdevice]]: LogDevice: a distributed data store for logs (2017)
+- 2017 · [[meta-2017-one-world-test-resources]]: Managing resources for large-scale testing (2017)
+- 2017 · [[meta-2017-relay-modern]]: Relay Modern: Simpler, faster, more extensible (2017)
+- 2017 · [[meta-2017-spark-language-model-training]]: Using Apache Spark for large-scale language model training (2017)
+- 2017 · [[meta-2017-zero-protocol]]: Building Zero protocol for fast, secure mobile connections (2017)
 - 2017 · [[pinterest-2017-distributed-tracing]]: Distributed tracing at Pinterest with new open source tools
 - 2017 · [[riotgames-2017-evolution-of-security]]: The Evolution of Security at Riot
 - 2017 · [[salesforce-2017-log-pipeline]]: Our Journey to a Near Perfect Log Pipeline
