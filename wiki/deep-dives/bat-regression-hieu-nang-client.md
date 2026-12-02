@@ -10,7 +10,7 @@ sources: [meta-2012-timed-mobile-releases, meta-2013-faster-messenger, meta-2014
 ---
 # Bắt regression hiệu năng trước khi user thấy: Facebook dựng hệ đo cho app và web (2012–2016)
 
-> **Deep-dive (nội dung trả phí).** Đây là bài tổng hợp của wiki từ 16 trang source (15 bài của Facebook ở đợt 70–74, một incident của Pinterest), không phải bản dịch hay tóm tắt một bài nào. Chi tiết từng hệ thống lấy từ trang source tương ứng (mỗi trang có link bài gốc). Bốn câu hỏi, bảng khử nhiễu, phép tính minh hoạ, bảng triệu chứng, checklist và lộ trình đọc là của wiki. Số liệu là theo công ty viết bài, kèm năm. Các bài Facebook đều trước 10/2021 nên trang này gọi công ty là "Facebook" (trang công ty vẫn là [[meta]]).
+> **Deep-dive (nội dung trả phí).** Đây là bài tổng hợp của wiki từ 16 trang source (15 bài của Facebook ở đợt 70–74, một incident của Pinterest), không phải bản dịch hay tóm tắt một bài nào. Chi tiết từng hệ thống lấy từ trang source tương ứng (mỗi trang có link bài gốc). Bốn câu hỏi, bảng khử nhiễu, phép tính minh hoạ, bảng triệu chứng, checklist và lộ trình đọc là của wiki. Số liệu là theo công ty viết bài, kèm năm. Các bài Facebook đều trước 28/10/2021 nên trang này gọi công ty là "Facebook" (trang công ty vẫn là [[meta]]).
 
 ## Vì sao cần một trang riêng
 
@@ -46,7 +46,7 @@ Thêm một điểm mù: có kiểu lỗi **không phát tín hiệu nào**. iOS
 | Startup màn hình React Native | chạm → event hiện | mở/đóng 50 lần, marker cho sáu bước | [[meta-2016-react-native-performance]] |
 | Frame drop khi scroll | từng frame | quá 16,6 ms là drop; main thread thực tế chỉ có 8–10 ms mỗi frame | [[meta-2015-ios-scroll-performance]] |
 | FOOM | lần khởi động không thuộc lý do đã biết nào | đếm bằng loại trừ | [[meta-2015-ios-fooms]] |
-| Memory | resident memory theo từng commit; số instance còn sống theo class | so giữa hai release | [[meta-2015-ios-fooms]] |
+| Memory | resident memory (CT-Scan, mỗi *N* diff); số instance còn sống theo class (so giữa hai release) | log resident memory; đếm instance còn sống | [[meta-2015-ios-fooms]] |
 | Web load time | tải News Feed trên Chrome | 50 trial xen kẽ control/treatment | [[meta-2016-browserlab]] |
 
 Hai bài học đi kèm:
@@ -103,7 +103,7 @@ Song song là quy tắc cho developer: test startup React Native "không bao gi�
 | Năm | Mốc | Đổi gì trong vòng phát hiện | Nguồn |
 |---|---|---|---|
 | 2012 | Release mobile theo lịch 4–8 tuần | vì không rollback được, chất lượng phải chốt trước ngày cắt | [[meta-2012-timed-mobile-releases]] |
-| 2013 | Messenger đo startup mỗi diff trên máy thật | lần đầu có kiểm tra tự động theo diff, nhưng chỉ một metric, một app | [[meta-2013-faster-messenger]] |
+| 2013 | Messenger đo startup mỗi diff trên máy thật | theo đọc của wiki, lần đầu trong các nguồn này có kiểm tra tự động theo diff, nhưng chỉ một metric, một app | [[meta-2013-faster-messenger]] |
 | 2013 | ATC: Wi-Fi có shaping cho mọi engineer (từ 5/2013) | network chậm thành điều kiện test, không còn là bất ngờ trên production | [[meta-2015-augmented-traffic-control]] |
 | cuối 2013 | CT-Scan bắt đầu | một hệ dùng chung qua các giai đoạn development, staging, production; nửa sau 2014 chạy hàng trăm nghìn continuous experiment, chặn hàng trăm regression | [[meta-2015-ct-scan-mobile-performance]] |
 | 2014 | Bỏ Core Data cho News Feed iOS | instrument từng bước tải feed để tìm bottleneck, rollout bản mới dần bằng Airlock để A/B test | [[meta-2014-news-feed-ios-faster]] |
@@ -121,7 +121,7 @@ Song song là quy tắc cho developer: test startup React Native "không bao gi�
 
 *Minh hoạ của wiki; các con số giả định không lấy từ bài nào, trừ khi có dẫn nguồn.*
 
-**Vì sao không chỉ chạy nhiều trial.** Giả sử mỗi lần tải trang dao động độc lập với độ lệch chuẩn σ. Trung bình của *n* lần có sai số chuẩn σ/√n. Muốn độ nhạy đi từ 500 ms xuống 20 ms (gấp 25 lần, theo số của BrowserLab) chỉ bằng cách tăng *n*, cần nhiều hơn khoảng 25² = 625 lần số trial ban đầu. Với 50 trial như BrowserLab, sai số chuẩn chỉ nhỏ hơn một trial đơn khoảng √50 ≈ 7 lần, còn xa mới tới 25 lần. Phần còn lại phải đến từ việc **giảm σ** tại nguồn: record/replay, dữ liệu cố định, random deterministic, RAM disk. Bài không nêu σ trước và sau, nên đây chỉ là lập luận về bậc độ lớn. Nó giải thích vì sao bảng 2.3 dài hơn phần "chạy thêm trial".
+**Vì sao không chỉ chạy nhiều trial.** Giả sử mỗi lần tải trang dao động độc lập với standard deviation σ. Trung bình của *n* lần có standard error σ/√n. Muốn độ nhạy đi từ 500 ms xuống 20 ms (gấp 25 lần, theo số của BrowserLab) chỉ bằng cách tăng *n*, cần nhiều hơn khoảng 25² = 625 lần số trial ban đầu. Với 50 trial như BrowserLab, standard error chỉ nhỏ hơn một trial đơn khoảng √50 ≈ 7 lần, còn xa mới tới 25 lần. Phần còn lại phải đến từ việc **giảm σ** tại nguồn: record/replay, dữ liệu cố định, random deterministic, RAM disk. Bài không nêu σ trước và sau, nên đây chỉ là lập luận về bậc độ lớn. Nó giải thích vì sao bảng 2.3 dài hơn phần "chạy thêm trial".
 
 **Vì sao chạy mỗi N diff vẫn tìm đúng commit.** Giả sử một platform nhận 2.000 diff mỗi tuần, mỗi lần đo tốn một slot thiết bị:
 
@@ -140,7 +140,7 @@ Song song là quy tắc cho developer: test startup React Native "không bao gi�
 |---|---|---|
 | Crash rate giảm, user vẫn kêu app tự tắt | OOM không được tính; đếm bằng loại trừ mọi lý do khởi động lại đã biết | [[meta-2015-ios-fooms]] |
 | Crash-free users tụt từ 99% xuống 96% sau một thay đổi **phía server** | bật HTTP/2 làm lộ lỗi `HTTPBodyStream` thiếu delegate, request gửi lại và rò hàng GB trong một phút; mất vài tháng mới nối được hai việc | [[pinterest-2021-su-co-oom-ios]] |
-| Tối ưu từng thành phần khởi tạo, vài tháng sau start time lại chậm | feature mới đè lên critical path; dời feed request sát lúc launch và hoãn việc không gấp vào queue | [[meta-2015-ios-start-time]] |
+| Tối ưu từng thành phần khởi tạo, rồi bị feature mới ăn mòn lại | feature mới đè lên critical path; dời feed request sát lúc launch và hoãn việc không gấp vào queue | [[meta-2015-ios-start-time]] |
 | Benchmark A/B dao động lớn hơn thay đổi cần bắt | nhiễu từ server, dữ liệu, disk, random; khử từng lớp | [[meta-2016-browserlab]] |
 | Kết quả lab lúc được lúc không giữa các host | host cấu hình tay lệch nhau, Wi-Fi rò giữa rack | [[meta-2016-mobile-device-lab]] |
 | Profile trong lab không thấy chỗ chậm mà user gặp | lấy mẫu stack ngay trên máy, đúng lúc drop xảy ra | [[meta-2015-ios-scroll-performance]] |
@@ -148,7 +148,7 @@ Song song là quy tắc cho developer: test startup React Native "không bao gi�
 | Crash lớn, khoanh được vào vài nghìn commit | release thưa; dùng honeypot file và hook `write` để lấy stack trace ngay lúc ghi sai | [[meta-2014-ios-file-corruption]] |
 | Tối ưu "hiển nhiên" làm chậm hơn | batch call qua bridge khi chi phí mỗi call không phải bottleneck | [[meta-2016-react-native-performance]] |
 
-*Nhận định của wiki.* Dòng Pinterest đáng đọc kỹ nhất vì nó đi ngược giả định của phần lớn hệ bắt regression: thứ thay đổi là server, còn thứ hỏng là client đã phát hành từ trước. Pinterest sửa bằng cách rollout thay đổi giao thức như một thay đổi client: qua thí nghiệm, trên một endpoint tách riêng để quay lại được, và chỉ bật lại HTTP/2 trên endpoint gốc gần một năm sau ([[pinterest-2021-su-co-oom-ios]]). Lab của Facebook đo commit client; các bài không nói lab có phủ thay đổi phía server hay không.
+*Nhận định của wiki.* Dòng Pinterest đáng đọc kỹ nhất vì nó đi ngược giả định của phần lớn hệ bắt regression: thứ thay đổi là server, còn thứ hỏng là client đã phát hành từ trước. Pinterest sửa bằng cách rollout thay đổi giao thức như một thay đổi client: qua thí nghiệm, trên một endpoint tách riêng để quay lại được, và chỉ bật lại HTTP/2 trên endpoint gốc gần một năm sau ([[pinterest-2021-su-co-oom-ios]]). Lab của Facebook đo commit và code client; BrowserLab nêu thẳng là không đo server. Các bài không bàn kịch bản thay đổi phía server làm hỏng client đã phát hành, đúng trường hợp Pinterest.
 
 ## 6. Checklist cho team của bạn
 
@@ -159,7 +159,7 @@ Song song là quy tắc cho developer: test startup React Native "không bao gi�
 3. **Có một test tự động trên máy thật, chạy lặp nhiều lần.** Bắt đầu như Messenger 2013: vài máy thật, một metric, 40 lần mỗi diff ([[meta-2013-faster-messenger]]). Simulator chỉ kiểm hành vi ([[meta-2016-mobile-device-lab]]).
 4. **Khử nhiễu trước khi tăng số trial.** Cố định dữ liệu bằng record/replay, seed random, chạy control và treatment xen kẽ trên cùng máy ([[meta-2016-browserlab]]).
 5. **Cho developer chạy test trên commit của mình trước khi push**, và coi "không regress" là quy tắc ([[meta-2016-react-native-performance]]).
-6. **Khi đo mỗi commit quá đắt, đo mỗi N commit rồi bisect** ([[meta-2015-ct-scan-mobile-performance]], [[meta-2016-browserlab]]).
+6. **Khi đo mỗi commit quá đắt, đo mỗi *N* commit rồi chạy lại từng revision trong khoảng (CT-Scan) hoặc bisect (BrowserLab)** ([[meta-2015-ct-scan-mobile-performance]], [[meta-2016-browserlab]]).
 7. **Báo regression kèm dữ liệu chẩn đoán và tên người nhận** (profile, call stack, commit nghi vấn), gom nhiều báo cáo của cùng một nguyên nhân thành một ([[meta-2016-ios-memory-leak-detection]]).
 8. **Bật tool nặng trên internal build** (sampler, leak detector), giữ production ở mức lấy mẫu thưa ([[meta-2015-ios-scroll-performance]], [[meta-2015-ct-scan-mobile-performance]]).
 9. **Test trên network chậm như điều kiện mặc định** ([[meta-2015-augmented-traffic-control]]) và chia metric production theo nhóm máy và network ([[meta-2015-android-device-network-classes]]).
