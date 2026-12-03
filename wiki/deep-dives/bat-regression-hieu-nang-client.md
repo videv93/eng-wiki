@@ -159,7 +159,7 @@ Song song là quy tắc cho developer: test startup React Native "không bao gi�
 3. **Có một test tự động trên máy thật, chạy lặp nhiều lần.** Bắt đầu như Messenger 2013: vài máy thật, một metric, 40 lần mỗi diff ([[meta-2013-faster-messenger]]). Simulator chỉ kiểm hành vi ([[meta-2016-mobile-device-lab]]).
 4. **Khử nhiễu trước khi tăng số trial.** Cố định dữ liệu bằng record/replay, seed random, chạy control và treatment xen kẽ trên cùng máy ([[meta-2016-browserlab]]).
 5. **Cho developer chạy test trên commit của mình trước khi push**, và coi "không regress" là quy tắc ([[meta-2016-react-native-performance]]).
-6. **Khi đo mỗi commit quá đắt, đo mỗi *N* commit rồi chạy lại từng revision trong khoảng (CT-Scan) hoặc bisect (BrowserLab)** ([[meta-2015-ct-scan-mobile-performance]], [[meta-2016-browserlab]]).
+6. **Khi đo mỗi diff quá đắt, đo mỗi *N* diff rồi chạy lại từng revision trong khoảng (CT-Scan) hoặc bisect (BrowserLab)** ([[meta-2015-ct-scan-mobile-performance]], [[meta-2016-browserlab]]).
 7. **Báo regression kèm dữ liệu chẩn đoán và tên người nhận** (profile, call stack, commit nghi vấn), gom nhiều báo cáo của cùng một nguyên nhân thành một ([[meta-2016-ios-memory-leak-detection]]).
 8. **Bật tool nặng trên internal build** (sampler, leak detector), giữ production ở mức lấy mẫu thưa ([[meta-2015-ios-scroll-performance]], [[meta-2015-ct-scan-mobile-performance]]).
 9. **Test trên network chậm như điều kiện mặc định** ([[meta-2015-augmented-traffic-control]]) và chia metric production theo nhóm máy và network ([[meta-2015-android-device-network-classes]]).
