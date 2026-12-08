@@ -1,7 +1,7 @@
 ---
 type: concept
 name: Tracing phân tán và log theo request
-sources: [linkedin-2015-real-time-distributed-tracing, pinterest-2017-distributed-tracing, salesforce-2019-monitoring-microservices, stripe-2019-canonical-log-lines, clickhouse-2025-observability-100pb, discord-2026-tracing-elixir, clickhouse-2026-linkedin-tracing-sang-metric, netflix-2018-bai-hoc-cong-cu-observability, anthropic-2025-multi-agent-research, uber-2026-phan-tich-phu-thuoc-service-mesh, tokio-2019-diagnostics-tracing, linkedin-2018-samza-aeon]
+sources: [linkedin-2015-real-time-distributed-tracing, pinterest-2017-distributed-tracing, salesforce-2019-monitoring-microservices, stripe-2019-canonical-log-lines, clickhouse-2025-observability-100pb, discord-2026-tracing-elixir, clickhouse-2026-linkedin-tracing-sang-metric, netflix-2018-bai-hoc-cong-cu-observability, anthropic-2025-multi-agent-research, uber-2026-phan-tich-phu-thuoc-service-mesh, tokio-2019-diagnostics-tracing, linkedin-2018-samza-aeon, meta-2015-android-performance-instrumentation]
 ---
 # Tracing phân tán và log theo request
 
@@ -17,6 +17,7 @@ Một hướng rẻ hơn, bổ sung cho tracing: gom thông tin chính của req
 
 ## Diễn tiến theo thời gian
 - **2015 · LinkedIn:** trace của các service trong cùng request gốc được Samza gom và phát lên Kafka; inCapacity dựng call graph realtime, gắn **pagekey** (trang khởi phát) vào trace. **Self-latency** (latency trừ thời gian chờ phía sau) cho phép đi từ triệu chứng xuống tầng thủ phạm tự động; tính được chi phí mỗi trang và capacity theo dự báo lượt xem. [[linkedin-2015-real-time-distributed-tracing]]
+- **2015 · Facebook:** Telemetry hiệu năng Android: bytecode rewriter theo rule chèn trace ở ranh giới app–framework và chuyển hướng API đẩy việc sang thread khác để mang context, nối luồng từ cú click qua mọi thread; event 50 byte trong lock-free ring buffer native. [[meta-2015-android-performance-instrumentation]]
 - **2017 · Pinterest:** hàng trăm microservice, home feed network call hàng trăm lần. Instrumentation là phần lớn công sức: tracer riêng cho monolith Python (một lần deploy), cấu hình toàn cục trong service framework Java (hàng trăm app phải deploy lại). Lấy mẫu 0,3% vì ghi span tốn CPU hai chữ số phần trăm; collector Spark Streaming kiểm chất lượng span, lấy mẫu thêm lúc ingest, lưu Elasticsearch. [[pinterest-2017-distributed-tracing]]
 - **2018 · Netflix:** interceptor HTTP/gRPC đẩy trace qua Kafka; theo Netflix call graph chỉ có ích cơ bản, nên cho ứng dụng gắn **định danh nghiệp vụ** (playback session) để gom nhiều trace thành một phiên, kèm analyzer trả lời câu hỏi hay gặp (vì sao không được 4K). [[netflix-2018-bai-hoc-cong-cu-observability]]
 - **2018 · LinkedIn (Aeon):** với luồng một chiều không có request/response để trace, latency đầu-cuối tính bằng stream-stream join giữa tracking event bắt đầu và kết thúc có chung khoá, cache có TTL vài phút. [[linkedin-2018-samza-aeon]]

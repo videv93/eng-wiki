@@ -53,6 +53,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - [[xu-ly-su-co-va-on-call]]: Xử lý incident và on-call
 
 ## Deep-dives
+- [[cluster-training-ai-o-meta]]: Hàng chục nghìn GPU chạy cùng một nhịp: Meta dựng cluster training AI (2022–2026) (trả phí)
 - [[mysql-o-facebook-meta-2008-2023]]: Giữ MySQL, thay mọi thứ bên dưới: 15 năm MySQL ở Facebook và Meta (2008–2023) (trả phí)
 - [[tai-do-chinh-he-thong-tao-ra]]: Khi chính hệ thống là đám đông: tải tự gây ra (2006–2026) (trả phí)
 
@@ -128,7 +129,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - [[memgraph]]: Memgraph (2026–2026, 3 nguồn)
 - [[memsql]]: MemSQL (SingleStore) (2012–2012, 1 nguồn)
 - [[mercari]]: Mercari (2019–2026, 25 nguồn)
-- [[meta]]: Meta (2008–2026, 93 nguồn)
+- [[meta]]: Meta (2008–2026, 275 nguồn)
 - [[microsoft]]: Microsoft (2021–2021, 1 nguồn)
 - [[miro]]: Miro (2020–2023, 4 nguồn)
 - [[monzo]]: Monzo (2019–2024, 9 nguồn)
@@ -206,14 +207,27 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2007 · [[plentyoffish-2007-highscalability-kien-truc]]: PlentyOfFish Architecture
 - 2007 · [[youtube-2007-highscalability-kien-truc]]: YouTube Architecture
 - 2008 · [[meta-2008-cassandra]]: Cassandra – A structured storage system on a P2P Network (2008)
+- 2008 · [[meta-2008-election-counter]]: How to Hack Out an Election Counter (2008)
 - 2008 · [[meta-2008-scaling-memcached]]: Scaling memcached at Facebook (2008)
 - 2008 · [[meta-2008-scaling-out-virginia]]: Scaling Out (2008)
+- 2008 · [[meta-2008-scribe-open-source]]: Facebook's Scribe technology now open source (2008)
 - 2009 · [[linkedin-2009-voldemort-phan-1]]: Project Voldemort: Scaling Simple Storage at LinkedIn
 - 2009 · [[meta-2009-chat-stability]]: Chat Stability and Scalability (2009)
+- 2009 · [[meta-2009-hammering-usernames]]: Hammering Usernames (2009)
 - 2009 · [[meta-2009-haystack-luu-tru-anh]]: Needle in a haystack: efficient storage of billions of photos (2009)
 - 2009 · [[meta-2009-hive]]: Hive – A Petabyte Scale Data Warehouse using Hadoop (2009)
+- 2009 · [[meta-2009-live-feed-inauguration]]: Scaling Facebook Live Feed for the Inauguration (2009)
+- 2009 · [[meta-2009-photo-uploader-plugin]]: Building a Better Photo Uploader (2009)
+- 2009 · [[meta-2009-real-world-benchmarking]]: Real-World Web Application Benchmarking (2009)
+- 2009 · [[meta-2009-username-land-rush]]: Designing the Facebook username land rush (2009)
+- 2009 · [[meta-2009-xhproflive]]: XHProfLive: Continuous function-level performance stats from production (2009)
 - 2009 · [[stackoverflow-2009-architecture]]: Stack Overflow Architecture (2009)
 - 2010 · [[meta-2010-bigpipe]]: BigPipe: Pipelining web pages for high performance (2010)
+- 2010 · [[meta-2010-crowdsource-mobile-device-capabilities]]: Crowdsourcing Mobile Device Capabilities (2010)
+- 2010 · [[meta-2010-data-center-cooling]]: New Cooling Strategies for Greater Data Center Energy Efficiency (2010)
+- 2010 · [[meta-2010-data-center-energy]]: Optimizing Data Center Energy Usage (2010)
+- 2010 · [[meta-2010-hadoop-three-uses]]: Looking at the code behind our three uses of Apache Hadoop (2010)
+- 2010 · [[meta-2010-hive-join-optimization]]: Join Optimization in Apache Hive (2010)
 - 2010 · [[meta-2010-outage-config-error]]: More Details on Today's Outage (2010)
 - 2010 · [[meta-2010-typeahead]]: The Life of a Typeahead Query (2010)
 - 2010 · [[twitter-2010-snowflake]]: Announcing Snowflake
@@ -222,20 +236,42 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2011 · [[instagram-2011-what-powers-instagram]]: What Powers Instagram: Hundreds of Instances, Dozens of Technologies
 - 2011 · [[lmax-2011-lmax-architecture]]: The LMAX Architecture
 - 2011 · [[meta-2011-data-center-prineville]]: Designing a Very Efficient Data Center (2011)
+- 2011 · [[meta-2011-doppler-internet-radar]]: Doppler: Internet Radar (2011)
 - 2011 · [[meta-2011-fbar-tu-sua-loi]]: Making Facebook Self-Healing (2011)
+- 2011 · [[meta-2011-hphpi-faster]]: Making HPHPi Faster (2011)
+- 2011 · [[meta-2011-jemalloc]]: Scalable memory allocation using jemalloc (2011)
 - 2011 · [[meta-2011-live-commenting]]: Live Commenting: Behind the Scenes (2011)
 - 2011 · [[meta-2011-messages-application-server]]: Inside Facebook Messages' Application Server (2011)
 - 2011 · [[meta-2011-messages-back-end]]: Scaling the Messages Application Back End (2011)
 - 2011 · [[meta-2011-migrate-hadoop-30-pb]]: Moving an Elephant: Large Scale Hadoop Data Migration at Facebook (2011)
 - 2011 · [[meta-2011-mysql-backup-xtrabackup]]: Hybrid Incremental MySQL Backups (2011)
+- 2011 · [[meta-2011-one-mobile-site]]: One Mobile Site to Serve Thousands of Phones (2011)
+- 2011 · [[meta-2011-open-compute-server]]: Inside the Open Compute Project Server (2011)
 - 2011 · [[meta-2011-project-triforce]]: How Project Triforce Prepared our Software Stack for Prineville (2011)
 - 2011 · [[meta-2011-reliable-while-moving-fast]]: Keeping the Site Reliable While Moving Fast (2011)
+- 2011 · [[meta-2011-video-calling]]: Building Video Calling (2011)
 - 2011 · [[netflix-2011-bai-hoc-aws-outage]]: Lessons Netflix Learned from the AWS Outage
 - 2011 · [[twilio-2011-ha-cloud]]: Scaling High-Availability Infrastructure in the Cloud
 - 2012 · [[memsql-2012-kien-truc]]: MemSQL Architecture - The Fast (MVCC, InMem, LockFree, CodeGen) And Familiar (SQL)
+- 2012 · [[meta-2012-app-center-recommendation]]: Under the Hood: Building the App Center recommendation engine (2012)
 - 2012 · [[meta-2012-claspin-monitoring-cache]]: Monitoring cache with Claspin (2012)
 - 2012 · [[meta-2012-corona-mapreduce]]: Under the Hood: Scheduling MapReduce jobs more efficiently with Corona (2012)
+- 2012 · [[meta-2012-dmarc]]: DMARC: Building Open-Source Email Authentication Technologies (2012)
+- 2012 · [[meta-2012-fighting-spam]]: My First Year Fighting Spam (2012)
 - 2012 · [[meta-2012-hdfs-avatarnode]]: Under the Hood: HDFS reliability with Namenode and Avatarnode (2012)
+- 2012 · [[meta-2012-improving-photos]]: Under the Hood: Improving Facebook Photos (2012)
+- 2012 · [[meta-2012-ipv6-launch-network]]: Under the Hood: Network implementation for World IPv6 Launch (2012)
+- 2012 · [[meta-2012-js-sdk-async-loading]]: Under the Hood: The JavaScript SDK – Truly Asynchronous Loading (2012)
+- 2012 · [[meta-2012-js-sdk-error-handling]]: Under the Hood: The JavaScript SDK – error handling (2012)
+- 2012 · [[meta-2012-js-sdk-polyfills]]: Under the Hood: The JavaScript SDK – The use of polyfills (2012)
+- 2012 · [[meta-2012-location-api]]: Under the Hood: Building the Location API (2012)
+- 2012 · [[meta-2012-mercury-messages-reliability]]: Under the hood: Improving messages (2012)
+- 2012 · [[meta-2012-messenger-for-firefox]]: Under the hood: Facebook Messenger for Firefox (2012)
+- 2012 · [[meta-2012-messenger-for-windows]]: Under the Hood: Building Facebook Messenger for Windows (2012)
+- 2012 · [[meta-2012-mobile-timeline]]: Under the Hood: Mobile Timeline (2012)
+- 2012 · [[meta-2012-rebuilding-android-app]]: Under the Hood: Rebuilding Facebook for Android (2012)
+- 2012 · [[meta-2012-rebuilding-ios-app]]: Under the hood: Rebuilding Facebook for iOS (2012)
+- 2012 · [[meta-2012-timed-mobile-releases]]: Timed releases for mobile apps (2012)
 - 2012 · [[meta-2012-timeline]]: Building Timeline: Scaling up to hold your life story (2012)
 - 2012 · [[netflix-2012-su-co-dem-giang-sinh]]: A Closer Look at the Christmas Eve Outage
 - 2012 · [[whatsapp-2012-2-trieu-ket-noi]]: 1 million is so 2011
@@ -248,14 +284,25 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2013 · [[linkedin-2013-databus]]: Open sourcing Databus: LinkedIn's low latency change data capture system
 - 2013 · [[linkedin-2013-restli]]: Rest.li: RESTful Service Architecture at Scale
 - 2013 · [[linkedin-2013-the-log]]: The Log: What every software engineer should know about real-time data's unifying abstraction
+- 2013 · [[meta-2013-buck-android-build]]: Buck: How we build Android apps at Facebook (2013)
+- 2013 · [[meta-2013-dalvik-patch-android]]: Under the Hood: Dalvik patch for Facebook for Android (2013)
+- 2013 · [[meta-2013-faster-messenger]]: Building a faster Messenger (2013)
 - 2013 · [[meta-2013-flashcache]]: Flashcache at Facebook: From 2010 to 2013 and beyond (2013)
 - 2013 · [[meta-2013-giraph-trillion-edges]]: Scaling Apache Giraph to a trillion edges (2013)
 - 2013 · [[meta-2013-graph-search]]: Under the Hood: Building out the infrastructure for Graph Search
+- 2013 · [[meta-2013-graph-search-beta]]: Under the Hood: Building Graph Search Beta (2013)
+- 2013 · [[meta-2013-graph-search-natural-language]]: Under the Hood: The natural language interface of Graph Search (2013)
+- 2013 · [[meta-2013-graph-search-ranking]]: Under the Hood: Indexing and ranking in Graph Search (2013)
+- 2013 · [[meta-2013-like-box-plugin]]: Like Box plugin: Now 2-4x faster (2013)
+- 2013 · [[meta-2013-linkbench]]: LinkBench: A database benchmark for the social graph (2013)
 - 2013 · [[meta-2013-mcdipper-flash-cache]]: McDipper: A key-value cache for Flash storage (2013)
+- 2013 · [[meta-2013-mysql-automated-backups]]: Under the Hood: Automated backups (2013)
 - 2013 · [[meta-2013-mysql-pool-scanner]]: Under the hood: MySQL Pool Scanner (MPS) (2013)
+- 2013 · [[meta-2013-posts-search]]: Under the Hood: Building posts search (2013)
 - 2013 · [[meta-2013-presto]]: Presto: interacting with petabytes of data at Facebook (2013)
 - 2013 · [[meta-2013-rocksdb]]: Under the Hood: Building and open-sourcing RocksDB (2013)
 - 2013 · [[meta-2013-tao]]: TAO: the power of the graph (2013)
+- 2013 · [[meta-2013-watchman]]: Watchman: Faster builds with large source trees (2013)
 - 2013 · [[meta-2013-windex-provisioning]]: Windex: Automation for database provisioning (2013)
 - 2013 · [[meta-2013-wormhole-pubsub]]: Wormhole pub/sub system (2013)
 - 2013 · [[netflix-2013-active-active-multi-region]]: Active-Active for Multi-Regional Resiliency
@@ -276,16 +323,21 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2014 · [[linkedin-2014-questioning-lambda]]: Questioning the Lambda Architecture
 - 2014 · [[meta-2014-audience-insights-query-engine]]: Audience Insights query engine: In-memory integer store for social analytics (2014)
 - 2014 · [[meta-2014-autoscale-tiet-kiem-nang-luong]]: Making Facebook's software infrastructure more energy efficient with Autoscale (2014)
+- 2014 · [[meta-2014-configuration-management-chef]]: Facebook, configuration management, community, and open source (2014)
 - 2014 · [[meta-2014-data-center-fabric]]: Introducing data center fabric: the next-generation Facebook data center network (2014)
 - 2014 · [[meta-2014-data-warehouse-300-pb]]: Scaling the Facebook data warehouse to 300 PB (2014)
+- 2014 · [[meta-2014-flow-type-checker]]: Flow, a new static type checker for JavaScript (2014)
 - 2014 · [[meta-2014-giraph-graph-partitioning]]: Large-scale graph partitioning with Apache Giraph (2014)
 - 2014 · [[meta-2014-hdfs-raid]]: Saving capacity with HDFS RAID (2014)
 - 2014 · [[meta-2014-hydrabase]]: HydraBase – The evolution of HBase@Facebook (2014)
+- 2014 · [[meta-2014-ios-file-corruption]]: Debugging file corruption on iOS (2014)
 - 2014 · [[meta-2014-link-imbalance-metastable]]: Solving the mystery of link imbalance: a metastable failure state at scale (2014)
 - 2014 · [[meta-2014-mcrouter]]: Introducing mcrouter: A memcached protocol router (2014)
 - 2014 · [[meta-2014-messenger-mobile-first]]: Building Mobile-First Infrastructure for Messenger (2014)
 - 2014 · [[meta-2014-mysql-gtid]]: Lessons from Deploying MySQL GTID at Scale
+- 2014 · [[meta-2014-news-feed-ios-faster]]: Making News Feed nearly 50% faster on iOS (2014)
 - 2014 · [[meta-2014-proxygen]]: Introducing Proxygen, Facebook's C++ HTTP framework (2014)
+- 2014 · [[meta-2014-scaling-mercurial]]: Scaling Mercurial at Facebook (2014)
 - 2014 · [[netflix-2014-presto-tren-aws]]: Using Presto in our Big Data Platform on AWS
 - 2014 · [[pinterest-2014-analytics-pipeline]]: Behind the Pins: Building Analytics
 - 2014 · [[soundcloud-2014-roshi]]: Roshi: a CRDT system for timestamped events
@@ -311,9 +363,34 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2015 · [[linkedin-2015-real-time-distributed-tracing]]: Real-time Distributed Tracing for Website Performance and Efficiency Optimizations
 - 2015 · [[linkedin-2015-restli-2x-nang-cap-giao-thuc]]: Rest.li 2.x and a Protocol Upgrade Story
 - 2015 · [[medium-2015-hotspot-dynamodb]]: How Medium Detects Hotspots in DynamoDB using ElasticSearch, Logstash and Kibana
+- 2015 · [[meta-2015-360-video-cube-map]]: Under the hood: Building 360 video (2015)
+- 2015 · [[meta-2015-android-device-network-classes]]: Classes: Performance and network segmentation on Android (2015)
+- 2015 · [[meta-2015-android-performance-instrumentation]]: Performance instrumentation for Android apps (2015)
+- 2015 · [[meta-2015-augmented-traffic-control]]: Augmented Traffic Control: A tool to simulate network conditions (2015)
 - 2015 · [[meta-2015-cold-storage]]: Under the hood: Facebook's cold storage system (2015)
+- 2015 · [[meta-2015-collaborative-filtering-giraph]]: Recommending items to more than a billion people (2015)
+- 2015 · [[meta-2015-ct-scan-mobile-performance]]: Mobile performance: Tooling infrastructure at Facebook (2015)
+- 2015 · [[meta-2015-fboss-wedge]]: Facebook Open Switching System ("FBOSS") and Wedge in the open (2015)
+- 2015 · [[meta-2015-flatbuffers-android]]: Improving Facebook's performance on Android with FlatBuffers (2015)
+- 2015 · [[meta-2015-graphql]]: GraphQL: A data query language (2015)
+- 2015 · [[meta-2015-html5-video]]: Why we chose to move to HTML5 video (2015)
+- 2015 · [[meta-2015-ios-fooms]]: Reducing FOOMs in the Facebook iOS app (2015)
+- 2015 · [[meta-2015-ios-scroll-performance]]: Delivering high scroll performance (2015)
+- 2015 · [[meta-2015-ios-start-time]]: Optimizing Facebook for iOS start time (2015)
+- 2015 · [[meta-2015-linux-ipv6-routing-cache]]: Linux IPv6 improvement: Routing cache on demand (2015)
+- 2015 · [[meta-2015-live-video-broadcasting]]: Under the hood: Broadcasting live video to millions (2015)
+- 2015 · [[meta-2015-moments-client-data-model]]: Under the hood: Building Moments (2015)
 - 2015 · [[meta-2015-multifeed-redesign]]: Serving Facebook Multifeed: Efficiency, performance gains through redesign (2015)
+- 2015 · [[meta-2015-parse-sdk-architecture]]: The Parse SDK: What's inside? (2015)
+- 2015 · [[meta-2015-place-tips-server-rendering]]: Under the hood: Place Tips at Lollapalooza (2015)
+- 2015 · [[meta-2015-presto-orc]]: Even faster: Data at the speed of Presto ORC (2015)
+- 2015 · [[meta-2015-react-native]]: React Native: Bringing modern web techniques to mobile (2015)
+- 2015 · [[meta-2015-react-native-android]]: React Native for Android: How we built the first cross-platform React Native app (2015)
+- 2015 · [[meta-2015-rocksdb-osquery]]: How RocksDB is used in osquery (2015)
+- 2015 · [[meta-2015-sigma-haskell]]: Fighting spam with Haskell (2015)
 - 2015 · [[meta-2015-software-raid-wal]]: Improving software RAID with a write-ahead log (2015)
+- 2015 · [[meta-2015-web-cache-efficiency]]: Web performance: Cache efficiency exercise (2015)
+- 2015 · [[meta-2015-wedge-fboss-operations]]: Open networking advances with Wedge and FBOSS (2015)
 - 2015 · [[pinterest-2015-sharding-mysql]]: Sharding Pinterest: How we scaled our MySQL fleet
 - 2015 · [[pinterest-2015-yeu-mysql]]: Learn to stop using shiny new things and love MySQL
 - 2015 · [[riotgames-2015-chat-phan-2-servers]]: Chat Service Architecture: Servers
@@ -338,9 +415,36 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2016 · [[linkedin-2016-followfeed]]: FollowFeed: LinkedIn's Feed Made Faster and Smarter
 - 2016 · [[medium-2016-dynamodb-spark]]: Medium’s DynamoDB Data Source for Apache Spark
 - 2016 · [[medium-2016-tech-stack]]: The Stack That Helped Medium Drive 2.6 Millennia of Reading Time
+- 2016 · [[meta-2016-browserlab]]: BrowserLab: Automated regression detection for the web (2016)
+- 2016 · [[meta-2016-client-side-feed-ranking]]: Client-side ranking to more efficiently show people stories in feed (2016)
+- 2016 · [[meta-2016-components-for-android]]: Components for Android: A declarative framework for efficient UIs (2016)
+- 2016 · [[meta-2016-dhcplb-load-balancer]]: DHCPLB: An open source load balancer (2016)
+- 2016 · [[meta-2016-dragon-graph-query]]: Dragon: A distributed graph query engine (2016)
+- 2016 · [[meta-2016-facebook-lite]]: How we built Facebook Lite for every Android phone and network (2016)
 - 2016 · [[meta-2016-fblearner-flow]]: Introducing FBLearner Flow: Facebook's AI backbone (2016)
+- 2016 · [[meta-2016-friendsday-videos]]: Under the hood: Shipping #friendsday videos (2016)
+- 2016 · [[meta-2016-front-end-server-mono-lake]]: Facebook's new front-end server design delivers on performance without sucking up power (2016)
+- 2016 · [[meta-2016-graph-processing-comparison]]: A comparison of state-of-the-art graph processing systems (2016)
+- 2016 · [[meta-2016-hhvm-jit-redesign]]: Redesigning the HHVM JIT compiler for better performance (2016)
+- 2016 · [[meta-2016-ios-memory-leak-detection]]: Automatic memory leak detection on iOS (2016)
+- 2016 · [[meta-2016-keyframes-animations]]: Keyframes: Delivering scalable, high-quality animations to mobile clients (2016)
+- 2016 · [[meta-2016-mobile-device-lab]]: The mobile device lab at the Prineville data center (2016)
+- 2016 · [[meta-2016-multilingual-posts]]: Building a better way to write posts in multiple languages (2016)
 - 2016 · [[meta-2016-myrocks]]: MyRocks: A space- and write-optimized MySQL database (2016)
+- 2016 · [[meta-2016-mysql-backup-validation]]: Continuous MySQL backup validation: Restoring backups (2016)
 - 2016 · [[meta-2016-netnorad]]: NetNORAD: Troubleshooting networks via end-to-end probing (2016)
+- 2016 · [[meta-2016-open-r]]: Introducing Open/R — a new modular routing platform (2016)
+- 2016 · [[meta-2016-openbmc]]: OpenBMC: One board management software for all hardware at Facebook (2016)
+- 2016 · [[meta-2016-rack-maintenance-automation]]: Making Facebook self-healing: Automating proactive rack maintenance (2016)
+- 2016 · [[meta-2016-react-native-performance]]: Dive into React Native performance (2016)
+- 2016 · [[meta-2016-remodel-ios-models]]: Building and managing iOS model objects with Remodel (2016)
+- 2016 · [[meta-2016-robotron]]: Robotron: Top-down network management at scale (2016)
+- 2016 · [[meta-2016-safety-check-deployment]]: Safety Check: Streamlining deployment around the world (2016)
+- 2016 · [[meta-2016-ssh-certificates]]: Scalable and secure access with SSH (2016)
+- 2016 · [[meta-2016-wedge-100-6-pack-testing]]: Opening designs for 6-pack and Wedge 100 (2016)
+- 2016 · [[meta-2016-wedge-100-production]]: Wedge 100: More open and versatile than ever (2016)
+- 2016 · [[meta-2016-yarn]]: Yarn: A new package manager for JavaScript (2016)
+- 2016 · [[meta-2016-zstandard]]: Smaller and faster data compression with Zstandard (2016)
 - 2016 · [[netflix-2016-billing-migration-phan-1]]: Netflix Billing Migration to AWS
 - 2016 · [[netflix-2016-billing-migration-phan-2]]: Netflix Billing Migration to AWS — Part II
 - 2016 · [[netflix-2016-billing-migration-phan-3]]: Netflix Billing Migration to AWS — Part III
@@ -384,8 +488,21 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2017 · [[linkedin-2017-multi-cluster-monolith]]: Improving Resiliency and Stability of a Large-scale Monolithic API Service
 - 2017 · [[linkedin-2017-project-waterbear]]: Resilience Engineering at LinkedIn with Project Waterbear
 - 2017 · [[linkedin-2017-venice-helix]]: Building Venice with Apache Helix
+- 2017 · [[meta-2017-100g-optical-connections]]: Designing 100G optical connections (2017)
+- 2017 · [[meta-2017-beringei-time-series]]: Beringei: A high-performance time series storage engine (2017)
+- 2017 · [[meta-2017-browser-cache-revalidation]]: This browser tweak saved 60% of requests to Facebook (2017)
+- 2017 · [[meta-2017-edge-fabric]]: Steering oceans of content to the world (2017)
+- 2017 · [[meta-2017-express-backbone]]: Building Express Backbone: Facebook's new long-haul network (2017)
+- 2017 · [[meta-2017-faiss-similarity-search]]: Faiss: A library for efficient similarity search (2017)
+- 2017 · [[meta-2017-halo-hardware-analytics]]: Hardware Analytics and Lifecycle Optimization (HALO) at Facebook (2017)
 - 2017 · [[meta-2017-innodb-sang-myrocks]]: Migrating a database from InnoDB to MyRocks (2017)
+- 2017 · [[meta-2017-ipv6-only-legacy-support]]: Legacy support on IPv6-only infra (2017)
+- 2017 · [[meta-2017-jupiter-job-matching]]: Jupiter: A high-performance job-matching service (2017)
 - 2017 · [[meta-2017-logdevice]]: LogDevice: a distributed data store for logs (2017)
+- 2017 · [[meta-2017-one-world-test-resources]]: Managing resources for large-scale testing (2017)
+- 2017 · [[meta-2017-relay-modern]]: Relay Modern: Simpler, faster, more extensible (2017)
+- 2017 · [[meta-2017-spark-language-model-training]]: Using Apache Spark for large-scale language model training (2017)
+- 2017 · [[meta-2017-zero-protocol]]: Building Zero protocol for fast, secure mobile connections (2017)
 - 2017 · [[pinterest-2017-distributed-tracing]]: Distributed tracing at Pinterest with new open source tools
 - 2017 · [[riotgames-2017-evolution-of-security]]: The Evolution of Security at Riot
 - 2017 · [[salesforce-2017-log-pipeline]]: Our Journey to a Near Perfect Log Pipeline
@@ -433,8 +550,16 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2018 · [[lyft-2018-fraud-shallow-sang-deep]]: From shallow to deep learning in fraud
 - 2018 · [[medium-2018-microservice-architecture]]: Microservice Architecture at Medium
 - 2018 · [[meta-2018-akkio]]: Managing data store locality at scale with Akkio (2018)
+- 2018 · [[meta-2018-backbone-zero-touch-provisioning]]: Scaling the Facebook backbone through Zero Touch Provisioning (2018)
+- 2018 · [[meta-2018-fabric-aggregator]]: Fabric Aggregator: A flexible solution to our traffic demand (2018)
+- 2018 · [[meta-2018-fizz-tls13]]: Deploying TLS 1.3 at scale with Fizz, a performant open source TLS library (2018)
+- 2018 · [[meta-2018-hyperloglog-presto]]: HyperLogLog in Presto: A significantly faster way to handle cardinality estimation (2018)
+- 2018 · [[meta-2018-katran-l4-load-balancer]]: Open-sourcing Katran, a scalable network load balancer (2018)
+- 2018 · [[meta-2018-location-aware-distribution]]: Location-Aware Distribution: Configuring servers at scale (2018)
 - 2018 · [[meta-2018-messenger-storage]]: Migrating Messenger storage to optimize performance (2018)
+- 2018 · [[meta-2018-oomd]]: Open-sourcing oomd, a new approach to handling OOMs (2018)
 - 2018 · [[meta-2018-predictive-test-selection]]: Predictive test selection
+- 2018 · [[meta-2018-spiral-self-tuning]]: Spiral: Self-tuning services via real-time machine learning (2018)
 - 2018 · [[mozilla-2018-firefox-sync-private-by-design]]: Private by Design: How we built Firefox Sync
 - 2018 · [[netflix-2018-bai-hoc-cong-cu-observability]]: Lessons from Building Observability Tools at Netflix
 - 2018 · [[netflix-2018-edge-load-balancing]]: Rethinking Netflix's Edge Load Balancing
@@ -505,9 +630,12 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2019 · [[linkedin-2019-thirdeye-smart-alerts]]: Smart alerts in ThirdEye, LinkedIn's real-time monitoring platform
 - 2019 · [[lyft-2019-amundsen]]: Amundsen — Lyft's data discovery & metadata engine
 - 2019 · [[mercari-2019-giao-dich-thanh-toan]]: Payment Transaction Management in Microservices
+- 2019 · [[meta-2019-aria-presto]]: Aria Presto: Making table scan more efficient (2019)
 - 2019 · [[meta-2019-delos]]: Delos: simple, flexible storage for the Facebook control plane (2019)
+- 2019 · [[meta-2019-dhcplb-server]]: Extending DHCPLB: The path from load balancer to server (2019)
 - 2019 · [[meta-2019-f16-minipack]]: Reinventing Facebook's data center network (2019)
 - 2019 · [[meta-2019-scribe]]: Scribe: Transporting petabytes per hour via a distributed, buffered queueing system (2019)
+- 2019 · [[meta-2019-service-encryption]]: Building Facebook's service encryption infrastructure (2019)
 - 2019 · [[meta-2019-twine]]: Efficient, reliable cluster management at scale with Twine (2019)
 - 2019 · [[monzo-2019-quan-ly-secret]]: How our security team handle secrets
 - 2019 · [[monzo-2019-tien-hoa-on-call]]: How we've evolved on-call
@@ -589,12 +717,20 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2020 · [[linkedin-2020-metadata-architectures]]: DataHub: Popular metadata architectures explained
 - 2020 · [[linkedin-2020-t-rex-experimentation]]: Our Evolution Towards T-REX: The Prehistory of Experimentation Infrastructure at LinkedIn
 - 2020 · [[medium-2020-email-digest]]: Scaling Email Infrastructure for Medium Digest
+- 2020 · [[meta-2020-async-computing]]: Asynchronous computing @Facebook: Driving efficiency and developer productivity at Facebook scale (2020)
 - 2020 · [[meta-2020-facebook-com-tech-stack]]: Rebuilding our tech stack for the new Facebook.com
+- 2020 · [[meta-2020-hardware-remediation]]: How Facebook keeps its large-scale infrastructure hardware up and running (2020)
+- 2020 · [[meta-2020-health-compass-incident-tracker]]: Preventing performance regressions with Health Compass and Incident Tracker (2020)
 - 2020 · [[meta-2020-live-streaming]]: How we scale Live streaming for millions of viewers simultaneously (2020)
+- 2020 · [[meta-2020-messenger-lightspeed]]: Project LightSpeed: Rewriting the Messenger codebase for a faster, smaller, and simpler messaging app (2020)
+- 2020 · [[meta-2020-ntp-time-service]]: Building a more accurate time service at Facebook scale (2020)
 - 2020 · [[meta-2020-quic]]: How Facebook is bringing QUIC to billions (2020)
 - 2020 · [[meta-2020-shard-manager]]: Scaling services with Shard Manager (2020)
 - 2020 · [[meta-2020-throughput-autoscaling]]: Throughput autoscaling: Dynamic sizing for Facebook.com (2020)
 - 2020 · [[meta-2020-turbine]]: Turbine: Facebook’s service management platform for stream processing (2020)
+- 2020 · [[meta-2020-twine-shared-infrastructure]]: Building a ubiquitous shared infrastructure using Twine (2020)
+- 2020 · [[meta-2020-workload-placement-fault-tolerance]]: Fault tolerance through optimal workload placement (2020)
+- 2020 · [[meta-2020-zookeeper-twine]]: Containerizing ZooKeeper with Twine: Powering container orchestration from within (2020)
 - 2020 · [[miro-2020-ha-tang-load-test]]: Managing hundreds of servers for load testing: autoscaling, custom monitoring, DevOps culture
 - 2020 · [[miro-2020-load-test-dang-tin]]: Reliable load testing with regards to unexpected nuances
 - 2020 · [[miro-2020-prometheus-ha]]: Prometheus High Availability and Fault Tolerance Strategy, Long Term Storage with VictoriaMetrics
@@ -667,15 +803,20 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2021 · [[loveholidays-2021-policy-as-code-atlantis]]: Enforcing best practice on self-serve infrastructure with Terraform, Atlantis and Policy As Code
 - 2021 · [[lyft-2021-lyftlearn-training-kubernetes]]: LyftLearn: ML Model Training Infrastructure built on Kubernetes
 - 2021 · [[lyft-2021-ml-feature-serving]]: ML Feature Serving Infrastructure at Lyft
+- 2021 · [[meta-2021-bgp-data-center]]: Running Border Gateway Protocol in large-scale data centers (2021)
+- 2021 · [[meta-2021-enforcing-encryption]]: Enforcing encryption at scale (2021)
 - 2021 · [[meta-2021-foqs]]: FOQS: Scaling a distributed priority queue (2021)
 - 2021 · [[meta-2021-kangaroo]]: Kangaroo: A new flash cache optimized for tiny objects (2021)
+- 2021 · [[meta-2021-minesweeper]]: Minesweeper automates root cause analysis as a first-line defense against bugs (2021)
 - 2021 · [[meta-2021-mysql-8]]: Migrating Facebook to MySQL 8.0 (2021)
 - 2021 · [[meta-2021-network-hose]]: Network hose: Managing uncertain network demand with model simplicity (2021)
 - 2021 · [[meta-2021-outage-4-thang-10]]: More details about the October 4 outage (2021)
 - 2021 · [[meta-2021-pcie-faults]]: How Facebook deals with PCIe faults to keep our data centers running reliably
 - 2021 · [[meta-2021-peering-automation]]: Peering automation at Facebook (2021)
 - 2021 · [[meta-2021-power-loss-siren]]: Power Loss Siren: Making Meta resilient to power loss events (2021)
+- 2021 · [[meta-2021-send-latency]]: Cutting Threads' send latency in half (2021)
 - 2021 · [[meta-2021-silent-data-corruption]]: Mitigating the effects of silent data corruption at scale (2021)
+- 2021 · [[meta-2021-slick-slo]]: SLICK: Adopting SLOs for improved reliability (2021)
 - 2021 · [[meta-2021-zippydb]]: How we built a general purpose key-value store for Facebook with ZippyDB (2021)
 - 2021 · [[microsoft-2021-text-similarity]]: How we reduced our text similarity runtime by 99.96%
 - 2021 · [[mozilla-2021-mdn-autocomplete-search]]: How MDN's autocomplete search works
@@ -760,12 +901,22 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2022 · [[mercari-2022-giam-sat-he-giam-sat]]: Who Watches the Watchmen? Keeping an Eye on Our Monitoring Systems
 - 2022 · [[mercari-2022-gioi-thieu-embedded-sre]]: Embedded SRE at Mercari
 - 2022 · [[meta-2022-anonymous-credential-service]]: De-identified authentication at scale (Anonymous Credential Service)
+- 2022 · [[meta-2022-belljar]]: BellJar: A new framework for testing system recoverability at scale (2022)
 - 2022 · [[meta-2022-cache-made-consistent]]: Cache made consistent: Meta's cache invalidation solution
+- 2022 · [[meta-2022-code-review-time]]: Move faster, wait less: Improving code review time at Meta (2022)
 - 2022 · [[meta-2022-delta]]: Delta: A highly available, strongly consistent storage service using chain replication (2022)
 - 2022 · [[meta-2022-foqs-disaster-ready]]: FOQS: Making a distributed priority queue disaster-ready (2022)
+- 2022 · [[meta-2022-global-capacity-management]]: Viewing the world as a computer: Global capacity management (2022)
+- 2022 · [[meta-2022-instagram-video-compute]]: Reducing Instagram's basic video compute time by 94 percent (2022)
 - 2022 · [[meta-2022-logdevice-flexible-paxos]]: Augmenting Flexible Paxos in LogDevice to improve read availability (2022)
+- 2022 · [[meta-2022-ml-data-ingestion]]: Scaling data ingestion for machine learning training at Meta (2022)
+- 2022 · [[meta-2022-network-entitlement]]: Network Entitlement: A contract-based network sharing solution (2022)
 - 2022 · [[meta-2022-owl]]: Owl: Distributing content at Meta scale (2022)
+- 2022 · [[meta-2022-ptp-deployment]]: How Precision Time Protocol is being deployed at Meta (2022)
+- 2022 · [[meta-2022-ptp-future-computing]]: PTP: Timing accuracy and precision for the future of computing (2022)
 - 2022 · [[meta-2022-silent-errors]]: Detecting silent errors in the wild: Combining two novel approaches to quickly detect silent data corruptions at scale (2022)
+- 2022 · [[meta-2022-transparent-memory-offloading]]: Transparent memory offloading: more memory at a fraction of the cost and power (2022)
+- 2022 · [[meta-2022-tulip]]: Tulip: Schematizing Meta's data platform (2022)
 - 2022 · [[monzo-2022-argo-rollouts]]: Argo Rollouts at scale: Bringing Automated Rollbacks to 2,100+ services at Monzo
 - 2022 · [[monzo-2022-deploy-100-lan-ngay]]: How we deploy to production over 100 times a day
 - 2022 · [[monzo-2022-scaling-on-call]]: Scaling our on-call process
@@ -838,8 +989,14 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2023 · [[jepsen-2023-mysql-8-0-34]]: Jepsen: MySQL 8.0.34
 - 2023 · [[linkedin-2023-liquid-ket-noi]]: How LIquid Connects Everything So Our Members Can Do Anything
 - 2023 · [[linkedin-2023-profile-datastore]]: Upscaling LinkedIn's Profile Datastore While Reducing Costs
+- 2023 · [[meta-2023-async-computing-learnings]]: Asynchronous computing at Meta: Overview and learnings (2023)
+- 2023 · [[meta-2023-buck2]]: Build faster with Buck2: Our open source build system (2023)
+- 2023 · [[meta-2023-facebook-ios-architecture]]: The evolution of Facebook's iOS app architecture (2023)
 - 2023 · [[meta-2023-ha-tang-threads]]: How Meta built the infrastructure for Threads (2023)
+- 2023 · [[meta-2023-instagram-explore]]: Scaling the Instagram Explore recommendations system (2023)
+- 2023 · [[meta-2023-millisampler]]: A fine-grained network traffic analysis with Millisampler (2023)
 - 2023 · [[meta-2023-mysql-raft]]: Building and deploying MySQL Raft at Meta (2023)
+- 2023 · [[meta-2023-tulip-migration]]: Tulip: Modernizing Meta's data platform (2023)
 - 2023 · [[miro-2023-contract-testing-tu-openapi]]: How the Miro Developer Platform leverages contract testing
 - 2023 · [[monzo-2023-giam-tai-khi-spike]]: Protecting our platform from spikes in usage by reducing load from the Monzo app
 - 2023 · [[netflix-2023-gop-model-recommendation]]: Lessons Learnt From Consolidating ML Models in a Large Scale Recommendation System
@@ -905,6 +1062,17 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2024 · [[inngest-2024-queue-retrospective-thang-10]]: October 2024 queue retrospective
 - 2024 · [[kubernetes-2024-cozystack-api-server]]: How we built a dynamic Kubernetes API Server for the API Aggregation Layer in Cozystack
 - 2024 · [[kubernetes-2024-spdy-sang-websockets]]: Kubernetes 1.31: Streaming Transitions from SPDY to WebSockets
+- 2024 · [[meta-2024-ai-incident-response]]: Leveraging AI for efficient incident response (2024)
+- 2024 · [[meta-2024-composable-data-management]]: Composable data management at Meta (2024)
+- 2024 · [[meta-2024-genai-infrastructure]]: Building Meta's GenAI Infrastructure (2024)
+- 2024 · [[meta-2024-llm-training-at-scale]]: How Meta trains large language models at scale (2024)
+- 2024 · [[meta-2024-logarithm]]: Logarithm: A logging engine for AI training workflows and services (2024)
+- 2024 · [[meta-2024-maintaining-ai-capacity]]: Maintaining large-scale AI capacity at Meta (2024)
+- 2024 · [[meta-2024-ml-prediction-robustness]]: Meta’s approach to machine learning prediction robustness (2024)
+- 2024 · [[meta-2024-privacy-aware-infrastructure]]: How Meta enforces purpose limitation via Privacy Aware Infrastructure at scale (2024)
+- 2024 · [[meta-2024-roce-ai-training]]: RoCE networks for distributed AI training at scale (2024)
+- 2024 · [[meta-2024-tail-utilization-ads-inference]]: Taming the tail utilization of ads inference at Meta scale (2024)
+- 2024 · [[meta-2024-video-delivery-system]]: Inside Facebook’s video delivery system (2024)
 - 2024 · [[monzo-2024-queue-tren-kafka]]: How we built a queue on top of Kafka
 - 2024 · [[neon-2024-database-per-user]]: Database-per-User Architecture With Isolated Application Environments
 - 2024 · [[notion-2024-lich-su-data-catalog]]: A brief history of Notion's data catalog
@@ -990,9 +1158,16 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2025 · [[mercari-2025-readability-modular-monolith]]: モジュラモノリスの品質を支えるリーダビリティチーム ― AI時代のスケーラブルなコード管理 (Readability team for a modular monolith in the AI era)
 - 2025 · [[mercari-2025-search-backend-global-app]]: グローバルなメルカリの検索バックエンド設計と検索基盤拡充 (Search backend for the Global App and extending the search platform)
 - 2025 · [[mercari-2025-tich-hop-san-pham-b2c]]: From Local to Global: Building Seamless B2C Product Integration at Mercari
+- 2025 · [[meta-2025-10x-backbone]]: 10X Backbone: How Meta Is Scaling Backbone Connectivity for AI (2025)
+- 2025 · [[meta-2025-disaggregated-scheduled-fabric]]: Disaggregated Scheduled Fabric: Scaling Meta’s AI Journey (2025)
 - 2025 · [[meta-2025-do-tin-cay-phan-cung-ai]]: How Meta keeps its AI hardware reliable (2025)
 - 2025 · [[meta-2025-drp-root-cause]]: DrP: Meta's Root Cause Analysis Platform at Scale
+- 2025 · [[meta-2025-gem-ads-model]]: Meta’s Generative Ads Model (GEM): The Central Brain Accelerating Ads Recommendation AI Innovation (2025)
+- 2025 · [[meta-2025-instagram-1000-models]]: Journey to 1000 models: Scaling Instagram’s recommendation system (2025)
+- 2025 · [[meta-2025-llm-inference-parallelism]]: Scaling LLM Inference: Innovations in Tensor Parallelism, Context Parallelism, and Expert Parallelism (2025)
+- 2025 · [[meta-2025-strobelight]]: Strobelight: A profiling service built on open source technology (2025)
 - 2025 · [[meta-2025-tien-hoa-ha-tang]]: Meta's Infrastructure Evolution and the Advent of AI
+- 2025 · [[meta-2025-zoomer]]: Zoomer: Powering AI Performance at Meta’s Scale Through Intelligent Debugging and Optimization (2025)
 - 2025 · [[neon-2025-aws-cni-outage]]: AWS CNI lessons from a Production Outage
 - 2025 · [[neon-2025-postgres-as-platform]]: Postgres as Your Platform: Building Event-Driven Systems with Schema Changes
 - 2025 · [[notion-2025-custom-emoji]]: How we built custom emoji
@@ -1116,10 +1291,18 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2026 · [[memgraph-2026-telemetry-stack]]: From Events to Insights: Memgraph Production Telemetry Stack with AWS, ClickHouse, and Grafana
 - 2026 · [[mercari-2026-cache-ci-image-runner-tam]]: A Kubernetes Resource That Doesn't Exist: Caching CI Images on Ephemeral Runners
 - 2026 · [[mercari-2026-turborepo-remote-cache]]: Turborepo Remote Cache: Accelerating CI to Move Fast
+- 2026 · [[meta-2026-adaptive-ranking-model]]: Meta Adaptive Ranking Model: Bending the Inference Scaling Curve to Serve LLM-Scale Models for Ads (2026)
 - 2026 · [[meta-2026-agent-capacity-efficiency]]: Capacity Efficiency at Meta: How Unified AI Agents Optimize Performance at Hyperscale
+- 2026 · [[meta-2026-ai-storage-blueprint]]: Meta's AI Storage Blueprint at Scale (2026)
 - 2026 · [[meta-2026-instant-power-loss-storm]]: Lights Out, Systems On: Validating Instant Power Loss Readiness (2026)
 - 2026 · [[meta-2026-kernelevolve]]: KernelEvolve: How Meta's Ranking Engineer Agent Optimizes AI Infrastructure
+- 2026 · [[meta-2026-media-over-quic-instagram-live]]: Shipping Media Over QUIC at Meta Scale for Instagram Live Ingest (2026)
+- 2026 · [[meta-2026-metaroce-rdma-transport]]: MetaRoCE: A New RDMA Transport Built for AI-Scale Ethernet (2026)
 - 2026 · [[meta-2026-migrate-data-ingestion]]: Migrating Data Ingestion Systems at Meta Scale
+- 2026 · [[meta-2026-nts-authenticated-time]]: NTS: Authenticated Time at Meta (2026)
+- 2026 · [[meta-2026-prometheus-backend-aggregation]]: Building Prometheus: How Backend Aggregation Enables Gigawatt-Scale AI Clusters (2026)
+- 2026 · [[meta-2026-prometheus-gigawatt-supercluster]]: Inside Prometheus: Meta's Journey to a Gigawatt-Scale Supercluster (2026)
+- 2026 · [[meta-2026-silvertorch-index-as-model]]: SilverTorch: Index as Model — A New Retrieval Paradigm for Recommendation Systems (2026)
 - 2026 · [[meta-2026-world-cup-ky-luc-traffic]]: 2026 World Cup: record traffic, reliability at scale
 - 2026 · [[meta-2026-zgateway]]: ZGateway: Learnings from Putting a Proxy in Front of ZippyDB (2026)
 - 2026 · [[neon-2026-cai-thien-do-tin-cay]]: How we systematically improved our reliability

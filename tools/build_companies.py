@@ -2241,6 +2241,271 @@ for k, add, story in [
  " Đợt 63 lấp giai đoạn 2012–2015, vẫn thời Facebook. Dữ liệu lớn: Standby cho Namenode [[meta-2012-hdfs-avatarnode]], scheduler Corona [[meta-2012-corona-mapreduce]], Giraph cho graph 1.000 tỉ cạnh [[meta-2013-giraph-trillion-edges]] rồi graph partitioning để shard theo bạn bè [[meta-2014-giraph-graph-partitioning]], HDFS RAID [[meta-2014-hdfs-raid]] và query engine Audience Insights [[meta-2014-audience-insights-query-engine]]. Cache và storage: heatmap Claspin [[meta-2012-claspin-monitoring-cache]], McDipper trên flash [[meta-2013-mcdipper-flash-cache]], Flashcache dưới MySQL [[meta-2013-flashcache]], write-ahead log cho software RAID [[meta-2015-software-raid-wal]]. MySQL được vận hành tự động bằng MPS [[meta-2013-mysql-pool-scanner]] và Windex [[meta-2013-windex-provisioning]]. Ở serving layer: Proxygen [[meta-2014-proxygen]], Autoscale tiết kiệm điện [[meta-2014-autoscale-tiet-kiem-nang-luong]], Messenger mobile-first với Iris [[meta-2014-messenger-mobile-first]] và Multifeed tách aggregator khỏi leaf [[meta-2015-multifeed-redesign]]."),
 ]:
     name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
+# Đợt 64 (2026-11-09): luồng timeline theo công ty, Meta đợt 6: 16 bài priority 2 kế tiếp (2016–2020); không có công ty mới
+for k, add, story in [
+ ("meta", [
+ (2016, "3. Quy mô lớn", "Open/R: routing platform tự viết, KV-STORE phát tán state làm message bus, SPF kèm loop-free alternate tính sẵn, FIB gỡ next-hop hỏng không chờ SPF.", "meta-2016-open-r"),
+ (2016, "3. Quy mô lớn", "Zstandard 1.0: format nén cho CPU hiện đại (stream song song, branchless, FSE), 22 level, dictionary cho dữ liệu nhỏ; giải nén gần gấp đôi zlib.", "meta-2016-zstandard"),
+ (2016, "3. Quy mô lớn", "ORC restore thử liên tục backup MySQL (dump + binlog), chọn binlog cần replay bằng so tập GTID.", "meta-2016-mysql-backup-validation"),
+ (2013, "3. Quy mô lớn", "Beringei/Gorilla (từ 2013, open source 2017): TSDB in-memory 24 giờ thay HBase, nén delta-of-delta + XOR ít nhất 90%; 10 tỉ series.", "meta-2017-beringei-time-series"),
+ (2018, "3. Quy mô lớn", "Fabric Aggregator: thay chassis bằng nhiều switch Wedge 100 chạy BGP, hai lớp subswitch east/west và north/south scale độc lập.", "meta-2018-fabric-aggregator"),
+ (2018, "3. Quy mô lớn", "Vending Machine: ZTP qua DHCP + Python agent, các bước của MOP thành step độc lập ghép workflow cho backbone.", "meta-2018-backbone-zero-touch-provisioning"),
+ (2018, "3. Quy mô lớn", "Katran: L4 load balancer trên XDP/eBPF thay IPVS, Maglev hash có trọng số, chạy chung host với backend trong PoP.", "meta-2018-katran-l4-load-balancer"),
+ (2018, "3. Quy mô lớn", "Spiral: classifier học online thay blocklist viết tay cho reactive cache; hỗ trợ query mới từ vài tuần xuống vài phút.", "meta-2018-spiral-self-tuning"),
+ (2018, "3. Quy mô lớn", "Location-Aware Distribution thay watch của ZooKeeper bằng cây peer-to-peer phân phối config; file tới 100 MB, khoảng 40.000 subscriber mỗi distributor.", "meta-2018-location-aware-distribution"),
+ (2018, "3. Quy mô lớn", "oomd: OOM killer ở userspace theo PSI và cgroup2, kill list theo workload; livelock 30 phút biến mất.", "meta-2018-oomd"),
+ (2018, "3. Quy mô lớn", "Fizz: TLS 1.3 C++ thay Zero protocol, async mặc định, state machine kiểm lúc compile, 0-RTT có allowlist và replay cache; hơn 50% traffic.", "meta-2018-fizz-tls13"),
+ (2018, "3. Quy mô lớn", "Presto mở sketch HyperLogLog (APPROX_SET, MERGE) để roll up và đếm distinct theo cửa sổ không quét lại dữ liệu; nhanh hơn 7–1.000 lần.", "meta-2018-hyperloglog-presto"),
+ (2019, "3. Quy mô lớn", "DHCPLB viết bằng Go thay Kea single-thread làm DHCP server, A/B test qua pool stable/candidate; ít hơn 10 lần server.", "meta-2019-dhcplb-server"),
+ (2012, "3. Quy mô lớn", "Encryption giữa service: Kerberos (từ 2012) sang mutual TLS, internal CA cấp certificate lúc dựng container và derive STEK theo identity (bài 2019).", "meta-2019-service-encryption"),
+ (2019, "3. Quy mô lớn", "Aria: table scan của Presto đẩy filter xuống connector, đổi thứ tự filter theo hiệu quả, skip dòng trong reader; prototype giảm khoảng 20% CPU.", "meta-2019-aria-presto"),
+ (2020, "4. Điều chỉnh", "Project LightSpeed: viết lại Messenger iOS quanh OS, SQLite/MSYS và server broker; core code từ 1,7 triệu xuống 360.000 dòng.", "meta-2020-messenger-lightspeed")],
+ " Đợt 64 đi tiếp giai đoạn 2016–2020, vẫn thời Facebook. Network: routing platform Open/R [[meta-2016-open-r]], Fabric Aggregator ghép từ switch nhỏ [[meta-2018-fabric-aggregator]], tự động build backbone bằng Vending Machine [[meta-2018-backbone-zero-touch-provisioning]], L4 load balancer Katran trên XDP [[meta-2018-katran-l4-load-balancer]] và DHCPLB thay Kea [[meta-2019-dhcplb-server]]. Bảo mật: TLS 1.3 với Fizz [[meta-2018-fizz-tls13]] và mutual TLS thay Kerberos giữa các service [[meta-2019-service-encryption]]. Dữ liệu: Zstandard [[meta-2016-zstandard]], restore thử backup MySQL liên tục [[meta-2016-mysql-backup-validation]], TSDB in-memory Beringei [[meta-2017-beringei-time-series]], sketch HyperLogLog [[meta-2018-hyperloglog-presto]] và table scan Aria [[meta-2019-aria-presto]] trong Presto. Vận hành: config phân phối theo cây LAD [[meta-2018-location-aware-distribution]], oomd ở userspace [[meta-2018-oomd]], heuristic tự học Spiral [[meta-2018-spiral-self-tuning]]. Client: Messenger iOS viết lại trong Project LightSpeed [[meta-2020-messenger-lightspeed]]."),
+]:
+    name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
+# Đợt 65 (2026-11-10): luồng timeline theo công ty, Meta đợt 7: 16 bài priority 2 kế tiếp (2020–2022); không có công ty mới
+for k, add, story in [
+ ("meta", [
+ (2020, "3. Quy mô lớn", "Health Compass + Incident Tracker: một định nghĩa performance scenario cho mọi tool, phát hiện regression so release với release, gộp thành một task.", "meta-2020-health-compass-incident-tracker"),
+ (2020, "3. Quy mô lớn", "Thay ntpd bằng chrony cho cả fleet; kiểm bằng 1PPS và thiết bị GNSS, từ khoảng 10 ms xuống khoảng 100 µs; dịch vụ public time.facebook.com.", "meta-2020-ntp-time-service"),
+ (2020, "3. Quy mô lớn", "Async làm lại: delay tolerance mỗi job, queue riêng theo use case thay bảng MySQL, time shifting, batching, quota và rate limit trên pool multi-tenant.", "meta-2020-async-computing"),
+ (2020, "3. Quy mô lớn", "100% ZooKeeper lên Twine shared pool, kể cả ensemble Twine phụ thuộc: task controller NACK thao tác nguy hại quorum, lối thoát DR, kernel patch cho kswapd theo container.", "meta-2020-zookeeper-twine"),
+ (2017, "3. Quy mô lớn", "Sau incident Forest City 2017 (mất 3% capacity nhưng drain cả DC), chia fault domain, rải đều rack, service, replica và giữ buffer một domain (bài 2020).", "meta-2020-workload-placement-fault-tolerance"),
+ (2020, "3. Quy mô lớn", "Twine một control plane mỗi region tới một triệu máy, host profile, một loại máy nhỏ: tiết kiệm 18% điện, 17% TCO.", "meta-2020-twine-shared-infrastructure"),
+ (2020, "3. Quy mô lớn", "Sửa phần cứng theo tầng (MachineChecker, FBAR, Cyborg, ticket), báo lỗi memory lai CMCI + SMI, ML đoán cách sửa.", "meta-2020-hardware-remediation"),
+ (2021, "3. Quy mô lớn", "Minesweeper: root cause analysis cho bug app bằng sequential pattern mining so trace lỗi với trace không lỗi; khoảng 85% đúng.", "meta-2021-minesweeper"),
+ (2021, "3. Quy mô lớn", "Instagram Threads: route cả request ghi media tới region có backing store của write-through cache; send latency giảm khoảng 29%.", "meta-2021-send-latency"),
+ (2021, "3. Quy mô lớn", "Routing BGP trong data center: AS number dùng lại, summarization phân cấp, backup path định sẵn, BGP agent tự viết qua emulation và canary.", "meta-2021-bgp-data-center"),
+ (2021, "3. Quy mô lớn", "SSLWall bắt buộc encryption giữa service bằng eBPF trên mỗi host (passive trước, chặn sau); Transparent TLS cho phần đuôi qua proxy cục bộ.", "meta-2021-enforcing-encryption"),
+ (2019, "3. Quy mô lớn", "SLICK (dựng 2019, bài 12/2021): SLO store chung, dữ liệu một phút giữ hai năm trong MySQL đã shard, SLO làm tiêu chí incident; hơn 1.000 service.", "meta-2021-slick-slo"),
+ (2022, "3. Quy mô lớn", "BellJar: test khôi phục trong môi trường bị cắt mọi thứ, mở lại theo allowlist, runbook thành test trong CI.", "meta-2022-belljar"),
+ (2021, "3. Quy mô lớn", "TMO (production từ 2021, bài 2022): PSI + Senpai đẩy memory lạnh ra zswap hoặc SSD, thuật toán swap mới; tiết kiệm 20–32% memory mỗi server.", "meta-2022-transparent-memory-offloading"),
+ (2022, "3. Quy mô lớn", "Global capacity management cho 14 region: Global Reservations (solver MILP) và Regional Fluidity dời service theo demand source.", "meta-2022-global-capacity-management"),
+ (2022, "3. Quy mô lớn", "Network Entitlement: quota bandwidth backbone theo service, region, class kèm SLO; phần vượt bị hạ class, chỉ drop khi congestion.", "meta-2022-network-entitlement")],
+ " Đợt 65 đi tiếp giai đoạn 2020–2022 (Facebook tới 28/10/2021, Meta từ đó). Nền tảng và capacity: ZooKeeper lên chính Twine [[meta-2020-zookeeper-twine]], Twine một control plane mỗi region [[meta-2020-twine-shared-infrastructure]], rải workload qua fault domain [[meta-2020-workload-placement-fault-tolerance]], capacity toàn cầu [[meta-2022-global-capacity-management]] và memory offloading TMO [[meta-2022-transparent-memory-offloading]]. Network: BGP trong data center [[meta-2021-bgp-data-center]], quota bandwidth backbone [[meta-2022-network-entitlement]], route request theo vị trí backing store [[meta-2021-send-latency]], bắt buộc encryption bằng eBPF [[meta-2021-enforcing-encryption]], dịch vụ thời gian chrony [[meta-2020-ntp-time-service]]. Vận hành: job queue Async [[meta-2020-async-computing]], sửa phần cứng tự động [[meta-2020-hardware-remediation]], SLO store SLICK [[meta-2021-slick-slo]], test khôi phục BellJar [[meta-2022-belljar]], phát hiện regression [[meta-2020-health-compass-incident-tracker]] và root cause analysis Minesweeper [[meta-2021-minesweeper]]."),
+]:
+    name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
+
+# Đợt 66 (2026-11-11): luồng timeline theo công ty, Meta đợt 8: 16 bài priority 2 kế tiếp (2022–2024); không có công ty mới
+for k, add, story in [
+ ("meta", [
+ (2022, "3. Quy mô lớn", "Tầng DPP tách khỏi trainer cho data ingestion của ML; feature flattening, reordering và FlatMaps cắt 35–45% power budget cho ingestion.", "meta-2022-ml-data-ingestion"),
+ (2022, "3. Quy mô lớn", "Instagram đóng gói lại frame progressive thành ABR cơ bản thay vì transcode: chi phí giảm 94%, watch time encoding advanced tăng 33%.", "meta-2022-instagram-video-compute"),
+ (2022, "3. Quy mô lớn", "Tulip: format logging binary trên Thrift, field ID do hệ thống gán và giữ vĩnh viễn, thay Hive Text và JSON.", "meta-2022-tulip"),
+ (2022, "3. Quy mô lớn", "Code review: metric P75 Time In Review kèm guardrail Eyeball Time; Next Reviewable Diff, reviewer recommendation mới, Nudgebot.", "meta-2022-code-review-time"),
+ (2022, "3. Quy mô lớn", "Quyết định đưa PTP vào mọi data center thay NTP: hardware timestamp, chỉ transparent clock, Time Appliance tự làm.", "meta-2022-ptp-future-computing"),
+ (2022, "3. Quy mô lớn", "Kiến trúc PTP: Time Card, server ptp4u bằng Go hơn một triệu client mỗi máy, API fbclock trả Window of Uncertainty, linearizability check.", "meta-2022-ptp-deployment"),
+ (2023, "3. Quy mô lớn", "Migrate hơn 30.000 logging schema sang Tulip: mixed mode trên cùng stream, Reader cho consumer, shadow logger, tự chọn schema đã sẵn sàng.", "meta-2023-tulip-migration"),
+ (2023, "3. Quy mô lớn", "Async tier làm lại: tailer cho từng nguồn push tới scheduler chung, delay service để stream giữ at-least-once.", "meta-2023-async-computing-learnings"),
+ (2014, "3. Quy mô lớn", "FBiOS 2014–2020: ComponentKit thay Core Data/MVC, dylib lazy load cho startup, plugin system sinh từ Buck, giấu C++ để dùng Swift (bài 2023).", "meta-2023-facebook-ios-architecture"),
+ (2023, "3. Quy mô lớn", "Buck2 viết lại bằng Rust: rule Starlark tách khỏi core, một dependency graph incremental; build nhanh gấp đôi Buck1.", "meta-2023-buck2"),
+ (2023, "3. Quy mô lớn", "Millisampler: tc filter eBPF lấy mẫu traffic ở chu kỳ 100 µs tới 10 ms trên mọi server.", "meta-2023-millisampler"),
+ (2023, "3. Quy mô lớn", "Instagram Explore: retrieval Two Tower với ANN, rank hai tầng (distillation, MTML), tính sẵn giờ thấp điểm.", "meta-2023-instagram-explore"),
+ (2024, "3. Quy mô lớn", "Hai cluster 24.576 GPU H100 (RoCE và InfiniBand) cho Llama 3; storage checkpoint trên Tectonic, scheduler theo topology.", "meta-2024-genai-infrastructure"),
+ (2024, "3. Quy mô lớn", "Logarithm: service log multi-tenant hơn 100 GB/s, tách ingestion, query, storage theo tầng, dùng cho debug training AI.", "meta-2024-logarithm"),
+ (2024, "3. Quy mô lớn", "Composable data management: execution engine Velox dùng chung cho hơn 10 engine, Presto hiệu quả hơn 3–10 lần.", "meta-2024-composable-data-management"),
+ (2024, "3. Quy mô lớn", "Training LLM: Grand Teton sửa cho H100 700 W, capacity dự phòng để restart job, collective theo topology trên RoCE và InfiniBand.", "meta-2024-llm-training-at-scale")],
+ " Đợt 66 đi tiếp giai đoạn 2022–2024 (Meta). Dữ liệu: ingestion cho training ML [[meta-2022-ml-data-ingestion]], format logging Tulip [[meta-2022-tulip]] và cuộc migration của nó [[meta-2023-tulip-migration]], execution engine Velox dùng chung [[meta-2024-composable-data-management]]. Hạ tầng AI: cluster GPU cho GenAI [[meta-2024-genai-infrastructure]], training LLM [[meta-2024-llm-training-at-scale]], gợi ý Instagram Explore [[meta-2023-instagram-explore]]. Thời gian và network: PTP [[meta-2022-ptp-future-computing]] [[meta-2022-ptp-deployment]], đo traffic dưới millisecond [[meta-2023-millisampler]]. Nền tảng và vận hành: Async tier làm lại [[meta-2023-async-computing-learnings]], log Logarithm [[meta-2024-logarithm]], compute video Instagram [[meta-2022-instagram-video-compute]]. Công cụ kỹ sư: code review [[meta-2022-code-review-time]], Buck2 [[meta-2023-buck2]], kiến trúc app iOS từ thời Facebook [[meta-2023-facebook-ios-architecture]]."),
+]:
+    name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
+
+# Đợt 67 (2026-11-12): luồng timeline theo công ty, Meta đợt 9: 16 bài priority 2 kế tiếp (2024–2026); không có công ty mới
+for k, add, story in [
+ ("meta", [
+ (2024, "3. Quy mô lớn", "Maintenance train và OpsPlanner cho AI cluster: upgrade host stack cuốn chiếu theo domain, job stack (CUDA) luôn nhất quán, khoảng một triệu thao tác mỗi ngày.", "meta-2024-maintaining-ai-capacity"),
+ (2024, "3. Quy mô lớn", "RCA bằng LLM: heuristic thu hẹp change trong monorepo, Llama 2 7B fine-tune xếp hạng; 42% có root cause trong top 5.", "meta-2024-ai-incident-response"),
+ (2024, "3. Quy mô lớn", "Prediction robustness cho ads: Snapshot Validator chặn snapshot hỏng trước khi nhận traffic (giảm 74%), tự chặn feature và label lỗi.", "meta-2024-ml-prediction-robustness"),
+ (2024, "3. Quy mô lớn", "Tail utilization của inference ads: polling load, load counter theo model, memory bandwidth khi đặt replica; thêm 35% load không thêm capacity.", "meta-2024-tail-utilization-ads-inference"),
+ (2024, "3. Quy mô lớn", "Backend network RoCEv2 cho training: AI Zone Clos hai tầng, E-ECMP hash theo queue pair, tắt DCQCN và để bên nhận cấp phép gửi.", "meta-2024-roce-ai-training"),
+ (2024, "3. Quy mô lớn", "Privacy Aware Infrastructure: Policy Zones kiểm luồng dữ liệu theo annotation ở runtime (HHVM, Presto, Spark) thay cho point checking.", "meta-2024-privacy-aware-infrastructure"),
+ (2024, "3. Quy mô lớn", "Video app Facebook: gộp Watch và Reels (data model, UI, rồi ranking 8/2024); prefetch và head load song song, dynamic pagination do ranking quyết.", "meta-2024-video-delivery-system"),
+ (2025, "3. Quy mô lớn", "Strobelight: orchestrator 42 profiler eBPF trên mọi host, dynamic sampling có trọng số, symbolize tập trung; LBR nuôi FDO cho 200 service lớn nhất.", "meta-2025-strobelight"),
+ (2025, "3. Quy mô lớn", "Instagram hơn 1.000 model: model registry với criticality tier, launch tự động bằng replay traffic, SLO model stability theo calibration và NE.", "meta-2025-instagram-1000-models"),
+ (2025, "3. Quy mô lớn", "10X Backbone: DC metro dựng sẵn, scale up và scale out Express Backbone, ZR giảm 80–90% điện; AI Backbone nối cluster nhiều campus.", "meta-2025-10x-backbone"),
+ (2025, "3. Quy mô lớn", "LLM inference: tensor parallelism với allreduce DDA, context parallelism cho 1M token, expert parallelism cho MoE.", "meta-2025-llm-inference-parallelism"),
+ (2025, "3. Quy mô lớn", "Disaggregated Scheduled Fabric: chassis tách thành RDSW/FDSW, rải cell trên mọi path theo credit, Input Balanced Mode khi link hỏng.", "meta-2025-disaggregated-scheduled-fabric"),
+ (2025, "3. Quy mô lớn", "GEM: foundation model cỡ LLM cho ads, chuyển kiến thức xuống hàng trăm vertical model; effective training FLOPS tăng 23 lần.", "meta-2025-gem-ads-model"),
+ (2025, "3. Quy mô lớn", "Zoomer: platform profiling và debug cho mọi job AI, tự profile quanh iteration 550–555, tìm straggler và bottleneck.", "meta-2025-zoomer"),
+ (2026, "3. Quy mô lớn", "Cluster Prometheus 1 GW: tầng backend aggregation nối L2 fabric DSF và NSF giữa các toà, deep buffer cho đoạn dài.", "meta-2026-prometheus-backend-aggregation"),
+ (2026, "3. Quy mô lớn", "Adaptive Ranking Model: model ads cỡ LLM ở latency khoảng 100 ms nhờ tính phần user một lần mỗi request, FP8 chọn lọc, embedding shard nhiều GPU.", "meta-2026-adaptive-ranking-model")],
+ " Đợt 67 đi tiếp giai đoạn 2024–2026 (Meta), chủ yếu hạ tầng AI. Network cho training: RoCE [[meta-2024-roce-ai-training]], fabric DSF [[meta-2025-disaggregated-scheduled-fabric]], backbone [[meta-2025-10x-backbone]] và tầng aggregation của cluster Prometheus [[meta-2026-prometheus-backend-aggregation]]. Vận hành AI capacity: bảo trì cluster [[meta-2024-maintaining-ai-capacity]], profiling [[meta-2025-strobelight]] [[meta-2025-zoomer]], RCA bằng LLM [[meta-2024-ai-incident-response]]. Ranking và model: robustness [[meta-2024-ml-prediction-robustness]], tail utilization của inference [[meta-2024-tail-utilization-ads-inference]], hơn 1.000 model Instagram [[meta-2025-instagram-1000-models]], foundation model GEM [[meta-2025-gem-ads-model]], Adaptive Ranking Model [[meta-2026-adaptive-ranking-model]], LLM inference [[meta-2025-llm-inference-parallelism]]. Ngoài ra: privacy theo luồng dữ liệu [[meta-2024-privacy-aware-infrastructure]] và video app Facebook [[meta-2024-video-delivery-system]]."),
+]:
+    name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
+
+# Đợt 68 (2026-11-13): luồng timeline theo công ty, Meta đợt 10: 6 bài priority 2 cuối còn đọc được (2026); không có công ty mới
+for k, add, story in [
+ ("meta", [
+ (2026, "3. Quy mô lớn", "SilverTorch (Index as Model): user tower, ANN, filter và scoring gộp thành một model PyTorch trên GPU thay cho mesh microservice; compute cost efficiency 20,9 lần so với FAISS-CPU.", "meta-2026-silvertorch-index-as-model"),
+ (2026, "3. Quy mô lớn", "BLOB storage cho AI: metadata phẳng trên ZippyDB, SDK đọc thẳng Tectonic không qua proxy, cache trên GPU host, cache tầng L1–L3 và prefetch thay cho copy snapshot giữa region.", "meta-2026-ai-storage-blueprint"),
+ (2026, "3. Quy mô lớn", "MetaRoCE: transport RDMA rải packet qua nhiều path, ghi thẳng không cần reorder buffer, SACK theo path, không cần PFC; mở spec qua OCP.", "meta-2026-metaroce-rdma-transport"),
+ (2026, "3. Quy mô lớn", "NTS ở nts.meta.com: time service có xác thực, cookie niêm phong bằng khoá rút theo ngày nên server không giữ state.", "meta-2026-nts-authenticated-time"),
+ (2026, "3. Quy mô lớn", "Instagram Live ingest chuyển từ RUSH sang Media over QUIC: edge dịch về định dạng RUSH, rollout theo nhóm experiment ở server, đạt ngang RUSH.", "meta-2026-media-over-quic-instagram-live"),
+ (2026, "3. Quy mô lớn", "Prometheus: hàng trăm nghìn GPU GB200/GB300, 8 GPU spare mỗi NVL72, PAFT và checkpoint theo phạm vi lỗi; gián đoạn giảm 99% sau một năm.", "meta-2026-prometheus-gigawatt-supercluster")],
+ " Đợt 68 đóng phần priority 2 còn đọc được của Meta (2026). Retrieval recommendation thành một model [[meta-2026-silvertorch-index-as-model]]; storage cho AI [[meta-2026-ai-storage-blueprint]]; transport RDMA mới [[meta-2026-metaroce-rdma-transport]]; giờ có xác thực [[meta-2026-nts-authenticated-time]]; transport ingest live mới [[meta-2026-media-over-quic-instagram-live]]; vận hành supercluster Prometheus [[meta-2026-prometheus-gigawatt-supercluster]]."),
+]:
+    name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
+
+# Đợt 69 (2026-11-15): luồng timeline theo công ty, Meta đợt 11: 16 bài priority 3 sớm nhất (2008–2011) qua đọc intro; không có công ty mới
+for k, add, story in [
+ ("meta", [
+ (2008, "2. Tăng trưởng", "Scribe bản đầu: server xếp thành directed graph, spool xuống disk khi mất kết nối nhưng không sync từng message; message chỉ là category + string; hơn 100 use case.", "meta-2008-scribe-open-source"),
+ (2008, "2. Tăng trưởng", "Counter bầu cử dựng trong khoảng 12 giờ: click vào Scribe, script gộp ghi một key memcached nhân 20 bản; hơn 3,6 tỉ request trong chưa tới 24 giờ.", "meta-2008-election-counter"),
+ (2009, "2. Tăng trưởng", "XHProfLive: profile mọi function PHP trên một sample request production, gộp theo page và data center, bot alert regression kèm diff report.", "meta-2009-xhproflive"),
+ (2009, "2. Tăng trưởng", "Live feed lễ nhậm chức (đỉnh hơn 1 triệu user đồng thời): tab chung qua memcache và CDN, dark launch JavaScript vài tuần trước, ba mươi lever giảm tải.", "meta-2009-live-feed-inauguration"),
+ (2009, "2. Tăng trưởng", "Launch username cho 200 triệu user: 1 TB memcache riêng, trang đăng ký tối giản, dark launch hai tuần, lever giảm tải và \"nuclear option\" không phải dùng.", "meta-2009-hammering-usernames"),
+ (2009, "2. Tăng trưởng", "Username: tier memcache replicate làm nguồn đọc chính khi kiểm tên, database quyết định cuối, optimistic concurrency control, dựng lại node từ log Scribe.", "meta-2009-username-land-rush"),
+ (2009, "2. Tăng trưởng", "Uploader ảnh bỏ ActiveX/Java applet, thay bằng plug-in chỉ cấp JavaScript API với local web server và kill switch theo version.", "meta-2009-photo-uploader-plugin"),
+ (2009, "2. Tăng trưởng", "Dyno đo capacity web node bằng traffic production (nhóm control và nhóm đổi một thành phần); Nehalem hơn Harpertown 62% RPS, chọn CPU theo performance per watt.", "meta-2009-real-world-benchmarking"),
+ (2010, "3. Quy mô lớn", "Capability browser mobile lấy từ survey hàng triệu user và experiment tự dò, ước lượng theo nhóm device, vá vào WURFL.", "meta-2010-crowdsource-mobile-device-capabilities"),
+ (2010, "3. Quy mô lớn", "Data center thuê thứ nhất: cold aisle containment, chỉnh fan server, tắt 15 CRAH, nâng nhiệt độ khí hồi và nước lạnh; gần 2,5 triệu kWh/năm.", "meta-2010-data-center-energy"),
+ (2010, "3. Quy mô lớn", "Data center thuê thứ hai: thay tấm sàn đục lỗ, nâng nhiệt độ cấp 51 lên 67 °F để dùng khí ngoài trời 6.800 giờ/năm.", "meta-2010-data-center-cooling"),
+ (2010, "3. Quy mô lớn", "Hadoop ba cách dùng (warehouse 30 PB, realtime HBase, backup MySQL) trên hai nhánh: AvatarNode, HDFS-RAID, append + sync cho HBase.", "meta-2010-hadoop-three-uses"),
+ (2010, "3. Quy mô lớn", "Hive tự đổi common join sang map join theo kích thước lúc chạy, phát bảng nhỏ qua distributed cache; nhanh hơn 12–26 lần trên benchmark.", "meta-2010-hive-join-optimization"),
+ (2011, "3. Quy mô lớn", "jemalloc: viết lại thread cache, mutex theo size class và nhả trước madvise, heap profiling trên production; nhanh hơn tcmalloc khoảng 4,5% trên server HipHop.", "meta-2011-jemalloc"),
+ (2011, "3. Quy mô lớn", "Một site mobile cho mọi máy thay m. và touch.: component XHP tự render theo capability WURFL.", "meta-2011-one-mobile-site"),
+ (2011, "3. Quy mô lớn", "Server Open Compute: nguồn 277VAC + 48VDC hiệu suất 94,5%, tủ pin thay UPS (giá 1/8), chassis 1,5U fan 60 mm, rack 90 server.", "meta-2011-open-compute-server")],
+ " Đợt 69 mở priority 3 của Meta, bắt đầu từ các bài sớm nhất (2008–2011). Gom log chung [[meta-2008-scribe-open-source]] và một counter dựng trên nó [[meta-2008-election-counter]]; profiling production [[meta-2009-xhproflive]]; hai sự kiện tải đỉnh được chuẩn bị bằng dark launch và lever giảm tải [[meta-2009-live-feed-inauguration]] [[meta-2009-hammering-usernames]] [[meta-2009-username-land-rush]]; uploader ảnh mới [[meta-2009-photo-uploader-plugin]]; đo hardware bằng traffic thật [[meta-2009-real-world-benchmarking]]; tiết kiệm điện ở data center thuê [[meta-2010-data-center-energy]] [[meta-2010-data-center-cooling]] trước server Open Compute [[meta-2011-open-compute-server]]; Hadoop và Hive [[meta-2010-hadoop-three-uses]] [[meta-2010-hive-join-optimization]]; allocator [[meta-2011-jemalloc]]; web mobile [[meta-2010-crowdsource-mobile-device-capabilities]] [[meta-2011-one-mobile-site]]."),
+]:
+    name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
+
+# Đợt 70 (2026-11-15): luồng timeline theo công ty, Meta đợt 12: 16 bài priority 3 kế tiếp (2011–2012) qua đọc intro; không có công ty mới
+for k, add, story in [
+ ("meta", [
+ (2011, "3. Quy mô lớn", "Video calling dựa trên Skype: plugin cài inline theo từng cặp OS/browser, user ID mã hoá khi gọi API Skype, JavaScript phân xử state giữa server và plugin.", "meta-2011-video-calling"),
+ (2011, "3. Quy mô lớn", "Doppler: probe JavaScript trên mẫu nhỏ page hit (5–50 triệu experiment/ngày) đo DNS latency và RTT tới từng data center, rollup theo quốc gia và autonomous system.", "meta-2011-doppler-internet-radar"),
+ (2011, "3. Quy mô lớn", "HPHPi nhanh hơn: dùng chung parse tree giữa sandbox, AST node chuyên biệt, type prediction, unit test chạy ở server mode; bench.php 72,33 xuống 33,5 giây.", "meta-2011-hphpi-faster"),
+ (2012, "3. Quy mô lớn", "Mobile Timeline một codebase HTML5 cho web và app: adaptive hardware acceleration theo viewport, ảnh đúng kích thước do CDN resize theo URL.", "meta-2012-mobile-timeline"),
+ (2012, "3. Quy mô lớn", "Site Integrity chống fake account, self-XSS rồi browser extension độc hại bằng automation giám sát tín hiệu tiêu cực của user.", "meta-2012-fighting-spam"),
+ (2012, "3. Quy mô lớn", "DMARC: publish record đầu tiên, dùng aggregate report để sửa DKIM/SPF, áp policy chặn theo phần trăm traffic.", "meta-2012-dmarc"),
+ (2012, "3. Quy mô lớn", "Messenger for Windows: thin client tải UI HTML/JavaScript từ server, một kết nối MQTT luôn mở, cập nhật nền bằng Omaha.", "meta-2012-messenger-for-windows"),
+ (2012, "3. Quy mô lớn", "Place search toàn cầu: index bốn cấp polygon cộng ba chữ cái đầu của tên; timeline map chia chunk ID cho nhiều server fetch và kiểm privacy.", "meta-2012-location-api"),
+ (2012, "3. Quy mô lớn", "Color profile sRGB rút từ 3 KB xuống 524 byte để gắn vào mọi ảnh kể cả thumbnail.", "meta-2012-improving-photos"),
+ (2012, "3. Quy mô lớn", "World IPv6 Launch: Layer 3 DSR bằng IP-in-IP, bản IPv6 cần IP6-in-IP6 và patch kernel; IPv6 tới tận server terminate kết nối.", "meta-2012-ipv6-launch-network"),
+ (2012, "3. Quy mô lớn", "Mercury project viết lại client chat/messages: module system kiểu CommonJS, coverage trên 85%, dữ liệu thuần qua continuation.", "meta-2012-mercury-messages-reliability"),
+ (2012, "3. Quy mô lớn", "Facebook for iOS viết lại từ HTML5 sang native: việc nặng rời main thread, module và dependency injection dùng chung code Messenger, fallback renderer.", "meta-2012-rebuilding-ios-app"),
+ (2012, "3. Quy mô lớn", "App mobile chuyển sang release theo lịch 4–8 tuần, sau khi cắt chỉ nhận fix có mục tiêu.", "meta-2012-timed-mobile-releases"),
+ (2012, "3. Quy mô lớn", "Gợi ý App Center: aggregator-leaf trên shard, latent feature từ matrix factorization, cập nhật index và feature theo thời gian thực.", "meta-2012-app-center-recommendation"),
+ (2012, "3. Quy mô lớn", "JavaScript SDK: guard bọc mọi entry point để báo lỗi từ site bên thứ ba, tách lỗi do callback của caller.", "meta-2012-js-sdk-error-handling"),
+ (2012, "3. Quy mô lớn", "JavaScript SDK transpile ES5 sang ES3 qua hàm ES5 và method cache, không sửa runtime dùng chung bằng polyfill.", "meta-2012-js-sdk-polyfills")],
+ " Đợt 70 đi tiếp priority 3 sang 2011–2012, giai đoạn Facebook chuyển lên mobile và client. Đo network từ phía user [[meta-2011-doppler-internet-radar]] và đưa IPv6 vào cluster L3 [[meta-2012-ipv6-launch-network]]; tool cho developer PHP [[meta-2011-hphpi-faster]]; client mới ngoài trang web: plugin video calling [[meta-2011-video-calling]], app desktop [[meta-2012-messenger-for-windows]], viết lại chat [[meta-2012-mercury-messages-reliability]]; mobile từ HTML5 [[meta-2012-mobile-timeline]] sang native [[meta-2012-rebuilding-ios-app]] cùng release theo lịch [[meta-2012-timed-mobile-releases]]; ảnh [[meta-2012-improving-photos]]; search và gợi ý [[meta-2012-location-api]] [[meta-2012-app-center-recommendation]]; SDK chạy trên site bên thứ ba [[meta-2012-js-sdk-error-handling]] [[meta-2012-js-sdk-polyfills]]; chống spam và phishing [[meta-2012-fighting-spam]] [[meta-2012-dmarc]]."),
+]:
+    name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
+
+# Đợt 71 (2026-11-15): luồng timeline theo công ty, Meta đợt 13: 16 bài priority 3 kế tiếp (12/2012–2014) qua đọc intro; không có công ty mới
+for k, add, story in [
+ ("meta", [
+ (2012, "3. Quy mô lớn", "Messenger for Firefox: WebSocket tới chat server chạy MQTT, Shared Worker fetch và sync state cho mọi panel.", "meta-2012-messenger-for-firefox"),
+ (2012, "3. Quy mô lớn", "JavaScript SDK tải bằng Friendly iFrame để không chặn `window.onload` của site nhúng.", "meta-2012-js-sdk-async-loading"),
+ (2012, "3. Quy mô lớn", "Facebook for Android sang native: giảm GC trên đường cuộn, event bus không reflection, bitmap ở native heap, recycler riêng.", "meta-2012-rebuilding-android-app"),
+ (2013, "3. Quy mô lớn", "Backup MySQL ba stage (RBU trong rack, Hadoop, region khác), restore liên tục để kiểm, điểm alert tăng luỹ thừa theo tuổi.", "meta-2013-mysql-automated-backups"),
+ (2013, "3. Quy mô lớn", "Graph Search beta: search có cấu trúc bằng tiêu đề trang, substring parser, gom ba hệ search về Unicorn, privacy check trên mọi cạnh.", "meta-2013-graph-search-beta"),
+ (2013, "3. Quy mô lớn", "Like Box viết lại: CSS inline, một JavaScript tải không chặn; first paint 2,1 xuống 0,3 giây.", "meta-2013-like-box-plugin"),
+ (2013, "3. Quy mô lớn", "Patch Dalvik: nhiều dex inject vào class loader, JNI thay buffer LinearAlloc 5 MB lúc khởi động, kiểm trên 70 model.", "meta-2013-dalvik-patch-android"),
+ (2013, "3. Quy mô lớn", "Ranking Graph Search trên Unicorn: vertical theo loại entity, top aggregator, weak-and/strong-or, result set scoring, blending.", "meta-2013-graph-search-ranking"),
+ (2013, "3. Quy mô lớn", "LinkBench: benchmark dựng từ trace workload MySQL của social graph để so database thay thế.", "meta-2013-linkbench"),
+ (2013, "3. Quy mô lớn", "Giao diện ngôn ngữ tự nhiên của Graph Search: weighted context-free grammar, n-gram entity detection, top K parse tree.", "meta-2013-graph-search-natural-language"),
+ (2013, "3. Quy mô lớn", "Buck thay Ant cho Android: module khai báo rẻ, build 3 phút 40 giây xuống 1 phút 30 giây.", "meta-2013-buck-android-build"),
+ (2013, "3. Quy mô lớn", "Watchman: service theo dõi filesystem cho build incremental; build time p50 giảm 60%.", "meta-2013-watchman"),
+ (2013, "3. Quy mô lớn", "Posts search: hơn 1.000 tỉ post, index dựng từ HBase bằng MapReduce, cập nhật qua Wormhole, phần lớn index trên flash.", "meta-2013-posts-search"),
+ (2013, "3. Quy mô lớn", "Messenger nhanh hơn: sửa bytecode để dependency injection không chậm 30%, test startup trên thiết bị thật mỗi diff.", "meta-2013-faster-messenger"),
+ (2014, "3. Quy mô lớn", "Monorepo sang Mercurial: status qua Watchman, remotefilelog lấy nội dung file qua memcache; clone/pull nhanh gấp 10.", "meta-2014-scaling-mercurial"),
+ (2014, "3. Quy mô lớn", "Crash corruption Core Data do SSL ghi vào file descriptor đã cấp lại; honeypot file và hook `write`; crash rate iOS giảm một nửa.", "meta-2014-ios-file-corruption")],
+ " Đợt 71 đi tiếp priority 3 sang 12/2012–2014. Client: Firefox [[meta-2012-messenger-for-firefox]], SDK nhúng [[meta-2012-js-sdk-async-loading]] [[meta-2013-like-box-plugin]], Android native [[meta-2012-rebuilding-android-app]] kéo theo patch Dalvik [[meta-2013-dalvik-patch-android]], tốc độ Messenger [[meta-2013-faster-messenger]] và một bug corruption trên iOS [[meta-2014-ios-file-corruption]]; tool cho engineer: Buck [[meta-2013-buck-android-build]], Watchman [[meta-2013-watchman]], Mercurial cho monorepo [[meta-2014-scaling-mercurial]]; series Graph Search [[meta-2013-graph-search-beta]] [[meta-2013-graph-search-ranking]] [[meta-2013-graph-search-natural-language]] [[meta-2013-posts-search]]; MySQL: backup tự động [[meta-2013-mysql-automated-backups]] và benchmark từ workload thật [[meta-2013-linkbench]]."),
+]:
+    name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
+
+# Đợt 72 (2026-11-23): luồng timeline theo công ty, Meta đợt 14: 16 bài priority 3 kế tiếp (10/2014–7/2015) qua đọc intro; không có công ty mới
+for k, add, story in [
+ ("meta", [
+ (2014, "3. Quy mô lớn", "Chef cho hàng trăm nghìn server: cookbook nhận cả file config dạng hash, quản lý cả file idempotent; Grocery Delivery sync Chef server từ repo.", "meta-2014-configuration-management-chef"),
+ (2014, "3. Quy mô lớn", "News Feed iOS bỏ Core Data: model immutable, lưu denormalized theo phần app, consistency opt-in chạy nền; nhanh hơn khoảng 50% theo tiêu đề bài.", "meta-2014-news-feed-ios-faster"),
+ (2014, "3. Quy mô lớn", "Flow: static type checker cho JavaScript, suy kiểu không cần annotation, check incremental qua persistent server.", "meta-2014-flow-type-checker"),
+ (2015, "3. Quy mô lớn", "FBOSS trên switch Wedge: bộ ứng dụng trên Linux, điều khiển qua thrift API thay CLI, chỉ L3/ECMP/BGP.", "meta-2015-fboss-wedge"),
+ (2015, "3. Quy mô lớn", "Reader ORC/DWRF mới cho Presto: đọc theo cột, predicate pushdown, lazy read; nhanh 2–4x so với reader cũ.", "meta-2015-presto-orc"),
+ (2015, "3. Quy mô lớn", "Augmented Traffic Control: Wi-Fi có shaping theo profile 2G/3G/LTE, có API cho test tự động; thay dự án dựng network 2G thật.", "meta-2015-augmented-traffic-control"),
+ (2015, "3. Quy mô lớn", "Year Class và Connection Class: gom máy Android và chất lượng network thành vài class cho analytics và code.", "meta-2015-android-device-network-classes"),
+ (2015, "3. Quy mô lớn", "React Native: React chạy trong JavaScriptCore, render component native, message bất đồng bộ batch theo frame.", "meta-2015-react-native"),
+ (2015, "3. Quy mô lớn", "CT-Scan: thí nghiệm hiệu năng mobile cho diff chưa commit, continuous experiment mỗi N diff, rồi chạy lại có profile từng diff trong khoảng.", "meta-2015-ct-scan-mobile-performance"),
+ (2015, "3. Quy mô lớn", "Đo browser cache facebook.com: 25,5% request miss, cache desktop p50 không quá 47 giờ tuổi; release hai lần/ngày không phải nguyên nhân.", "meta-2015-web-cache-efficiency"),
+ (2015, "3. Quy mô lớn", "osquery: daemon log diff query theo lịch, pub/sub event trong máy lưu ở RocksDB nhúng, tự expire khi query.", "meta-2015-rocksdb-osquery"),
+ (2015, "3. Quy mô lớn", "Collaborative filtering trên Giraph cho 100 tỉ rating: quay phần item quanh vòng worker, top-K bằng ball tree.", "meta-2015-collaborative-filtering-giraph"),
+ (2015, "3. Quy mô lớn", "Moments: client sở hữu data model, server lưu blob không kiểu, optimistic update mặc định, logic chung bằng C++.", "meta-2015-moments-client-data-model"),
+ (2015, "3. Quy mô lớn", "Scroll News Feed iOS: app tự lấy backtrace main thread bằng signal khi đang scroll, trên build nội bộ.", "meta-2015-ios-scroll-performance"),
+ (2015, "3. Quy mô lớn", "Sigma đổi FXL sang Haskell: Haxl tự batch data fetch, hot-swap code, allocation limit; hơn 1 triệu request/giây.", "meta-2015-sigma-haskell"),
+ (2015, "3. Quy mô lớn", "Linux IPv6: routing cache /128 chỉ tạo khi có PMTU khác, route gateway riêng mỗi CPU; GC dọn 500 thay vì 200K entry.", "meta-2015-linux-ipv6-routing-cache")],
+ " Đợt 72 đi tiếp priority 3 sang 10/2014–7/2015. Client: model layer iOS mới [[meta-2014-news-feed-ios-faster]], React Native [[meta-2015-react-native]], data model do client sở hữu của Moments [[meta-2015-moments-client-data-model]], phân loại máy và network [[meta-2015-android-device-network-classes]], đo browser cache [[meta-2015-web-cache-efficiency]]; đo và chặn regression hiệu năng: CT-Scan [[meta-2015-ct-scan-mobile-performance]], profile scroll trên máy [[meta-2015-ios-scroll-performance]], network mô phỏng [[meta-2015-augmented-traffic-control]]; ngôn ngữ: Flow [[meta-2014-flow-type-checker]] và Haskell cho Sigma [[meta-2015-sigma-haskell]]; hạ tầng: Chef [[meta-2014-configuration-management-chef]], FBOSS/Wedge [[meta-2015-fboss-wedge]], routing cache IPv6 trong kernel [[meta-2015-linux-ipv6-routing-cache]], osquery trên RocksDB [[meta-2015-rocksdb-osquery]]; dữ liệu và ML: reader ORC của Presto [[meta-2015-presto-orc]], collaborative filtering trên Giraph [[meta-2015-collaborative-filtering-giraph]]."),
+]:
+    name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
+
+# Đợt 73 (2026-11-24): luồng timeline theo công ty, Meta đợt 15: 16 bài priority 3 kế tiếp (7/2015–3/2016) qua đọc intro; không có công ty mới
+for k, add, story in [
+ ("meta", [
+  (2015, "3. Quy mô lớn", "App Android chuyển từ JSON sang FlatBuffers và Flat Models: UI đọc thẳng storage; load story từ disk cache 35 ms → 4 ms.", "meta-2015-flatbuffers-android"),
+  (2015, "3. Quy mô lớn", "Framework render của Place Tips: client khai báo style template nó hỗ trợ, server chỉ trả card dùng các style đó.", "meta-2015-place-tips-server-rendering"),
+  (2015, "3. Quy mô lớn", "Giảm FOOM trên iOS: đếm OOM bằng loại trừ, chuyển sang WKWebView, memory vào CT-Scan và allocation tracker trong app.", "meta-2015-ios-fooms"),
+  (2012, "3. Quy mô lớn", "GraphQL cho app native: client khai báo field, API không version; 2015 phục vụ gần 1.000 version app.", "meta-2015-graphql"),
+  (2015, "3. Quy mô lớn", "Ads Manager, app React Native cross-platform đầu tiên: khoảng 85% code chung, repo iOS là source of truth sync sang repo Android.", "meta-2015-react-native-android"),
+  (2015, "3. Quy mô lớn", "360 video: equirectangular → cube map ít hơn 25% pixel, distributed encoding trên tier máy riêng.", "meta-2015-360-video-cube-map"),
+  (2015, "3. Quy mô lớn", "Telemetry hiệu năng Android: bytecode rewriter chèn trace lúc build, nối async qua thread, lock-free ring buffer.", "meta-2015-android-performance-instrumentation"),
+  (2015, "3. Quy mô lớn", "Wedge/FBOSS lên vài nghìn switch: update tuần qua canary và Warm Boot, bỏ circular dependency, giới hạn traffic lên CPU switch.", "meta-2015-wedge-fboss-operations"),
+  (2015, "3. Quy mô lớn", "Cold start iOS: rút dependency của feed request, UDP priming, fetch story 1+1+X, hoãn việc không gấp; nhanh hơn nhiều giây.", "meta-2015-ios-start-time"),
+  (2015, "3. Quy mô lớn", "Live video: edge và origin cache với request coalescing cho triệu người xem; RTMP push chunk nhỏ, latency 2–3 giây.", "meta-2015-live-video-broadcasting"),
+  (2015, "3. Quy mô lớn", "Video web từ Flash sang HTML5: so log hai player, mở dần theo browser/version.", "meta-2015-html5-video"),
+  (2016, "3. Quy mô lớn", "Friends Day: load test pipeline sinh hàng trăm triệu video, chạy trên hạ tầng dùng chung có blocklist và throttle, rollout so le theo giờ thấp điểm.", "meta-2016-friendsday-videos"),
+  (2016, "3. Quy mô lớn", "Facebook Lite: thin client là VM, product code và layout ở server, một connection TLS nén theo session; APK dưới 1 MB.", "meta-2016-facebook-lite"),
+  (2016, "3. Quy mô lớn", "Web server Xeon-D một socket 65 W (Mono Lake, Yosemite): gấp đôi CPU mỗi rack trong cùng ngân sách 11 kW.", "meta-2016-front-end-server-mono-lake"),
+  (2016, "3. Quy mô lớn", "Dragon: graph query engine trên TAO, index một phần trong RocksDB, đặt bạn bè cùng cluster trên một host; query 1–2 ms.", "meta-2016-dragon-graph-query"),
+  (2016, "3. Quy mô lớn", "Startup React Native nhanh gấp đôi: test CT-Scan không được regress, lazy require, bỏ gom call qua bridge.", "meta-2016-react-native-performance")],
+ " Đợt 73 đi tiếp priority 3 sang 7/2015–3/2016. Client và API: GraphQL [[meta-2015-graphql]], FlatBuffers trên Android [[meta-2015-flatbuffers-android]], server-driven UI của Place Tips [[meta-2015-place-tips-server-rendering]] và Facebook Lite [[meta-2016-facebook-lite]], React Native cross-platform [[meta-2015-react-native-android]] rồi tối ưu startup [[meta-2016-react-native-performance]], cold start iOS [[meta-2015-ios-start-time]], FOOM trên iOS [[meta-2015-ios-fooms]], telemetry Android [[meta-2015-android-performance-instrumentation]], HTML5 video [[meta-2015-html5-video]]; video: 360 [[meta-2015-360-video-cube-map]], live cho triệu người xem [[meta-2015-live-video-broadcasting]], Friends Day [[meta-2016-friendsday-videos]]; hạ tầng: vận hành Wedge/FBOSS [[meta-2015-wedge-fboss-operations]], web server một socket [[meta-2016-front-end-server-mono-lake]]; dữ liệu: graph query engine Dragon [[meta-2016-dragon-graph-query]]."),
+]:
+    name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
+
+# Đợt 74 (2026-11-27): luồng timeline theo công ty, Meta đợt 16: 16 bài priority 3 kế tiếp (8/2015–10/2016) qua đọc intro; không có công ty mới
+for k, add, story in [
+ ("meta", [
+  (2015, "3. Quy mô lớn", "Parse SDK open source: API nội bộ dựa trên `Task` của Bolts; tách object instance, state, controller để thêm tính năng không breaking change.", "meta-2015-parse-sdk-architecture"),
+  (2016, "3. Quy mô lớn", "OpenBMC thêm storage Lightning: một BMC software cho switch, server và storage, thay tool độc quyền của từng hãng.", "meta-2016-openbmc"),
+  (2016, "3. Quy mô lớn", "6-pack chạy FBOSS như tập Wedge nối bằng BGP; test lab gây lỗi, route programming 300 s còn khoảng 5 s, reroute trong 2 ms.", "meta-2016-wedge-100-6-pack-testing"),
+  (2016, "3. Quy mô lớn", "App iOS tự dò retain cycle trên internal build, gom theo cycle tối thiểu, giao task qua blame; open source ba tool memory.", "meta-2016-ios-memory-leak-detection"),
+  (2016, "3. Quy mô lớn", "Remodel: sinh immutable value model Objective-C từ schema, có plugin builder/coding và algebraic data type.", "meta-2016-remodel-ios-models"),
+  (2016, "3. Quy mô lớn", "Safety Check: BFS trên social graph qua async tier, rate limit theo QPS, shadow launch mỗi 12 giờ, tool kích hoạt cho nhiều múi giờ.", "meta-2016-safety-check-deployment"),
+  (2016, "3. Quy mô lớn", "Post nhiều ngôn ngữ: mỗi bản dịch là TAO object riêng, server chọn bản theo ngôn ngữ người xem lúc tải feed.", "meta-2016-multilingual-posts"),
+  (2016, "3. Quy mô lớn", "Aggregate Maintenance Handlers và Dapper mở rộng FBAR lên maintenance cả rack: preflight check capacity rồi disable hàng loạt.", "meta-2016-rack-maintenance-automation"),
+  (2016, "3. Quy mô lớn", "Lab thiết bị ở Prineville: khoảng 60 rack EMI, 32 điện thoại mỗi rack, Chef quản lý máy cho test hiệu năng của CT-Scan.", "meta-2016-mobile-device-lab"),
+  (2016, "3. Quy mô lớn", "Robotron (FBNet từ 2008): quản lý network top-down, từ thiết kế sinh config theo vendor, deploy theo phase và monitor.", "meta-2016-robotron"),
+  (2016, "3. Quy mô lớn", "BrowserLab: khử nhiễu bằng proxy record/replay và random deterministic, bắt regression web 20 ms, tự bisect và chặn push.", "meta-2016-browserlab"),
+  (2016, "3. Quy mô lớn", "SSH vào production qua bastion bằng certificate do CA ký, principal theo security domain, accounting qua syslog vào Hive.", "meta-2016-ssh-certificates"),
+  (2016, "3. Quy mô lớn", "dhcplb đứng sau anycast VIP chia đều DHCP cho KEA (ECMP dồn tải về server gần nhất), thêm A/B RC/STABLE cho bản KEA mới.", "meta-2016-dhcplb-load-balancer"),
+  (2013, "3. Quy mô lớn", "HHVM JIT chuyển từ tracelet sang multi-gear có profile-guided optimization (làm từ hè 2013, rollout theo nấc 2014–2015), tính đến 2016 giảm khoảng 15% CPU.", "meta-2016-hhvm-jit-redesign"),
+  (2016, "3. Quy mô lớn", "Yarn thay npm client: lockfile, install deterministic, global cache offline; install vài project từ vài phút xuống vài giây.", "meta-2016-yarn"),
+  (2016, "3. Quy mô lớn", "News Feed mobile rank lại story trên client từ pool cache + server, ưu tiên story đã tải xong media.", "meta-2016-client-side-feed-ranking")],
+ " Đợt 74 đi tiếp priority 3 sang 8/2015–10/2016. Client: kiến trúc Parse SDK [[meta-2015-parse-sdk-architecture]], dò retain cycle trên iOS [[meta-2016-ios-memory-leak-detection]], immutable model sinh từ schema [[meta-2016-remodel-ios-models]], rank feed trên client [[meta-2016-client-side-feed-ranking]], post nhiều ngôn ngữ [[meta-2016-multilingual-posts]]; test và build: lab điện thoại ở Prineville [[meta-2016-mobile-device-lab]], BrowserLab cho web [[meta-2016-browserlab]], Yarn [[meta-2016-yarn]]; runtime: HHVM JIT dựa trên profile [[meta-2016-hhvm-jit-redesign]]; vận hành: maintenance cả rack [[meta-2016-rack-maintenance-automation]], Safety Check theo sự kiện [[meta-2016-safety-check-deployment]], SSH bằng certificate [[meta-2016-ssh-certificates]]; hạ tầng: OpenBMC cho mọi hardware [[meta-2016-openbmc]], test 6-pack/Wedge 100 trong network [[meta-2016-wedge-100-6-pack-testing]], Robotron [[meta-2016-robotron]], dhcplb [[meta-2016-dhcplb-load-balancer]]."),
+]:
+    name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
+
+# Đợt 75 (2026-11-30): luồng timeline theo công ty, Meta đợt 17: 16 bài priority 3 kế tiếp (10/2016–8/2017) qua đọc intro; không có công ty mới
+for k, add, story in [
+ ("meta", [
+  (2016, "3. Quy mô lớn", "Wedge 100, top-of-rack switch 100G thế hệ hai, chạy cùng FBOSS với Wedge 40; việc khó nhất là config và provisioning hai thế hệ song song.", "meta-2016-wedge-100-production"),
+  (2016, "3. Quy mô lớn", "Benchmark Giraph với GraphX: Giraph xử lý graph lớn hơn ít nhất 50 lần, tốn ít machine hour hơn; GraphX dễ viết hơn nhờ SQL và REPL.", "meta-2016-graph-processing-comparison"),
+  (2016, "3. Quy mô lớn", "Components for Android: UI declarative kiểu React, layout ở background thread, view phẳng, mount dần và recycle từng component cho News Feed.", "meta-2016-components-for-android"),
+  (2016, "3. Quy mô lớn", "Keyframes export animation After Effects thành JSON vector tối thiểu, render native trên iOS và Android cho Reactions.", "meta-2016-keyframes-animations"),
+  (2015, "3. Quy mô lớn", "Cluster IPv6-only phục vụ được user IPv4: L4LB bọc IPv4 trong tunnel IPv6, L7LB decapsulate bằng kernel module riêng rồi trả thẳng client bằng DSR.", "meta-2017-ipv6-only-legacy-support"),
+  (2017, "3. Quy mô lớn", "Cùng Chrome và Firefox bỏ revalidation thừa lúc reload (Chrome đổi nút reload, Firefox thêm cache-control: immutable), cắt 60% request static resource tới server.", "meta-2017-browser-cache-revalidation"),
+  (2017, "3. Quy mô lớn", "Zero protocol: crypto 0-RTT của QUIC chạy trên TCP cho mobile app, giảm 41% thời gian dựng connection ở p75 so với TLS 1.2.", "meta-2017-zero-protocol"),
+  (2017, "3. Quy mô lớn", "Pipeline train N-gram language model chuyển từ Hive sang Spark RDD với progressive sharding chống data skew, train được trên data gấp 15 lần.", "meta-2017-spark-language-model-training"),
+  (2017, "3. Quy mô lớn", "Nâng fabric lên 100G bằng single-mode fiber và spec transceiver CWDM4-OCP nới tầm, dải nhiệt; đóng góp cho Open Compute Project.", "meta-2017-100g-optical-connections"),
+  (2017, "3. Quy mô lớn", "HALO gom dữ liệu phần cứng cả fleet, alert bằng anomaly detection và Systemic Issue Detection, đưa phát hiện vào thiết kế phần cứng mới.", "meta-2017-halo-hardware-analytics"),
+  (2015, "3. Quy mô lớn", "FAIR bắt đầu xây Faiss, thư viện similarity search cho hàng tỉ vector có bản GPU; open source năm 2017.", "meta-2017-faiss-similarity-search"),
+  (2017, "3. Quy mô lớn", "Relay Modern: compiler lưu sẵn query GraphQL static trên server, mutation tường minh, cache có garbage collection; Marketplace chuyển dần sang.", "meta-2017-relay-modern"),
+  (2017, "3. Quy mô lớn", "Express Backbone tách traffic giữa data center khỏi backbone cũ: bốn plane, MPLS segment routing, controller traffic engineering tập trung cộng Open/R và LSP agent failover cục bộ.", "meta-2017-express-backbone"),
+  (2017, "3. Quy mô lớn", "One World quản lý hàng chục nghìn thiết bị, emulator, browser sau một API, giữ nguyên adb qua TCP tunnel; chạy hơn 1 triệu job test mỗi ngày.", "meta-2017-one-world-test-resources"),
+  (2017, "3. Quy mô lớn", "Jupiter: job-matching service theo capability cho CI Sandcastle và One World; worker tự xin job, shard không leader, không tự lưu job.", "meta-2017-jupiter-job-matching"),
+  (2013, "3. Quy mô lớn", "Bắt đầu làm Edge Fabric: controller ở mỗi PoP dự báo utilization interface egress và inject BGP override để dời traffic, vì BGP không biết capacity và performance.", "meta-2017-edge-fabric")],
+ " Đợt 75 đi tiếp priority 3 sang 10/2016–8/2017. Client: Components for Android [[meta-2016-components-for-android]], Keyframes cho animation Reactions [[meta-2016-keyframes-animations]], Relay Modern với static query [[meta-2017-relay-modern]], bớt revalidation của browser cache [[meta-2017-browser-cache-revalidation]], Zero protocol 0-RTT trên mobile [[meta-2017-zero-protocol]]; network: Wedge 100 trong production [[meta-2016-wedge-100-production]], optics 100G [[meta-2017-100g-optical-connections]], IPv6-only với legacy IPv4 [[meta-2017-ipv6-only-legacy-support]], Express Backbone [[meta-2017-express-backbone]], Edge Fabric [[meta-2017-edge-fabric]]; dữ liệu và ML: so sánh hệ graph processing [[meta-2016-graph-processing-comparison]], Spark cho language model [[meta-2017-spark-language-model-training]], Faiss [[meta-2017-faiss-similarity-search]]; vận hành và test: HALO [[meta-2017-halo-hardware-analytics]], One World [[meta-2017-one-world-test-resources]], Jupiter [[meta-2017-jupiter-job-matching]]."),
+]:
+    name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
+
 for slug, (name, story, rows) in C.items():
     p = W / "companies" / f"{slug}.md"
     srcs = sorted({r[3] for r in rows}); assert all(s in src for s in srcs), slug
