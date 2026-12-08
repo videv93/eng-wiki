@@ -24,17 +24,15 @@ fulltext: true
 
 ## Thay đổi chính
 - **Bọc code Namenode sẵn có bằng ZooKeeper thay vì viết lại:** Avatarnode có hai node, Primary và Standby, đổi vai cho nhau được; failover và failback là hot nhưng làm tay.
-1. ZooKeeper giữ hostname của Primary hiện tại.
-2. Datanode (đã sửa) gửi block report cho cả Primary và Standby, nên Standby luôn có bản đồ block mới.
-3. HDFS client (đã sửa) hỏi ZooKeeper trước mỗi transaction, và hỏi lại khi transaction lỗi giữa chừng, nên một lần ghi vẫn xong dù failover xảy ra giữa lúc ghi.
+- **ZooKeeper chỉ giữ tên host của Primary:** Datanode bản sửa báo block cho cả hai node; client bản sửa tra ZooKeeper ở đầu mỗi transaction và tra lại khi lỗi, nên lần ghi đang dở vẫn hoàn tất qua failover.
 - Avatarnode chạy production trên các cluster warehouse lớn nhất, open source trong hadoop-20.
 
 ## Vì sao
-- Standby nhận block report trực tiếp từ Datanode nên không phải dựng lại bản đồ block khi lên làm Primary. Client và Datanode không cần biết trước node nào là Primary, vì cả hai tra ZooKeeper.
+- Standby nhận block report trực tiếp từ Datanode nên không phải dựng lại bản đồ block khi lên làm Primary. Datanode gửi cho cả hai node, còn client tra ZooKeeper, nên không bên nào cần biết trước Primary.
 - Bài không nêu thời gian failover, và failover vẫn làm tay; tự động hoá mới chỉ là hướng làm tiếp.
 
 ## Bài học cho SWE
-- Khi phần lớn downtime đến từ bảo trì có kế hoạch thì đo riêng phần đó trước khi làm HA, vì đó có thể là lợi ích chính (ở đây 50% so với 10%).
+- Khi cân nhắc HA cho một SPOF thì tính riêng downtime có kế hoạch, vì lợi ích chính có thể nằm ở bảo trì (ở đây ước bỏ 50% downtime có kế hoạch, so với khoảng 10% downtime ngoài kế hoạch tránh được).
 
 ## Liên quan
 - [[failover-va-replica]] · [[pipeline-du-lieu-va-analytics]]
