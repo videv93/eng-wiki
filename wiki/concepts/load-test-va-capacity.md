@@ -71,3 +71,4 @@ Trang này nói về **tải và capacity**. Fault injection (chaos, fault injec
 - Chi phí load test so với chi phí hạ tầng production: chỉ có Miro (khoảng 3.000 USD/tháng cho 50.000 user, 2020) và Hotstar (Spot rẻ hơn 75–80%).
 - Load test liên tục trong CI (Achievers, Dream11, Miro test thoái hoá) có bắt được hồi quy hiệu năng thật không: chưa nguồn nào nêu số.
 - Liên hệ: [[kiem-thu-do-tin-cay]], [[tu-dong-hoa-van-hanh]], [[chi-phi-ha-tang]], [[hot-partition-va-thundering-herd]], [[sharding-va-tach-database]] (VALORANT), [[observability-va-monitoring]].
+- Đọc sâu (trả phí): [[dinh-tai-co-hen-truoc]] (chuẩn bị cho đỉnh tải có hẹn trước, Facebook 2008 tới Meta 2026 và 5 công ty khác: hình dạng đỉnh, năm việc chuẩn bị, phép tính buffer, checklist theo mốc thời gian, lộ trình đọc).
