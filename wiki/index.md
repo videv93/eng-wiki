@@ -53,6 +53,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - [[xu-ly-su-co-va-on-call]]: Xử lý incident và on-call
 
 ## Deep-dives
+- [[bat-regression-hieu-nang-client]]: Bắt regression hiệu năng trước khi user thấy: Facebook dựng hệ đo cho app và web (2012–2016) (trả phí)
 - [[cluster-training-ai-o-meta]]: Hàng chục nghìn GPU chạy cùng một nhịp: Meta dựng cluster training AI (2022–2026) (trả phí)
 - [[tai-do-chinh-he-thong-tao-ra]]: Khi chính hệ thống là đám đông: tải tự gây ra (2006–2026) (trả phí)
 
