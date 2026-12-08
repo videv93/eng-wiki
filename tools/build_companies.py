@@ -2483,6 +2483,29 @@ for k, add, story in [
 ]:
     name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
 
+# Đợt 75 (2026-11-30): luồng timeline theo công ty, Meta đợt 17: 16 bài priority 3 kế tiếp (10/2016–8/2017) qua đọc intro; không có công ty mới
+for k, add, story in [
+ ("meta", [
+  (2016, "3. Quy mô lớn", "Wedge 100, top-of-rack switch 100G thế hệ hai, chạy cùng FBOSS với Wedge 40; việc khó nhất là config và provisioning hai thế hệ song song.", "meta-2016-wedge-100-production"),
+  (2016, "3. Quy mô lớn", "Benchmark Giraph với GraphX: Giraph xử lý graph lớn hơn ít nhất 50 lần, tốn ít machine hour hơn; GraphX dễ viết hơn nhờ SQL và REPL.", "meta-2016-graph-processing-comparison"),
+  (2016, "3. Quy mô lớn", "Components for Android: UI declarative kiểu React, layout ở background thread, view phẳng, mount dần và recycle từng component cho News Feed.", "meta-2016-components-for-android"),
+  (2016, "3. Quy mô lớn", "Keyframes export animation After Effects thành JSON vector tối thiểu, render native trên iOS và Android cho Reactions.", "meta-2016-keyframes-animations"),
+  (2015, "3. Quy mô lớn", "Cluster IPv6-only phục vụ được user IPv4: L4LB bọc IPv4 trong tunnel IPv6, L7LB decapsulate bằng kernel module riêng rồi trả thẳng client bằng DSR.", "meta-2017-ipv6-only-legacy-support"),
+  (2017, "3. Quy mô lớn", "Cùng Chrome và Firefox bỏ revalidation thừa lúc reload (Chrome đổi nút reload, Firefox thêm cache-control: immutable), cắt 60% request static resource tới server.", "meta-2017-browser-cache-revalidation"),
+  (2017, "3. Quy mô lớn", "Zero protocol: crypto 0-RTT của QUIC chạy trên TCP cho mobile app, giảm 41% thời gian dựng connection ở p75 so với TLS 1.2.", "meta-2017-zero-protocol"),
+  (2017, "3. Quy mô lớn", "Pipeline train N-gram language model chuyển từ Hive sang Spark RDD với progressive sharding chống data skew, train được trên data gấp 15 lần.", "meta-2017-spark-language-model-training"),
+  (2017, "3. Quy mô lớn", "Nâng fabric lên 100G bằng single-mode fiber và spec transceiver CWDM4-OCP nới tầm, dải nhiệt; đóng góp cho Open Compute Project.", "meta-2017-100g-optical-connections"),
+  (2017, "3. Quy mô lớn", "HALO gom dữ liệu phần cứng cả fleet, alert bằng anomaly detection và Systemic Issue Detection, đưa phát hiện vào thiết kế phần cứng mới.", "meta-2017-halo-hardware-analytics"),
+  (2015, "3. Quy mô lớn", "FAIR bắt đầu xây Faiss, thư viện similarity search cho hàng tỉ vector có bản GPU; open source năm 2017.", "meta-2017-faiss-similarity-search"),
+  (2017, "3. Quy mô lớn", "Relay Modern: compiler lưu sẵn query GraphQL static trên server, mutation tường minh, cache có garbage collection; Marketplace chuyển dần sang.", "meta-2017-relay-modern"),
+  (2017, "3. Quy mô lớn", "Express Backbone tách traffic giữa data center khỏi backbone cũ: bốn plane, MPLS segment routing, controller traffic engineering tập trung cộng Open/R và LSP agent failover cục bộ.", "meta-2017-express-backbone"),
+  (2017, "3. Quy mô lớn", "One World quản lý hàng chục nghìn thiết bị, emulator, browser sau một API, giữ nguyên adb qua TCP tunnel; chạy hơn 1 triệu job test mỗi ngày.", "meta-2017-one-world-test-resources"),
+  (2017, "3. Quy mô lớn", "Jupiter: job-matching service theo capability cho CI Sandcastle và One World; worker tự xin job, shard không leader, không tự lưu job.", "meta-2017-jupiter-job-matching"),
+  (2013, "3. Quy mô lớn", "Bắt đầu làm Edge Fabric: controller ở mỗi PoP dự báo utilization interface egress và inject BGP override để dời traffic, vì BGP không biết capacity và performance.", "meta-2017-edge-fabric")],
+ " Đợt 75 đi tiếp priority 3 sang 10/2016–8/2017. Client: Components for Android [[meta-2016-components-for-android]], Keyframes cho animation Reactions [[meta-2016-keyframes-animations]], Relay Modern với static query [[meta-2017-relay-modern]], bớt revalidation của browser cache [[meta-2017-browser-cache-revalidation]], Zero protocol 0-RTT trên mobile [[meta-2017-zero-protocol]]; network: Wedge 100 trong production [[meta-2016-wedge-100-production]], optics 100G [[meta-2017-100g-optical-connections]], IPv6-only với legacy IPv4 [[meta-2017-ipv6-only-legacy-support]], Express Backbone [[meta-2017-express-backbone]], Edge Fabric [[meta-2017-edge-fabric]]; dữ liệu và ML: so sánh hệ graph processing [[meta-2016-graph-processing-comparison]], Spark cho language model [[meta-2017-spark-language-model-training]], Faiss [[meta-2017-faiss-similarity-search]]; vận hành và test: HALO [[meta-2017-halo-hardware-analytics]], One World [[meta-2017-one-world-test-resources]], Jupiter [[meta-2017-jupiter-job-matching]]."),
+]:
+    name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
+
 for slug, (name, story, rows) in C.items():
     p = W / "companies" / f"{slug}.md"
     srcs = sorted({r[3] for r in rows}); assert all(s in src for s in srcs), slug
