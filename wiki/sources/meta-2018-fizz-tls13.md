@@ -34,7 +34,7 @@ fulltext: true
 
 ## Vì sao
 - Lỗ hổng TLS trước đây nhiều lần do state machine sai: lỗi CCS injection buộc OpenSSL dùng key đoán được dù protocol vẫn an toàn. Handler tự gọi transition dễ lệch khỏi state machine, nên Fizz chuyển kiểm tra đó sang compile time.
-- Early data cắt latency nhất ở lúc mở app khi chưa có connection để dùng lại, nhưng attacker có thể replay data, nên cần allowlist và replay cache.
+- Early data cắt latency nhất ở lúc mở app khi chưa có connection để dùng lại. Cái giá theo bài: attacker có thể replay early data, nên chỉ request trong allowlist được gửi sớm, và phải chạy replay cache cạnh load balancer.
 - Middlebox không chịu được thay đổi protocol làm handshake các bản nháp đầu thất bại nhiều ở vài vùng. Cùng Firefox và Chrome, Facebook làm phần đầu handshake TLS 1.3 trông giống resumption TLS 1.2, sau đó deploy được mà không cần fallback về TLS 1.2. Với early data, ClientHello được gửi trong một TCP packet riêng.
 - Kết quả: hơn 50% traffic internet của Facebook dùng TLS 1.3, hàng triệu handshake mỗi giây; benchmark tổng hợp trên load balancer cho throughput cao hơn khoảng 10% so với stack trước.
 
