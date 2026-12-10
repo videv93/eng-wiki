@@ -54,8 +54,8 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 
 ## Deep-dives
 - [[bat-regression-hieu-nang-client]]: Bắt regression hiệu năng trước khi user thấy: Facebook dựng hệ đo cho app và web (2012–2016) (trả phí)
-- [[dinh-tai-co-hen-truoc]]: Đỉnh tải có hẹn trước: chuẩn bị cho ngày sự kiện, từ Facebook 2008 tới Meta 2026 (trả phí)
 - [[cluster-training-ai-o-meta]]: Hàng chục nghìn GPU chạy cùng một nhịp: Meta dựng cluster training AI (2022–2026) (trả phí)
+- [[dinh-tai-co-hen-truoc]]: Đỉnh tải có hẹn trước: chuẩn bị cho ngày sự kiện, từ Facebook 2008 tới Meta 2026 (trả phí)
 - [[mysql-o-facebook-meta-2008-2023]]: Giữ MySQL, thay mọi thứ bên dưới: 15 năm MySQL ở Facebook và Meta (2008–2023) (trả phí)
 - [[tai-do-chinh-he-thong-tao-ra]]: Khi chính hệ thống là đám đông: tải tự gây ra (2006–2026) (trả phí)
 
@@ -131,7 +131,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - [[memgraph]]: Memgraph (2026–2026, 3 nguồn)
 - [[memsql]]: MemSQL (SingleStore) (2012–2012, 1 nguồn)
 - [[mercari]]: Mercari (2019–2026, 25 nguồn)
-- [[meta]]: Meta (2008–2026, 275 nguồn)
+- [[meta]]: Meta (2008–2026, 291 nguồn)
 - [[microsoft]]: Microsoft (2021–2021, 1 nguồn)
 - [[miro]]: Miro (2020–2023, 4 nguồn)
 - [[monzo]]: Monzo (2019–2024, 9 nguồn)
@@ -493,15 +493,19 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2017 · [[meta-2017-100g-optical-connections]]: Designing 100G optical connections (2017)
 - 2017 · [[meta-2017-beringei-time-series]]: Beringei: A high-performance time series storage engine (2017)
 - 2017 · [[meta-2017-browser-cache-revalidation]]: This browser tweak saved 60% of requests to Facebook (2017)
+- 2017 · [[meta-2017-buck-android-compilation]]: Buck biên dịch Java nhanh hơn: bỏ phụ thuộc vào dependency (2017)
 - 2017 · [[meta-2017-edge-fabric]]: Steering oceans of content to the world (2017)
 - 2017 · [[meta-2017-express-backbone]]: Building Express Backbone: Facebook's new long-haul network (2017)
 - 2017 · [[meta-2017-faiss-similarity-search]]: Faiss: A library for efficient similarity search (2017)
+- 2017 · [[meta-2017-fcr-command-runner]]: FCR: command runner cho network device (2017)
 - 2017 · [[meta-2017-halo-hardware-analytics]]: Hardware Analytics and Lifecycle Optimization (HALO) at Facebook (2017)
 - 2017 · [[meta-2017-innodb-sang-myrocks]]: Migrating a database from InnoDB to MyRocks (2017)
 - 2017 · [[meta-2017-ipv6-only-legacy-support]]: Legacy support on IPv6-only infra (2017)
 - 2017 · [[meta-2017-jupiter-job-matching]]: Jupiter: A high-performance job-matching service (2017)
 - 2017 · [[meta-2017-logdevice]]: LogDevice: a distributed data store for logs (2017)
 - 2017 · [[meta-2017-one-world-test-resources]]: Managing resources for large-scale testing (2017)
+- 2017 · [[meta-2017-rapid-release]]: Rapid release at massive scale (2017)
+- 2017 · [[meta-2017-react-16-rewrite]]: React 16: viết lại phần lõi, giữ nguyên API (2017)
 - 2017 · [[meta-2017-relay-modern]]: Relay Modern: Simpler, faster, more extensible (2017)
 - 2017 · [[meta-2017-spark-language-model-training]]: Using Apache Spark for large-scale language model training (2017)
 - 2017 · [[meta-2017-zero-protocol]]: Building Zero protocol for fast, secure mobile connections (2017)
@@ -553,15 +557,23 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2018 · [[medium-2018-microservice-architecture]]: Microservice Architecture at Medium
 - 2018 · [[meta-2018-akkio]]: Managing data store locality at scale with Akkio (2018)
 - 2018 · [[meta-2018-backbone-zero-touch-provisioning]]: Scaling the Facebook backbone through Zero Touch Provisioning (2018)
+- 2018 · [[meta-2018-bolt]]: BOLT: tối ưu code layout của binary đã compile (2018)
+- 2018 · [[meta-2018-dns-over-tls]]: DNS over TLS giữa resolver và name server của Facebook (2018)
 - 2018 · [[meta-2018-fabric-aggregator]]: Fabric Aggregator: A flexible solution to our traffic demand (2018)
 - 2018 · [[meta-2018-fizz-tls13]]: Deploying TLS 1.3 at scale with Fizz, a performant open source TLS library (2018)
+- 2018 · [[meta-2018-global-events-production-engineers]]: Chuẩn bị Facebook Live cho đêm giao thừa (2018)
 - 2018 · [[meta-2018-hyperloglog-presto]]: HyperLogLog in Presto: A significantly faster way to handle cardinality estimation (2018)
 - 2018 · [[meta-2018-katran-l4-load-balancer]]: Open-sourcing Katran, a scalable network load balancer (2018)
 - 2018 · [[meta-2018-location-aware-distribution]]: Location-Aware Distribution: Configuring servers at scale (2018)
 - 2018 · [[meta-2018-messenger-storage]]: Migrating Messenger storage to optimize performance (2018)
+- 2018 · [[meta-2018-mobilelab]]: MobileLab: bắt regression hiệu năng mobile nhỏ tới 1% (2018)
 - 2018 · [[meta-2018-oomd]]: Open-sourcing oomd, a new approach to handling OOMs (2018)
 - 2018 · [[meta-2018-predictive-test-selection]]: Predictive test selection
+- 2018 · [[meta-2018-profilo]]: Profilo: tracing hiệu năng app Android trên production (2018)
+- 2018 · [[meta-2018-sapfix-sapienz]]: SapFix và Sapienz: tự tìm lỗi và đề xuất bản vá (2018)
 - 2018 · [[meta-2018-spiral-self-tuning]]: Spiral: Self-tuning services via real-time machine learning (2018)
+- 2018 · [[meta-2018-xars]]: XAR: executable tự chứa, mount thay vì giải nén (2018)
+- 2018 · [[meta-2018-zstandard-5-ways]]: Zstandard ở Facebook: năm cách dùng nén vượt quá thay zlib (2018)
 - 2018 · [[mozilla-2018-firefox-sync-private-by-design]]: Private by Design: How we built Firefox Sync
 - 2018 · [[netflix-2018-bai-hoc-cong-cu-observability]]: Lessons from Building Observability Tools at Netflix
 - 2018 · [[netflix-2018-edge-load-balancing]]: Rethinking Netflix's Edge Load Balancing
@@ -632,10 +644,14 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2019 · [[linkedin-2019-thirdeye-smart-alerts]]: Smart alerts in ThirdEye, LinkedIn's real-time monitoring platform
 - 2019 · [[lyft-2019-amundsen]]: Amundsen — Lyft's data discovery & metadata engine
 - 2019 · [[mercari-2019-giao-dich-thanh-toan]]: Payment Transaction Management in Microservices
+- 2019 · [[meta-2019-accelerator-modules]]: OAM: form factor chung cho accelerator module (2019)
+- 2019 · [[meta-2019-application-specific-hardware]]: Phần cứng chuyên dụng cho AI training, inference và video transcoding (2019)
 - 2019 · [[meta-2019-aria-presto]]: Aria Presto: Making table scan more efficient (2019)
 - 2019 · [[meta-2019-delos]]: Delos: simple, flexible storage for the Facebook control plane (2019)
 - 2019 · [[meta-2019-dhcplb-server]]: Extending DHCPLB: The path from load balancer to server (2019)
 - 2019 · [[meta-2019-f16-minipack]]: Reinventing Facebook's data center network (2019)
+- 2019 · [[meta-2019-hermes]]: Hermes: JavaScript engine tối ưu cho React Native trên mobile (2019)
+- 2019 · [[meta-2019-oil-vcache]]: OIL và VCache: abstraction cho file trên nhiều hệ thống storage (2019)
 - 2019 · [[meta-2019-scribe]]: Scribe: Transporting petabytes per hour via a distributed, buffered queueing system (2019)
 - 2019 · [[meta-2019-service-encryption]]: Building Facebook's service encryption infrastructure (2019)
 - 2019 · [[meta-2019-twine]]: Efficient, reliable cluster management at scale with Twine (2019)
