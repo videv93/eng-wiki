@@ -2506,6 +2506,52 @@ for k, add, story in [
 ]:
     name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
 
+# Đợt 76 (2026-12-08): luồng timeline theo công ty, Meta đợt 18: 16 bài priority 3 kế tiếp (8/2017–7/2019) qua đọc intro; không có công ty mới
+for k, add, story in [
+ ("meta", [
+  (2017, "3. Quy mô lớn", "FCR: service Thrift chạy lệnh trên hàng chục nghìn network device, giấu khác biệt vendor, có device database riêng và bulk_run song song; nền của active monitoring trong Robotron.", "meta-2017-fcr-command-runner"),
+  (2016, "3. Quy mô lớn", "facebook.com chuyển từ ba push mỗi ngày bằng cherry-pick sang push từ master mỗi vài giờ; 4/2017 toàn bộ web server chạy code từ master.", "meta-2017-rapid-release"),
+  (2017, "3. Quy mô lớn", "React 16 viết lại phần lõi giữ nguyên API: code mới nằm sau feature flag, dùng bộ test Jest làm tiêu chí parity, rollout từ messenger.com tới toàn site.", "meta-2017-react-16-rewrite"),
+  (2017, "3. Quy mô lớn", "Buck biên dịch Java nhanh hơn: bỏ qua class không dùng, rule pipelining, source-only stub generation; build Instagram nhanh hơn 30%.", "meta-2017-buck-android-compilation"),
+  (2017, "3. Quy mô lớn", "Chuẩn bị Facebook Live cho đêm giao thừa: ước lượng broadcast đồng thời tại đỉnh, gộp segment ghi 10 giây thành 20 giây, load test bằng shadow traffic; test 12/2017 lộ ca health check many-to-many.", "meta-2018-global-events-production-engineers"),
+  (2018, "3. Quy mô lớn", "Profilo: thư viện tracing hiệu năng mobile cho production, cấu hình từ xa, stack unwinder riêng; root cause regression cold start từ nhiều tháng xuống dưới một giờ.", "meta-2018-profilo"),
+  (2018, "3. Quy mô lớn", "BOLT sắp lại code layout của binary đã link theo profile từ perf; giảm CPU 2–15%, HHVM nhanh hơn tới 8%.", "meta-2018-bolt"),
+  (2018, "3. Quy mô lớn", "XAR thay PAR: file squashfs tự mount qua FUSE và unmount khi idle, không giải nén, start nhanh hơn cho tool Python/Node phân phối khắp fleet.", "meta-2018-xars"),
+  (2018, "3. Quy mô lớn", "SapFix sinh bản vá cho crash do Sapienz tìm ra (revert, template, mutation), tự kiểm rồi gửi người duyệt; không tự deploy.", "meta-2018-sapfix-sapienz"),
+  (2018, "3. Quy mô lớn", "MobileLab bắt regression mobile nhỏ tới 1% bằng framework A/A, khoá tần số CPU, proxy record/replay, tmpfs; false positive giảm 75% và tự bisect ra commit.", "meta-2018-mobilelab"),
+  (2018, "3. Quy mô lớn", "Zstandard sau khi thay zlib: multithread, long range mode, dictionary compression, managed compression dùng chung cho hàng trăm use case (ratio tốt hơn trung bình 50%).", "meta-2018-zstandard-5-ways"),
+  (2018, "3. Quy mô lớn", "Pilot DNS over TLS với Cloudflare giữa resolver và authoritative name server; p99 ngang UDP nhờ tái dùng kết nối và session resumption.", "meta-2018-dns-over-tls"),
+  (2019, "3. Quy mô lớn", "Hardware chuyên dụng: Zion (training, tách memory/compute/network), Kings Canyon (inference ASIC), Mount Shasta (video transcoding ASIC), Glow compiler vendor-agnostic.", "meta-2019-application-specific-hardware"),
+  (2019, "3. Quy mô lớn", "OAM, form factor mezzanine chung cho accelerator module (12 V/48 V, tới tám link x16), thay PCIe CEM; đóng góp cho OCP.", "meta-2019-accelerator-modules"),
+  (2019, "3. Quy mô lớn", "OIL+VCache: DAG cấu hình I/O theo từng file trên nhiều storage, read chờ thay vì báo lỗi quá end-of-file, distributed virtual memory làm cache layer.", "meta-2019-oil-vcache"),
+  (2019, "3. Quy mô lớn", "Hermes: JavaScript engine cho React Native, bytecode biên dịch trước, không JIT, GC riêng; tối ưu TTI, kích thước app và memory.", "meta-2019-hermes")],
+ " Đợt 76 đi tiếp priority 3 sang 8/2017–7/2019. Release và build: push từ master [[meta-2017-rapid-release]], Buck [[meta-2017-buck-android-compilation]], React 16 sau feature flag [[meta-2017-react-16-rewrite]]; hiệu năng client: Profilo [[meta-2018-profilo]], MobileLab [[meta-2018-mobilelab]], Hermes [[meta-2019-hermes]]; tối ưu và đóng gói: BOLT [[meta-2018-bolt]], XAR [[meta-2018-xars]], Zstandard [[meta-2018-zstandard-5-ways]]; tự động hoá: FCR cho network device [[meta-2017-fcr-command-runner]], SapFix [[meta-2018-sapfix-sapienz]]; vận hành: Facebook Live đêm giao thừa [[meta-2018-global-events-production-engineers]], DNS over TLS [[meta-2018-dns-over-tls]]; phần cứng và storage: hardware cho AI và transcoding [[meta-2019-application-specific-hardware]], OAM [[meta-2019-accelerator-modules]], OIL+VCache [[meta-2019-oil-vcache]]."),
+]:
+    name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
+
+# Đợt 77 (2026-12-09): luồng timeline theo công ty, Meta đợt 19: 16 bài priority 3 kế tiếp (9/2017–10/2021) qua đọc intro; không có công ty mới
+for k, add, story in [
+ ("meta", [
+  (2017, "3. Quy mô lớn", "Infer: phân tích inter-procedural bằng summary tính độc lập call site; trên OpenSSL capture 5 phút, phân tích đủ 22 phút, còn incremental chỉ 41 giây, nên gắn được vào code review.", "meta-2017-finding-inter-procedural-bugs-at-scale-w"),
+  (2019, "3. Quy mô lớn", "Cùng Mozilla và Chrome sửa web platform: isInputPending, đo bằng retired instruction counts, Self-Profiling API và BinAST để bỏ parse hàm không chạy.", "meta-2019-browser-contributions"),
+  (2019, "3. Quy mô lớn", "Zoncolan: static analysis source→sink trên hơn 100 triệu dòng Hack, chạy trên mọi diff, toàn codebase dưới 30 phút; 2018 giúp triage hơn 1.100 issue mức significant.", "meta-2019-zoncolan"),
+  (2019, "3. Quy mô lớn", "Off-Facebook Activity: ngắt liên kết thay vì xoá, vì data warehouse không sửa từng dòng; thay UID bằng SID rồi xoá mapping trong 48 giờ, MID cho đo lường, ASID kèm noise cho Login.", "meta-2019-off-facebook-activity"),
+  (2019, "3. Quy mô lớn", "Đề xuất báo event chống fraud bằng partially blind signature thay cho tín hiệu thiết bị; browser/OS tạo nonce, blinding factor và gắn đích vào chữ ký.", "meta-2019-partially-blind-signatures"),
+  (2019, "3. Quy mô lớn", "Delegated credentials cho TLS (cùng Cloudflare, Mozilla, IETF): server tự ký credential sống vài giờ bằng leaf certificate, bỏ phụ thuộc CA lúc cấp mới; cài trong Fizz.", "meta-2019-delegated-credentials"),
+  (2019, "3. Quy mô lớn", "COPA trên QUIC cho Facebook Live Android: A/B test so với CUBIC, BBR; RTT P90 giảm 27%, goodput P50 tăng 16,3%; 10% user cuối retransmit nhiều, nghi network policing.", "meta-2019-copa"),
+  (2019, "3. Quy mô lớn", "CCSM: contrast set mining liên tục cho crash, xử lý feature continuous bằng ANOVA không cần discretize; 60.000 crash report trong khoảng 8 phút, nhanh hơn 40 lần.", "meta-2019-ccsm"),
+  (2020, "3. Quy mô lớn", "Pysa: taint analysis cho Python dựng trên Pyre và thuật toán Zoncolan; chạy trên diff Instagram trong khoảng một giờ, nửa đầu 2020 bắt 44% issue của security engineer; open source.", "meta-2020-pysa"),
+  (2020, "3. Quy mô lớn", "Nemo: data discovery engine trên Unicorn, cá nhân hoá và hậu xếp hạng bằng GBDT; tỉ lệ tìm thành công tăng hơn 50% dù artifact gấp ba.", "meta-2020-nemo"),
+  (2018, "3. Quy mô lớn", "Probabilistic flakiness score: đo mức flaky từng test từ kết quả CI bằng Bayesian inference; test xấu đi bị loại khỏi change-based testing.", "meta-2020-probabilistic-flakiness"),
+  (2019, "3. Quy mô lớn", "Fix Fast: metric cost per developer, test trong IDE (signal sớm hơn 90%), loại bot noise, nút chuyển owner, multisect nhanh gấp ba, @NullSafe chặn land.", "meta-2021-fix-fast"),
+  (2021, "3. Quy mô lớn", "Reverse debugging: Intel PT thu liên tục vào circular buffer, eBPF probe báo crash trong vài ms, LLDB dựng cây lời gọi để tua ngược crash production.", "meta-2021-reverse-debugging"),
+  (2020, "3. Quy mô lớn", "Asicmon, Asimov, Atrace cho hàng trăm nghìn accelerator: metric trừu tượng, ngôn ngữ glue (onboard từ một tháng xuống dưới một tuần), trace từ xa; độ phủ metric từ 30% lên 75%.", "meta-2021-asicmon"),
+  (2019, "3. Quy mô lớn", "Superpack nén code (Dex, ARM, Hermes) bằng kỹ thuật compiler cộng nén; trung bình nhỏ hơn Zip mặc định của Android hơn 20%; đánh đổi là update delta lớn hơn.", "meta-2021-superpack"),
+  (2021, "3. Quy mô lớn", "Autonomous testing: integration test cho service Thrift với isolation bằng LD_PRELOAD và universal mock, fuzz tự sinh từ Thrift cộng request ghi lại; khoảng một phần ba service, hơn 1.000 bug.", "meta-2021-autonomous-testing")],
+ " Đợt 77 đi tiếp priority 3 sang 2017–2021, phần lớn là công cụ nội bộ: phân tích tĩnh Infer [[meta-2017-finding-inter-procedural-bugs-at-scale-w]], Zoncolan [[meta-2019-zoncolan]] và Pysa [[meta-2020-pysa]]; test và regression với flakiness [[meta-2020-probabilistic-flakiness]], Fix Fast [[meta-2021-fix-fast]] và autonomous testing [[meta-2021-autonomous-testing]]; debug và hạ tầng accelerator với reverse debugging [[meta-2021-reverse-debugging]], Asicmon [[meta-2021-asicmon]]; privacy và security với Off-Facebook Activity [[meta-2019-off-facebook-activity]], blind signature [[meta-2019-partially-blind-signatures]], delegated credentials [[meta-2019-delegated-credentials]]; client và transport với browser [[meta-2019-browser-contributions]], COPA [[meta-2019-copa]], Superpack [[meta-2021-superpack]]; crash analysis [[meta-2019-ccsm]] và data discovery [[meta-2020-nemo]]."),
+]:
+    name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
+
 # Đợt 78 (2026-12-10): luồng timeline theo công ty, Meta đợt 20: 16 bài priority 3 kế tiếp (2020–2023) qua đọc intro; không có công ty mới
 for k, add, story in [
  ("meta", [
