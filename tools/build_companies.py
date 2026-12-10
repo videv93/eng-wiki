@@ -2506,6 +2506,29 @@ for k, add, story in [
 ]:
     name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
 
+# Đợt 76 (2026-12-08): luồng timeline theo công ty, Meta đợt 18: 16 bài priority 3 kế tiếp (8/2017–7/2019) qua đọc intro; không có công ty mới
+for k, add, story in [
+ ("meta", [
+  (2017, "3. Quy mô lớn", "FCR: service Thrift chạy lệnh trên hàng chục nghìn network device, giấu khác biệt vendor, có device database riêng và bulk_run song song; nền của active monitoring trong Robotron.", "meta-2017-fcr-command-runner"),
+  (2016, "3. Quy mô lớn", "facebook.com chuyển từ ba push mỗi ngày bằng cherry-pick sang push từ master mỗi vài giờ; 4/2017 toàn bộ web server chạy code từ master.", "meta-2017-rapid-release"),
+  (2017, "3. Quy mô lớn", "React 16 viết lại phần lõi giữ nguyên API: code mới nằm sau feature flag, dùng bộ test Jest làm tiêu chí parity, rollout từ messenger.com tới toàn site.", "meta-2017-react-16-rewrite"),
+  (2017, "3. Quy mô lớn", "Buck biên dịch Java nhanh hơn: bỏ qua class không dùng, rule pipelining, source-only stub generation; build Instagram nhanh hơn 30%.", "meta-2017-buck-android-compilation"),
+  (2017, "3. Quy mô lớn", "Chuẩn bị Facebook Live cho đêm giao thừa: ước lượng broadcast đồng thời tại đỉnh, gộp segment ghi 10 giây thành 20 giây, load test bằng shadow traffic; test 12/2017 lộ ca health check many-to-many.", "meta-2018-global-events-production-engineers"),
+  (2018, "3. Quy mô lớn", "Profilo: thư viện tracing hiệu năng mobile cho production, cấu hình từ xa, stack unwinder riêng; root cause regression cold start từ nhiều tháng xuống dưới một giờ.", "meta-2018-profilo"),
+  (2018, "3. Quy mô lớn", "BOLT sắp lại code layout của binary đã link theo profile từ perf; giảm CPU 2–15%, HHVM nhanh hơn tới 8%.", "meta-2018-bolt"),
+  (2018, "3. Quy mô lớn", "XAR thay PAR: file squashfs tự mount qua FUSE và unmount khi idle, không giải nén, start nhanh hơn cho tool Python/Node phân phối khắp fleet.", "meta-2018-xars"),
+  (2018, "3. Quy mô lớn", "SapFix sinh bản vá cho crash do Sapienz tìm ra (revert, template, mutation), tự kiểm rồi gửi người duyệt; không tự deploy.", "meta-2018-sapfix-sapienz"),
+  (2018, "3. Quy mô lớn", "MobileLab bắt regression mobile nhỏ tới 1% bằng framework A/A, khoá tần số CPU, proxy record/replay, tmpfs; false positive giảm 75% và tự bisect ra commit.", "meta-2018-mobilelab"),
+  (2018, "3. Quy mô lớn", "Zstandard sau khi thay zlib: multithread, long range mode, dictionary compression, managed compression dùng chung cho hàng trăm use case (ratio tốt hơn trung bình 50%).", "meta-2018-zstandard-5-ways"),
+  (2018, "3. Quy mô lớn", "Pilot DNS over TLS với Cloudflare giữa resolver và authoritative name server; p99 ngang UDP nhờ tái dùng kết nối và session resumption.", "meta-2018-dns-over-tls"),
+  (2019, "3. Quy mô lớn", "Hardware chuyên dụng: Zion (training, tách memory/compute/network), Kings Canyon (inference ASIC), Mount Shasta (video transcoding ASIC), Glow compiler vendor-agnostic.", "meta-2019-application-specific-hardware"),
+  (2019, "3. Quy mô lớn", "OAM, form factor mezzanine chung cho accelerator module (12 V/48 V, tới tám link x16), thay PCIe CEM; đóng góp cho OCP.", "meta-2019-accelerator-modules"),
+  (2019, "3. Quy mô lớn", "OIL+VCache: DAG cấu hình I/O theo từng file trên nhiều storage, read chờ thay vì báo lỗi quá end-of-file, distributed virtual memory làm cache layer.", "meta-2019-oil-vcache"),
+  (2019, "3. Quy mô lớn", "Hermes: JavaScript engine cho React Native, bytecode biên dịch trước, không JIT, GC riêng; tối ưu TTI, kích thước app và memory.", "meta-2019-hermes")],
+ " Đợt 76 đi tiếp priority 3 sang 8/2017–7/2019. Release và build: push từ master [[meta-2017-rapid-release]], Buck [[meta-2017-buck-android-compilation]], React 16 sau feature flag [[meta-2017-react-16-rewrite]]; hiệu năng client: Profilo [[meta-2018-profilo]], MobileLab [[meta-2018-mobilelab]], Hermes [[meta-2019-hermes]]; tối ưu và đóng gói: BOLT [[meta-2018-bolt]], XAR [[meta-2018-xars]], Zstandard [[meta-2018-zstandard-5-ways]]; tự động hoá: FCR cho network device [[meta-2017-fcr-command-runner]], SapFix [[meta-2018-sapfix-sapienz]]; vận hành: Facebook Live đêm giao thừa [[meta-2018-global-events-production-engineers]], DNS over TLS [[meta-2018-dns-over-tls]]; phần cứng và storage: hardware cho AI và transcoding [[meta-2019-application-specific-hardware]], OAM [[meta-2019-accelerator-modules]], OIL+VCache [[meta-2019-oil-vcache]]."),
+]:
+    name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
+
 # Đợt 77 (2026-12-09): luồng timeline theo công ty, Meta đợt 19: 16 bài priority 3 kế tiếp (9/2017–10/2021) qua đọc intro; không có công ty mới
 for k, add, story in [
  ("meta", [

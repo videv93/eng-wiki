@@ -5305,6 +5305,72 @@
    "do-tin-cay-va-multi-region",
    "deploy-va-release-an-toan"
   ],
+  "meta-2019-oil-vcache": [
+   "tach-compute-va-storage",
+   "cache-va-invalidation"
+  ],
+  "meta-2017-rapid-release": [
+   "deploy-va-release-an-toan",
+   "ci-va-build-quy-mo-lon"
+  ],
+  "meta-2018-sapfix-sapienz": [
+   "kiem-thu-do-tin-cay",
+   "tu-dong-hoa-van-hanh"
+  ],
+  "meta-2019-application-specific-hardware": [
+   "chi-phi-ha-tang",
+   "nen-tang-ml",
+   "tach-compute-va-storage"
+  ],
+  "meta-2018-xars": [
+   "quan-ly-fleet-va-migrate-code",
+   "bao-mat-ha-tang-va-secret"
+  ],
+  "meta-2018-zstandard-5-ways": [
+   "chi-phi-ha-tang",
+   "cache-va-invalidation",
+   "pipeline-du-lieu-va-analytics"
+  ],
+  "meta-2017-buck-android-compilation": [
+   "ci-va-build-quy-mo-lon"
+  ],
+  "meta-2017-fcr-command-runner": [
+   "tu-dong-hoa-van-hanh",
+   "nen-tang-noi-bo-cho-service"
+  ],
+  "meta-2018-global-events-production-engineers": [
+   "load-test-va-capacity",
+   "load-shedding-va-backpressure",
+   "tu-dong-hoa-van-hanh"
+  ],
+  "meta-2018-profilo": [
+   "observability-va-monitoring",
+   "kien-truc-frontend"
+  ],
+  "meta-2019-hermes": [
+   "kien-truc-frontend",
+   "doi-ngon-ngu-va-runtime"
+  ],
+  "meta-2018-bolt": [
+   "chi-phi-ha-tang"
+  ],
+  "meta-2019-accelerator-modules": [
+   "chi-phi-ha-tang",
+   "nen-tang-ml"
+  ],
+  "meta-2018-mobilelab": [
+   "kiem-thu-do-tin-cay",
+   "kien-truc-frontend"
+  ],
+  "meta-2017-react-16-rewrite": [
+   "kien-truc-frontend",
+   "migration-khong-downtime",
+   "deploy-va-release-an-toan"
+  ],
+  "meta-2018-dns-over-tls": [
+   "ma-hoa-dau-cuoi-va-quyen-rieng-tu",
+   "he-thong-do-tre-thap"
+  ],
   "meta-2019-off-facebook-activity": [
    "pipeline-du-lieu-va-analytics",
    "ma-hoa-dau-cuoi-va-quyen-rieng-tu"
@@ -6590,6 +6656,22 @@
   "https://engineering.fb.com/2017/05/24/android/managing-resources-for-large-scale-testing/": "meta-2017-one-world-test-resources",
   "https://engineering.fb.com/2017/05/24/developer-tools/jupiter-a-high-performance-job-matching-service/": "meta-2017-jupiter-job-matching",
   "https://engineering.fb.com/2017/08/21/networking-traffic/steering-oceans-of-content-to-the-world/": "meta-2017-edge-fabric",
+  "https://engineering.fb.com/2017/08/28/networking-traffic/fcr-open-source-command-runner-for-network-devices/": "meta-2017-fcr-command-runner",
+  "https://engineering.fb.com/2017/08/31/web/rapid-release-at-massive-scale/": "meta-2017-rapid-release",
+  "https://engineering.fb.com/2017/09/26/web/react-16-a-look-inside-an-api-compatible-rewrite-of-our-frontend-ui-library/": "meta-2017-react-16-rewrite",
+  "https://engineering.fb.com/2017/11/09/android/rethinking-android-app-compilation-with-buck/": "meta-2017-buck-android-compilation",
+  "https://engineering.fb.com/2018/02/12/production-engineering/how-production-engineers-support-global-events-on-facebook/": "meta-2018-global-events-production-engineers",
+  "https://engineering.fb.com/2018/03/13/android/profilo-understanding-app-performance-in-the-wild/": "meta-2018-profilo",
+  "https://engineering.fb.com/2018/06/19/data-infrastructure/accelerate-large-scale-applications-with-bolt/": "meta-2018-bolt",
+  "https://engineering.fb.com/2018/07/13/data-infrastructure/xars-a-more-efficient-open-source-system-for-self-contained-executables/": "meta-2018-xars",
+  "https://engineering.fb.com/2018/09/13/developer-tools/finding-and-fixing-software-bugs-automatically-with-sapfix-and-sapienz/": "meta-2018-sapfix-sapienz",
+  "https://engineering.fb.com/2018/10/19/android/mobilelab/": "meta-2018-mobilelab",
+  "https://engineering.fb.com/2018/12/19/core-infra/zstandard/": "meta-2018-zstandard-5-ways",
+  "https://engineering.fb.com/2018/12/21/security/dns-over-tls/": "meta-2018-dns-over-tls",
+  "https://engineering.fb.com/2019/03/14/data-center-engineering/accelerating-infrastructure/": "meta-2019-application-specific-hardware",
+  "https://engineering.fb.com/2019/03/14/data-center-engineering/accelerator-modules/": "meta-2019-accelerator-modules",
+  "https://engineering.fb.com/2019/07/09/video-engineering/oil-vcache/": "meta-2019-oil-vcache",
+  "https://engineering.fb.com/2019/07/12/android/hermes/": "meta-2019-hermes",
   "https://engineering.fb.com/2017/09/06/android/finding-inter-procedural-bugs-at-scale-with-infer-static-analyzer/": "meta-2017-finding-inter-procedural-bugs-at-scale-w",
   "https://engineering.fb.com/2019/06/20/web/browser-contributions/": "meta-2019-browser-contributions",
   "https://engineering.fb.com/2019/08/15/security/zoncolan/": "meta-2019-zoncolan",
@@ -6916,6 +6998,13 @@
   "https://engineering.fb.com/2017/04/18/web/building-virtual-reality-experiences-on-the-web-with-react-vr/": "Meta 2017: thông báo framework React VR (đợt 75, queue Meta P3)",
   "https://engineering.fb.com/2017/05/05/production-engineering/onlineschemachange-rebuilt-in-python/": "Meta 2017: thông báo bản Python của OnlineSchemaChange, 543 từ, chỉ liệt kê điểm mới (đợt 75, queue Meta P3)",
   "https://engineering.fb.com/2017/06/08/core-infra/accelerating-machine-learning-for-computer-vision/": "Meta 2017: recap hội nghị Data @Scale, 224 từ (đợt 75, queue Meta P3)",
+  "https://engineering.fb.com/2018/04/10/video-engineering/av1-beats-x264-and-libvpx-vp9-in-practical-use-case/": "Meta 2018: báo cáo benchmark codec AV1 (số liệu nén so với x264/VP9), không phải quyết định hệ thống (đợt 76, queue Meta P3)",
+  "https://engineering.fb.com/2018/05/02/developer-tools/onnx-expansion-speeds-ai-development/": "Meta 2018: thông báo mở rộng hệ sinh thái ONNX (đợt 76, queue Meta P3)",
+  "https://engineering.fb.com/2018/06/05/data-center-engineering/statepoint-liquid-cooling/": "Meta 2018: giới thiệu hệ thống làm mát SPLC cùng Nortek, thiên về sản phẩm phần cứng (đợt 76, queue Meta P3)",
+  "https://engineering.fb.com/2018/06/12/core-infra/building-data-science-teams-to-have-an-impact-at-scale/": "Meta 2018: bài về cách xây đội data science (tổ chức, đợt 76, queue Meta P3)",
+  "https://engineering.fb.com/2018/10/09/web/safety-check-for-workplace/": "Meta 2018: tính năng sản phẩm Safety Check cho Workplace (đợt 76, queue Meta P3)",
+  "https://engineering.fb.com/2019/01/14/data-center-engineering/singapore-data-center/": "Meta 2019: thông báo data center Singapore, 827 từ, nội dung chính là video (đợt 76, queue Meta P3)",
+  "https://engineering.fb.com/2018/05/02/developer-tools/sapienz-intelligent-automated-software-testing-at-scale/": "Meta 2018: tổng quan công cụ Sapienz, 714 từ; ý chính (search-based testing, báo cáo qua UI) nằm ở bài SapFix và Sapienz (đợt 76, queue Meta P3)",
   "https://engineering.fb.com/2018/04/24/video-engineering/facebook-video-adds-av1-support/": "Meta 2018: thông báo thêm hỗ trợ thử nghiệm AV1 cho Facebook video, 594 từ (đợt 77, queue Meta P3)",
   "https://engineering.fb.com/2019/02/07/data-center-engineering/los-lunas-data-center/": "Meta 2019: thông báo mở data center Los Lunas, fetch chỉ 1.783 ký tự (đợt 77, queue Meta P3)",
   "https://engineering.fb.com/2019/12/02/security/data-transfer-project/": "Meta 2019: giới thiệu dự án Data Transfer Project và cách tham gia, không có quyết định hệ thống riêng (đợt 77, queue Meta P3)",
