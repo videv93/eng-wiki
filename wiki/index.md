@@ -54,8 +54,8 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 
 ## Deep-dives
 - [[bat-regression-hieu-nang-client]]: Bắt regression hiệu năng trước khi user thấy: Facebook dựng hệ đo cho app và web (2012–2016) (trả phí)
-- [[dinh-tai-co-hen-truoc]]: Đỉnh tải có hẹn trước: chuẩn bị cho ngày sự kiện, từ Facebook 2008 tới Meta 2026 (trả phí)
 - [[cluster-training-ai-o-meta]]: Hàng chục nghìn GPU chạy cùng một nhịp: Meta dựng cluster training AI (2022–2026) (trả phí)
+- [[dinh-tai-co-hen-truoc]]: Đỉnh tải có hẹn trước: chuẩn bị cho ngày sự kiện, từ Facebook 2008 tới Meta 2026 (trả phí)
 - [[mysql-o-facebook-meta-2008-2023]]: Giữ MySQL, thay mọi thứ bên dưới: 15 năm MySQL ở Facebook và Meta (2008–2023) (trả phí)
 - [[tai-do-chinh-he-thong-tao-ra]]: Khi chính hệ thống là đám đông: tải tự gây ra (2006–2026) (trả phí)
 
@@ -131,7 +131,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - [[memgraph]]: Memgraph (2026–2026, 3 nguồn)
 - [[memsql]]: MemSQL (SingleStore) (2012–2012, 1 nguồn)
 - [[mercari]]: Mercari (2019–2026, 25 nguồn)
-- [[meta]]: Meta (2008–2026, 275 nguồn)
+- [[meta]]: Meta (2008–2026, 291 nguồn)
 - [[microsoft]]: Microsoft (2021–2021, 1 nguồn)
 - [[miro]]: Miro (2020–2023, 4 nguồn)
 - [[monzo]]: Monzo (2019–2024, 9 nguồn)
@@ -723,6 +723,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2020 · [[meta-2020-facebook-com-tech-stack]]: Rebuilding our tech stack for the new Facebook.com
 - 2020 · [[meta-2020-hardware-remediation]]: How Facebook keeps its large-scale infrastructure hardware up and running (2020)
 - 2020 · [[meta-2020-health-compass-incident-tracker]]: Preventing performance regressions with Health Compass and Incident Tracker (2020)
+- 2020 · [[meta-2020-how-instagram-suggests-new-content]]: How Instagram suggests new content (2020)
 - 2020 · [[meta-2020-live-streaming]]: How we scale Live streaming for millions of viewers simultaneously (2020)
 - 2020 · [[meta-2020-messenger-lightspeed]]: Project LightSpeed: Rewriting the Messenger codebase for a faster, smaller, and simpler messaging app (2020)
 - 2020 · [[meta-2020-ntp-time-service]]: Building a more accurate time service at Facebook scale (2020)
@@ -809,6 +810,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2021 · [[meta-2021-enforcing-encryption]]: Enforcing encryption at scale (2021)
 - 2021 · [[meta-2021-foqs]]: FOQS: Scaling a distributed priority queue (2021)
 - 2021 · [[meta-2021-kangaroo]]: Kangaroo: A new flash cache optimized for tiny objects (2021)
+- 2021 · [[meta-2021-linear-programming]]: A linear programming approach for optimizing features in ML models (2021)
 - 2021 · [[meta-2021-minesweeper]]: Minesweeper automates root cause analysis as a first-line defense against bugs (2021)
 - 2021 · [[meta-2021-mysql-8]]: Migrating Facebook to MySQL 8.0 (2021)
 - 2021 · [[meta-2021-network-hose]]: Network hose: Managing uncertain network demand with model simplicity (2021)
@@ -905,11 +907,14 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2022 · [[meta-2022-anonymous-credential-service]]: De-identified authentication at scale (Anonymous Credential Service)
 - 2022 · [[meta-2022-belljar]]: BellJar: A new framework for testing system recoverability at scale (2022)
 - 2022 · [[meta-2022-cache-made-consistent]]: Cache made consistent: Meta's cache invalidation solution
+- 2022 · [[meta-2022-cloud-gaming-infrastructure]]: Under the hood: Meta's cloud gaming infrastructure (2022)
 - 2022 · [[meta-2022-code-review-time]]: Move faster, wait less: Improving code review time at Meta (2022)
 - 2022 · [[meta-2022-delta]]: Delta: A highly available, strongly consistent storage service using chain replication (2022)
+- 2022 · [[meta-2022-federated-learning-differential-privacy]]: Applying federated learning to protect data on mobile devices (2022)
 - 2022 · [[meta-2022-foqs-disaster-ready]]: FOQS: Making a distributed priority queue disaster-ready (2022)
 - 2022 · [[meta-2022-global-capacity-management]]: Viewing the world as a computer: Global capacity management (2022)
 - 2022 · [[meta-2022-instagram-video-compute]]: Reducing Instagram's basic video compute time by 94 percent (2022)
+- 2022 · [[meta-2022-java-nullsafe]]: Retrofitting null-safety onto Java at Meta (2022)
 - 2022 · [[meta-2022-logdevice-flexible-paxos]]: Augmenting Flexible Paxos in LogDevice to improve read availability (2022)
 - 2022 · [[meta-2022-ml-data-ingestion]]: Scaling data ingestion for machine learning training at Meta (2022)
 - 2022 · [[meta-2022-network-entitlement]]: Network Entitlement: A contract-based network sharing solution (2022)
@@ -917,6 +922,8 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2022 · [[meta-2022-ptp-deployment]]: How Precision Time Protocol is being deployed at Meta (2022)
 - 2022 · [[meta-2022-ptp-future-computing]]: PTP: Timing accuracy and precision for the future of computing (2022)
 - 2022 · [[meta-2022-silent-errors]]: Detecting silent errors in the wild: Combining two novel approaches to quickly detect silent data corruptions at scale (2022)
+- 2022 · [[meta-2022-static-analysis-sql-queries]]: Enabling static analysis of SQL queries at Meta (2022)
+- 2022 · [[meta-2022-thermal-simulation-data-centers]]: How thermal simulation helps optimize Meta's data centers (2022)
 - 2022 · [[meta-2022-transparent-memory-offloading]]: Transparent memory offloading: more memory at a fraction of the cost and power (2022)
 - 2022 · [[meta-2022-tulip]]: Tulip: Schematizing Meta's data platform (2022)
 - 2022 · [[monzo-2022-argo-rollouts]]: Argo Rollouts at scale: Bringing Automated Rollbacks to 2,100+ services at Monzo
@@ -991,13 +998,22 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2023 · [[jepsen-2023-mysql-8-0-34]]: Jepsen: MySQL 8.0.34
 - 2023 · [[linkedin-2023-liquid-ket-noi]]: How LIquid Connects Everything So Our Members Can Do Anything
 - 2023 · [[linkedin-2023-profile-datastore]]: Upscaling LinkedIn's Profile Datastore While Reducing Costs
+- 2023 · [[meta-2023-arcadia-ai-simulator]]: Arcadia: An end-to-end AI system performance simulator (2023)
 - 2023 · [[meta-2023-async-computing-learnings]]: Asynchronous computing at Meta: Overview and learnings (2023)
+- 2023 · [[meta-2023-automating-data-removal]]: Automating data removal (2023)
+- 2023 · [[meta-2023-automating-dead-code-cleanup]]: Automating dead code cleanup (2023)
+- 2023 · [[meta-2023-automating-product-deprecation]]: Automating product deprecation (2023)
+- 2023 · [[meta-2023-av1-reels]]: How Meta brought AV1 to Reels (2023)
 - 2023 · [[meta-2023-buck2]]: Build faster with Buck2: Our open source build system (2023)
+- 2023 · [[meta-2023-end-to-end-security-messenger]]: Building end-to-end security for Messenger (2023)
 - 2023 · [[meta-2023-facebook-ios-architecture]]: The evolution of Facebook's iOS app architecture (2023)
 - 2023 · [[meta-2023-ha-tang-threads]]: How Meta built the infrastructure for Threads (2023)
+- 2023 · [[meta-2023-hawkeye-ai-debugging]]: AI debugging at Meta with HawkEye (2023)
 - 2023 · [[meta-2023-instagram-explore]]: Scaling the Instagram Explore recommendations system (2023)
 - 2023 · [[meta-2023-millisampler]]: A fine-grained network traffic analysis with Millisampler (2023)
 - 2023 · [[meta-2023-mysql-raft]]: Building and deploying MySQL Raft at Meta (2023)
+- 2023 · [[meta-2023-scheduling-jupyter-notebooks]]: Scheduling Jupyter Notebooks at Meta (2023)
+- 2023 · [[meta-2023-short-lived-certificates]]: Using short-lived certificates to protect TLS secrets (2023)
 - 2023 · [[meta-2023-tulip-migration]]: Tulip: Modernizing Meta's data platform (2023)
 - 2023 · [[miro-2023-contract-testing-tu-openapi]]: How the Miro Developer Platform leverages contract testing
 - 2023 · [[monzo-2023-giam-tai-khi-spike]]: Protecting our platform from spikes in usage by reducing load from the Monzo app

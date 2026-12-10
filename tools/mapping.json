@@ -5304,6 +5304,74 @@
   "meta-2017-express-backbone": [
    "do-tin-cay-va-multi-region",
    "deploy-va-release-an-toan"
+  ],
+  "meta-2021-linear-programming": [
+   "nen-tang-ml",
+   "load-test-va-capacity",
+   "chi-phi-ha-tang"
+  ],
+  "meta-2023-short-lived-certificates": [
+   "bao-mat-ha-tang-va-secret",
+   "deploy-va-release-an-toan"
+  ],
+  "meta-2023-arcadia-ai-simulator": [
+   "nen-tang-ml",
+   "load-test-va-capacity"
+  ],
+  "meta-2022-cloud-gaming-infrastructure": [
+   "he-thong-do-tre-thap",
+   "realtime-va-fan-out",
+   "bao-mat-ha-tang-va-secret"
+  ],
+  "meta-2022-java-nullsafe": [
+   "quan-ly-fleet-va-migrate-code",
+   "kiem-thu-do-tin-cay",
+   "doi-ngon-ngu-va-runtime"
+  ],
+  "meta-2023-scheduling-jupyter-notebooks": [
+   "pipeline-du-lieu-va-analytics",
+   "bao-mat-ha-tang-va-secret"
+  ],
+  "meta-2023-automating-dead-code-cleanup": [
+   "quan-ly-fleet-va-migrate-code",
+   "tu-dong-hoa-van-hanh"
+  ],
+  "meta-2023-automating-product-deprecation": [
+   "quan-ly-fleet-va-migrate-code",
+   "tu-dong-hoa-van-hanh"
+  ],
+  "meta-2023-end-to-end-security-messenger": [
+   "ma-hoa-dau-cuoi-va-quyen-rieng-tu",
+   "bao-mat-ha-tang-va-secret"
+  ],
+  "meta-2020-how-instagram-suggests-new-content": [
+   "nen-tang-ml",
+   "thu-nghiem-ab-va-experimentation"
+  ],
+  "meta-2022-static-analysis-sql-queries": [
+   "pipeline-du-lieu-va-analytics",
+   "query-planner-va-hieu-nang-truy-van"
+  ],
+  "meta-2023-av1-reels": [
+   "he-thong-do-tre-thap",
+   "chi-phi-ha-tang"
+  ],
+  "meta-2023-automating-data-removal": [
+   "quan-ly-fleet-va-migrate-code",
+   "tu-dong-hoa-van-hanh"
+  ],
+  "meta-2022-thermal-simulation-data-centers": [
+   "do-tin-cay-va-multi-region",
+   "chi-phi-ha-tang"
+  ],
+  "meta-2023-hawkeye-ai-debugging": [
+   "nen-tang-ml",
+   "observability-va-monitoring",
+   "xu-ly-su-co-va-on-call"
+  ],
+  "meta-2022-federated-learning-differential-privacy": [
+   "nen-tang-ml",
+   "ma-hoa-dau-cuoi-va-quyen-rieng-tu"
   ]
  },
  "url_slug": {
@@ -6526,7 +6594,23 @@
   "https://engineering.fb.com/2017/05/01/data-center-engineering/building-express-backbone-facebook-s-new-long-haul-network/": "meta-2017-express-backbone",
   "https://engineering.fb.com/2017/05/24/android/managing-resources-for-large-scale-testing/": "meta-2017-one-world-test-resources",
   "https://engineering.fb.com/2017/05/24/developer-tools/jupiter-a-high-performance-job-matching-service/": "meta-2017-jupiter-job-matching",
-  "https://engineering.fb.com/2017/08/21/networking-traffic/steering-oceans-of-content-to-the-world/": "meta-2017-edge-fabric"
+  "https://engineering.fb.com/2017/08/21/networking-traffic/steering-oceans-of-content-to-the-world/": "meta-2017-edge-fabric",
+  "https://engineering.fb.com/2022/06/09/web/cloud-gaming-infrastructure/": "meta-2022-cloud-gaming-infrastructure",
+  "https://engineering.fb.com/2022/06/14/production-engineering/federated-learning-differential-privacy/": "meta-2022-federated-learning-differential-privacy",
+  "https://engineering.fb.com/2022/09/14/data-center-engineering/data-centers-meta-thermal-simulation-optimization/": "meta-2022-thermal-simulation-data-centers",
+  "https://engineering.fb.com/2022/11/22/developer-tools/meta-java-nullsafe/": "meta-2022-java-nullsafe",
+  "https://engineering.fb.com/2022/11/30/data-infrastructure/static-analysis-sql-queries/": "meta-2022-static-analysis-sql-queries",
+  "https://engineering.fb.com/2023/02/21/video-engineering/av1-codec-facebook-instagram-reels/": "meta-2023-av1-reels",
+  "https://engineering.fb.com/2023/08/07/security/short-lived-certificates-protect-tls-secrets/": "meta-2023-short-lived-certificates",
+  "https://engineering.fb.com/2023/08/29/security/scheduling-jupyter-notebooks-meta/": "meta-2023-scheduling-jupyter-notebooks",
+  "https://engineering.fb.com/2023/09/07/data-infrastructure/arcadia-end-to-end-ai-system-performance-simulator/": "meta-2023-arcadia-ai-simulator",
+  "https://engineering.fb.com/2023/10/17/data-infrastructure/automating-product-deprecation-meta/": "meta-2023-automating-product-deprecation",
+  "https://engineering.fb.com/2023/10/24/data-infrastructure/automating-dead-code-cleanup/": "meta-2023-automating-dead-code-cleanup",
+  "https://engineering.fb.com/2023/10/31/data-infrastructure/automating-data-removal/": "meta-2023-automating-data-removal",
+  "https://engineering.fb.com/2023/12/06/security/building-end-to-end-security-for-messenger/": "meta-2023-end-to-end-security-messenger",
+  "https://engineering.fb.com/2023/12/19/data-infrastructure/hawkeye-ai-debugging-meta/": "meta-2023-hawkeye-ai-debugging",
+  "https://engineering.fb.com/2020/12/10/web/how-instagram-suggests-new-content/": "meta-2020-how-instagram-suggests-new-content",
+  "https://engineering.fb.com/2021/07/29/data-infrastructure/linear-programming/": "meta-2021-linear-programming"
  },
  "skipped": {
   "https://engineering.zalando.com/posts/2016/07/scaling-our-tech-organization-and-architecture.html": "chỉ là link video talk, không có nội dung",
@@ -6829,6 +6913,11 @@
   "https://engineering.fb.com/2017/03/08/developer-tools/the-software-ecosystem-for-storage-hardware/": "Meta 2017: thông báo Disaggregate Lab và phần mềm storage của đối tác, 529 từ (đợt 75, queue Meta P3)",
   "https://engineering.fb.com/2017/04/18/web/building-virtual-reality-experiences-on-the-web-with-react-vr/": "Meta 2017: thông báo framework React VR (đợt 75, queue Meta P3)",
   "https://engineering.fb.com/2017/05/05/production-engineering/onlineschemachange-rebuilt-in-python/": "Meta 2017: thông báo bản Python của OnlineSchemaChange, 543 từ, chỉ liệt kê điểm mới (đợt 75, queue Meta P3)",
-  "https://engineering.fb.com/2017/06/08/core-infra/accelerating-machine-learning-for-computer-vision/": "Meta 2017: recap hội nghị Data @Scale, 224 từ (đợt 75, queue Meta P3)"
+  "https://engineering.fb.com/2017/06/08/core-infra/accelerating-machine-learning-for-computer-vision/": "Meta 2017: recap hội nghị Data @Scale, 224 từ (đợt 75, queue Meta P3)",
+  "https://engineering.fb.com/2022/03/15/developer-tools/vespa/": "tóm tắt nghiên cứu một kỹ thuật dự đoán branch bằng ML, không phải quyết định hay incident (đợt 78)",
+  "https://engineering.fb.com/2022/07/18/developer-tools/building-text-animations-for-instagram-stories/": "tính năng UI (text style, animation Stories), chỉ có một quyết định font Android nhỏ (đợt 78)",
+  "https://engineering.fb.com/2022/07/20/security/hermes-quicksort-to-run-doom/": "điều tra một lỗ hổng bug bounty và exploit, không phải quyết định hạ tầng hay incident (đợt 78)",
+  "https://engineering.fb.com/2022/07/28/security/five-security-principles-for-billions-of-messages-across-metas-apps/": "liệt kê năm nguyên tắc bảo mật, không có quyết định kỹ thuật cụ thể (đợt 78)",
+  "https://engineering.fb.com/2023/04/11/video-engineering/high-quality-audio-xhe-aac-codec-meta/": "thông báo áp dụng codec xHE-AAC, chủ yếu liệt kê lợi ích (đợt 78)"
  }
 }
