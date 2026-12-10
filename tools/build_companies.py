@@ -2552,6 +2552,29 @@ for k, add, story in [
 ]:
     name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
 
+# Đợt 78 (2026-12-10): luồng timeline theo công ty, Meta đợt 20: 16 bài priority 3 kế tiếp (2020–2023) qua đọc intro; không có công ty mới
+for k, add, story in [
+ ("meta", [
+  (2020, "3. Quy mô lớn", "Suggested Posts của Instagram: candidate generation bằng seed qua KNN (account embedding, co-occurrence), xếp hạng bằng value model log-linear, nguyên tắc feels like home ép nguồn bám Home Feed.", "meta-2020-how-instagram-suggests-new-content"),
+  (2021, "3. Quy mô lớn", "Chọn feature cho model ads bằng linear programming: tối đa gain dưới ràng buộc capacity của từng service, có cả lựa chọn nén feature.", "meta-2021-linear-programming"),
+  (2022, "3. Quy mô lớn", "Cloud gaming: edge site gần người chơi, GPU NVIDIA Ampere, encode bằng GPU, stream WebRTC/SRTP, tách biệt hoàn toàn khỏi core data infrastructure.", "meta-2022-cloud-gaming-infrastructure"),
+  (2022, "3. Quy mô lớn", "Federated learning kèm differential privacy cho mobile: thiết bị học cục bộ, thêm noise trước khi cập nhật global model; developer speed chậm hơn ML tập trung vài bậc.", "meta-2022-federated-learning-differential-privacy"),
+  (2022, "3. Quy mô lớn", "Thermal simulator dựa vật lý cho data hall, kiểm chứng bằng bão Texas 2/2021 với MAE 0,5 °F cho supply air temperature.", "meta-2022-thermal-simulation-data-centers"),
+  (2019, "3. Quy mô lớn", "Dự án 0NPE: Nullsafe cho Java (type inference trên CFG, ba tier code, quick fix); Instagram Android từ 3% lên 90% code tuân thủ, NPE production giảm 27%.", "meta-2022-java-nullsafe"),
+  (2022, "3. Quy mô lớn", "UPM biến SQL thành semantic tree dùng chung cho linter, type check theo user-defined type và column-level data lineage trên Presto, Spark, XStream.", "meta-2022-static-analysis-sql-queries"),
+  (2022, "3. Quy mô lớn", "AV1 cho Reels: SVT-AV1 và dav1d, encode ABR hai giai đoạn hybrid hardware/software; iPhone tuần đầu giảm bit rate 12%.", "meta-2023-av1-reels"),
+  (2023, "3. Quy mô lớn", "Short-lived certificate cho TLS ở edge: private key lộ tối đa 10 ngày, rotate mỗi ngày qua OffloadService, cấp cert sớm để CA không nằm trên critical path.", "meta-2023-short-lived-certificates"),
+  (2023, "3. Quy mô lớn", "Schedule Jupyter notebook qua BentoOperator trong Dataswarm: container không network, đọc ghi dữ liệu qua custom cell trong suốt để giữ lineage và privacy.", "meta-2023-scheduling-jupyter-notebooks"),
+  (2023, "3. Quy mô lớn", "Arcadia mô phỏng compute, memory, network của AI training cluster, workload synthesizer học từ production, làm source of truth chung của các team.", "meta-2023-arcadia-ai-simulator"),
+  (2023, "3. Quy mô lớn", "SCARF phần một: workflow gỡ product với deletion roadmap tính từ dependency graph; asset có metric sử dụng thì chặn xoá tự động.", "meta-2023-automating-product-deprecation"),
+  (2023, "3. Quy mô lớn", "SCARF phần hai: dead code subsystem trên augmented dependency graph (Glean cộng tín hiệu runtime), tự xoá hơn 100 triệu dòng trong hơn 370.000 change request sau năm năm.", "meta-2023-automating-dead-code-cleanup"),
+  (2023, "3. Quy mô lớn", "SCARF phần ba: xoá loại dữ liệu không dùng sau thời gian chặn đọc ghi làm dry run; trong một năm qua 12,8 triệu loại dữ liệu ở 21 data system.", "meta-2023-automating-data-removal"),
+  (2023, "3. Quy mô lớn", "Messenger bật E2EE mặc định: multi-device, web, tính năng viết lại và Labyrinth lưu lịch sử mã hoá trên server.", "meta-2023-end-to-end-security-messenger"),
+  (2023, "3. Quy mô lớn", "HawkEye debug ML theo decision tree từ product tới snapshot, feature, lineage và dữ liệu train; tương quan real-time trước, feature ablation sau.", "meta-2023-hawkeye-ai-debugging")],
+  ' Đợt 78 đi tiếp priority 3 sang 2020–2023. Ứng dụng ML: gợi ý bài của Instagram [[meta-2020-how-instagram-suggests-new-content]], chọn feature bằng linear programming [[meta-2021-linear-programming]], federated learning [[meta-2022-federated-learning-differential-privacy]], HawkEye debug model [[meta-2023-hawkeye-ai-debugging]], mô phỏng AI cluster [[meta-2023-arcadia-ai-simulator]]; dữ liệu và công cụ: UPM cho SQL [[meta-2022-static-analysis-sql-queries]], Nullsafe cho Java [[meta-2022-java-nullsafe]], notebook theo lịch [[meta-2023-scheduling-jupyter-notebooks]], SCARF dọn code và data [[meta-2023-automating-product-deprecation]] [[meta-2023-automating-dead-code-cleanup]] [[meta-2023-automating-data-removal]]; hạ tầng và bảo mật: cloud gaming [[meta-2022-cloud-gaming-infrastructure]], thermal simulation [[meta-2022-thermal-simulation-data-centers]], AV1 cho Reels [[meta-2023-av1-reels]], short-lived certificate [[meta-2023-short-lived-certificates]], E2EE Messenger [[meta-2023-end-to-end-security-messenger]].'),
+]:
+    name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
+
 for slug, (name, story, rows) in C.items():
     p = W / "companies" / f"{slug}.md"
     srcs = sorted({r[3] for r in rows}); assert all(s in src for s in srcs), slug
