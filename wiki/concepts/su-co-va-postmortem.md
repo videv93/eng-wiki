@@ -154,3 +154,4 @@ Phần thiết kế để chịu lỗi (zone, region, bulkhead) nằm ở [[do-t
 - Liên hệ: [[failover-va-replica]] (failover không chạy hoặc dự phòng đã mục: GoCardless 2017, Cloudflare 2025).
 - Liên hệ: [[xu-ly-su-co-va-on-call]] (quy trình, vai trò IMOC/Incident Leader, ChatOps, tổ chức trực).
 - Liên hệ: [[observability-va-monitoring]] (hệ giám sát chết cùng hệ được giám sát; đo độ đầy đủ của pipeline log).
+- Đọc sâu (trả phí): [[loi-nam-im-bi-che]] (chín incident 2019–2026 mà một lớp che giữ lỗi không hiện, từ kết nối mở, cache tới niềm tin sai của team; khung, bảng triệu chứng, checklist).
