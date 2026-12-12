@@ -2506,6 +2506,55 @@ for k, add, story in [
 ]:
     name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
 
+# Đợt 76 (2026-12-12): luồng chủ đề "AI trong vòng đời phát triển phần mềm" theo yêu cầu của Vị: 16 bài 2019–2026 (code search, completion, review, test, CI, migration, debug, incident, quy trình, sandbox); 2 công ty mới: linear, mistral
+C.update({
+"linear": ("Linear", """Công ty làm công cụ quản lý issue cho đội phần mềm; codebase TypeScript, monorepo pnpm. Nguồn đầu tiên trong wiki (2026) kể lại việc CI thành bottleneck khi agent làm số PR và số test tăng nhanh: test suite gần gấp bốn trong năm, nên Linear tối ưu CI như một hệ thống (runner nhanh hơn, cắt critical path, bớt setup lặp lại, chia shard sau khi setup rẻ) [[linear-2026-ci-thanh-bottleneck-vi-ai]].""", [
+ (2026, "2. Tăng trưởng", "CI thành bottleneck vì AI: test suite gần gấp bốn, Linear cắt gate trên critical path, setup mỗi shard từ 110–140 s xuống khoảng 40 s rồi tăng lên tám shard, thêm Vitest isolate:false opt-in; PR chờ CI từ hơn 6 xuống hơn 5 phút (bài 9/2026).", "linear-2026-ci-thanh-bottleneck-vi-ai"),
+]),
+"mistral": ("Mistral AI", """Công ty làm model ngôn ngữ ở châu Âu và là tác giả của Vibe, coding assistant open source; nhận định và số đo trong nguồn là "theo Mistral", trên repo thử nghiệm. Nguồn đầu tiên trong wiki (2026) dựng agent viết test RSpec cho monolith Rails chạy trong CI: một AGENTS.md ép kế hoạch tám bước, skill riêng cho từng loại file, tool chạy RuboCop và SimpleCov để agent tự sửa, LLM-as-a-judge để chấm chất lượng [[mistral-2026-agent-viet-test-rails]].""", [
+ (2026, "2. Tăng trưởng", "Agent viết test Rails trong CI: AGENTS.md ép kế hoạch, skill theo loại file, tool chạy test và coverage là bước cuối (lần đầu chỉ khoảng 1/3 test chạy qua); 275 file, điểm judge 0,49 lên 0,74 (bài 3/2026).", "mistral-2026-agent-viet-test-rails"),
+]),
+})
+for k, add, story in [
+ ("google", [
+  (2022, "3. Quy mô lớn", "Code completion lai: Transformer khoảng 0,5 tỷ tham số cho tám ngôn ngữ chạy song song với semantic engine, SE kiểm ngữ nghĩa và re-rank trong budget dưới 100 ms; coding iteration time giảm 6% trên hơn 10.000 developer (bài 7/2022).", "google-2022-ml-code-completion"),
+  (2024, "3. Quy mô lớn", "LLM viết nháp tóm tắt incident security/privacy: input gắn tag theo template, không log, người luôn duyệt, input dưới 200 token thì không gọi LLM; thời gian viết nháp giảm 51% (bài 4/2024).", "google-2024-genai-incident-response")],
+  " Về AI trong vòng đời phát triển phần mềm: năm 2022 Google ghép code completion bằng Transformer với semantic engine để chặn gợi ý không compile và đo năng suất bằng thí nghiệm có đối chứng [[google-2022-ml-code-completion]]; năm 2024 đội Detection & Response dùng LLM viết nháp tóm tắt incident với người duyệt [[google-2024-genai-incident-response]]."),
+ ("github", [
+  (2021, "3. Quy mô lớn", "Copilot từ GPT-3 tới Codex: prompt là pseudo-document dựng từ context IDE (file path thay cho dòng ghi ngôn ngữ, đoạn giống từ các tab đang mở), thêm fine-tuning (bài phỏng vấn 5/2023).", "github-2023-llm-sau-copilot")],
+  " Bài 2023 kể giai đoạn đầu của Copilot: chọn context cho prompt theo cách developer tự tra (file path, tab đang mở) là thay đổi đem lại nhiều nhất [[github-2023-llm-sau-copilot]]."),
+ ("uber", [
+  (2025, "3. Quy mô lớn", "uReview: AI code review bốn bước (sinh, chấm confidence, lọc theo category, gộp trùng) trên Phabricator; phủ hơn 90% trong khoảng 65.000 diff mỗi tuần, hơn 75% comment được đánh giá hữu ích (bài 8/2025).", "uber-2025-ureview-ai-code-review")],
+  " Năm 2025 Uber tự xây AI code review uReview vì Phabricator không hợp công cụ ngoài, tối ưu precision bằng pipeline nhiều bước [[uber-2025-ureview-ai-code-review]]."),
+ ("doordash", [
+  (2026, "3. Quy mô lớn", "DashBench: benchmark replay PR (có PR lành và PR từng bị revert), nhãn đối chiếu người, finding gốc và LLM judge; scout + reviewer tăng weighted recall từ 30,7% lên 53,6% với giá 3,91 USD mỗi PR.", "doordash-2026-tin-ai-code-reviewer")],
+  " Cùng năm DoorDash dựng DashBench để đo AI code reviewer bằng replay PR thay vì acceptance rate [[doordash-2026-tin-ai-code-reviewer]]."),
+ ("slack", [
+  (2024, "3. Quy mô lớn", "Migrate 242 pipeline Jenkins sang GitHub Actions: Importer chuyển khoảng 50%, 8 bước gây hơn 90% thất bại; corrections tool chủ yếu thay chuỗi, LLM chỉ thay action này bằng action khác; ước tính tiết kiệm hơn 1.300 giờ (bài 12/2024).", "slack-2024-ai-migrate-jenkins-sang-gha")],
+  " Năm 2024 Slack chuyển CI từ Jenkins sang GitHub Actions bằng công cụ có sẵn cộng sửa tự động, chỉ dùng LLM cho phần thay chuỗi không làm được [[slack-2024-ai-migrate-jenkins-sang-gha]]."),
+ ("zalando", [
+  (2024, "3. Quy mô lớn", "Migrate 15 app B2B sang một thư viện UI bằng GPT-4o: interface + bảng ánh xạ người kiểm + ví dụ trước/sau, nhóm component giữ 40–50K token, ví dụ làm regression test cho prompt; độ chính xác hơn 90%, dưới 40 USD mỗi repo (công cụ 9/2024, bài 2/2025).", "zalando-2025-llm-migrate-thu-vien-ui")],
+  " Cuối 2024 Partner Tech migrate thư viện UI component bằng LLM, cần bảng ánh xạ do người kiểm vì code không chứa ý đồ thiết kế [[zalando-2025-llm-migrate-thu-vien-ui]]."),
+ ("grab", [
+  (2025, "3. Quy mô lớn", "Bật R8 optimization cho app Android hơn 9 triệu dòng sau sáu năm thử: MCP tool decompile và deobfuscate, AI mở nhiều MR song song cho các hướng sửa, sửa theo pattern, validate từ E2E tới GEA; ANR giảm khoảng 25% (bài 3/2026).", "grab-2026-r8-debug-bang-ai"),
+  (2026, "3. Quy mô lớn", "Đội data warehouse giao câu hỏi lặp lại cho multi-agent trên LangGraph (classifier, data, code search, on-call, summarizer) với guardrail SQL; câu trả lời đăng ngay kèm nhãn chưa review (bài 3/2026).", "grab-2026-agent-giam-firefighting")],
+  " Năm 2025–2026 Grab dùng AI cho debug build (R8) [[grab-2026-r8-debug-bang-ai]] và cho việc support của đội data warehouse bằng multi-agent [[grab-2026-agent-giam-firefighting]]."),
+ ("spotify", [
+  (2026, "3. Quy mô lớn", "Đo tác động của AI lên chất lượng: retrospective incident hỏi về code do AI viết, rework rate theo tuổi code; PR merge tăng từ khoảng 8.100 lên 17.000 mỗi tháng mà rework rate không tăng; bottleneck là khả năng kiểm chứng (bài 9/2026).", "spotify-2026-chat-luong-khi-ai-tang-toc")],
+  " Tháng 9/2026 Spotify kết luận code do AI viết chưa là nguyên nhân trực tiếp của incident, nhưng lượng thay đổi tăng nhanh hơn cơ chế kiểm chứng [[spotify-2026-chat-luong-khi-ai-tang-toc]]."),
+ ("anthropic", [
+  (2025, "3. Quy mô lớn", "Sandbox cho Claude Code: filesystem và network isolation ở tầng OS thay cho duyệt từng lệnh, proxy ngoài sandbox giữ credential; lời hỏi quyền giảm 84% (bài 10/2025).", "anthropic-2025-sandbox-cho-claude-code"),
+  (2026, "3. Quy mô lớn", "Postmortem chất lượng Claude Code: ba thay đổi riêng (effort mặc định, bug xoá thinking mọi lượt, một dòng system prompt giảm 3% eval) trông như suy giảm rộng; thêm eval theo model, ablation, rollout dần (bài 4/2026).", "anthropic-2026-postmortem-chat-luong-claude-code")],
+  " Về chính coding agent của mình: năm 2025 Anthropic thay duyệt từng lệnh bằng sandbox [[anthropic-2025-sandbox-cho-claude-code]]; tháng 4/2026 một postmortem cho thấy thay đổi prompt và tham số mặc định cần được kiểm như code [[anthropic-2026-postmortem-chat-luong-claude-code]]."),
+ ("monzo", [
+  (2025, "3. Quy mô lớn", "Agent Chip: coding agent tự xây (quyết định cuối 2025), chạy trong sandbox với một proxy ra ngoài, lớp workflow cho các đội tự gắn; khoảng 10% PR merge, hơn 1.800 task mỗi ngày (bài 8/2026).", "monzo-2026-agent-chip")],
+  " Từ cuối 2025 Monzo tự xây coding agent Agent Chip để kiểm soát agent thấy gì và làm gì [[monzo-2026-agent-chip]]."),
+ ("meta", [
+  (2019, "3. Quy mô lớn", "Neural Code Search của Facebook: embed method bằng fastText + TF-IDF, tìm bằng FAISS; trả lời đúng hơn 60% của 287 câu hỏi Stack Overflow trong top 10; UNIF học có giám sát cho khoảng cách từ vựng.", "meta-2019-neural-code-search")],
+  " Năm 2019 Facebook thử search code bằng ngôn ngữ tự nhiên với embedding không giám sát [[meta-2019-neural-code-search]]."),
+]:
+    name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
+
 for slug, (name, story, rows) in C.items():
     p = W / "companies" / f"{slug}.md"
     srcs = sorted({r[3] for r in rows}); assert all(s in src for s in srcs), slug

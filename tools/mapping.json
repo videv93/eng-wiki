@@ -5304,6 +5304,72 @@
   "meta-2017-express-backbone": [
    "do-tin-cay-va-multi-region",
    "deploy-va-release-an-toan"
+  ],
+  "zalando-2025-llm-migrate-thu-vien-ui": [
+   "coding-agent-trong-engineering",
+   "quan-ly-fleet-va-migrate-code",
+   "kien-truc-frontend"
+  ],
+  "meta-2019-neural-code-search": [
+   "coding-agent-trong-engineering",
+   "vector-search-va-index-ann"
+  ],
+  "grab-2026-r8-debug-bang-ai": [
+   "coding-agent-trong-engineering",
+   "deploy-va-release-an-toan",
+   "kien-truc-frontend"
+  ],
+  "google-2024-genai-incident-response": [
+   "coding-agent-trong-engineering",
+   "xu-ly-su-co-va-on-call"
+  ],
+  "mistral-2026-agent-viet-test-rails": [
+   "coding-agent-trong-engineering",
+   "kiem-thu-do-tin-cay"
+  ],
+  "linear-2026-ci-thanh-bottleneck-vi-ai": [
+   "coding-agent-trong-engineering",
+   "ci-va-build-quy-mo-lon"
+  ],
+  "doordash-2026-tin-ai-code-reviewer": [
+   "coding-agent-trong-engineering"
+  ],
+  "uber-2025-ureview-ai-code-review": [
+   "coding-agent-trong-engineering"
+  ],
+  "anthropic-2025-sandbox-cho-claude-code": [
+   "coding-agent-trong-engineering",
+   "bao-mat-ha-tang-va-secret"
+  ],
+  "github-2023-llm-sau-copilot": [
+   "coding-agent-trong-engineering"
+  ],
+  "google-2022-ml-code-completion": [
+   "coding-agent-trong-engineering"
+  ],
+  "monzo-2026-agent-chip": [
+   "coding-agent-trong-engineering",
+   "nen-tang-noi-bo-cho-service",
+   "xu-ly-su-co-va-on-call"
+  ],
+  "anthropic-2026-postmortem-chat-luong-claude-code": [
+   "coding-agent-trong-engineering",
+   "su-co-va-postmortem"
+  ],
+  "spotify-2026-chat-luong-khi-ai-tang-toc": [
+   "coding-agent-trong-engineering",
+   "su-co-va-postmortem",
+   "deploy-va-release-an-toan"
+  ],
+  "grab-2026-agent-giam-firefighting": [
+   "coding-agent-trong-engineering",
+   "xu-ly-su-co-va-on-call",
+   "pipeline-du-lieu-va-analytics"
+  ],
+  "slack-2024-ai-migrate-jenkins-sang-gha": [
+   "coding-agent-trong-engineering",
+   "ci-va-build-quy-mo-lon",
+   "quan-ly-fleet-va-migrate-code"
   ]
  },
  "url_slug": {
@@ -6526,7 +6592,23 @@
   "https://engineering.fb.com/2017/05/01/data-center-engineering/building-express-backbone-facebook-s-new-long-haul-network/": "meta-2017-express-backbone",
   "https://engineering.fb.com/2017/05/24/android/managing-resources-for-large-scale-testing/": "meta-2017-one-world-test-resources",
   "https://engineering.fb.com/2017/05/24/developer-tools/jupiter-a-high-performance-job-matching-service/": "meta-2017-jupiter-job-matching",
-  "https://engineering.fb.com/2017/08/21/networking-traffic/steering-oceans-of-content-to-the-world/": "meta-2017-edge-fabric"
+  "https://engineering.fb.com/2017/08/21/networking-traffic/steering-oceans-of-content-to-the-world/": "meta-2017-edge-fabric",
+  "https://www.anthropic.com/engineering/april-23-postmortem": "anthropic-2026-postmortem-chat-luong-claude-code",
+  "https://careersatdoordash.com/blog/how-we-learned-to-trust-our-ai-code-reviewer-at-doordash/": "doordash-2026-tin-ai-code-reviewer",
+  "https://github.blog/2023-05-17-inside-github-working-with-the-llms-behind-github-copilot/": "github-2023-llm-sau-copilot",
+  "https://ai.googleblog.com/2022/07/ml-enhanced-code-completion-improves.html": "google-2022-ml-code-completion",
+  "https://security.googleblog.com/2024/04/accelerating-incident-response-using.html": "google-2024-genai-incident-response",
+  "https://engineering.grab.com/r8-optimization-at-scale-with-ai-assisted-debugging": "grab-2026-r8-debug-bang-ai",
+  "https://engineering.grab.com/from-firefighting-to-building": "grab-2026-agent-giam-firefighting",
+  "https://linear.app/now/ci-bottleneck-reworked": "linear-2026-ci-thanh-bottleneck-vi-ai",
+  "https://mistral.ai/news/rails-testing-on-autopilot-building-an-agent-that-writes-what-developers-wont/": "mistral-2026-agent-viet-test-rails",
+  "https://monzo.com/blog/building-agent-chip": "monzo-2026-agent-chip",
+  "https://slack.engineering/migration-automation-easing-the-jenkins-%e2%86%92-gha-shift-with-help-from-ai/": "slack-2024-ai-migrate-jenkins-sang-gha",
+  "https://engineering.atspotify.com/2026/9/ai-changed-how-spotify-builds-what-we-learned-and-fixed-about-quality-at-higher-velocity": "spotify-2026-chat-luong-khi-ai-tang-toc",
+  "https://www.uber.com/us/en/blog/ureview/": "uber-2025-ureview-ai-code-review",
+  "https://engineering.zalando.com/posts/2025/02/llm-migration-ui-component-libraries.html": "zalando-2025-llm-migrate-thu-vien-ui",
+  "https://www.anthropic.com/engineering/claude-code-sandboxing": "anthropic-2025-sandbox-cho-claude-code",
+  "https://ai.facebook.com/blog/neural-code-search-ml-based-code-search-using-natural-language-queries/": "meta-2019-neural-code-search"
  },
  "skipped": {
   "https://engineering.zalando.com/posts/2016/07/scaling-our-tech-organization-and-architecture.html": "chỉ là link video talk, không có nội dung",
@@ -6829,6 +6911,9 @@
   "https://engineering.fb.com/2017/03/08/developer-tools/the-software-ecosystem-for-storage-hardware/": "Meta 2017: thông báo Disaggregate Lab và phần mềm storage của đối tác, 529 từ (đợt 75, queue Meta P3)",
   "https://engineering.fb.com/2017/04/18/web/building-virtual-reality-experiences-on-the-web-with-react-vr/": "Meta 2017: thông báo framework React VR (đợt 75, queue Meta P3)",
   "https://engineering.fb.com/2017/05/05/production-engineering/onlineschemachange-rebuilt-in-python/": "Meta 2017: thông báo bản Python của OnlineSchemaChange, 543 từ, chỉ liệt kê điểm mới (đợt 75, queue Meta P3)",
-  "https://engineering.fb.com/2017/06/08/core-infra/accelerating-machine-learning-for-computer-vision/": "Meta 2017: recap hội nghị Data @Scale, 224 từ (đợt 75, queue Meta P3)"
+  "https://engineering.fb.com/2017/06/08/core-infra/accelerating-machine-learning-for-computer-vision/": "Meta 2017: recap hội nghị Data @Scale, 224 từ (đợt 75, queue Meta P3)",
+  "https://engineering.fb.com/2023/12/19/data-infrastructure/hawkeye-ai-debugging-meta/": "đợt 76 (AI trong SDLC): công cụ debug model ML (dùng công cụ để debug AI), không phải dùng AI trong vòng đời phát triển phần mềm; để dành cho luồng ML/observability",
+  "https://sourcegraph.com/blog/a-smarter-way-to-run-code-migrations-with-less-llm-context": "đợt 76: bài quảng bá tính năng Deep Search (khoảng 600 từ), không kể hệ thống thay đổi thế nào",
+  "https://www.redpanda.com/blog/claude-code-skills-hooks-frontend": "đợt 76: mẩu tin nội bộ khoảng 400 từ (giới thiệu repo skills/hooks), không đủ chi tiết hệ thống"
  }
 }
