@@ -2575,6 +2575,29 @@ for k, add, story in [
 ]:
     name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
 
+# Đợt 80 (2026-12-14): luồng timeline theo công ty, Meta đợt 22: 16 bài priority 3 kế tiếp (12/2024–2025) qua đọc intro; không có công ty mới
+for k, add, story in [
+ ("meta", [
+  (2024, "3. Quy mô lớn", "Andromeda: retrieval ads dựng cho Grace Hopper, hierarchical index train chung với model, model elasticity; recall +6%, QPS inference trên 3 lần theo Meta.", "meta-2024-andromeda-ads-retrieval"),
+  (2024, "3. Quy mô lớn", "Kotlinator: pipeline sáu phase quanh J2K chạy từ xa, trên 200 bước tuỳ biến, diff do cron job sinh; hơn một nửa Java Android đã dịch, nullability là rủi ro chính.", "meta-2024-java-to-kotlin-at-scale"),
+  (2024, "3. Quy mô lớn", "Threads iOS chọn việc theo %FIRE, TTNC, cPSR; boundary test chèn latency để đo độ nhạy của user, SLATE đo navigation latency và so REST với GraphQL; Drafts giảm 26% người báo lỗi đăng bài.", "meta-2024-threads-ios-performance"),
+  (2024, "3. Quy mô lớn", "Glean: index code tập trung, fact theo schema từng ngôn ngữ, query Angle, incremental indexing theo layer để chi phí O(changes) trên monorepo.", "meta-2024-glean-code-indexing"),
+  (2025, "3. Quy mô lớn", "ILA Evo: viết lại yêu cầu cho site khuếch đại quang (building FRP nhẹ, ít bê tông, ISP lắp sẵn, triển khai ba đến bốn ngày, PUE dưới 1,5 so với 2,5–3,0 thông thường).", "meta-2025-ila-evo-in-line-amplifier"),
+  (2025, "3. Quy mô lớn", "Data lineage cho PAI: static analysis cộng Privacy Probes lấy mẫu payload ở source và sink (match-set, full-set), tạo graph để áp Policy Zones và giám sát liên tục.", "meta-2025-data-lineage-privacy-flows"),
+  (2025, "3. Quy mô lớn", "Data logs trong DYI: loại query riêng cho từng user và cache online, chọn gom yêu cầu thành batch để một lần quét Hive phục vụ nhiều user, chạy trên Core Workflow Service.", "meta-2025-data-logs-access-tools"),
+  (2025, "3. Quy mô lớn", "Tier QLC giữa HDD và TLC cho workload đọc nhiều ghi ít (BW/TB của HDD giảm), chọn U.2-15mm thay E1.S, mục tiêu byte density gấp 6 lần server TLC dày nhất.", "meta-2025-qlc-ssd-data-center"),
+  (2025, "3. Quy mô lớn", "Data understanding cho PAI: shift-left schematization và annotation vào lúc phát triển, OneCatalog và taxonomy semantic type biên dịch ra mọi ngôn ngữ.", "meta-2025-data-understanding-pai"),
+  (2025, "3. Quy mô lớn", "Web tenant riêng cho GenAI trên HHVM: nới timeout, khoảng 1.000 thread mỗi host, Jump-Start, warm-up và shadow traffic cho code path gating bằng config động.", "meta-2025-hhvm-genai-optimizations"),
+  (2025, "3. Quy mô lớn", "Policy Zones cho batch: information flow control với governable data annotation theo dõi flow ở mức dataset, thay cho tách dữ liệu vật lý, chống label creep.", "meta-2025-policy-zones-batch"),
+  (2025, "3. Quy mô lớn", "Diff Risk Score: dự đoán rủi ro theo diff cho code unfreeze (hơn 10.000 thay đổi land trong sự kiện đối tác 2024), Risk Awareness Platform với 19 use case.", "meta-2025-diff-risk-score"),
+  (2025, "3. Quy mô lớn", "Federation Platform và Privacy Waves: workstream bằng code (scrape, ownership, group, verify) và batch task hằng tháng, hơn 100.000 task mỗi năm theo Meta.", "meta-2025-federation-platform-privacy-waves"),
+  (2025, "3. Quy mô lớn", "Agent cho data access ở warehouse: data-user agent (ba sub-agent và triage agent) thương lượng với data-owner agent, vẫn giữ human-in-the-loop.", "meta-2025-agentic-warehouse-data-access"),
+  (2025, "3. Quy mô lớn", "ACH: LLM sinh mutant theo mô tả lỗi bằng văn bản và test chứng minh bắt được mutant, giải các rào cản scale và mutant không thực tế của mutation testing.", "meta-2025-mutation-testing-llm"),
+  (2025, "3. Quy mô lớn", "Sapling: directory branching và mergeable directory branching (sl subtree copy) giữ commit graph tuyến tính, thay full-repo branching cho luồng cần merge về main.", "meta-2025-sapling-directory-branching")],
+  ' Đợt 80 đi tiếp priority 3 sang 12/2024–2025 (đọc intro 29 bài, nhận 16). Hạ tầng ML và web: ads retrieval [[meta-2024-andromeda-ads-retrieval]], tenant HHVM riêng cho GenAI [[meta-2025-hhvm-genai-optimizations]]; công cụ lập trình: [[meta-2024-java-to-kotlin-at-scale]], index code [[meta-2024-glean-code-indexing]], branch thư mục [[meta-2025-sapling-directory-branching]], dự đoán rủi ro diff [[meta-2025-diff-risk-score]], mutation testing bằng LLM [[meta-2025-mutation-testing-llm]]; client: [[meta-2024-threads-ios-performance]]; privacy và dữ liệu: [[meta-2025-data-understanding-pai]] → [[meta-2025-data-lineage-privacy-flows]] → [[meta-2025-policy-zones-batch]], [[meta-2025-data-logs-access-tools]], [[meta-2025-federation-platform-privacy-waves]], [[meta-2025-agentic-warehouse-data-access]]; phần cứng: [[meta-2025-qlc-ssd-data-center]], [[meta-2025-ila-evo-in-line-amplifier]].'),
+]:
+    name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
+
 for slug, (name, story, rows) in C.items():
     p = W / "companies" / f"{slug}.md"
     srcs = sorted({r[3] for r in rows}); assert all(s in src for s in srcs), slug

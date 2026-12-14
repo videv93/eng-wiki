@@ -132,7 +132,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - [[memgraph]]: Memgraph (2026–2026, 3 nguồn)
 - [[memsql]]: MemSQL (SingleStore) (2012–2012, 1 nguồn)
 - [[mercari]]: Mercari (2019–2026, 25 nguồn)
-- [[meta]]: Meta (2008–2026, 323 nguồn)
+- [[meta]]: Meta (2008–2026, 339 nguồn)
 - [[microsoft]]: Microsoft (2021–2021, 1 nguồn)
 - [[miro]]: Miro (2020–2023, 4 nguồn)
 - [[monzo]]: Monzo (2019–2024, 9 nguồn)
@@ -1114,8 +1114,11 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2024 · [[kubernetes-2024-cozystack-api-server]]: How we built a dynamic Kubernetes API Server for the API Aggregation Layer in Cozystack
 - 2024 · [[kubernetes-2024-spdy-sang-websockets]]: Kubernetes 1.31: Streaming Transitions from SPDY to WebSockets
 - 2024 · [[meta-2024-ai-incident-response]]: Leveraging AI for efficient incident response (2024)
+- 2024 · [[meta-2024-andromeda-ads-retrieval]]: Meta Andromeda: ads retrieval co-design với Grace Hopper (2024)
 - 2024 · [[meta-2024-composable-data-management]]: Composable data management at Meta (2024)
 - 2024 · [[meta-2024-genai-infrastructure]]: Building Meta's GenAI Infrastructure (2024)
+- 2024 · [[meta-2024-glean-code-indexing]]: Indexing code at scale with Glean (2024)
+- 2024 · [[meta-2024-java-to-kotlin-at-scale]]: Translating Java to Kotlin at Scale (2024)
 - 2024 · [[meta-2024-llm-training-at-scale]]: How Meta trains large language models at scale (2024)
 - 2024 · [[meta-2024-logarithm]]: Logarithm: A logging engine for AI training workflows and services (2024)
 - 2024 · [[meta-2024-maintaining-ai-capacity]]: Maintaining large-scale AI capacity at Meta (2024)
@@ -1123,6 +1126,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2024 · [[meta-2024-privacy-aware-infrastructure]]: How Meta enforces purpose limitation via Privacy Aware Infrastructure at scale (2024)
 - 2024 · [[meta-2024-roce-ai-training]]: RoCE networks for distributed AI training at scale (2024)
 - 2024 · [[meta-2024-tail-utilization-ads-inference]]: Taming the tail utilization of ads inference at Meta scale (2024)
+- 2024 · [[meta-2024-threads-ios-performance]]: How we think about Threads' iOS performance (2024)
 - 2024 · [[meta-2024-video-delivery-system]]: Inside Facebook’s video delivery system (2024)
 - 2024 · [[monzo-2024-queue-tren-kafka]]: How we built a queue on top of Kafka
 - 2024 · [[neon-2024-database-per-user]]: Database-per-User Architecture With Isolated Application Environments
@@ -1210,12 +1214,24 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2025 · [[mercari-2025-search-backend-global-app]]: グローバルなメルカリの検索バックエンド設計と検索基盤拡充 (Search backend for the Global App and extending the search platform)
 - 2025 · [[mercari-2025-tich-hop-san-pham-b2c]]: From Local to Global: Building Seamless B2C Product Integration at Mercari
 - 2025 · [[meta-2025-10x-backbone]]: 10X Backbone: How Meta Is Scaling Backbone Connectivity for AI (2025)
+- 2025 · [[meta-2025-agentic-warehouse-data-access]]: AI agent cho data access và security trong data warehouse (2025)
+- 2025 · [[meta-2025-data-lineage-privacy-flows]]: How Meta discovers data flows via lineage at scale (2025)
+- 2025 · [[meta-2025-data-logs-access-tools]]: Data logs: the latest evolution in Meta's access tools (2025)
+- 2025 · [[meta-2025-data-understanding-pai]]: How Meta understands data at scale (2025)
+- 2025 · [[meta-2025-diff-risk-score]]: Diff Risk Score: risk-aware software development (2025)
 - 2025 · [[meta-2025-disaggregated-scheduled-fabric]]: Disaggregated Scheduled Fabric: Scaling Meta’s AI Journey (2025)
 - 2025 · [[meta-2025-do-tin-cay-phan-cung-ai]]: How Meta keeps its AI hardware reliable (2025)
 - 2025 · [[meta-2025-drp-root-cause]]: DrP: Meta's Root Cause Analysis Platform at Scale
+- 2025 · [[meta-2025-federation-platform-privacy-waves]]: Federation Platform và Privacy Waves (2025)
 - 2025 · [[meta-2025-gem-ads-model]]: Meta’s Generative Ads Model (GEM): The Central Brain Accelerating Ads Recommendation AI Innovation (2025)
+- 2025 · [[meta-2025-hhvm-genai-optimizations]]: Meta's full-stack HHVM optimizations for GenAI (2025)
+- 2025 · [[meta-2025-ila-evo-in-line-amplifier]]: ILA Evo: thiết kế lại site in-line amplifier cho fiber optic (2025)
 - 2025 · [[meta-2025-instagram-1000-models]]: Journey to 1000 models: Scaling Instagram’s recommendation system (2025)
 - 2025 · [[meta-2025-llm-inference-parallelism]]: Scaling LLM Inference: Innovations in Tensor Parallelism, Context Parallelism, and Expert Parallelism (2025)
+- 2025 · [[meta-2025-mutation-testing-llm]]: LLM cho mutation testing: Automated Compliance Hardening (2025)
+- 2025 · [[meta-2025-policy-zones-batch]]: Policy Zones: purpose limitation trong batch processing (2025)
+- 2025 · [[meta-2025-qlc-ssd-data-center]]: A case for QLC SSDs in the data center (2025)
+- 2025 · [[meta-2025-sapling-directory-branching]]: Branching in a Sapling monorepo (2025)
 - 2025 · [[meta-2025-strobelight]]: Strobelight: A profiling service built on open source technology (2025)
 - 2025 · [[meta-2025-tien-hoa-ha-tang]]: Meta's Infrastructure Evolution and the Advent of AI
 - 2025 · [[meta-2025-zoomer]]: Zoomer: Powering AI Performance at Meta’s Scale Through Intelligent Debugging and Optimization (2025)
