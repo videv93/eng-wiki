@@ -2575,6 +2575,29 @@ for k, add, story in [
 ]:
     name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
 
+# Đợt 79 (2026-12-11): luồng timeline theo công ty, Meta đợt 21: 16 bài priority 3 kế tiếp (8/2023–11/2024) qua đọc intro; không có công ty mới
+for k, add, story in [
+ ("meta", [
+  (2023, "3. Quy mô lớn", "Private Data Lookup (Private Set Intersection) kiểm password với danh sách breach mà server không thấy password; pre-process, shard theo vài byte đầu của hash và cắt ngắn hash để giảm latency và bandwidth.", "meta-2023-how-meta-is-improving-password-security"),
+  (2023, "3. Quy mô lớn", "Chakra execution trace: graph chuẩn hoá của workload AI để replay và mô phỏng thay vì chạy full workload trên hàng nghìn GPU; làm cùng MLCommons, hạn chế là trace gắn với hệ thống đã thu.", "meta-2023-chakra-execution-traces-benchmarking-network-performance"),
+  (2023, "3. Quy mô lớn", "Quest 2: team Native Assurance viết exploit cho lỗi ghi 8 byte tuỳ ý trong VR Runtime (chưa lên production), rút ra bài học đặt con trỏ hàm global read-only sau khởi tạo và chính sách SELinux cho app đặc quyền.", "meta-2023-meta-quest-2-defense-through-offense"),
+  (2023, "3. Quy mô lớn", "Python 3.12: Immortal Objects, inline comprehension, eager asyncio task opt-in, benchmark mới và hook cho Cinder JIT, đưa dần Cinder vào upstream.", "meta-2023-python-312-meta-new-features"),
+  (2024, "3. Quy mô lớn", "DotSlash: file text có digest thay executable theo platform, fetch và verify khi cần; file do CI sinh và tự land, chạy hàng trăm triệu lần mỗi ngày.", "meta-2024-dotslash-simplified-executable-deployment"),
+  (2024, "3. Quy mô lớn", "SPTP: bỏ subscription và state của PTP unicast, 3 packet do client điều khiển; trên một time appliance giảm hơn 40% CPU, 70% memory, 50% network, độ chính xác không giảm.", "meta-2024-simple-precision-time-protocol-sptp-meta"),
+  (2024, "3. Quy mô lớn", "Bandwidth estimation cho RTC: model ML nhận diện loại network và dự đoán congestion thay luật tune tay của GCC; tham số tune offline bằng simulation, A/B test giảm connection drop và video freeze.", "meta-2024-optimizing-rtc-bandwidth-estimation-machine-learning"),
+  (2024, "3. Quy mô lớn", "Threads federate qua ActivityPub theo giai đoạn; quote post cài cả FEP-e232 và _misskey_quote vì chưa có spec chính thức.", "meta-2024-threads-has-entered-the-fediverse"),
+  (2024, "3. Quy mô lớn", "Post-quantum cho TLS nội bộ: hybrid X25519 cộng Kyber trong Fizz, Kyber512 khi ClientHello vượt một packet; gặp race condition liboqs và handshake thrash khi resume, tăng khoảng 40% CPU.", "meta-2024-post-quantum-readiness-tls-pqr-meta"),
+  (2024, "3. Quy mô lớn", "Bento chạy kernel Pyodide (WebAssembly) trong browser cho workload lite, không cần cấp phát remote compute; kernel bridge dùng chung Jupyter Protocol.", "meta-2024-serverless-jupyter-notebooks-bento-meta"),
+  (2024, "3. Quy mô lớn", "MobileConfig (từ 2015) tái dùng cho Quest và Ray-Ban Meta: một service trung tâm, thin client cho microcontroller, chỉ sync khi sạc hoặc có Wi-Fi.", "meta-2024-mobileconfig-meta-mixed-reality-mr"),
+  (2024, "3. Quy mô lớn", "PVF đo xác suất corruption ở tham số model làm output sai bằng fault injection (top-MLP DLRM 40% với 128 bit flip); Dr. DNA phát hiện SDC khi inference, trung bình 95%.", "meta-2024-parameter-vulnerability-factor-pvf-ai-silent"),
+  (2024, "3. Quy mô lớn", "Animate của Meta AI: tối ưu model còn 8 solver step, sửa routing global thành theo region, rồi thêm exponential backoff khi retry không backoff gây cascade.", "meta-2024-how-meta-animates-ai-generated-images"),
+  (2024, "3. Quy mô lớn", "RL offline trên simulator vật lý chọn setpoint airflow cooling (pilot từ 2021): giảm năng lượng supply fan 20% và nước 4% trung bình, nhiệt độ không vượt spec.", "meta-2024-simulator-based-reinforcement-learning-for-data"),
+  (2024, "3. Quy mô lớn", "Cryptographic monitoring trong FBCrypto: aggregate count trong process rồi flush định kỳ, không sampling, flush ngẫu nhiên tránh spike; dùng phát hiện thuật toán yếu và theo dõi migration.", "meta-2024-how-meta-built-large-scale-cryptographic"),
+  (2024, "3. Quy mô lớn", "Ads recommendation chuyển từ sparse feature thủ công sang event-based feature và sequence learning (transformer tuỳ biến, jagged tensor); theo bài 2–4% conversion nhiều hơn ở một số segment.", "meta-2024-sequence-learning-personalized-ads-recommendations")],
+ " Đợt 79 đi tiếp priority 3 sang 2023–2024: bảo mật và mật mã với Private Data Lookup [[meta-2023-how-meta-is-improving-password-security]], post-quantum TLS [[meta-2024-post-quantum-readiness-tls-pqr-meta]], cryptographic monitoring [[meta-2024-how-meta-built-large-scale-cryptographic]] và exploit Quest 2 [[meta-2023-meta-quest-2-defense-through-offense]]; hạ tầng thời gian và network với SPTP [[meta-2024-simple-precision-time-protocol-sptp-meta]] và bandwidth estimation bằng ML [[meta-2024-optimizing-rtc-bandwidth-estimation-machine-learning]]; AI với Chakra [[meta-2023-chakra-execution-traces-benchmarking-network-performance]], PVF [[meta-2024-parameter-vulnerability-factor-pvf-ai-silent]], animate [[meta-2024-how-meta-animates-ai-generated-images]] và sequence learning cho ads [[meta-2024-sequence-learning-personalized-ads-recommendations]]; công cụ dev với DotSlash [[meta-2024-dotslash-simplified-executable-deployment]], Python 3.12 [[meta-2023-python-312-meta-new-features]] và Bento serverless [[meta-2024-serverless-jupyter-notebooks-bento-meta]]; còn MobileConfig cho thiết bị MR [[meta-2024-mobileconfig-meta-mixed-reality-mr]], Threads với fediverse [[meta-2024-threads-has-entered-the-fediverse]] và RL cho cooling [[meta-2024-simulator-based-reinforcement-learning-for-data]].")
+]:
+    name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
+
 # Đợt 80 (2026-12-14): luồng timeline theo công ty, Meta đợt 22: 16 bài priority 3 kế tiếp (12/2024–2025) qua đọc intro; không có công ty mới
 for k, add, story in [
  ("meta", [
