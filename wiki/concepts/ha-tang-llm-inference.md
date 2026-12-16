@@ -1,7 +1,7 @@
 ---
 type: concept
 name: Hạ tầng phục vụ LLM inference
-sources: [anthropic-2025-postmortem-ba-su-co, nvidia-2026-dynamo-snapshot-khoi-dong-nhanh, togetherai-2026-autoscaling-llm-inference, nvidia-2026-dynamo-shadow-engine, togetherai-2026-canary-rollout-model, mercari-2025-dich-noi-dung-nguoi-dung, zillow-2024-fair-housing-guardrail-llm, zillow-2026-foundation-user-behavior-model, whatsapp-2025-private-processing, replicate-2023-streaming-llm-sse, replicate-2024-flux-nhanh-va-mo-nguon, replicate-2025-torch-compile-caching, replicate-2025-flux-kontext-taylorseer, meta-2025-llm-inference-parallelism, meta-2026-adaptive-ranking-model, meta-2024-how-meta-animates-ai-generated-images, meta-2025-hhvm-genai-optimizations]
+sources: [anthropic-2025-postmortem-ba-su-co, nvidia-2026-dynamo-snapshot-khoi-dong-nhanh, togetherai-2026-autoscaling-llm-inference, nvidia-2026-dynamo-shadow-engine, togetherai-2026-canary-rollout-model, mercari-2025-dich-noi-dung-nguoi-dung, zillow-2024-fair-housing-guardrail-llm, zillow-2026-foundation-user-behavior-model, whatsapp-2025-private-processing, replicate-2023-streaming-llm-sse, replicate-2024-flux-nhanh-va-mo-nguon, replicate-2025-torch-compile-caching, replicate-2025-flux-kontext-taylorseer, meta-2025-llm-inference-parallelism, meta-2026-adaptive-ranking-model, meta-2024-how-meta-animates-ai-generated-images, meta-2025-hhvm-genai-optimizations, meta-2026-rrcclx-innovating-gpu-communications-amd-platforms-meta]
 ---
 # Hạ tầng phục vụ LLM inference
 
@@ -31,6 +31,7 @@ Trang này giữ phần **hạ tầng phục vụ** (scale, rollout, phục hồ
 - **2026 · Together AI (nhà cung cấp), 9/2026:** rollout model theo canary với thứ tự cố định trong mỗi bậc (scale target → health gate → dời traffic → chờ routing hội tụ → drain source → metric gate), gate so sánh p95 router của target với source, cửa sổ chờ ≥ window + 90 giây trễ ingest; gate hỏng thì dừng chờ người, không tự abort. Lần chạy thật bắt hồi quy p95 137% ở 10% traffic (model mới dài lời hơn), huỷ và chạy ngược với 0 request lỗi trên 6.800. [[togetherai-2026-canary-rollout-model]]
 - **2026 · Zillow:** model serving hành vi dạng transformer trên CPU: bản đầu gần 8 s/request vì nhiều worker tranh lõi; một luồng mỗi worker, chỉ tính trên token hợp lệ và KV cache đưa xuống khoảng 300 ms. [[zillow-2026-foundation-user-behavior-model]]
 - **2026 · Meta:** Adaptive Ranking Model phục vụ model ads cỡ LLM (khoảng 10 GFLOPs mỗi token, O(1T) tham số) với latency khoảng 100 ms: route request tới model hợp context, embedding cỡ terabyte shard qua nhiều GPU, load model dưới 10 phút. [[meta-2026-adaptive-ranking-model]]
+- **2026 · Meta:** RCCLX cho GPU AMD: DDA đọc trực tiếp memory giữa các rank để AllReduce message nhỏ nhanh hơn RCCL 10–50% ở decode (MI300X); low-precision collective FP8 nén 4:1, giảm latency 9–10% với lệch khoảng 0,3% trên GSM8K. [[meta-2026-rrcclx-innovating-gpu-communications-amd-platforms-meta]]
 
 ## Các lựa chọn và đánh đổi
 | Lựa chọn | Được | Mất | Nguồn |
