@@ -56,6 +56,8 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - [[bat-regression-hieu-nang-client]]: Bắt regression hiệu năng trước khi user thấy: Facebook dựng hệ đo cho app và web (2012–2016) (trả phí)
 - [[cluster-training-ai-o-meta]]: Hàng chục nghìn GPU chạy cùng một nhịp: Meta dựng cluster training AI (2022–2026) (trả phí)
 - [[dinh-tai-co-hen-truoc]]: Đỉnh tải có hẹn trước: chuẩn bị cho ngày sự kiện, từ Facebook 2008 tới Meta 2026 (trả phí)
+- [[dong-ho-la-mot-dependency]]: Đồng hồ là một dependency: mười lăm nguồn về thời gian trong hệ phân tán (2009–2026) (trả phí)
+- [[loi-nam-im-bi-che]]: Lỗi nằm im: chín incident mà một lớp che giữ cho lỗi không hiện ra (2019–2026) (trả phí)
 - [[mysql-o-facebook-meta-2008-2023]]: Giữ MySQL, thay mọi thứ bên dưới: 15 năm MySQL ở Facebook và Meta (2008–2023) (trả phí)
 - [[tai-do-chinh-he-thong-tao-ra]]: Khi chính hệ thống là đám đông: tải tự gây ra (2006–2026) (trả phí)
 
@@ -132,7 +134,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - [[memgraph]]: Memgraph (2026–2026, 3 nguồn)
 - [[memsql]]: MemSQL (SingleStore) (2012–2012, 1 nguồn)
 - [[mercari]]: Mercari (2019–2026, 25 nguồn)
-- [[meta]]: Meta (2008–2026, 276 nguồn)
+- [[meta]]: Meta (2008–2026, 340 nguồn)
 - [[microsoft]]: Microsoft (2021–2021, 1 nguồn)
 - [[miro]]: Miro (2020–2023, 4 nguồn)
 - [[mistral]]: Mistral AI (2026–2026, 1 nguồn)
@@ -495,15 +497,20 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2017 · [[meta-2017-100g-optical-connections]]: Designing 100G optical connections (2017)
 - 2017 · [[meta-2017-beringei-time-series]]: Beringei: A high-performance time series storage engine (2017)
 - 2017 · [[meta-2017-browser-cache-revalidation]]: This browser tweak saved 60% of requests to Facebook (2017)
+- 2017 · [[meta-2017-buck-android-compilation]]: Buck biên dịch Java nhanh hơn: bỏ phụ thuộc vào dependency (2017)
 - 2017 · [[meta-2017-edge-fabric]]: Steering oceans of content to the world (2017)
 - 2017 · [[meta-2017-express-backbone]]: Building Express Backbone: Facebook's new long-haul network (2017)
 - 2017 · [[meta-2017-faiss-similarity-search]]: Faiss: A library for efficient similarity search (2017)
+- 2017 · [[meta-2017-fcr-command-runner]]: FCR: command runner cho network device (2017)
+- 2017 · [[meta-2017-finding-inter-procedural-bugs-at-scale-w]]: Finding inter-procedural bugs at scale with Infer (2017)
 - 2017 · [[meta-2017-halo-hardware-analytics]]: Hardware Analytics and Lifecycle Optimization (HALO) at Facebook (2017)
 - 2017 · [[meta-2017-innodb-sang-myrocks]]: Migrating a database from InnoDB to MyRocks (2017)
 - 2017 · [[meta-2017-ipv6-only-legacy-support]]: Legacy support on IPv6-only infra (2017)
 - 2017 · [[meta-2017-jupiter-job-matching]]: Jupiter: A high-performance job-matching service (2017)
 - 2017 · [[meta-2017-logdevice]]: LogDevice: a distributed data store for logs (2017)
 - 2017 · [[meta-2017-one-world-test-resources]]: Managing resources for large-scale testing (2017)
+- 2017 · [[meta-2017-rapid-release]]: Rapid release at massive scale (2017)
+- 2017 · [[meta-2017-react-16-rewrite]]: React 16: viết lại phần lõi, giữ nguyên API (2017)
 - 2017 · [[meta-2017-relay-modern]]: Relay Modern: Simpler, faster, more extensible (2017)
 - 2017 · [[meta-2017-spark-language-model-training]]: Using Apache Spark for large-scale language model training (2017)
 - 2017 · [[meta-2017-zero-protocol]]: Building Zero protocol for fast, secure mobile connections (2017)
@@ -555,15 +562,23 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2018 · [[medium-2018-microservice-architecture]]: Microservice Architecture at Medium
 - 2018 · [[meta-2018-akkio]]: Managing data store locality at scale with Akkio (2018)
 - 2018 · [[meta-2018-backbone-zero-touch-provisioning]]: Scaling the Facebook backbone through Zero Touch Provisioning (2018)
+- 2018 · [[meta-2018-bolt]]: BOLT: tối ưu code layout của binary đã compile (2018)
+- 2018 · [[meta-2018-dns-over-tls]]: DNS over TLS giữa resolver và name server của Facebook (2018)
 - 2018 · [[meta-2018-fabric-aggregator]]: Fabric Aggregator: A flexible solution to our traffic demand (2018)
 - 2018 · [[meta-2018-fizz-tls13]]: Deploying TLS 1.3 at scale with Fizz, a performant open source TLS library (2018)
+- 2018 · [[meta-2018-global-events-production-engineers]]: Chuẩn bị Facebook Live cho đêm giao thừa (2018)
 - 2018 · [[meta-2018-hyperloglog-presto]]: HyperLogLog in Presto: A significantly faster way to handle cardinality estimation (2018)
 - 2018 · [[meta-2018-katran-l4-load-balancer]]: Open-sourcing Katran, a scalable network load balancer (2018)
 - 2018 · [[meta-2018-location-aware-distribution]]: Location-Aware Distribution: Configuring servers at scale (2018)
 - 2018 · [[meta-2018-messenger-storage]]: Migrating Messenger storage to optimize performance (2018)
+- 2018 · [[meta-2018-mobilelab]]: MobileLab: bắt regression hiệu năng mobile nhỏ tới 1% (2018)
 - 2018 · [[meta-2018-oomd]]: Open-sourcing oomd, a new approach to handling OOMs (2018)
 - 2018 · [[meta-2018-predictive-test-selection]]: Predictive test selection
+- 2018 · [[meta-2018-profilo]]: Profilo: tracing hiệu năng app Android trên production (2018)
+- 2018 · [[meta-2018-sapfix-sapienz]]: SapFix và Sapienz: tự tìm lỗi và đề xuất bản vá (2018)
 - 2018 · [[meta-2018-spiral-self-tuning]]: Spiral: Self-tuning services via real-time machine learning (2018)
+- 2018 · [[meta-2018-xars]]: XAR: executable tự chứa, mount thay vì giải nén (2018)
+- 2018 · [[meta-2018-zstandard-5-ways]]: Zstandard ở Facebook: năm cách dùng nén vượt quá thay zlib (2018)
 - 2018 · [[mozilla-2018-firefox-sync-private-by-design]]: Private by Design: How we built Firefox Sync
 - 2018 · [[netflix-2018-bai-hoc-cong-cu-observability]]: Lessons from Building Observability Tools at Netflix
 - 2018 · [[netflix-2018-edge-load-balancing]]: Rethinking Netflix's Edge Load Balancing
@@ -634,14 +649,25 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2019 · [[linkedin-2019-thirdeye-smart-alerts]]: Smart alerts in ThirdEye, LinkedIn's real-time monitoring platform
 - 2019 · [[lyft-2019-amundsen]]: Amundsen — Lyft's data discovery & metadata engine
 - 2019 · [[mercari-2019-giao-dich-thanh-toan]]: Payment Transaction Management in Microservices
+- 2019 · [[meta-2019-accelerator-modules]]: OAM: form factor chung cho accelerator module (2019)
+- 2019 · [[meta-2019-application-specific-hardware]]: Phần cứng chuyên dụng cho AI training, inference và video transcoding (2019)
 - 2019 · [[meta-2019-aria-presto]]: Aria Presto: Making table scan more efficient (2019)
+- 2019 · [[meta-2019-browser-contributions]]: Facebook's open source browser contributions (2019)
+- 2019 · [[meta-2019-ccsm]]: CCSM: Scalable statistical anomaly detection to resolve app crashes faster (2019)
+- 2019 · [[meta-2019-copa]]: Evaluating COPA congestion control for improved video performance (2019)
+- 2019 · [[meta-2019-delegated-credentials]]: Delegated credentials: Improving the security of TLS certificates (2019)
 - 2019 · [[meta-2019-delos]]: Delos: simple, flexible storage for the Facebook control plane (2019)
 - 2019 · [[meta-2019-dhcplb-server]]: Extending DHCPLB: The path from load balancer to server (2019)
 - 2019 · [[meta-2019-f16-minipack]]: Reinventing Facebook's data center network (2019)
+- 2019 · [[meta-2019-hermes]]: Hermes: JavaScript engine tối ưu cho React Native trên mobile (2019)
 - 2019 · [[meta-2019-neural-code-search]]: Neural Code Search: ML-based Code Search Using Natural Language Queries
+- 2019 · [[meta-2019-off-facebook-activity]]: Redesigning our systems to provide more control over Off-Facebook activity (2019)
+- 2019 · [[meta-2019-oil-vcache]]: OIL và VCache: abstraction cho file trên nhiều hệ thống storage (2019)
+- 2019 · [[meta-2019-partially-blind-signatures]]: Fighting fraud using partially blind signatures (2019)
 - 2019 · [[meta-2019-scribe]]: Scribe: Transporting petabytes per hour via a distributed, buffered queueing system (2019)
 - 2019 · [[meta-2019-service-encryption]]: Building Facebook's service encryption infrastructure (2019)
 - 2019 · [[meta-2019-twine]]: Efficient, reliable cluster management at scale with Twine (2019)
+- 2019 · [[meta-2019-zoncolan]]: Zoncolan: How Facebook uses static analysis to detect and prevent security issues (2019)
 - 2019 · [[monzo-2019-quan-ly-secret]]: How our security team handle secrets
 - 2019 · [[monzo-2019-tien-hoa-on-call]]: How we've evolved on-call
 - 2019 · [[mozilla-2019-su-co-add-ons-chung-chi]]: Add-Ons Outage Post-Mortem Result
@@ -726,9 +752,13 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2020 · [[meta-2020-facebook-com-tech-stack]]: Rebuilding our tech stack for the new Facebook.com
 - 2020 · [[meta-2020-hardware-remediation]]: How Facebook keeps its large-scale infrastructure hardware up and running (2020)
 - 2020 · [[meta-2020-health-compass-incident-tracker]]: Preventing performance regressions with Health Compass and Incident Tracker (2020)
+- 2020 · [[meta-2020-how-instagram-suggests-new-content]]: How Instagram suggests new content (2020)
 - 2020 · [[meta-2020-live-streaming]]: How we scale Live streaming for millions of viewers simultaneously (2020)
 - 2020 · [[meta-2020-messenger-lightspeed]]: Project LightSpeed: Rewriting the Messenger codebase for a faster, smaller, and simpler messaging app (2020)
+- 2020 · [[meta-2020-nemo]]: Nemo: Data discovery at Facebook (2020)
 - 2020 · [[meta-2020-ntp-time-service]]: Building a more accurate time service at Facebook scale (2020)
+- 2020 · [[meta-2020-probabilistic-flakiness]]: How do you test your tests? (Probabilistic flakiness score) (2020)
+- 2020 · [[meta-2020-pysa]]: Pysa: An open source static analysis tool to detect and prevent security issues in Python code (2020)
 - 2020 · [[meta-2020-quic]]: How Facebook is bringing QUIC to billions (2020)
 - 2020 · [[meta-2020-shard-manager]]: Scaling services with Shard Manager (2020)
 - 2020 · [[meta-2020-throughput-autoscaling]]: Throughput autoscaling: Dynamic sizing for Facebook.com (2020)
@@ -808,10 +838,14 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2021 · [[loveholidays-2021-policy-as-code-atlantis]]: Enforcing best practice on self-serve infrastructure with Terraform, Atlantis and Policy As Code
 - 2021 · [[lyft-2021-lyftlearn-training-kubernetes]]: LyftLearn: ML Model Training Infrastructure built on Kubernetes
 - 2021 · [[lyft-2021-ml-feature-serving]]: ML Feature Serving Infrastructure at Lyft
+- 2021 · [[meta-2021-asicmon]]: Asicmon: A platform agnostic observability system for AI accelerators (2021)
+- 2021 · [[meta-2021-autonomous-testing]]: Autonomous testing of services at scale (2021)
 - 2021 · [[meta-2021-bgp-data-center]]: Running Border Gateway Protocol in large-scale data centers (2021)
 - 2021 · [[meta-2021-enforcing-encryption]]: Enforcing encryption at scale (2021)
+- 2021 · [[meta-2021-fix-fast]]: Faster, more efficient systems for finding and fixing regressions (Fix Fast) (2021)
 - 2021 · [[meta-2021-foqs]]: FOQS: Scaling a distributed priority queue (2021)
 - 2021 · [[meta-2021-kangaroo]]: Kangaroo: A new flash cache optimized for tiny objects (2021)
+- 2021 · [[meta-2021-linear-programming]]: A linear programming approach for optimizing features in ML models (2021)
 - 2021 · [[meta-2021-minesweeper]]: Minesweeper automates root cause analysis as a first-line defense against bugs (2021)
 - 2021 · [[meta-2021-mysql-8]]: Migrating Facebook to MySQL 8.0 (2021)
 - 2021 · [[meta-2021-network-hose]]: Network hose: Managing uncertain network demand with model simplicity (2021)
@@ -819,9 +853,11 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2021 · [[meta-2021-pcie-faults]]: How Facebook deals with PCIe faults to keep our data centers running reliably
 - 2021 · [[meta-2021-peering-automation]]: Peering automation at Facebook (2021)
 - 2021 · [[meta-2021-power-loss-siren]]: Power Loss Siren: Making Meta resilient to power loss events (2021)
+- 2021 · [[meta-2021-reverse-debugging]]: Reverse debugging at scale (2021)
 - 2021 · [[meta-2021-send-latency]]: Cutting Threads' send latency in half (2021)
 - 2021 · [[meta-2021-silent-data-corruption]]: Mitigating the effects of silent data corruption at scale (2021)
 - 2021 · [[meta-2021-slick-slo]]: SLICK: Adopting SLOs for improved reliability (2021)
+- 2021 · [[meta-2021-superpack]]: Superpack: Pushing the limits of compression in Facebook's mobile apps (2021)
 - 2021 · [[meta-2021-zippydb]]: How we built a general purpose key-value store for Facebook with ZippyDB (2021)
 - 2021 · [[microsoft-2021-text-similarity]]: How we reduced our text similarity runtime by 99.96%
 - 2021 · [[mozilla-2021-mdn-autocomplete-search]]: How MDN's autocomplete search works
@@ -909,11 +945,14 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2022 · [[meta-2022-anonymous-credential-service]]: De-identified authentication at scale (Anonymous Credential Service)
 - 2022 · [[meta-2022-belljar]]: BellJar: A new framework for testing system recoverability at scale (2022)
 - 2022 · [[meta-2022-cache-made-consistent]]: Cache made consistent: Meta's cache invalidation solution
+- 2022 · [[meta-2022-cloud-gaming-infrastructure]]: Under the hood: Meta's cloud gaming infrastructure (2022)
 - 2022 · [[meta-2022-code-review-time]]: Move faster, wait less: Improving code review time at Meta (2022)
 - 2022 · [[meta-2022-delta]]: Delta: A highly available, strongly consistent storage service using chain replication (2022)
+- 2022 · [[meta-2022-federated-learning-differential-privacy]]: Applying federated learning to protect data on mobile devices (2022)
 - 2022 · [[meta-2022-foqs-disaster-ready]]: FOQS: Making a distributed priority queue disaster-ready (2022)
 - 2022 · [[meta-2022-global-capacity-management]]: Viewing the world as a computer: Global capacity management (2022)
 - 2022 · [[meta-2022-instagram-video-compute]]: Reducing Instagram's basic video compute time by 94 percent (2022)
+- 2022 · [[meta-2022-java-nullsafe]]: Retrofitting null-safety onto Java at Meta (2022)
 - 2022 · [[meta-2022-logdevice-flexible-paxos]]: Augmenting Flexible Paxos in LogDevice to improve read availability (2022)
 - 2022 · [[meta-2022-ml-data-ingestion]]: Scaling data ingestion for machine learning training at Meta (2022)
 - 2022 · [[meta-2022-network-entitlement]]: Network Entitlement: A contract-based network sharing solution (2022)
@@ -921,6 +960,8 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2022 · [[meta-2022-ptp-deployment]]: How Precision Time Protocol is being deployed at Meta (2022)
 - 2022 · [[meta-2022-ptp-future-computing]]: PTP: Timing accuracy and precision for the future of computing (2022)
 - 2022 · [[meta-2022-silent-errors]]: Detecting silent errors in the wild: Combining two novel approaches to quickly detect silent data corruptions at scale (2022)
+- 2022 · [[meta-2022-static-analysis-sql-queries]]: Enabling static analysis of SQL queries at Meta (2022)
+- 2022 · [[meta-2022-thermal-simulation-data-centers]]: How thermal simulation helps optimize Meta's data centers (2022)
 - 2022 · [[meta-2022-transparent-memory-offloading]]: Transparent memory offloading: more memory at a fraction of the cost and power (2022)
 - 2022 · [[meta-2022-tulip]]: Tulip: Schematizing Meta's data platform (2022)
 - 2022 · [[monzo-2022-argo-rollouts]]: Argo Rollouts at scale: Bringing Automated Rollbacks to 2,100+ services at Monzo
@@ -996,13 +1037,26 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2023 · [[jepsen-2023-mysql-8-0-34]]: Jepsen: MySQL 8.0.34
 - 2023 · [[linkedin-2023-liquid-ket-noi]]: How LIquid Connects Everything So Our Members Can Do Anything
 - 2023 · [[linkedin-2023-profile-datastore]]: Upscaling LinkedIn's Profile Datastore While Reducing Costs
+- 2023 · [[meta-2023-arcadia-ai-simulator]]: Arcadia: An end-to-end AI system performance simulator (2023)
 - 2023 · [[meta-2023-async-computing-learnings]]: Asynchronous computing at Meta: Overview and learnings (2023)
+- 2023 · [[meta-2023-automating-data-removal]]: Automating data removal (2023)
+- 2023 · [[meta-2023-automating-dead-code-cleanup]]: Automating dead code cleanup (2023)
+- 2023 · [[meta-2023-automating-product-deprecation]]: Automating product deprecation (2023)
+- 2023 · [[meta-2023-av1-reels]]: How Meta brought AV1 to Reels (2023)
 - 2023 · [[meta-2023-buck2]]: Build faster with Buck2: Our open source build system (2023)
+- 2023 · [[meta-2023-chakra-execution-traces-benchmarking-network-performance]]: Chakra execution traces cho benchmark AI network (2023)
+- 2023 · [[meta-2023-end-to-end-security-messenger]]: Building end-to-end security for Messenger (2023)
 - 2023 · [[meta-2023-facebook-ios-architecture]]: The evolution of Facebook's iOS app architecture (2023)
 - 2023 · [[meta-2023-ha-tang-threads]]: How Meta built the infrastructure for Threads (2023)
+- 2023 · [[meta-2023-hawkeye-ai-debugging]]: AI debugging at Meta with HawkEye (2023)
+- 2023 · [[meta-2023-how-meta-is-improving-password-security]]: Private Password Precheck bằng Private Data Lookup (2023)
 - 2023 · [[meta-2023-instagram-explore]]: Scaling the Instagram Explore recommendations system (2023)
+- 2023 · [[meta-2023-meta-quest-2-defense-through-offense]]: Meta Quest 2: viết exploit để cải thiện phòng thủ (2023)
 - 2023 · [[meta-2023-millisampler]]: A fine-grained network traffic analysis with Millisampler (2023)
 - 2023 · [[meta-2023-mysql-raft]]: Building and deploying MySQL Raft at Meta (2023)
+- 2023 · [[meta-2023-python-312-meta-new-features]]: Meta đóng góp tính năng cho Python 3.12 (2023)
+- 2023 · [[meta-2023-scheduling-jupyter-notebooks]]: Scheduling Jupyter Notebooks at Meta (2023)
+- 2023 · [[meta-2023-short-lived-certificates]]: Using short-lived certificates to protect TLS secrets (2023)
 - 2023 · [[meta-2023-tulip-migration]]: Tulip: Modernizing Meta's data platform (2023)
 - 2023 · [[miro-2023-contract-testing-tu-openapi]]: How the Miro Developer Platform leverages contract testing
 - 2023 · [[monzo-2023-giam-tai-khi-spike]]: Protecting our platform from spikes in usage by reducing load from the Monzo app
@@ -1072,14 +1126,26 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2024 · [[kubernetes-2024-spdy-sang-websockets]]: Kubernetes 1.31: Streaming Transitions from SPDY to WebSockets
 - 2024 · [[meta-2024-ai-incident-response]]: Leveraging AI for efficient incident response (2024)
 - 2024 · [[meta-2024-composable-data-management]]: Composable data management at Meta (2024)
+- 2024 · [[meta-2024-dotslash-simplified-executable-deployment]]: DotSlash: phân phối executable bằng file mô tả (2024)
 - 2024 · [[meta-2024-genai-infrastructure]]: Building Meta's GenAI Infrastructure (2024)
+- 2024 · [[meta-2024-how-meta-animates-ai-generated-images]]: Chạy tính năng animate của Meta AI ở quy mô toàn cầu (2024)
+- 2024 · [[meta-2024-how-meta-built-large-scale-cryptographic]]: Cryptographic monitoring quy mô lớn trong FBCrypto (2024)
 - 2024 · [[meta-2024-llm-training-at-scale]]: How Meta trains large language models at scale (2024)
 - 2024 · [[meta-2024-logarithm]]: Logarithm: A logging engine for AI training workflows and services (2024)
 - 2024 · [[meta-2024-maintaining-ai-capacity]]: Maintaining large-scale AI capacity at Meta (2024)
 - 2024 · [[meta-2024-ml-prediction-robustness]]: Meta’s approach to machine learning prediction robustness (2024)
+- 2024 · [[meta-2024-mobileconfig-meta-mixed-reality-mr]]: MobileConfig cho Meta Quest và kính Ray-Ban Meta (2024)
+- 2024 · [[meta-2024-optimizing-rtc-bandwidth-estimation-machine-learning]]: ML cho bandwidth estimation trong RTC (2024)
+- 2024 · [[meta-2024-parameter-vulnerability-factor-pvf-ai-silent]]: PVF: đo độ mong manh của model AI trước silent data corruption (2024)
+- 2024 · [[meta-2024-post-quantum-readiness-tls-pqr-meta]]: Post-quantum readiness cho TLS ở Meta (2024)
 - 2024 · [[meta-2024-privacy-aware-infrastructure]]: How Meta enforces purpose limitation via Privacy Aware Infrastructure at scale (2024)
 - 2024 · [[meta-2024-roce-ai-training]]: RoCE networks for distributed AI training at scale (2024)
+- 2024 · [[meta-2024-sequence-learning-personalized-ads-recommendations]]: Sequence learning thay feature thủ công cho ads recommendation (2024)
+- 2024 · [[meta-2024-serverless-jupyter-notebooks-bento-meta]]: Serverless notebook trong Bento: chạy kernel Python ngay trong browser (2024)
+- 2024 · [[meta-2024-simple-precision-time-protocol-sptp-meta]]: Simple Precision Time Protocol (SPTP) ở Meta (2024)
+- 2024 · [[meta-2024-simulator-based-reinforcement-learning-for-data]]: Reinforcement learning dựa trên simulator để tối ưu cooling data center (2024)
 - 2024 · [[meta-2024-tail-utilization-ads-inference]]: Taming the tail utilization of ads inference at Meta scale (2024)
+- 2024 · [[meta-2024-threads-has-entered-the-fediverse]]: Threads liên thông với fediverse qua ActivityPub (2024)
 - 2024 · [[meta-2024-video-delivery-system]]: Inside Facebook’s video delivery system (2024)
 - 2024 · [[monzo-2024-queue-tren-kafka]]: How we built a queue on top of Kafka
 - 2024 · [[neon-2024-database-per-user]]: Database-per-User Architecture With Isolated Application Environments
