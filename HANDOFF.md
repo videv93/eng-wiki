@@ -10,7 +10,7 @@ Cập nhật: 2026-12-15 (sau đợt 81; dựng từ main sau đợt 79; PR #56 
 | Companies (`wiki/companies/`) | 143 |
 | Concepts (`wiki/concepts/`) | 46 (mới nhất: `ma-hoa-dau-cuoi-va-quyen-rieng-tu`, đợt 51) |
 | Deep-dives (`wiki/deep-dives/`) | 2 (`tai-do-chinh-he-thong-tao-ra`, `cluster-training-ai-o-meta`; PR #35 MySQL và PR #44 đỉnh tải có hẹn trước chưa merge) |
-| Tổng trang (gồm index/overview) | 1516; lint sạch: 0 link hỏng, 0 mồ côi; `check_sync.py` OK |
+| Tổng trang (gồm index/overview) | 1517; lint sạch: 0 link hỏng, 0 mồ côi; `check_sync.py` OK |
 
 **Đường dẫn (từ 2026-11-15 chạy trên máy local của Vị):** repo `/Users/macp39/Workspace/personal/eng-wiki` (`raw/` 1.133 file trước đợt 69, gitignore, không commit), team files `/Users/macp39/Workspace/personal/eng-wiki-team` (thay `/workspace/eng-wiki-team`), prefetch `/Users/macp39/Workspace/personal/raw-prefetch` (thay `/workspace/raw-prefetch`), venv `.venv/bin/python` trong repo (thay `/workspace/eng-wiki-venv/bin/python`). Các review cũ trong `eng-wiki-team/review/` còn ghi đường dẫn box `/workspace/...` (giữ nguyên làm lịch sử); các thư mục `~/Downloads/linkedin-rebuild`, `so-rebuild` nhắc bên dưới không có trên máy local.
 
