@@ -2,12 +2,12 @@
 type: "company"
 name: "Zalando"
 years: "2016–2026"
-sources: 10
+sources: 11
 ---
 # Zalando
 
 ## Mạch tiến hoá
-Năm 2016 Zalando dựng microservices CRUD phát event mà không có read API: mỗi team tự replay stream và dựng bản sao, sinh nhiều source of truth; event Offer trễ tới 30 phút dịp Cyber Week. Từ 2022 họ gom về Product Read API (cache + consistent hashing, p99 dưới 10 ms) [[zalando-2025-event-driven-sang-api]]. Ở mảng khác, "microservice hôm qua thành monolith hôm nay": team Returns tách logic trả hàng khỏi một monolith bằng **parallel run** [[zalando-2021-parallel-run]]. Năm 2026 họ thay join stream tự viết (không checkpoint, phải cấp dư pod) bằng Flink, giảm chi phí hơn một nửa [[zalando-2026-chuyen-sang-flink]]. Cũng năm 2025, một client nội bộ hợp lệ với vài chục query aggregation mỗi giây đã "DoS" cluster Elasticsearch của search [[zalando-2025-query-tu-dos-search]]. Năm 2024, việc scale Elasticsearch theo lịch bị kẹt ba sáng liên tiếp vì hai bug của operator [[zalando-2024-autoscale-elasticsearch]]. Ở phía vận hành, từ 2019 Zalando gom playbook incident (thủ tục giảm cấp được chủ sở hữu kinh doanh duyệt trước) về một chỗ; đến 2023 có hơn 1.200 playbook cho 100+ team trực [[zalando-2023-incident-playbooks]]. Sớm hơn, năm 2016, hệ tích hợp đối tác Java/SOAP chỉ có backend được lên kế hoạch làm lại thành API REST trên AWS kèm giao diện cho đối tác tự quản lý [[zalando-2016-merchant-center-rebuild]]. Từ 2023, nhóm datastore đọc hàng nghìn postmortem bằng một pipeline LLM nhiều tầng và rút ra rằng incident chủ yếu đến từ cách dùng (cấu hình, capacity) [[zalando-2025-phan-tich-postmortem-bang-ai]]; cùng giai đoạn, mảng quảng cáo chia ngân sách theo biến thể để thí nghiệm trên thị trường hai phía đáng tin [[zalando-2026-zms-budget-split]]. Năm 2022, Zalando Payments tách việc phát event khỏi synchronous request bằng transactional outbox dựa trên DynamoDB Streams và Lambda, chấp nhận event lệch thứ tự để request chỉ còn phụ thuộc DynamoDB [[zalando-2022-transactional-outbox-dynamodb]].
+Năm 2016 Zalando dựng microservices CRUD phát event mà không có read API: mỗi team tự replay stream và dựng bản sao, sinh nhiều source of truth; event Offer trễ tới 30 phút dịp Cyber Week. Từ 2022 họ gom về Product Read API (cache + consistent hashing, p99 dưới 10 ms) [[zalando-2025-event-driven-sang-api]]. Ở mảng khác, "microservice hôm qua thành monolith hôm nay": team Returns tách logic trả hàng khỏi một monolith bằng **parallel run** [[zalando-2021-parallel-run]]. Năm 2026 họ thay join stream tự viết (không checkpoint, phải cấp dư pod) bằng Flink, giảm chi phí hơn một nửa [[zalando-2026-chuyen-sang-flink]]. Cũng năm 2025, một client nội bộ hợp lệ với vài chục query aggregation mỗi giây đã "DoS" cluster Elasticsearch của search [[zalando-2025-query-tu-dos-search]]. Năm 2024, việc scale Elasticsearch theo lịch bị kẹt ba sáng liên tiếp vì hai bug của operator [[zalando-2024-autoscale-elasticsearch]]. Ở phía vận hành, từ 2019 Zalando gom playbook incident (thủ tục giảm cấp được chủ sở hữu kinh doanh duyệt trước) về một chỗ; đến 2023 có hơn 1.200 playbook cho 100+ team trực [[zalando-2023-incident-playbooks]]. Sớm hơn, năm 2016, hệ tích hợp đối tác Java/SOAP chỉ có backend được lên kế hoạch làm lại thành API REST trên AWS kèm giao diện cho đối tác tự quản lý [[zalando-2016-merchant-center-rebuild]]. Từ 2023, nhóm datastore đọc hàng nghìn postmortem bằng một pipeline LLM nhiều tầng và rút ra rằng incident chủ yếu đến từ cách dùng (cấu hình, capacity) [[zalando-2025-phan-tich-postmortem-bang-ai]]; cùng giai đoạn, mảng quảng cáo chia ngân sách theo biến thể để thí nghiệm trên thị trường hai phía đáng tin [[zalando-2026-zms-budget-split]]. Năm 2022, Zalando Payments tách việc phát event khỏi synchronous request bằng transactional outbox dựa trên DynamoDB Streams và Lambda, chấp nhận event lệch thứ tự để request chỉ còn phụ thuộc DynamoDB [[zalando-2022-transactional-outbox-dynamodb]]. Cuối 2024 Partner Tech migrate thư viện UI component bằng LLM, cần bảng ánh xạ do người kiểm vì code không chứa ý đồ thiết kế [[zalando-2025-llm-migrate-thu-vien-ui]].
 
 ## Timeline
 Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
@@ -23,20 +23,24 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 | 2023 | 3. Quy mô lớn | Đọc hàng nghìn postmortem bằng pipeline LLM nhiều tầng có người kiểm; incident datastore chủ yếu do cách dùng, kiểm chứng IaC chặn 25% incident datastore về sau (bài 9/2025). | [[zalando-2025-phan-tich-postmortem-bang-ai]] |
 | 2023 | 3. Quy mô lớn | ZMS Budget Split: chia ngân sách chiến dịch theo biến thể để thí nghiệm quảng cáo không ăn ngân sách của nhau; 8 → hơn 60 thí nghiệm (2023–2025, bài 9/2026). | [[zalando-2026-zms-budget-split]] |
 | 2024 | 3. Quy mô lớn | es-operator kẹt khi scale Elasticsearch theo lịch: retry không huỷ được, node zombie. | [[zalando-2024-autoscale-elasticsearch]] |
+| 2024 | 3. Quy mô lớn | Migrate 15 app B2B sang một thư viện UI bằng GPT-4o: interface + bảng ánh xạ người kiểm + ví dụ trước/sau, nhóm component giữ 40–50K token, ví dụ làm regression test cho prompt; độ chính xác hơn 90%, dưới 40 USD mỗi repo (công cụ 9/2024, bài 2/2025). | [[zalando-2025-llm-migrate-thu-vien-ui]] |
 | 2025 | 4. Điều chỉnh | Join event quảng cáo tự viết → Flink (checkpoint 3 phút); shadow 4 tuần + A/B; chi phí EC2 từ khoảng 80 xuống khoảng 30 €/ngày. | [[zalando-2026-chuyen-sang-flink]] |
 | 2025 | 3. Quy mô lớn | Incident search: client nội bộ gửi aggregation trên SKU làm sập cluster Elasticsearch; tách thị trường, rate limit theo loại client. | [[zalando-2025-query-tu-dos-search]] |
 
 ## Concept liên quan
 - [[cache-va-invalidation]]
 - [[chi-phi-ha-tang]]
+- [[coding-agent-trong-engineering]]
 - [[event-driven-va-message-queue]]
 - [[giao-dich-phan-tan]]
 - [[ha-tang-tim-kiem]]
 - [[hot-partition-va-thundering-herd]]
+- [[kien-truc-frontend]]
 - [[load-shedding-va-backpressure]]
 - [[migration-khong-downtime]]
 - [[monolith-va-microservices]]
 - [[pipeline-du-lieu-va-analytics]]
+- [[quan-ly-fleet-va-migrate-code]]
 - [[realtime-va-fan-out]]
 - [[stream-processing]]
 - [[su-co-va-postmortem]]
