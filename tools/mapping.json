@@ -5566,6 +5566,128 @@
    "nen-tang-ml",
    "ha-tang-tim-kiem"
   ],
+  "meta-2024-andromeda-ads-retrieval": [
+   "nen-tang-ml",
+   "vector-search-va-index-ann"
+  ],
+  "meta-2025-sapling-directory-branching": [
+   "ci-va-build-quy-mo-lon",
+   "quan-ly-fleet-va-migrate-code"
+  ],
+  "meta-2025-diff-risk-score": [
+   "deploy-va-release-an-toan",
+   "nen-tang-ml"
+  ],
+  "meta-2025-ila-evo-in-line-amplifier": [
+   "chi-phi-ha-tang"
+  ],
+  "meta-2025-data-understanding-pai": [
+   "pipeline-du-lieu-va-analytics",
+   "bao-mat-ha-tang-va-secret"
+  ],
+  "meta-2025-data-logs-access-tools": [
+   "pipeline-du-lieu-va-analytics",
+   "batching-va-round-trip"
+  ],
+  "meta-2024-glean-code-indexing": [
+   "nen-tang-noi-bo-cho-service",
+   "ha-tang-tim-kiem"
+  ],
+  "meta-2024-java-to-kotlin-at-scale": [
+   "quan-ly-fleet-va-migrate-code",
+   "doi-ngon-ngu-va-runtime"
+  ],
+  "meta-2025-data-lineage-privacy-flows": [
+   "pipeline-du-lieu-va-analytics",
+   "bao-mat-ha-tang-va-secret"
+  ],
+  "meta-2025-qlc-ssd-data-center": [
+   "chi-phi-ha-tang",
+   "chon-database-theo-workload"
+  ],
+  "meta-2025-mutation-testing-llm": [
+   "kiem-thu-do-tin-cay"
+  ],
+  "meta-2025-policy-zones-batch": [
+   "bao-mat-ha-tang-va-secret",
+   "pipeline-du-lieu-va-analytics"
+  ],
+  "meta-2025-federation-platform-privacy-waves": [
+   "tu-dong-hoa-van-hanh",
+   "bao-mat-ha-tang-va-secret"
+  ],
+  "meta-2025-hhvm-genai-optimizations": [
+   "ha-tang-llm-inference",
+   "doi-ngon-ngu-va-runtime"
+  ],
+  "meta-2024-threads-ios-performance": [
+   "thu-nghiem-ab-va-experimentation",
+   "observability-va-monitoring"
+  ],
+  "meta-2025-agentic-warehouse-data-access": [
+   "xac-thuc-va-phan-quyen",
+   "tu-dong-hoa-van-hanh"
+  ],
+  "meta-2026-privacy-aware-infrastructure-in-the-ai-native-era-an-asset-c": [
+   "ma-hoa-dau-cuoi-va-quyen-rieng-tu",
+   "nen-tang-ml"
+  ],
+  "meta-2025-video-invisible-watermarking-at-scale": [
+   "chi-phi-ha-tang",
+   "nen-tang-ml"
+  ],
+  "meta-2026-how-advanced-browsing-protection-works-in-messenger": [
+   "ma-hoa-dau-cuoi-va-quyen-rieng-tu",
+   "bao-mat-ha-tang-va-secret"
+  ],
+  "meta-2025-enhancing-hdr-on-instagram-for-ios-with-dolby-vision": [
+   "thu-nghiem-ab-va-experimentation",
+   "he-thong-do-tre-thap"
+  ],
+  "meta-2026-mtia-300-meta-training-chip-built-in-nics": [
+   "nen-tang-ml",
+   "chi-phi-ha-tang"
+  ],
+  "meta-2026-cross-device-passkey-authentication-for-xr-devices-meta-ques": [
+   "xac-thuc-va-phan-quyen",
+   "bao-mat-ha-tang-va-secret"
+  ],
+  "meta-2025-stylex-a-styling-library-for-css-at-scale": [
+   "kien-truc-frontend",
+   "ci-va-build-quy-mo-lon"
+  ],
+  "meta-2025-how-ai-transforming-secure-by-default-mobile-frameworks-adop": [
+   "bao-mat-ha-tang-va-secret",
+   "quan-ly-fleet-va-migrate-code"
+  ],
+  "meta-2025-scaling-privacy-infrastructure-for-genai-product-innovation": [
+   "ma-hoa-dau-cuoi-va-quyen-rieng-tu",
+   "xac-thuc-va-phan-quyen"
+  ],
+  "meta-2026-adopting-av1-for-real-time-communication-rtc-meta": [
+   "he-thong-do-tre-thap",
+   "realtime-va-fan-out"
+  ],
+  "meta-2026-privacylib": [
+   "ma-hoa-dau-cuoi-va-quyen-rieng-tu",
+   "nen-tang-noi-bo-cho-service"
+  ],
+  "meta-2026-post-quantum-cryptography-migration-at-meta-framework-lesson": [
+   "bao-mat-ha-tang-va-secret",
+   "quan-ly-fleet-va-migrate-code"
+  ],
+  "meta-2026-rrcclx-innovating-gpu-communications-amd-platforms-meta": [
+   "ha-tang-llm-inference",
+   "he-thong-do-tre-thap"
+  ],
+  "meta-2026-how-meta-used-ai-to-map-tribal-knowledge-in-large-scale-data": [
+   "coding-agent-trong-engineering",
+   "tu-dong-hoa-van-hanh"
+  ],
+  "meta-2026-ffmpeg-at-meta-media-processing-at-scale": [
+   "quan-ly-fleet-va-migrate-code",
+   "chi-phi-ha-tang"
+  ],
   "zalando-2025-llm-migrate-thu-vien-ui": [
    "coding-agent-trong-engineering",
    "quan-ly-fleet-va-migrate-code",
@@ -6923,6 +7045,37 @@
   "https://engineering.fb.com/2024/09/10/data-center-engineering/simulator-based-reinforcement-learning-for-data-center-cooling-optimization/": "meta-2024-simulator-based-reinforcement-learning-for-data",
   "https://engineering.fb.com/2024/11/12/security/how-meta-built-large-scale-cryptographic-monitoring/": "meta-2024-how-meta-built-large-scale-cryptographic",
   "https://engineering.fb.com/2024/11/19/data-infrastructure/sequence-learning-personalized-ads-recommendations/": "meta-2024-sequence-learning-personalized-ads-recommendations",
+  "https://engineering.fb.com/2024/12/19/developer-tools/glean-open-source-code-indexing/": "meta-2024-glean-code-indexing",
+  "https://engineering.fb.com/2025/01/10/production-engineering/ila-evo-in-line-amplifier-sites-meta/": "meta-2025-ila-evo-in-line-amplifier",
+  "https://engineering.fb.com/2025/01/22/security/how-meta-discovers-data-flows-via-lineage-at-scale/": "meta-2025-data-lineage-privacy-flows",
+  "https://engineering.fb.com/2025/02/04/security/data-logs-the-latest-evolution-in-metas-access-tools/": "meta-2025-data-logs-access-tools",
+  "https://engineering.fb.com/2025/03/04/data-center-engineering/a-case-for-qlc-ssds-in-the-data-center/": "meta-2025-qlc-ssd-data-center",
+  "https://engineering.fb.com/2025/04/28/security/how-meta-understands-data-at-scale/": "meta-2025-data-understanding-pai",
+  "https://engineering.fb.com/2025/05/20/web/metas-full-stack-hhvm-optimizations-for-genai/": "meta-2025-hhvm-genai-optimizations",
+  "https://engineering.fb.com/2025/07/23/security/policy-zones-meta-purpose-limitation-batch-processing-systems/": "meta-2025-policy-zones-batch",
+  "https://engineering.fb.com/2025/08/06/developer-tools/diff-risk-score-drs-ai-risk-aware-software-development-meta/": "meta-2025-diff-risk-score",
+  "https://engineering.fb.com/2025/08/11/security/federation-platform-privacy-waves-meta-distributes-compliance-tasks/": "meta-2025-federation-platform-privacy-waves",
+  "https://engineering.fb.com/2025/08/13/data-infrastructure/agentic-solution-for-warehouse-data-access/": "meta-2025-agentic-warehouse-data-access",
+  "https://engineering.fb.com/2025/09/30/security/llms-are-the-key-to-mutation-testing-and-better-compliance/": "meta-2025-mutation-testing-llm",
+  "https://engineering.fb.com/2025/10/16/developer-tools/branching-in-a-sapling-monorepo/": "meta-2025-sapling-directory-branching",
+  "https://engineering.fb.com/2024/12/02/production-engineering/meta-andromeda-advantage-automation-next-gen-personalized-ads-retrieval-engine/": "meta-2024-andromeda-ads-retrieval",
+  "https://engineering.fb.com/2024/12/18/android/translating-java-to-kotlin-at-scale/": "meta-2024-java-to-kotlin-at-scale",
+  "https://engineering.fb.com/2024/12/18/ios/how-we-think-about-threads-ios-performance/": "meta-2024-threads-ios-performance",
+  "https://engineering.fb.com/2025/11/04/video-engineering/video-invisible-watermarking-at-scale/": "meta-2025-video-invisible-watermarking-at-scale",
+  "https://engineering.fb.com/2025/11/17/ios/enhancing-hdr-on-instagram-for-ios-with-dolby-vision/": "meta-2025-enhancing-hdr-on-instagram-for-ios-with-dolby-vision",
+  "https://engineering.fb.com/2025/12/15/android/how-ai-transforming-secure-by-default-mobile-frameworks-adoption/": "meta-2025-how-ai-transforming-secure-by-default-mobile-frameworks-adop",
+  "https://engineering.fb.com/2026/02/04/security/cross-device-passkey-authentication-for-xr-devices-meta-quest/": "meta-2026-cross-device-passkey-authentication-for-xr-devices-meta-ques",
+  "https://engineering.fb.com/2026/02/24/data-center-engineering/rrcclx-innovating-gpu-communications-amd-platforms-meta/": "meta-2026-rrcclx-innovating-gpu-communications-amd-platforms-meta",
+  "https://engineering.fb.com/2026/03/02/video-engineering/ffmpeg-at-meta-media-processing-at-scale/": "meta-2026-ffmpeg-at-meta-media-processing-at-scale",
+  "https://engineering.fb.com/2026/03/09/security/how-advanced-browsing-protection-works-in-messenger/": "meta-2026-how-advanced-browsing-protection-works-in-messenger",
+  "https://engineering.fb.com/2026/04/06/developer-tools/how-meta-used-ai-to-map-tribal-knowledge-in-large-scale-data-pipelines/": "meta-2026-how-meta-used-ai-to-map-tribal-knowledge-in-large-scale-data",
+  "https://engineering.fb.com/2026/04/16/security/post-quantum-cryptography-migration-at-meta-framework-lessons-and-takeaways/": "meta-2026-post-quantum-cryptography-migration-at-meta-framework-lesson",
+  "https://engineering.fb.com/2026/06/22/video-engineering/adopting-av1-for-real-time-communication-rtc-meta/": "meta-2026-adopting-av1-for-real-time-communication-rtc-meta",
+  "https://engineering.fb.com/2026/06/25/security/privacy-aware-infrastructure-in-the-ai-native-era-an-asset-classification-case-study/": "meta-2026-privacy-aware-infrastructure-in-the-ai-native-era-an-asset-c",
+  "https://engineering.fb.com/2026/08/24/networking-traffic/mtia-300-meta-training-chip-built-in-nics/": "meta-2026-mtia-300-meta-training-chip-built-in-nics",
+  "https://engineering.fb.com/2026/10/27/security/privacylib/": "meta-2026-privacylib",
+  "https://engineering.fb.com/2025/10/23/security/scaling-privacy-infrastructure-for-genai-product-innovation/": "meta-2025-scaling-privacy-infrastructure-for-genai-product-innovation",
+  "https://engineering.fb.com/2025/11/11/web/stylex-a-styling-library-for-css-at-scale/": "meta-2025-stylex-a-styling-library-for-css-at-scale",
   "https://www.anthropic.com/engineering/april-23-postmortem": "anthropic-2026-postmortem-chat-luong-claude-code",
   "https://careersatdoordash.com/blog/how-we-learned-to-trust-our-ai-code-reviewer-at-doordash/": "doordash-2026-tin-ai-code-reviewer",
   "https://github.blog/2023-05-17-inside-github-working-with-the-llms-behind-github-copilot/": "github-2023-llm-sau-copilot",
@@ -7274,6 +7427,18 @@
   "https://engineering.fb.com/2024/10/02/android/react-at-meta-connect-2024/": "bài về sản phẩm Instagram/Facebook trên Quest, chủ yếu thông báo (đợt 79)",
   "https://engineering.fb.com/2024/10/15/data-infrastructure/metas-open-ai-hardware-vision/": "thông báo thiết kế phần cứng tại OCP, chủ yếu giới thiệu (đợt 79)",
   "https://engineering.fb.com/2023/09/05/web/what-like-ship-code-meta-tech-podcast/": "trang podcast ngắn (760 ký tự) (đợt 79)",
+  "https://engineering.fb.com/2025/02/03/production-engineering/how-precision-time-protocol-ptp-handles-leap-seconds/": "bài quá ngắn (822 từ), chỉ nêu việc PTP xử lý leap second",
+  "https://engineering.fb.com/2025/02/05/security/revolutionizing-software-testing-llm-powered-bug-catchers-meta-ach/": "bài quá ngắn (906 từ), tóm tắt công cụ ACH; phần thực chất đã vào bài mutation testing 2025-09",
+  "https://engineering.fb.com/2025/02/18/security/protecting-user-data-through-source-code-analysis/": "bài quá ngắn (909 từ), giới thiệu công cụ static analysis chống scraping",
+  "https://engineering.fb.com/2025/05/08/data-infrastructure/accelerating-gpu-indexes-in-faiss-with-nvidia-cuvs/": "thông báo tích hợp thư viện (cuVS), ngắn",
+  "https://engineering.fb.com/2025/01/24/android/bringing-jetpack-compose-to-instagram-for-android/": "fetch FAIL (dưới 2.500 ký tự), bài gốc quá ngắn để ingest",
+  "https://engineering.fb.com/2025/03/31/data-infrastructure/mobile-graphql-meta-2025/": "fetch FAIL (dưới 2.500 ký tự), bài gốc quá ngắn để ingest",
+  "https://engineering.fb.com/2025/07/01/developer-tools/an-inside-look-at-metas-transition-from-c-to-rust-on-mobile/": "fetch FAIL (dưới 2.500 ký tự), bài gốc quá ngắn để ingest",
+  "https://engineering.fb.com/2025/09/24/video-engineering/video-streaming-with-av1-video-codec-mobile-devices-meta-white-paper/": "thông báo white paper ngắn (khoảng 460 từ), chỉ nêu khuyến nghị cho vendor SoC (đợt 81)",
+  "https://engineering.fb.com/2025/10/14/data-center-engineering/how-meta-is-leveraging-ai-to-improve-the-quality-of-scope-3-emission-estimates-for-it-hardware/": "phương pháp ước tính phát thải carbon (sustainability), không phải quyết định hệ thống (đợt 81)",
+  "https://engineering.fb.com/2025/11/20/security/key-transparency-comes-to-messenger/": "thông báo ra mắt tính năng, ngắn (khoảng 770 từ), phần kỹ thuật chỉ giải thích khái niệm (đợt 81)",
+  "https://engineering.fb.com/2026/01/12/web/css-at-scale-with-stylex/": "fetch FAIL (1.735 ký tự), cùng chủ đề StyleX đã ingest ở bài 2025-11-11 (đợt 81)",
+  "https://engineering.fb.com/2026/05/11/security/labyrinth-1-1-end-to-end-encrypted-e2ee-backups-more-reliable/": "fetch FAIL (2.338 ký tự dưới ngưỡng 2.500) (đợt 81)",
   "https://sourcegraph.com/blog/a-smarter-way-to-run-code-migrations-with-less-llm-context": "đợt 76: bài quảng bá tính năng Deep Search (khoảng 600 từ), không kể hệ thống thay đổi thế nào",
   "https://www.redpanda.com/blog/claude-code-skills-hooks-frontend": "đợt 76: mẩu tin nội bộ khoảng 400 từ (giới thiệu repo skills/hooks), không đủ chi tiết hệ thống"
  }
