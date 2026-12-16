@@ -152,3 +152,4 @@ Thay đổi kiến trúc lớn thường không đến từ kế hoạch mà t�
 - Liên hệ: [[su-co-va-postmortem]] (giải phẫu các incident lớn và bẫy khi khôi phục).
 - Liên hệ: [[tu-dong-hoa-van-hanh]] (failover tự động, health check, tự sửa: khi automation giúp và khi nó khuếch đại).
 - Liên hệ: [[failover-va-replica]] (cơ chế bên trong một cluster: promote replica, RPO, replication và backup, active-active hay active-passive). Trang này giữ phần kiến trúc nhiều vùng/AZ.
+- Đọc sâu (trả phí): [[dong-ho-la-mot-dependency]] (đồng hồ như dependency: thứ tự ghi, hạn certificate, lịch tròn, 2009–2026).
