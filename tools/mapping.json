@@ -5565,6 +5565,68 @@
   "meta-2024-sequence-learning-personalized-ads-recommendations": [
    "nen-tang-ml",
    "ha-tang-tim-kiem"
+  ],
+  "meta-2024-andromeda-ads-retrieval": [
+   "nen-tang-ml",
+   "vector-search-va-index-ann"
+  ],
+  "meta-2025-sapling-directory-branching": [
+   "ci-va-build-quy-mo-lon",
+   "quan-ly-fleet-va-migrate-code"
+  ],
+  "meta-2025-diff-risk-score": [
+   "deploy-va-release-an-toan",
+   "nen-tang-ml"
+  ],
+  "meta-2025-ila-evo-in-line-amplifier": [
+   "chi-phi-ha-tang"
+  ],
+  "meta-2025-data-understanding-pai": [
+   "pipeline-du-lieu-va-analytics",
+   "bao-mat-ha-tang-va-secret"
+  ],
+  "meta-2025-data-logs-access-tools": [
+   "pipeline-du-lieu-va-analytics",
+   "batching-va-round-trip"
+  ],
+  "meta-2024-glean-code-indexing": [
+   "nen-tang-noi-bo-cho-service",
+   "ha-tang-tim-kiem"
+  ],
+  "meta-2024-java-to-kotlin-at-scale": [
+   "quan-ly-fleet-va-migrate-code",
+   "doi-ngon-ngu-va-runtime"
+  ],
+  "meta-2025-data-lineage-privacy-flows": [
+   "pipeline-du-lieu-va-analytics",
+   "bao-mat-ha-tang-va-secret"
+  ],
+  "meta-2025-qlc-ssd-data-center": [
+   "chi-phi-ha-tang",
+   "chon-database-theo-workload"
+  ],
+  "meta-2025-mutation-testing-llm": [
+   "kiem-thu-do-tin-cay"
+  ],
+  "meta-2025-policy-zones-batch": [
+   "bao-mat-ha-tang-va-secret",
+   "pipeline-du-lieu-va-analytics"
+  ],
+  "meta-2025-federation-platform-privacy-waves": [
+   "tu-dong-hoa-van-hanh",
+   "bao-mat-ha-tang-va-secret"
+  ],
+  "meta-2025-hhvm-genai-optimizations": [
+   "ha-tang-llm-inference",
+   "doi-ngon-ngu-va-runtime"
+  ],
+  "meta-2024-threads-ios-performance": [
+   "thu-nghiem-ab-va-experimentation",
+   "observability-va-monitoring"
+  ],
+  "meta-2025-agentic-warehouse-data-access": [
+   "xac-thuc-va-phan-quyen",
+   "tu-dong-hoa-van-hanh"
   ]
  },
  "url_slug": {
@@ -6856,7 +6918,23 @@
   "https://engineering.fb.com/2024/08/14/production-engineering/how-meta-animates-ai-generated-images-at-scale/": "meta-2024-how-meta-animates-ai-generated-images",
   "https://engineering.fb.com/2024/09/10/data-center-engineering/simulator-based-reinforcement-learning-for-data-center-cooling-optimization/": "meta-2024-simulator-based-reinforcement-learning-for-data",
   "https://engineering.fb.com/2024/11/12/security/how-meta-built-large-scale-cryptographic-monitoring/": "meta-2024-how-meta-built-large-scale-cryptographic",
-  "https://engineering.fb.com/2024/11/19/data-infrastructure/sequence-learning-personalized-ads-recommendations/": "meta-2024-sequence-learning-personalized-ads-recommendations"
+  "https://engineering.fb.com/2024/11/19/data-infrastructure/sequence-learning-personalized-ads-recommendations/": "meta-2024-sequence-learning-personalized-ads-recommendations",
+  "https://engineering.fb.com/2024/12/19/developer-tools/glean-open-source-code-indexing/": "meta-2024-glean-code-indexing",
+  "https://engineering.fb.com/2025/01/10/production-engineering/ila-evo-in-line-amplifier-sites-meta/": "meta-2025-ila-evo-in-line-amplifier",
+  "https://engineering.fb.com/2025/01/22/security/how-meta-discovers-data-flows-via-lineage-at-scale/": "meta-2025-data-lineage-privacy-flows",
+  "https://engineering.fb.com/2025/02/04/security/data-logs-the-latest-evolution-in-metas-access-tools/": "meta-2025-data-logs-access-tools",
+  "https://engineering.fb.com/2025/03/04/data-center-engineering/a-case-for-qlc-ssds-in-the-data-center/": "meta-2025-qlc-ssd-data-center",
+  "https://engineering.fb.com/2025/04/28/security/how-meta-understands-data-at-scale/": "meta-2025-data-understanding-pai",
+  "https://engineering.fb.com/2025/05/20/web/metas-full-stack-hhvm-optimizations-for-genai/": "meta-2025-hhvm-genai-optimizations",
+  "https://engineering.fb.com/2025/07/23/security/policy-zones-meta-purpose-limitation-batch-processing-systems/": "meta-2025-policy-zones-batch",
+  "https://engineering.fb.com/2025/08/06/developer-tools/diff-risk-score-drs-ai-risk-aware-software-development-meta/": "meta-2025-diff-risk-score",
+  "https://engineering.fb.com/2025/08/11/security/federation-platform-privacy-waves-meta-distributes-compliance-tasks/": "meta-2025-federation-platform-privacy-waves",
+  "https://engineering.fb.com/2025/08/13/data-infrastructure/agentic-solution-for-warehouse-data-access/": "meta-2025-agentic-warehouse-data-access",
+  "https://engineering.fb.com/2025/09/30/security/llms-are-the-key-to-mutation-testing-and-better-compliance/": "meta-2025-mutation-testing-llm",
+  "https://engineering.fb.com/2025/10/16/developer-tools/branching-in-a-sapling-monorepo/": "meta-2025-sapling-directory-branching",
+  "https://engineering.fb.com/2024/12/02/production-engineering/meta-andromeda-advantage-automation-next-gen-personalized-ads-retrieval-engine/": "meta-2024-andromeda-ads-retrieval",
+  "https://engineering.fb.com/2024/12/18/android/translating-java-to-kotlin-at-scale/": "meta-2024-java-to-kotlin-at-scale",
+  "https://engineering.fb.com/2024/12/18/ios/how-we-think-about-threads-ios-performance/": "meta-2024-threads-ios-performance"
  },
  "skipped": {
   "https://engineering.zalando.com/posts/2016/07/scaling-our-tech-organization-and-architecture.html": "chỉ là link video talk, không có nội dung",
@@ -7191,6 +7269,13 @@
   "https://engineering.fb.com/2024/09/17/data-infrastructure/inside-bento-jupyter-notebooks-at-meta/": "trang podcast ngắn (1.618 ký tự) (đợt 79)",
   "https://engineering.fb.com/2024/10/02/android/react-at-meta-connect-2024/": "bài về sản phẩm Instagram/Facebook trên Quest, chủ yếu thông báo (đợt 79)",
   "https://engineering.fb.com/2024/10/15/data-infrastructure/metas-open-ai-hardware-vision/": "thông báo thiết kế phần cứng tại OCP, chủ yếu giới thiệu (đợt 79)",
-  "https://engineering.fb.com/2023/09/05/web/what-like-ship-code-meta-tech-podcast/": "trang podcast ngắn (760 ký tự) (đợt 79)"
+  "https://engineering.fb.com/2023/09/05/web/what-like-ship-code-meta-tech-podcast/": "trang podcast ngắn (760 ký tự) (đợt 79)",
+  "https://engineering.fb.com/2025/02/03/production-engineering/how-precision-time-protocol-ptp-handles-leap-seconds/": "bài quá ngắn (822 từ), chỉ nêu việc PTP xử lý leap second",
+  "https://engineering.fb.com/2025/02/05/security/revolutionizing-software-testing-llm-powered-bug-catchers-meta-ach/": "bài quá ngắn (906 từ), tóm tắt công cụ ACH; phần thực chất đã vào bài mutation testing 2025-09",
+  "https://engineering.fb.com/2025/02/18/security/protecting-user-data-through-source-code-analysis/": "bài quá ngắn (909 từ), giới thiệu công cụ static analysis chống scraping",
+  "https://engineering.fb.com/2025/05/08/data-infrastructure/accelerating-gpu-indexes-in-faiss-with-nvidia-cuvs/": "thông báo tích hợp thư viện (cuVS), ngắn",
+  "https://engineering.fb.com/2025/01/24/android/bringing-jetpack-compose-to-instagram-for-android/": "fetch FAIL (dưới 2.500 ký tự), bài gốc quá ngắn để ingest",
+  "https://engineering.fb.com/2025/03/31/data-infrastructure/mobile-graphql-meta-2025/": "fetch FAIL (dưới 2.500 ký tự), bài gốc quá ngắn để ingest",
+  "https://engineering.fb.com/2025/07/01/developer-tools/an-inside-look-at-metas-transition-from-c-to-rust-on-mobile/": "fetch FAIL (dưới 2.500 ký tự), bài gốc quá ngắn để ingest"
  }
 }
