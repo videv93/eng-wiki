@@ -2643,6 +2643,30 @@ for k, add, story in [
 ]:
     name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
 
+# Đợt 82 (2026-12-22): luồng timeline theo công ty, Meta đợt 24: bài mới đăng sau khi dựng queue (10/2026–12/2026); không có công ty mới
+for k, add, story in [
+ ("meta", [
+  (2026, "3. Quy mô lớn", "Tăng tốc PQC: ký và trust anchor làm song song với encryption, inventory quét hằng ngày, key mới mặc định hybrid, đổi thuật toán qua key rotation; mốc cuối 2027.", "meta-2026-accelerating-pqc-migration"),
+  (2026, "3. Quy mô lớn", "Anonymize text để train: bỏ metadata, PriNER (31 loại identifier, 63 ngôn ngữ), LLM đánh giá rủi ro, thay bằng dữ liệu synthetic, chỉ nhận dataset đạt RIDR ≤1%.", "meta-2026-anonymizing-unstructured-data"),
+  (2026, "3. Quy mô lớn", "Thử nghiệm pipeline AI tìm privacy vulnerability: yêu cầu kiểm được, control, failure mode, skeptic agent bác finding; true-positive 76%.", "meta-2026-ai-privacy-vulnerability-discovery"),
+  (2026, "3. Quy mô lớn", "Chuyển hàng trăm pipeline XStream từ state trong ZippyDB sang RocksDB local: shadow và reverse shadow, cutover theo event time, ngưỡng lệch 2%, rollback kèm backfill.", "meta-2026-batch-to-streaming-migration"),
+  (2026, "3. Quy mô lớn", "OHTTP cho WhatsApp và Messenger: relay bên thứ ba thấy IP, gateway thấy nội dung, key config lấy từ bên thứ ba, xác thực bằng anonymous credential.", "meta-2026-oblivious-http"),
+  (2026, "3. Quy mô lớn", "ASEA: orchestrator agent đề xuất chỉnh autoscaling, load balancing, retire deployment; engineer duyệt và canary; khoảng hai phần ba mục tiêu capacity efficiency trong bốn tháng đầu.", "meta-2026-ads-inference-fleet-agents"),
+  (2026, "3. Quy mô lớn", "Long Memory Search: retrieval kiểu RAG trên lịch sử dài, MMR cho diversity, index vector theo tuần dựng async; CTR tăng 1% trên Feed và Reels.", "meta-2026-long-memory-search"),
+  (2026, "3. Quy mô lớn", "Agent lan truyền kỹ thuật ML: discovery, generalization, adoption; ước tính hơn 60% việc propagation từ 3/2026, training compute giảm trung vị 4 lần trên một số tổ hợp.", "meta-2026-ai-agents-ads-ranking"),
+  (2026, "3. Quy mô lớn", "Standard Model Templates: gom model quanh ít template; thời gian kỹ sư mỗi model giảm 92% trong khoảng hai năm, hơn 5.000 tổ hợp kỹ thuật–model.", "meta-2026-template-driven-ml"),
+  (2026, "3. Quy mô lớn", "Đưa Cuttlefish chạy native trên Mac Apple silicon qua QEMU để bỏ việc nuôi song song hai emulator.", "meta-2026-cuttlefish-on-mac"),
+  (2026, "3. Quy mô lớn", "Intelligent Delivery: dự đoán lợi ích biên của compute theo request, dịch traffic giữa region, gán workload cho hardware, cắt việc trên host theo tail-latency SLO.", "meta-2026-intelligent-delivery"),
+  (2026, "3. Quy mô lớn", "Your Algorithm: một preference store cho Feed và Reels, retrieval riêng cho mỗi interest, lọc nhiều tầng tới LLM rerank và cache ở client.", "meta-2026-your-algorithm"),
+  (2026, "3. Quy mô lớn", "TLX: mở rộng Triton để điều phối warp group, TMA, TMEM; GEM đạt 20–25% E2E MFU, broadcast trong kernel giảm tới 2/3 latency phần compute-intensive.", "meta-2026-tlx-gpu-compiler"),
+  (2026, "3. Quy mô lớn", "Plugin accelerator trong lldb-server: CPU và GPU là hai target trong một session; phần lớn framework đã upstream vào LLVM.", "meta-2026-lldb-cpu-gpu"),
+  (2026, "3. Quy mô lớn", "F3 Lightning: mỗi feature release riêng, gộp execution plan và buffer lúc khởi động; lên production nhanh hơn khoảng 3,6 lần, chi phí compute không tăng.", "meta-2026-f3-lightning"),
+  (2026, "3. Quy mô lớn", "Catching JiTTests vào production: sinh test trên diff rủi ro, LLM judge cộng rule lọc false positive; 74 SEV privacy bị bắt ở diff trong nửa đầu 2026.", "meta-2026-jittesting"),
+  ],
+ " Đợt 82 lấy các bài mới đăng cuối 2026: privacy và mật mã với tăng tốc PQC [[meta-2026-accelerating-pqc-migration]], anonymization [[meta-2026-anonymizing-unstructured-data]], AI tìm privacy vulnerability [[meta-2026-ai-privacy-vulnerability-discovery]] và OHTTP [[meta-2026-oblivious-http]]; ML cho ads với [[meta-2026-long-memory-search]], [[meta-2026-template-driven-ml]], [[meta-2026-ai-agents-ads-ranking]], [[meta-2026-f3-lightning]] và [[meta-2026-your-algorithm]]; capacity và compute với [[meta-2026-ads-inference-fleet-agents]], [[meta-2026-intelligent-delivery]] và [[meta-2026-tlx-gpu-compiler]]; migration và công cụ với [[meta-2026-batch-to-streaming-migration]], [[meta-2026-cuttlefish-on-mac]], [[meta-2026-lldb-cpu-gpu]] và [[meta-2026-jittesting]]."),
+]:
+    name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
+
 # Đợt 76 (2026-12-12): luồng chủ đề "AI trong vòng đời phát triển phần mềm" theo yêu cầu của Vị: 16 bài 2019–2026 (code search, completion, review, test, CI, migration, debug, incident, quy trình, sandbox); 2 công ty mới: linear, mistral
 C.update({
 "linear": ("Linear", """Công ty làm công cụ quản lý issue cho đội phần mềm; codebase TypeScript, monorepo pnpm. Nguồn đầu tiên trong wiki (2026) kể lại việc CI thành bottleneck khi agent làm số PR và số test tăng nhanh: test suite gần gấp bốn trong năm, nên Linear tối ưu CI như một hệ thống (runner nhanh hơn, cắt critical path, bớt setup lặp lại, chia shard sau khi setup rẻ) [[linear-2026-ci-thanh-bottleneck-vi-ai]].""", [

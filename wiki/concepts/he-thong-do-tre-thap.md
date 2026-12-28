@@ -1,7 +1,7 @@
 ---
 type: concept
 name: Hệ thống low latency
-sources: [lmax-2011-lmax-architecture, janestreet-2015-lower-latency-gc, janestreet-2026-flex-model-feature-engineering, janestreet-2022-magic-trace, hrt-2022-huge-pages-phan-1, hrt-2022-huge-pages-phan-2, janestreet-2026-message-bus-indexing, optiver-2026-market-data-deep-learning, hrt-2021-verify-custom-hardware, hrt-2026-systemverilog-language-server, janestreet-2025-introducing-oxcaml, optiver-2026-latency-and-iteration, meta-2020-quic, meta-2025-llm-inference-parallelism, meta-2026-metaroce-rdma-transport, meta-2011-doppler-internet-radar, meta-2018-dns-over-tls, meta-2019-copa, meta-2022-cloud-gaming-infrastructure, meta-2023-av1-reels, meta-2024-simple-precision-time-protocol-sptp-meta, meta-2024-optimizing-rtc-bandwidth-estimation-machine-learning, meta-2025-enhancing-hdr-on-instagram-for-ios-with-dolby-vision, meta-2026-rrcclx-innovating-gpu-communications-amd-platforms-meta, meta-2026-adopting-av1-for-real-time-communication-rtc-meta]
+sources: [lmax-2011-lmax-architecture, janestreet-2015-lower-latency-gc, janestreet-2026-flex-model-feature-engineering, janestreet-2022-magic-trace, hrt-2022-huge-pages-phan-1, hrt-2022-huge-pages-phan-2, janestreet-2026-message-bus-indexing, optiver-2026-market-data-deep-learning, hrt-2021-verify-custom-hardware, hrt-2026-systemverilog-language-server, janestreet-2025-introducing-oxcaml, optiver-2026-latency-and-iteration, meta-2020-quic, meta-2025-llm-inference-parallelism, meta-2026-metaroce-rdma-transport, meta-2011-doppler-internet-radar, meta-2018-dns-over-tls, meta-2019-copa, meta-2022-cloud-gaming-infrastructure, meta-2023-av1-reels, meta-2024-simple-precision-time-protocol-sptp-meta, meta-2024-optimizing-rtc-bandwidth-estimation-machine-learning, meta-2025-enhancing-hdr-on-instagram-for-ios-with-dolby-vision, meta-2026-rrcclx-innovating-gpu-communications-amd-platforms-meta, meta-2026-adopting-av1-for-real-time-communication-rtc-meta, meta-2026-intelligent-delivery, meta-2026-f3-lightning]
 ---
 # Hệ thống low latency
 
@@ -38,6 +38,8 @@ Trang này gom cách các công ty giao dịch thiết kế và đo hot path. La
 - **2026 · Meta:** MetaRoCE: transport RDMA rải packet qua nhiều path, mỗi packet mang địa chỉ đích nên ghi thẳng vào memory không cần reorder buffer, SACK 256 bit theo path để gửi lại đúng packet mất; fabric chỉ cần ECN và ECMP, không PFC. Theo Meta, trên 64 node giữ khoảng 86% throughput khi mất 1% gói. [[meta-2026-metaroce-rdma-transport]]
 - **2026 · Meta:** RCCLX cho GPU AMD: DDA đọc trực tiếp memory giữa các rank để AllReduce message nhỏ nhanh hơn RCCL 10–50% ở decode (MI300X); low-precision collective FP8 nén 4:1, giảm latency 9–10% với lệch khoảng 0,3% trên GSM8K. [[meta-2026-rrcclx-innovating-gpu-communications-amd-platforms-meta]]
 - **2026 · Meta:** AV1 cho RTC: encoder low-complexity ngang H.264, dav1d, device eligibility bằng model ML (rtc_score), đổi preset hoặc quay về H.264 theo latency và pin, rate control giữ VBV delay dưới khoảng 200 ms, temporal layer và LTR chống mất packet. [[meta-2026-adopting-av1-for-real-time-communication-rtc-meta]]
+- **2026 · Meta:** Intelligent Delivery: dự đoán lợi ích biên của compute theo request, dịch traffic giữa region, gán workload cho hardware, cắt việc trên host theo tail-latency SLO. [[meta-2026-intelligent-delivery]]
+- **2026 · Meta:** F3 Lightning: mỗi feature release riêng, gộp execution plan và buffer lúc khởi động; lên production nhanh hơn khoảng 3,6 lần, chi phí compute không tăng. [[meta-2026-f3-lightning]]
 
 ## Các lựa chọn và đánh đổi
 

@@ -1,7 +1,7 @@
 ---
 type: concept
 name: Vector search và index ANN
-sources: [cockroach-2025-cspann-vector-index, memgraph-2026-single-store-vector-index, qdrant-2026-filtered-vector-search-acorn, elastic-2026-knn-filter-post-filtering, elastic-2026-gpu-vector-indexing-cuvs, ebay-2023-similarity-engine, uber-2026-delivery-search-platform, instacart-2022-embeddings-search, dropbox-2021-image-search, canva-2025-reverse-image-search, meta-2023-instagram-explore, meta-2026-silvertorch-index-as-model, meta-2015-collaborative-filtering-giraph, meta-2017-faiss-similarity-search, meta-2024-andromeda-ads-retrieval, meta-2019-neural-code-search]
+sources: [cockroach-2025-cspann-vector-index, memgraph-2026-single-store-vector-index, qdrant-2026-filtered-vector-search-acorn, elastic-2026-knn-filter-post-filtering, elastic-2026-gpu-vector-indexing-cuvs, ebay-2023-similarity-engine, uber-2026-delivery-search-platform, instacart-2022-embeddings-search, dropbox-2021-image-search, canva-2025-reverse-image-search, meta-2023-instagram-explore, meta-2026-silvertorch-index-as-model, meta-2015-collaborative-filtering-giraph, meta-2017-faiss-similarity-search, meta-2024-andromeda-ads-retrieval, meta-2019-neural-code-search, meta-2026-long-memory-search]
 ---
 # Vector search và index ANN
 
@@ -30,6 +30,7 @@ Trang này giữ phần hạ tầng của index vector. Search văn bản (inver
 - **2026 · Elastic (nhà cung cấp):** dựng đồ thị HNSW trên GPU (NVIDIA cuVS) để CPU dành cho query: 138 triệu vector dưới 10 phút thay vì khoảng 1 giờ, p90 search khi đang index thấp hơn 6 lần, force merge từ khoảng 4 giờ còn 5 phút, recall không đổi (95%). Chi phí dựng lại index là trục riêng khi catalog hay embedding model đổi thường xuyên. [[elastic-2026-gpu-vector-indexing-cuvs]]
 - **2026 · Uber:** semantic search Uber Eats trên hàng tỉ tài liệu: pre-filter boolean (hexagon, thành phố, loại) trước ANN; giảm k mỗi shard 1.200 → khoảng 200 (latency −34%, CPU −17%), int7 (latency hơn −50%, recall trên 0,95), Matryoshka 256 chiều (mất dưới 0,3%, storage gần −50%); làm mới model và index hai tuần một lần. [[uber-2026-delivery-search-platform]]
 - **2026 · Meta:** SilverTorch (Index as Model) gộp user tower, ANN, filter eligibility và scoring vào **một model PyTorch trên GPU** thay cho mesh microservice: Bloom index lọc bằng phép bit (inverted index gây warp divergence trên GPU), Int8 ANN fused kernel chỉ tìm trong cluster đã probe, index giữ tươi bằng streaming update vào tensor giữa hai lần publish. Theo Meta, trên 80 triệu item, compute cost efficiency 20,9 lần so với FAISS-CPU (FAISS-GPU 5,9 lần), không mất recall ở 64 probe, top-2048. [[meta-2026-silvertorch-index-as-model]]
+- **2026 · Meta:** Long Memory Search: retrieval kiểu RAG trên lịch sử dài, MMR cho diversity, index vector theo tuần dựng async; CTR tăng 1% trên Feed và Reels. [[meta-2026-long-memory-search]]
 
 ## Các lựa chọn và đánh đổi
 | Lựa chọn | Được | Mất | Nguồn |

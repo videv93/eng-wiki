@@ -134,7 +134,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - [[memgraph]]: Memgraph (2026–2026, 3 nguồn)
 - [[memsql]]: MemSQL (SingleStore) (2012–2012, 1 nguồn)
 - [[mercari]]: Mercari (2019–2026, 25 nguồn)
-- [[meta]]: Meta (2008–2026, 371 nguồn)
+- [[meta]]: Meta (2008–2026, 387 nguồn)
 - [[microsoft]]: Microsoft (2021–2021, 1 nguồn)
 - [[miro]]: Miro (2020–2023, 4 nguồn)
 - [[mistral]]: Mistral AI (2026–2026, 1 nguồn)
@@ -1395,21 +1395,34 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2026 · [[memgraph-2026-telemetry-stack]]: From Events to Insights: Memgraph Production Telemetry Stack with AWS, ClickHouse, and Grafana
 - 2026 · [[mercari-2026-cache-ci-image-runner-tam]]: A Kubernetes Resource That Doesn't Exist: Caching CI Images on Ephemeral Runners
 - 2026 · [[mercari-2026-turborepo-remote-cache]]: Turborepo Remote Cache: Accelerating CI to Move Fast
+- 2026 · [[meta-2026-accelerating-pqc-migration]]: Tăng tốc migrate sang post-quantum cryptography (Meta, 2026)
 - 2026 · [[meta-2026-adaptive-ranking-model]]: Meta Adaptive Ranking Model: Bending the Inference Scaling Curve to Serve LLM-Scale Models for Ads (2026)
 - 2026 · [[meta-2026-adopting-av1-for-real-time-communication-rtc-meta]]: Đưa AV1 vào real-time communication (Meta, 2026)
+- 2026 · [[meta-2026-ads-inference-fleet-agents]]: ASEA: agent tối ưu capacity cho fleet ads inference (Meta, 2026)
 - 2026 · [[meta-2026-agent-capacity-efficiency]]: Capacity Efficiency at Meta: How Unified AI Agents Optimize Performance at Hyperscale
+- 2026 · [[meta-2026-ai-agents-ads-ranking]]: Agent lan truyền kỹ thuật ML qua fleet model ads ranking (Meta, 2026)
+- 2026 · [[meta-2026-ai-privacy-vulnerability-discovery]]: Pipeline AI tìm lỗ hổng privacy theo yêu cầu (Meta, 2026)
 - 2026 · [[meta-2026-ai-storage-blueprint]]: Meta's AI Storage Blueprint at Scale (2026)
+- 2026 · [[meta-2026-anonymizing-unstructured-data]]: Framework anonymize dữ liệu unstructured trước khi train model (Meta, 2026)
+- 2026 · [[meta-2026-batch-to-streaming-migration]]: Dùng lại phương pháp migrate batch cho streaming pipeline (Meta, 2026)
 - 2026 · [[meta-2026-cross-device-passkey-authentication-for-xr-devices-meta-ques]]: Passkey cross-device cho thiết bị không màn hình (Meta Quest, 2026)
+- 2026 · [[meta-2026-cuttlefish-on-mac]]: Chạy Cuttlefish native trên Mac Apple silicon (Meta, 2026)
+- 2026 · [[meta-2026-f3-lightning]]: F3 Lightning: mỗi feature một release mà vẫn chung execution (Meta, 2026)
 - 2026 · [[meta-2026-ffmpeg-at-meta-media-processing-at-scale]]: Bỏ internal fork của FFmpeg, dùng upstream (Meta, 2026)
 - 2026 · [[meta-2026-how-advanced-browsing-protection-works-in-messenger]]: Advanced Browsing Protection trong Messenger: kiểm link mà server không biết link (Meta, 2026)
 - 2026 · [[meta-2026-how-meta-used-ai-to-map-tribal-knowledge-in-large-scale-data]]: Dùng AI map tribal knowledge của một data pipeline lớn (Meta, 2026)
 - 2026 · [[meta-2026-instant-power-loss-storm]]: Lights Out, Systems On: Validating Instant Power Loss Readiness (2026)
+- 2026 · [[meta-2026-intelligent-delivery]]: Intelligent Delivery: phân bổ compute theo lợi ích biên (Meta, 2026)
+- 2026 · [[meta-2026-jittesting]]: Catching JiTTests: sinh test ngay trên diff để bắt bug trước khi land (Meta, 2026)
 - 2026 · [[meta-2026-kernelevolve]]: KernelEvolve: How Meta's Ranking Engineer Agent Optimizes AI Infrastructure
+- 2026 · [[meta-2026-lldb-cpu-gpu]]: Mở rộng LLDB để debug ứng dụng chạy cả CPU và GPU (Meta, 2026)
+- 2026 · [[meta-2026-long-memory-search]]: Long Memory Search: lịch sử dài cho ads ranking theo kiểu retrieval (Meta, 2026)
 - 2026 · [[meta-2026-media-over-quic-instagram-live]]: Shipping Media Over QUIC at Meta Scale for Instagram Live Ingest (2026)
 - 2026 · [[meta-2026-metaroce-rdma-transport]]: MetaRoCE: A New RDMA Transport Built for AI-Scale Ethernet (2026)
 - 2026 · [[meta-2026-migrate-data-ingestion]]: Migrating Data Ingestion Systems at Meta Scale
 - 2026 · [[meta-2026-mtia-300-meta-training-chip-built-in-nics]]: MTIA 300: chip training có NIC tích hợp (Meta, 2026)
 - 2026 · [[meta-2026-nts-authenticated-time]]: NTS: Authenticated Time at Meta (2026)
+- 2026 · [[meta-2026-oblivious-http]]: Oblivious HTTP cho WhatsApp và Messenger (Meta, 2026)
 - 2026 · [[meta-2026-post-quantum-cryptography-migration-at-meta-framework-lesson]]: Migrate sang post-quantum cryptography: framework và bài học (Meta, 2026)
 - 2026 · [[meta-2026-privacy-aware-infrastructure-in-the-ai-native-era-an-asset-c]]: Asset classification cho privacy: LLM cho trường hợp mơ hồ, rule cho đường chính (Meta, 2026)
 - 2026 · [[meta-2026-privacylib]]: PrivacyLib: privacy control tại ranh giới truy cập dữ liệu (Meta, 2026)
@@ -1417,7 +1430,10 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2026 · [[meta-2026-prometheus-gigawatt-supercluster]]: Inside Prometheus: Meta's Journey to a Gigawatt-Scale Supercluster (2026)
 - 2026 · [[meta-2026-rrcclx-innovating-gpu-communications-amd-platforms-meta]]: RCCLX: collective communication cho GPU AMD (Meta, 2026)
 - 2026 · [[meta-2026-silvertorch-index-as-model]]: SilverTorch: Index as Model — A New Retrieval Paradigm for Recommendation Systems (2026)
+- 2026 · [[meta-2026-template-driven-ml]]: Standard Model Templates: thiết kế một lần, deploy cho nhiều model (Meta, 2026)
+- 2026 · [[meta-2026-tlx-gpu-compiler]]: TLX: điều phối warp group trong Triton cho kernel GPU (Meta, 2026)
 - 2026 · [[meta-2026-world-cup-ky-luc-traffic]]: 2026 World Cup: record traffic, reliability at scale
+- 2026 · [[meta-2026-your-algorithm]]: Your Algorithm: sở thích viết bằng lời thường đi vào ranking (Meta, 2026)
 - 2026 · [[meta-2026-zgateway]]: ZGateway: Learnings from Putting a Proxy in Front of ZippyDB (2026)
 - 2026 · [[mistral-2026-agent-viet-test-rails]]: Rails testing on autopilot: Building an agent that writes what developers won't
 - 2026 · [[monzo-2026-agent-chip]]: Building Agent Chip: Monzo's in-house agentic tool
