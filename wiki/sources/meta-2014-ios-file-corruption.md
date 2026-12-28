@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "3. Vận hành & độ tin cậy"
 url: "https://engineering.fb.com/2014/08/12/ios/debugging-file-corruption-on-ios/"
 tags: "iOS, Core Data, SQLite, File descriptor, Race condition, Honeypot file, lldb, fishhook, SPDY, SSL, Crash rate"
-concepts: ["su-co-va-postmortem", "kien-truc-frontend"]
+concepts: ["su-co-va-postmortem", "kien-truc-frontend", "hardware-failure-va-data-corruption"]
 fulltext: true
 ---
 # Debugging file corruption on iOS (2014)
@@ -38,5 +38,6 @@ fulltext: true
 - Khi một layer giữ file descriptor thô, gắn vòng đời của nó vào chủ sở hữu socket, vì descriptor đã đóng sẽ được cấp lại cho file khác.
 
 ## Liên quan
+- [[hardware-failure-va-data-corruption]]
 - [[su-co-va-postmortem]] · [[kien-truc-frontend]]
 - [[meta-2012-rebuilding-ios-app]] · [[meta-2023-facebook-ios-architecture]]

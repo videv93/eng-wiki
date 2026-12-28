@@ -31,6 +31,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[bao-mat-ha-tang-va-secret]]
 - [[chi-phi-ha-tang]]
 - [[deploy-va-release-an-toan]]
+- [[dong-ho-va-thoi-gian]]
 - [[event-driven-va-message-queue]]
 - [[failover-va-replica]]
 - [[feature-flag-va-dynamic-config]]

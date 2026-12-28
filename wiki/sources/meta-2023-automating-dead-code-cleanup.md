@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "3. Vận hành & độ tin cậy"
 url: "https://engineering.fb.com/2023/10/24/data-infrastructure/automating-dead-code-cleanup/"
 tags: "SCARF, Dead code, Glean, Dependency graph, Codemod, Garbage collection, Static analysis"
-concepts: ["quan-ly-fleet-va-migrate-code", "tu-dong-hoa-van-hanh"]
+concepts: ["quan-ly-fleet-va-migrate-code", "tu-dong-hoa-van-hanh", "deprecation-va-technical-debt"]
 fulltext: true
 ---
 # Automating dead code cleanup (2023)
@@ -39,5 +39,6 @@ fulltext: true
 - Khi tự động hoá thay đổi code, giữ lớp kiểm text làm lưới an toàn và đưa false positive từ review quay lại phân tích (vì graph luôn thiếu một số nguồn dùng động).
 
 ## Liên quan
+- [[deprecation-va-technical-debt]]
 - [[quan-ly-fleet-va-migrate-code]] · [[tu-dong-hoa-van-hanh]]
 - [[meta-2023-automating-product-deprecation]] · [[meta-2023-automating-data-removal]] · [[meta-2020-async-computing]]

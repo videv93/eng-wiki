@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "3. Vận hành & độ tin cậy"
 url: "https://engineering.fb.com/2026/10/06/production-engineering/nts-authenticated-time-at-meta/"
 tags: "NTS, NTP, RFC 8915, TLS 1.3, AEAD, Stateless cookie, HKDF, chrony, Certificate lifetime, Time sync"
-concepts: ["bao-mat-ha-tang-va-secret", "xac-thuc-va-phan-quyen"]
+concepts: ["bao-mat-ha-tang-va-secret", "xac-thuc-va-phan-quyen", "dong-ho-va-thoi-gian"]
 fulltext: true
 ---
 # NTS: Authenticated Time at Meta (2026)
@@ -46,5 +46,6 @@ Meta bật NTS (RFC 8915) ở nts.meta.com:
 - Khi đo khoảng thời gian trong code, dùng monotonic clock, vì giờ đã xác thực vẫn có thể nhảy lùi khi có leap second hoặc khi được chỉnh.
 
 ## Liên quan
+- [[dong-ho-va-thoi-gian]]
 - [[bao-mat-ha-tang-va-secret]] · [[xac-thuc-va-phan-quyen]]
 - [[meta-2020-ntp-time-service]] · [[meta-2022-ptp-deployment]] · [[meta-2018-fizz-tls13]]

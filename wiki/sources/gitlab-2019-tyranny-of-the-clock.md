@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "2. Lõi dữ liệu & mở rộng"
 url: "https://about.gitlab.com/blog/tyranny-of-the-clock/"
 tags: "SSH, HAProxy, MaxStartups, Thundering herd, Cron, Rate limit, Load balancing, Debugging"
-concepts: ["hot-partition-va-thundering-herd", "load-shedding-va-backpressure", "su-co-va-postmortem"]
+concepts: ["hot-partition-va-thundering-herd", "load-shedding-va-backpressure", "su-co-va-postmortem", "dong-ho-va-thoi-gian"]
 fulltext: true
 ---
 # 6 Lessons we learned when debugging a scaling problem on GitLab.com
@@ -45,5 +45,6 @@ fulltext: true
 - Cấu hình "sticky" không ai nhớ lý do là món nợ; định lượng lỗi từ đầu (bao nhiêu % bị ảnh hưởng) quyết định mức ưu tiên điều tra ([[su-co-va-postmortem]]).
 
 ## Liên quan
+- [[dong-ho-va-thoi-gian]]
 - [[gitlab-2019-delayed-replication]] · [[gitlab-2019-hanh-trinh-cicd-kubernetes]]
 - [[hot-partition-va-thundering-herd]] · [[load-shedding-va-backpressure]] · [[su-co-va-postmortem]]

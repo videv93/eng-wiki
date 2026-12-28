@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "3. Vận hành & độ tin cậy"
 url: "https://engineering.fb.com/2023/10/17/data-infrastructure/automating-product-deprecation-meta/"
 tags: "SCARF, Product deprecation, Deletion roadmap, Workflow management, Dead code, Dependency graph"
-concepts: ["quan-ly-fleet-va-migrate-code", "tu-dong-hoa-van-hanh"]
+concepts: ["quan-ly-fleet-va-migrate-code", "tu-dong-hoa-van-hanh", "deprecation-va-technical-debt"]
 fulltext: true
 ---
 # Automating product deprecation (2023)
@@ -40,5 +40,6 @@ fulltext: true
 - Khi tự động hoá việc xoá, coi "có metric sử dụng" là chặn và cho người override có ghi nhận (vì tín hiệu như traffic nhỏ cần phán đoán của người).
 
 ## Liên quan
+- [[deprecation-va-technical-debt]]
 - [[quan-ly-fleet-va-migrate-code]] · [[tu-dong-hoa-van-hanh]]
 - [[meta-2023-automating-dead-code-cleanup]] · [[meta-2023-automating-data-removal]]

@@ -8,7 +8,7 @@ assessed_by: wiki   # sheet "Roadmap đọc" không có stage/difficulty
 roadmap: "2. Lõi dữ liệu & mở rộng"
 url: "https://engineering.zalando.com/posts/2021/11/parallel-run.html"
 tags: "Migration, Monolith → Microservices, Parallel run"
-concepts: ["migration-khong-downtime", "monolith-va-microservices"]
+concepts: ["migration-khong-downtime", "monolith-va-microservices", "deprecation-va-technical-debt"]
 fulltext: true
 ---
 # Parallel Run Pattern - A Migration Technique in Microservices Architecture
@@ -52,3 +52,4 @@ fulltext: true
 ## Liên quan
 - [[migration-khong-downtime]]
 - [[monolith-va-microservices]]
+- [[deprecation-va-technical-debt]]

@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "3. Vận hành & độ tin cậy"
 url: "https://engineering.fb.com/2021/02/23/data-infrastructure/silent-data-corruption/"
 tags: "Silent data corruption, SDC, CPU defect, Debug, Reproducer, Fleet, Fault tolerance"
-concepts: ["su-co-va-postmortem", "kiem-thu-do-tin-cay"]
+concepts: ["su-co-va-postmortem", "kiem-thu-do-tin-cay", "hardware-failure-va-data-corruption"]
 fulltext: true
 ---
 # Mitigating the effects of silent data corruption at scale (2021)
@@ -34,5 +34,6 @@ fulltext: true
 - Kiểm tính toàn vẹn ở ranh giới dữ liệu (kích thước, EoF, checksum) thay vì tin phép tính.
 
 ## Liên quan
+- [[hardware-failure-va-data-corruption]]
 - [[su-co-va-postmortem]] · [[kiem-thu-do-tin-cay]]
 - [[meta-2022-silent-errors]] · [[meta-2021-pcie-faults]]

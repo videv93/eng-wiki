@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "3. Vận hành & độ tin cậy"
 url: "https://engineering.fb.com/2022/11/21/production-engineering/precision-time-protocol-at-meta/"
 tags: "PTP, Time Appliance, Time Card, GNSS, Atomic clock, ptp4u, ptp4l, fbclock, Window of Uncertainty, Transparent clock, Hardware timestamp, Linearizability, Go"
-concepts: ["do-tin-cay-va-multi-region", "observability-va-monitoring", "giao-dich-phan-tan"]
+concepts: ["do-tin-cay-va-multi-region", "observability-va-monitoring", "giao-dich-phan-tan", "dong-ho-va-thoi-gian"]
 fulltext: true
 ---
 # How Precision Time Protocol is being deployed at Meta (2022)
@@ -47,5 +47,6 @@ Kiến trúc chia ba phần: PTP rack, network, client.
 - Khi tie-breaker mặc định là cố định (như MAC address), thêm một mức ưu tiên theo client, vì nếu không mọi client sẽ dồn về cùng một server.
 
 ## Liên quan
+- [[dong-ho-va-thoi-gian]]
 - [[do-tin-cay-va-multi-region]] · [[observability-va-monitoring]] · [[giao-dich-phan-tan]]
 - [[meta-2022-ptp-future-computing]] · [[meta-2020-ntp-time-service]] · [[meta-2018-katran-l4-load-balancer]]

@@ -144,3 +144,4 @@ Trang này nói về cơ chế bên trong một cluster hay một kho dữ liệ
 - Liên hệ: [[do-tin-cay-va-multi-region]] (kiến trúc nhiều vùng/AZ), [[tu-dong-hoa-van-hanh]] (automation failover), [[su-co-va-postmortem]], [[migration-khong-downtime]] (replica logic dùng để migrate), [[chon-database-theo-workload]] (CDC và HA khi chọn DB), [[tach-compute-va-storage]] (durable layer tách khỏi serving layer).
 - Liên hệ: [[batching-va-round-trip]] (group commit khấu hao fsync, cũng là nguồn độ song song cho replica).
 - Liên hệ: [[ha-tang-llm-inference]] (cold start GPU, autoscale theo in-flight, canary model, shadow engine).
+- Liên hệ: [[hardware-failure-va-data-corruption]] (khi replica còn sống mà sai).

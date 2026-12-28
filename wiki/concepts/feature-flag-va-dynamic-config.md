@@ -1,7 +1,7 @@
 ---
 type: concept
 name: Feature flag và dynamic config
-sources: [meta-2010-outage-config-error, dropbox-2017-stormcrow-feature-gate, grab-2018-feature-toggle-sdk, uber-2021-flipr-dynamic-config, github-2021-feature-flag, gitlab-2021-haproxy-state-file, grab-2024-giam-ram-sdk-config, meta-2024-mobileconfig-meta-mixed-reality-mr, cloudflare-2025-outage-18-11-feature-file, cloudflare-2025-outage-5-12-killswitch, airbnb-2026-dynamic-config-an-toan, airbnb-2026-sitar-agent-sidecar-config, doordash-2026-don-feature-flag-bang-agent]
+sources: [meta-2010-outage-config-error, dropbox-2017-stormcrow-feature-gate, grab-2018-feature-toggle-sdk, uber-2021-flipr-dynamic-config, github-2021-feature-flag, gitlab-2021-haproxy-state-file, grab-2024-giam-ram-sdk-config, meta-2024-mobileconfig-meta-mixed-reality-mr, cloudflare-2025-outage-18-11-feature-file, cloudflare-2025-outage-5-12-killswitch, airbnb-2026-dynamic-config-an-toan, airbnb-2026-sitar-agent-sidecar-config, doordash-2026-don-feature-flag-bang-agent, uber-2020-piranha-xoa-flag]
 ---
 # Feature flag và dynamic config
 
@@ -12,6 +12,7 @@ Deploy mất từ vài phút tới vài giờ, còn đổi config mất vài gi�
 - **2010 · Facebook:** hệ tự sửa config coi giá trị gốc là sai, mọi client cùng hỏi database; site sập khoảng 2,5 giờ. [[meta-2010-outage-config-error]]
 - **2017 · Dropbox:** Stormcrow đẩy file JSON tới mọi server thay cho query database; bài học là không làm I/O trong điều kiện của gate. [[dropbox-2017-stormcrow-feature-gate]]
 - **2018 · Grab:** thay Redis dùng chung bằng SDK kéo config từ S3 và quyết định trong process. [[grab-2018-feature-toggle-sdk]]
+- **2020 · Uber:** Piranha tìm flag không đổi khoảng 8 tuần, sinh diff xoá và giao cho người tạo flag. [[uber-2020-piranha-xoa-flag]]
 - **2021 · Uber:** Flipr giao hơn 350.000 property qua gateway và host agent ghi xuống đĩa; rollout theo phạm vi vật lý, tự rollback. [[uber-2021-flipr-dynamic-config]]
 - **2021 · GitHub:** chọn đối tượng để bật flag: user cho giao diện, repository cho dữ liệu. [[github-2021-feature-flag]]
 - **2021 · GitLab:** file state của HAProxy ghi đè port mới trong config, không báo lỗi nào. [[gitlab-2021-haproxy-state-file]]
@@ -43,3 +44,4 @@ Deploy mất từ vài phút tới vài giờ, còn đổi config mất vài gi�
 - Threat intelligence cần tới mọi server trong vài phút; chưa có nguồn nêu nhịp rollout nào vừa đủ nhanh vừa có canary.
 - Chưa có nguồn đo tương tác giữa nhiều flag cùng bật.
 - Liên hệ: [[deploy-va-release-an-toan]], [[thu-nghiem-ab-va-experimentation]], [[cell-based-va-blast-radius]].
+- Liên hệ: [[deprecation-va-technical-debt]] (dọn flag hết hạn).
