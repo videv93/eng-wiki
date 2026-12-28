@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "6. Hạ tầng & vận hành"
 url: "https://engineering.fb.com/2018/12/19/core-infra/zstandard/"
 tags: "Zstandard, Compression, Dictionary compression, Managed compression, Long range mode, SquashFS, Btrfs, RocksDB, MyRocks, Data warehouse"
-concepts: ["chi-phi-ha-tang", "cache-va-invalidation", "pipeline-du-lieu-va-analytics"]
+concepts: ["chi-phi-ha-tang", "cache-va-invalidation", "pipeline-du-lieu-va-analytics", "compression"]
 fulltext: true
 ---
 # Zstandard ở Facebook: năm cách dùng nén vượt quá thay zlib (2018)
@@ -40,5 +40,6 @@ fulltext: true
 - Khi nhiều service cần dictionary compression thì dựng một nền tảng dùng chung có phần train offline (vì mỗi service tự làm lặp lại việc lấy sample, train, phân phối).
 
 ## Liên quan
+- [[compression]]
 - [[chi-phi-ha-tang]] · [[cache-va-invalidation]] · [[pipeline-du-lieu-va-analytics]]
 - [[meta-2016-zstandard]] · [[meta-2016-myrocks]] · [[meta-2018-xars]]

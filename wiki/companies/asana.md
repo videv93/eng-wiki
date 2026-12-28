@@ -18,6 +18,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 | 2019 | 3. Quy mô lớn | Vùng EU: domain DB không mở qua ranh giới vùng, master shard ở Mỹ qua mesh xuyên vùng, mỗi session một domain shard (bài 3/2020). | [[asana-2020-data-center-eu]] |
 
 ## Concept liên quan
+- [[data-placement-va-locality]]
 - [[do-tin-cay-va-multi-region]]
 - [[load-shedding-va-backpressure]]
 - [[sharding-va-tach-database]]

@@ -2968,6 +2968,57 @@ for k, add, story in [
 ]:
     name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
 
+# Đợt 88 (2026-12-28): topic data placement, counter/aggregation gần đúng, compression; 15 bài của 10 công ty, không có công ty mới
+LABEL[("netflix", 2016, "netflix-2017-content-popularity")] = "2016→2017"
+for k, add, story in [
+ ("linkedin", [
+  (2026, "3. Quy mô lớn", "HDFS đặt ba replica theo upgrade domain; dời hơn 3 exabyte cùng nhịp vá OS, bảo trì không còn phải copy dữ liệu.", "linkedin-2026-hdfs-block-placement"),
+  (2021, "4. Điều chỉnh", "Theta sketch trong Pinot để ước lượng số người ở giao nhiều tập; từ gần 1 TB còn 120 GB.", "linkedin-2021-theta-sketch"),
+  (2015, "3. Quy mô lớn", "Nén HTTP bằng từ điển chung (SDCH): nhỏ hơn gzip thêm 24%, sinh từ điển mất 7 giờ.", "linkedin-2015-sdch"),
+  ],
+ " Năm 2015, đội traffic thử nén HTTP bằng từ điển chung [[linkedin-2015-sdch]]. Năm 2021, việc ước lượng số người của chiến dịch quảng cáo chuyển sang theta sketch trong Pinot [[linkedin-2021-theta-sketch]]. Năm 2026, HDFS đặt replica theo nhóm bảo trì để vá máy mà không phải copy dữ liệu [[linkedin-2026-hdfs-block-placement]]."),
+ ("netflix", [
+  (2016, "3. Quy mô lớn", "Open Connect đặt và nhân bản nội dung theo độ phổ biến của từng file, cùng hiệu quả với 50% dung lượng.", "netflix-2017-content-popularity"),
+  (2024, "4. Điều chỉnh", "Counter dùng chung: loại rẻ trên cache, loại bền ghi từng event rồi cộng ở nền; 75.000 request/giây.", "netflix-2024-distributed-counter"),
+  ],
+ " CDN của Netflix từ 2016 xếp hạng nội dung theo từng file thay vì từng phim [[netflix-2017-content-popularity]], còn service counter năm 2024 dựng trên kho event theo thời gian và cộng dồn ở nền [[netflix-2024-distributed-counter]]."),
+ ("atlassian", [
+  (2021, "3. Quy mô lớn", "Data residency: mỗi tenant có realm, dời giữa region bằng thêm trước, xoá sau.", "atlassian-2021-data-residency"),
+  ],
+ " Về multi-region, năm 2021 Atlassian cho khách chọn nơi đặt dữ liệu và dời tenant theo cách copy hết rồi mới xoá [[atlassian-2021-data-residency]]."),
+ ("reddit", [
+  (2017, "3. Quy mô lớn", "Đếm lượt xem gần realtime bằng HyperLogLog trong Redis, lưu xuống Cassandra.", "reddit-2017-view-counting"),
+  ],
+ " Năm 2017, Reddit đếm lượt xem từng bài bằng HyperLogLog, chấp nhận lệch vài phần trăm [[reddit-2017-view-counting]]."),
+ ("pinterest", [
+  (2018, "3. Quy mô lớn", "Aperture: giữ event theo bucket thời gian trên RocksDB, dedup và đếm lúc đọc cho quảng cáo.", "pinterest-2018-dem-hanh-dong-quang-cao"),
+  ],
+ " Cùng năm đó hệ quảng cáo có service đếm hành động riêng, giữ event gốc và đếm lúc đọc [[pinterest-2018-dem-hanh-dong-quang-cao]]."),
+ ("cloudflare", [
+  (2020, "1. Khởi đầu", "Bloom filter không vừa L3 cache bị thay bằng hash table; từ hơn hai phút xuống 2,1 giây.", "cloudflare-2020-bloom-filter-cham"),
+  ],
+ " Ở cỡ một máy, năm 2020 một kỹ sư kể vì sao bloom filter thua hash table khi không vừa CPU cache [[cloudflare-2020-bloom-filter-cham]]."),
+ ("uber", [
+  (2024, "3. Quy mô lớn", "Đếm số chuyến theo thời điểm trên Pinot, 50 tỉ dòng; bloom filter theo segment, p99 khoảng 1 giây.", "uber-2024-dem-chuyen-bang-pinot"),
+  (2016, "2. Tăng trưởng", "Chọn MessagePack với zlib cho Schemaless sau khi thử mọi cặp; mỗi chuyến nhỏ đi 86%.", "uber-2016-nen-json-schemaless"),
+  ],
+ " Đầu 2016, dữ liệu chuyến đi trong Schemaless được nén bằng MessagePack và zlib [[uber-2016-nen-json-schemaless]]. Năm 2024, một team dùng Pinot để đếm số chuyến của từng người và phải thêm bloom filter mới chịu được tải [[uber-2024-dem-chuyen-bang-pinot]]."),
+ ("grab", [
+  (2025, "2. Tăng trưởng", "Đếm lượt dùng chiến dịch trong RAM rồi ghi gộp; CPU database chính từ 35% còn 18%.", "grab-2025-counter-trong-ram"),
+  (2026, "3. Quy mô lớn", "Counter Service chuyển sang Aerospike với schema một record mỗi counter; p99 đọc giảm khoảng 50%.", "grab-2026-counter-storage"),
+  ],
+ " Về đếm, năm 2025 Grab cộng lượt dùng chiến dịch trong RAM thay vì đổi database [[grab-2025-counter-trong-ram]], năm 2026 Counter Service chống gian lận chuyển sang Aerospike với schema mới [[grab-2026-counter-storage]]."),
+ ("gocardless", [
+  (2020, "2. Tăng trưởng", "Nén log JSON qua Pub/Sub còn 12%; nén WAL để replica khỏi đứng.", "gocardless-2020-nen-pubsub"),
+  ],
+ " Cuối 2020, một đội kể cách nén tin Pub/Sub để giảm chi phí khi migrate log [[gocardless-2020-nen-pubsub]]."),
+ ("dropbox", [
+  (2020, "4. Điều chỉnh", "Broccoli: Brotli nén song song trước khi sync; upload p50 nhanh hơn khoảng 35%.", "dropbox-2020-broccoli"),
+  ],
+ " Cùng đợt đó, file được nén bằng một biến thể Brotli trước khi sync [[dropbox-2020-broccoli]]."),
+]:
+    name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
+
 for slug, (name, story, rows) in C.items():
     p = W / "companies" / f"{slug}.md"
     srcs = sorted({r[3] for r in rows}); assert all(s in src for s in srcs), slug

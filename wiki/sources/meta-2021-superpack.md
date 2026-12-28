@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "4. Chi phí & hiệu năng"
 url: "https://engineering.fb.com/2021/09/13/core-infra/superpack/"
 tags: "Superpack, Compression, App size, Dex bytecode, ARM machine code, Hermes bytecode, LZ parsing, Entropy coding, ANS, SMT solver, OCaml, Asymmetric compression"
-concepts: ["chi-phi-ha-tang", "kien-truc-frontend"]
+concepts: ["chi-phi-ha-tang", "kien-truc-frontend", "compression"]
 fulltext: true
 ---
 # Superpack: Pushing the limits of compression in Facebook's mobile apps (2021)
@@ -44,5 +44,6 @@ Tốc độ nén chưa đuổi kịp tốc độ truyền nên không làm strea
 - Khi tối ưu kích thước phát hành thì kiểm tra tác động lên update delta (vì nén mạnh có thể phá khả năng tạo delta nhỏ).
 
 ## Liên quan
+- [[compression]]
 - [[chi-phi-ha-tang]] · [[kien-truc-frontend]]
 - [[meta-2016-zstandard]] · [[meta-2016-keyframes-animations]]

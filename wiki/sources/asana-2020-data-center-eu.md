@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "3. Hệ phân tán & độ tin cậy"
 url: "https://blog.asana.com/2020/03/infrastructure-engineering-deploy-eu-data-center/"
 tags: "data residency, EU region, shard theo domain, master shard, Pageload Service, LunaDb, cross-region service mesh, một session một shard, denormalize"
-concepts: ["do-tin-cay-va-multi-region", "sharding-va-tach-database"]
+concepts: ["do-tin-cay-va-multi-region", "sharding-va-tach-database", "data-placement-va-locality"]
 fulltext: true
 ---
 # How we modified our infrastructure to deploy an EU data center
@@ -35,5 +35,6 @@ fulltext: true
 - Latency xuyên vùng giải bằng denormalize dữ liệu ít đổi về gần nơi dùng.
 
 ## Liên quan
+- [[data-placement-va-locality]]
 - [[do-tin-cay-va-multi-region]] · [[sharding-va-tach-database]]
 - Incident của database dùng chung năm trước: [[asana-2019-phan-tich-downtime]]

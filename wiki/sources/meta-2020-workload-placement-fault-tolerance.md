@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "3. Vận hành & độ tin cậy"
 url: "https://engineering.fb.com/2020/09/08/data-center-engineering/fault-tolerance-through-optimal-workload-placement/"
 tags: "Fault domain, Workload placement, Buffer capacity, Data center, Integer linear programming, Rack placement, Rebalancing, Shard Manager, Maintenance, Infrastructure as a service"
-concepts: ["do-tin-cay-va-multi-region", "chi-phi-ha-tang"]
+concepts: ["do-tin-cay-va-multi-region", "chi-phi-ha-tang", "data-placement-va-locality"]
 fulltext: true
 ---
 # Fault tolerance through optimal workload placement (2020)
@@ -42,5 +42,6 @@ Facebook chia mỗi data center thành vài chục **fault domain** (chọn theo
 - Khi hệ thống đã chịu được mất bất kỳ một fault domain, gom bảo trì theo fault domain, vì khi đó bảo trì chỉ là một lần lỗi có kế hoạch và không cần báo từng service owner.
 
 ## Liên quan
+- [[data-placement-va-locality]]
 - [[do-tin-cay-va-multi-region]] · [[chi-phi-ha-tang]]
 - [[meta-2020-shard-manager]] · [[meta-2020-twine-shared-infrastructure]] · [[meta-2020-hardware-remediation]]

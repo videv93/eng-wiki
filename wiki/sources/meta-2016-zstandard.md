@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "2. Lõi dữ liệu & mở rộng"
 url: "https://engineering.fb.com/2016/08/31/core-infra/smaller-and-faster-data-compression-with-zstandard/"
 tags: "Zstandard, zstd, Compression, zlib, Deflate, gzip, lz4, xz, Finite State Entropy, ANS, Huff0, Branchless, Dictionary compression"
-concepts: ["chi-phi-ha-tang"]
+concepts: ["chi-phi-ha-tang", "compression"]
 fulltext: true
 ---
 # Smaller and faster data compression with Zstandard (2016)
@@ -44,4 +44,5 @@ Zstandard giữ vai "nén đa dụng" như zlib nhưng thiết kế lại format
 
 ## Liên quan
 - [[chi-phi-ha-tang]]
+- [[compression]]
 - [[meta-2016-myrocks]] · [[meta-2013-rocksdb]] · [[meta-2015-cold-storage]]

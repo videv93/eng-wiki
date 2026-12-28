@@ -6123,6 +6123,66 @@
   "dropbox-2020-test-sync-engine": [
    "kiem-thu-do-tin-cay",
    "embedded-database-va-local-first"
+  ],
+  "linkedin-2026-hdfs-block-placement": [
+   "data-placement-va-locality",
+   "quan-ly-fleet-va-migrate-code"
+  ],
+  "netflix-2017-content-popularity": [
+   "data-placement-va-locality",
+   "cache-va-invalidation"
+  ],
+  "atlassian-2021-data-residency": [
+   "data-placement-va-locality",
+   "do-tin-cay-va-multi-region",
+   "multi-tenancy-va-co-lap-tenant"
+  ],
+  "reddit-2017-view-counting": [
+   "counter-va-aggregation-gan-dung",
+   "stream-processing"
+  ],
+  "pinterest-2018-dem-hanh-dong-quang-cao": [
+   "counter-va-aggregation-gan-dung"
+  ],
+  "linkedin-2021-theta-sketch": [
+   "counter-va-aggregation-gan-dung",
+   "pipeline-du-lieu-va-analytics"
+  ],
+  "cloudflare-2020-bloom-filter-cham": [
+   "counter-va-aggregation-gan-dung",
+   "he-thong-do-tre-thap"
+  ],
+  "uber-2024-dem-chuyen-bang-pinot": [
+   "counter-va-aggregation-gan-dung",
+   "query-planner-va-hieu-nang-truy-van"
+  ],
+  "netflix-2024-distributed-counter": [
+   "counter-va-aggregation-gan-dung",
+   "nen-tang-noi-bo-cho-service"
+  ],
+  "grab-2025-counter-trong-ram": [
+   "counter-va-aggregation-gan-dung",
+   "batching-va-round-trip"
+  ],
+  "grab-2026-counter-storage": [
+   "counter-va-aggregation-gan-dung",
+   "migration-khong-downtime",
+   "chon-database-theo-workload"
+  ],
+  "linkedin-2015-sdch": [
+   "compression"
+  ],
+  "uber-2016-nen-json-schemaless": [
+   "compression",
+   "chi-phi-ha-tang"
+  ],
+  "gocardless-2020-nen-pubsub": [
+   "compression",
+   "chi-phi-ha-tang"
+  ],
+  "dropbox-2020-broccoli": [
+   "compression",
+   "deploy-va-release-an-toan"
   ]
  },
  "url_slug": {
@@ -7546,7 +7606,22 @@
   "https://www.canva.dev/blog/engineering/enabling-real-time-collaboration-with-rsocket/": "canva-2021-rsocket-gateway",
   "https://www.canva.dev/blog/engineering/realtime-mouse-pointers/": "canva-2024-con-tro-chuot-realtime",
   "https://dropbox.tech/infrastructure/rewriting-the-heart-of-our-sync-engine": "dropbox-2020-viet-lai-sync-engine",
-  "https://dropbox.tech/infrastructure/-testing-our-new-sync-engine": "dropbox-2020-test-sync-engine"
+  "https://dropbox.tech/infrastructure/-testing-our-new-sync-engine": "dropbox-2020-test-sync-engine",
+  "https://www.linkedin.com/blog/engineering/infrastructure/rethinking-hfds-block-placement-for-exabyte-scale-clusters": "linkedin-2026-hdfs-block-placement",
+  "https://netflixtechblog.com/content-popularity-for-open-connect-b86d56f613b": "netflix-2017-content-popularity",
+  "https://www.atlassian.com/engineering/how-we-build-data-residency-for-atlassian-cloud": "atlassian-2021-data-residency",
+  "https://www.redditinc.com/blog/view-counting-at-reddit": "reddit-2017-view-counting",
+  "https://medium.com/@Pinterest_Engineering/building-a-real-time-user-action-counting-system-for-ads-88a60d9c9a": "pinterest-2018-dem-hanh-dong-quang-cao",
+  "https://www.linkedin.com/blog/engineering/open-source/pinot-and-theta-sketches": "linkedin-2021-theta-sketch",
+  "https://blog.cloudflare.com/when-bloom-filters-dont-bloom/": "cloudflare-2020-bloom-filter-cham",
+  "https://www.uber.com/us/en/blog/job-counting-at-scale/": "uber-2024-dem-chuyen-bang-pinot",
+  "https://netflixtechblog.com/netflixs-distributed-counter-abstraction-8d0c45eb66b2": "netflix-2024-distributed-counter",
+  "https://engineering.grab.com/highly-concurrent-in-memory-counter-in-go-lang": "grab-2025-counter-trong-ram",
+  "https://engineering.grab.com/counter-service-storage-migration": "grab-2026-counter-storage",
+  "https://www.linkedin.com/blog/engineering/archive/shared-dictionary-compression-http-linkedin": "linkedin-2015-sdch",
+  "https://www.uber.com/us/en/blog/trip-data-squeeze-json-encoding-compression/": "uber-2016-nen-json-schemaless",
+  "https://medium.com/gocardless-tech/how-we-compress-pub-sub-messages-and-more-saving-a-load-of-money-694b64c3458a": "gocardless-2020-nen-pubsub",
+  "https://dropbox.tech/infrastructure/-broccoli--syncing-faster-by-syncing-less": "dropbox-2020-broccoli"
  },
  "skipped": {
   "https://engineering.zalando.com/posts/2016/07/scaling-our-tech-organization-and-architecture.html": "chỉ là link video talk, không có nội dung",
@@ -7940,6 +8015,12 @@
   "https://fly.io/blog/sqlite-internals-wal/": "đợt 87: giải thích cơ chế có sẵn của SQLite, không kể vận hành thật",
   "https://dropbox.tech/developers/how-the-datastore-api-handles-conflicts-part-1-basics-of-offline-conflict-handling": "đợt 87: phần mở đầu của loạt bài về một API đã ngừng, chưa tới xung đột thật và không có số liệu",
   "https://www.figma.com/blog/building-figmas-code-layers/": "đợt 87: 511 từ, dưới ngưỡng",
-  "http://engblog.yext.com/post/geolocation-caching": "đợt 87: không tải được toàn văn"
+  "http://engblog.yext.com/post/geolocation-caching": "đợt 87: không tải được toàn văn",
+  "https://dropbox.tech/infrastructure/lepton-image-compression-saving-22-losslessly-from-images-at-15mbs": "đợt 88: giới thiệu thuật toán khi open source, không nêu lựa chọn bị loại hay chuyện hỏng; project đã ngừng",
+  "https://clickhouse.com/blog/lz4-compression-in-clickhouse": "đợt 88: nhà cung cấp tối ưu vòng lặp của một library, không kể vận hành thật",
+  "https://duckdb.org/2022/10/28/lightweight-compression.html": "đợt 88: nhà cung cấp mô tả tính năng của sản phẩm",
+  "https://blog.cloudflare.com/cache-transcoding/": "đợt 88: prototype chưa chạy production, số liệu trên bộ test tự chọn",
+  "https://blog.allegro.tech/2022/10/probabilistic-algorithms.html": "đợt 88: giải thích thuật toán kèm thử nghiệm nhỏ, không kể hệ thật",
+  "https://doordash.engineering/2019/01/02/speeding-up-redis-with-compression/": "đợt 88: dưới ngưỡng 1.000 từ"
  }
 }
