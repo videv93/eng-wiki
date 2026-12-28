@@ -3146,6 +3146,59 @@ for k, add, story in [
 ]:
     name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
 
+# Đợt 91 (2026-12-28): topic giao dịch phân tán, failover và replica; 15 bài của 11 công ty
+for k, add, story in [
+ ("vitess", [
+  (2016, "3. Quy mô lớn", "Đề xuất dựng Prepare của 2PC trên MySQL bằng redo log ở proxy.", "vitess-2016-2pc-tren-mysql"),
+  (2024, "3. Quy mô lớn", "Global index nhất quán không cần 2PC, nhờ commit theo thứ tự.", "vitess-2024-consistent-lookup-vindex"),
+  ],
+ " Năm 2016, Vitess chỉ ra có thể làm 2PC trên MySQL bằng cách để proxy giữ redo log [[vitess-2016-2pc-tren-mysql]]. Tới 2024, global index được giữ đúng bằng thứ tự commit thay cho 2PC [[vitess-2024-consistent-lookup-vindex]]."),
+ ("shopify", [
+  (2019, "3. Quy mô lớn", "Payment Service mới dùng idempotency key và các bước phục hồi có tên.", "shopify-2019-idempotency-graphql"),
+  ],
+ " Năm 2019, Payment Service chia mỗi request thành bước để retry không trừ tiền hai lần [[shopify-2019-idempotency-graphql]]."),
+ ("uber", [
+  (2021, "3. Quy mô lớn", "Đếm event quảng cáo exactly-once bằng Flink, Kafka và Pinot.", "uber-2021-exactly-once-quang-cao"),
+  (2024, "3. Quy mô lớn", "LedgerStore phục vụ hơn 2 nghìn tỉ index, chuyển từ DynamoDB sang Docstore.", "uber-2024-ledgerstore-index"),
+  (2024, "4. Điều chỉnh", "Hơn một nghìn tỉ bản ghi sổ cái rời DynamoDB sau hai năm, không downtime.", "uber-2024-dynamodb-sang-ledgerstore"),
+  ],
+ " Năm 2021, hệ quảng cáo của Uber Eats đếm click exactly-once bằng Flink, Kafka và Pinot [[uber-2021-exactly-once-quang-cao]]. Năm 2024, LedgerStore có hơn 2 nghìn tỉ index, chia theo mức nhất quán từng use case cần [[uber-2024-ledgerstore-index]]. Cũng trong 2024, Uber kể lại việc chuyển hơn một nghìn tỉ bản ghi sổ cái khỏi DynamoDB [[uber-2024-dynamodb-sang-ledgerstore]]."),
+ ("zalando", [
+  (2017, "2. Tăng trưởng", "Một team backup Kafka và ZooKeeper sang S3, tìm ra thứ tự restore đúng.", "zalando-2017-backup-kafka-zookeeper"),
+  ],
+ " Cuối 2017, một team thử restore ZooKeeper và phát hiện backup có sẵn không dùng lại được [[zalando-2017-backup-kafka-zookeeper]]."),
+ ("github", [
+  (2017, "3. Quy mô lớn", "freno: dịch vụ throttle chung cho mọi job ghi lớn vào MySQL.", "github-2017-freno-throttle"),
+  (2018, "3. Quy mô lớn", "Failover MySQL qua orchestrator/raft, Consul và GLB thay cho VIP và DNS; thường 10–13 giây.", "github-2018-mysql-ha"),
+  ],
+ " Năm 2017, freno gom việc đo replication lag về một dịch vụ chung [[github-2017-freno-throttle]]. Năm 2018, failover MySQL chuyển từ VIP và DNS sang orchestrator, Consul và proxy [[github-2018-mysql-ha]]."),
+ ("planetscale", [
+  (2020, "3. Quy mô lớn", "Phân tích semi-sync: giữ được dữ liệu nhưng không ngăn split-brain.", "planetscale-2020-semi-sync-split-brain"),
+  ],
+ " Từ 2020, một bài phân tích của họ chỉ ra semi-sync không ngăn được split-brain [[planetscale-2020-semi-sync-split-brain]]."),
+ ("yelp", [
+  (2020, "3. Quy mô lớn", "Đổi primary MySQL trong vài giây bằng Orchestrator và ProxySQL.", "yelp-2020-mysql-failover"),
+  ],
+ " Năm 2020, việc đổi primary MySQL được tự động hoá bằng Orchestrator và ProxySQL [[yelp-2020-mysql-failover]]."),
+ ("linkedin", [
+  (2022, "3. Quy mô lớn", "Đưa Orchestrator vào MySQL dùng chung và sửa bốn kiểu quyết định sai.", "linkedin-2022-mysql-orchestrator"),
+  ],
+ " Năm 2022, team MySQL kể cách chặn Orchestrator failover nhầm khi database chỉ đang bận [[linkedin-2022-mysql-orchestrator]]."),
+ ("redpanda", [
+  (2023, "3. Quy mô lớn", "Chứng minh và tái hiện việc một node mất dữ liệu chưa fsync làm cả cluster mất dữ liệu.", "redpanda-2023-vi-sao-can-fsync"),
+  ],
+ " Năm 2023, Redpanda giải thích vì sao họ vẫn `fsync` dù đã có Raft [[redpanda-2023-vi-sao-can-fsync]]."),
+ ("airbnb", [
+  (2025, "3. Quy mô lớn", "Database SQL phân tán trên ba cluster Kubernetes; cluster lớn nhất 3 triệu QPS.", "airbnb-2025-distributed-db-tren-kubernetes"),
+  ],
+ " Năm 2025, Airbnb chạy một database SQL phân tán trải trên ba cluster Kubernetes [[airbnb-2025-distributed-db-tren-kubernetes]]."),
+ ("monzo", [
+  (2025, "3. Quy mô lớn", "Stand-in, nền tảng dự phòng, xử lý được thẻ và chuyển khoản.", "monzo-2025-stand-in-thanh-toan"),
+  ],
+ " Năm 2025, Monzo mô tả Stand-in, nền tảng dự phòng viết riêng để vẫn xử lý được thanh toán [[monzo-2025-stand-in-thanh-toan]]."),
+]:
+    name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
+
 for slug, (name, story, rows) in C.items():
     p = W / "companies" / f"{slug}.md"
     srcs = sorted({r[3] for r in rows}); assert all(s in src for s in srcs), slug

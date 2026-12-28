@@ -2,12 +2,12 @@
 type: "company"
 name: "Monzo"
 years: "2019–2026"
-sources: 13
+sources: 14
 ---
 # Monzo
 
 ## Mạch tiến hoá
-Ngân hàng số với hơn 2.100 microservice và hơn 100 deploy/ngày; rollback tự động bằng Argo Rollouts trở thành mặc định cho mọi service [[monzo-2022-argo-rollouts]]. Để chống "stampeding herd" khi hàng triệu người mở app cùng lúc, edge proxy cắt tải có điều kiện dựa trên ETag và nguyên nhân request: gần 50% GET bỏ được với độ chính xác khoảng 90% [[monzo-2023-giam-tai-khi-spike]]. Messaging chuyển từ NSQ (không bền) sang Kafka; một client library biến Kafka thành queue bằng cách bỏ thứ tự, có dead letter và xử lý song song trong partition (2024) [[monzo-2024-queue-tren-kafka]]. Năm 2020, nền tảng tự lo kích thước service bằng VPA và HPA với ba chế độ [[monzo-2020-autoscaling]]. Cách tổ chức cũng đi theo kiến trúc nhiều service: từ đầu 2021 mỗi team tự trực cho service của mình trên nền tảng alert chung [[monzo-2022-scaling-on-call]], và năm 2022 Monzo (148 → 232 engineer) deploy hơn 100 lần mỗi ngày, kiểm soát rủi ro bằng guardrail thay vì người phê duyệt [[monzo-2022-deploy-100-lan-ngay]]. Trước bước chuyển 2022, năm 2019 họ đã thêm tuyến specialist theo mảng sau tuyến primary/shadow và bắt đầu gọi thẳng team sở hữu khi alert có chủ rõ [[monzo-2019-tien-hoa-on-call]]. Ở mảng bảo mật, năm 2019 (khoảng 1.100 microservice) hai cơ chế secret được gộp về một Vault dễ dùng hơn [[monzo-2019-quan-ly-secret]], và năm 2022 detection rule chuyển từ code Go sang Sigma để analyst tự viết [[monzo-2022-security-detection-sigma]]. Từ cuối 2025 Monzo tự xây coding agent Agent Chip để kiểm soát agent thấy gì và làm gì [[monzo-2026-agent-chip]]. Ở data warehouse, Monzo đưa model incremental vào công cụ sinh code [[monzo-2024-incremental-modelling]], rồi năm 2026 chuẩn hoá cấu trúc model và interface giữa hơn 100 team mà không gom quyền sở hữu [[monzo-2026-data-mesh-data-model]]. Cho lập trình viên, năm 2024 Monzo thay Kubernetes CronJob bằng một cron service gọi thẳng endpoint [[monzo-2024-cron-service]].
+Ngân hàng số với hơn 2.100 microservice và hơn 100 deploy/ngày; rollback tự động bằng Argo Rollouts trở thành mặc định cho mọi service [[monzo-2022-argo-rollouts]]. Để chống "stampeding herd" khi hàng triệu người mở app cùng lúc, edge proxy cắt tải có điều kiện dựa trên ETag và nguyên nhân request: gần 50% GET bỏ được với độ chính xác khoảng 90% [[monzo-2023-giam-tai-khi-spike]]. Messaging chuyển từ NSQ (không bền) sang Kafka; một client library biến Kafka thành queue bằng cách bỏ thứ tự, có dead letter và xử lý song song trong partition (2024) [[monzo-2024-queue-tren-kafka]]. Năm 2020, nền tảng tự lo kích thước service bằng VPA và HPA với ba chế độ [[monzo-2020-autoscaling]]. Cách tổ chức cũng đi theo kiến trúc nhiều service: từ đầu 2021 mỗi team tự trực cho service của mình trên nền tảng alert chung [[monzo-2022-scaling-on-call]], và năm 2022 Monzo (148 → 232 engineer) deploy hơn 100 lần mỗi ngày, kiểm soát rủi ro bằng guardrail thay vì người phê duyệt [[monzo-2022-deploy-100-lan-ngay]]. Trước bước chuyển 2022, năm 2019 họ đã thêm tuyến specialist theo mảng sau tuyến primary/shadow và bắt đầu gọi thẳng team sở hữu khi alert có chủ rõ [[monzo-2019-tien-hoa-on-call]]. Ở mảng bảo mật, năm 2019 (khoảng 1.100 microservice) hai cơ chế secret được gộp về một Vault dễ dùng hơn [[monzo-2019-quan-ly-secret]], và năm 2022 detection rule chuyển từ code Go sang Sigma để analyst tự viết [[monzo-2022-security-detection-sigma]]. Từ cuối 2025 Monzo tự xây coding agent Agent Chip để kiểm soát agent thấy gì và làm gì [[monzo-2026-agent-chip]]. Ở data warehouse, Monzo đưa model incremental vào công cụ sinh code [[monzo-2024-incremental-modelling]], rồi năm 2026 chuẩn hoá cấu trúc model và interface giữa hơn 100 team mà không gom quyền sở hữu [[monzo-2026-data-mesh-data-model]]. Cho lập trình viên, năm 2024 Monzo thay Kubernetes CronJob bằng một cron service gọi thẳng endpoint [[monzo-2024-cron-service]]. Năm 2025, Monzo mô tả Stand-in, nền tảng dự phòng viết riêng để vẫn xử lý được thanh toán [[monzo-2025-stand-in-thanh-toan]].
 
 ## Timeline
 Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
@@ -26,6 +26,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 | 2024 | 3. Quy mô lớn | Incremental modelling với dbt cho hơn 3 tỉ event mỗi ngày: ít hơn 80% thời gian, 60% chi phí so với full refresh; full refresh định kỳ để sửa drift. | [[monzo-2024-incremental-modelling]] |
 | 2024 | 3. Quy mô lớn | Cron service thay Kubernetes CronJob: khai báo bằng Go trong service, đăng ký lúc deploy, poll mỗi 60 giây. | [[monzo-2024-cron-service]] |
 | 2025 | 3. Quy mô lớn | Agent Chip: coding agent tự xây (quyết định cuối 2025), chạy trong sandbox với một proxy ra ngoài, lớp workflow cho các đội tự gắn; khoảng 10% PR merge, hơn 1.800 task mỗi ngày (bài 8/2026). | [[monzo-2026-agent-chip]] |
+| 2025 | 3. Quy mô lớn | Stand-in, nền tảng dự phòng, xử lý được thẻ và chuyển khoản. | [[monzo-2025-stand-in-thanh-toan]] |
 | 2026 | 4. Điều chỉnh | Chuẩn hoá warehouse 12.000 model dbt của hơn 100 team: bốn lớp, interface khai báo, Modelgen sinh SQL, CI kiểm chuẩn; migrate khoảng 30%. | [[monzo-2026-data-mesh-data-model]] |
 
 ## Concept liên quan
@@ -36,8 +37,11 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[coding-agent-trong-engineering]]
 - [[cron-va-scheduling]]
 - [[deploy-va-release-an-toan]]
+- [[do-tin-cay-va-multi-region]]
 - [[event-driven-va-message-queue]]
+- [[failover-va-replica]]
 - [[hot-partition-va-thundering-herd]]
+- [[ledger-va-doi-soat-tien]]
 - [[load-shedding-va-backpressure]]
 - [[migration-khong-downtime]]
 - [[mo-hinh-hoa-du-lieu]]

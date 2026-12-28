@@ -1,7 +1,7 @@
 ---
 type: concept
 name: Connection pooling và database proxy
-sources: [uber-2016-postgres-sang-mysql, airbnb-2016-maxscale-proxy, gocardless-2017-incident-postgres, zalando-2020-pgbouncer-kubernetes, shopify-2021-proxysql-query-rules, planetscale-2023-vitess-settings-pool, neon-2023-giam-round-trip-ket-noi, notion-2023-great-re-shard, figma-2023-db-growing-pains, shopify-2026-redis-sang-mysql, triggerdev-2026-nang-cap-db-56tb, inngest-2026-su-co-thang-9]
+sources: [uber-2016-postgres-sang-mysql, airbnb-2016-maxscale-proxy, gocardless-2017-incident-postgres, zalando-2020-pgbouncer-kubernetes, shopify-2021-proxysql-query-rules, planetscale-2023-vitess-settings-pool, neon-2023-giam-round-trip-ket-noi, notion-2023-great-re-shard, figma-2023-db-growing-pains, shopify-2026-redis-sang-mysql, triggerdev-2026-nang-cap-db-56tb, inngest-2026-su-co-thang-9, github-2018-mysql-ha, yelp-2020-mysql-failover]
 ---
 # Connection pooling và database proxy
 
@@ -13,7 +13,9 @@ Connection tới database là tài nguyên có trần, thường cạn trước 
 - **2016 · Uber:** theo Uber, Postgres khó khăn khi vượt vài trăm connection hoạt động; bug để connection "idle in transaction" từng gây downtime dài. [[uber-2016-postgres-sang-mysql]]
 - **2016 · Airbnb:** fork MaxScale để thêm pool, giữ liên kết tới khi transaction commit. [[airbnb-2016-maxscale-proxy]]
 - **2017 · GoCardless:** tạm dừng query ở PgBouncer để đổi primary mà client không thấy lỗi. [[gocardless-2017-incident-postgres]]
+- **2018 · GitHub:** HAProxy sau địa chỉ anycast giấu primary khỏi ứng dụng; đổi lại primary không còn biết ứng dụng nào gọi. [[github-2018-mysql-ha]]
 - **2020 · Zalando:** PgBouncer thành component riêng trên Kubernetes; hai instance chung một core vật lý làm latency gần gấp đôi. [[zalando-2020-pgbouncer-kubernetes]]
+- **2020 · Yelp:** ProxySQL giữ connection tới cả primary lẫn replica, nên failover không cần mở connection mới. [[yelp-2020-mysql-failover]]
 - **2021 · Shopify:** query rule động trên hàng nghìn ProxySQL để chuyển, viết lại hoặc chặn query lúc có incident, có dry run và TTL. [[shopify-2021-proxysql-query-rules]]
 - **2022→2023 · Notion:** shard thêm database làm số connection của PgBouncer nhân lên, nên phải shard luôn PgBouncer trước. [[notion-2023-great-re-shard]]
 - **2023 · Figma:** PgBouncer là chỗ tạm dừng và đổi hướng khi tách bảng sang database mới. [[figma-2023-db-growing-pains]]
