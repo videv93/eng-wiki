@@ -26,6 +26,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 | 2022 | 3. Quy mô lớn | TAG: gateway chung trên Spring Cloud Gateway thay nhiều gateway bên thứ ba; mỗi team dựng instance bằng cấu hình. | [[tinder-2022-api-gateway]] |
 
 ## Concept liên quan
+- [[api-gateway-va-bff]]
 - [[chi-phi-ha-tang]]
 - [[deploy-va-release-an-toan]]
 - [[event-driven-va-message-queue]]

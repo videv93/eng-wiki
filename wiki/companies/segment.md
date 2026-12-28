@@ -25,6 +25,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 ## Concept liên quan
 - [[bao-mat-ha-tang-va-secret]]
 - [[chi-phi-ha-tang]]
+- [[data-retention-va-xoa-du-lieu]]
 - [[event-driven-va-message-queue]]
 - [[hot-partition-va-thundering-herd]]
 - [[monolith-va-microservices]]

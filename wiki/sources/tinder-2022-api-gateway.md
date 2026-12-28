@@ -8,7 +8,7 @@ assessed_by: wiki
 roadmap: "1. Bức tranh tổng thể"
 url: "https://medium.com/tinder/how-we-built-the-tinder-api-gateway-831c6ca5ceca"
 tags: "API Gateway, Spring Cloud Gateway, Envoy, Service mesh, Configuration-driven, Session management"
-concepts: ["nen-tang-noi-bo-cho-service", "monolith-va-microservices"]
+concepts: ["nen-tang-noi-bo-cho-service", "monolith-va-microservices", "api-gateway-va-bff"]
 fulltext: true
 year_note: "datePublished 2022-10-24 theo metadata bản Wayback; sheet không ghi năm; toàn văn lấy từ Wayback 2026 vì Medium chặn crawler"
 ---
@@ -37,6 +37,7 @@ year_note: "datePublished 2022-10-24 theo metadata bản Wayback; sheet không g
 - Khi microservice nhiều lên, sự phân mảnh ở rìa (mỗi team một gateway) là một dạng nợ cần gom lại ([[monolith-va-microservices]]).
 
 ## Liên quan
+- [[api-gateway-va-bff]]
 - [[tinder-2019-geosharding]] (kiến trúc recommendation phía sau API)
 - [[canva-2024-su-co-api-gateway]] · [[canva-2026-session-revocations]] (gateway và session ở Canva)
 - [[nen-tang-noi-bo-cho-service]] · [[monolith-va-microservices]]

@@ -5,6 +5,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - [[overview]]: lộ trình tổng
 
 ## Concepts
+- [[api-gateway-va-bff]]: API gateway và BFF
 - [[bao-mat-ha-tang-va-secret]]: Bảo mật hạ tầng và quản lý secret
 - [[batching-va-round-trip]]: Batching và khấu hao round-trip
 - [[cache-va-invalidation]]: Cache và invalidation
@@ -13,6 +14,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - [[ci-va-build-quy-mo-lon]]: CI và build ở quy mô lớn
 - [[coding-agent-trong-engineering]]: Coding agent trong engineering
 - [[connection-pooling-va-database-proxy]]: Connection pooling và database proxy
+- [[data-retention-va-xoa-du-lieu]]: Data retention và xoá dữ liệu
 - [[deploy-va-release-an-toan]]: Deploy và release an toàn
 - [[do-tin-cay-va-multi-region]]: Độ tin cậy và multi-region
 - [[doi-ngon-ngu-va-runtime]]: Đổi ngôn ngữ và runtime
@@ -52,6 +54,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - [[su-co-va-postmortem]]: Incident và postmortem
 - [[tach-compute-va-storage]]: Tách compute khỏi storage
 - [[thu-nghiem-ab-va-experimentation]]: Thử nghiệm A/B và nền tảng experimentation
+- [[time-series-storage]]: Time series storage
 - [[tracing-phan-tan]]: Tracing phân tán và log theo request
 - [[tu-dong-hoa-van-hanh]]: Tự động hoá vận hành và auto-remediation
 - [[vector-search-va-index-ann]]: Vector search và index ANN
@@ -74,7 +77,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - [[airbnb]]: Airbnb (2011–2026, 21 nguồn)
 - [[algolia]]: Algolia (2015–2015, 1 nguồn)
 - [[alibaba]]: Alibaba (2018–2026, 12 nguồn)
-- [[allegro]]: Allegro (2015–2026, 9 nguồn)
+- [[allegro]]: Allegro (2015–2026, 11 nguồn)
 - [[amazon]]: Amazon (2014–2021, 2 nguồn)
 - [[anthropic]]: Anthropic (2025–2026, 7 nguồn)
 - [[appian]]: Appian (2019–2019, 2 nguồn)
@@ -152,7 +155,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - [[monzo]]: Monzo (2019–2026, 12 nguồn)
 - [[mozilla]]: Mozilla (2018–2022, 4 nguồn)
 - [[neon]]: Neon (2023–2026, 6 nguồn)
-- [[netflix]]: Netflix (2011–2023, 25 nguồn)
+- [[netflix]]: Netflix (2011–2024, 27 nguồn)
 - [[notion]]: Notion (2021–2026, 9 nguồn)
 - [[nubank]]: Nubank (2019–2023, 3 nguồn)
 - [[nvidia]]: NVIDIA (2026–2026, 2 nguồn)
@@ -160,8 +163,8 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - [[openai]]: OpenAI (2018–2026, 5 nguồn)
 - [[optiver]]: Optiver (2025–2026, 6 nguồn)
 - [[paypal]]: PayPal (2021–2021, 3 nguồn)
-- [[pinterest]]: Pinterest (2013–2021, 10 nguồn)
-- [[planetscale]]: PlanetScale (2023–2026, 8 nguồn)
+- [[pinterest]]: Pinterest (2013–2021, 11 nguồn)
+- [[planetscale]]: PlanetScale (2023–2026, 9 nguồn)
 - [[plentyoffish]]: PlentyOfFish (2007–2007, 1 nguồn)
 - [[postman]]: Postman (2019–2020, 2 nguồn)
 - [[prometheus]]: Prometheus (2019–2026, 3 nguồn)
@@ -180,7 +183,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - [[salesforce]]: Salesforce (2017–2026, 9 nguồn)
 - [[scylladb]]: ScyllaDB (2026–2026, 7 nguồn)
 - [[segment]]: Segment (2017–2018, 5 nguồn)
-- [[shopify]]: Shopify (2017–2026, 13 nguồn)
+- [[shopify]]: Shopify (2017–2026, 14 nguồn)
 - [[slack]]: Slack (2016–2026, 21 nguồn)
 - [[slalom]]: Slalom Build (2016–2019, 4 nguồn)
 - [[snowflake]]: Snowflake (2026–2026, 2 nguồn)
@@ -201,7 +204,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - [[twilio]]: Twilio (2011–2017, 3 nguồn)
 - [[twitter]]: Twitter (2010–2023, 12 nguồn)
 - [[two-sigma]]: Two Sigma (2016–2025, 5 nguồn)
-- [[uber]]: Uber (2015–2026, 44 nguồn)
+- [[uber]]: Uber (2015–2026, 47 nguồn)
 - [[upstash]]: Upstash (2026–2026, 4 nguồn)
 - [[v8]]: V8 (Google) (2017–2021, 4 nguồn)
 - [[vercel]]: Vercel (2019–2026, 35 nguồn)
@@ -213,7 +216,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - [[yahoo]]: Yahoo (2015–2017, 3 nguồn)
 - [[yelp]]: Yelp (2018–2026, 11 nguồn)
 - [[youtube]]: YouTube (2007–2007, 1 nguồn)
-- [[zalando]]: Zalando (2016–2026, 13 nguồn)
+- [[zalando]]: Zalando (2016–2026, 14 nguồn)
 - [[zerodha]]: Zerodha (2020–2022, 5 nguồn)
 - [[zig]]: Zig Software Foundation (2024–2025, 3 nguồn)
 - [[zillow]]: Zillow (2012–2026, 35 nguồn)
@@ -355,6 +358,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2014 · [[meta-2014-news-feed-ios-faster]]: Making News Feed nearly 50% faster on iOS (2014)
 - 2014 · [[meta-2014-proxygen]]: Introducing Proxygen, Facebook's C++ HTTP framework (2014)
 - 2014 · [[meta-2014-scaling-mercurial]]: Scaling Mercurial at Facebook (2014)
+- 2014 · [[netflix-2014-atlas]]: Atlas: metric nhiều chiều nằm trong RAM ở Netflix (Netflix, 2014)
 - 2014 · [[netflix-2014-presto-tren-aws]]: Using Presto in our Big Data Platform on AWS
 - 2014 · [[pinterest-2014-analytics-pipeline]]: Behind the Pins: Building Analytics
 - 2014 · [[soundcloud-2014-roshi]]: Roshi: a CRDT system for timestamped events
@@ -606,6 +610,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2018 · [[netflix-2018-time-series-storage-phan-1]]: Scaling Time Series Data Storage — Part I
 - 2018 · [[netflix-2018-time-series-storage-phan-2]]: Scaling Time Series Data Storage — Part II
 - 2018 · [[openai-2018-kubernetes-2500-node]]: Scaling Kubernetes to 2,500 nodes
+- 2018 · [[pinterest-2018-goku]]: Goku: Pinterest thay OpenTSDB bằng TSDB in-memory (Pinterest, 2018)
 - 2018 · [[pinterest-2018-kien-truc-feed]]: Building a dynamic and responsive Pinterest
 - 2018 · [[quora-2018-ec2-reserved-instances]]: Automated Infrastructure Cost Optimization at Scale with AWS EC2 Reserved Instances
 - 2018 · [[segment-2018-centrifuge]]: Centrifuge: a reliable system for delivering billions of events per day
@@ -832,6 +837,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2021 · [[alibaba-2021-multi-active-dr]]: The Enterprise Multi-Active Disaster Recovery System
 - 2021 · [[alibaba-2021-tien-hoa-dubbo-3]]: Business-Driven Upgrade of Alibaba Group: The Evolution of Dubbo 3.0
 - 2021 · [[allegro-2021-data-model-mongodb-size]]: Data model ảnh hưởng thế nào tới dung lượng MongoDB (Allegro, 2021)
+- 2021 · [[allegro-2021-mongodb-time-series]]: Đo time series collection của MongoDB 5.0 (Allegro, 2021)
 - 2021 · [[amazon-2021-lich-su-forecast]]: The history of Amazon's forecasting algorithm
 - 2021 · [[asos-2021-aks-hieu-nang-phan-1]]: An AKS Performance Journey: Part 1 — Sizing Everything Up
 - 2021 · [[asos-2021-aks-hieu-nang-phan-2]]: An AKS Performance Journey: Part 2 — Networking It Out
@@ -904,6 +910,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2021 · [[riotgames-2021-runeterra-cicd]]: The Legends of Runeterra CI/CD Pipeline
 - 2021 · [[salesforce-2021-inventory-event-sourcing]]: Inventory của Salesforce: event sourcing để không bán quá số lượng (Salesforce, 2021)
 - 2021 · [[shopify-2021-proxysql-query-rules]]: Query rule động trên hàng nghìn ProxySQL của Shopify (Shopify, 2021)
+- 2021 · [[shopify-2021-tokenization-xoa-pii]]: Xoá PII ở Shopify: xoá một mapping thay vì xoá trong warehouse (Shopify, 2021)
 - 2021 · [[slack-2021-su-co-4-1-2021]]: Slack's Outage on January 4th 2021
 - 2021 · [[slack-2021-websocket-sang-envoy]]: Migrating Millions of Concurrent Websockets to Envoy
 - 2021 · [[soundcloud-2021-bff]]: Service Architecture at SoundCloud — Part 1: Backends for Frontends
@@ -920,6 +927,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2021 · [[trivago-2021-postmortem-xoa-user-github]]: Postmortem: Removing all users from github.com/trivago
 - 2021 · [[twitter-2021-security-keys]]: How we rolled out security keys at Twitter
 - 2021 · [[twosigma-2021-admire-migrations]]: ADMIRE: A Product-Driven Approach to Automating Migrations
+- 2021 · [[uber-2021-scale-api-gateway]]: Khi API gateway của Uber nghẽn ở build, không phải ở request (Uber, 2021)
 - 2021 · [[v8-2021-sparkplug]]: Sparkplug — a non-optimizing JavaScript compiler
 - 2021 · [[vercel-2021-next-12-compiler-rust]]: Next.js 12
 - 2021 · [[vitess-2021-protobuf-generator-go]]: A new Protocol Buffers generator for Go
@@ -931,6 +939,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2021 · [[wix-2021-velo-nhieu-container]]: Moving Velo to Multiple Container Sites: The Why, The How and The Lessons Learned
 - 2021 · [[yelp-2021-failover-strategy]]: The process: Implementing Yelp's failover strategy
 - 2021 · [[yelp-2021-kafka-on-paasta-phan-1]]: Kafka on PaaSTA: Running Kafka on Kubernetes at Yelp (Part 1 - Architecture)
+- 2021 · [[zalando-2021-graphql-ubff]]: Zalando gom nhiều BFF về một GraphQL chung (Zalando, 2021)
 - 2021 · [[zalando-2021-parallel-run]]: Parallel Run Pattern - A Migration Technique in Microservices Architecture
 - 2021 · [[zerodha-2021-scale-bang-le-thuong]]: Scaling with common sense #2: Being future ready
 - 2021 · [[zerodha-2021-working-with-postgresql]]: Working with PostgreSQL
@@ -1133,6 +1142,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2023 · [[zillow-2023-kmm-graphql]]: Sharing Mobile Application Code Across Platforms with Kotlin Multiplatform Mobile for GraphQL Queries
 - 2023 · [[zillow-2023-neural-zestimate]]: Building the Neural Zestimate
 - 2024 · [[allegro-2024-circuit-breaker]]: Circuit Breaker not only for HTTP calls! (based on resilience4j)
+- 2024 · [[allegro-2024-couchbase-ttl-replication-lag]]: Document hết hạn làm nghẽn replication giữa hai data center của Allegro (Allegro, 2024)
 - 2024 · [[allegro-2024-db-sang-data-warehouse]]: Automating Periodic Data Transfer from an Operational Database to a Data Warehouse
 - 2024 · [[allegro-2024-tu-dong-migrate-code]]: Automating Code Migrations at Scale
 - 2024 · [[bytedance-2024-kitex-performance]]: Enhancing Performance in Microservice Architecture with Kitex
@@ -1189,6 +1199,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2024 · [[monzo-2024-incremental-modelling]]: Incremental modelling cho hơn 3 tỉ event mỗi ngày (Monzo, 2024)
 - 2024 · [[monzo-2024-queue-tren-kafka]]: How we built a queue on top of Kafka
 - 2024 · [[neon-2024-database-per-user]]: Database-per-User Architecture With Isolated Application Environments
+- 2024 · [[netflix-2024-timeseries-abstraction]]: TimeSeries Abstraction: lớp event theo thời gian của Netflix (Netflix, 2024)
 - 2024 · [[notion-2024-lich-su-data-catalog]]: A brief history of Notion's data catalog
 - 2024 · [[onehouse-2024-ha-tang-du-lieu-uber]]: Diving into Uber's cutting-edge data infrastructure
 - 2024 · [[openai-2024-su-co-12-12]]: API, ChatGPT & Sora Facing Issues (incident write-up)
@@ -1209,6 +1220,8 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2024 · [[triggerdev-2024-xmin-horizon-vacuum]]: How we stopped xmin horizon blocking Postgres vacuuming
 - 2024 · [[trivago-2024-image-migration-gcp]]: Image Migration to Google Cloud Platform
 - 2024 · [[uber-2024-accounting-data-testing]]: Uber kiểm thử hệ kế toán: từ replay test tới completeness check (Uber, 2024)
+- 2024 · [[uber-2024-nang-cap-m3db]]: Nâng cấp M3DB sau ba năm: test kỹ mà vẫn mất dữ liệu (Uber, 2024)
+- 2024 · [[uber-2024-pinot-xoa-upsert]]: Xoá thật trong bảng upsert của Pinot để giữ dữ liệu vô hạn (Uber, 2024)
 - 2024 · [[vercel-2024-hanh-trinh-caching]]: Our Journey with Caching
 - 2024 · [[vercel-2024-next-15-doi-mac-dinh-cache]]: Next.js 15
 - 2024 · [[vercel-2024-turbopack-dev-stable]]: Turbopack Dev is Now Stable
@@ -1491,6 +1504,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2026 · [[optiver-2026-latency-and-iteration]]: Designing for latency and iteration
 - 2026 · [[optiver-2026-market-data-deep-learning]]: Why market data is a deep learning challenge
 - 2026 · [[optiver-2026-postgres-beyond-storage]]: Pushing Postgres beyond storage: scaling performance at Optiver
+- 2026 · [[planetscale-2026-drop-table-thay-delete]]: Xoá nhiều dữ liệu trên Postgres: thiết kế để được DROP TABLE (PlanetScale, 2026)
 - 2026 · [[planetscale-2026-k8s-feedback-loops]]: The feedback loops behind Kubernetes
 - 2026 · [[planetscale-2026-lich-su-shard-postgres]]: The history of Postgres sharding
 - 2026 · [[planetscale-2026-postgres-backups]]: Postgres backups under the hood

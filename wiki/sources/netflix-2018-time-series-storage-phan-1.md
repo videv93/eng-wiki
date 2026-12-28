@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "2. Lõi dữ liệu & mở rộng"
 url: "https://netflixtechblog.com/scaling-time-series-data-storage-part-i-ec2b6d44ba39"
 tags: "Cassandra, time series, viewing history, wide row, EVCache, LiveVH, CompressedVH, rollup, chunking, compaction"
-concepts: ["chon-database-theo-workload", "cache-va-invalidation"]
+concepts: ["chon-database-theo-workload", "cache-va-invalidation", "time-series-storage"]
 fulltext: false
 read_via: browser
 ---
@@ -43,5 +43,6 @@ read_via: browser
 - Ghi phiên bản mới, kiểm tra, rồi mới xoá bản cũ: thay cho khoá khi gộp dữ liệu nền.
 
 ## Liên quan
+- [[time-series-storage]]
 - [[chon-database-theo-workload]] · [[cache-va-invalidation]]
 - EVCache: [[netflix-2018-evcache-ram-sang-ssd]]

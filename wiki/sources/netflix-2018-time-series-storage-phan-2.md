@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "2. Lõi dữ liệu & mở rộng"
 url: "https://netflixtechblog.com/scaling-time-series-data-storage-part-ii-d67939655586"
 tags: "Cassandra, time series, shard theo loại dữ liệu, shard theo tuổi, TTL, summary, data rotation, EVCache, backward compatible API"
-concepts: ["chon-database-theo-workload", "sharding-va-tach-database", "cache-va-invalidation"]
+concepts: ["chon-database-theo-workload", "sharding-va-tach-database", "cache-va-invalidation", "time-series-storage"]
 fulltext: false
 read_via: browser
 ---
@@ -43,4 +43,5 @@ read_via: browser
 - Giữ API cũ tương thích để tách tiến độ server khỏi tiến độ client.
 
 ## Liên quan
+- [[time-series-storage]]
 - [[chon-database-theo-workload]] · [[sharding-va-tach-database]] · [[cache-va-invalidation]]

@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "1. Nền tảng kiến trúc"
 url: "https://netflixtechblog.com/how-netflix-scales-its-api-with-graphql-federation-part-1-ae3557c187e2"
 tags: "GraphQL Federation, Studio API, Domain Graph Service, schema registry, gateway, query plan, _entities, @key, BFF, materialized view"
-concepts: ["monolith-va-microservices", "nen-tang-noi-bo-cho-service"]
+concepts: ["monolith-va-microservices", "nen-tang-noi-bo-cho-service", "api-gateway-va-bff"]
 fulltext: false
 read_via: browser
 ---
@@ -39,5 +39,6 @@ read_via: browser
 - Materialized view dữ liệu của đội khác đánh đổi nhất quán lấy tốc độ; không chấp nhận được cho luồng quan trọng.
 
 ## Liên quan
+- [[api-gateway-va-bff]]
 - [[monolith-va-microservices]] · [[nen-tang-noi-bo-cho-service]]
 - GraphQL federation ở công ty khác: [[zillow-2019-federated-graphql]] · [[dream11-2021-graphql-at-scale]]

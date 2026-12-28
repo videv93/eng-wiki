@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "2. Lõi dữ liệu & mở rộng"
 url: "https://engineering.fb.com/2017/08/31/core-infra/logdevice-a-distributed-data-store-for-logs/"
 tags: "LogDevice, Distributed log, Sequencer, Epoch, Node set, Non-deterministic placement, Rebuilding, LogsDB, RocksDB"
-concepts: ["event-driven-va-message-queue", "failover-va-replica"]
+concepts: ["event-driven-va-message-queue", "failover-va-replica", "data-retention-va-xoa-du-lieu"]
 fulltext: true
 ---
 # LogDevice: a distributed data store for logs (2017)
@@ -35,5 +35,6 @@ fulltext: true
 - Tách ai quyết định thứ tự khỏi nơi lưu dữ liệu để vừa giữ thứ tự vừa linh hoạt chỗ đặt.
 
 ## Liên quan
+- [[data-retention-va-xoa-du-lieu]]
 - [[event-driven-va-message-queue]] · [[failover-va-replica]]
 - [[meta-2019-scribe]] · [[meta-2019-delos]] · [[meta-2013-rocksdb]] · [[meta-2013-tao]]
