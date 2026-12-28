@@ -22,3 +22,4 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[kiem-thu-do-tin-cay]]
 - [[monolith-va-microservices]]
 - [[nen-tang-noi-bo-cho-service]]
+- [[notification-platform]]

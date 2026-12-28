@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "2. Lõi dữ liệu & mở rộng"
 url: "https://medium.com/airbnb-engineering/unlocking-horizontal-scalability-in-our-web-serving-tier-d907449cdbcf"
 tags: "MySQL, RDS, connection pooling, MaxScale, database proxy, request throttling, query blocklist, SmartStack, AZ-aware routing"
-concepts: ["load-shedding-va-backpressure", "sharding-va-tach-database"]
+concepts: ["load-shedding-va-backpressure", "sharding-va-tach-database", "connection-pooling-va-database-proxy"]
 fulltext: true
 ---
 # Unlocking Horizontal Scalability in Our Web Serving Tier
@@ -38,5 +38,6 @@ fulltext: true
 - Network hop mới cần đo bằng workload thật; routing cùng AZ giảm phần lớn chi phí.
 
 ## Liên quan
+- [[connection-pooling-va-database-proxy]]
 - [[load-shedding-va-backpressure]] · [[sharding-va-tach-database]]
 - Tách database theo chức năng trước đó: [[airbnb-2015-tach-database-chinh]]

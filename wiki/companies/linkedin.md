@@ -2,7 +2,7 @@
 type: "company"
 name: "LinkedIn"
 years: "2009–2023"
-sources: 55
+sources: 57
 ---
 # LinkedIn
 
@@ -17,7 +17,7 @@ Capacity được đo bằng traffic thật: load test hằng ngày dồn traffi
 
 Nền tảng cho dev: phụ thuộc giữa hơn 10.000 multiproduct chuyển từ graph DB sang Espresso (2018) [[linkedin-2018-software-dependency]]; CI dùng `git submit` với pre/post-merge tuỳ repo [[linkedin-2020-merging-code-ci]]; Nuage là cổng self-service cho hơn 15 hệ hạ tầng [[linkedin-2019-nuage]]; ACL giữa hơn 700 service thực thi trong bộ nhớ [[linkedin-2019-authorization-quy-mo]]. Thí nghiệm A/B đi từ bucket xin qua email (2009) tới T-REX [[linkedin-2020-t-rex-experimentation]], và engine Lix viết bằng Clojure (2012) được viết lại bằng Java, nhanh 20 lần [[linkedin-2020-experimentation-engine-20x]]. Tối ưu runtime và nền tảng: tune GC cho feed (2014) [[linkedin-2014-gc-optimization]], hồi quy ext4 khi reimage fleet (2020) [[linkedin-2020-linux-filesystem-regressions]]. Hướng gần realtime: thông báo từ Hadoop sang Samza (Concourse, 2018) [[linkedin-2018-concourse-notifications]], presence bằng heartbeat và actor [[linkedin-2018-realtime-presence]], feature 96 giờ trong Pinot (2022) [[linkedin-2022-near-realtime-features]].
 
-Đợt 55 lấp phần sản phẩm lõi. Về lưu trữ sớm: Voldemort (2009) cho tính năng nhiều ghi [[linkedin-2009-voldemort-phan-1]], Databus làm CDC nuôi search index và replica [[linkedin-2013-databus]], Pinot cho phân tích hướng member như Who's Viewed Your Profile [[linkedin-2014-pinot]]. Giao thức giữa service là Rest.li với D2 (2013) [[linkedin-2013-restli]], nâng cấp không tương thích bằng handshake qua D2 [[linkedin-2015-restli-2x-nang-cap-giao-thuc]]. Profile đi từ Oracle sang Espresso năm 2014 rồi thêm Couchbase làm cache layer không fallback khi Espresso chạm trần [[linkedin-2023-profile-datastore]]. Feed là bài toán fan-out: năm 2014 Feed-Mixer đọc Activities Index [[linkedin-2014-network-distribution]], kiến trúc first/second pass ranker [[linkedin-2015-feed-relevance-phan-1]], rồi FollowFeed thay Sensei, chọn fan-out-on-read và chạy relevance ngay trên index node [[linkedin-2016-followfeed]], kèm kho feature chuẩn hoá [[linkedin-2017-activity-graph-phan-2]], một lần sụp ở load test vì queue và retry [[linkedin-2018-feed-chiu-tai-dinh]], đo coverage feature [[linkedin-2019-followfeed-features-auditing]] và tách model khỏi deploy [[linkedin-2019-feed-cong-dong]]. Đồ thị kết nối đi từ graph service chỉ lưu `(source, dest, score)` tới LIquid, graph DB quan hệ dùng Datalog [[linkedin-2020-liquid-phan-1]] [[linkedin-2020-liquid-phan-2]], đủ nhanh để PYMK chuyển từ tính offline sang online [[linkedin-2023-liquid-ket-noi]]. Song song, một knowledge graph chuẩn hoá dữ liệu thành viên tự gõ thành entity và quan hệ có điểm tin cậy [[linkedin-2016-knowledge-graph]].
+Đợt 55 lấp phần sản phẩm lõi. Về lưu trữ sớm: Voldemort (2009) cho tính năng nhiều ghi [[linkedin-2009-voldemort-phan-1]], Databus làm CDC nuôi search index và replica [[linkedin-2013-databus]], Pinot cho phân tích hướng member như Who's Viewed Your Profile [[linkedin-2014-pinot]]. Giao thức giữa service là Rest.li với D2 (2013) [[linkedin-2013-restli]], nâng cấp không tương thích bằng handshake qua D2 [[linkedin-2015-restli-2x-nang-cap-giao-thuc]]. Profile đi từ Oracle sang Espresso năm 2014 rồi thêm Couchbase làm cache layer không fallback khi Espresso chạm trần [[linkedin-2023-profile-datastore]]. Feed là bài toán fan-out: năm 2014 Feed-Mixer đọc Activities Index [[linkedin-2014-network-distribution]], kiến trúc first/second pass ranker [[linkedin-2015-feed-relevance-phan-1]], rồi FollowFeed thay Sensei, chọn fan-out-on-read và chạy relevance ngay trên index node [[linkedin-2016-followfeed]], kèm kho feature chuẩn hoá [[linkedin-2017-activity-graph-phan-2]], một lần sụp ở load test vì queue và retry [[linkedin-2018-feed-chiu-tai-dinh]], đo coverage feature [[linkedin-2019-followfeed-features-auditing]] và tách model khỏi deploy [[linkedin-2019-feed-cong-dong]]. Đồ thị kết nối đi từ graph service chỉ lưu `(source, dest, score)` tới LIquid, graph DB quan hệ dùng Datalog [[linkedin-2020-liquid-phan-1]] [[linkedin-2020-liquid-phan-2]], đủ nhanh để PYMK chuyển từ tính offline sang online [[linkedin-2023-liquid-ket-noi]]. Song song, một knowledge graph chuẩn hoá dữ liệu thành viên tự gõ thành entity và quan hệ có điểm tin cậy [[linkedin-2016-knowledge-graph]]. Với thông báo, LinkedIn tối ưu số email gửi đi [[linkedin-2016-toi-uu-luong-email]], rồi đặt mọi thông báo sau một cổng quyết định chung, partition theo người nhận [[linkedin-2018-air-traffic-controller]].
 
 ## Timeline
 Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
@@ -54,6 +54,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 | 2016 | 4. Điều chỉnh | WhereHows (2016, crawler) → DataHub: push, aspect, Metadata Change/Audit Event, index dựng từ log (bài 2019). | [[linkedin-2019-datahub]] |
 | 2016→2020 | 3. Quy mô lớn | LIquid (khoảng 2016→2020): graph DB quan hệ, cạnh là bộ ba chuỗi, graph log một writer + index wait-free; network cấp 2 tính lúc đọc vì materialize write amplification khoảng 250 lần. | [[linkedin-2020-liquid-phan-1]] |
 | 2016 | 3. Quy mô lớn | Knowledge graph: chuẩn hoá chức danh, kỹ năng, công ty do 450 triệu thành viên gõ thành entity có ID; edge explicit và inferred kèm điểm tin cậy. | [[linkedin-2016-knowledge-graph]] |
+| 2016 | 3. Quy mô lớn | Quyết định gửi hay bỏ từng email bằng linear programming giải offline và model đoán click, phàn nàn. | [[linkedin-2016-toi-uu-luong-email]] |
 | 2017 | 3. Quy mô lớn | Multi-clustering Voyager-API theo vertical; fan-out tới service phía dưới giảm còn 35%. | [[linkedin-2017-multi-cluster-monolith]] |
 | 2017 | 3. Quy mô lớn | Project STAR*: lịch on-call app flagship (600+ engineer) sinh tự động từ commit, on-call tính vào đánh giá. | [[linkedin-2018-project-star-on-call]] |
 | 2017 | 3. Quy mô lớn | Venice thay Voldemort Read-Only: batch + stream qua Kafka, Helix state model, 100 TB/ngày. | [[linkedin-2017-venice-helix]] |
@@ -65,6 +66,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 | 2018 | 3. Quy mô lớn | Samza Aeon: latency luồng bất đồng bộ bằng join tracking event đầu-cuối. | [[linkedin-2018-samza-aeon]] |
 | 2018 | 3. Quy mô lớn | Service phụ thuộc cho 10.000 multiproduct: graph DB → Espresso, đồ thị đã giải ở mức module. | [[linkedin-2018-software-dependency]] |
 | 2018 | 3. Quy mô lớn | Load test 2/2018 làm FollowFeed sụp: queue Jetty 5.000 → 500, retry budget toàn cục → theo host, timeout thư viện khớp timeout ứng dụng. | [[linkedin-2018-feed-chiu-tai-dinh]] |
+| 2018 | 3. Quy mô lớn | Air Traffic Controller trên Samza quyết định mọi thông báo: kênh, giờ gửi, gộp, lọc; hơn một tỉ request mỗi ngày. | [[linkedin-2018-air-traffic-controller]] |
 | 2019 | 3. Quy mô lớn | Giám sát pipeline ingest Hadoop: sự kiện Gobblin, lag/loss/availability theo dataset, tương quan alert và auto-remediation bằng Nurse. | [[linkedin-2019-data-pipeline-monitoring]] |
 | 2019 | 3. Quy mô lớn | ACL giữa hơn 700 microservice: client giữ ACL trong bộ nhớ, làm mới định kỳ, CDC xoá cache, log mọi lần check qua Kafka. | [[linkedin-2019-authorization-quy-mo]] |
 | 2019 | 3. Quy mô lớn | Nuage: cổng self-service cho 15 hệ hạ tầng, tập trung → phân tán, bị động → dự đoán, quota và ACL chung. | [[linkedin-2019-nuage]] |
@@ -103,6 +105,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[multi-tenancy-va-co-lap-tenant]]
 - [[nen-tang-ml]]
 - [[nen-tang-noi-bo-cho-service]]
+- [[notification-platform]]
 - [[observability-va-monitoring]]
 - [[pipeline-du-lieu-va-analytics]]
 - [[quan-ly-fleet-va-migrate-code]]

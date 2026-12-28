@@ -23,6 +23,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 
 ## Concept liên quan
 - [[chon-database-theo-workload]]
+- [[connection-pooling-va-database-proxy]]
 - [[event-driven-va-message-queue]]
 - [[hot-partition-va-thundering-herd]]
 - [[kien-truc-frontend]]

@@ -54,6 +54,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[mo-hinh-hoa-du-lieu]]
 - [[multi-tenancy-va-co-lap-tenant]]
 - [[nen-tang-noi-bo-cho-service]]
+- [[notification-platform]]
 - [[observability-va-monitoring]]
 - [[pipeline-du-lieu-va-analytics]]
 - [[quan-ly-fleet-va-migrate-code]]

@@ -120,3 +120,4 @@ Một database quan hệ duy nhất là điểm khởi đầu của hầu hết 
 - Resharding khi đang chạy: đã có Shopify Pod Mover (dời cả pod trong khoảng một phút, [[shopify-2018-pods]]) và Uber (nhường shard tránh skew, [[uber-2026-m3db-subcluster]]). Notion 2023 kể đầy đủ một lần reshard 32 → 96 không downtime bằng dời logical schema, logical replication và replication ngược ([[notion-2023-great-re-shard]]). Còn thiếu chi tiết kỹ thuật của Pod Mover và bài Slack về chuyển cả shard.
 - Liên hệ: [[ha-tang-tim-kiem]] (shard index tìm kiếm), [[query-planner-va-hieu-nang-truy-van]] (vắt kiệt một DB: plan, thống kê, index trước khi chia).
 - Liên hệ: [[multi-tenancy-va-co-lap-tenant]] (shard theo tenant: pod, DB mỗi tenant, tách tenant lớn, dời tenant giữa shard).
+- Liên hệ: [[connection-pooling-va-database-proxy]] (số connection nhân lên khi thêm shard, proxy làm công tắc cutover).

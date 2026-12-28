@@ -22,6 +22,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 
 ## Concept liên quan
 - [[chi-phi-ha-tang]]
+- [[connection-pooling-va-database-proxy]]
 - [[deploy-va-release-an-toan]]
 - [[do-tin-cay-va-multi-region]]
 - [[failover-va-replica]]

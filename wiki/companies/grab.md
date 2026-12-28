@@ -55,6 +55,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[monolith-va-microservices]]
 - [[nen-tang-noi-bo-cho-service]]
 - [[observability-va-monitoring]]
+- [[order-inventory-va-reservation]]
 - [[pipeline-du-lieu-va-analytics]]
 - [[stream-processing]]
 - [[tu-dong-hoa-van-hanh]]

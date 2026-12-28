@@ -39,6 +39,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[mo-hinh-hoa-du-lieu]]
 - [[nen-tang-ml]]
 - [[nen-tang-noi-bo-cho-service]]
+- [[order-inventory-va-reservation]]
 - [[quan-ly-fleet-va-migrate-code]]
 - [[stream-processing]]
 - [[tach-compute-va-storage]]

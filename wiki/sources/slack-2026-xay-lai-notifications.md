@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "2. Lõi dữ liệu & mở rộng"
 url: "https://slack.engineering/how-slack-rebuilt-notifications/"
 tags: "Notification preferences, Read-time migration, Backfill, Rollback, Memcache, Cross-platform state, Schema migration"
-concepts: ["migration-khong-downtime"]
+concepts: ["migration-khong-downtime", "notification-platform"]
 fulltext: true
 ---
 # How Slack Rebuilt Notifications
@@ -41,5 +41,6 @@ fulltext: true
 - Trạng thái ngầm (một cờ "sync") khó đoán hơn hai giá trị tường minh.
 
 ## Liên quan
+- [[notification-platform]]
 - [[slack-2018-workspace-preferences-eav]] · [[slack-2023-migrate-imdsv2]]
 - [[migration-khong-downtime]]

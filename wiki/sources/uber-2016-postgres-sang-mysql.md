@@ -6,7 +6,7 @@ stage: "2. Tăng trưởng"
 difficulty: "Nâng cao"
 url: "https://www.uber.com/blog/postgres-to-mysql-migration/"
 tags: "Database, Replication"
-concepts: ["chon-database-theo-workload", "do-tin-cay-va-multi-region"]
+concepts: ["chon-database-theo-workload", "do-tin-cay-va-multi-region", "connection-pooling-va-database-proxy"]
 fulltext: true
 ---
 # Why Uber Engineering Switched from Postgres to MySQL
@@ -39,3 +39,4 @@ fulltext: true
 ## Liên quan
 - [[chon-database-theo-workload]]
 - [[do-tin-cay-va-multi-region]]
+- [[connection-pooling-va-database-proxy]]

@@ -60,6 +60,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[monolith-va-microservices]]
 - [[nen-tang-noi-bo-cho-service]]
 - [[observability-va-monitoring]]
+- [[order-inventory-va-reservation]]
 - [[thu-nghiem-ab-va-experimentation]]
 - [[tu-dong-hoa-van-hanh]]
 - [[xac-thuc-va-phan-quyen]]

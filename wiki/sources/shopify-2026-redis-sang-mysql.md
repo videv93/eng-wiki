@@ -8,7 +8,7 @@ assessed_by: wiki   # sheet "Roadmap đọc" không có stage/difficulty
 roadmap: "2. Lõi dữ liệu & mở rộng"
 url: "https://shopify.engineering/scaling-inventory-reservations"
 tags: "MySQL, Redis, Concurrency, Connection pool"
-concepts: ["chon-database-theo-workload", "hot-partition-va-thundering-herd", "migration-khong-downtime", "giao-dich-phan-tan"]
+concepts: ["chon-database-theo-workload", "hot-partition-va-thundering-herd", "migration-khong-downtime", "giao-dich-phan-tan", "order-inventory-va-reservation", "connection-pooling-va-database-proxy"]
 fulltext: true
 ---
 # We replaced Redis with MySQL for inventory reservations, and it scaled
@@ -53,3 +53,5 @@ Theo Shopify: chiến lược thống nhất database; ACID giữa reservation v
 - [[hot-partition-va-thundering-herd]]
 - [[migration-khong-downtime]]
 - [[giao-dich-phan-tan]]
+- [[order-inventory-va-reservation]]
+- [[connection-pooling-va-database-proxy]]

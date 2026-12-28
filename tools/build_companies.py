@@ -2774,6 +2774,62 @@ for k, add, story in [
 ]:
     name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
 
+# Đợt 84 (2026-12-28): topic order/inventory, webhook, notification, connection pooling; 15 bài của 11 công ty; công ty mới: jet, gusto
+C.update({
+"jet": ("Jet", """Sàn bán lẻ online của Mỹ, chạy trên Azure và viết phần lớn bằng F#. Nguồn duy nhất trong wiki (2018) kể hệ quản lý order: khi luồng nghiệp vụ rải trên hàng chục microservice thành khó debug, từ 2017 Jet gom phần điều phối vào một workflow engine tự xây [[jet-2018-order-management-workflow]].""", [
+ (2017, "4. Điều chỉnh", "OMS 2.0: workflow engine tự xây, journal là source of truth, side effect tách khỏi phần chạy step.", "jet-2018-order-management-workflow"),
+]),
+"gusto": ("Gusto", """Phần mềm trả lương và nhân sự, có API cho đối tác nhúng. Nguồn duy nhất trong wiki (2025) kể service webhook: endpoint thử nghiệm bị bỏ hoang làm hơn 90% lượt gửi ở môi trường Demo thất bại, nên Gusto tự ngừng gửi tới subscription đã chết [[gusto-2025-retry-storm-webhook]].""", [
+ (2025, "2. Tăng trưởng", "Chặn retry storm trong webhook: đếm lỗi theo subscription bằng sliding window trên Redis, ngừng gửi, retry sang queue ưu tiên thấp.", "gusto-2025-retry-storm-webhook"),
+]),
+})
+LABEL[("jet", 2017, "jet-2018-order-management-workflow")] = "2017→2018"
+LABEL[("alibaba", 2003, "alibaba-2020-taobao-nghin-ty-order")] = "2003→2018"
+LABEL[("uber", 2015, "uber-2020-ramen-push-platform")] = "2015→2020"
+for k, add, story in [
+ ("alibaba", [
+  (2018, "3. Quy mô lớn", "Benchmark flash sale trên PostgreSQL: advisory lock từ chối ngay request thua, 391.000 request/giây so với 86.000 của NOWAIT.", "alibaba-2018-flash-sale-advisory-lock"),
+  (2003, "4. Điều chỉnh", "Order lịch sử của Taobao: Oracle, Oracle tách riêng, HBase, rồi X-Engine từ 2018 vì cần secondary index nhất quán.", "alibaba-2020-taobao-nghin-ty-order"),
+  ],
+ " Order lịch sử của Taobao đi qua bốn thế hệ database, từ một Oracle tới X-Engine, và vẫn giữ kiến trúc tách đôi vì code cũ dựa vào nó [[alibaba-2020-taobao-nghin-ty-order]]."),
+ ("salesforce", [
+  (2021, "3. Quy mô lớn", "Inventory multi-tenant cho Commerce Cloud bằng event sourcing: unique constraint trên sequence number thay cho row lock, hiển thị được cũ 60 giây.", "salesforce-2021-inventory-event-sourcing"),
+  ],
+ " Năm 2021 Commerce Cloud có hệ tồn kho dựng bằng event sourcing để không bán quá số lượng mà không cần lock dòng [[salesforce-2021-inventory-event-sourcing]]."),
+ ("uber", [
+  (2015, "3. Quy mô lớn", "RAMEN thay polling bằng push qua SSE: Node.js và gossip, rồi từ 2017 Netty, ZooKeeper, Helix; hơn 1,5 triệu kết nối, 250.000 message/giây.", "uber-2020-ramen-push-platform"),
+  (2022, "4. Điều chỉnh", "RAMEN chuyển từ SSE sang gRPC hai chiều để có ack ngay; latency kết nối p95 giảm ít nhất 45%.", "uber-2022-push-platform-grpc"),
+  ],
+ " Ở phía mobile, RAMEN thay polling bằng push có priority và TTL [[uber-2020-ramen-push-platform]], rồi đổi giao thức sang gRPC vì ack chậm hơn hạn của offer [[uber-2022-push-platform-grpc]]."),
+ ("netflix", [
+  (2022, "3. Quy mô lớn", "RENO báo thay đổi tới thiết bị: push kết hợp pull, queue và cluster theo priority, khoảng 150.000 event/giây lúc đỉnh.", "netflix-2022-rapid-event-notification"),
+  ],
+ " RENO kết hợp push và pull để cập nhật mọi thiết bị của member, vì TV tắt phần lớn thời gian [[netflix-2022-rapid-event-notification]]."),
+ ("linkedin", [
+  (2018, "3. Quy mô lớn", "Air Traffic Controller trên Samza quyết định mọi thông báo: kênh, giờ gửi, gộp, lọc; hơn một tỉ request mỗi ngày.", "linkedin-2018-air-traffic-controller"),
+  (2016, "3. Quy mô lớn", "Quyết định gửi hay bỏ từng email bằng linear programming giải offline và model đoán click, phàn nàn.", "linkedin-2016-toi-uu-luong-email"),
+  ],
+ " Với thông báo, LinkedIn tối ưu số email gửi đi [[linkedin-2016-toi-uu-luong-email]], rồi đặt mọi thông báo sau một cổng quyết định chung, partition theo người nhận [[linkedin-2018-air-traffic-controller]]."),
+ ("zalando", [
+  (2016, "2. Tăng trưởng", "Email chọn sản phẩm lúc mở: lock Redis cho một request tính, các request khác chờ; thay sticky session khi lên AWS.", "zalando-2016-newsletter-redis-lock"),
+  (2020, "3. Quy mô lớn", "Postgres Operator thêm PgBouncer thành component riêng; đo được hai instance chung core vật lý làm latency gần gấp đôi.", "zalando-2020-pgbouncer-kubernetes"),
+  ],
+ " Năm 2020 Postgres Operator có connection pooler riêng, sau khi đo ảnh hưởng của việc đặt pod chung core [[zalando-2020-pgbouncer-kubernetes]]."),
+ ("shopify", [
+  (2021, "3. Quy mô lớn", "Query rule động trên hàng nghìn ProxySQL: key-value store toàn cục, sidecar, dry run và TTL.", "shopify-2021-proxysql-query-rules"),
+  ],
+ " Năm 2021 ProxySQL trở thành chỗ can thiệp query lúc có incident, với dry run trước khi bật rule [[shopify-2021-proxysql-query-rules]]."),
+ ("planetscale", [
+  (2023, "3. Quy mô lớn", "Connection pool của Vitess: từ bỏ qua SET, reserved connection, tới settings pool (v15.0, sau flag).", "planetscale-2023-vitess-settings-pool"),
+  ],
+ " Trên Vitess, settings pool thay reserved connection để câu SET của ORM không làm cạn connection [[planetscale-2023-vitess-settings-pool]]."),
+ ("neon", [
+  (2023, "2. Tăng trưởng", "Driver serverless: bước kết nối Postgres từ chín xuống bốn round-trip.", "neon-2023-giam-round-trip-ket-noi"),
+  ],
+ " Cho client serverless không pool được, năm 2023 Neon giảm bước kết nối từ chín xuống bốn round-trip [[neon-2023-giam-round-trip-ket-noi]]."),
+]:
+    name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
+
 for slug, (name, story, rows) in C.items():
     p = W / "companies" / f"{slug}.md"
     srcs = sorted({r[3] for r in rows}); assert all(s in src for s in srcs), slug

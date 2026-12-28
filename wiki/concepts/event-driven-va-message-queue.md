@@ -170,3 +170,4 @@ Trang này nói về **luồng event giữa các service** (backend). Đẩy d�
 - Liên hệ: [[batching-va-round-trip]] (consumer và producer theo lô).
 - Liên hệ: [[stream-processing]] (tính toán có state trên luồng event: Flink, Kafka Streams, Samza).
 - Liên hệ: [[event-sourcing-va-cqrs]] (event là source of truth, không chỉ là thông báo).
+- Liên hệ: [[webhook-va-event-delivery]] (giao event tới hệ của bên ngoài: cô lập theo đích, ngừng gửi tới đích chết).

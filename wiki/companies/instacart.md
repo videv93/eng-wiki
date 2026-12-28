@@ -26,5 +26,6 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[ha-tang-tim-kiem]]
 - [[migration-khong-downtime]]
 - [[nen-tang-ml]]
+- [[order-inventory-va-reservation]]
 - [[pipeline-du-lieu-va-analytics]]
 - [[vector-search-va-index-ann]]

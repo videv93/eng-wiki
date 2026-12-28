@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "3. Vận hành & độ tin cậy"
 url: "https://medium.com/walmartlabs/how-we-build-a-robust-analytics-platform-using-spark-kafka-and-cassandra-lambda-architecture-70c2d1bc8981"
 tags: "Analytics, Lambda architecture, Kafka, Spark Streaming, Spark batch, Cassandra, Parquet, Tableau, Upsert"
-concepts: ["pipeline-du-lieu-va-analytics", "chon-database-theo-workload", "stream-processing"]
+concepts: ["pipeline-du-lieu-va-analytics", "chon-database-theo-workload", "stream-processing", "order-inventory-va-reservation"]
 fulltext: false
 read_via: browser
 ---
@@ -39,5 +39,6 @@ read_via: browser
 
 ## Liên quan
 - [[stream-processing]]
+- [[order-inventory-va-reservation]]
 - Cùng công ty: [[walmart-2017-scale-cassandra]] · [[walmart-2019-bcdr-microservices]] · [[walmart-2019-member-transaction-history]]
 - [[pipeline-du-lieu-va-analytics]] · [[chon-database-theo-workload]]

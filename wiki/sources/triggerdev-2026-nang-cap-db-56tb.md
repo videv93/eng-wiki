@@ -9,7 +9,7 @@ assessed_by: wiki   # sheet "Roadmap đọc" không có stage/difficulty
 roadmap: "2. Lõi dữ liệu & mở rộng"
 url: "https://trigger.dev/blog/upgrading-a-56tb-database"
 tags: "Postgres, Migration, Hot/cold, PgBouncer, Cutover"
-concepts: ["migration-khong-downtime", "sharding-va-tach-database", "chon-database-theo-workload"]
+concepts: ["migration-khong-downtime", "sharding-va-tach-database", "chon-database-theo-workload", "connection-pooling-va-database-proxy"]
 fulltext: true
 ---
 # Upgrading a 56TB database that's growing at 250GB per day with (nearly) no downtime
@@ -52,4 +52,5 @@ fulltext: true
 - [[migration-khong-downtime]]
 - [[sharding-va-tach-database]]
 - [[chon-database-theo-workload]]
+- [[connection-pooling-va-database-proxy]]
 - Cùng công ty: [[triggerdev-2024-xmin-horizon-vacuum]]

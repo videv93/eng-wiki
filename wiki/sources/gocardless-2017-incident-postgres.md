@@ -8,7 +8,7 @@ assessed_by: wiki   # sheet "Roadmap đọc" không có stage/difficulty
 roadmap: "3. Vận hành & độ tin cậy"
 url: "https://gocardless.com/blog/incident-review-api-and-dashboard-outage-on-10th-october/"
 tags: "Postmortem, Postgres, Failover, Pacemaker"
-concepts: ["failover-va-replica", "migration-khong-downtime", "chi-phi-ha-tang", "su-co-va-postmortem", "tu-dong-hoa-van-hanh"]
+concepts: ["failover-va-replica", "migration-khong-downtime", "chi-phi-ha-tang", "su-co-va-postmortem", "tu-dong-hoa-van-hanh", "connection-pooling-va-database-proxy"]
 fulltext: true
 ---
 # Incident review: API and Dashboard outage on 10 October 2017
@@ -55,3 +55,4 @@ fulltext: true
 - [[chi-phi-ha-tang]]
 - [[su-co-va-postmortem]]
 - [[tu-dong-hoa-van-hanh]]
+- [[connection-pooling-va-database-proxy]]
