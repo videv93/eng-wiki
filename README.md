@@ -2,7 +2,7 @@
 
 Hệ thống của các công ty công nghệ **tiến hoá từ đơn giản đến phức tạp** như thế nào, kể lại theo trục thời gian từ engineering blog của chính họ.
 
-**1368 bài nguồn · 145 công ty · 46 concept · 1999–2026.** Tất cả bằng tiếng Việt, giữ nguyên thuật ngữ kỹ thuật tiếng Anh. Mỗi nhận định đều dẫn về bài gốc.
+**1383 bài nguồn · 146 công ty · 49 concept · 1999–2026.** Tất cả bằng tiếng Việt, giữ nguyên thuật ngữ kỹ thuật tiếng Anh. Mỗi nhận định đều dẫn về bài gốc.
 
 ## Bắt đầu trong 5 phút
 
@@ -21,7 +21,7 @@ Mục lục đầy đủ: [wiki/index.md](wiki/index.md).
 | Giải một bài toán cụ thể (cache, shard, failover…) | Concept | Bảng concept bên dưới |
 | Học từ câu chuyện của một công ty | Công ty | [index.md → Companies](wiki/index.md#companies) |
 
-## 46 concept, xếp theo giai đoạn
+## 49 concept, xếp theo giai đoạn
 
 Số trong ngoặc là số bài nguồn được dẫn trong trang.
 
@@ -38,17 +38,20 @@ Số trong ngoặc là số bài nguồn được dẫn trong trang.
 - Dữ liệu giữa các service: [Event-driven và message queue](wiki/concepts/event-driven-va-message-queue.md) (96) · [Distributed transaction](wiki/concepts/giao-dich-phan-tan.md) (31) · [Realtime và fan-out](wiki/concepts/realtime-va-fan-out.md) (47) · [Migration không downtime](wiki/concepts/migration-khong-downtime.md) (127)
 - Độ tin cậy và vận hành: [Failover và replica](wiki/concepts/failover-va-replica.md) (62) · [Độ tin cậy và multi-region](wiki/concepts/do-tin-cay-va-multi-region.md) (79) · [Load shedding và backpressure](wiki/concepts/load-shedding-va-backpressure.md) (59) · [Deploy và release an toàn](wiki/concepts/deploy-va-release-an-toan.md) (82) · [Tự động hoá vận hành](wiki/concepts/tu-dong-hoa-van-hanh.md) (72) · [Incident và postmortem](wiki/concepts/su-co-va-postmortem.md) (77)
 
-**Concept bổ sung (thêm từ đợt 41 trở đi, 26 concept, xếp theo tên):**
+**Concept bổ sung (thêm từ đợt 41 trở đi, 29 concept, xếp theo tên):**
 - [Batching và khấu hao round-trip](wiki/concepts/batching-va-round-trip.md) (32)
 - [Bảo mật hạ tầng và quản lý secret](wiki/concepts/bao-mat-ha-tang-va-secret.md) (39)
 - [CI và build ở quy mô lớn](wiki/concepts/ci-va-build-quy-mo-lon.md) (55)
 - [Coding agent trong engineering (migrate, viết lại, chạy song song, quyền hạn)](wiki/concepts/coding-agent-trong-engineering.md) (23)
+- [Data modelling theo access pattern](wiki/concepts/mo-hinh-hoa-du-lieu.md) (18)
+- [Event sourcing và CQRS](wiki/concepts/event-sourcing-va-cqrs.md) (6)
 - [Hạ tầng nghiên cứu định lượng (dữ liệu thị trường, feature, backtest)](wiki/concepts/nghien-cuu-dinh-luong-va-backtest.md) (19)
 - [Hạ tầng phục vụ LLM inference](wiki/concepts/ha-tang-llm-inference.md) (13)
 - [Hạ tầng tìm kiếm](wiki/concepts/ha-tang-tim-kiem.md) (33)
 - [Hệ thống low latency](wiki/concepts/he-thong-do-tre-thap.md) (12)
 - [Kiến trúc frontend](wiki/concepts/kien-truc-frontend.md) (50)
 - [Kiểm thử độ tin cậy (chaos, fault injection, mô phỏng tất định)](wiki/concepts/kiem-thu-do-tin-cay.md) (43)
+- [Ledger và đối soát tiền](wiki/concepts/ledger-va-doi-soat-tien.md) (8)
 - [Load test và kiểm chứng capacity](wiki/concepts/load-test-va-capacity.md) (24)
 - [Multi-tenancy và cô lập tenant](wiki/concepts/multi-tenancy-va-co-lap-tenant.md) (43)
 - [Mã hoá đầu cuối và hệ thống mà server không được đọc](wiki/concepts/ma-hoa-dau-cuoi-va-quyen-rieng-tu.md) (17)

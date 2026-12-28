@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "2. Lõi dữ liệu & mở rộng"
 url: "https://tigerbeetle.com/blog/2024-07-23-rediscovering-transaction-processing-from-history-and-first-principles"
 tags: "OLTP, Debit/Credit, Jim Gray, TPS, Row lock, Network RTT, Contention, Hot row, Batching, Two-phase commit, Deterministic simulation"
-concepts: ["batching-va-round-trip", "hot-partition-va-thundering-herd", "chon-database-theo-workload"]
+concepts: ["batching-va-round-trip", "hot-partition-va-thundering-herd", "chon-database-theo-workload", "ledger-va-doi-soat-tien"]
 fulltext: true
 ---
 # Rediscovering Transaction Processing From History and First Principles
@@ -45,5 +45,6 @@ fulltext: true
 - So sánh với [[deno-2023-deno-kv-internals]]: giao dịch không tương tác gói điều kiện và lệnh ghi thành một lô, cũng để bỏ round-trip giữa lúc giữ trạng thái.
 
 ## Liên quan
+- [[ledger-va-doi-soat-tien]]
 - [[tigerbeetle-2026-trillion-transactions]] · [[deno-2023-deno-kv-internals]]
 - [[batching-va-round-trip]] · [[hot-partition-va-thundering-herd]] · [[chon-database-theo-workload]] · [[giao-dich-phan-tan]]

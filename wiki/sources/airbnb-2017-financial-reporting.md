@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "2. Lõi dữ liệu & mở rộng"
 url: "https://medium.com/airbnb-engineering/tracking-the-money-scaling-financial-reporting-at-airbnb-6d742b80f040"
 tags: "financial reporting, MySQL trigger, ETL, Spark, Scala, event handler, double entry accounting, subledger, unbook/rebook, smoke test"
-concepts: ["pipeline-du-lieu-va-analytics", "event-driven-va-message-queue"]
+concepts: ["pipeline-du-lieu-va-analytics", "event-driven-va-message-queue", "ledger-va-doi-soat-tien"]
 fulltext: true
 ---
 # Tracking the Money — Scaling Financial Reporting at Airbnb
@@ -40,5 +40,6 @@ fulltext: true
 - Khi dữ liệu nguồn hay bị sửa, "xoá và ghi lại toàn bộ" dễ đúng hơn tính delta.
 
 ## Liên quan
+- [[ledger-va-doi-soat-tien]]
 - [[pipeline-du-lieu-va-analytics]] · [[event-driven-va-message-queue]]
 - Thanh toán chống trùng ở phía online: [[airbnb-2019-tranh-thanh-toan-kep]]

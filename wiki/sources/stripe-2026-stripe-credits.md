@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "1. Bức tranh tổng thể"
 url: "https://stripe.dev/blog/how-we-built-stripe-credits-a-programmable-auditable-way-to-pay-your-stripe-fees"
 tags: "Ledger, Money movement, Financial account, Logical account, State machine, Audit trail, gRPC, Fee settlement, Platform reuse"
-concepts: ["nen-tang-noi-bo-cho-service", "giao-dich-phan-tan"]
+concepts: ["nen-tang-noi-bo-cho-service", "giao-dich-phan-tan", "ledger-va-doi-soat-tien"]
 fulltext: true
 ---
 # How we built Stripe Credits: A programmable, auditable way to pay your Stripe fees
@@ -46,5 +46,6 @@ fulltext: true
 - Hai thứ trông giống nhau với user nhưng khác bản chất thì giữ hai luồng; gộp lại để tránh trùng lặp là sai chỗ.
 
 ## Liên quan
+- [[ledger-va-doi-soat-tien]]
 - [[stripe-2025-realtime-analytics-billing]] · [[stripe-2026-tu-sua-fleet-database]] · [[grammarly-2023-billing-platform]]
 - [[nen-tang-noi-bo-cho-service]] · [[giao-dich-phan-tan]]

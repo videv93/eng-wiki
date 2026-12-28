@@ -24,4 +24,5 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[failover-va-replica]]
 - [[hot-partition-va-thundering-herd]]
 - [[kiem-thu-do-tin-cay]]
+- [[ledger-va-doi-soat-tien]]
 - [[sharding-va-tach-database]]

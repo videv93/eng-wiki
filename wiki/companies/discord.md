@@ -44,6 +44,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[kien-truc-frontend]]
 - [[load-shedding-va-backpressure]]
 - [[migration-khong-downtime]]
+- [[mo-hinh-hoa-du-lieu]]
 - [[realtime-va-fan-out]]
 - [[sharding-va-tach-database]]
 - [[sinh-id-phan-tan]]

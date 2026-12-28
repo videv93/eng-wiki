@@ -36,7 +36,8 @@
    "sharding-va-tach-database",
    "hot-partition-va-thundering-herd",
    "migration-khong-downtime",
-   "sinh-id-phan-tan"
+   "sinh-id-phan-tan",
+   "mo-hinh-hoa-du-lieu"
   ],
   "shopify-2020-monolith-state": [
    "monolith-va-microservices",
@@ -114,7 +115,8 @@
   "slack-2018-workspace-preferences-eav": [
    "migration-khong-downtime",
    "chon-database-theo-workload",
-   "cache-va-invalidation"
+   "cache-va-invalidation",
+   "mo-hinh-hoa-du-lieu"
   ],
   "dropbox-2022-magic-pocket-bo-ssd-cache": [
    "chi-phi-ha-tang",
@@ -306,7 +308,8 @@
   ],
   "airbnb-2025-du-lieu-da-san-pham": [
    "chon-database-theo-workload",
-   "monolith-va-microservices"
+   "monolith-va-microservices",
+   "mo-hinh-hoa-du-lieu"
   ],
   "linkedin-2017-multi-cluster-monolith": [
    "monolith-va-microservices",
@@ -337,7 +340,8 @@
    "chon-database-theo-workload",
    "hot-partition-va-thundering-herd",
    "chi-phi-ha-tang",
-   "event-driven-va-message-queue"
+   "event-driven-va-message-queue",
+   "mo-hinh-hoa-du-lieu"
   ],
   "discord-2020-go-sang-rust": [
    "doi-ngon-ngu-va-runtime",
@@ -651,7 +655,8 @@
   ],
   "mercari-2019-giao-dich-thanh-toan": [
    "giao-dich-phan-tan",
-   "monolith-va-microservices"
+   "monolith-va-microservices",
+   "ledger-va-doi-soat-tien"
   ],
   "capitalone-2020-active-active-shared-nothing": [
    "failover-va-replica",
@@ -1590,7 +1595,8 @@
   "tigerbeetle-2024-transaction-processing": [
    "batching-va-round-trip",
    "hot-partition-va-thundering-herd",
-   "chon-database-theo-workload"
+   "chon-database-theo-workload",
+   "ledger-va-doi-soat-tien"
   ],
   "scylladb-2026-storage-io-pitfalls": [
    "batching-va-round-trip",
@@ -1920,7 +1926,8 @@
   ],
   "stripe-2026-stripe-credits": [
    "nen-tang-noi-bo-cho-service",
-   "giao-dich-phan-tan"
+   "giao-dich-phan-tan",
+   "ledger-va-doi-soat-tien"
   ],
   "discord-2026-osprey-rule-engine": [
    "event-driven-va-message-queue",
@@ -2743,7 +2750,9 @@
   ],
   "uber-2026-payments-platform-10-nam": [
    "giao-dich-phan-tan",
-   "chon-database-theo-workload"
+   "chon-database-theo-workload",
+   "ledger-va-doi-soat-tien",
+   "event-sourcing-va-cqrs"
   ],
   "uber-2026-ansible-corporate-network": [
    "tu-dong-hoa-van-hanh"
@@ -2774,7 +2783,8 @@
   "uber-2026-xu-ly-tai-khoan-thanh-toan": [
    "batching-va-round-trip",
    "hot-partition-va-thundering-herd",
-   "giao-dich-phan-tan"
+   "giao-dich-phan-tan",
+   "ledger-va-doi-soat-tien"
   ],
   "uber-2026-mcp-gateway": [
    "nen-tang-noi-bo-cho-service",
@@ -2827,7 +2837,8 @@
   ],
   "paypal-2021-graph-database-chong-gian-lan": [
    "chon-database-theo-workload",
-   "nen-tang-ml"
+   "nen-tang-ml",
+   "mo-hinh-hoa-du-lieu"
   ],
   "bumble-2021-kiem-duyet-tin-nhan-phan-1": [
    "nen-tang-ml"
@@ -2941,7 +2952,8 @@
   ],
   "walmart-2020-retail-graph": [
    "chon-database-theo-workload",
-   "pipeline-du-lieu-va-analytics"
+   "pipeline-du-lieu-va-analytics",
+   "mo-hinh-hoa-du-lieu"
   ],
   "notion-2025-custom-emoji": [
    "kien-truc-frontend"
@@ -3309,7 +3321,8 @@
   ],
   "linkedin-2020-metadata-architectures": [
    "pipeline-du-lieu-va-analytics",
-   "event-driven-va-message-queue"
+   "event-driven-va-message-queue",
+   "event-sourcing-va-cqrs"
   ],
   "linkedin-2022-near-realtime-features": [
    "nen-tang-ml",
@@ -3584,7 +3597,8 @@
   "lmax-2011-lmax-architecture": [
    "he-thong-do-tre-thap",
    "event-driven-va-message-queue",
-   "failover-va-replica"
+   "failover-va-replica",
+   "event-sourcing-va-cqrs"
   ],
   "hrt-2022-how-hrt-thinks-about-data": [
    "nghien-cuu-dinh-luong-va-backtest"
@@ -3968,7 +3982,8 @@
   ],
   "airbnb-2017-financial-reporting": [
    "pipeline-du-lieu-va-analytics",
-   "event-driven-va-message-queue"
+   "event-driven-va-message-queue",
+   "ledger-va-doi-soat-tien"
   ],
   "discord-2023-maxjourney": [
    "realtime-va-fan-out",
@@ -5817,6 +5832,74 @@
   "meta-2026-jittesting": [
    "kiem-thu-do-tin-cay",
    "deploy-va-release-an-toan"
+  ],
+  "notion-2021-data-model-block": [
+   "mo-hinh-hoa-du-lieu",
+   "realtime-va-fan-out"
+  ],
+  "shopify-2017-hai-domain-model-amazon": [
+   "mo-hinh-hoa-du-lieu",
+   "event-driven-va-message-queue"
+  ],
+  "shopify-2020-type-2-dimensional": [
+   "mo-hinh-hoa-du-lieu",
+   "pipeline-du-lieu-va-analytics"
+  ],
+  "shopify-2022-double-entry-transition-tables": [
+   "mo-hinh-hoa-du-lieu",
+   "pipeline-du-lieu-va-analytics"
+  ],
+  "allegro-2021-data-model-mongodb-size": [
+   "mo-hinh-hoa-du-lieu",
+   "chi-phi-ha-tang"
+  ],
+  "monzo-2024-incremental-modelling": [
+   "mo-hinh-hoa-du-lieu",
+   "pipeline-du-lieu-va-analytics",
+   "chi-phi-ha-tang"
+  ],
+  "monzo-2026-data-mesh-data-model": [
+   "mo-hinh-hoa-du-lieu",
+   "pipeline-du-lieu-va-analytics"
+  ],
+  "expedia-2018-dynamodb-data-modeling": [
+   "mo-hinh-hoa-du-lieu",
+   "hot-partition-va-thundering-herd",
+   "chon-database-theo-workload"
+  ],
+  "airbnb-2026-identity-graph": [
+   "mo-hinh-hoa-du-lieu",
+   "chon-database-theo-workload",
+   "migration-khong-downtime"
+  ],
+  "linkedin-2016-knowledge-graph": [
+   "mo-hinh-hoa-du-lieu",
+   "nen-tang-ml"
+  ],
+  "yelp-2018-fast-order-search": [
+   "mo-hinh-hoa-du-lieu",
+   "event-driven-va-message-queue",
+   "ha-tang-tim-kiem",
+   "stream-processing"
+  ],
+  "stripe-2024-ledger": [
+   "ledger-va-doi-soat-tien",
+   "event-sourcing-va-cqrs",
+   "giao-dich-phan-tan"
+  ],
+  "uber-2024-accounting-data-testing": [
+   "ledger-va-doi-soat-tien",
+   "kiem-thu-do-tin-cay",
+   "deploy-va-release-an-toan"
+  ],
+  "grab-2020-fare-storage-event-sourcing": [
+   "event-sourcing-va-cqrs",
+   "mo-hinh-hoa-du-lieu",
+   "giao-dich-phan-tan"
+  ],
+  "brainly-2018-content-feed-event-sourcing": [
+   "event-sourcing-va-cqrs",
+   "event-driven-va-message-queue"
   ]
  },
  "url_slug": {
@@ -7171,7 +7254,22 @@
   "https://engineering.fb.com/2026/11/10/open-source/tlx-a-hardware-native-gpu-compiler-for-production-ml/": "meta-2026-tlx-gpu-compiler",
   "https://engineering.fb.com/2026/11/09/developer-tools/extending-lldb-to-debug-applications-that-span-cpus-and-gpus/": "meta-2026-lldb-cpu-gpu",
   "https://engineering.fb.com/2026/11/03/ml-applications/f3-lightning-how-meta-accelerates-ads-ml-features-to-production/": "meta-2026-f3-lightning",
-  "https://engineering.fb.com/2026/10/29/security/catching-bugs-before-they-land-jittestings-human-on-the-loop-approach-at-full-scale/": "meta-2026-jittesting"
+  "https://engineering.fb.com/2026/10/29/security/catching-bugs-before-they-land-jittestings-human-on-the-loop-approach-at-full-scale/": "meta-2026-jittesting",
+  "https://www.notion.com/blog/data-model-behind-notion": "notion-2021-data-model-block",
+  "https://shopify.engineering/integrating-with-amazon-how-we-bridged-two-different-commerce-domain-models": "shopify-2017-hai-domain-model-amazon",
+  "https://shopify.engineering/track-state-type-2-dimensional-models": "shopify-2020-type-2-dimensional",
+  "https://shopify.engineering/double-entry-transition-tables-shopify": "shopify-2022-double-entry-transition-tables",
+  "https://blog.allegro.tech/2021/01/impact-of-the-data-model-on-the-MongoDB-database-size.html": "allegro-2021-data-model-mongodb-size",
+  "https://monzo.com/blog/how-we-use-incremental-modelling-to-handle-billions-of-events-every-day": "monzo-2024-incremental-modelling",
+  "https://monzo.com/blog/a-meshy-approach-to-data": "monzo-2026-data-mesh-data-model",
+  "https://medium.com/expedia-group-tech/dynamodb-data-modeling-c4b02729ac08": "expedia-2018-dynamodb-data-modeling",
+  "https://airbnb.tech/infrastructure/scaling-airbnbs-identity-graph-with-a-unified-knowledge-graph-infrastructure/": "airbnb-2026-identity-graph",
+  "https://engineering.linkedin.com/blog/2016/10/building-the-linkedin-knowledge-graph": "linkedin-2016-knowledge-graph",
+  "https://engineeringblog.yelp.com/2018/06/fast-order-search.html": "yelp-2018-fast-order-search",
+  "https://stripe.dev/blog/ledger-stripe-system-for-tracking-and-validating-money-movement": "stripe-2024-ledger",
+  "https://www.uber.com/us/en/blog/accounting-data-testing-strategies/": "uber-2024-accounting-data-testing",
+  "https://engineering.grab.com/democratising-fare-storage-at-scale-using-event-sourcing": "grab-2020-fare-storage-event-sourcing",
+  "https://medium.com/engineering-brainly/scalable-content-feed-using-event-sourcing-and-cqrs-patterns-e09df98bf977": "brainly-2018-content-feed-event-sourcing"
  },
  "skipped": {
   "https://engineering.zalando.com/posts/2016/07/scaling-our-tech-organization-and-architecture.html": "chỉ là link video talk, không có nội dung",
@@ -7523,6 +7621,16 @@
   "https://www.redpanda.com/blog/claude-code-skills-hooks-frontend": "đợt 76: mẩu tin nội bộ khoảng 400 từ (giới thiệu repo skills/hooks), không đủ chi tiết hệ thống",
   "https://engineering.fb.com/2026/12/07/open-source/meta-is-contributing-velox-to-the-linux-foundation/": "đợt 82: thông báo chuyển Velox sang Linux Foundation (khoảng 500 từ), không có quyết định hệ thống",
   "https://engineering.fb.com/2026/12/02/security/using-ai-to-expand-the-cryptanalytic-frontiers-of-aegis-128l/": "đợt 82: nghiên cứu cryptanalysis AEGIS-128L, không phải quyết định hệ thống hay incident",
-  "https://engineering.fb.com/2026/12/09/production-engineering/battery-life-engineering-for-ai-glasses/": "đợt 82: trang quá ngắn (fetch FAIL 1.524 ký tự)"
+  "https://engineering.fb.com/2026/12/09/production-engineering/battery-life-engineering-for-ai-glasses/": "đợt 82: trang quá ngắn (fetch FAIL 1.524 ký tự)",
+  "https://engineering.grab.com/graph-modelling-guidelines": "đợt 83: 789 từ, hướng dẫn chung, không kể hệ của Grab",
+  "https://www.pingcap.com/case-study/trip-com-boosts-real-time-data-processing-and-financial-settlement-with-tidb/": "đợt 83: case study của nhà cung cấp, dưới 1.000 từ, thiếu cơ chế và failure mode",
+  "https://stripe.dev/blog/database-reconciliation-growing-businesses-part-3": "đợt 83: liệt kê công cụ và best practice, không kể hệ nào",
+  "https://medium.com/inside-freenow/event-sourcing-an-evolutionary-perspective-31e7387aa6f1": "đợt 83: bài khái niệm, chỉ thuật lại ngắn về Nubank",
+  "https://medium.com/weebly-engineering/how-to-organize-your-monolith-before-breaking-it-into-services-69cbdb9248b0": "đợt 83: hướng dẫn DDD chung, ví dụ giả định",
+  "https://engineering.grab.com/domain-driven-development-in-golang": "đợt 83: hướng dẫn tổ chức code, không có số liệu hay phương án bị loại",
+  "https://blog.allegro.tech/2021/12/clean-architecture-story.html": "đợt 83: ví dụ giả định, không phải hệ production",
+  "https://blog.allegro.tech/2020/05/hexagonal-architecture-by-example.html": "đợt 83: dự án mẫu, không phải hệ production",
+  "https://engineering.zalando.com/posts/2025/06/inventory-optimisation-system.html": "đợt 83: chủ yếu là pipeline ML dự báo, không trả lời câu hỏi order/reservation, không nêu failure mode",
+  "https://engineering.moonpig.com/development/modelling-for-domain-driven-design": "đợt 83: không tải được toàn văn (fetch FAIL 278 ký tự)"
  }
 }

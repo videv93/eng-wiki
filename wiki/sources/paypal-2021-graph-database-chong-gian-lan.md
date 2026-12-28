@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "2. Lõi dữ liệu & mở rộng"
 url: "https://medium.com/paypal-tech/how-paypal-uses-real-time-graph-database-and-graph-analysis-to-fight-fraud-96a2b918619a"
 tags: "Graph database, real-time graph, Gremlin, TinkerPop, Aerospike, build vs buy, offline backfill, event-driven update, 2-hop query, graph embedding, fraud detection"
-concepts: ["chon-database-theo-workload", "nen-tang-ml"]
+concepts: ["chon-database-theo-workload", "nen-tang-ml", "mo-hinh-hoa-du-lieu"]
 fulltext: true
 ---
 # How PayPal Uses Real-time Graph Database and Graph Analysis to Fight Fraud
@@ -40,6 +40,7 @@ fulltext: true
 - Bài không nêu số node, dung lượng đồ thị hay chi phí so với phương án mua.
 
 ## Liên quan
+- [[mo-hinh-hoa-du-lieu]]
 - [[chon-database-theo-workload]] · [[nen-tang-ml]]
 - Cùng công ty: [[paypal-2021-ml-model-ci-cd-shadow]] (model chống gian lận dùng feature này) · [[paypal-2021-incident-process]]
 - Cùng bài toán: [[meta-2013-graph-search]] · [[lyft-2021-ml-feature-serving]] (cũng hai đường nạp batch + stream cho feature)

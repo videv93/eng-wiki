@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "1. Bức tranh tổng thể"
 url: "https://martinfowler.com/articles/lmax.html"
 tags: "LMAX, exchange, retail trading, Business Logic Processor, single thread, in-memory, event sourcing, snapshot, replica failover, Disruptor, ring buffer, single-writer principle, mechanical sympathy, actor model, SEDA, IP multicast, journaling, JVM GC"
-concepts: ["he-thong-do-tre-thap", "event-driven-va-message-queue", "failover-va-replica"]
+concepts: ["he-thong-do-tre-thap", "event-driven-va-message-queue", "failover-va-replica", "event-sourcing-va-cqrs"]
 fulltext: true
 ---
 # The LMAX Architecture
@@ -42,5 +42,6 @@ fulltext: true
 - Đo, đừng suy đoán: actor model bị loại nhờ prototype và benchmark chứ không nhờ lý thuyết.
 
 ## Liên quan
+- [[event-sourcing-va-cqrs]]
 - [[janestreet-2026-message-bus-indexing]] (Aria: cũng log + state machine replication) · [[janestreet-2015-lower-latency-gc]] · [[hrt-2022-huge-pages-phan-1]]
 - [[he-thong-do-tre-thap]] · [[event-driven-va-message-queue]] · [[failover-va-replica]]
