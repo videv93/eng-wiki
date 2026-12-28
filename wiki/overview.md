@@ -4,7 +4,7 @@ name: Lộ trình từ đơn giản đến phức tạp
 ---
 # Lộ trình: hệ thống tiến hoá từ đơn giản đến phức tạp
 
-Tổng hợp từ 1409 nguồn (đã đọc toàn văn) của 148 công ty, 1999–2026. Các giai đoạn dưới đây không phải đường bắt buộc: nhiều công ty dừng lại, đi tắt hoặc quay ngược.
+Tổng hợp từ 1424 nguồn (đã đọc toàn văn) của 149 công ty, 1999–2026. Các giai đoạn dưới đây không phải đường bắt buộc: nhiều công ty dừng lại, đi tắt hoặc quay ngược.
 
 ## Giai đoạn 1: Khởi đầu đơn giản
 Một app, một database quan hệ, công nghệ quen thuộc. Mục tiêu là đội nhỏ vận hành được.
@@ -39,17 +39,20 @@ Một app, một database quan hệ, công nghệ quen thuộc. Mục tiêu là 
 - Tách xong phải có "đường ray" chung (contract, RPC, observability): [[nen-tang-noi-bo-cho-service]]
 - Đổi ngôn ngữ có phạm vi, không viết lại toàn bộ: [[doi-ngon-ngu-va-runtime]]
 - Một incident lớn dẫn tới multi-region: [[do-tin-cay-va-multi-region]]
+- Thêm bản sao không chặn được lỗi mà mọi bản sao cùng gặp: chia hệ để lỗi không lan: [[cell-based-va-blast-radius]]
 - Bên trong một cluster: promote replica, RPO, replication không thay backup, active-active hay active-passive: [[failover-va-replica]]
 - Bài toán đặc thù của sản phẩm realtime: [[realtime-va-fan-out]]
 - Khi nhiều service cần một cửa vào: chung hay riêng, ai sở hữu, logic nào ở trong: [[api-gateway-va-bff]]
 - Khi nhiều team cùng gửi cho một người, gom quyết định gửi gì, lúc nào về một chỗ: [[notification-platform]]; gửi event ra hệ của khách thì cô lập theo đích: [[webhook-va-event-delivery]]
 - Bán hàng khi nhiều người tranh ít món: giữ chỗ, vòng đời order và lịch sử order là ba bài toán khác nhau: [[order-inventory-va-reservation]]
 - Service nói chuyện qua event thay vì gọi nhau: thứ tự, trùng, dead letter, broker dùng chung: [[event-driven-va-message-queue]]
+- Việc định kỳ rời một máy: bỏ lỡ hay chạy hai lần: [[cron-va-scheduling]]
 - Tính liên tục trên luồng event thay vì quét lại: state và checkpoint, join/cửa sổ, xử lý lại khi logic đổi, lambda hay kappa, HA của job stream: [[stream-processing]]
 - Dữ liệu bị chia thì giao dịch cũng bị chia; gom lại, để hạ tầng lo, hay để ứng dụng lo: [[giao-dich-phan-tan]]
 - Khi lịch sử là yêu cầu nghiệp vụ, lưu chuỗi thay đổi thay cho giá trị cuối: [[event-sourcing-va-cqrs]]; với tiền thì phải chứng minh được sổ đúng: [[ledger-va-doi-soat-tien]]
 - Mọi bước trên đều phải làm khi hệ thống đang chạy: [[migration-khong-downtime]]
 - Đưa thay đổi lên production mà giới hạn được thiệt hại: [[deploy-va-release-an-toan]]
+- Config đổi trong vài giây thì cũng hỏng trong vài giây: đọc cục bộ, rollout theo bậc: [[feature-flag-va-dynamic-config]]
 - Khi cầu vượt cung: rate limit, cắt tải, giảm chất lượng có kiểm soát, worker tự lùi: [[load-shedding-va-backpressure]]
 - Để máy tự phát hiện và tự sửa (failover, health check, operator, tự sửa fleet), và giới hạn quyền của nó: [[tu-dong-hoa-van-hanh]]
 - Incident lớn thường là tổ hợp thay đổi nhỏ + bộ khuếch đại + giới hạn ẩn, và hay là lý do của thay đổi kiến trúc: [[su-co-va-postmortem]]
@@ -293,3 +296,4 @@ Một app, một database quan hệ, công nghệ quen thuộc. Mục tiêu là 
 137. Đợt 83 (2017–2026; đợt đầu theo topic thay cho theo công ty), ba mạch. Data modelling (tổng hợp ở [[mo-hinh-hoa-du-lieu]]): chọn key từ query [[expedia-2018-dynamodb-data-modeling]] → một record cho mọi nội dung [[notion-2021-data-model-block]] ↔ schema nằm trong từng document [[allegro-2021-data-model-mongodb-size]]; tách model đọc [[yelp-2018-fast-order-search]]; nối hai domain model [[shopify-2017-hai-domain-model-amazon]]; giữ lịch sử [[shopify-2020-type-2-dimensional]] → [[shopify-2022-double-entry-transition-tables]] → [[monzo-2024-incremental-modelling]] → [[monzo-2026-data-mesh-data-model]]; đồ thị [[linkedin-2016-knowledge-graph]] ↔ [[airbnb-2026-identity-graph]]. Ledger ([[ledger-va-doi-soat-tien]]): [[stripe-2024-ledger]] ↔ [[uber-2024-accounting-data-testing]]. Event sourcing ([[event-sourcing-va-cqrs]]): [[brainly-2018-content-feed-event-sourcing]] ↔ [[grab-2020-fare-storage-event-sourcing]].
 138. Đợt 84 (2016–2025), bốn mạch theo topic. Order và tồn kho ([[order-inventory-va-reservation]]): từ chối sớm bằng advisory lock [[alibaba-2018-flash-sale-advisory-lock]] ↔ event log với unique constraint [[salesforce-2021-inventory-event-sourcing]]; gom luồng order về workflow [[jet-2018-order-management-workflow]]; lịch sử order [[alibaba-2020-taobao-nghin-ty-order]]. Webhook ([[webhook-va-event-delivery]]): ngừng gửi tới đích đã chết [[gusto-2025-retry-storm-webhook]]. Thông báo ([[notification-platform]]): gửi hay bỏ [[linkedin-2016-toi-uu-luong-email]] → một cổng cho mọi kênh [[linkedin-2018-air-traffic-controller]]; push [[uber-2020-ramen-push-platform]] → [[uber-2022-push-platform-grpc]] ↔ push kèm pull [[netflix-2022-rapid-event-notification]]; dựng nội dung lúc mở email [[zalando-2016-newsletter-redis-lock]]. Connection ([[connection-pooling-va-database-proxy]]): đặt pooler ở đâu [[zalando-2020-pgbouncer-kubernetes]] ↔ proxy làm chỗ can thiệp query [[shopify-2021-proxysql-query-rules]]; state của session [[planetscale-2023-vitess-settings-pool]] ↔ không pool được thì bớt round-trip [[neon-2023-giam-round-trip-ket-noi]].
 139. Đợt 85 (2014–2026), ba mạch theo topic. Xoá dữ liệu ([[data-retention-va-xoa-du-lieu]]): drop cả bảng [[planetscale-2026-drop-table-thay-delete]] ↔ xoá mapping [[shopify-2021-tokenization-xoa-pii]]; cái giá của việc dọn [[allegro-2024-couchbase-ttl-replication-lag]] và của tombstone [[uber-2024-pinot-xoa-upsert]]. Time series ([[time-series-storage]]): metric trong RAM [[netflix-2014-atlas]] → [[pinterest-2018-goku]]; event trên Cassandra [[netflix-2024-timeseries-abstraction]] ↔ tính năng có sẵn của database [[allegro-2021-mongodb-time-series]]; nâng cấp vẫn mất dữ liệu [[uber-2024-nang-cap-m3db]]. Gateway ([[api-gateway-va-bff]]): gom nhiều BFF làm một [[zalando-2021-graphql-ubff]] ↔ cái giá khi mọi team chung một gateway [[uber-2021-scale-api-gateway]].
+140. Đợt 86 (2016–2026), ba mạch theo topic. Blast radius ([[cell-based-va-blast-radius]]): cô lập theo khách [[amazon-2020-shuffle-sharding-route-53]] → [[grafana-2021-shuffle-sharding-cortex]]; theo AZ [[amazon-2020-static-stability-az]] ↔ [[doordash-2024-zone-aware-routing]]. Config ([[feature-flag-va-dynamic-config]]): đẩy file [[dropbox-2017-stormcrow-feature-gate]], SDK [[grab-2018-feature-toggle-sdk]] → [[grab-2024-giam-ram-sdk-config]], host agent [[uber-2021-flipr-dynamic-config]]; bật theo ai [[github-2021-feature-flag]]; khi config gây lỗi [[gitlab-2021-haproxy-state-file]], [[cloudflare-2025-outage-18-11-feature-file]] → [[cloudflare-2025-outage-5-12-killswitch]]. Cron ([[cron-va-scheduling]]): đồng thuận [[google-2016-distributed-cron]] ↔ poll [[monzo-2024-cron-service]] ↔ job tự đặt lần sau [[inngest-2026-cron-bang-queue]].

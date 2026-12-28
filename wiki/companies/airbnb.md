@@ -46,6 +46,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[do-tin-cay-va-multi-region]]
 - [[event-driven-va-message-queue]]
 - [[failover-va-replica]]
+- [[feature-flag-va-dynamic-config]]
 - [[giao-dich-phan-tan]]
 - [[ha-tang-tim-kiem]]
 - [[hot-partition-va-thundering-herd]]

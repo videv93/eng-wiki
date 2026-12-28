@@ -1,7 +1,7 @@
 ---
 type: concept
 name: Time series storage
-sources: [meta-2017-beringei-time-series, netflix-2014-atlas, pinterest-2018-goku, netflix-2018-time-series-storage-phan-1, netflix-2018-time-series-storage-phan-2, allegro-2021-mongodb-time-series, uber-2024-nang-cap-m3db, netflix-2024-timeseries-abstraction, prometheus-2026-composite-samples, uber-2026-m3db-subcluster]
+sources: [meta-2017-beringei-time-series, netflix-2014-atlas, pinterest-2018-goku, netflix-2018-time-series-storage-phan-1, netflix-2018-time-series-storage-phan-2, allegro-2021-mongodb-time-series, uber-2024-nang-cap-m3db, netflix-2024-timeseries-abstraction, prometheus-2026-composite-samples, uber-2026-m3db-subcluster, grafana-2021-shuffle-sharding-cortex]
 ---
 # Time series storage
 
@@ -17,6 +17,7 @@ Dữ liệu theo thời gian ghi nhiều, gần như không sửa, và giá tr�
 - **2018 · Netflix:** lịch sử xem trên Cassandra tách phần mới không nén và phần cũ nén. [[netflix-2018-time-series-storage-phan-1]]
 - **2018 · Netflix:** rồi tách cluster theo loại dữ liệu và theo tuổi, dữ liệu càng cũ càng ít chi tiết. [[netflix-2018-time-series-storage-phan-2]]
 - **2021 · Allegro (thí nghiệm trên laptop):** time series collection của MongoDB nhỏ hơn và gộp nhanh hơn, đổi lại không sửa, không có index phụ mặc định. [[allegro-2021-mongodb-time-series]]
+- **2021 · Grafana Labs:** cluster Cortex càng nhiều node càng dễ mất quorum; shuffle sharding cô lập tenant để lên được hàng trăm node. [[grafana-2021-shuffle-sharding-cortex]]
 - **2024 · Uber:** nâng M3DB sau ba năm; cấu hình bootstrap sai làm hai trong ba replica mất cùng một khoảng dữ liệu. [[uber-2024-nang-cap-m3db]]
 - **2024 · Netflix:** lớp chung cho event theo thời gian: một bảng mỗi khoảng thời gian, thêm bucket để tránh hot partition. [[netflix-2024-timeseries-abstraction]]
 - **2026 · Prometheus:** chuyển histogram từ nhiều series sang một mẫu phức hợp, vì mỗi bucket là một series tốn chỗ trong index. [[prometheus-2026-composite-samples]]

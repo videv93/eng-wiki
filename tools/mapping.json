@@ -6009,6 +6009,67 @@
   "zalando-2021-graphql-ubff": [
    "api-gateway-va-bff",
    "kien-truc-frontend"
+  ],
+  "amazon-2020-shuffle-sharding-route-53": [
+   "cell-based-va-blast-radius",
+   "multi-tenancy-va-co-lap-tenant"
+  ],
+  "amazon-2020-static-stability-az": [
+   "cell-based-va-blast-radius",
+   "do-tin-cay-va-multi-region"
+  ],
+  "grafana-2021-shuffle-sharding-cortex": [
+   "cell-based-va-blast-radius",
+   "multi-tenancy-va-co-lap-tenant",
+   "time-series-storage"
+  ],
+  "doordash-2024-zone-aware-routing": [
+   "cell-based-va-blast-radius",
+   "chi-phi-ha-tang"
+  ],
+  "cloudflare-2025-outage-18-11-feature-file": [
+   "feature-flag-va-dynamic-config",
+   "su-co-va-postmortem"
+  ],
+  "cloudflare-2025-outage-5-12-killswitch": [
+   "feature-flag-va-dynamic-config",
+   "su-co-va-postmortem"
+  ],
+  "dropbox-2017-stormcrow-feature-gate": [
+   "feature-flag-va-dynamic-config",
+   "deploy-va-release-an-toan"
+  ],
+  "github-2021-feature-flag": [
+   "feature-flag-va-dynamic-config",
+   "deploy-va-release-an-toan"
+  ],
+  "grab-2018-feature-toggle-sdk": [
+   "feature-flag-va-dynamic-config",
+   "thu-nghiem-ab-va-experimentation"
+  ],
+  "grab-2024-giam-ram-sdk-config": [
+   "feature-flag-va-dynamic-config",
+   "chi-phi-ha-tang"
+  ],
+  "uber-2021-flipr-dynamic-config": [
+   "feature-flag-va-dynamic-config",
+   "deploy-va-release-an-toan"
+  ],
+  "gitlab-2021-haproxy-state-file": [
+   "feature-flag-va-dynamic-config",
+   "xu-ly-su-co-va-on-call"
+  ],
+  "google-2016-distributed-cron": [
+   "cron-va-scheduling",
+   "failover-va-replica"
+  ],
+  "monzo-2024-cron-service": [
+   "cron-va-scheduling",
+   "nen-tang-noi-bo-cho-service"
+  ],
+  "inngest-2026-cron-bang-queue": [
+   "cron-va-scheduling",
+   "migration-khong-downtime"
   ]
  },
  "url_slug": {
@@ -7404,7 +7465,22 @@
   "https://medium.com/netflix-techblog/introducing-atlas-netflixs-primary-telemetry-platform-bd31f4d8ed9a": "netflix-2014-atlas",
   "https://netflixtechblog.com/introducing-netflix-timeseries-data-abstraction-layer-31552f6326f8": "netflix-2024-timeseries-abstraction",
   "https://blog.allegro.tech/2021/12/performance-evaluation-of-timeseries.html": "allegro-2021-mongodb-time-series",
-  "https://engineering.zalando.com/posts/2021/03/how-we-use-graphql-at-europes-largest-fashion-e-commerce-company.html": "zalando-2021-graphql-ubff"
+  "https://engineering.zalando.com/posts/2021/03/how-we-use-graphql-at-europes-largest-fashion-e-commerce-company.html": "zalando-2021-graphql-ubff",
+  "https://aws.amazon.com/builders-library/workload-isolation-using-shuffle-sharding": "amazon-2020-shuffle-sharding-route-53",
+  "https://aws.amazon.com/builders-library/static-stability-using-availability-zones": "amazon-2020-static-stability-az",
+  "https://grafana.com/blog/2021/05/11/how-shuffle-sharding-in-cortex-leads-to-better-scalability-and-more-isolation-for-prometheus": "grafana-2021-shuffle-sharding-cortex",
+  "https://careersatdoordash.com/blog/staying-in-the-zone-how-doordash-used-a-service-mesh-to-manage-data-transfer-reducing-hops-and-cloud-spend/": "doordash-2024-zone-aware-routing",
+  "https://blog.cloudflare.com/18-november-2025-outage/": "cloudflare-2025-outage-18-11-feature-file",
+  "https://blog.cloudflare.com/5-december-2025-outage/": "cloudflare-2025-outage-5-12-killswitch",
+  "https://dropbox.tech/infrastructure/introducing-stormcrow": "dropbox-2017-stormcrow-feature-gate",
+  "https://github.blog/engineering/infrastructure/ship-code-faster-safer-feature-flags/": "github-2021-feature-flag",
+  "https://engineering.grab.com/feature-toggles-ab-testing": "grab-2018-feature-toggle-sdk",
+  "https://engineering.grab.com/reduced-memory-cpu-usage-grabx-sdk": "grab-2024-giam-ram-sdk-config",
+  "https://www.uber.com/us/en/blog/flipr/": "uber-2021-flipr-dynamic-config",
+  "https://about.gitlab.com/blog/this-sre-attempted-to-roll-out-an-haproxy-change/": "gitlab-2021-haproxy-state-file",
+  "https://sre.google/sre-book/distributed-periodic-scheduling/": "google-2016-distributed-cron",
+  "https://monzo.com/blog/we-built-a-better-system-for-scheduling-cron-jobs": "monzo-2024-cron-service",
+  "https://www.inngest.com/blog/how-we-used-inngest-queues-to-build-inngest-native-cron-scheduler": "inngest-2026-cron-bang-queue"
  },
  "skipped": {
   "https://engineering.zalando.com/posts/2016/07/scaling-our-tech-organization-and-architecture.html": "chỉ là link video talk, không có nội dung",
@@ -7785,6 +7861,12 @@
   "https://blog.railway.com/p/how-we-oops-proofed-infrastructure-deletion-on-railway": "đợt 85: giới thiệu tính năng, không có số liệu quy mô hay lỗi gặp phải",
   "https://clickhouse.com/blog/handling-updates-and-deletes-in-clickhouse": "đợt 85: hướng dẫn tính năng của sản phẩm, không kể vận hành thật",
   "https://labs.spotify.com/2015/11/17/monitoring-at-spotify-introducing-heroic/": "đợt 85: 546 từ, dưới ngưỡng",
-  "https://medium.com/netflix-techblog/open-sourcing-zuul-2-82ea476cb2b3": "đợt 85: không tải được toàn văn"
+  "https://medium.com/netflix-techblog/open-sourcing-zuul-2-82ea476cb2b3": "đợt 85: không tải được toàn văn",
+  "https://engineering.grab.com/how-we-reduced-grabx-sdk-initialisation-time": "đợt 86: cùng SDK với bài giảm RAM cùng năm, chỉ thêm phần tải song song lúc khởi động",
+  "https://code.flickr.net/2016/03/24/configuration-management-for-distributed-systems-using-github-and-cfg4j/": "đợt 86: không có số liệu quy mô, phương án bị loại hay failure mode",
+  "https://sg.godaddy.com/engineering/2019/03/06/dynamic-configuration-for-nodejs/": "đợt 86: hướng dẫn dùng library, không có số liệu hay failure mode",
+  "https://medium.com/airbnb-engineering/chronos-a-replacement-for-cron-f05d7d986a9d": "đợt 86: 660 từ, dưới ngưỡng",
+  "https://medium.com/mixpaneleng/dynamic-configuration-at-mixpanel-94bfcf97d6b8": "đợt 86: không tải được toàn văn",
+  "https://aws.amazon.com/blogs/architecture/shuffle-sharding-massive-and-magical-fault-isolation/": "đợt 86: trùng chủ đề với bài shuffle sharding trong Builders' Library; số tổ hợp trong bài tính theo hoán vị"
  }
 }

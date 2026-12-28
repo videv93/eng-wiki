@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "3. Vận hành & độ tin cậy"
 url: "https://airbnb.tech/infrastructure/safeguarding-dynamic-configuration-changes-at-scale/"
 tags: "dynamic configuration, Sitar, config as code, Git workflow, schema validation, staged rollout, fast rollback, control plane tách data plane, agent sidecar, local cache, last known good, emergency flow, multi-tenant"
-concepts: ["deploy-va-release-an-toan"]
+concepts: ["deploy-va-release-an-toan", "feature-flag-va-dynamic-config"]
 fulltext: true
 ---
 # Safeguarding Dynamic Configuration Changes at Scale
@@ -40,4 +40,5 @@ fulltext: true
 
 ## Liên quan
 - [[deploy-va-release-an-toan]]
+- [[feature-flag-va-dynamic-config]]
 - Phần tiếp: [[airbnb-2026-sitar-agent-sidecar-config]]

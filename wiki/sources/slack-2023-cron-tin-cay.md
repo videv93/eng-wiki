@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "3. Vận hành & độ tin cậy"
 url: "https://slack.engineering/executing-cron-scripts-reliably-at-scale/"
 tags: "cron, single cron box, Scheduled Job Conductor, Kubernetes leader election, Bedrock, Job Queue, Vitess, deduplication, flock, job state table"
-concepts: ["tu-dong-hoa-van-hanh", "event-driven-va-message-queue"]
+concepts: ["tu-dong-hoa-van-hanh", "event-driven-va-message-queue", "cron-va-scheduling"]
 fulltext: true
 ---
 # Executing Cron Scripts Reliably At Scale
@@ -33,6 +33,7 @@ fulltext: true
 - Lock chống chạy chồng nên là trạng thái trong DB, vừa khoá vừa để quan sát.
 
 ## Liên quan
+- [[cron-va-scheduling]]
 - [[tu-dong-hoa-van-hanh]] · [[event-driven-va-message-queue]]
 - Queue bên dưới: [[slack-2017-scale-job-queue]]
 - Cron phân tán ở công ty khác: [[quora-2013-distributed-cron]] · [[airbnb-2019-dynein-delayed-job-queue]]

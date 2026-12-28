@@ -2869,6 +2869,63 @@ for k, add, story in [
 ]:
     name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
 
+# Đợt 86 (2026-12-28): topic blast radius, feature flag/dynamic config, cron; 15 bài của 12 công ty, công ty mới: grafana
+C.update({
+"grafana": ("Grafana Labs", "Nhà cung cấp nền tảng observability, chạy Grafana Cloud. Nguồn duy nhất trong wiki (2021) kể Cortex, hệ lưu metric multi-tenant: cluster lên hàng trăm node thì hai node hỏng cùng lúc ảnh hưởng mọi tenant, nên mỗi tenant được giao một nhóm node riêng [[grafana-2021-shuffle-sharding-cortex]].", [
+ (2021, "3. Quy mô lớn", "Shuffle sharding trong Cortex: số node mỗi tenant tỉ lệ số series, chọn bằng mô phỏng.", "grafana-2021-shuffle-sharding-cortex"),
+]),
+})
+for k, add, story in [
+ ("amazon", [
+  (2020, "3. Quy mô lớn", "Route 53 cho mỗi domain bốn trong 2.048 name server ảo; DDoS vào một domain không lan sang domain khác.", "amazon-2020-shuffle-sharding-route-53"),
+  (2020, "3. Quy mô lớn", "Static stability: cấp sẵn công suất cho lúc mất một AZ, data plane chạy tiếp khi control plane hỏng.", "amazon-2020-static-stability-az"),
+  ],
+ " Về fault isolation, bài khoảng năm 2020 kể Route 53 dùng shuffle sharding để mỗi khách có một tổ hợp server riêng [[amazon-2020-shuffle-sharding-route-53]], và EC2 được thiết kế để mất một AZ hay control plane mà không phải tạo gì mới [[amazon-2020-static-stability-az]]."),
+ ("doordash", [
+  (2024, "4. Điều chỉnh", "Zone-aware routing trong service mesh; đo byte thì thấy phần lớn traffic trong mesh đi tới Iguazu, dời nó vào cùng cell.", "doordash-2024-zone-aware-routing"),
+  ],
+ " Năm 2024 DoorDash giữ traffic trong cùng AZ để giảm phí truyền dữ liệu, và phải dời chính Iguazu vào cell của client mới thấy kết quả [[doordash-2024-zone-aware-routing]]."),
+ ("cloudflare", [
+  (2025, "3. Quy mô lớn", "Outage 18/11: file feature sinh tự động to gấp đôi, lan toàn network, proxy panic; khôi phục hết sau gần sáu giờ.", "cloudflare-2025-outage-18-11-feature-file"),
+  (2025, "3. Quy mô lớn", "Outage 5/12: killswitch qua config toàn cục chạm lỗi nil trong proxy cũ; khoảng 28% traffic HTTP, 25 phút.", "cloudflare-2025-outage-5-12-killswitch"),
+  ],
+ " Cuối 2025 có hai outage do config lan toàn network: ngày 18/11 một file sinh tự động to gấp đôi làm proxy panic [[cloudflare-2025-outage-18-11-feature-file]], ngày 5/12 một killswitch chạm vào nhánh code chưa từng chạy [[cloudflare-2025-outage-5-12-killswitch]]."),
+ ("dropbox", [
+  (2017, "3. Quy mô lớn", "Stormcrow: feature gate cho mọi hệ, đẩy file JSON tới mọi server, thay đổi ra production trong 10 phút.", "dropbox-2017-stormcrow-feature-gate"),
+  ],
+ " Về config, bài năm 2017 kể Stormcrow, hệ feature gate đẩy config thành file tới mọi server để không phải hỏi database [[dropbox-2017-stormcrow-feature-gate]]."),
+ ("github", [
+  (2021, "3. Quy mô lớn", "Merge code sau feature flag, CI chạy cả build tắt và bật hết flag; bật theo repository khi đổi cách lưu dữ liệu.", "github-2021-feature-flag"),
+  ],
+ " Năm 2021 GitHub kể cách ship sau feature flag và cách chọn đối tượng để bật [[github-2021-feature-flag]]."),
+ ("grab", [
+  (2018, "2. Tăng trưởng", "SDK toggle và A/B test: kéo config từ S3, quyết định trong process, thay library đọc Redis dùng chung.", "grab-2018-feature-toggle-sdk"),
+  (2024, "4. Điều chỉnh", "SDK config chia theo service, có changelog để chỉ tải phần đổi; benchmark giảm RAM tới 70%.", "grab-2024-giam-ram-sdk-config"),
+  ],
+ " Về config, năm 2018 Grab thay kho toggle trên Redis bằng SDK quyết định tại chỗ [[grab-2018-feature-toggle-sdk]], tới 2024 lại phải chia nhỏ config vì mỗi service giữ cả bản hơn 100 MB [[grab-2024-giam-ram-sdk-config]]."),
+ ("uber", [
+  (2021, "3. Quy mô lớn", "Flipr: hơn 350.000 property cho hơn 700 service, giao qua gateway và host agent ghi xuống đĩa.", "uber-2021-flipr-dynamic-config"),
+  ],
+ " Config động nằm trong Flipr (bài khoảng năm 2021), được giao qua host agent ghi xuống đĩa để service chạy tiếp khi Flipr sập [[uber-2021-flipr-dynamic-config]]."),
+ ("gitlab", [
+  (2021, "2. Tăng trưởng", "Đổi port HAProxy ở staging mà traffic vẫn đi port cũ: file state ghi đè config; tìm ra bằng opensnoop.", "gitlab-2021-haproxy-state-file"),
+  ],
+ " Năm 2021 một thay đổi port trong HAProxy không có tác dụng vì file state ghi đè config [[gitlab-2021-haproxy-state-file]]."),
+ ("google", [
+  (2016, "3. Quy mô lớn", "Cron phân tán: ba replica với Paxos, chỉ leader khởi chạy, thà bỏ một lần còn hơn chạy hai lần.", "google-2016-distributed-cron"),
+  ],
+ " Về vận hành, sách SRE năm 2016 kể cron phân tán dùng Paxos để không chạy lặp một job [[google-2016-distributed-cron]]."),
+ ("monzo", [
+  (2024, "3. Quy mô lớn", "Cron service thay Kubernetes CronJob: khai báo bằng Go trong service, đăng ký lúc deploy, poll mỗi 60 giây.", "monzo-2024-cron-service"),
+  ],
+ " Cho lập trình viên, năm 2024 Monzo thay Kubernetes CronJob bằng một cron service gọi thẳng endpoint [[monzo-2024-cron-service]]."),
+ ("inngest", [
+  (2026, "3. Quy mô lớn", "Bỏ polling database cho cron: mỗi cron giữ một job chờ trong queue bền và tự đặt lần kế tiếp.", "inngest-2026-cron-bang-queue"),
+  ],
+ " Cùng năm 2026, cron scheduler được chuyển từ polling database sang chính queue của họ [[inngest-2026-cron-bang-queue]]."),
+]:
+    name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
+
 for slug, (name, story, rows) in C.items():
     p = W / "companies" / f"{slug}.md"
     srcs = sorted({r[3] for r in rows}); assert all(s in src for s in srcs), slug

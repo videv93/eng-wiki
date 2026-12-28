@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "3. Vận hành & độ tin cậy"
 url: "https://engineering.fb.com/2010/09/23/uncategorized/more-details-on-today-s-outage/"
 tags: "Outage 2010, Config validation, Feedback loop, Cache invalidation, Thundering herd, Database overload"
-concepts: ["su-co-va-postmortem", "hot-partition-va-thundering-herd"]
+concepts: ["su-co-va-postmortem", "hot-partition-va-thundering-herd", "feature-flag-va-dynamic-config"]
 fulltext: true
 ---
 # More Details on Today's Outage (2010)
@@ -28,5 +28,6 @@ fulltext: true
 - "Lỗi thì xoá cache rồi hỏi lại database" biến lỗi nhỏ thành thundering herd (cách gọi của wiki, bài gốc không dùng từ này); cơ chế tự sửa cần giới hạn tải.
 
 ## Liên quan
+- [[feature-flag-va-dynamic-config]]
 - [[su-co-va-postmortem]] · [[hot-partition-va-thundering-herd]]
 - [[meta-2022-cache-made-consistent]] (cache bất nhất do nhánh xử lý lỗi, 2022)

@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "3. Vận hành & độ tin cậy"
 url: "https://www.redpanda.com/blog/gcp-outage-june-redpanda-cloud"
 tags: "Postmortem, GCP outage, Cell-based, Kafka API, Dependency, Observability"
-concepts: ["su-co-va-postmortem", "do-tin-cay-va-multi-region"]
+concepts: ["su-co-va-postmortem", "do-tin-cay-va-multi-region", "cell-based-va-blast-radius"]
 fulltext: true
 ---
 # Behind the scenes: Redpanda Cloud's response to the GCP outage
@@ -46,4 +46,5 @@ fulltext: true
 ## Liên quan
 - [[su-co-va-postmortem]]
 - [[do-tin-cay-va-multi-region]]
+- [[cell-based-va-blast-radius]]
 - Cùng ngày incident: [[cloudflare-2025-workers-kv-thiet-ke-lai]]; so sánh: [[warpstream-2025-chiu-su-co-region]]
