@@ -5753,6 +5753,70 @@
    "coding-agent-trong-engineering",
    "ci-va-build-quy-mo-lon",
    "quan-ly-fleet-va-migrate-code"
+  ],
+  "meta-2026-accelerating-pqc-migration": [
+   "bao-mat-ha-tang-va-secret",
+   "quan-ly-fleet-va-migrate-code"
+  ],
+  "meta-2026-anonymizing-unstructured-data": [
+   "ma-hoa-dau-cuoi-va-quyen-rieng-tu",
+   "pipeline-du-lieu-va-analytics"
+  ],
+  "meta-2026-ai-privacy-vulnerability-discovery": [
+   "coding-agent-trong-engineering",
+   "bao-mat-ha-tang-va-secret"
+  ],
+  "meta-2026-batch-to-streaming-migration": [
+   "migration-khong-downtime",
+   "stream-processing"
+  ],
+  "meta-2026-oblivious-http": [
+   "ma-hoa-dau-cuoi-va-quyen-rieng-tu"
+  ],
+  "meta-2026-ads-inference-fleet-agents": [
+   "load-test-va-capacity",
+   "chi-phi-ha-tang",
+   "tu-dong-hoa-van-hanh"
+  ],
+  "meta-2026-long-memory-search": [
+   "nen-tang-ml",
+   "vector-search-va-index-ann"
+  ],
+  "meta-2026-ai-agents-ads-ranking": [
+   "nen-tang-ml",
+   "coding-agent-trong-engineering"
+  ],
+  "meta-2026-template-driven-ml": [
+   "nen-tang-ml"
+  ],
+  "meta-2026-cuttlefish-on-mac": [
+   "ci-va-build-quy-mo-lon",
+   "kiem-thu-do-tin-cay"
+  ],
+  "meta-2026-intelligent-delivery": [
+   "nen-tang-ml",
+   "he-thong-do-tre-thap",
+   "chi-phi-ha-tang"
+  ],
+  "meta-2026-your-algorithm": [
+   "nen-tang-ml",
+   "cache-va-invalidation"
+  ],
+  "meta-2026-tlx-gpu-compiler": [
+   "nen-tang-ml",
+   "chi-phi-ha-tang"
+  ],
+  "meta-2026-lldb-cpu-gpu": [
+   "observability-va-monitoring"
+  ],
+  "meta-2026-f3-lightning": [
+   "nen-tang-ml",
+   "deploy-va-release-an-toan",
+   "he-thong-do-tre-thap"
+  ],
+  "meta-2026-jittesting": [
+   "kiem-thu-do-tin-cay",
+   "deploy-va-release-an-toan"
   ]
  },
  "url_slug": {
@@ -7091,7 +7155,23 @@
   "https://www.uber.com/us/en/blog/ureview/": "uber-2025-ureview-ai-code-review",
   "https://engineering.zalando.com/posts/2025/02/llm-migration-ui-component-libraries.html": "zalando-2025-llm-migrate-thu-vien-ui",
   "https://www.anthropic.com/engineering/claude-code-sandboxing": "anthropic-2025-sandbox-cho-claude-code",
-  "https://ai.facebook.com/blog/neural-code-search-ml-based-code-search-using-natural-language-queries/": "meta-2019-neural-code-search"
+  "https://ai.facebook.com/blog/neural-code-search-ml-based-code-search-using-natural-language-queries/": "meta-2019-neural-code-search",
+  "https://engineering.fb.com/2026/12/21/security/accelerating-metas-migration-to-post-quantum-cryptography/": "meta-2026-accelerating-pqc-migration",
+  "https://engineering.fb.com/2026/12/16/security/a-framework-for-anonymizing-unstructured-data/": "meta-2026-anonymizing-unstructured-data",
+  "https://engineering.fb.com/2026/12/14/security/exploring-ai-assisted-privacy-vulnerability-discovery/": "meta-2026-ai-privacy-vulnerability-discovery",
+  "https://engineering.fb.com/2026/12/14/data-infrastructure/from-batch-to-streaming-reusing-a-migration-methodology-at-meta-scale/": "meta-2026-batch-to-streaming-migration",
+  "https://engineering.fb.com/2026/12/10/security/oblivious-http-ohttp-raising-the-bar-for-privacy-at-meta/": "meta-2026-oblivious-http",
+  "https://engineering.fb.com/2026/12/07/ml-applications/from-domain-expertise-to-ai-agents-scaling-ads-inference-fleet-optimization-at-meta/": "meta-2026-ads-inference-fleet-agents",
+  "https://engineering.fb.com/2026/12/04/ml-applications/meta-long-memory-search/": "meta-2026-long-memory-search",
+  "https://engineering.fb.com/2026/11/18/ml-applications/ai-agents-to-scale-ml-innovations-across-ads-ranking-models/": "meta-2026-ai-agents-ads-ranking",
+  "https://engineering.fb.com/2026/11/18/ml-applications/design-once-deploy-at-scale-template-driven-ml-ecosystem/": "meta-2026-template-driven-ml",
+  "https://engineering.fb.com/2026/11/13/android/cuttlefish-on-mac/": "meta-2026-cuttlefish-on-mac",
+  "https://engineering.fb.com/2026/11/11/ml-applications/intelligent-delivery-serve-better-ads/": "meta-2026-intelligent-delivery",
+  "https://engineering.fb.com/2026/11/10/ml-applications/your-algorithm-giving-people-more-ways-to-personalize-facebook-recommendations/": "meta-2026-your-algorithm",
+  "https://engineering.fb.com/2026/11/10/open-source/tlx-a-hardware-native-gpu-compiler-for-production-ml/": "meta-2026-tlx-gpu-compiler",
+  "https://engineering.fb.com/2026/11/09/developer-tools/extending-lldb-to-debug-applications-that-span-cpus-and-gpus/": "meta-2026-lldb-cpu-gpu",
+  "https://engineering.fb.com/2026/11/03/ml-applications/f3-lightning-how-meta-accelerates-ads-ml-features-to-production/": "meta-2026-f3-lightning",
+  "https://engineering.fb.com/2026/10/29/security/catching-bugs-before-they-land-jittestings-human-on-the-loop-approach-at-full-scale/": "meta-2026-jittesting"
  },
  "skipped": {
   "https://engineering.zalando.com/posts/2016/07/scaling-our-tech-organization-and-architecture.html": "chỉ là link video talk, không có nội dung",
@@ -7440,6 +7520,9 @@
   "https://engineering.fb.com/2026/01/12/web/css-at-scale-with-stylex/": "fetch FAIL (1.735 ký tự), cùng chủ đề StyleX đã ingest ở bài 2025-11-11 (đợt 81)",
   "https://engineering.fb.com/2026/05/11/security/labyrinth-1-1-end-to-end-encrypted-e2ee-backups-more-reliable/": "fetch FAIL (2.338 ký tự dưới ngưỡng 2.500) (đợt 81)",
   "https://sourcegraph.com/blog/a-smarter-way-to-run-code-migrations-with-less-llm-context": "đợt 76: bài quảng bá tính năng Deep Search (khoảng 600 từ), không kể hệ thống thay đổi thế nào",
-  "https://www.redpanda.com/blog/claude-code-skills-hooks-frontend": "đợt 76: mẩu tin nội bộ khoảng 400 từ (giới thiệu repo skills/hooks), không đủ chi tiết hệ thống"
+  "https://www.redpanda.com/blog/claude-code-skills-hooks-frontend": "đợt 76: mẩu tin nội bộ khoảng 400 từ (giới thiệu repo skills/hooks), không đủ chi tiết hệ thống",
+  "https://engineering.fb.com/2026/12/07/open-source/meta-is-contributing-velox-to-the-linux-foundation/": "đợt 82: thông báo chuyển Velox sang Linux Foundation (khoảng 500 từ), không có quyết định hệ thống",
+  "https://engineering.fb.com/2026/12/02/security/using-ai-to-expand-the-cryptanalytic-frontiers-of-aegis-128l/": "đợt 82: nghiên cứu cryptanalysis AEGIS-128L, không phải quyết định hệ thống hay incident",
+  "https://engineering.fb.com/2026/12/09/production-engineering/battery-life-engineering-for-ai-glasses/": "đợt 82: trang quá ngắn (fetch FAIL 1.524 ký tự)"
  }
 }
