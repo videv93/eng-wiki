@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "2. Lõi dữ liệu & mở rộng"
 url: "https://www.gojek.io/blog/scaling-our-geo-search-service-for-10x-load/"
 tags: "Geo-search, Redis Cluster, Read replica, Scatter-gather, Best effort, Thundering herd"
-concepts: ["scale-doc-truoc", "hot-partition-va-thundering-herd", "chon-database-theo-workload"]
+concepts: ["scale-doc-truoc", "hot-partition-va-thundering-herd", "chon-database-theo-workload", "geospatial"]
 fulltext: true
 ---
 # Scaling Our Geo-Search Service For 10x Load
@@ -40,5 +40,6 @@ fulltext: true
 - Retry cố định mỗi 15 giây của client là nguồn thundering herd ([[hot-partition-va-thundering-herd]]).
 
 ## Liên quan
+- [[geospatial]]
 - [[tinder-2019-geosharding]] (cũng chia shard theo vùng địa lý, cân bằng theo tải thay vì theo diện tích)
 - [[scale-doc-truoc]] · [[hot-partition-va-thundering-herd]] · [[chon-database-theo-workload]]

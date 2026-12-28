@@ -27,6 +27,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 ## Concept liên quan
 - [[bao-mat-ha-tang-va-secret]]
 - [[do-tin-cay-va-multi-region]]
+- [[embedded-database-va-local-first]]
 - [[failover-va-replica]]
 - [[nen-tang-noi-bo-cho-service]]
 - [[observability-va-monitoring]]

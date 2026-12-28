@@ -21,6 +21,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 ## Concept liên quan
 - [[chon-database-theo-workload]]
 - [[deploy-va-release-an-toan]]
+- [[geospatial]]
 - [[hot-partition-va-thundering-herd]]
 - [[nen-tang-noi-bo-cho-service]]
 - [[observability-va-monitoring]]

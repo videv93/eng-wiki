@@ -8,7 +8,7 @@ assessed_by: wiki   # sheet "Roadmap đọc" không có stage/difficulty
 roadmap: "1. Bức tranh tổng thể"
 url: "https://medium.com/tinder/geosharded-recommendations-part-1-sharding-approach-d5d54e0ec77a"
 tags: "Sharding, Geo, Elasticsearch, Load balancing"
-concepts: ["sharding-va-tach-database", "hot-partition-va-thundering-herd"]
+concepts: ["sharding-va-tach-database", "hot-partition-va-thundering-herd", "geospatial"]
 fulltext: true
 year_note: "Ngày theo bản Wayback sớm nhất (2019); toàn văn raw/ lấy từ Wayback 2026-10-17, trước đó đã đọc qua trình duyệt"
 ---
@@ -46,3 +46,4 @@ Theo Tinder: index geoshard xử lý được **gấp 20 lần lượng tính to
 ## Liên quan
 - [[sharding-va-tach-database]]
 - [[hot-partition-va-thundering-herd]]
+- [[geospatial]]

@@ -2,12 +2,12 @@
 type: "company"
 name: "DoorDash"
 years: "2018–2026"
-sources: 9
+sources: 10
 ---
 # DoorDash
 
 ## Mạch tiến hoá
-Nguồn đầu tiên của DoorDash trong wiki là bài 2022 của một thực tập sinh nghiên cứu (CMU): chaos engineering ở production không hợp với DoorDash vì khách mất đơn, nên thử fault injection có hệ thống ở mức service (Filibuster): tiêm mọi lỗi có thể ở từng chỗ gọi RPC khi chạy test chức năng, buộc developer khai báo hành vi khi dependency lỗi; mới chạy được trên hai service ở môi trường dev [[doordash-2022-fault-injection]]. Năm 2026, DoorDash dọn hàng nghìn feature flag chết bằng hệ multi-agent đọc trạng thái rollout thật và chỉ mở PR khi qua build, test, coverage [[doordash-2026-don-feature-flag-bang-agent]]. Năm 2022, sau khi staging cho hàng trăm microservice lệch dần khỏi production, test end-to-end chuyển vào production bằng một tenant riêng [[doordash-2022-e2e-test-trong-production]]. Năm 2021, model drift được giám sát mặc định cho mọi model bằng chính hạ tầng Prometheus/Grafana của đội observability [[doordash-2021-giam-sat-model-drift]]. Năm 2022, search viết cho đồ ăn được dựng lại để mở sang tạp hoá và các ngành khác: tìm từng ngành rồi trộn, index tăng dần cho cập nhật gấp, và thử rời Elasticsearch bản host [[doordash-2022-product-search]]. Sớm hơn, năm 2018 DoorDash hạ timeout query PostgreSQL xuống 2 giây như một phương pháp reliability [[doordash-2018-enforce-timeout]]; từ khoảng 2020 họ thay các pipeline event riêng lẻ bằng nền tảng Iguazu trên Kafka và Flink [[doordash-2022-iguazu-kafka-flink]]. Cùng năm DoorDash dựng DashBench để đo AI code reviewer bằng replay PR thay vì acceptance rate [[doordash-2026-tin-ai-code-reviewer]]. Năm 2024 DoorDash giữ traffic trong cùng AZ để giảm phí truyền dữ liệu, và phải dời chính Iguazu vào cell của client mới thấy kết quả [[doordash-2024-zone-aware-routing]].
+Nguồn đầu tiên của DoorDash trong wiki là bài 2022 của một thực tập sinh nghiên cứu (CMU): chaos engineering ở production không hợp với DoorDash vì khách mất đơn, nên thử fault injection có hệ thống ở mức service (Filibuster): tiêm mọi lỗi có thể ở từng chỗ gọi RPC khi chạy test chức năng, buộc developer khai báo hành vi khi dependency lỗi; mới chạy được trên hai service ở môi trường dev [[doordash-2022-fault-injection]]. Năm 2026, DoorDash dọn hàng nghìn feature flag chết bằng hệ multi-agent đọc trạng thái rollout thật và chỉ mở PR khi qua build, test, coverage [[doordash-2026-don-feature-flag-bang-agent]]. Năm 2022, sau khi staging cho hàng trăm microservice lệch dần khỏi production, test end-to-end chuyển vào production bằng một tenant riêng [[doordash-2022-e2e-test-trong-production]]. Năm 2021, model drift được giám sát mặc định cho mọi model bằng chính hạ tầng Prometheus/Grafana của đội observability [[doordash-2021-giam-sat-model-drift]]. Năm 2022, search viết cho đồ ăn được dựng lại để mở sang tạp hoá và các ngành khác: tìm từng ngành rồi trộn, index tăng dần cho cập nhật gấp, và thử rời Elasticsearch bản host [[doordash-2022-product-search]]. Sớm hơn, năm 2018 DoorDash hạ timeout query PostgreSQL xuống 2 giây như một phương pháp reliability [[doordash-2018-enforce-timeout]]; từ khoảng 2020 họ thay các pipeline event riêng lẻ bằng nền tảng Iguazu trên Kafka và Flink [[doordash-2022-iguazu-kafka-flink]]. Cùng năm DoorDash dựng DashBench để đo AI code reviewer bằng replay PR thay vì acceptance rate [[doordash-2026-tin-ai-code-reviewer]]. Năm 2024 DoorDash giữ traffic trong cùng AZ để giảm phí truyền dữ liệu, và phải dời chính Iguazu vào cell của client mới thấy kết quả [[doordash-2024-zone-aware-routing]]. Từ năm 2020, dispatch dùng solver thương mại để ghép nhiều đơn vào một chuyến [[doordash-2020-dasher-dispatch]].
 
 ## Timeline
 Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
@@ -16,6 +16,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 |---|---|---|---|
 | 2018 | 2. Tăng trưởng | statement_timeout PostgreSQL 30 giây → 2 giây; timeout con không vượt cha. | [[doordash-2018-enforce-timeout]] |
 | 2020→2022 | 3. Quy mô lớn | Iguazu: Kafka Rest Proxy + Flink (DataStream/SQL) + S3 Parquet → Snowpipe; hàng trăm tỉ event/ngày, onboard tự động (bài 8/2022). | [[doordash-2022-iguazu-kafka-flink]] |
+| 2020 | 4. Điều chỉnh | Dispatch đổi từ thuật toán Hungarian sang solver tối ưu; chạy song song so kết quả, khớp hơn 99% rồi đổi. | [[doordash-2020-dasher-dispatch]] |
 | 2021 | 3. Quy mô lớn | Filibuster: fault injection có hệ thống mức service cho Kotlin/gRPC, prototype trên hai service (bài 2022). | [[doordash-2022-fault-injection]] |
 | 2021 | 3. Quy mô lớn | Giám sát model drift: template SQL trên prediction log → metric Prometheus, Grafana, alert trong Terraform; phủ mọi model không cần đăng ký. | [[doordash-2021-giam-sat-model-drift]] |
 | 2022 | 3. Quy mô lớn | Test e2e chuyển từ staging vào production bằng tenant DoorTest (OpenTelemetry baggage, database riêng, guardrail). | [[doordash-2022-e2e-test-trong-production]] |
@@ -31,9 +32,11 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[deploy-va-release-an-toan]]
 - [[event-driven-va-message-queue]]
 - [[feature-flag-va-dynamic-config]]
+- [[geospatial]]
 - [[ha-tang-tim-kiem]]
 - [[kiem-thu-do-tin-cay]]
 - [[load-shedding-va-backpressure]]
+- [[migration-khong-downtime]]
 - [[monolith-va-microservices]]
 - [[multi-tenancy-va-co-lap-tenant]]
 - [[nen-tang-ml]]

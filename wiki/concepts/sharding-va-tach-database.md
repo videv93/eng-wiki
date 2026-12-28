@@ -121,3 +121,4 @@ Một database quan hệ duy nhất là điểm khởi đầu của hầu hết 
 - Liên hệ: [[ha-tang-tim-kiem]] (shard index tìm kiếm), [[query-planner-va-hieu-nang-truy-van]] (vắt kiệt một DB: plan, thống kê, index trước khi chia).
 - Liên hệ: [[multi-tenancy-va-co-lap-tenant]] (shard theo tenant: pod, DB mỗi tenant, tách tenant lớn, dời tenant giữa shard).
 - Liên hệ: [[connection-pooling-va-database-proxy]] (số connection nhân lên khi thêm shard, proxy làm công tắc cutover).
+- Liên hệ: [[geospatial]] (chia shard theo vị trí địa lý, cân theo tải).
