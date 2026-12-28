@@ -8,7 +8,7 @@ assessed_by: wiki
 roadmap: "3. Vận hành & độ tin cậy"
 url: "https://www.inngest.com/blog/2026-09-18-incident-report-for-september-18-2026"
 tags: "Postmortem, Postgres, PgBouncer, Cascade delete, Lock, Retry"
-concepts: ["su-co-va-postmortem", "hot-partition-va-thundering-herd", "load-shedding-va-backpressure"]
+concepts: ["su-co-va-postmortem", "hot-partition-va-thundering-herd", "load-shedding-va-backpressure", "connection-pooling-va-database-proxy"]
 fulltext: true
 ---
 # Incident report for September 18, 2026: When Deletion Cascades Exhausted Our Database Connections
@@ -51,4 +51,5 @@ Yếu tố 3 và 4 biến một job chậm thành incident toàn nền tảng c�
 - [[su-co-va-postmortem]]
 - [[hot-partition-va-thundering-herd]]
 - [[load-shedding-va-backpressure]]
+- [[connection-pooling-va-database-proxy]]
 - Cùng công ty: [[inngest-2026-foundationdb-phan-1]], [[inngest-2026-migrate-foundationdb]]

@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "2. Lõi dữ liệu & mở rộng"
 url: "https://shopify.engineering/integrating-with-amazon-how-we-bridged-two-different-commerce-domain-models"
 tags: "Domain model, Integration, Message ordering, REST, RPC"
-concepts: ["mo-hinh-hoa-du-lieu", "event-driven-va-message-queue"]
+concepts: ["mo-hinh-hoa-du-lieu", "event-driven-va-message-queue", "webhook-va-event-delivery"]
 fulltext: true
 ---
 # Integrating with Amazon: nối hai domain model khác nhau (Shopify, 2017)
@@ -38,5 +38,6 @@ Dữ liệu của app tăng theo số order, đúng điều constraint ban đầ
 - Khi một bên ghi asynchronous thì giữ event phụ thuộc lại tới khi bước trước được xác nhận (vì bên kia không biết thứ tự này).
 
 ## Liên quan
+- [[webhook-va-event-delivery]]
 - [[mo-hinh-hoa-du-lieu]] · [[event-driven-va-message-queue]]
 - [[mercari-2025-tich-hop-san-pham-b2c]] (cùng bài toán: đổi model ở ranh giới)

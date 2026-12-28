@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "2. Lõi dữ liệu & mở rộng"
 url: "https://engineeringblog.yelp.com/2018/06/fast-order-search.html"
 tags: "Elasticsearch, CDC, Flink, Kafka, Denormalization, Audit"
-concepts: ["mo-hinh-hoa-du-lieu", "event-driven-va-message-queue", "ha-tang-tim-kiem", "stream-processing"]
+concepts: ["mo-hinh-hoa-du-lieu", "event-driven-va-message-queue", "ha-tang-tim-kiem", "stream-processing", "order-inventory-va-reservation"]
 fulltext: true
 ---
 # Order search ở Yelp: document denormalize dựng từ binlog (Yelp, 2018)
@@ -45,5 +45,6 @@ MySQL giữ phần ghi; **Elasticsearch** giữ một document order đã denorm
 - Khi index là bản dẫn xuất thì giữ một log đã ghép sẵn để dựng lại, và kiểm thiếu hụt định kỳ (vì mất document không tự báo lỗi).
 
 ## Liên quan
+- [[order-inventory-va-reservation]]
 - [[mo-hinh-hoa-du-lieu]] · [[event-driven-va-message-queue]] · [[ha-tang-tim-kiem]] · [[stream-processing]]
 - [[grab-2022-orders-oltp-olap]] (cũng tách kho order theo cách đọc)

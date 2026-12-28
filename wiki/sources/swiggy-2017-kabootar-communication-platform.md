@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "1. Bức tranh tổng thể"
 url: "https://bytes.swiggy.com/kabootar-swiggys-communication-platform-e5a43cc25629"
 tags: "Notification platform, Push, SMS, Email, RabbitMQ, State machine, Retry, Fallback, Quartz, Scheduler, Microservices, Pull-based"
-concepts: ["event-driven-va-message-queue", "nen-tang-noi-bo-cho-service"]
+concepts: ["event-driven-va-message-queue", "nen-tang-noi-bo-cho-service", "notification-platform"]
 fulltext: false
 read_via: browser
 ---
@@ -42,5 +42,6 @@ read_via: browser
 - Tách bên "biết user" (dịch vụ tổng hợp) khỏi bên "gửi tin" giữ nền tảng chung không dính nghiệp vụ.
 
 ## Liên quan
+- [[notification-platform]]
 - [[slack-2026-xay-lai-notifications]] · [[hotstar-2019-pubsub-50m-ket-noi]] · [[segment-2018-centrifuge]] (queue giao tin tới đích ngoài)
 - [[event-driven-va-message-queue]] · [[nen-tang-noi-bo-cho-service]]

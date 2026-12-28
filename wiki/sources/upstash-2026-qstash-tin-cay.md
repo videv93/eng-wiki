@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "2. Lõi dữ liệu & mở rộng"
 url: "https://upstash.com/blog/reliable-workflow"
 tags: "Message queue, Webhook delivery, Backpressure, Memory pressure, Host blocking, Dual write"
-concepts: ["load-shedding-va-backpressure", "event-driven-va-message-queue", "migration-khong-downtime"]
+concepts: ["load-shedding-va-backpressure", "event-driven-va-message-queue", "migration-khong-downtime", "webhook-va-event-delivery"]
 fulltext: true
 ---
 # How We Made QStash And Upstash Workflow Reliable At Scale
@@ -43,4 +43,5 @@ fulltext: true
 - [[load-shedding-va-backpressure]]
 - [[event-driven-va-message-queue]]
 - [[migration-khong-downtime]]
+- [[webhook-va-event-delivery]]
 - Cùng công ty: [[upstash-2026-redis-khi-mat-az]]

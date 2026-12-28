@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "2. Lõi dữ liệu & mở rộng"
 url: "https://engineering.linkedin.com/blog/2018/05/concourse--generating-personalized-content-notifications-in-near"
 tags: "Notifications, Project Pepper, Hadoop batch → nearline, Concourse, Samza, fanout, Edges API, feature decoration, recipient partitioning, superactor, RocksDB local store, local Kafka topic, over-partitioning, delta push, ATC"
-concepts: ["realtime-va-fan-out", "stream-processing", "hot-partition-va-thundering-herd"]
+concepts: ["realtime-va-fan-out", "stream-processing", "hot-partition-va-thundering-herd", "notification-platform"]
 fulltext: true
 ---
 # Concourse: Generating Personalized Content Notifications in Near-Real-Time
@@ -40,5 +40,6 @@ fulltext: true
 - Dữ liệu đổi theo nhịp khác nhau thì đẩy delta thường xuyên và đẩy đủ thưa.
 
 ## Liên quan
+- [[notification-platform]]
 - [[linkedin-2018-realtime-presence]] · [[linkedin-2022-near-realtime-features]] (cùng hướng batch → gần realtime) · [[linkedin-2015-kafka-at-scale]] (cluster local và aggregate)
 - [[realtime-va-fan-out]] · [[stream-processing]] · [[hot-partition-va-thundering-herd]]

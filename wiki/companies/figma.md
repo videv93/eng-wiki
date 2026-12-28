@@ -24,6 +24,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 
 ## Concept liên quan
 - [[chon-database-theo-workload]]
+- [[connection-pooling-va-database-proxy]]
 - [[giao-dich-phan-tan]]
 - [[hot-partition-va-thundering-herd]]
 - [[load-shedding-va-backpressure]]

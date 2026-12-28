@@ -8,7 +8,7 @@ assessed_by: wiki
 roadmap: "1. Bức tranh tổng thể"
 url: "https://www.atlassian.com/blog/how-we-build/inside-atlassians-webhook-delivery-platform"
 tags: "Webhook, Selective pub-sub, Multi-tenant fairness, Negative cache, DLQ"
-concepts: ["event-driven-va-message-queue", "load-shedding-va-backpressure", "multi-tenancy-va-co-lap-tenant"]
+concepts: ["event-driven-va-message-queue", "load-shedding-va-backpressure", "multi-tenancy-va-co-lap-tenant", "webhook-va-event-delivery"]
 fulltext: true
 ---
 # The Events Rail: Inside Atlassian's Webhook Delivery Platform
@@ -56,4 +56,5 @@ Lưu lượng tăng 18% mỗi tháng và có hai nguồn tải mới: **AI agent
 - [[event-driven-va-message-queue]]
 - [[load-shedding-va-backpressure]]
 - [[multi-tenancy-va-co-lap-tenant]]
+- [[webhook-va-event-delivery]]
 - Cùng công ty: [[atlassian-2019-jira-event-driven]], [[atlassian-2026-streamhub-kinesis-sang-kafka]]

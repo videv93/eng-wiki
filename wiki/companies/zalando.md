@@ -2,12 +2,12 @@
 type: "company"
 name: "Zalando"
 years: "2016–2026"
-sources: 11
+sources: 13
 ---
 # Zalando
 
 ## Mạch tiến hoá
-Năm 2016 Zalando dựng microservices CRUD phát event mà không có read API: mỗi team tự replay stream và dựng bản sao, sinh nhiều source of truth; event Offer trễ tới 30 phút dịp Cyber Week. Từ 2022 họ gom về Product Read API (cache + consistent hashing, p99 dưới 10 ms) [[zalando-2025-event-driven-sang-api]]. Ở mảng khác, "microservice hôm qua thành monolith hôm nay": team Returns tách logic trả hàng khỏi một monolith bằng **parallel run** [[zalando-2021-parallel-run]]. Năm 2026 họ thay join stream tự viết (không checkpoint, phải cấp dư pod) bằng Flink, giảm chi phí hơn một nửa [[zalando-2026-chuyen-sang-flink]]. Cũng năm 2025, một client nội bộ hợp lệ với vài chục query aggregation mỗi giây đã "DoS" cluster Elasticsearch của search [[zalando-2025-query-tu-dos-search]]. Năm 2024, việc scale Elasticsearch theo lịch bị kẹt ba sáng liên tiếp vì hai bug của operator [[zalando-2024-autoscale-elasticsearch]]. Ở phía vận hành, từ 2019 Zalando gom playbook incident (thủ tục giảm cấp được chủ sở hữu kinh doanh duyệt trước) về một chỗ; đến 2023 có hơn 1.200 playbook cho 100+ team trực [[zalando-2023-incident-playbooks]]. Sớm hơn, năm 2016, hệ tích hợp đối tác Java/SOAP chỉ có backend được lên kế hoạch làm lại thành API REST trên AWS kèm giao diện cho đối tác tự quản lý [[zalando-2016-merchant-center-rebuild]]. Từ 2023, nhóm datastore đọc hàng nghìn postmortem bằng một pipeline LLM nhiều tầng và rút ra rằng incident chủ yếu đến từ cách dùng (cấu hình, capacity) [[zalando-2025-phan-tich-postmortem-bang-ai]]; cùng giai đoạn, mảng quảng cáo chia ngân sách theo biến thể để thí nghiệm trên thị trường hai phía đáng tin [[zalando-2026-zms-budget-split]]. Năm 2022, Zalando Payments tách việc phát event khỏi synchronous request bằng transactional outbox dựa trên DynamoDB Streams và Lambda, chấp nhận event lệch thứ tự để request chỉ còn phụ thuộc DynamoDB [[zalando-2022-transactional-outbox-dynamodb]]. Cuối 2024 Partner Tech migrate thư viện UI component bằng LLM, cần bảng ánh xạ do người kiểm vì code không chứa ý đồ thiết kế [[zalando-2025-llm-migrate-thu-vien-ui]].
+Năm 2016 Zalando dựng microservices CRUD phát event mà không có read API: mỗi team tự replay stream và dựng bản sao, sinh nhiều source of truth; event Offer trễ tới 30 phút dịp Cyber Week. Từ 2022 họ gom về Product Read API (cache + consistent hashing, p99 dưới 10 ms) [[zalando-2025-event-driven-sang-api]]. Ở mảng khác, "microservice hôm qua thành monolith hôm nay": team Returns tách logic trả hàng khỏi một monolith bằng **parallel run** [[zalando-2021-parallel-run]]. Năm 2026 họ thay join stream tự viết (không checkpoint, phải cấp dư pod) bằng Flink, giảm chi phí hơn một nửa [[zalando-2026-chuyen-sang-flink]]. Cũng năm 2025, một client nội bộ hợp lệ với vài chục query aggregation mỗi giây đã "DoS" cluster Elasticsearch của search [[zalando-2025-query-tu-dos-search]]. Năm 2024, việc scale Elasticsearch theo lịch bị kẹt ba sáng liên tiếp vì hai bug của operator [[zalando-2024-autoscale-elasticsearch]]. Ở phía vận hành, từ 2019 Zalando gom playbook incident (thủ tục giảm cấp được chủ sở hữu kinh doanh duyệt trước) về một chỗ; đến 2023 có hơn 1.200 playbook cho 100+ team trực [[zalando-2023-incident-playbooks]]. Sớm hơn, năm 2016, hệ tích hợp đối tác Java/SOAP chỉ có backend được lên kế hoạch làm lại thành API REST trên AWS kèm giao diện cho đối tác tự quản lý [[zalando-2016-merchant-center-rebuild]]. Từ 2023, nhóm datastore đọc hàng nghìn postmortem bằng một pipeline LLM nhiều tầng và rút ra rằng incident chủ yếu đến từ cách dùng (cấu hình, capacity) [[zalando-2025-phan-tich-postmortem-bang-ai]]; cùng giai đoạn, mảng quảng cáo chia ngân sách theo biến thể để thí nghiệm trên thị trường hai phía đáng tin [[zalando-2026-zms-budget-split]]. Năm 2022, Zalando Payments tách việc phát event khỏi synchronous request bằng transactional outbox dựa trên DynamoDB Streams và Lambda, chấp nhận event lệch thứ tự để request chỉ còn phụ thuộc DynamoDB [[zalando-2022-transactional-outbox-dynamodb]]. Cuối 2024 Partner Tech migrate thư viện UI component bằng LLM, cần bảng ánh xạ do người kiểm vì code không chứa ý đồ thiết kế [[zalando-2025-llm-migrate-thu-vien-ui]]. Năm 2020 Postgres Operator có connection pooler riêng, sau khi đo ảnh hưởng của việc đặt pod chung core [[zalando-2020-pgbouncer-kubernetes]].
 
 ## Timeline
 Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
@@ -16,7 +16,9 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 |---|---|---|---|
 | 2016 | 2. Tăng trưởng | Microservices CRUD + event stream sản phẩm, không có read API. | [[zalando-2025-event-driven-sang-api]] |
 | 2016 | 2. Tăng trưởng | Merchant Center làm lại (kế hoạch): Partner Program Java/SOAP chỉ có backend sang REST, Scala/Akka trên AWS, có frontend cho đối tác. | [[zalando-2016-merchant-center-rebuild]] |
+| 2016 | 2. Tăng trưởng | Email chọn sản phẩm lúc mở: lock Redis cho một request tính, các request khác chờ; thay sticky session khi lên AWS. | [[zalando-2016-newsletter-redis-lock]] |
 | 2019 | 3. Quy mô lớn | Gom playbook incident (chuẩn bị Cyber Week); đến 2023 hơn 1.200 playbook giảm cấp được duyệt trước. | [[zalando-2023-incident-playbooks]] |
+| 2020 | 3. Quy mô lớn | Postgres Operator thêm PgBouncer thành component riêng; đo được hai instance chung core vật lý làm latency gần gấp đôi. | [[zalando-2020-pgbouncer-kubernetes]] |
 | 2021 | 4. Điều chỉnh | Tách logic trả hàng khỏi monolith bằng parallel run, ngưỡng nhất quán theo từng endpoint. | [[zalando-2021-parallel-run]] |
 | 2022 | 4. Điều chỉnh | PODS: tách Product khỏi Offer; Product Read API, cache theo consistent hashing + bounded load; team theo CQRS. | [[zalando-2025-event-driven-sang-api]] |
 | 2022 | 3. Quy mô lớn | Transactional outbox trên AWS: DynamoDB Streams làm outbox, Lambda phát lên Nakadi, SQS DLQ + CronJob gửi lại; không giữ thứ tự event. | [[zalando-2022-transactional-outbox-dynamodb]] |
@@ -31,6 +33,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[cache-va-invalidation]]
 - [[chi-phi-ha-tang]]
 - [[coding-agent-trong-engineering]]
+- [[connection-pooling-va-database-proxy]]
 - [[event-driven-va-message-queue]]
 - [[giao-dich-phan-tan]]
 - [[ha-tang-tim-kiem]]
@@ -39,6 +42,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[load-shedding-va-backpressure]]
 - [[migration-khong-downtime]]
 - [[monolith-va-microservices]]
+- [[notification-platform]]
 - [[pipeline-du-lieu-va-analytics]]
 - [[quan-ly-fleet-va-migrate-code]]
 - [[realtime-va-fan-out]]

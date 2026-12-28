@@ -41,6 +41,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[chi-phi-ha-tang]]
 - [[chon-database-theo-workload]]
 - [[ci-va-build-quy-mo-lon]]
+- [[connection-pooling-va-database-proxy]]
 - [[deploy-va-release-an-toan]]
 - [[do-tin-cay-va-multi-region]]
 - [[event-driven-va-message-queue]]

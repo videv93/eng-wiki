@@ -28,6 +28,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 ## Concept liên quan
 - [[chi-phi-ha-tang]]
 - [[ci-va-build-quy-mo-lon]]
+- [[connection-pooling-va-database-proxy]]
 - [[do-tin-cay-va-multi-region]]
 - [[event-driven-va-message-queue]]
 - [[giao-dich-phan-tan]]

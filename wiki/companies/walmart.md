@@ -27,5 +27,6 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[giao-dich-phan-tan]]
 - [[hot-partition-va-thundering-herd]]
 - [[mo-hinh-hoa-du-lieu]]
+- [[order-inventory-va-reservation]]
 - [[pipeline-du-lieu-va-analytics]]
 - [[stream-processing]]

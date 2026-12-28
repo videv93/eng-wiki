@@ -86,3 +86,4 @@ Với một DB quan hệ, `BEGIN … COMMIT` lo hết. Khi dữ liệu bị chia
 - Liên hệ: [[event-driven-va-message-queue]] (event và CDC thay giao dịch xuyên service; outbox: Grammarly 2023 nhắc tên, Clear Street 2020 kể cách làm).
 - Đọc sâu (trả phí): [[dong-ho-la-mot-dependency]] (khi thứ tự dựa vào timestamp: Cassandra LWW, Chrono, fbclock).
 - Liên hệ: [[ledger-va-doi-soat-tien]] (ghi sổ và chứng minh sổ đúng), [[event-sourcing-va-cqrs]] (lưu chuỗi thay đổi, version và idempotency key).
+- Liên hệ: [[order-inventory-va-reservation]] (giữ chỗ và trừ tồn kho trong một transaction hay qua hai hệ).

@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "2. Lõi dữ liệu & mở rộng"
 url: "https://tech.instacart.com/predicting-real-time-availability-of-200-million-grocery-items-in-us-canada-stores-61f43a16eafe"
 tags: "item availability, not found, XGBoost, mean encoding, long tail, batch scoring, Snowflake, feature caching, Postgres"
-concepts: ["nen-tang-ml"]
+concepts: ["nen-tang-ml", "order-inventory-va-reservation"]
 fulltext: true
 ---
 # Predicting the real-time availability of 200 million grocery items
@@ -35,4 +35,5 @@ fulltext: true
 
 ## Liên quan
 - [[nen-tang-ml]]
+- [[order-inventory-va-reservation]]
 - Thế hệ sau: [[instacart-2023-item-availability-ml]] · [[instacart-2023-item-availability-kien-truc]]

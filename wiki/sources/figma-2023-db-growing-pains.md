@@ -6,7 +6,7 @@ stage: "2. Tăng trưởng"
 difficulty: "Trung bình"
 url: "https://www.figma.com/blog/how-figma-scaled-to-multiple-databases/"
 tags: "Database, Postgres, Vertical partitioning"
-concepts: ["sharding-va-tach-database", "migration-khong-downtime", "scale-doc-truoc"]
+concepts: ["sharding-va-tach-database", "migration-khong-downtime", "scale-doc-truoc", "connection-pooling-va-database-proxy"]
 fulltext: true
 ---
 # The growing pains of database architecture
@@ -67,3 +67,4 @@ Theo Figma: giảm rủi ro bất ổn mà không hy sinh độ tin cậy ("khô
 - [[migration-khong-downtime]]
 - [[scale-doc-truoc]]
 - [[figma-2024-horizontal-sharding]]
+- [[connection-pooling-va-database-proxy]]

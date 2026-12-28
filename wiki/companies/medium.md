@@ -27,4 +27,5 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[load-shedding-va-backpressure]]
 - [[monolith-va-microservices]]
 - [[nen-tang-noi-bo-cho-service]]
+- [[notification-platform]]
 - [[pipeline-du-lieu-va-analytics]]

@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "2. Lõi dữ liệu & mở rộng"
 url: "https://medium.engineering/scaling-email-infrastructure-for-medium-digest-254223c883b8"
 tags: "SQS, Queue, Fan-out, Bursty traffic, Autoscaling, Rate limit, Sunset"
-concepts: ["event-driven-va-message-queue", "hot-partition-va-thundering-herd", "load-shedding-va-backpressure"]
+concepts: ["event-driven-va-message-queue", "hot-partition-va-thundering-herd", "load-shedding-va-backpressure", "notification-platform"]
 fulltext: true
 ---
 # Scaling Email Infrastructure for Medium Digest
@@ -42,6 +42,7 @@ fulltext: true
 - Hướng tiếp theo Medium nêu: tăng rate từ từ (10 → 20 → 40 … → 500) thay vì nhảy một phút, hoặc cho phép retry an toàn.
 
 ## Liên quan
+- [[notification-platform]]
 - [[medium-2018-microservice-architecture]] (hai năm trước: chuyển sang microservice) · [[medium-2015-hotspot-dynamodb]]
 - [[gitlab-2019-tyranny-of-the-clock]] (cùng mẫu: tải dồn vào mốc giờ)
 - [[event-driven-va-message-queue]] · [[hot-partition-va-thundering-herd]] · [[load-shedding-va-backpressure]]
