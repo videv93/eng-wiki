@@ -18,5 +18,6 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 
 ## Concept liên quan
 - [[event-driven-va-message-queue]]
+- [[event-sourcing-va-cqrs]]
 - [[failover-va-replica]]
 - [[he-thong-do-tre-thap]]

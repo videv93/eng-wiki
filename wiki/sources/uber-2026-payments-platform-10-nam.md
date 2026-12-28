@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "Thu thập thủ công (ngoài Roadmap đọc)"
 url: "https://www.uber.com/us/en/blog/ubers-payments-platform/"
 tags: "Payments platform, Gulfstream, money order, immutability, zero-sum, double-entry, ledger, DynamoDB, entity changelog, Kafka, Cadence, LOB-agnostic, payment instrument interface, LedgerStore, entity fares, hot entity, Ledger-as-a-Service"
-concepts: ["giao-dich-phan-tan", "chon-database-theo-workload"]
+concepts: ["giao-dich-phan-tan", "chon-database-theo-workload", "ledger-va-doi-soat-tien", "event-sourcing-va-cqrs"]
 fulltext: true
 ---
 # Zero Sum by Design: 10 Years of Uber's Payments Platform
@@ -39,6 +39,8 @@ fulltext: true
 - Đặt khái niệm của nền tảng ở mức chung (money order, instrument) để mảng kinh doanh mới không chạm lõi.
 
 ## Liên quan
+- [[ledger-va-doi-soat-tien]]
+- [[event-sourcing-va-cqrs]]
 - [[giao-dich-phan-tan]] · [[chon-database-theo-workload]]
 - Cùng công ty: [[uber-2026-xu-ly-tai-khoan-thanh-toan]] · [[uber-2016-postgres-sang-mysql]]
 - Cùng bài toán: [[tigerbeetle-2024-transaction-processing]] (sổ cái bút toán kép)

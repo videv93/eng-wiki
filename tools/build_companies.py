@@ -2716,6 +2716,64 @@ for k, add, story in [
 ]:
     name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
 
+# Đợt 83 (2026-12-28): đợt đầu theo topic-queue (data modelling, ledger, event sourcing), 15 bài của 12 công ty; công ty mới: brainly
+C.update({
+"brainly": ("Brainly", """Nền tảng hỏi đáp cho học sinh, kiến trúc microservice giao tiếp bằng event. Nguồn đầu tiên trong wiki (2018) kể service Feed: queue at-least-once và không giữ thứ tự nên Feed lưu event vào PostgreSQL, dựng lại state theo timestamp, rồi ghi read model có version [[brainly-2018-content-feed-event-sourcing]].""", [
+ (2018, "2. Tăng trưởng", "Feed câu hỏi dùng event sourcing và CQRS trên PostgreSQL: UUID chống trùng, timestamp sắp thứ tự, optimistic locking theo version cho read model.", "brainly-2018-content-feed-event-sourcing"),
+]),
+})
+LABEL[("airbnb", 2021, "airbnb-2026-identity-graph")] = "2021→2026"
+for k, add, story in [
+ ("notion", [
+  (2021, "2. Tăng trưởng", "Data model block: thuộc tính tách khỏi loại, con trỏ xuống để render và con trỏ lên để tính quyền; transaction từ client qua saveTransactions, MessageStore báo version mới.", "notion-2021-data-model-block"),
+  ],
+ " Data model bên dưới các lần shard đó là block: một record cho mọi loại nội dung, hai con trỏ ngược chiều cho render và cho quyền [[notion-2021-data-model-block]]."),
+ ("shopify", [
+  (2017, "2. Tăng trưởng", "App kênh Amazon bỏ constraint không lưu order: cần giữ fulfillment tới khi Amazon xử lý xong acknowledgement và cần order gốc để chia refund theo item.", "shopify-2017-hai-domain-model-amazon"),
+  (2020, "3. Quy mô lớn", "Type 2 dimensional model cho ngôn ngữ của user, dựng từ event Kafka sau commit bằng PySpark; hướng tiếp theo là binlog.", "shopify-2020-type-2-dimensional"),
+  (2022, "3. Quy mô lớn", "Double entry transition table: mỗi lần đổi state thành hai dòng -1/+1 để đếm merchant dùng Shopify Balance bằng phép cộng.", "shopify-2022-double-entry-transition-tables"),
+  ],
+ " Ở mảng data modelling, năm 2017 app Amazon phải lưu order vì hai domain model khác độ chi tiết [[shopify-2017-hai-domain-model-amazon]]; trong warehouse, lịch sử được giữ bằng Type 2 dimensional model [[shopify-2020-type-2-dimensional]] rồi bằng transition table cộng được [[shopify-2022-double-entry-transition-tables]]."),
+ ("allegro", [
+  (2021, "3. Quy mô lớn", "Thí nghiệm data model trên MongoDB 4.4: ID số giảm khoảng nửa dung lượng so với string, tên field ngắn và bỏ null cũng giảm vì schema nằm trong từng document.", "allegro-2021-data-model-mongodb-size"),
+  ],
+ " Năm 2021 một kỹ sư đo ảnh hưởng của data model tới dung lượng MongoDB bằng dữ liệu synthetic [[allegro-2021-data-model-mongodb-size]]."),
+ ("monzo", [
+  (2024, "3. Quy mô lớn", "Incremental modelling với dbt cho hơn 3 tỉ event mỗi ngày: ít hơn 80% thời gian, 60% chi phí so với full refresh; full refresh định kỳ để sửa drift.", "monzo-2024-incremental-modelling"),
+  (2026, "4. Điều chỉnh", "Chuẩn hoá warehouse 12.000 model dbt của hơn 100 team: bốn lớp, interface khai báo, Modelgen sinh SQL, CI kiểm chuẩn; migrate khoảng 30%.", "monzo-2026-data-mesh-data-model"),
+  ],
+ " Ở data warehouse, Monzo đưa model incremental vào công cụ sinh code [[monzo-2024-incremental-modelling]], rồi năm 2026 chuẩn hoá cấu trúc model và interface giữa hơn 100 team mà không gom quyền sở hữu [[monzo-2026-data-mesh-data-model]]."),
+ ("expedia", [
+  (2018, "3. Quy mô lớn", "Hướng dẫn data modeling trên DynamoDB: liệt kê query trước khi chọn partition key, write sharding cho hot key, giá của global tables và on-demand (2018).", "expedia-2018-dynamodb-data-modeling"),
+  ],
+ " Cùng năm, một bài hướng dẫn nội bộ đưa ra cách chọn partition key trên DynamoDB từ access pattern [[expedia-2018-dynamodb-data-modeling]]."),
+ ("airbnb", [
+  (2021, "4. Điều chỉnh", "Identity graph rời key-value store sang graph database SaaS (2021), rồi sang platform nội bộ JanusGraph trên DynamoDB (từ 2024); 7 tỉ node, 11 tỉ edge (2026).", "airbnb-2026-identity-graph"),
+  ],
+ " Identity graph cho Trust & Safety đi qua ba thế hệ lưu trữ và về một graph platform nội bộ dùng JanusGraph trên DynamoDB [[airbnb-2026-identity-graph]]."),
+ ("linkedin", [
+  (2016, "3. Quy mô lớn", "Knowledge graph: chuẩn hoá chức danh, kỹ năng, công ty do 450 triệu thành viên gõ thành entity có ID; edge explicit và inferred kèm điểm tin cậy.", "linkedin-2016-knowledge-graph"),
+  ],
+ " Song song, một knowledge graph chuẩn hoá dữ liệu thành viên tự gõ thành entity và quan hệ có điểm tin cậy [[linkedin-2016-knowledge-graph]]."),
+ ("yelp", [
+  (2018, "3. Quy mô lớn", "Order search: document denormalize trên Elasticsearch dựng từ binlog MySQL qua Kafka và Flink, trễ 10–20 giây, auditor binary search hằng đêm.", "yelp-2018-fast-order-search"),
+  ],
+ " Năm 2018 Yelp tách đọc order khỏi MySQL sang document trên Elasticsearch, có topic ghép sẵn để dựng lại và auditor kiểm thiếu hụt [[yelp-2018-fast-order-search]]."),
+ ("stripe", [
+  (2024, "3. Quy mô lớn", "Ledger: log bất biến 5 tỉ event mỗi ngày, bút toán kép để kiểm các hệ nguồn (account trung gian phải về 0), đo clearing, timeliness, completeness.", "stripe-2024-ledger"),
+  ],
+ " Để chứng minh dòng tiền qua nhiều hệ là đúng, Stripe ghi mọi event vào Ledger bất biến và tìm account trung gian chưa về 0 [[stripe-2024-ledger]]."),
+ ("uber", [
+  (2024, "3. Quy mô lớn", "Kiểm thử hệ kế toán (khoảng 1,5 tỉ journal entry mỗi ngày): replay test, UAT, shadow so chênh lệch tiền, canary tối đa 2%, completeness check; 2023 không có accounting incident.", "uber-2024-accounting-data-testing"),
+  ],
+ " Hệ kế toán có chuỗi cổng riêng cho mỗi thay đổi, từ capture–replay tới shadow so bằng tiền và completeness check [[uber-2024-accounting-data-testing]]."),
+ ("grab", [
+  (2020, "3. Quy mô lớn", "Fare Storage: tách fare khỏi booking thành chuỗi event trên DynamoDB, optimistic locking theo version, transactionID chống trùng, metadata serialize ở SDK.", "grab-2020-fare-storage-event-sourcing"),
+  ],
+ " Năm 2020 fare được tách khỏi bảng booking thành service event sourcing để có audit trail và để team tự thêm loại phí [[grab-2020-fare-storage-event-sourcing]]."),
+]:
+    name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
+
 for slug, (name, story, rows) in C.items():
     p = W / "companies" / f"{slug}.md"
     srcs = sorted({r[3] for r in rows}); assert all(s in src for s in srcs), slug

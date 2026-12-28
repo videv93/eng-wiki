@@ -6,7 +6,7 @@ stage: "2. Tăng trưởng"
 difficulty: "Trung bình"
 url: "https://discord.com/blog/how-discord-stores-billions-of-messages"
 tags: "Database, NoSQL, Data modeling"
-concepts: ["chon-database-theo-workload", "sharding-va-tach-database", "hot-partition-va-thundering-herd", "migration-khong-downtime", "sinh-id-phan-tan"]
+concepts: ["chon-database-theo-workload", "sharding-va-tach-database", "hot-partition-va-thundering-herd", "migration-khong-downtime", "sinh-id-phan-tan", "mo-hinh-hoa-du-lieu"]
 fulltext: true
 ---
 # How Discord Stores Billions of Messages
@@ -40,3 +40,4 @@ Theo Discord: dữ liệu + index không còn vừa RAM; họ cần một DB ch�
 - [[hot-partition-va-thundering-herd]]
 - [[migration-khong-downtime]]
 - [[sinh-id-phan-tan]]
+- [[mo-hinh-hoa-du-lieu]]

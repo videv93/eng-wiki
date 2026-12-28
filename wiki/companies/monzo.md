@@ -2,12 +2,12 @@
 type: "company"
 name: "Monzo"
 years: "2019–2026"
-sources: 10
+sources: 12
 ---
 # Monzo
 
 ## Mạch tiến hoá
-Ngân hàng số với hơn 2.100 microservice và hơn 100 deploy/ngày; rollback tự động bằng Argo Rollouts trở thành mặc định cho mọi service [[monzo-2022-argo-rollouts]]. Để chống "stampeding herd" khi hàng triệu người mở app cùng lúc, edge proxy cắt tải có điều kiện dựa trên ETag và nguyên nhân request: gần 50% GET bỏ được với độ chính xác khoảng 90% [[monzo-2023-giam-tai-khi-spike]]. Messaging chuyển từ NSQ (không bền) sang Kafka; một client library biến Kafka thành queue bằng cách bỏ thứ tự, có dead letter và xử lý song song trong partition (2024) [[monzo-2024-queue-tren-kafka]]. Năm 2020, nền tảng tự lo kích thước service bằng VPA và HPA với ba chế độ [[monzo-2020-autoscaling]]. Cách tổ chức cũng đi theo kiến trúc nhiều service: từ đầu 2021 mỗi team tự trực cho service của mình trên nền tảng alert chung [[monzo-2022-scaling-on-call]], và năm 2022 Monzo (148 → 232 engineer) deploy hơn 100 lần mỗi ngày, kiểm soát rủi ro bằng guardrail thay vì người phê duyệt [[monzo-2022-deploy-100-lan-ngay]]. Trước bước chuyển 2022, năm 2019 họ đã thêm tuyến specialist theo mảng sau tuyến primary/shadow và bắt đầu gọi thẳng team sở hữu khi alert có chủ rõ [[monzo-2019-tien-hoa-on-call]]. Ở mảng bảo mật, năm 2019 (khoảng 1.100 microservice) hai cơ chế secret được gộp về một Vault dễ dùng hơn [[monzo-2019-quan-ly-secret]], và năm 2022 detection rule chuyển từ code Go sang Sigma để analyst tự viết [[monzo-2022-security-detection-sigma]]. Từ cuối 2025 Monzo tự xây coding agent Agent Chip để kiểm soát agent thấy gì và làm gì [[monzo-2026-agent-chip]].
+Ngân hàng số với hơn 2.100 microservice và hơn 100 deploy/ngày; rollback tự động bằng Argo Rollouts trở thành mặc định cho mọi service [[monzo-2022-argo-rollouts]]. Để chống "stampeding herd" khi hàng triệu người mở app cùng lúc, edge proxy cắt tải có điều kiện dựa trên ETag và nguyên nhân request: gần 50% GET bỏ được với độ chính xác khoảng 90% [[monzo-2023-giam-tai-khi-spike]]. Messaging chuyển từ NSQ (không bền) sang Kafka; một client library biến Kafka thành queue bằng cách bỏ thứ tự, có dead letter và xử lý song song trong partition (2024) [[monzo-2024-queue-tren-kafka]]. Năm 2020, nền tảng tự lo kích thước service bằng VPA và HPA với ba chế độ [[monzo-2020-autoscaling]]. Cách tổ chức cũng đi theo kiến trúc nhiều service: từ đầu 2021 mỗi team tự trực cho service của mình trên nền tảng alert chung [[monzo-2022-scaling-on-call]], và năm 2022 Monzo (148 → 232 engineer) deploy hơn 100 lần mỗi ngày, kiểm soát rủi ro bằng guardrail thay vì người phê duyệt [[monzo-2022-deploy-100-lan-ngay]]. Trước bước chuyển 2022, năm 2019 họ đã thêm tuyến specialist theo mảng sau tuyến primary/shadow và bắt đầu gọi thẳng team sở hữu khi alert có chủ rõ [[monzo-2019-tien-hoa-on-call]]. Ở mảng bảo mật, năm 2019 (khoảng 1.100 microservice) hai cơ chế secret được gộp về một Vault dễ dùng hơn [[monzo-2019-quan-ly-secret]], và năm 2022 detection rule chuyển từ code Go sang Sigma để analyst tự viết [[monzo-2022-security-detection-sigma]]. Từ cuối 2025 Monzo tự xây coding agent Agent Chip để kiểm soát agent thấy gì và làm gì [[monzo-2026-agent-chip]]. Ở data warehouse, Monzo đưa model incremental vào công cụ sinh code [[monzo-2024-incremental-modelling]], rồi năm 2026 chuẩn hoá cấu trúc model và interface giữa hơn 100 team mà không gom quyền sở hữu [[monzo-2026-data-mesh-data-model]].
 
 ## Timeline
 Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
@@ -23,7 +23,9 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 | 2022 | 3. Quy mô lớn | Detection rule từ hàm Go sang Sigma khi đội security tăng từ 12 lên gần 50 người; thư viện sigma-go, lint và test riêng. | [[monzo-2022-security-detection-sigma]] |
 | 2023 | 3. Quy mô lớn | Load shedding ở edge: ETag mang thời điểm tính + header nguyên nhân request; trả 304 khi quá tải. | [[monzo-2023-giam-tai-khi-spike]] |
 | 2024 | 3. Quy mô lớn | Queue trên Kafka: client library cho 400+ service, dead letter + retry theo consumer group, song song trong partition. | [[monzo-2024-queue-tren-kafka]] |
+| 2024 | 3. Quy mô lớn | Incremental modelling với dbt cho hơn 3 tỉ event mỗi ngày: ít hơn 80% thời gian, 60% chi phí so với full refresh; full refresh định kỳ để sửa drift. | [[monzo-2024-incremental-modelling]] |
 | 2025 | 3. Quy mô lớn | Agent Chip: coding agent tự xây (quyết định cuối 2025), chạy trong sandbox với một proxy ra ngoài, lớp workflow cho các đội tự gắn; khoảng 10% PR merge, hơn 1.800 task mỗi ngày (bài 8/2026). | [[monzo-2026-agent-chip]] |
+| 2026 | 4. Điều chỉnh | Chuẩn hoá warehouse 12.000 model dbt của hơn 100 team: bốn lớp, interface khai báo, Modelgen sinh SQL, CI kiểm chuẩn; migrate khoảng 30%. | [[monzo-2026-data-mesh-data-model]] |
 
 ## Concept liên quan
 - [[bao-mat-ha-tang-va-secret]]
@@ -35,7 +37,9 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[hot-partition-va-thundering-herd]]
 - [[load-shedding-va-backpressure]]
 - [[migration-khong-downtime]]
+- [[mo-hinh-hoa-du-lieu]]
 - [[monolith-va-microservices]]
 - [[nen-tang-noi-bo-cho-service]]
+- [[pipeline-du-lieu-va-analytics]]
 - [[tu-dong-hoa-van-hanh]]
 - [[xu-ly-su-co-va-on-call]]

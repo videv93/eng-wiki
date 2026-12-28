@@ -2,12 +2,12 @@
 type: "company"
 name: "Grab"
 years: "2016–2026"
-sources: 17
+sources: 18
 ---
 # Grab
 
 ## Mạch tiến hoá
-Dùng AWS từ ngày đầu (MyTeksi 2012: Rails trên EC2 + RDS MySQL) và theo Grab chỉ cần dưới 10 kỹ sư vận hành nhờ managed service [[grab-2017-aws]]. Năm 2016 họ chuyển API hành khách từ Rails sang Go theo từng endpoint bằng shadow traffic, một phần vì muốn một codebase Go chung [[grab-2016-rails-sang-go]]. Khi số service Go tăng, họ xây Grab-Kit để mọi service có chung contract, middleware, dashboard [[grab-2018-grab-kit]]. Đến 2022 tầng đơn hàng tách OLTP (DynamoDB) khỏi OLAP (MySQL) qua Kafka [[grab-2022-orders-oltp-olap]]. Về độ tin cậy, Grab dùng bulkhead theo từng thao tác và fallback có sẵn trong Grab-Kit [[grab-2019-bulkhead-fallback]]. Các bài gần đây: chuyển stream không mất dữ liệu bằng mốc thời gian trong code chung [[grab-2024-migrate-streaming]], và viết lại một service Go bằng Rust vì chi phí chứ không vì latency [[grab-2025-counter-service-rust]]. Ở data layer phân tích, năm 2026 Grab chuyển data lake từ Hive Parquet sang Apache Iceberg từng bảng, với một catalog chuyển hướng để truy vấn không vỡ khi bảng đổi định dạng [[grab-2026-data-lake-iceberg]]. Ở search, nửa cuối 2021 Grab làm lại kiến trúc từ khớp văn bản sang nhiều tầng recall và xếp hạng, với framework của nền tảng và plugin của các team [[grab-2022-search-revamp]]. Cũng năm 2026, Grab biến chất lượng dữ liệu trong data mesh thành quy trình incident tự động dựa trên hợp đồng dữ liệu [[grab-2026-data-mesh-dpi]]. Hai phần đầu của series data mesh kể phần tổ chức (chủ sở hữu, chứng nhận, chỉ số chung) [[grab-2025-data-mesh-signals-marketplace]] và các công cụ tính chứng nhận theo event [[grab-2026-data-mesh-certification]]. Trước đó (bài 2019), họ dựng cluster ELK cho log cỡ PB và phát hiện phí traffic giữa AZ chiếm khoảng 30% chi phí cluster [[grab-2019-logging-stack]]. Năm 2022, đội nền tảng ML thay cấu hình CI sinh sẵn 1.800 dòng bằng child pipeline sinh lúc chạy từ diff [[grab-2022-giam-ci-yaml]]. CI của app iOS được làm ổn định lại năm 2022 bằng cách quan sát CPU, network và tài nguyên trong UITest [[grab-2023-ios-ci-observability]]. Năm 2025–2026 Grab dùng AI cho debug build (R8) [[grab-2026-r8-debug-bang-ai]] và cho việc support của đội data warehouse bằng multi-agent [[grab-2026-agent-giam-firefighting]].
+Dùng AWS từ ngày đầu (MyTeksi 2012: Rails trên EC2 + RDS MySQL) và theo Grab chỉ cần dưới 10 kỹ sư vận hành nhờ managed service [[grab-2017-aws]]. Năm 2016 họ chuyển API hành khách từ Rails sang Go theo từng endpoint bằng shadow traffic, một phần vì muốn một codebase Go chung [[grab-2016-rails-sang-go]]. Khi số service Go tăng, họ xây Grab-Kit để mọi service có chung contract, middleware, dashboard [[grab-2018-grab-kit]]. Đến 2022 tầng đơn hàng tách OLTP (DynamoDB) khỏi OLAP (MySQL) qua Kafka [[grab-2022-orders-oltp-olap]]. Về độ tin cậy, Grab dùng bulkhead theo từng thao tác và fallback có sẵn trong Grab-Kit [[grab-2019-bulkhead-fallback]]. Các bài gần đây: chuyển stream không mất dữ liệu bằng mốc thời gian trong code chung [[grab-2024-migrate-streaming]], và viết lại một service Go bằng Rust vì chi phí chứ không vì latency [[grab-2025-counter-service-rust]]. Ở data layer phân tích, năm 2026 Grab chuyển data lake từ Hive Parquet sang Apache Iceberg từng bảng, với một catalog chuyển hướng để truy vấn không vỡ khi bảng đổi định dạng [[grab-2026-data-lake-iceberg]]. Ở search, nửa cuối 2021 Grab làm lại kiến trúc từ khớp văn bản sang nhiều tầng recall và xếp hạng, với framework của nền tảng và plugin của các team [[grab-2022-search-revamp]]. Cũng năm 2026, Grab biến chất lượng dữ liệu trong data mesh thành quy trình incident tự động dựa trên hợp đồng dữ liệu [[grab-2026-data-mesh-dpi]]. Hai phần đầu của series data mesh kể phần tổ chức (chủ sở hữu, chứng nhận, chỉ số chung) [[grab-2025-data-mesh-signals-marketplace]] và các công cụ tính chứng nhận theo event [[grab-2026-data-mesh-certification]]. Trước đó (bài 2019), họ dựng cluster ELK cho log cỡ PB và phát hiện phí traffic giữa AZ chiếm khoảng 30% chi phí cluster [[grab-2019-logging-stack]]. Năm 2022, đội nền tảng ML thay cấu hình CI sinh sẵn 1.800 dòng bằng child pipeline sinh lúc chạy từ diff [[grab-2022-giam-ci-yaml]]. CI của app iOS được làm ổn định lại năm 2022 bằng cách quan sát CPU, network và tài nguyên trong UITest [[grab-2023-ios-ci-observability]]. Năm 2025–2026 Grab dùng AI cho debug build (R8) [[grab-2026-r8-debug-bang-ai]] và cho việc support của đội data warehouse bằng multi-agent [[grab-2026-agent-giam-firefighting]]. Năm 2020 fare được tách khỏi bảng booking thành service event sourcing để có audit trail và để team tự thêm loại phí [[grab-2020-fare-storage-event-sourcing]].
 
 ## Timeline
 Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
@@ -20,6 +20,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 | 2017 | 3. Quy mô lớn | Phát hành Grab-Kit (11/2017): sinh code từ .proto, middleware chuẩn, dashboard tự sinh. | [[grab-2018-grab-kit]] |
 | 2018 | 3. Quy mô lớn | Logging ELK tự vận hành: 25 TB/ngày, hơn 400 node; field data cache, segment memory, analyzer; ghim index theo zone vì phí giữa AZ khoảng 30%. | [[grab-2019-logging-stack]] |
 | 2019 | 3. Quy mô lớn | Bulkhead (MaxConcurrentRequests theo circuit), load balancing phía client CSDP, fallback, backup service. | [[grab-2019-bulkhead-fallback]] |
+| 2020 | 3. Quy mô lớn | Fare Storage: tách fare khỏi booking thành chuỗi event trên DynamoDB, optimistic locking theo version, transactionID chống trùng, metadata serialize ở SDK. | [[grab-2020-fare-storage-event-sourcing]] |
 | 2021 | 3. Quy mô lớn | Làm lại search Deliveries: boosting → multi-recall → ranking, trộn vertical trong search, framework + plugin (bài đăng 5/2022). | [[grab-2022-search-revamp]] |
 | 2022 | 3. Quy mô lớn | Tách OLTP (DynamoDB, giữ 3 tháng) và OLAP (MySQL RDS, giữ 6 tháng) qua Kafka. | [[grab-2022-orders-oltp-olap]] |
 | 2022 | 2. Tăng trưởng | GitLab CI của repo pipeline ML: file 1.800 dòng sinh sẵn → dynamic child pipeline sinh từ git diff, giữ 50 dòng. | [[grab-2022-giam-ci-yaml]] |
@@ -43,11 +44,14 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[do-tin-cay-va-multi-region]]
 - [[doi-ngon-ngu-va-runtime]]
 - [[event-driven-va-message-queue]]
+- [[event-sourcing-va-cqrs]]
+- [[giao-dich-phan-tan]]
 - [[ha-tang-tim-kiem]]
 - [[hot-partition-va-thundering-herd]]
 - [[kien-truc-frontend]]
 - [[load-shedding-va-backpressure]]
 - [[migration-khong-downtime]]
+- [[mo-hinh-hoa-du-lieu]]
 - [[monolith-va-microservices]]
 - [[nen-tang-noi-bo-cho-service]]
 - [[observability-va-monitoring]]

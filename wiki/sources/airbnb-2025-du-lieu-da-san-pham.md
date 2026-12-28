@@ -8,7 +8,7 @@ assessed_by: wiki   # sheet "Roadmap đọc" không có stage/difficulty
 roadmap: "1. Bức tranh tổng thể"
 url: "https://airbnb.tech/uncategorized/scaling-beyond-one-how-airbnb-evolved-its-data-architecture-for-a-multi-product-world/"
 tags: "Data warehouse, Data modeling, Đa sản phẩm"
-concepts: ["chon-database-theo-workload", "monolith-va-microservices"]
+concepts: ["chon-database-theo-workload", "monolith-va-microservices", "mo-hinh-hoa-du-lieu"]
 fulltext: true
 ---
 # Scaling beyond one: How Airbnb evolved its data architecture for a multi-product world
@@ -47,3 +47,4 @@ Theo Airbnb: cân bằng giữa nhất quán (nguyên tắc tập trung) và lin
 ## Liên quan
 - [[chon-database-theo-workload]]
 - [[monolith-va-microservices]]
+- [[mo-hinh-hoa-du-lieu]]

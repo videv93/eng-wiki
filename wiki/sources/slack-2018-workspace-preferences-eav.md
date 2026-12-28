@@ -8,7 +8,7 @@ assessed_by: wiki   # sheet "Roadmap đọc" không có stage/difficulty
 roadmap: "1. Bức tranh tổng thể"
 url: "https://slack.engineering/re-architecting-slacks-workspace-preferences-how-to-move-to-an-eav-model-to-support-scalability/"
 tags: "Data model, EAV, Cache, Migration"
-concepts: ["migration-khong-downtime", "chon-database-theo-workload", "cache-va-invalidation"]
+concepts: ["migration-khong-downtime", "chon-database-theo-workload", "cache-va-invalidation", "mo-hinh-hoa-du-lieu"]
 fulltext: true
 ---
 # Re-architecting Slack's Workspace Preferences: Moving to an EAV Model
@@ -50,3 +50,4 @@ Theo Slack: một quyết định hợp lý lúc nhỏ (JSON blob) vỡ khi work
 - [[migration-khong-downtime]]
 - [[chon-database-theo-workload]]
 - [[cache-va-invalidation]]
+- [[mo-hinh-hoa-du-lieu]]

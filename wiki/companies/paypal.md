@@ -21,6 +21,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 ## Concept liên quan
 - [[chon-database-theo-workload]]
 - [[deploy-va-release-an-toan]]
+- [[mo-hinh-hoa-du-lieu]]
 - [[nen-tang-ml]]
 - [[su-co-va-postmortem]]
 - [[xu-ly-su-co-va-on-call]]

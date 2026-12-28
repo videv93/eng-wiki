@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "2. Lõi dữ liệu & mở rộng"
 url: "https://medium.com/walmartlabs/retail-graph-walmarts-product-knowledge-graph-6ef7357963bc"
 tags: "knowledge graph, entity extraction, entity linking, governance, FAISS, substitutes, Hive UDF, Hadoop, Cosmos DB, LPG vs RDF, evolutionary architecture"
-concepts: ["chon-database-theo-workload", "pipeline-du-lieu-va-analytics"]
+concepts: ["chon-database-theo-workload", "pipeline-du-lieu-va-analytics", "mo-hinh-hoa-du-lieu"]
 fulltext: true
 ---
 # Retail Graph — Walmart's Product Knowledge Graph
@@ -35,5 +35,6 @@ fulltext: true
 - Mở rộng theo từng danh mục giúp đo được giá trị sớm.
 
 ## Liên quan
+- [[mo-hinh-hoa-du-lieu]]
 - [[chon-database-theo-workload]] · [[pipeline-du-lieu-va-analytics]]
 - Graph DB ở công ty khác: [[paypal-2021-graph-database-chong-gian-lan]] · [[doximity-2022-tich-hop-neo4j]]

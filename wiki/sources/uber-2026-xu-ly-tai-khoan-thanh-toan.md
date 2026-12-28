@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "Thu thập thủ công (ngoài Roadmap đọc)"
 url: "https://www.uber.com/us/en/blog/high-throughput-processing/"
 tags: "Payments, Gulfstream, double-entry, hot key, hot account, batching window 250ms, Redis coordination, Lua, optimistic locking, async audit log, MicroUAC, Redis as time source, shadowing, traffic amplification"
-concepts: ["batching-va-round-trip", "hot-partition-va-thundering-herd", "giao-dich-phan-tan"]
+concepts: ["batching-va-round-trip", "hot-partition-va-thundering-herd", "giao-dich-phan-tan", "ledger-va-doi-soat-tien"]
 fulltext: true
 ---
 # Building High Throughput Payment Account Processing
@@ -40,6 +40,7 @@ fulltext: true
 - Shadow + so trạng thái cuối giữa hai hệ là cổng cho hệ tiền; khuếch đại shadow để tìm trần.
 
 ## Liên quan
+- [[ledger-va-doi-soat-tien]]
 - [[batching-va-round-trip]] · [[hot-partition-va-thundering-herd]] · [[giao-dich-phan-tan]]
 - Cùng công ty: [[uber-2026-payments-platform-10-nam]]
 - Cùng bài toán: [[tigerbeetle-2024-transaction-processing]]

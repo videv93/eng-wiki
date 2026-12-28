@@ -54,6 +54,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[ha-tang-tim-kiem]]
 - [[kiem-thu-do-tin-cay]]
 - [[kien-truc-frontend]]
+- [[ledger-va-doi-soat-tien]]
 - [[migration-khong-downtime]]
 - [[mo-hinh-to-chuc-sre]]
 - [[monolith-va-microservices]]

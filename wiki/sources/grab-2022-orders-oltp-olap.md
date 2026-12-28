@@ -6,7 +6,7 @@ stage: "3. Quy mô lớn"
 difficulty: "Trung bình"
 url: "https://engineering.grab.com/how-we-store-millions-orders"
 tags: "Database, OLTP vs OLAP, Kafka"
-concepts: ["chon-database-theo-workload", "hot-partition-va-thundering-herd", "chi-phi-ha-tang", "event-driven-va-message-queue"]
+concepts: ["chon-database-theo-workload", "hot-partition-va-thundering-herd", "chi-phi-ha-tang", "event-driven-va-message-queue", "mo-hinh-hoa-du-lieu"]
 fulltext: true
 ---
 # How we store and process millions of orders daily
@@ -53,3 +53,4 @@ Theo Grab: một DB không tối ưu được cả hai mẫu truy vấn; tách r
 - [[hot-partition-va-thundering-herd]]
 - [[chi-phi-ha-tang]]
 - [[event-driven-va-message-queue]]
+- [[mo-hinh-hoa-du-lieu]]

@@ -26,5 +26,6 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[failover-va-replica]]
 - [[giao-dich-phan-tan]]
 - [[hot-partition-va-thundering-herd]]
+- [[mo-hinh-hoa-du-lieu]]
 - [[pipeline-du-lieu-va-analytics]]
 - [[stream-processing]]
