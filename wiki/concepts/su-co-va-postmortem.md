@@ -157,3 +157,4 @@ Phần thiết kế để chịu lỗi (zone, region, bulkhead) nằm ở [[do-t
 - Liên hệ: [[xu-ly-su-co-va-on-call]] (quy trình, vai trò IMOC/Incident Leader, ChatOps, tổ chức trực).
 - Liên hệ: [[observability-va-monitoring]] (hệ giám sát chết cùng hệ được giám sát; đo độ đầy đủ của pipeline log).
 - Đọc sâu (trả phí): [[loi-nam-im-bi-che]] (chín incident 2019–2026 mà một lớp che giữ lỗi không hiện, từ kết nối mở, cache tới niềm tin sai của team; khung, bảng triệu chứng, checklist).
+- Đọc sâu (trả phí): [[duong-khoi-phuc-di-qua-cho-hong]] (monitoring, status page, quyền vào, công cụ deploy và bootstrap đi qua chính thứ đang hỏng, 2015–2026).
