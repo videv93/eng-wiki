@@ -26,3 +26,4 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[deploy-va-release-an-toan]]
 - [[doi-ngon-ngu-va-runtime]]
 - [[observability-va-monitoring]]
+- [[supply-chain-va-lo-hong]]

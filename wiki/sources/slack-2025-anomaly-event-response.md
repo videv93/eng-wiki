@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "4. Chuyên sâu & xu hướng mới"
 url: "https://slack.engineering/building-slacks-anomaly-event-response/"
 tags: "Anomaly Event Response, AER, audit log, anomaly, Tor exit node, data exfiltration, session fingerprint, ngưỡng theo tổ chức, chấm dứt session tự động, async job, thông báo dedup"
-concepts: ["bao-mat-ha-tang-va-secret", "xac-thuc-va-phan-quyen", "tu-dong-hoa-van-hanh"]
+concepts: ["bao-mat-ha-tang-va-secret", "xac-thuc-va-phan-quyen", "tu-dong-hoa-van-hanh", "audit-log-va-compliance"]
 fulltext: true
 ---
 # Building Slack's Anomaly Event Response
@@ -35,4 +35,5 @@ fulltext: true
 - Hành động tự động cần dấu vết nối về tín hiệu gốc và chặn vòng lặp phản ứng.
 
 ## Liên quan
+- [[audit-log-va-compliance]]
 - [[bao-mat-ha-tang-va-secret]] · [[xac-thuc-va-phan-quyen]] · [[tu-dong-hoa-van-hanh]]

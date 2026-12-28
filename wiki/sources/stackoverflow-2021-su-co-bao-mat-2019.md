@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "3. Vận hành & độ tin cậy"
 url: "https://stackoverflow.blog/2021/01/25/a-deeper-dive-into-our-may-2019-security-incident/"
 tags: "Security incident, Privilege escalation, Dev tier, Impersonation, Secret trong site settings, TeamCity, SSH key plaintext, Build server, Source code exfiltration, Traffic log, 2FA, Secret rotation, Runtime secret store"
-concepts: ["bao-mat-ha-tang-va-secret", "su-co-va-postmortem"]
+concepts: ["bao-mat-ha-tang-va-secret", "su-co-va-postmortem", "audit-log-va-compliance"]
 fulltext: true
 ---
 # A deeper dive into our May 2019 security incident
@@ -43,5 +43,6 @@ fulltext: true
 - Build server có quyền ghi vào production là tài sản giá trị nhất để chiếm.
 
 ## Liên quan
+- [[audit-log-va-compliance]]
 - [[stackoverflow-2021-ci-cd]] (cùng năm, quan điểm CI/CD sau khi tách build và deploy) · [[stackoverflow-2016-architecture]]
 - [[bao-mat-ha-tang-va-secret]] · [[su-co-va-postmortem]]

@@ -1,7 +1,7 @@
 ---
 type: concept
 name: Data retention và xoá dữ liệu
-sources: [meta-2017-logdevice, discord-2017-billions-messages, segment-2018-centrifuge, meta-2019-off-facebook-activity, shopify-2021-tokenization-xoa-pii, meta-2023-automating-data-removal, allegro-2023-3tb-xuong-100gb, allegro-2024-couchbase-ttl-replication-lag, netflix-2024-timeseries-abstraction, uber-2024-pinot-xoa-upsert, planetscale-2026-drop-table-thay-delete, inngest-2026-su-co-thang-9]
+sources: [meta-2017-logdevice, discord-2017-billions-messages, segment-2018-centrifuge, meta-2019-off-facebook-activity, shopify-2021-tokenization-xoa-pii, meta-2023-automating-data-removal, allegro-2023-3tb-xuong-100gb, allegro-2024-couchbase-ttl-replication-lag, netflix-2024-timeseries-abstraction, uber-2024-pinot-xoa-upsert, planetscale-2026-drop-table-thay-delete, inngest-2026-su-co-thang-9, harness-2020-audit-log-la-mai-mai]
 ---
 # Data retention và xoá dữ liệu
 
@@ -16,6 +16,7 @@ Xoá trông như phép ngược của ghi, nhưng phần lớn database coi xoá
 - **2017 · Discord:** một kênh xoá hàng triệu tin còn lại hàng triệu tombstone; mở kênh làm GC dừng 10 giây. [[discord-2017-billions-messages]]
 - **2018 · Segment:** queue trong MySQL xoay cả database khoảng 30 phút một lần rồi `drop table`. [[segment-2018-centrifuge]]
 - **2019 · Facebook:** warehouse không sửa được từng dòng, nên thay UID bằng một ID tách được và xoá mapping khi user yêu cầu. [[meta-2019-off-facebook-activity]]
+- **2020 · Split:** audit log phải giữ nhiều năm; gợi ý chỉ để một hai tháng gần nhất ở kho nhanh. [[harness-2020-audit-log-la-mai-mai]]
 - **2021 · Shopify:** đổi PII thành token trước khi vào warehouse; xoá mapping trong vault mất chưa tới một giây. [[shopify-2021-tokenization-xoa-pii]]
 - **2023 · Meta:** tự tìm loại dữ liệu không dùng, chặn đọc ghi một thời gian rồi mới xoá. [[meta-2023-automating-data-removal]]
 - **2023 · Allegro:** đưa 3 TB dữ liệu lịch sử ra archive, thử khôi phục trước khi xoá; shrink xong thì index phân mảnh trên 90%. [[allegro-2023-3tb-xuong-100gb]]
@@ -46,3 +47,4 @@ Xoá trông như phép ngược của ghi, nhưng phần lớn database coi xoá
 - Chưa có nguồn nêu cách chứng minh với bên kiểm toán rằng dữ liệu đã xoá ở mọi bản sao.
 - Vault token là điểm phụ thuộc mới; Shopify không nêu cách nó chịu lỗi.
 - Liên hệ: [[chi-phi-ha-tang]], [[ma-hoa-dau-cuoi-va-quyen-rieng-tu]], [[mo-hinh-hoa-du-lieu]], [[time-series-storage]].
+- Liên hệ: [[audit-log-va-compliance]] (log phải giữ nhiều năm).

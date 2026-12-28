@@ -18,6 +18,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 | 2019 | 2. Tăng trưởng | IAM theo sơ đồ tổ chức; audit IAM từ tay (3 ngày) sang chạy theo lịch, kết quả vào Slack. | [[postman-2019-audit-aws-iam]] |
 
 ## Concept liên quan
+- [[audit-log-va-compliance]]
 - [[bao-mat-ha-tang-va-secret]]
 - [[hot-partition-va-thundering-herd]]
 - [[migration-khong-downtime]]

@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "Thu thập thủ công (ngoài Roadmap đọc)"
 url: "https://www.uber.com/us/en/blog/superuser-gateway-guardrails/"
 tags: "Privileged access, superuser, HDFS, GCS, OCI, peer review, Git-backed workflow, CI validation, impact estimation, remote execution, attribution, read-only path"
-concepts: ["xac-thuc-va-phan-quyen", "bao-mat-ha-tang-va-secret"]
+concepts: ["xac-thuc-va-phan-quyen", "bao-mat-ha-tang-va-secret", "audit-log-va-compliance"]
 fulltext: true
 ---
 # Superuser Gateway: Guardrails for Privileged Command Execution
@@ -38,5 +38,6 @@ fulltext: true
 - Giữ fast path cho thao tác chỉ đọc để rào chắn không bị ghét bỏ.
 
 ## Liên quan
+- [[audit-log-va-compliance]]
 - [[xac-thuc-va-phan-quyen]] · [[bao-mat-ha-tang-va-secret]]
 - Cùng công ty: [[uber-2025-quan-ly-secret-multi-cloud]] · [[uber-2023-abac-charter]] · [[uber-2026-database-federation-hive]]

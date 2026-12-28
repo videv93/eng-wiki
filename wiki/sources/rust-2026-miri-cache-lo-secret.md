@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "2. Lõi dữ liệu & mở rộng"
 url: "https://blog.rust-lang.org/2026/09/21/github-actions-leaking-secrets-when-miri-output-is-cached/"
 tags: "GitHub Actions cache, target/, Miri, Environment variable, Secret leak, PR đọc cache, Cache poisoning, Ecosystem scan"
-concepts: ["bao-mat-ha-tang-va-secret", "ci-va-build-quy-mo-lon"]
+concepts: ["bao-mat-ha-tang-va-secret", "ci-va-build-quy-mo-lon", "supply-chain-va-lo-hong"]
 fulltext: true
 ---
 # GitHub Actions leaking secrets when Miri output is cached
@@ -38,6 +38,7 @@ fulltext: true
 - Đây là chiều ngược của bài toán cache CI: thứ lọt vào input không chỉ phá khoá cache mà còn mang secret theo.
 
 ## Liên quan
+- [[supply-chain-va-lo-hong]]
 - [[rust-2020-ci-sang-github-actions]] · [[rust-2025-crates-io-session-cookie]]
 - [[soundcloud-2019-gradle-cache-miss-phan-2]] (khác biệt môi trường lọt vào output cache)
 - [[bao-mat-ha-tang-va-secret]] · [[ci-va-build-quy-mo-lon]]

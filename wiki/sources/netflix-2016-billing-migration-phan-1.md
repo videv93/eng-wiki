@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "4. Hành trình tiến hoá"
 url: "https://netflixtechblog.com/netflix-billing-migration-to-aws-451fba085a4"
 tags: "Oracle, Cassandra, MySQL, data center sang AWS, SOX, GoldenGate, DRBD, comparator, migrate theo quốc gia, async, purge dữ liệu"
-concepts: ["migration-khong-downtime", "chon-database-theo-workload", "monolith-va-microservices"]
+concepts: ["migration-khong-downtime", "chon-database-theo-workload", "monolith-va-microservices", "cloud-migration"]
 fulltext: true
 ---
 # Netflix Billing Migration to AWS
@@ -41,5 +41,6 @@ fulltext: true
 - Đổi tích hợp sync sang bất đồng bộ trước khi migrate biến "downtime của hệ sau" thành "trễ xử lý" mà người dùng không thấy.
 
 ## Liên quan
+- [[cloud-migration]]
 - [[migration-khong-downtime]] · [[chon-database-theo-workload]] · [[monolith-va-microservices]]
 - Bức tranh migration chung: [[netflix-2016-cloud-migration]]

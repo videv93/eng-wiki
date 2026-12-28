@@ -68,5 +68,6 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[multi-tenancy-va-co-lap-tenant]]
 - [[quan-ly-fleet-va-migrate-code]]
 - [[su-co-va-postmortem]]
+- [[supply-chain-va-lo-hong]]
 - [[tach-compute-va-storage]]
 - [[xac-thuc-va-phan-quyen]]

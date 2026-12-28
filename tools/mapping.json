@@ -6245,6 +6245,73 @@
   ],
   "zalando-2021-technical-debt": [
    "deprecation-va-technical-debt"
+  ],
+  "slack-2016-syscall-audit": [
+   "audit-log-va-compliance",
+   "bao-mat-ha-tang-va-secret",
+   "observability-va-monitoring"
+  ],
+  "netflix-2018-phat-hien-lo-credential-aws": [
+   "audit-log-va-compliance",
+   "bao-mat-ha-tang-va-secret"
+  ],
+  "harness-2020-audit-log-la-mai-mai": [
+   "audit-log-va-compliance",
+   "data-retention-va-xoa-du-lieu"
+  ],
+  "epilot-2024-audit-log-clickhouse": [
+   "audit-log-va-compliance"
+  ],
+  "cloudflare-2025-audit-log-tu-dong": [
+   "audit-log-va-compliance",
+   "api-gateway-va-bff"
+  ],
+  "go-2022-chong-supply-chain": [
+   "supply-chain-va-lo-hong",
+   "ci-va-build-quy-mo-lon"
+  ],
+  "shopify-2022-dependency-confusion": [
+   "supply-chain-va-lo-hong",
+   "quan-ly-fleet-va-migrate-code"
+  ],
+  "lyft-2022-vulnerability-cascade": [
+   "supply-chain-va-lo-hong",
+   "quan-ly-fleet-va-migrate-code"
+  ],
+  "zalando-2023-sbom": [
+   "supply-chain-va-lo-hong"
+  ],
+  "posthog-2025-shai-hulud": [
+   "supply-chain-va-lo-hong",
+   "su-co-va-postmortem",
+   "bao-mat-ha-tang-va-secret"
+  ],
+  "tanstack-2026-npm-compromise": [
+   "supply-chain-va-lo-hong",
+   "su-co-va-postmortem",
+   "ci-va-build-quy-mo-lon"
+  ],
+  "capitalone-2017-mobile-len-aws": [
+   "cloud-migration",
+   "migration-khong-downtime"
+  ],
+  "spotify-2019-roi-data-center-gcp": [
+   "cloud-migration",
+   "migration-khong-downtime"
+  ],
+  "atlassian-2020-identity-len-aws": [
+   "cloud-migration",
+   "monolith-va-microservices",
+   "migration-khong-downtime"
+  ],
+  "airbnb-2021-hieu-qua-chi-phi-cloud": [
+   "cloud-migration",
+   "chi-phi-ha-tang"
+  ],
+  "basecamp-2023-roi-cloud": [
+   "cloud-migration",
+   "migration-khong-downtime",
+   "chi-phi-ha-tang"
   ]
  },
  "url_slug": {
@@ -7698,7 +7765,23 @@
   "https://stripe.com/blog/api-versioning": "stripe-2017-api-versioning",
   "https://shopify.engineering/refactoring-legacy-code-strangler-fig-pattern": "shopify-2020-strangler-fig",
   "https://www.uber.com/blog/piranha/": "uber-2020-piranha-xoa-flag",
-  "https://engineering.zalando.com/posts/2021/11/technical-debt.html": "zalando-2021-technical-debt"
+  "https://engineering.zalando.com/posts/2021/11/technical-debt.html": "zalando-2021-technical-debt",
+  "https://slack.engineering/syscall-auditing-at-scale/": "slack-2016-syscall-audit",
+  "https://netflixtechblog.com/netflix-cloud-security-detecting-credential-compromise-in-aws-9493d6fd373a": "netflix-2018-phat-hien-lo-credential-aws",
+  "https://www.harness.io/blog/complexities-of-building-audit-logs": "harness-2020-audit-log-la-mai-mai",
+  "https://dev.to/epilot/building-a-scalable-audit-log-system-with-aws-and-clickhouse-jn5": "epilot-2024-audit-log-clickhouse",
+  "https://blog.cloudflare.com/introducing-automatic-audit-logs/": "cloudflare-2025-audit-log-tu-dong",
+  "https://go.dev/blog/supply-chain": "go-2022-chong-supply-chain",
+  "https://shopify.engineering/fixing-dependency-confusion-ruby-applications": "shopify-2022-dependency-confusion",
+  "https://eng.lyft.com/vulnerability-management-at-lyft-enforcing-the-cascade-part-1-234d1561b994": "lyft-2022-vulnerability-cascade",
+  "https://engineering.zalando.com/posts/2023/04/how-sboms-change-the-dependency-game.html": "zalando-2023-sbom",
+  "https://posthog.com/blog/nov-24-shai-hulud-attack-post-mortem": "posthog-2025-shai-hulud",
+  "https://tanstack.com/blog/npm-supply-chain-compromise-postmortem": "tanstack-2026-npm-compromise",
+  "https://medium.com/capital-one-tech/moving-one-of-capital-ones-largest-customer-facing-apps-to-aws-668d797af6fc": "capitalone-2017-mobile-len-aws",
+  "https://engineering.atspotify.com/2019/12/views-from-the-cloud-a-history-of-spotifys-journey-to-the-cloud-part-1-2": "spotify-2019-roi-data-center-gcp",
+  "https://www.atlassian.com/engineering/migrating-the-atlassian-identity-platform-to-aws": "atlassian-2020-identity-len-aws",
+  "https://medium.com/airbnb-engineering/our-journey-towards-cloud-efficiency-9c02ba04ade8": "airbnb-2021-hieu-qua-chi-phi-cloud",
+  "https://dev.37signals.com/bringing-our-apps-back-home/": "basecamp-2023-roi-cloud"
  },
  "skipped": {
   "https://engineering.zalando.com/posts/2016/07/scaling-our-tech-organization-and-architecture.html": "chỉ là link video talk, không có nội dung",
@@ -8102,6 +8185,16 @@
   "https://tigerbeetle.com/blog/2021-08-30-three-clocks-are-better-than-one": "đợt 89: nhà cung cấp giải thích lựa chọn clock trong thiết kế, không kể vận hành thật",
   "https://tigerbeetle.com/blog/2025-10-21-clockless-time": "đợt 89: 461 từ, dưới ngưỡng",
   "https://shopify.engineering/technical-debt-25-percent-rule": "đợt 89: ý kiến về cách chia thời gian, không có số liệu hay kết quả",
-  "https://shopify.engineering/introducing-the-deprecation-toolkit": "đợt 89: 822 từ, dưới ngưỡng"
+  "https://shopify.engineering/introducing-the-deprecation-toolkit": "đợt 89: 822 từ, dưới ngưỡng",
+  "https://www.warpstream.com/blog/audit-logs-for-warpstream-full-visibility-into-every-action-on-your-clusters": "đợt 90: 913 từ, dưới ngưỡng",
+  "https://goteleport.com/blog/how-to-tie-kubernetes-logs-to-individual-engineers/": "đợt 90: bài của nhà cung cấp, hướng dẫn cấu hình từng bước trên cluster mẫu, không phải vận hành thật",
+  "https://neon.com/blog/postgres-logging-vs-pgaudit": "đợt 90: bài của nhà cung cấp so sánh tính năng Postgres logging và PGAudit trên dữ liệu mẫu",
+  "https://www.linkedin.com/blog/engineering/security/how-linkedin-elevated-its-risk-and-compliance-platform-to-improv": "đợt 90: quy trình quản trị rủi ro trên một nền tảng mua ngoài, không có cơ chế kỹ thuật",
+  "https://go.dev/blog/vuln": "đợt 90: 546 từ, dưới ngưỡng",
+  "https://www.wiz.io/blog/rust-supply-chain-attack-on-arrayref-significant-overlap-with-dprk-campaigns": "đợt 90: 796 từ, dưới ngưỡng",
+  "https://sourcegraph.com/blog/dependency-prefix-supply-chain-risk": "đợt 90: bài của nhà cung cấp, hướng dẫn kèm giới thiệu sản phẩm, không kể vận hành thật",
+  "https://www.godaddy.com/engineering/2021/05/07/godaddys-journey-to-the-cloud/": "đợt 90: giới thiệu portal nội bộ và văn hoá, không có cơ chế hay chỗ hỏng",
+  "https://medium.com/slalom-build/crafting-secure-aws-environments-using-an-aws-multi-account-environment-1163910b8919": "đợt 90: hướng dẫn chung của công ty tư vấn về AWS multi-account",
+  "https://medium.com/agoda-engineering/scaling-vulnerability-management-across-a-thousand-image-repositories-402c27196bf5": "đợt 90: thử Dependabot trên một image mẫu, chưa giải được bài toán"
  }
 }

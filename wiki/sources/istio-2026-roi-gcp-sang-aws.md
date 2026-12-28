@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "4. Hành trình tiến hoá"
 url: "https://istio.io/latest/blog/2026/retirement-of-gcp/"
 tags: "Migration, Scream test, Brownout, Container registry, Helm chart, Signing key, GCP, AWS, Deprecation"
-concepts: ["migration-khong-downtime"]
+concepts: ["migration-khong-downtime", "cloud-migration"]
 fulltext: true
 ---
 # ACTION REQUIRED FOR GOOGLE CONTAINER REGISTRY USERS, scream tests, and our move to AWS
@@ -35,5 +35,6 @@ fulltext: true
 - Đổi khoá ký cũng là một migration: phải công bố ánh xạ phiên bản → khoá và giữ lock cũ cho bản cũ.
 
 ## Liên quan
+- [[cloud-migration]]
 - [[kubernetes-2026-viet-lai-image-promoter]] (hạ tầng phát hành image của một dự án CNCF khác)
 - [[migration-khong-downtime]]

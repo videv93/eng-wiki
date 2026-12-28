@@ -6,7 +6,7 @@ stage: "3. Quy mô lớn"
 difficulty: "Dễ"
 url: "https://about.netflix.com/en/news/completing-the-netflix-cloud-migration"
 tags: "Hạ tầng, Cloud, Độ tin cậy"
-concepts: ["do-tin-cay-va-multi-region", "migration-khong-downtime", "monolith-va-microservices", "chi-phi-ha-tang", "su-co-va-postmortem"]
+concepts: ["do-tin-cay-va-multi-region", "migration-khong-downtime", "monolith-va-microservices", "chi-phi-ha-tang", "su-co-va-postmortem", "cloud-migration"]
 fulltext: true
 ---
 # Completing the Netflix Cloud Migration
@@ -44,3 +44,4 @@ Theo Netflix: không thể lắp server đủ nhanh để theo kịp tăng trư�
 - [[monolith-va-microservices]]
 - [[chi-phi-ha-tang]]
 - [[su-co-va-postmortem]]
+- [[cloud-migration]]

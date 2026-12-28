@@ -451,6 +451,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[sharding-va-tach-database]]
 - [[stream-processing]]
 - [[su-co-va-postmortem]]
+- [[supply-chain-va-lo-hong]]
 - [[tach-compute-va-storage]]
 - [[thu-nghiem-ab-va-experimentation]]
 - [[time-series-storage]]

@@ -29,6 +29,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 | 2026 | 4. Điều chỉnh | Chuẩn hoá warehouse 12.000 model dbt của hơn 100 team: bốn lớp, interface khai báo, Modelgen sinh SQL, CI kiểm chuẩn; migrate khoảng 30%. | [[monzo-2026-data-mesh-data-model]] |
 
 ## Concept liên quan
+- [[audit-log-va-compliance]]
 - [[bao-mat-ha-tang-va-secret]]
 - [[cache-va-invalidation]]
 - [[chi-phi-ha-tang]]

@@ -1939,7 +1939,7 @@ C.update({
 "box": ("Box", """Dịch vụ lưu trữ và chia sẻ file cho doanh nghiệp; nguồn duy nhất trong wiki là bài 11/2018 về hạ tầng analytics. Box coi S3 là source of truth cho dữ liệu analytics, nên tính nhất quán cuối của `list()` (lúc đó) biến thành nguy cơ mất dữ liệu ở bước dedupe và ETL; họ viết Snitch, một filesystem kế thừa S3A với metastore DynamoDB, và phải ép mọi thành phần dùng nó qua cấu hình Hadoop chung [[box-2018-snitch-s3-consistency]].""", [
  (2017, "3. Quy mô lớn", "Snitch: S3A + metastore DynamoDB phát hiện và chờ list nhất quán, salt lock chống hot partition, ép qua core-site.xml; chạy hơn một năm (bài 11/2018).", "box-2018-snitch-s3-consistency"),
 ]),
-"basecamp": ("Basecamp", """Phần mềm quản lý dự án (37signals); hai nguồn trong wiki đều là báo cáo incident gửi khách. Tháng 3/2019 network incident phía nhà cung cấp cloud làm Basecamp 2 và search của Basecamp 3 offline khoảng 8,5 giờ, vì đường chính, đường dự phòng và đường tạm cùng đi qua nhà cung cấp đó [[basecamp-2019-search-outage]]. Cuối 8/2020, ba incident trong năm ngày ở hai data center on-prem: hai đường network "độc lập" chung một điểm ở nhà mạng, Redis liên DC rơi vào vòng resync, hardware load balancer crash và router không theo kịp failover; họ tính chuyển sang software load balancer [[basecamp-2020-ba-su-co-mot-tuan]].""", [
+"basecamp": ("Basecamp", """Phần mềm quản lý dự án (37signals); hai nguồn đầu trong wiki là báo cáo incident gửi khách. Tháng 3/2019 network incident phía nhà cung cấp cloud làm Basecamp 2 và search của Basecamp 3 offline khoảng 8,5 giờ, vì đường chính, đường dự phòng và đường tạm cùng đi qua nhà cung cấp đó [[basecamp-2019-search-outage]]. Cuối 8/2020, ba incident trong năm ngày ở hai data center on-prem: hai đường network "độc lập" chung một điểm ở nhà mạng, Redis liên DC rơi vào vòng resync, hardware load balancer crash và router không theo kịp failover; họ tính chuyển sang software load balancer [[basecamp-2020-ba-su-co-mot-tuan]].""", [
  (2019, "3. Quy mô lớn", "Network incident nhà cung cấp cloud: Basecamp 2 và search Basecamp 3 offline khoảng 8,5 giờ; mọi đường dự phòng cùng nhà cung cấp.", "basecamp-2019-search-outage"),
  (2020, "3. Quy mô lớn", "Ba incident trong 5 ngày: phụ thuộc ẩn giữa hai nhà mạng, Redis vượt replication buffer, hardware LB crash + router không đồng bộ; kế hoạch thay LB phần cứng bằng phần mềm.", "basecamp-2020-ba-su-co-mot-tuan"),
 ]),
@@ -3075,6 +3075,74 @@ for k, add, story in [
   (2021, "3. Quy mô lớn", "Phiên trực nợ kỹ thuật hằng tuần của team Merchant Orders; backlog hơn 70 ticket bắt đầu giảm.", "zalando-2021-technical-debt"),
   ],
  " Năm 2021, một team đưa việc dọn nợ kỹ thuật thành phiên trực hằng tuần [[zalando-2021-technical-debt]]."),
+]:
+    name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
+
+# Đợt 90 (2026-12-28): topic audit log, supply chain, cloud migration; 16 bài của 16 công ty, công ty mới: harness, epilot, posthog, tanstack
+C.update({
+"harness": ("Harness", "Nền tảng CI/CD và feature flag. Nguồn duy nhất trong wiki viết ở Split năm 2020, nay nằm trên blog Harness: bài học thiết kế audit log cho khách enterprise, khi log đã ghi ra thì không đổi được nữa [[harness-2020-audit-log-la-mai-mai]].", [
+ (2020, "2. Tăng trưởng", "Split thống nhất cấu trúc audit log, thêm log quản trị và webhook.", "harness-2020-audit-log-la-mai-mai"),
+]),
+"epilot": ("epilot", "SaaS chạy serverless trên AWS. Nguồn duy nhất trong wiki (2024) kể cách dựng audit log từ event của API Gateway, sau khi không trả lời được khách ai đã xoá cấu hình [[epilot-2024-audit-log-clickhouse]].", [
+ (2024, "2. Tăng trưởng", "Audit log qua middleware chung, SQS, Lambda và ClickHouse.", "epilot-2024-audit-log-clickhouse"),
+]),
+"posthog": ("PostHog", "Nền tảng analytics open source. Nguồn duy nhất trong wiki là postmortem cuối 2025: một pull request từ bên ngoài lấy được token của bot, và package npm của PostHog thành một điểm xuất phát của worm Shai-Hulud 2.0 [[posthog-2025-shai-hulud]].", [
+ (2025, "2. Tăng trưởng", "Package npm bị đăng bản độc hại do workflow chạy code của pull request có kèm secret.", "posthog-2025-shai-hulud"),
+]),
+"tanstack": ("TanStack", "Bộ thư viện JavaScript open source. Nguồn duy nhất trong wiki là postmortem tháng 5/2026: cache của CI bị đầu độc làm workflow phát hành đăng 84 version độc hại, dù không token npm nào bị đánh cắp [[tanstack-2026-npm-compromise]].", [
+ (2026, "2. Tăng trưởng", "84 version độc hại của 42 package lên npm qua cache của GitHub Actions và token OIDC.", "tanstack-2026-npm-compromise"),
+]),
+})
+LABEL[("spotify", 2015, "spotify-2019-roi-data-center-gcp")] = "2015→2018"
+for k, add, story in [
+ ("slack", [
+  (2016, "3. Quy mô lớn", "go-audit thu syscall của khoảng 5.500 instance về một nơi để phát hiện xâm nhập.", "slack-2016-syscall-audit"),
+  ],
+ " Từ 2016, team bảo mật đã thu syscall của mọi server về một nơi bằng go-audit [[slack-2016-syscall-audit]]."),
+ ("netflix", [
+  (2018, "3. Quy mô lớn", "Phát hiện credential EC2 bị dùng ngoài máy gốc, chỉ bằng CloudTrail.", "netflix-2018-phat-hien-lo-credential-aws"),
+  ],
+ " Năm 2018, team bảo mật công bố cách dùng CloudTrail để phát hiện credential bị lấy cắp [[netflix-2018-phat-hien-lo-credential-aws]]."),
+ ("cloudflare", [
+  (2025, "3. Quy mô lớn", "Audit log ghi tự động tại API Gateway; độ phủ từ 75% lên 95%.", "cloudflare-2025-audit-log-tu-dong"),
+  ],
+ " Đầu 2025, việc ghi audit log chuyển từ từng team sang API Gateway [[cloudflare-2025-audit-log-tu-dong]]."),
+ ("go", [
+  (2022, "3. Quy mô lớn", "Thiết kế module và Checksum Database để dependency độc hại khó lan.", "go-2022-chong-supply-chain"),
+  ],
+ " Năm 2022, nhóm Go giải thích vì sao toolchain không tự nâng version và không chạy code lúc cài [[go-2022-chong-supply-chain]]."),
+ ("shopify", [
+  (2022, "3. Quy mô lớn", "Vá dependency confusion cho khoảng 600 ứng dụng Ruby bằng plugin Bundler và CLI trên CI.", "shopify-2022-dependency-confusion"),
+  ],
+ " Đầu 2022, khoảng 600 ứng dụng Ruby được vá dependency confusion bằng công cụ tự mở pull request [[shopify-2022-dependency-confusion]]."),
+ ("lyft", [
+  (2022, "3. Quy mô lớn", "Graph các container image cho biết lỗ hổng đến từ image cha nào; chỉ quét thứ đang chạy.", "lyft-2022-vulnerability-cascade"),
+  ],
+ " Năm 2022, team bảo mật dùng graph để lần lỗ hổng tới đúng image cha đã mang nó vào [[lyft-2022-vulnerability-cascade]]."),
+ ("zalando", [
+  (2023, "3. Quy mô lớn", "SBOM của mọi ứng dụng được deploy nằm trong data lake.", "zalando-2023-sbom"),
+  ],
+ " Năm 2023, SBOM của mọi ứng dụng vào data lake để biết ngay ai dính một lỗ hổng [[zalando-2023-sbom]]."),
+ ("capitalone", [
+  (2017, "3. Quy mô lớn", "Backend mobile lên AWS theo từng nấc traffic, từ 1% tới 50% rồi thêm region.", "capitalone-2017-mobile-len-aws"),
+  ],
+ " Trước đó, năm 2017 họ kể việc đưa backend mobile lên AWS theo từng phần trăm traffic [[capitalone-2017-mobile-len-aws]]."),
+ ("spotify", [
+  (2015, "3. Quy mô lớn", "Dời 2.000 service sang GCP bằng lift and shift và sprint hai tuần; đóng bốn data center.", "spotify-2019-roi-data-center-gcp"),
+  ],
+ " Trước tất cả những việc đó, từ 2015 tới 2018 Spotify dời khỏi bốn data center sang GCP [[spotify-2019-roi-data-center-gcp]]."),
+ ("atlassian", [
+  (2020, "3. Quy mô lớn", "Identity Platform rời data center: business logic đi trước, dữ liệu là pha riêng.", "atlassian-2020-identity-len-aws"),
+  ],
+ " Năm 2020, họ kể cách dời Identity Platform lên AWS, code trước và dữ liệu sau [[atlassian-2020-identity-len-aws]]."),
+ ("airbnb", [
+  (2021, "4. Điều chỉnh", "Gắn chi phí AWS với từng chủ và mua Savings Plan tập trung; chi phí hosting giảm 63,5 triệu USD trong chín tháng.", "airbnb-2021-hieu-qua-chi-phi-cloud"),
+  ],
+ " Năm 2021, Airbnb kể cách kéo chi phí AWS xuống sau khi nó tăng nhanh hơn doanh thu [[airbnb-2021-hieu-qua-chi-phi-cloud]]."),
+ ("basecamp", [
+  (2023, "4. Điều chỉnh", "Ba ứng dụng cũ rời Kubernetes trên cloud về máy riêng, deploy bằng mrsk.", "basecamp-2023-roi-cloud"),
+  ],
+ " Đầu 2023, 37signals đưa ba ứng dụng cũ từ EKS về data center của mình, và viết mrsk để deploy [[basecamp-2023-roi-cloud]]."),
 ]:
     name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
 

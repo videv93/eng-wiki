@@ -17,4 +17,5 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 | 2026 | 4. Điều chỉnh | Rời GCP sang AWS: image chỉ còn ở Docker Hub, chart ở blob.istio.io/ghcr.io, khoá ký mới; scream test 1 → 3 → 6 → 24 giờ. | [[istio-2026-roi-gcp-sang-aws]] |
 
 ## Concept liên quan
+- [[cloud-migration]]
 - [[migration-khong-downtime]]

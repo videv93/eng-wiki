@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "2. Lõi dữ liệu & mở rộng"
 url: "https://monzo.com/blog/2022/08/05/scaling-our-security-detection-pipeline-with-sigma"
 tags: "Detection rule, Sigma, Detection as code, SIEM, Security alerting, Go, YAML, CI, Audit event"
-concepts: ["bao-mat-ha-tang-va-secret"]
+concepts: ["bao-mat-ha-tang-va-secret", "audit-log-va-compliance"]
 fulltext: true
 ---
 # Scaling our security detection pipeline with Sigma
@@ -38,5 +38,6 @@ fulltext: true
 - Rời ngôn ngữ lập trình là mất công cụ đi kèm (lint, test, CI); phải tính phần dựng lại vào chi phí.
 
 ## Liên quan
+- [[audit-log-va-compliance]]
 - [[monzo-2019-quan-ly-secret]] · [[figma-2024-permissions-dsl]] · [[uber-2023-abac-charter]] · [[discord-2026-osprey-rule-engine]] (rule an toàn dạng khai báo ở quy mô lớn)
 - [[bao-mat-ha-tang-va-secret]]

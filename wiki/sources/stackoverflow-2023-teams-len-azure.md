@@ -8,7 +8,7 @@ assessed_by: wiki   # sheet "Roadmap đọc" không có stage/difficulty
 roadmap: "4. Hành trình tiến hoá"
 url: "https://stackoverflow.blog/2023/08/30/journey-to-the-cloud-part-i-migrating-stack-overflow-teams-to-azure/"
 tags: "Cloud migration, Multi-tenant, Bảo mật"
-concepts: ["migration-khong-downtime", "chi-phi-ha-tang"]
+concepts: ["migration-khong-downtime", "chi-phi-ha-tang", "cloud-migration"]
 fulltext: true
 ---
 # Journey to the cloud part I: Migrating Stack Overflow Teams to Azure
@@ -57,3 +57,4 @@ Xem phần Bối cảnh. Đáng chú ý: lý do là **tuân thủ và vận hàn
 ## Liên quan
 - [[migration-khong-downtime]]
 - [[chi-phi-ha-tang]]
+- [[cloud-migration]]

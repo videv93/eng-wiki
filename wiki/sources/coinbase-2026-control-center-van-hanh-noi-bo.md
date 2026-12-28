@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "1. Bức tranh tổng thể"
 url: "https://www.coinbase.com/blog/how-coinbase-built-a-governed-platform-for-internal-operations"
 tags: "Internal tools, Admin tool, Authorization, Fail closed, Just-in-time access, Audit log, Multi-party approval, Rate limiting, Middleware chain, Contract-first"
-concepts: ["xac-thuc-va-phan-quyen", "nen-tang-noi-bo-cho-service"]
+concepts: ["xac-thuc-va-phan-quyen", "nen-tang-noi-bo-cho-service", "audit-log-va-compliance"]
 fulltext: false
 read_via: browser
 ---
@@ -48,5 +48,6 @@ read_via: browser
 - Platform tập trung tránh thành bottleneck bằng cách để phần mở rộng phổ biến là đổi cấu hình, phần hiếm là một công thức cố định.
 
 ## Liên quan
+- [[audit-log-va-compliance]]
 - [[coinbase-2026-temporal-cloud]] · [[coinbase-2018-odin-deployer]] · [[linkedin-2019-authorization-quy-mo]] · [[uber-2023-abac-charter]] · [[clickhouse-2023-internal-data-warehouse]] (quyền khẩn cấp tự hết hạn)
 - [[xac-thuc-va-phan-quyen]] · [[nen-tang-noi-bo-cho-service]]

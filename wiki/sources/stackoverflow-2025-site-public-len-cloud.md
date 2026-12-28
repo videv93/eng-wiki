@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "4. Hành trình tiến hoá"
 url: "https://stackoverflow.blog/2025/08/28/moving-the-public-stack-overflow-sites-to-the-cloud-part-1/"
 tags: "Cloud migration, GCP, Kubernetes, Windows containers, SQL Server on VM, Memorystore, Elasticsearch on Kubernetes, Cloudflare, Snowflake, Load test, Terraform, Octopus, CNAB, Hard deadline"
-concepts: ["migration-khong-downtime", "load-test-va-capacity", "chi-phi-ha-tang"]
+concepts: ["migration-khong-downtime", "load-test-va-capacity", "chi-phi-ha-tang", "cloud-migration"]
 fulltext: true
 ---
 # Moving the public Stack Overflow sites to the cloud: Part 1
@@ -53,3 +53,4 @@ Theo bài: với hạ tầng phức tạp, PII/GDPR và app gắn chặt vào da
 - [[migration-khong-downtime]]
 - [[load-test-va-capacity]]
 - [[chi-phi-ha-tang]]
+- [[cloud-migration]]
