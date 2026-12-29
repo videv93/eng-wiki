@@ -31,6 +31,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[deploy-va-release-an-toan]]
 - [[do-tin-cay-va-multi-region]]
 - [[event-driven-va-message-queue]]
+- [[idempotency-va-dedup]]
 - [[migration-khong-downtime]]
 - [[multi-tenancy-va-co-lap-tenant]]
 - [[object-storage-va-file-system]]

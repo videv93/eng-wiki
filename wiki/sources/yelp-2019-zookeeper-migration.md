@@ -8,7 +8,7 @@ assessed_by: wiki
 roadmap: "2. Lõi dữ liệu & mở rộng"
 url: "https://engineeringblog.yelp.com/2019/01/migrating-kafkas-zookeeper-with-no-downtime.html"
 tags: "Kafka, ZooKeeper, Migration, Quorum"
-concepts: ["event-driven-va-message-queue", "migration-khong-downtime"]
+concepts: ["event-driven-va-message-queue", "migration-khong-downtime", "consensus-va-consistency"]
 fulltext: true
 ---
 # Dời Kafka sang ZooKeeper riêng bằng cách tách đôi một ensemble (Yelp, 2019)
@@ -42,4 +42,5 @@ Sau bước tách không quay lại được nếu không chép dữ liệu gi�
 - Khi quy trình có điểm không quay lại thì diễn tập nhiều lần trên cluster dựng tạm (vì lúc thật không có đường lùi).
 
 ## Liên quan
+- [[consensus-va-consistency]]
 - [[event-driven-va-message-queue]] · [[migration-khong-downtime]]

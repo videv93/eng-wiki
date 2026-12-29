@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "3. Vận hành & độ tin cậy"
 url: "https://etcd.io/blog/2017/etcd-deployments-on-aws/"
 tags: "etcd, Raft, AWS, EC2, EBS, Instance store, Auto Scaling Group, Availability Zone, Snapshot, Quorum, Capacity planning"
-concepts: ["failover-va-replica", "do-tin-cay-va-multi-region", "tach-compute-va-storage"]
+concepts: ["failover-va-replica", "do-tin-cay-va-multi-region", "tach-compute-va-storage", "consensus-va-consistency"]
 fulltext: true
 ---
 # Deployment of etcd on AWS EC2
@@ -37,5 +37,6 @@ fulltext: true
 - Replication không thay được snapshot: snapshot đẩy ra ngoài (S3) là đường lui khi mất quorum.
 
 ## Liên quan
+- [[consensus-va-consistency]]
 - [[google-2006-chubby]] · [[openai-2021-kubernetes-7500-node]] · [[kubernetes-2026-storage-version-migration]]
 - [[failover-va-replica]] · [[do-tin-cay-va-multi-region]] · [[tach-compute-va-storage]]

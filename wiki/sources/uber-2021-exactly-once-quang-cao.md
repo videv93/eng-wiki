@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "3. Hệ phân tán & độ tin cậy"
 url: "https://www.uber.com/us/en/blog/real-time-exactly-once-ad-event-processing/"
 tags: "Flink, Kafka, Pinot, Exactly-once, Checkpoint, Upsert"
-concepts: ["giao-dich-phan-tan", "stream-processing"]
+concepts: ["giao-dich-phan-tan", "stream-processing", "idempotency-va-dedup"]
 fulltext: true
 ---
 # Đếm click quảng cáo đúng một lần qua Flink, Kafka và Pinot (Uber, 2021)
@@ -45,5 +45,6 @@ UUID ngẫu nhiên vẫn dùng được, vì nó chỉ có hiệu lực khi mess
 - Khi chọn chu kỳ checkpoint thì coi nó là latency của sản phẩm (vì người đọc chỉ thấy dữ liệu đã commit).
 
 ## Liên quan
+- [[idempotency-va-dedup]]
 - [[giao-dich-phan-tan]] · [[stream-processing]]
 - [[jepsen-2022-redpanda-21-10-1]] (kiểm exactly-once của giao thức Kafka)

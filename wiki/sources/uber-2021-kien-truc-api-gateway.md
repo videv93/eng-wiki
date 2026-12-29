@@ -26,7 +26,7 @@ Mọi app của Uber đi qua một gateway chung. Kỹ sư khai báo endpoint tr
 2. **Middleware** lo xác thực, rate limit, đổi trường. Một middleware lỗi thì cắt ngang và trả luôn. Có một nhóm bắt buộc cho mọi endpoint.
 3. **Endpoint handler** kiểm tra và ghép request sang dạng của backend.
 4. **Client** gọi backend, có circuit breaker, retry và timeout.
-5. Response đi ngược lại đúng các tầng đó.
+5. Response đi ngược lại đúng các layer đó.
 
 ## Chọn sinh code thay vì đọc config lúc chạy
 Kong hay Envoy đọc config rồi phục vụ động. Uber đi hướng kia: YAML và Thrift được sinh thành code Go lúc build, theo một dependency graph client → middleware → endpoint. Nhờ đó endpoint HTTP có thể gọi backend gRPC, và cùng file Thrift còn sinh ra tài liệu lẫn code cho app mobile. CI chặn thay đổi schema không tương thích ngược.

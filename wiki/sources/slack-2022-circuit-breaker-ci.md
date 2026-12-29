@@ -11,7 +11,7 @@ tags: "Circuit breaker, CI/CD, Cascading failure, Prometheus"
 concepts: ["load-shedding-va-backpressure", "ci-va-build-quy-mo-lon"]
 fulltext: true
 ---
-# Circuit breaker ở tầng orchestration cho CI/CD (Slack, 2022)
+# Circuit breaker ở orchestration layer cho CI/CD (Slack, 2022)
 
 **[[slack]] · 2022 · 3. Quy mô lớn · Độ khó: Trung bình** — [bài gốc](https://slack.engineering/circuit-breakers/)
 

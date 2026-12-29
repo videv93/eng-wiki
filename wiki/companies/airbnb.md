@@ -55,6 +55,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[giao-dich-phan-tan]]
 - [[ha-tang-tim-kiem]]
 - [[hot-partition-va-thundering-herd]]
+- [[idempotency-va-dedup]]
 - [[key-value-store]]
 - [[ledger-va-doi-soat-tien]]
 - [[load-shedding-va-backpressure]]

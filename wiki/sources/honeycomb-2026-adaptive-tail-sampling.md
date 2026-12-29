@@ -36,7 +36,7 @@ Khi thử ghép với một sampler khác phía trước, số ước tính lệ
 Buffer đầy thì trace cũ nhất bị đẩy ra, nhưng vẫn được chạy qua rule, nên lỗi vẫn được giữ. Với tải gấp 70 lần trên buffer cố tình để nhỏ, process không bị kill vì hết RAM. Một replica xử lý khoảng 100.000 span mỗi giây với 0,3 core.
 
 ## Cái giá
-- Mọi span của một trace phải tới **cùng một instance**, nên cần thêm một tầng chia tải theo trace ID.
+- Mọi span của một trace phải tới **cùng một instance**, nên cần thêm một load balancing layer theo trace ID.
 - RAM chặn theo số trace và số span, không theo byte. Giới hạn span mỗi trace bớt 36% RAM nhưng thêm 34% CPU.
 - Đổi rule phải restart. Mỗi instance chỉ học từ phần traffic của mình.
 

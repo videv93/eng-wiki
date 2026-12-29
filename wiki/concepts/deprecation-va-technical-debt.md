@@ -26,7 +26,7 @@ Thêm code thì có người đòi, bỏ code thì không. Flag cũ, endpoint c�
 | Strangler fig | Tách dần dữ liệu và code khỏi khối lớn | Một thời gian có hai nơi giữ dữ liệu | [[shopify-2020-strangler-fig]] |
 | Tắt từng endpoint | Service cũ còn vài nơi gọi | Phần đuôi ít traffic rất khó tìm | [[linkedin-2017-khai-tu-inbox-war]] |
 | Tự động sinh diff xoá | Một kiểu nợ lặp lại nhiều lần | Phải có mẫu code cố định, người duyệt | [[uber-2020-piranha-xoa-flag]] [[meta-2023-automating-dead-code-cleanup]] |
-| Giữ lại sau lớp chuyển đổi | Bên gọi nằm ngoài công ty | Nuôi mãi các module cũ | [[stripe-2017-api-versioning]] |
+| Giữ lại sau transformation layer | Bên gọi nằm ngoài công ty | Nuôi mãi các module cũ | [[stripe-2017-api-versioning]] |
 
 ## Quy tắc rút ra
 1. **Gom nơi gọi vào một interface trước khi đổi bên trong.** [[shopify-2020-strangler-fig]]

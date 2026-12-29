@@ -3227,7 +3227,7 @@ for k, add, story in [
   ],
  " Rate limiter của API chuyển sang Redis, lộ ra hai lỗi về expiry và đồng hồ [[github-2021-rate-limiter-redis]]."),
  ("slack", [
-  (2022, "3. Quy mô lớn", "Circuit breaker ở tầng orchestration của CI/CD để hoãn hoặc bỏ việc khi dependency quá tải.", "slack-2022-circuit-breaker-ci"),
+  (2022, "3. Quy mô lớn", "Circuit breaker ở orchestration layer của CI/CD để hoãn hoặc bỏ việc khi dependency quá tải.", "slack-2022-circuit-breaker-ci"),
   ],
  " Trong CI/CD, circuit breaker ở hệ điều phối chặn incident dây chuyền [[slack-2022-circuit-breaker-ci]]."),
  ("cloudflare", [
@@ -3552,6 +3552,50 @@ for k, add, story in [
   (2021, "4. Điều chỉnh", "LedgerStore đổi nền từ DynamoDB sang Docstore: 250 tỉ bản ghi, khoảng 300 TB.", "uber-2021-dynamodb-sang-docstore"),
   ],
  " Năm 2021, LedgerStore rời DynamoDB sang Docstore và chứng minh bằng checksum của từng cửa sổ thời gian [[uber-2021-dynamodb-sang-docstore]]. Năm 2023, một SSD cache trong DataNode giúp HDFS chuyển sang đĩa dung lượng lớn [[uber-2023-hdfs-datanode-cache]]. Năm 2024, HDFS Balancer được sửa thuật toán để theo kịp việc tháo node liên tục [[uber-2024-can-bang-hdfs-datanode]]."),
+]:
+    name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
+
+# Đợt 99 (2026-12-29): topic consensus và consistency, cùng phần đầu của idempotency và dedup; 10 bài của 10 công ty, công ty mới: chartio, materialize, mixpanel
+C.update({
+"chartio": ("Chartio", "Công ty làm công cụ dashboard chạy query trên database của khách. Nguồn duy nhất trong wiki (2018) kể cách dùng lock trên Redis để nhiều server không cùng chạy một query [[chartio-2018-lock-chong-query-trung]].", [
+ (2018, "2. Tăng trưởng", "Lock trên Redis theo khoá cache để gộp các query trùng.", "chartio-2018-lock-chong-query-trung"),
+]),
+"materialize": ("Materialize", "Nhà cung cấp database streaming. Nguồn duy nhất trong wiki (2026) kể một metastable failure do isolation SERIALIZABLE của PostgreSQL, và cách thay nó bằng một bất biến có chứng minh [[materialize-2026-log-linearizable-read-committed]].", [
+ (2026, "4. Điều chỉnh", "Kho metadata trên PostgreSQL chuyển từ SERIALIZABLE sang READ COMMITTED mà vẫn linearizable.", "materialize-2026-log-linearizable-read-committed"),
+]),
+"mixpanel": ("Mixpanel", "Công ty phân tích sản phẩm, tự viết database cột. Nguồn duy nhất trong wiki (2019) kể cách dời việc dedup từ lúc nhận sang lúc compaction và lúc đọc [[mixpanel-2019-dedup-luc-doc]].", [
+ (2019, "3. Quy mô lớn", "Dedup lúc compaction và lúc đọc, không giới hạn cửa sổ thời gian.", "mixpanel-2019-dedup-luc-doc"),
+]),
+})
+for k, add, story in [
+ ("monzo", [
+  (2017, "2. Tăng trưởng", "etcd chín node trên ba zone, thay máy mà không đổi danh sách thành viên.", "monzo-2017-etcd-tu-phuc-hoi"),
+  ],
+ " Trước đó, năm 2017, Monzo cho mỗi node etcd một tên và một ổ đĩa cố định để Kubernetes tự hồi phục [[monzo-2017-etcd-tu-phuc-hoi]]."),
+ ("zalando", [
+  (2016, "2. Tăng trưởng", "Solr trên AWS không dùng ZooKeeper: ba load balancer và health check đếm document.", "zalando-2016-solr-khong-zookeeper"),
+  ],
+ " Năm 2016, team Recommendations đưa Solr lên AWS mà bỏ ZooKeeper, để health check quyết định máy nào phục vụ [[zalando-2016-solr-khong-zookeeper]]."),
+ ("appian", [
+  (2019, "3. Quy mô lớn", "Jepsen lộ ba vấn đề: leader mất chức oan, lệnh ghi lỗi mà vẫn có hiệu lực, message trùng làm hệ kẹt.", "appian-2019-jepsen-chaos-testing-phan-3"),
+  ],
+ " Kết quả là ba vấn đề được lộ ra, và hai trong số đó được sửa [[appian-2019-jepsen-chaos-testing-phan-3]]."),
+ ("flyio", [
+  (2022, "4. Điều chỉnh", "Một Consul toàn cầu sinh hơn 10 Gbps traffic; thêm `attache`, chuyển tải và sức khoẻ sang gossip.", "flyio-2022-consul-toan-cau"),
+  ],
+ " Năm 2022, Fly.io kể vì sao một Consul toàn cầu không hợp với platform của họ [[flyio-2022-consul-toan-cau]]."),
+ ("neon", [
+  (2022, "2. Tăng trưởng", "Replicate WAL sang safekeeper theo Paxos, bầu cử theo Raft.", "neon-2022-paxos-thay-raft"),
+  ],
+ " Năm 2022, Neon giải thích vì sao compute không có đĩa thì hợp với Paxos hơn Raft [[neon-2022-paxos-thay-raft]]."),
+ ("redpanda", [
+  (2022, "3. Quy mô lớn", "Đổi thành viên Raft theo thứ tự thêm trước, bớt sau.", "redpanda-2022-raft-reconfiguration"),
+  ],
+ " Năm 2022, Redpanda sửa cách đổi thành viên Raft để partition không mất khả năng chịu lỗi giữa chừng [[redpanda-2022-raft-reconfiguration]]."),
+ ("segment", [
+  (2017, "3. Quy mô lớn", "Dedup event bằng Kafka và RocksDB, cửa sổ bốn tuần, thay Memcached.", "segment-2017-dedup-kafka-rocksdb"),
+  ],
+ " Năm 2017, việc bỏ event trùng rời Memcached sang RocksDB trên từng worker Kafka [[segment-2017-dedup-kafka-rocksdb]]."),
 ]:
     name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
 

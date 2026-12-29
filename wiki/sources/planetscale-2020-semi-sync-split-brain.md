@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "3. Hệ phân tán & độ tin cậy"
 url: "https://planetscale.com/blog/mysql-semi-sync-replication-durability-consistency-and-split-brains"
 tags: "Semi-sync, MySQL, Split-brain, Durability, Quorum"
-concepts: ["failover-va-replica"]
+concepts: ["failover-va-replica", "consensus-va-consistency"]
 fulltext: true
 ---
 # Semi-sync giữ được dữ liệu, nhưng không ngăn được split-brain (PlanetScale, 2020)
@@ -50,4 +50,5 @@ Mỗi lệnh ghi chờ replica nhanh nhất, và thiếu replica thì ngừng nh
 
 ## Liên quan
 - [[failover-va-replica]]
+- [[consensus-va-consistency]]
 - [[meta-2023-mysql-raft]] (thay semi-sync bằng consensus theo đa số)

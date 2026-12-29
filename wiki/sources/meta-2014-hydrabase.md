@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "3. Vận hành & độ tin cậy"
 url: "https://engineering.fb.com/2014/06/05/core-infra/hydrabase-the-evolution-of-hbase-facebook/"
 tags: "HBase, HydraBase, Raft, Quorum, Region server, Witness, Failover, WAL"
-concepts: ["failover-va-replica", "do-tin-cay-va-multi-region"]
+concepts: ["failover-va-replica", "do-tin-cay-va-multi-region", "consensus-va-consistency"]
 fulltext: true
 ---
 # HydraBase – The evolution of HBase@Facebook (2014)
@@ -33,5 +33,6 @@ fulltext: true
 - Witness giữ log cho quorum mà không tốn một bản dữ liệu đầy đủ.
 
 ## Liên quan
+- [[consensus-va-consistency]]
 - [[failover-va-replica]] · [[do-tin-cay-va-multi-region]]
 - [[meta-2011-messages-back-end]] · [[meta-2023-mysql-raft]]

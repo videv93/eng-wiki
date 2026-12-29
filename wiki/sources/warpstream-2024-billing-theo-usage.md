@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "1. Bức tranh tổng thể"
 url: "https://www.warpstream.com/blog/anatomy-of-a-serverless-usage-based-billing-system"
 tags: "Usage-based billing, Metering, Orb, Idempotency key, Checkpoint, In-memory aggregation, Proxy, NLB client IP preservation, Egress, Serverless, BYOC"
-concepts: ["batching-va-round-trip", "chi-phi-ha-tang", "multi-tenancy-va-co-lap-tenant"]
+concepts: ["batching-va-round-trip", "chi-phi-ha-tang", "multi-tenancy-va-co-lap-tenant", "idempotency-va-dedup"]
 fulltext: true
 ---
 # Anatomy of a serverless usage-based billing system
@@ -41,5 +41,6 @@ fulltext: true
 
 ## Liên quan
 - [[multi-tenancy-va-co-lap-tenant]]
+- [[idempotency-va-dedup]]
 - [[stripe-2026-stripe-credits]] · [[grammarly-2023-billing-platform]] · [[stripe-2025-realtime-analytics-billing]] · [[warpstream-2025-grafana-labs-kien-truc]]
 - [[batching-va-round-trip]] · [[chi-phi-ha-tang]]

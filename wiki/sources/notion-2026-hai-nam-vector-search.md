@@ -16,7 +16,7 @@ fulltext: true
 
 **[[notion]] · 2026 · 4. Điều chỉnh · Độ khó: Khó** — [bài gốc](https://www.notion.com/blog/two-years-of-vector-search-at-notion)
 
-> Số liệu là theo Notion, 2026. Bài không nêu số tiền tuyệt đối ngoài mức vài triệu USD mỗi năm.
+> Số liệu là theo Notion, 2026.
 
 ## Bối cảnh
 Notion AI Q&A ra mắt tháng 11/2023. Vector được shard theo workspace ID trên cluster trả tiền theo thời gian chạy, gộp cả storage lẫn compute. Có hai đường nạp: Spark cho dữ liệu cũ, Kafka cho từng lần sửa trang, trễ dưới một phút.
@@ -29,7 +29,7 @@ Notion AI Q&A ra mắt tháng 11/2023. Vector được shard theo workspace ID t
 5. **Từ 7/2025: tự chạy embedding model trên Ray**, thôi trả tiền cả Spark lẫn API. Bước này còn đang triển khai; mức giảm hơn 90% chi phí embedding là **dự kiến**.
 
 ## Cái giá
-Nhiều generation giúp qua giai đoạn tăng nóng nhưng làm vận hành phức tạp và tốn tiền. Bài không nêu recall trước và sau khi đổi engine hay đổi model.
+Nhiều generation giúp qua giai đoạn tăng nóng nhưng làm vận hành phức tạp và tốn tiền. Bài không nêu recall trước và sau khi đổi engine hay đổi model, cũng không nêu số tiền tuyệt đối ngoài mức vài triệu USD mỗi năm.
 
 ## Bài học cho SWE
 - Khi index đầy mà không kịp chia lại thì mở bộ mới cho khách mới (vì ghi mới có chỗ ngay, dữ liệu cũ không phải dời).

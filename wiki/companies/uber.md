@@ -114,6 +114,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[ha-tang-tim-kiem]]
 - [[he-thong-do-tre-thap]]
 - [[hot-partition-va-thundering-herd]]
+- [[idempotency-va-dedup]]
 - [[key-value-store]]
 - [[kiem-thu-do-tin-cay]]
 - [[ledger-va-doi-soat-tien]]

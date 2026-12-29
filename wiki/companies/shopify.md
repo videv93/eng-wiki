@@ -52,6 +52,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[event-driven-va-message-queue]]
 - [[giao-dich-phan-tan]]
 - [[hot-partition-va-thundering-herd]]
+- [[idempotency-va-dedup]]
 - [[kien-truc-frontend]]
 - [[ledger-va-doi-soat-tien]]
 - [[load-shedding-va-backpressure]]

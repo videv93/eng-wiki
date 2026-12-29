@@ -40,14 +40,14 @@ Không cần fork hay sửa Kafka.
 Allegro chuyển mọi broker sang XFS; số produce request vượt SLO 65 ms giảm 82% (2024).
 
 ## Vì sao
-Một lần ghi chậm giữ lock của log, các request sau cùng partition xếp hàng dù lần ghi của chúng nhanh. Nên P999 của riêng lần ghi file dưới 1 ms vẫn đi cùng latency request rất xấu.
+Một lần ghi chậm giữ lock của log, các request sau cùng partition xếp hàng dù lần ghi của chúng nhanh. Vì vậy dù P999 của riêng lần ghi file dưới 1 ms, latency của request vẫn rất xấu.
 
 ## Cái giá
 Đổi file system là phải chuyển từng broker. Bài không nêu chi phí của việc đó hay nhược điểm của XFS.
 
 ## Bài học cho SWE
 - Khi percentile tổng hợp không giải thích được tail latency thì truy từng request (vì một lần chậm hiếm có thể kéo theo nhiều request qua lock).
-- Khi nghi tầng dưới ứng dụng thì dùng dynamic tracing (vì không phải sửa và deploy lại ứng dụng).
+- Khi nghi layer dưới ứng dụng thì dùng dynamic tracing (vì không phải sửa và deploy lại ứng dụng).
 
 ## Liên quan
 - [[event-driven-va-message-queue]] · [[he-thong-do-tre-thap]]

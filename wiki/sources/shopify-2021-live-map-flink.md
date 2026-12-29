@@ -41,7 +41,7 @@ Load test đã chỉ ra Redis sẽ là bottleneck khi số message và số conn
 Hai đặc điểm của dữ liệu cho thấy queue ở đó là thừa: mất vài đường cong không sao, và các con số chỉ cần **giá trị mới nhất**. Hướng cho năm sau là Flink ghi snapshot định kỳ vào một kho, web tier nạp vào cache rồi trả cho trình duyệt.
 
 ## Cái giá
-Hệ có thêm một tầng mà chưa bỏ được tầng cũ, nên phải lo backpressure ở ba chỗ: trong Flink, trong Cricket, và giữa Cricket với web.
+Hệ có thêm một layer mà chưa bỏ được layer cũ, nên phải lo backpressure ở ba chỗ: trong Flink, trong Cricket, và giữa Cricket với web.
 
 ## Bài học cho SWE
 - Khi không kịp thay hệ cũ thì đặt bộ lọc phía trước (vì giảm tải đầu vào ít rủi ro hơn viết lại).

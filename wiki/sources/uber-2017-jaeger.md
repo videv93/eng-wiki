@@ -31,7 +31,7 @@ Mùa thu 2015 Uber có khoảng 500 microservice, đầu 2017 đã hơn 2.000. M
 ## Những quyết định gỡ rào cản
 - **Tự viết client** cho Go, Java, Python và Node.js. Thư viện có sẵn do nhiều người duy trì, API khác nhau và không chắc nói chuyện được với nhau. Mỗi pull request đều kiểm thử tương thích giữa các ngôn ngữ.
 - **Backend quyết định sampling**, client hỏi định kỳ. Chủ service khó biết tỉ lệ nào hợp lý, vì một service traffic vừa phải vẫn có thể gọi xuống nơi fan-out lớn. Tỉ lệ cố định cũng không hợp với traffic lên xuống theo ngày.
-- **Agent trên mỗi host.** Bản đầu bắt client kéo theo cả tầng discovery, làm các team ngại dùng. Sau đó client chỉ gửi UDP tới agent cục bộ, agent lo phần còn lại.
+- **Agent trên mỗi host.** Bản đầu bắt client kéo theo cả discovery layer, làm các team ngại dùng. Sau đó client chỉ gửi UDP tới agent cục bộ, agent lo phần còn lại.
 - **Bỏ nốt giao diện Zipkin**, vì nó buộc dữ liệu theo format cũ, chỉ có cây span, không biểu diễn được đồ thị tổng quát.
 
 ## Kết quả

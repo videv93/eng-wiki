@@ -34,7 +34,7 @@ Allegro bán 100 điện thoại với giá 1 złoty đúng 12 giờ trưa, và 
 - **Connection pool và file descriptor** cạn ở vài backend, dù CPU và RAM còn.
 
 ## Sửa lâu dài
-Đổi cách cluster đặt trước tài nguyên, chỉnh pool, retry và ngưỡng breaker, thêm một lớp circuit breaker sau frontend, và cho backend trả bản đơn giản cache được khi tải cao.
+Đổi cách cluster đặt trước tài nguyên, chỉnh pool, retry và ngưỡng breaker, thêm một circuit breaker layer sau frontend, và cho backend trả bản đơn giản cache được khi tải cao.
 
 Bài không nêu số request hay kích thước cluster.
 

@@ -29,7 +29,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 | 2021 | 3. Quy mô lớn | Incident 4/1/2021: Transit Gateway quá tải sau kỳ nghỉ, autoscale và provision-service làm tệ thêm, dashboard phụ thuộc TGW. | [[slack-2021-su-co-4-1-2021]] |
 | 2021 | 3. Quy mô lớn | Kiến trúc cell: sau gray failure một AZ (6/2021), silo service theo AZ và rút traffic khỏi AZ bằng trọng số Envoy trong vài giây (bài 2023). | [[slack-2023-kien-truc-cell]] |
 | 2022 | 3. Quy mô lớn | Incident 2-22-22: restart Consul agent làm cache churn, query scatter qua mọi shard Vitess, cascading failure; throttle boot rồi nới dần. | [[slack-2022-su-co-2-22-22]] |
-| 2022 | 3. Quy mô lớn | Circuit breaker ở tầng orchestration của CI/CD để hoãn hoặc bỏ việc khi dependency quá tải. | [[slack-2022-circuit-breaker-ci]] |
+| 2022 | 3. Quy mô lớn | Circuit breaker ở orchestration layer của CI/CD để hoãn hoặc bỏ việc khi dependency quá tải. | [[slack-2022-circuit-breaker-ci]] |
 | 2023 | 3. Quy mô lớn | Chuyển khoảng 60.000 EC2 sang IMDSv2: đo theo instance, module Terraform chung với danh sách ngoại lệ, SCP, EventBridge và tự khắc phục. | [[slack-2023-migrate-imdsv2]] |
 | 2023 | 3. Quy mô lớn | Cron một máy → Scheduled Job Conductor (một leader trên Kubernetes) + Job Queue + bảng Vitess chống chạy chồng. | [[slack-2023-cron-tin-cay]] |
 | 2023 | 3. Quy mô lớn | Mỗi thông báo một trace, giữ 100%; phân loại ticket nhanh hơn 30%. | [[slack-2023-trace-thong-bao]] |

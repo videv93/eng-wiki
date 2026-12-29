@@ -19,6 +19,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 | 2023 | 4. Điều chỉnh | Hướng dẫn debug DB quá lớn: quota 2–8 GB, compaction + defrag offline từng member (defrag online 3.5 có thể mất nhất quán), tách Kubernetes event ra cluster riêng. | [[etcd-2023-debug-db-qua-lon]] |
 
 ## Concept liên quan
+- [[consensus-va-consistency]]
 - [[do-tin-cay-va-multi-region]]
 - [[failover-va-replica]]
 - [[migration-khong-downtime]]
