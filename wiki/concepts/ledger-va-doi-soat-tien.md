@@ -1,7 +1,7 @@
 ---
 type: concept
 name: Ledger và đối soát tiền
-sources: [airbnb-2017-financial-reporting, uber-2026-payments-platform-10-nam, mercari-2019-giao-dich-thanh-toan, uber-2026-xu-ly-tai-khoan-thanh-toan, stripe-2024-ledger, uber-2024-accounting-data-testing, tigerbeetle-2024-transaction-processing, stripe-2026-stripe-credits]
+sources: [airbnb-2017-financial-reporting, uber-2026-payments-platform-10-nam, mercari-2019-giao-dich-thanh-toan, uber-2026-xu-ly-tai-khoan-thanh-toan, stripe-2024-ledger, uber-2024-accounting-data-testing, tigerbeetle-2024-transaction-processing, stripe-2026-stripe-credits, shopify-2019-idempotency-graphql, uber-2024-ledgerstore-index, uber-2024-dynamodb-sang-ledgerstore, monzo-2025-stand-in-thanh-toan]
 ---
 # Ledger và đối soát tiền
 
@@ -14,10 +14,14 @@ Trang này nói về **cách ghi sổ và cách chứng minh sổ đúng**. Vi�
 - **2012→2017 · Airbnb:** bản đầu dùng trigger MySQL và ETL SQL chạy đêm, cuối đời mất hơn 24 giờ; hệ mới chạy Spark biến event thành subledger theo kế toán kép, còn 4–5 giờ (3/2017). [[airbnb-2017-financial-reporting]]
 - **2016→2026 · Uber:** Gulfstream ghi money order bất biến, kiểm tổng bằng 0 trước khi commit; kho lưu trữ đã đổi nhưng ba model lõi (money order, ledger, changelog) giữ nguyên mười năm. [[uber-2026-payments-platform-10-nam]]
 - **2019 · Mercari:** mỗi giao dịch là một state machine; đối soát với service phía dưới, với kế toán và với hệ số dư là phần bắt buộc của thiết kế. [[mercari-2019-giao-dich-thanh-toan]]
+- **2019 · Shopify:** Payment Service chọn API idempotent thay vì đối soát, vì mỗi nhà cung cấp mới lại cần code đối soát mới. [[shopify-2019-idempotency-graphql]]
 - **2023→2026 · Uber:** tài khoản nóng vượt trần 3–4 cập nhật/giây; gom thao tác trong cửa sổ 250 ms, đọc một lần và ghi một lần, đạt trên 30 thao tác/giây mỗi tài khoản. [[uber-2026-xu-ly-tai-khoan-thanh-toan]]
 - **2024 · Stripe:** Ledger ghi 5 tỉ event mỗi ngày từ nhiều hệ, dùng bút toán kép để kiểm các hệ đó: account trung gian phải về 0. [[stripe-2024-ledger]]
 - **2024 · Uber:** thay đổi logic kế toán qua replay test, UAT của team kế toán, shadow so chênh lệch tiền, canary, rồi completeness check; hệ ghi khoảng 1,5 tỉ journal entry mỗi ngày. [[uber-2024-accounting-data-testing]]
 - **2024 · TigerBeetle (nhà cung cấp):** row lock giữ qua network đặt trần throughput cho tài khoản nóng; database này coi debit/credit là primitive và gom tới 8.000 giao dịch mỗi request. [[tigerbeetle-2024-transaction-processing]]
+- **2024 · Uber:** hơn 2 nghìn tỉ index cho sổ cái bất biến; index của khoản giữ tiền phải strongly consistent để không trừ hai lần. [[uber-2024-ledgerstore-index]]
+- **2024 · Uber:** chuyển hơn một nghìn tỉ bản ghi sổ cái trong hai năm, đặt trước cả mức đúng tối thiểu lẫn mức trên. [[uber-2024-dynamodb-sang-ledgerstore]]
+- **2025 · Monzo:** hệ dự phòng phát advice cho từng thanh toán; hệ chính áp dụng nguyên quyết định, chấp nhận tới sai thứ tự. [[monzo-2025-stand-in-thanh-toan]]
 - **2026 · Stripe:** credit là tài khoản chỉ có trên sổ; nền tảng chặn mọi chuyển giá trị giữa tài khoản logic và tài khoản thật. [[stripe-2026-stripe-credits]]
 
 ## Các lựa chọn và đánh đổi

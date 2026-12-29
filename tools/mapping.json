@@ -6312,6 +6312,65 @@
    "cloud-migration",
    "migration-khong-downtime",
    "chi-phi-ha-tang"
+  ],
+  "vitess-2016-2pc-tren-mysql": [
+   "giao-dich-phan-tan",
+   "sharding-va-tach-database"
+  ],
+  "vitess-2024-consistent-lookup-vindex": [
+   "giao-dich-phan-tan",
+   "sharding-va-tach-database"
+  ],
+  "shopify-2019-idempotency-graphql": [
+   "giao-dich-phan-tan",
+   "ledger-va-doi-soat-tien"
+  ],
+  "uber-2021-exactly-once-quang-cao": [
+   "giao-dich-phan-tan",
+   "stream-processing"
+  ],
+  "uber-2024-ledgerstore-index": [
+   "giao-dich-phan-tan",
+   "ledger-va-doi-soat-tien",
+   "hot-partition-va-thundering-herd"
+  ],
+  "uber-2024-dynamodb-sang-ledgerstore": [
+   "migration-khong-downtime",
+   "ledger-va-doi-soat-tien"
+  ],
+  "zalando-2017-backup-kafka-zookeeper": [
+   "failover-va-replica"
+  ],
+  "github-2017-freno-throttle": [
+   "failover-va-replica",
+   "load-shedding-va-backpressure"
+  ],
+  "github-2018-mysql-ha": [
+   "failover-va-replica",
+   "do-tin-cay-va-multi-region",
+   "connection-pooling-va-database-proxy"
+  ],
+  "planetscale-2020-semi-sync-split-brain": [
+   "failover-va-replica"
+  ],
+  "yelp-2020-mysql-failover": [
+   "failover-va-replica",
+   "connection-pooling-va-database-proxy"
+  ],
+  "linkedin-2022-mysql-orchestrator": [
+   "failover-va-replica"
+  ],
+  "redpanda-2023-vi-sao-can-fsync": [
+   "failover-va-replica"
+  ],
+  "airbnb-2025-distributed-db-tren-kubernetes": [
+   "failover-va-replica",
+   "do-tin-cay-va-multi-region"
+  ],
+  "monzo-2025-stand-in-thanh-toan": [
+   "do-tin-cay-va-multi-region",
+   "failover-va-replica",
+   "ledger-va-doi-soat-tien"
   ]
  },
  "url_slug": {
@@ -7781,7 +7840,22 @@
   "https://engineering.atspotify.com/2019/12/views-from-the-cloud-a-history-of-spotifys-journey-to-the-cloud-part-1-2": "spotify-2019-roi-data-center-gcp",
   "https://www.atlassian.com/engineering/migrating-the-atlassian-identity-platform-to-aws": "atlassian-2020-identity-len-aws",
   "https://medium.com/airbnb-engineering/our-journey-towards-cloud-efficiency-9c02ba04ade8": "airbnb-2021-hieu-qua-chi-phi-cloud",
-  "https://dev.37signals.com/bringing-our-apps-back-home/": "basecamp-2023-roi-cloud"
+  "https://dev.37signals.com/bringing-our-apps-back-home/": "basecamp-2023-roi-cloud",
+  "https://vitess.io/blog/2016-06-07-distributed-transactions-in-vitess/": "vitess-2016-2pc-tren-mysql",
+  "https://vitess.io/blog/2024-04-29-consistent-lookup-vindex/": "vitess-2024-consistent-lookup-vindex",
+  "https://shopify.engineering/building-resilient-graphql-apis-using-idempotency": "shopify-2019-idempotency-graphql",
+  "https://www.uber.com/us/en/blog/real-time-exactly-once-ad-event-processing/": "uber-2021-exactly-once-quang-cao",
+  "https://www.uber.com/us/en/blog/how-ledgerstore-supports-trillions-of-indexes/": "uber-2024-ledgerstore-index",
+  "https://www.uber.com/blog/migrating-from-dynamodb-to-ledgerstore/": "uber-2024-dynamodb-sang-ledgerstore",
+  "https://engineering.zalando.com/posts/2017/12/backing-up-kafka-zookeeper.html": "zalando-2017-backup-kafka-zookeeper",
+  "https://github.blog/engineering/infrastructure/mitigating-replication-lag-and-reducing-read-load-with-freno/": "github-2017-freno-throttle",
+  "https://github.blog/engineering/infrastructure/mysql-high-availability-at-github/": "github-2018-mysql-ha",
+  "https://planetscale.com/blog/mysql-semi-sync-replication-durability-consistency-and-split-brains": "planetscale-2020-semi-sync-split-brain",
+  "https://engineeringblog.yelp.com/2020/11/minimizing-read-write-mysql-downtime.html": "yelp-2020-mysql-failover",
+  "https://www.linkedin.com/blog/engineering/optimization/addressing-the-last-mile-problem-with-mysql-high-availability": "linkedin-2022-mysql-orchestrator",
+  "https://www.redpanda.com/blog/why-fsync-is-needed-for-data-safety-in-kafka-or-non-byzantine-protocols": "redpanda-2023-vi-sao-can-fsync",
+  "https://airbnb.tech/infrastructure/achieving-high-availability-with-distributed-database-on-kubernetes-at-airbnb/": "airbnb-2025-distributed-db-tren-kubernetes",
+  "https://monzo.com/blog/processing-payments-in-monzo-stand-in": "monzo-2025-stand-in-thanh-toan"
  },
  "skipped": {
   "https://engineering.zalando.com/posts/2016/07/scaling-our-tech-organization-and-architecture.html": "chỉ là link video talk, không có nội dung",
@@ -8195,6 +8269,9 @@
   "https://sourcegraph.com/blog/dependency-prefix-supply-chain-risk": "đợt 90: bài của nhà cung cấp, hướng dẫn kèm giới thiệu sản phẩm, không kể vận hành thật",
   "https://www.godaddy.com/engineering/2021/05/07/godaddys-journey-to-the-cloud/": "đợt 90: giới thiệu portal nội bộ và văn hoá, không có cơ chế hay chỗ hỏng",
   "https://medium.com/slalom-build/crafting-secure-aws-environments-using-an-aws-multi-account-environment-1163910b8919": "đợt 90: hướng dẫn chung của công ty tư vấn về AWS multi-account",
-  "https://medium.com/agoda-engineering/scaling-vulnerability-management-across-a-thousand-image-repositories-402c27196bf5": "đợt 90: thử Dependabot trên một image mẫu, chưa giải được bài toán"
+  "https://medium.com/agoda-engineering/scaling-vulnerability-management-across-a-thousand-image-repositories-402c27196bf5": "đợt 90: thử Dependabot trên một image mẫu, chưa giải được bài toán",
+  "https://stripe.dev/blog/because-nobody-likes-being-charged-twice": "đợt 91: bài hướng dẫn của Stripe dùng công ty hư cấu, không kể vận hành thật",
+  "https://neon.com/blog/our-approach-to-high-availability": "đợt 91: bài của nhà cung cấp giới thiệu tính năng, không có số đo, đánh đổi hay chỗ hỏng",
+  "https://engineering.zalando.com/posts/2016/02/zalandos-patroni-a-template-for-high-availability-postgresql.html": "đợt 91: thông báo dự hội nghị, 338 từ tính cả menu"
  }
 }
