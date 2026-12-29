@@ -3250,6 +3250,53 @@ for k, add, story in [
 ]:
     name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
 
+# Đợt 93 (2026-12-29): topic message queue và stream processing; 12 bài của 10 công ty, công ty mới: roblox, kuaishou
+C.update({
+"roblox": ("Roblox", "Nền tảng game trực tuyến. Nguồn duy nhất trong wiki (2026) kể cách scale Kafka lên hơn 18 nghìn tỉ message mỗi ngày: chia cluster theo nhu cầu, gỡ bottleneck ổ đĩa và giữ một cluster trống để failover [[roblox-2026-kafka-18-nghin-ty]].", [
+ (2026, "3. Quy mô lớn", "Kafka hơn 18 nghìn tỉ message mỗi ngày; RAID10 HDD → SSD và RAID0; cluster dự phòng.", "roblox-2026-kafka-18-nghin-ty"),
+]),
+"kuaishou": ("Kuaishou", "App video ngắn của Trung Quốc. Nguồn duy nhất trong wiki (2020) kể các chỗ Flink hỏng ở quy mô lớn: RocksDB nghẽn CPU và đĩa, và job không hồi phục được vì các nguồn đọc lệch nhau [[kuaishou-2020-flink]].", [
+ (2020, "3. Quy mô lớn", "Interval join trên RocksDB cho quảng cáo; điều tốc nguồn theo watermark khi đọc lại dữ liệu cũ.", "kuaishou-2020-flink"),
+]),
+})
+for k, add, story in [
+ ("cloudflare", [
+  (2022, "3. Quy mô lớn", "Messagebus: thư viện, connector và topic tạo bằng pull request để mọi team dùng Kafka.", "cloudflare-2022-messagebus-kafka"),
+  ],
+ " Năm 2022, Cloudflare kể cách họ bọc Kafka cho cả công ty, và lần bọc quá kín gây partition skew [[cloudflare-2022-messagebus-kafka]]."),
+ ("inngest", [
+  (2024, "2. Tăng trưởng", "Trạng thái function run sang Redis Cluster nhiều node trong một tuần, không downtime.", "inngest-2024-shard-redis"),
+  (2024, "2. Tăng trưởng", "Queue hai tầng: mỗi function một queue, worker chọn việc bằng xáo trộn có trọng số.", "inngest-2024-queue-cong-bang"),
+  ],
+ " Đầu 2024, Inngest mô tả queue công bằng cho nhiều tenant mà họ tự xây [[inngest-2024-queue-cong-bang]]. Giữa 2024, họ shard Redis bằng cách chỉ cho run mới sang cluster mới [[inngest-2024-shard-redis]]."),
+ ("zalando", [
+  (2026, "4. Điều chỉnh", "Pipeline làm giàu dữ liệu sản phẩm: chuỗi join Flink SQL → một operator, state 235 → 56 GB.", "zalando-2026-bo-flink-sql-join"),
+  ],
+ " Cũng trong 2026, một pipeline khác bỏ chuỗi join của Flink SQL và hết vòng khởi động lại mỗi giờ [[zalando-2026-bo-flink-sql-join]]."),
+ ("uber", [
+  (2020, "3. Quy mô lớn", "Backfill pipeline session bằng chính job streaming, đọc từ Hive.", "uber-2020-kappa-backfill-hive"),
+  (2020, "3. Quy mô lớn", "Kafka đa region: consumer active/active và active/passive, dịch offset qua uReplicator.", "uber-2020-kafka-da-region"),
+  ],
+ " Đầu 2020, pipeline gom session chạy kappa bằng cách cho Spark Streaming đọc thẳng từ Hive [[uber-2020-kappa-backfill-hive]]. Cùng năm 2020, Uber mô tả cách consumer Kafka đổi region mà không mất message [[uber-2020-kafka-da-region]]."),
+ ("netflix", [
+  (2018, "3. Quy mô lớn", "Keystone: khai báo trạng thái mong muốn cho hàng nghìn job streaming, mỗi job một cluster Flink.", "netflix-2018-keystone"),
+  ],
+ " Năm 2018, Keystone đã chạy hàng nghìn job streaming theo kiểu khai báo rồi tự đối chiếu [[netflix-2018-keystone]]."),
+ ("shopify", [
+  (2021, "3. Quy mô lớn", "Live map BFCM: Flink lọc trước để Cricket chỉ xử lý 1% event.", "shopify-2021-live-map-flink"),
+  ],
+ " Năm 2021, live map ngày BFCM được cứu bằng cách đặt Flink trước hệ streaming cũ [[shopify-2021-live-map-flink]]."),
+ ("grab", [
+  (2025, "4. Điều chỉnh", "Autoscale Flink bằng dự báo thay HPA; chi phí cloud giảm hơn 35%.", "grab-2025-flink-autoscale-du-doan"),
+  ],
+ " Năm 2025, Grab thay HPA của Flink bằng dự báo, vì chính việc scale làm tải tăng [[grab-2025-flink-autoscale-du-doan]]."),
+ ("linkedin", [
+  (2026, "4. Điều chỉnh", "Shuffle của Spark và Flink: Magnet → Celeborn chạy trên worker riêng.", "linkedin-2026-celeborn-shuffle"),
+  ],
+ " Năm 2026, shuffle của Spark và Flink rời máy tính toán sang Celeborn [[linkedin-2026-celeborn-shuffle]]."),
+]:
+    name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
+
 for slug, (name, story, rows) in C.items():
     p = W / "companies" / f"{slug}.md"
     srcs = sorted({r[3] for r in rows}); assert all(s in src for s in srcs), slug

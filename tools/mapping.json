@@ -6446,6 +6446,56 @@
   "slack-2022-circuit-breaker-ci": [
    "load-shedding-va-backpressure",
    "ci-va-build-quy-mo-lon"
+  ],
+  "cloudflare-2022-messagebus-kafka": [
+   "event-driven-va-message-queue",
+   "nen-tang-noi-bo-cho-service"
+  ],
+  "roblox-2026-kafka-18-nghin-ty": [
+   "event-driven-va-message-queue",
+   "chi-phi-ha-tang"
+  ],
+  "inngest-2024-shard-redis": [
+   "sharding-va-tach-database",
+   "migration-khong-downtime"
+  ],
+  "inngest-2024-queue-cong-bang": [
+   "multi-tenancy-va-co-lap-tenant",
+   "event-driven-va-message-queue"
+  ],
+  "zalando-2026-bo-flink-sql-join": [
+   "stream-processing",
+   "chi-phi-ha-tang"
+  ],
+  "uber-2020-kappa-backfill-hive": [
+   "stream-processing",
+   "pipeline-du-lieu-va-analytics"
+  ],
+  "uber-2020-kafka-da-region": [
+   "event-driven-va-message-queue",
+   "do-tin-cay-va-multi-region"
+  ],
+  "netflix-2018-keystone": [
+   "stream-processing",
+   "nen-tang-noi-bo-cho-service",
+   "tu-dong-hoa-van-hanh"
+  ],
+  "shopify-2021-live-map-flink": [
+   "stream-processing"
+  ],
+  "grab-2025-flink-autoscale-du-doan": [
+   "stream-processing",
+   "chi-phi-ha-tang",
+   "tu-dong-hoa-van-hanh"
+  ],
+  "linkedin-2026-celeborn-shuffle": [
+   "pipeline-du-lieu-va-analytics",
+   "stream-processing",
+   "chi-phi-ha-tang",
+   "tach-compute-va-storage"
+  ],
+  "kuaishou-2020-flink": [
+   "stream-processing"
   ]
  },
  "url_slug": {
@@ -7946,7 +7996,19 @@
   "https://blog.allegro.tech/2024/03/kafka-performance-analysis.html": "allegro-2024-kafka-tail-latency-ebpf",
   "https://engineering.grab.com/kafka-on-kubernetes": "grab-2023-kafka-on-kubernetes",
   "https://engineeringblog.yelp.com/2019/01/migrating-kafkas-zookeeper-with-no-downtime.html": "yelp-2019-zookeeper-migration",
-  "https://www.linkedin.com/blog/engineering/infrastructure/topicgc_how-linkedin-cleans-up-unused-metadata-for-its-kafka-clu": "linkedin-2022-topicgc"
+  "https://www.linkedin.com/blog/engineering/infrastructure/topicgc_how-linkedin-cleans-up-unused-metadata-for-its-kafka-clu": "linkedin-2022-topicgc",
+  "https://blog.cloudflare.com/using-apache-kafka-to-process-1-trillion-messages/": "cloudflare-2022-messagebus-kafka",
+  "https://about.roblox.com/newsroom/2026/09/how-roblox-scaled-kafka-platform-over-18-trillion-messages-a-day": "roblox-2026-kafka-18-nghin-ty",
+  "https://www.inngest.com/blog/sharding-at-inngest": "inngest-2024-shard-redis",
+  "https://www.inngest.com/blog/building-the-inngest-queue-pt-i-fairness-multi-tenancy": "inngest-2024-queue-cong-bang",
+  "https://engineering.zalando.com/posts/2026/03/why-we-ditched-flink-table-api-joins-cutting-state.html": "zalando-2026-bo-flink-sql-join",
+  "https://www.uber.com/us/en/blog/kappa-architecture-data-stream-processing/": "uber-2020-kappa-backfill-hive",
+  "https://eng.uber.com/kafka/": "uber-2020-kafka-da-region",
+  "https://medium.com/netflix-techblog/keystone-real-time-stream-processing-platform-a3ee651812a": "netflix-2018-keystone",
+  "https://shopify.engineering/bfcm-live-map-2021-apache-flink-redesign": "shopify-2021-live-map-flink",
+  "https://engineering.grab.com/ml-predictive-autoscaling-for-flink": "grab-2025-flink-autoscale-du-doan",
+  "https://www.linkedin.com/blog/engineering/infrastructure/scaling-spark-and-flink-shuffle-at-linkedin-with-apache-celeborn": "linkedin-2026-celeborn-shuffle",
+  "https://www.alibabacloud.com/blog/trillions-of-bytes-of-data-per-day-application-and-evolution-of-apache-flink-in-kuaishou_596675": "kuaishou-2020-flink"
  },
  "skipped": {
   "https://engineering.zalando.com/posts/2016/07/scaling-our-tech-organization-and-architecture.html": "chỉ là link video talk, không có nội dung",
@@ -8366,6 +8428,7 @@
   "https://engineering.zalando.com/posts/2016/02/zalandos-patroni-a-template-for-high-availability-postgresql.html": "đợt 91: thông báo dự hội nghị, 338 từ tính cả menu",
   "https://planetscale.com/blog/anatomy-of-a-throttler-part-1": "đợt 92: loạt bài thiết kế throttler nói chung của nhà cung cấp, không kể vận hành hay incident",
   "https://planetscale.com/blog/anatomy-of-a-throttler-part-2": "đợt 92: loạt bài thiết kế throttler nói chung của nhà cung cấp, không kể vận hành hay incident",
-  "https://planetscale.com/blog/anatomy-of-a-throttler-part-3": "đợt 92: loạt bài thiết kế throttler nói chung của nhà cung cấp, không kể vận hành hay incident"
+  "https://planetscale.com/blog/anatomy-of-a-throttler-part-3": "đợt 92: loạt bài thiết kế throttler nói chung của nhà cung cấp, không kể vận hành hay incident",
+  "https://engineering.grab.com/real-time-data-quality-monitoring": "đợt 93: mô tả tính năng kiểm chất lượng dữ liệu, không nêu đánh đổi hay chỗ hỏng"
  }
 }
