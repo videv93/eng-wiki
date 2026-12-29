@@ -5963,6 +5963,52 @@
   "neon-2023-giam-round-trip-ket-noi": [
    "connection-pooling-va-database-proxy",
    "batching-va-round-trip"
+  ],
+  "shopify-2021-tokenization-xoa-pii": [
+   "data-retention-va-xoa-du-lieu",
+   "pipeline-du-lieu-va-analytics"
+  ],
+  "planetscale-2026-drop-table-thay-delete": [
+   "data-retention-va-xoa-du-lieu"
+  ],
+  "allegro-2024-couchbase-ttl-replication-lag": [
+   "data-retention-va-xoa-du-lieu",
+   "do-tin-cay-va-multi-region"
+  ],
+  "uber-2024-nang-cap-m3db": [
+   "time-series-storage",
+   "migration-khong-downtime",
+   "load-test-va-capacity"
+  ],
+  "uber-2024-pinot-xoa-upsert": [
+   "data-retention-va-xoa-du-lieu",
+   "chi-phi-ha-tang"
+  ],
+  "uber-2021-scale-api-gateway": [
+   "api-gateway-va-bff",
+   "ci-va-build-quy-mo-lon"
+  ],
+  "pinterest-2018-goku": [
+   "time-series-storage",
+   "observability-va-monitoring"
+  ],
+  "netflix-2014-atlas": [
+   "time-series-storage",
+   "observability-va-monitoring"
+  ],
+  "netflix-2024-timeseries-abstraction": [
+   "time-series-storage",
+   "data-retention-va-xoa-du-lieu",
+   "hot-partition-va-thundering-herd",
+   "chon-database-theo-workload"
+  ],
+  "allegro-2021-mongodb-time-series": [
+   "time-series-storage",
+   "chon-database-theo-workload"
+  ],
+  "zalando-2021-graphql-ubff": [
+   "api-gateway-va-bff",
+   "kien-truc-frontend"
   ]
  },
  "url_slug": {
@@ -7347,7 +7393,18 @@
   "https://engineering.zalando.com/posts/2020/06/postgresql-connection-poolers.html": "zalando-2020-pgbouncer-kubernetes",
   "https://shopify.engineering/dynamic-proxysql-query-rules": "shopify-2021-proxysql-query-rules",
   "https://planetscale.com/blog/connection-pooling": "planetscale-2023-vitess-settings-pool",
-  "https://neon.com/blog/quicker-serverless-postgres": "neon-2023-giam-round-trip-ket-noi"
+  "https://neon.com/blog/quicker-serverless-postgres": "neon-2023-giam-round-trip-ket-noi",
+  "https://shopify.engineering/managing-pii-shopify-scale": "shopify-2021-tokenization-xoa-pii",
+  "https://planetscale.com/blog/the-only-scalable-delete": "planetscale-2026-drop-table-thay-delete",
+  "https://blog.allegro.tech/2024/02/couchbase-expired-docs-tuning.html": "allegro-2024-couchbase-ttl-replication-lag",
+  "https://www.uber.com/us/en/blog/upgrading-m3db/": "uber-2024-nang-cap-m3db",
+  "https://www.uber.com/us/en/blog/enabling-infinite-retention-for-upsert-tables/": "uber-2024-pinot-xoa-upsert",
+  "https://www.uber.com/us/en/blog/scaling-api-gateway/": "uber-2021-scale-api-gateway",
+  "https://medium.com/@Pinterest_Engineering/goku-building-a-scalable-and-high-performant-time-series-database-system-a8ff5758a181": "pinterest-2018-goku",
+  "https://medium.com/netflix-techblog/introducing-atlas-netflixs-primary-telemetry-platform-bd31f4d8ed9a": "netflix-2014-atlas",
+  "https://netflixtechblog.com/introducing-netflix-timeseries-data-abstraction-layer-31552f6326f8": "netflix-2024-timeseries-abstraction",
+  "https://blog.allegro.tech/2021/12/performance-evaluation-of-timeseries.html": "allegro-2021-mongodb-time-series",
+  "https://engineering.zalando.com/posts/2021/03/how-we-use-graphql-at-europes-largest-fashion-e-commerce-company.html": "zalando-2021-graphql-ubff"
  },
  "skipped": {
   "https://engineering.zalando.com/posts/2016/07/scaling-our-tech-organization-and-architecture.html": "chỉ là link video talk, không có nội dung",
@@ -7722,6 +7779,12 @@
   "https://www.paddle.com/blog/behind-webhooks-at-paddle": "đợt 84: 416 từ, dưới ngưỡng",
   "https://www.alibabacloud.com/blog/system-stability-assurance-for-large-scale-flash-sales_596968": "đợt 84: tổng kết sự kiện, giới thiệu sản phẩm",
   "https://engineering.zalando.com/posts/2015/09/order-processing-at-scale-with-camunda-slides.html": "đợt 84: không tải được toàn văn",
-  "https://planetscale.com/blog/mysql-high-availability-connection-handling-concurrency": "đợt 84: không tải được toàn văn"
+  "https://planetscale.com/blog/mysql-high-availability-connection-handling-concurrency": "đợt 84: không tải được toàn văn",
+  "https://www.uber.com/us/en/blog/from-archival-to-access/": "đợt 85: không nêu phương án bị loại hay failure mode",
+  "https://www.uber.com/blog/evolution-of-data-lifecycle-management-at-uber/": "đợt 85: mô tả mức cao, không nêu phương án bị loại hay failure mode",
+  "https://blog.railway.com/p/how-we-oops-proofed-infrastructure-deletion-on-railway": "đợt 85: giới thiệu tính năng, không có số liệu quy mô hay lỗi gặp phải",
+  "https://clickhouse.com/blog/handling-updates-and-deletes-in-clickhouse": "đợt 85: hướng dẫn tính năng của sản phẩm, không kể vận hành thật",
+  "https://labs.spotify.com/2015/11/17/monitoring-at-spotify-introducing-heroic/": "đợt 85: 546 từ, dưới ngưỡng",
+  "https://medium.com/netflix-techblog/open-sourcing-zuul-2-82ea476cb2b3": "đợt 85: không tải được toàn văn"
  }
 }

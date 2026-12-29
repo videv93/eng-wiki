@@ -8,7 +8,7 @@ assessed_by: wiki
 roadmap: "2. Lõi dữ liệu & mở rộng"
 url: "https://blog.allegro.tech/2023/07/save-money-on-large-database.html"
 tags: "Chi phí, Azure SQL, Archive, Shrink, Index fragmentation"
-concepts: ["chi-phi-ha-tang"]
+concepts: ["chi-phi-ha-tang", "data-retention-va-xoa-du-lieu"]
 fulltext: true
 ---
 # From 3TB to 100GB: A Cost-Saving Journey in Database Maintenance
@@ -38,4 +38,5 @@ Từ 12 vCore + 3 TB xuống Standard 100 DTU + 150 GB: chi phí từ gần **�
 
 ## Liên quan
 - [[chi-phi-ha-tang]]
+- [[data-retention-va-xoa-du-lieu]]
 - Cùng công ty: [[allegro-2015-tien-hoa-kien-truc]], [[allegro-2016-chuyen-data-center-dc5]]

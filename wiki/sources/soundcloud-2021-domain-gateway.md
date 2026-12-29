@@ -9,7 +9,7 @@ assessed_by: wiki   # sheet "Roadmap đọc" không có stage/difficulty
 roadmap: "1. Bức tranh tổng thể"
 url: "https://developers.soundcloud.com/blog/service-architecture-3"
 tags: "Microservices, BFF, Domain gateway, CQRS"
-concepts: ["monolith-va-microservices", "nen-tang-noi-bo-cho-service", "xac-thuc-va-phan-quyen"]
+concepts: ["monolith-va-microservices", "nen-tang-noi-bo-cho-service", "xac-thuc-va-phan-quyen", "api-gateway-va-bff"]
 fulltext: true
 ---
 # Service Architecture at SoundCloud — Part 3: Domain Gateways
@@ -41,3 +41,4 @@ Theo SoundCloud: giảm độ phức tạp và logic trùng lặp ở tầng edg
 - [[monolith-va-microservices]]
 - [[nen-tang-noi-bo-cho-service]]
 - [[xac-thuc-va-phan-quyen]]
+- [[api-gateway-va-bff]]

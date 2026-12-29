@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "3. Vận hành & độ tin cậy"
 url: "https://engineering.fb.com/2023/10/31/data-infrastructure/automating-data-removal/"
 tags: "SCARF, Data removal, TAO, Glean, Data minimization, Dependency graph, Privacy"
-concepts: ["quan-ly-fleet-va-migrate-code", "tu-dong-hoa-van-hanh"]
+concepts: ["quan-ly-fleet-va-migrate-code", "tu-dong-hoa-van-hanh", "data-retention-va-xoa-du-lieu"]
 fulltext: true
 ---
 # Automating data removal (2023)
@@ -40,5 +40,6 @@ fulltext: true
 - Khi quyết "không dùng", kết hợp tham chiếu code và traffic runtime (vì code tham chiếu mà không chạy, hay traffic không có tham chiếu, đều là tín hiệu thiếu).
 
 ## Liên quan
+- [[data-retention-va-xoa-du-lieu]]
 - [[quan-ly-fleet-va-migrate-code]] · [[tu-dong-hoa-van-hanh]]
 - [[meta-2023-automating-product-deprecation]] · [[meta-2023-automating-dead-code-cleanup]] · [[meta-2013-tao]]

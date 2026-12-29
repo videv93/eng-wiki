@@ -26,6 +26,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 | 2021 | 3. Quy mô lớn | On-call tự nguyện có trả phí, rotation nhiều team 8–12 người (khoảng 3 ngày trực/tháng), bàn giao sau khoảng 4 giờ. | [[soundcloud-2021-on-call-lanh-manh]] |
 
 ## Concept liên quan
+- [[api-gateway-va-bff]]
 - [[cache-va-invalidation]]
 - [[chon-database-theo-workload]]
 - [[ci-va-build-quy-mo-lon]]

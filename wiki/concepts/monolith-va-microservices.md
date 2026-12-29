@@ -100,3 +100,4 @@ Lúc nào nên tách hệ thống thành nhiều service, và cái giá của vi
 - Segment bù cho việc mất fault isolation bằng gì? Centrifuge giữ fault isolation **phía đích** bằng queue ảo theo (khách, đích) ([[segment-2018-centrifuge]]); cô lập trước bug crash trong service đã gộp vẫn chưa có nguồn.
 - Modular monolith tách deploy được (Mercari 2025) mới chạy vài tháng với 18 module; chưa có số liệu khi tổ chức lớn lên, và cơ chế phiên bản theo module chưa hợp GitHub Flow theo chính đội ([[mercari-2025-ha-tang-global-app]]).
 - Giữ nhất quán giữa module của modular monolith: Mercari 2025 dùng đội readability đứng ngoài đường merge cùng kiểm tra trên CI ([[mercari-2025-readability-modular-monolith]]); chưa có số liệu khi số module và team tăng.
+- Liên hệ: [[api-gateway-va-bff]] (cửa vào chung hay riêng khi số service tăng).

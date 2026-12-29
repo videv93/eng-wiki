@@ -9,7 +9,7 @@ assessed_by: wiki   # sheet "Roadmap đọc" không có stage/difficulty
 roadmap: "1. Bức tranh tổng thể"
 url: "https://developers.soundcloud.com/blog/service-architecture-2"
 tags: "Microservices, DDD, Aggregate, Phân quyền"
-concepts: ["monolith-va-microservices", "nen-tang-noi-bo-cho-service", "migration-khong-downtime", "xac-thuc-va-phan-quyen"]
+concepts: ["monolith-va-microservices", "nen-tang-noi-bo-cho-service", "migration-khong-downtime", "xac-thuc-va-phan-quyen", "api-gateway-va-bff"]
 fulltext: true
 ---
 # Service Architecture at SoundCloud — Part 2: Value-Added Services
@@ -56,3 +56,4 @@ fulltext: true
 - [[nen-tang-noi-bo-cho-service]]
 - [[migration-khong-downtime]]
 - [[xac-thuc-va-phan-quyen]]
+- [[api-gateway-va-bff]]

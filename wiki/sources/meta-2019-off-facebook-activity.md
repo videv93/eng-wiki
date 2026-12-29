@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "4. Dữ liệu & ML"
 url: "https://engineering.fb.com/2019/08/20/data-infrastructure/off-facebook-activity/"
 tags: "Off-Facebook Activity, Data warehouse, Daily partition, Separable identifier, SID, Encrypted ID, Measurement ID, Privacy, Data deletion, Facebook Login"
-concepts: ["pipeline-du-lieu-va-analytics", "ma-hoa-dau-cuoi-va-quyen-rieng-tu"]
+concepts: ["pipeline-du-lieu-va-analytics", "ma-hoa-dau-cuoi-va-quyen-rieng-tu", "data-retention-va-xoa-du-lieu"]
 fulltext: true
 ---
 # Redesigning our systems to provide more control over Off-Facebook activity (2019)
@@ -42,5 +42,6 @@ Bài nói chi phí kỹ thuật cao và đây là "version 1". Bulk disconnect m
 - Khi cần cả quyền riêng tư lẫn số liệu tổng hợp thì cấp identifier riêng cho từng mục đích, nhóm user đã ngắt vào bucket chung (vì đo lường không cần biết từng người).
 
 ## Liên quan
+- [[data-retention-va-xoa-du-lieu]]
 - [[pipeline-du-lieu-va-analytics]] · [[ma-hoa-dau-cuoi-va-quyen-rieng-tu]]
 - [[meta-2019-partially-blind-signatures]]

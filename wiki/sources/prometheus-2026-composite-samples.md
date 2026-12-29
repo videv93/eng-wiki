@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "2. Lõi dữ liệu & mở rộng"
 url: "https://prometheus.io/blog/2026/02/14/modernizing-prometheus-composite-samples/"
 tags: "Prometheus, TSDB, Histogram, Native histogram, NHCB, Summary, Composite sample, Remote Write 2.0, OpenMetrics 2.0, PromQL, Backward compatibility"
-concepts: ["observability-va-monitoring", "migration-khong-downtime"]
+concepts: ["observability-va-monitoring", "migration-khong-downtime", "time-series-storage"]
 fulltext: true
 ---
 # Modernizing Prometheus: Native Storage for Composite Types
@@ -43,5 +43,6 @@ fulltext: true
 - Chuyển đổi một chiều dễ (trải ra), chiều kia khó (gộp lại); đặt điểm chuyển đổi ở chỗ còn đủ thông tin, tức là ở nguồn hoặc trong giao thức.
 
 ## Liên quan
+- [[time-series-storage]]
 - [[prometheus-2026-uncached-io]] · [[prometheus-2019-remote-read-streaming]] · [[miro-2020-prometheus-ha]]
 - [[observability-va-monitoring]] · [[migration-khong-downtime]]

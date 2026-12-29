@@ -9,7 +9,7 @@ assessed_by: wiki   # sheet "Roadmap đọc" không có stage/difficulty
 roadmap: "1. Bức tranh tổng thể"
 url: "https://developers.soundcloud.com/blog/service-architecture-1"
 tags: "Microservices, BFF, API gateway"
-concepts: ["monolith-va-microservices", "nen-tang-noi-bo-cho-service"]
+concepts: ["monolith-va-microservices", "nen-tang-noi-bo-cho-service", "api-gateway-va-bff"]
 fulltext: true
 ---
 # Service Architecture at SoundCloud — Part 1: Backends for Frontends
@@ -49,3 +49,4 @@ fulltext: true
 ## Liên quan
 - [[monolith-va-microservices]]
 - [[nen-tang-noi-bo-cho-service]]
+- [[api-gateway-va-bff]]

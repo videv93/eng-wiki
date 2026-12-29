@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "2. Lõi dữ liệu & mở rộng"
 url: "https://segment.com/blog/introducing-centrifuge/"
 tags: "Centrifuge, Job scheduler, Virtual queue, Per-tenant isolation, Database as a queue, MySQL RDS, Immutable rows, KSUID, Single writer, Consul session, JobDB cycling, Drop table, Exponential backoff, Retry 1.5%"
-concepts: ["event-driven-va-message-queue", "hot-partition-va-thundering-herd", "monolith-va-microservices", "multi-tenancy-va-co-lap-tenant", "webhook-va-event-delivery"]
+concepts: ["event-driven-va-message-queue", "hot-partition-va-thundering-herd", "monolith-va-microservices", "multi-tenancy-va-co-lap-tenant", "webhook-va-event-delivery", "data-retention-va-xoa-du-lieu"]
 fulltext: true
 ---
 # Centrifuge: a reliable system for delivering billions of events per day
@@ -44,5 +44,6 @@ fulltext: true
 ## Liên quan
 - [[multi-tenancy-va-co-lap-tenant]]
 - [[webhook-va-event-delivery]]
+- [[data-retention-va-xoa-du-lieu]]
 - [[segment-2018-goodbye-microservices]] (cùng năm, gom worker về một service) · [[segment-2017-ksuid]]
 - [[event-driven-va-message-queue]] · [[hot-partition-va-thundering-herd]] · [[monolith-va-microservices]]

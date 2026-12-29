@@ -2830,6 +2830,45 @@ for k, add, story in [
 ]:
     name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
 
+# Đợt 85 (2026-12-28): topic data retention, time series, API gateway/BFF; 11 bài của 7 công ty, không có công ty mới
+LABEL[("netflix", 2012, "netflix-2014-atlas")] = "2012→2014"
+LABEL[("zalando", 2018, "zalando-2021-graphql-ubff")] = "2018→2021"
+for k, add, story in [
+ ("shopify", [
+  (2021, "3. Quy mô lớn", "PII đổi thành token trước khi vào warehouse; xoá một người là xoá mapping trong vault, hơn 500 tỉ mapping.", "shopify-2021-tokenization-xoa-pii"),
+  ],
+ " Cùng năm họ kể cách xoá PII: bỏ mapping trong vault thay vì sửa warehouse [[shopify-2021-tokenization-xoa-pii]]."),
+ ("planetscale", [
+  (2026, "2. Tăng trưởng", "Hướng dẫn xoá lượng lớn trên Postgres: partition để `DROP`, chép phần giữ lại rồi `TRUNCATE`, hoặc `DELETE` theo lô.", "planetscale-2026-drop-table-thay-delete"),
+  ],
+ " Với Postgres, họ khuyên thiết kế schema để xoá bằng `DROP TABLE` thay cho `DELETE` [[planetscale-2026-drop-table-thay-delete]]."),
+ ("allegro", [
+  (2024, "3. Quy mô lớn", "Couchbase active-active: document hết hạn bị dọn dồn mỗi giờ và replicate từng lần xoá, gây lag tới một phút.", "allegro-2024-couchbase-ttl-replication-lag"),
+  (2021, "1. Khởi đầu", "Đo time series collection của MongoDB 5.0 trên laptop: nhỏ hơn 70% kể cả index, gộp nhanh gần gấp đôi, không sửa được document.", "allegro-2021-mongodb-time-series"),
+  ],
+ " Cùng năm có thêm phép đo time series collection của MongoDB 5.0 [[allegro-2021-mongodb-time-series]]. Năm 2024, việc dọn document hết hạn trong Couchbase làm nghẽn replication giữa hai data center [[allegro-2024-couchbase-ttl-replication-lag]]."),
+ ("uber", [
+  (2024, "3. Quy mô lớn", "Nâng M3DB sau ba năm bằng benchmark và shadow traffic; production vẫn lộ latency ghi tăng và mất dữ liệu do cấu hình bootstrap.", "uber-2024-nang-cap-m3db"),
+  (2024, "3. Quy mô lớn", "Xoá thật trong bảng upsert của Pinot: bỏ key khỏi RAM sau TTL, compaction khỏi đĩa; hơn 20 bảng giữ dữ liệu vô hạn.", "uber-2024-pinot-xoa-upsert"),
+  (2021, "4. Điều chỉnh", "API gateway hơn 1.500 endpoint nghẽn ở sinh code và merge conflict: chỉ land config, sinh code tăng dần, tách pipeline.", "uber-2021-scale-api-gateway"),
+  ],
+ " API gateway chung cho mọi app từng nghẽn ở build và merge conflict, nên từ 2021 chỉ config được land [[uber-2021-scale-api-gateway]]. Năm 2024, lần nâng M3DB đầu tiên sau ba năm vẫn mất dữ liệu dù đã test bằng shadow traffic [[uber-2024-nang-cap-m3db]], còn Pinot có cách xoá thật key trong bảng upsert để giữ dữ liệu vô hạn [[uber-2024-pinot-xoa-upsert]]."),
+ ("pinterest", [
+  (2018, "3. Quy mô lớn", "Goku, TSDB in-memory bằng C++, thay OpenTSDB trên HBase: nén Gorilla, inverted index, gộp tại node.", "pinterest-2018-goku"),
+  ],
+ " Năm 2018, metric rời OpenTSDB sang TSDB in-memory tự viết Goku [[pinterest-2018-goku]]."),
+ ("netflix", [
+  (2012, "3. Quy mô lớn", "Atlas: metric nhiều chiều trong RAM, cluster chia theo tuổi, hơn 1,2 tỉ time series.", "netflix-2014-atlas"),
+  (2024, "3. Quy mô lớn", "TimeSeries Abstraction: một bảng Cassandra mỗi khoảng thời gian, xoá bằng drop bảng; gần 15 triệu event/giây lúc đỉnh.", "netflix-2024-timeseries-abstraction"),
+  ],
+ " Metric của Netflix nằm trong Atlas từ 2012, hệ in-memory đặt khôi phục dịch vụ trên giữ đủ dữ liệu [[netflix-2014-atlas]]. Tới 2024, cách chia event theo thời gian trên Cassandra thành một service chung cho mọi team [[netflix-2024-timeseries-abstraction]]."),
+ ("zalando", [
+  (2018, "4. Điều chỉnh", "Gom nhiều BFF về một GraphQL chung, không có logic nghiệp vụ, tách deploy web và app; hơn 80% ca dùng web.", "zalando-2021-graphql-ubff"),
+  ],
+ " Từ 2018 các BFF riêng được gom về một GraphQL chung vì web và app hiện dữ liệu khác nhau [[zalando-2021-graphql-ubff]]."),
+]:
+    name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
+
 for slug, (name, story, rows) in C.items():
     p = W / "companies" / f"{slug}.md"
     srcs = sorted({r[3] for r in rows}); assert all(s in src for s in srcs), slug

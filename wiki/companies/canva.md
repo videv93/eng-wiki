@@ -20,6 +20,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 | 2026 | 3. Quy mô lớn | Thu hồi session: bỏ nạp từ MySQL khi deploy, khối 30 phút trên S3, mảng 16 byte, PUT/GET có điều kiện. | [[canva-2026-session-revocations]] |
 
 ## Concept liên quan
+- [[api-gateway-va-bff]]
 - [[cache-va-invalidation]]
 - [[deploy-va-release-an-toan]]
 - [[event-driven-va-message-queue]]

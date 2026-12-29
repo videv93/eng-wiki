@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "3. Vận hành & độ tin cậy"
 url: "https://engineering.fb.com/2017/02/03/core-infra/beringei-a-high-performance-time-series-storage-engine/"
 tags: "Beringei, Gorilla, Time series database, TSDB, In-memory, HBase, Delta-of-delta, XOR compression, Monitoring, Grafana"
-concepts: ["observability-va-monitoring", "chon-database-theo-workload"]
+concepts: ["observability-va-monitoring", "chon-database-theo-workload", "time-series-storage"]
 fulltext: true
 ---
 # Beringei: A high-performance time series storage engine (2017)
@@ -38,5 +38,6 @@ fulltext: true
 - Cái giá: chỉ 24 giờ nằm trong bộ nhớ; bài không nói dữ liệu cũ hơn nằm ở đâu.
 
 ## Liên quan
+- [[time-series-storage]]
 - [[observability-va-monitoring]] · [[chon-database-theo-workload]]
 - [[meta-2014-hydrabase]] · [[meta-2013-rocksdb]]
