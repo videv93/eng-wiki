@@ -6496,6 +6496,52 @@
   ],
   "kuaishou-2020-flink": [
    "stream-processing"
+  ],
+  "zalando-2015-thong-ke-cot-json": [
+   "query-planner-va-hieu-nang-truy-van"
+  ],
+  "clerk-2026-analyze-lat-plan": [
+   "query-planner-va-hieu-nang-truy-van",
+   "su-co-va-postmortem"
+  ],
+  "invision-2017-mysql-mrr": [
+   "query-planner-va-hieu-nang-truy-van",
+   "su-co-va-postmortem"
+  ],
+  "mattermost-2020-mysql-index-merge": [
+   "query-planner-va-hieu-nang-truy-van"
+  ],
+  "tailor-2023-analyze-3-ty-dong": [
+   "query-planner-va-hieu-nang-truy-van",
+   "observability-va-monitoring"
+  ],
+  "uber-2017-jaeger": [
+   "tracing-phan-tan",
+   "nen-tang-noi-bo-cho-service"
+  ],
+  "netflix-2020-edgar-tracing": [
+   "tracing-phan-tan",
+   "chi-phi-ha-tang"
+  ],
+  "slack-2020-causal-graph-tracing": [
+   "tracing-phan-tan",
+   "observability-va-monitoring"
+  ],
+  "slack-2023-trace-thong-bao": [
+   "tracing-phan-tan",
+   "notification-platform"
+  ],
+  "grab-2021-archivist": [
+   "tracing-phan-tan",
+   "multi-tenancy-va-co-lap-tenant"
+  ],
+  "linkedin-2026-tracing-member-journey": [
+   "tracing-phan-tan",
+   "kien-truc-frontend"
+  ],
+  "honeycomb-2026-adaptive-tail-sampling": [
+   "tracing-phan-tan",
+   "chi-phi-ha-tang"
   ]
  },
  "url_slug": {
@@ -8008,7 +8054,19 @@
   "https://shopify.engineering/bfcm-live-map-2021-apache-flink-redesign": "shopify-2021-live-map-flink",
   "https://engineering.grab.com/ml-predictive-autoscaling-for-flink": "grab-2025-flink-autoscale-du-doan",
   "https://www.linkedin.com/blog/engineering/infrastructure/scaling-spark-and-flink-shuffle-at-linkedin-with-apache-celeborn": "linkedin-2026-celeborn-shuffle",
-  "https://www.alibabacloud.com/blog/trillions-of-bytes-of-data-per-day-application-and-evolution-of-apache-flink-in-kuaishou_596675": "kuaishou-2020-flink"
+  "https://www.alibabacloud.com/blog/trillions-of-bytes-of-data-per-day-application-and-evolution-of-apache-flink-in-kuaishou_596675": "kuaishou-2020-flink",
+  "https://engineering.zalando.com/posts/2015/11/achieving-correct-bloat-estimates-of-json-data-in-postgresql.html": "zalando-2015-thong-ke-cot-json",
+  "https://clerk.com/blog/2026-02-19-system-outage-postmortem": "clerk-2026-analyze-lat-plan",
+  "https://www.bennadel.com/blog/3357-mysql-multi-range-read-mrr-optimization-caused-a-partial-database-outage.htm": "invision-2017-mysql-mrr",
+  "https://developers.mattermost.com/blog/mysql-index-merge/": "mattermost-2020-mysql-index-merge",
+  "https://medium.com/tailor-tech/how-were-solving-a-latency-issue-on-a-3-billion-records-postgres-table-6edfc5f553f0": "tailor-2023-analyze-3-ty-dong",
+  "https://www.uber.com/us/en/blog/distributed-tracing/": "uber-2017-jaeger",
+  "https://netflixtechblog.com/building-netflixs-distributed-tracing-infrastructure-bb856c319304": "netflix-2020-edgar-tracing",
+  "https://slack.engineering/tracing-at-slack-thinking-in-causal-graphs/": "slack-2020-causal-graph-tracing",
+  "https://slack.engineering/tracing-notifications/": "slack-2023-trace-thong-bao",
+  "https://engineering.grab.com/building-hyper-self-service-distributed-tracing-feedback-system": "grab-2021-archivist",
+  "https://www.linkedin.com/blog/engineering/infrastructure/from-membertap-to-backend-how-linkedin-traced-the-member-journey-with-opentelemetry": "linkedin-2026-tracing-member-journey",
+  "https://www.honeycomb.io/blog/how-adaptive-tail-sampling-works": "honeycomb-2026-adaptive-tail-sampling"
  },
  "skipped": {
   "https://engineering.zalando.com/posts/2016/07/scaling-our-tech-organization-and-architecture.html": "chỉ là link video talk, không có nội dung",
@@ -8429,6 +8487,19 @@
   "https://planetscale.com/blog/anatomy-of-a-throttler-part-1": "đợt 92: loạt bài thiết kế throttler nói chung của nhà cung cấp, không kể vận hành hay incident",
   "https://planetscale.com/blog/anatomy-of-a-throttler-part-2": "đợt 92: loạt bài thiết kế throttler nói chung của nhà cung cấp, không kể vận hành hay incident",
   "https://planetscale.com/blog/anatomy-of-a-throttler-part-3": "đợt 92: loạt bài thiết kế throttler nói chung của nhà cung cấp, không kể vận hành hay incident",
-  "https://engineering.grab.com/real-time-data-quality-monitoring": "đợt 93: mô tả tính năng kiểm chất lượng dữ liệu, không nêu đánh đổi hay chỗ hỏng"
+  "https://engineering.grab.com/real-time-data-quality-monitoring": "đợt 93: mô tả tính năng kiểm chất lượng dữ liệu, không nêu đánh đổi hay chỗ hỏng",
+  "https://planetscale.com/blog/optimizing-query-planning-in-vitess-a-step-by-step-approach": "đợt 94: bài thiết kế của nhà cung cấp, không có số liệu hay chỗ hỏng",
+  "https://planetscale.com/blog/why-isnt-mysql-using-my-index": "đợt 94: hướng dẫn index MySQL",
+  "https://planetscale.com/blog/deadlocks-and-downtime": "đợt 94: hướng dẫn của nhà cung cấp",
+  "https://github.blog/engineering/using-mysql-performance-schema-for-workload-analysis/": "đợt 94: 553 từ, dưới ngưỡng",
+  "https://vitess.io/blog/2021-09-07-examine-query-plan/": "đợt 94: 792 từ, dưới ngưỡng",
+  "https://neon.com/blog/if-i-have-read-only-tables-in-postgres-should-i-index-them-heavily": "đợt 94: hướng dẫn của nhà cung cấp",
+  "https://render.com/blog/postgresql-top-cause-slow-queries": "đợt 94: hướng dẫn với dữ liệu giả lập",
+  "https://www.honeycomb.io/blog/wide-events-vs-three-pillars-ai-observability-costs": "đợt 94: bài giới thiệu sản phẩm",
+  "https://clickhouse.com/blog/seeing-the-big-picture-shopees-journey-to-distributed-tracing-with-clickhouse": "đợt 94: câu chuyện khách hàng của ClickHouse, cơ chế sơ sài",
+  "https://github.blog/2021-05-26-why-and-how-github-is-adopting-opentelemetry/": "đợt 94: 910 từ, dưới ngưỡng",
+  "https://www.planetscale.com/blog/when-the-postgres-query-planner-goes-rogue": "đợt 94: 664 từ, giới thiệu tính năng",
+  "https://neon.com/blog/delayed-start-compute-operations-triggering-event": "đợt 94: dưới 1.000 từ, incident đã có ở neon-2026-cai-thien-do-tin-cay",
+  "https://ardentperf.com/2022/02/10/a-hairy-postgresql-incident/": "đợt 94: incident sâu nhưng tác giả giấu tên công ty nên không gắn được vào công ty nào"
  }
 }
