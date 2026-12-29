@@ -1,7 +1,7 @@
 ---
 type: concept
 name: Connection pooling và database proxy
-sources: [uber-2016-postgres-sang-mysql, airbnb-2016-maxscale-proxy, gocardless-2017-incident-postgres, zalando-2020-pgbouncer-kubernetes, shopify-2021-proxysql-query-rules, planetscale-2023-vitess-settings-pool, neon-2023-giam-round-trip-ket-noi, notion-2023-great-re-shard, figma-2023-db-growing-pains, shopify-2026-redis-sang-mysql, triggerdev-2026-nang-cap-db-56tb, inngest-2026-su-co-thang-9, github-2018-mysql-ha, yelp-2020-mysql-failover]
+sources: [uber-2016-postgres-sang-mysql, airbnb-2016-maxscale-proxy, gocardless-2017-incident-postgres, zalando-2020-pgbouncer-kubernetes, shopify-2021-proxysql-query-rules, planetscale-2023-vitess-settings-pool, neon-2023-giam-round-trip-ket-noi, notion-2023-great-re-shard, figma-2023-db-growing-pains, shopify-2026-redis-sang-mysql, triggerdev-2026-nang-cap-db-56tb, inngest-2026-su-co-thang-9, github-2018-mysql-ha, yelp-2020-mysql-failover, github-2020-su-co-mysql1]
 ---
 # Connection pooling và database proxy
 
@@ -16,6 +16,7 @@ Connection tới database là tài nguyên có trần, thường cạn trước 
 - **2018 · GitHub:** HAProxy sau địa chỉ anycast giấu primary khỏi ứng dụng; đổi lại primary không còn biết ứng dụng nào gọi. [[github-2018-mysql-ha]]
 - **2020 · Zalando:** PgBouncer thành component riêng trên Kubernetes; hai instance chung một core vật lý làm latency gần gấp đôi. [[zalando-2020-pgbouncer-kubernetes]]
 - **2020 · Yelp:** ProxySQL giữ connection tới cả primary lẫn replica, nên failover không cần mở connection mới. [[yelp-2020-mysql-failover]]
+- **2020 · GitHub:** ProxySQL sập nhiều lần khi tải lên cao; giới hạn file descriptor thật là 65.536 dù cấu hình hơn một tỉ. [[github-2020-su-co-mysql1]]
 - **2021 · Shopify:** query rule động trên hàng nghìn ProxySQL để chuyển, viết lại hoặc chặn query lúc có incident, có dry run và TTL. [[shopify-2021-proxysql-query-rules]]
 - **2022→2023 · Notion:** shard thêm database làm số connection của PgBouncer nhân lên, nên phải shard luôn PgBouncer trước. [[notion-2023-great-re-shard]]
 - **2023 · Figma:** PgBouncer là chỗ tạm dừng và đổi hướng khi tách bảng sang database mới. [[figma-2023-db-growing-pains]]
