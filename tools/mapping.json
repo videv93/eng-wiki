@@ -150,7 +150,8 @@
   "figma-2023-db-growing-pains": [
    "sharding-va-tach-database",
    "migration-khong-downtime",
-   "scale-doc-truoc"
+   "scale-doc-truoc",
+   "connection-pooling-va-database-proxy"
   ],
   "twitter-2010-snowflake": [
    "sinh-id-phan-tan",
@@ -181,7 +182,9 @@
    "chon-database-theo-workload",
    "hot-partition-va-thundering-herd",
    "migration-khong-downtime",
-   "giao-dich-phan-tan"
+   "giao-dich-phan-tan",
+   "order-inventory-va-reservation",
+   "connection-pooling-va-database-proxy"
   ],
   "uber-2015-soa": [
    "monolith-va-microservices",
@@ -269,7 +272,8 @@
   ],
   "uber-2016-postgres-sang-mysql": [
    "chon-database-theo-workload",
-   "do-tin-cay-va-multi-region"
+   "do-tin-cay-va-multi-region",
+   "connection-pooling-va-database-proxy"
   ],
   "cloudflare-2024-migrate-dns-db": [
    "sharding-va-tach-database",
@@ -341,7 +345,8 @@
    "hot-partition-va-thundering-herd",
    "chi-phi-ha-tang",
    "event-driven-va-message-queue",
-   "mo-hinh-hoa-du-lieu"
+   "mo-hinh-hoa-du-lieu",
+   "order-inventory-va-reservation"
   ],
   "discord-2020-go-sang-rust": [
    "doi-ngon-ngu-va-runtime",
@@ -393,7 +398,8 @@
    "migration-khong-downtime",
    "chi-phi-ha-tang",
    "su-co-va-postmortem",
-   "tu-dong-hoa-van-hanh"
+   "tu-dong-hoa-van-hanh",
+   "connection-pooling-va-database-proxy"
   ],
   "netflix-2018-evcache-ram-sang-ssd": [
    "chi-phi-ha-tang",
@@ -647,7 +653,8 @@
   "triggerdev-2026-nang-cap-db-56tb": [
    "migration-khong-downtime",
    "sharding-va-tach-database",
-   "chon-database-theo-workload"
+   "chon-database-theo-workload",
+   "connection-pooling-va-database-proxy"
   ],
   "openai-2023-su-co-chatgpt-20-3": [
    "su-co-va-postmortem",
@@ -656,7 +663,8 @@
   "mercari-2019-giao-dich-thanh-toan": [
    "giao-dich-phan-tan",
    "monolith-va-microservices",
-   "ledger-va-doi-soat-tien"
+   "ledger-va-doi-soat-tien",
+   "order-inventory-va-reservation"
   ],
   "capitalone-2020-active-active-shared-nothing": [
    "failover-va-replica",
@@ -780,7 +788,8 @@
   "inngest-2026-su-co-thang-9": [
    "su-co-va-postmortem",
    "hot-partition-va-thundering-herd",
-   "load-shedding-va-backpressure"
+   "load-shedding-va-backpressure",
+   "connection-pooling-va-database-proxy"
   ],
   "coinbase-2026-postmortem-thang-7": [
    "su-co-va-postmortem",
@@ -834,7 +843,8 @@
   "atlassian-2026-events-rail-webhook": [
    "event-driven-va-message-queue",
    "load-shedding-va-backpressure",
-   "multi-tenancy-va-co-lap-tenant"
+   "multi-tenancy-va-co-lap-tenant",
+   "webhook-va-event-delivery"
   ],
   "trivago-2026-kafka-consumer-chi-phi": [
    "event-driven-va-message-queue",
@@ -868,7 +878,8 @@
   "upstash-2026-qstash-tin-cay": [
    "load-shedding-va-backpressure",
    "event-driven-va-message-queue",
-   "migration-khong-downtime"
+   "migration-khong-downtime",
+   "webhook-va-event-delivery"
   ],
   "gocardless-2020-postgres-migration-rails": [
    "migration-khong-downtime",
@@ -1171,7 +1182,8 @@
   "medium-2020-email-digest": [
    "event-driven-va-message-queue",
    "hot-partition-va-thundering-herd",
-   "load-shedding-va-backpressure"
+   "load-shedding-va-backpressure",
+   "notification-platform"
   ],
   "stackoverflow-2009-architecture": [
    "sharding-va-tach-database",
@@ -1462,7 +1474,8 @@
   "walmart-2018-item-availability-analytics": [
    "pipeline-du-lieu-va-analytics",
    "chon-database-theo-workload",
-   "stream-processing"
+   "stream-processing",
+   "order-inventory-va-reservation"
   ],
   "kubernetes-2018-ipvs-load-balancing": [
    "nen-tang-noi-bo-cho-service"
@@ -1704,7 +1717,8 @@
    "ci-va-build-quy-mo-lon"
   ],
   "slack-2026-xay-lai-notifications": [
-   "migration-khong-downtime"
+   "migration-khong-downtime",
+   "notification-platform"
   ],
   "triggerdev-2025-realtime-20000-update": [
    "realtime-va-fan-out",
@@ -2159,7 +2173,8 @@
   "notion-2023-great-re-shard": [
    "sharding-va-tach-database",
    "migration-khong-downtime",
-   "multi-tenancy-va-co-lap-tenant"
+   "multi-tenancy-va-co-lap-tenant",
+   "connection-pooling-va-database-proxy"
   ],
   "linkedin-2014-questioning-lambda": [
    "pipeline-du-lieu-va-analytics",
@@ -2181,7 +2196,8 @@
    "event-driven-va-message-queue",
    "hot-partition-va-thundering-herd",
    "monolith-va-microservices",
-   "multi-tenancy-va-co-lap-tenant"
+   "multi-tenancy-va-co-lap-tenant",
+   "webhook-va-event-delivery"
   ],
   "netflix-2013-active-active-multi-region": [
    "do-tin-cay-va-multi-region",
@@ -2442,7 +2458,8 @@
   ],
   "swiggy-2017-kabootar-communication-platform": [
    "event-driven-va-message-queue",
-   "nen-tang-noi-bo-cho-service"
+   "nen-tang-noi-bo-cho-service",
+   "notification-platform"
   ],
   "miro-2023-contract-testing-tu-openapi": [
    "kiem-thu-do-tin-cay"
@@ -2930,7 +2947,8 @@
    "doi-ngon-ngu-va-runtime"
   ],
   "instacart-2018-du-doan-availability": [
-   "nen-tang-ml"
+   "nen-tang-ml",
+   "order-inventory-va-reservation"
   ],
   "trivago-2021-image-gallery-pipeline": [
    "pipeline-du-lieu-va-analytics"
@@ -3340,7 +3358,8 @@
   "linkedin-2018-concourse-notifications": [
    "realtime-va-fan-out",
    "stream-processing",
-   "hot-partition-va-thundering-herd"
+   "hot-partition-va-thundering-herd",
+   "notification-platform"
   ],
   "linkedin-2015-brief-history-scaling": [
    "monolith-va-microservices",
@@ -3978,7 +3997,8 @@
   ],
   "airbnb-2016-maxscale-proxy": [
    "load-shedding-va-backpressure",
-   "sharding-va-tach-database"
+   "sharding-va-tach-database",
+   "connection-pooling-va-database-proxy"
   ],
   "airbnb-2017-financial-reporting": [
    "pipeline-du-lieu-va-analytics",
@@ -5839,7 +5859,8 @@
   ],
   "shopify-2017-hai-domain-model-amazon": [
    "mo-hinh-hoa-du-lieu",
-   "event-driven-va-message-queue"
+   "event-driven-va-message-queue",
+   "webhook-va-event-delivery"
   ],
   "shopify-2020-type-2-dimensional": [
    "mo-hinh-hoa-du-lieu",
@@ -5880,7 +5901,8 @@
    "mo-hinh-hoa-du-lieu",
    "event-driven-va-message-queue",
    "ha-tang-tim-kiem",
-   "stream-processing"
+   "stream-processing",
+   "order-inventory-va-reservation"
   ],
   "stripe-2024-ledger": [
    "ledger-va-doi-soat-tien",
@@ -5963,6 +5985,59 @@
   "neon-2023-giam-round-trip-ket-noi": [
    "connection-pooling-va-database-proxy",
    "batching-va-round-trip"
+  ],
+  "zalando-2024-load-shedding-aimd": [
+   "load-shedding-va-backpressure",
+   "event-driven-va-message-queue"
+  ],
+  "uber-2023-cinnamon-load-shedder": [
+   "load-shedding-va-backpressure"
+  ],
+  "github-2021-rate-limiter-redis": [
+   "load-shedding-va-backpressure"
+  ],
+  "monzo-2024-kafka-ordered-consumption": [
+   "event-driven-va-message-queue"
+  ],
+  "linkedin-2022-topicgc": [
+   "event-driven-va-message-queue"
+  ],
+  "linkedin-2022-hodor-overload": [
+   "load-shedding-va-backpressure"
+  ],
+  "grab-2023-kafka-on-kubernetes": [
+   "event-driven-va-message-queue"
+  ],
+  "cloudflare-2023-kafka-consumer-restarts": [
+   "event-driven-va-message-queue"
+  ],
+  "linkedin-2023-hodor-evolution": [
+   "load-shedding-va-backpressure"
+  ],
+  "allegro-2024-kafka-tail-latency-ebpf": [
+   "event-driven-va-message-queue",
+   "he-thong-do-tre-thap"
+  ],
+  "zalando-2026-thundering-herd-circuit-breaker": [
+   "load-shedding-va-backpressure",
+   "hot-partition-va-thundering-herd"
+  ],
+  "monzo-2024-distributed-rate-limiting": [
+   "load-shedding-va-backpressure"
+  ],
+  "yelp-2019-zookeeper-migration": [
+   "event-driven-va-message-queue",
+   "migration-khong-downtime"
+  ],
+  "cloudflare-2017-rate-limiting": [
+   "load-shedding-va-backpressure"
+  ],
+  "uber-2023-cinnamon-auto-tuner": [
+   "load-shedding-va-backpressure"
+  ],
+  "slack-2022-circuit-breaker-ci": [
+   "load-shedding-va-backpressure",
+   "ci-va-build-quy-mo-lon"
   ]
  },
  "url_slug": {
@@ -7347,7 +7422,23 @@
   "https://engineering.zalando.com/posts/2020/06/postgresql-connection-poolers.html": "zalando-2020-pgbouncer-kubernetes",
   "https://shopify.engineering/dynamic-proxysql-query-rules": "shopify-2021-proxysql-query-rules",
   "https://planetscale.com/blog/connection-pooling": "planetscale-2023-vitess-settings-pool",
-  "https://neon.com/blog/quicker-serverless-postgres": "neon-2023-giam-round-trip-ket-noi"
+  "https://neon.com/blog/quicker-serverless-postgres": "neon-2023-giam-round-trip-ket-noi",
+  "https://www.uber.com/us/en/blog/cinnamon-using-century-old-tech-to-build-a-mean-load-shedder/": "uber-2023-cinnamon-load-shedder",
+  "https://www.uber.com/us/en/blog/cinnamon-auto-tuner-adaptive-concurrency-in-the-wild/": "uber-2023-cinnamon-auto-tuner",
+  "https://www.linkedin.com/blog/engineering/data-management/hodor-detecting-and-addressing-overload-in-linkedin-microservic": "linkedin-2022-hodor-overload",
+  "https://www.linkedin.com/blog/engineering/infrastructure/hodor-overload-scenarios-and-the-evolution-of-their-detection-a": "linkedin-2023-hodor-evolution",
+  "https://engineering.zalando.com/posts/2024/04/enhancing-distributed-system-load-shedding-with-tcp-congestion-control-algorithm.html": "zalando-2024-load-shedding-aimd",
+  "https://engineering.zalando.com/posts/2026/10/thundering-herd-of-circuit-breakers.html": "zalando-2026-thundering-herd-circuit-breaker",
+  "https://monzo.com/blog/enabling-horizontal-autoscaling-with-co-operative-distributed-rate-limiting": "monzo-2024-distributed-rate-limiting",
+  "https://github.blog/engineering/infrastructure/how-we-scaled-github-api-sharded-replicated-rate-limiter-redis/": "github-2021-rate-limiter-redis",
+  "https://slack.engineering/circuit-breakers/": "slack-2022-circuit-breaker-ci",
+  "https://blog.cloudflare.com/counting-things-a-lot-of-different-things/": "cloudflare-2017-rate-limiting",
+  "https://monzo.com/blog/vertically-scaling-ordered-consumption-using-kafka": "monzo-2024-kafka-ordered-consumption",
+  "https://blog.cloudflare.com/intelligent-automatic-restarts-for-unhealthy-kafka-consumers/": "cloudflare-2023-kafka-consumer-restarts",
+  "https://blog.allegro.tech/2024/03/kafka-performance-analysis.html": "allegro-2024-kafka-tail-latency-ebpf",
+  "https://engineering.grab.com/kafka-on-kubernetes": "grab-2023-kafka-on-kubernetes",
+  "https://engineeringblog.yelp.com/2019/01/migrating-kafkas-zookeeper-with-no-downtime.html": "yelp-2019-zookeeper-migration",
+  "https://www.linkedin.com/blog/engineering/infrastructure/topicgc_how-linkedin-cleans-up-unused-metadata-for-its-kafka-clu": "linkedin-2022-topicgc"
  },
  "skipped": {
   "https://engineering.zalando.com/posts/2016/07/scaling-our-tech-organization-and-architecture.html": "chỉ là link video talk, không có nội dung",
@@ -7722,6 +7813,9 @@
   "https://www.paddle.com/blog/behind-webhooks-at-paddle": "đợt 84: 416 từ, dưới ngưỡng",
   "https://www.alibabacloud.com/blog/system-stability-assurance-for-large-scale-flash-sales_596968": "đợt 84: tổng kết sự kiện, giới thiệu sản phẩm",
   "https://engineering.zalando.com/posts/2015/09/order-processing-at-scale-with-camunda-slides.html": "đợt 84: không tải được toàn văn",
-  "https://planetscale.com/blog/mysql-high-availability-connection-handling-concurrency": "đợt 84: không tải được toàn văn"
+  "https://planetscale.com/blog/mysql-high-availability-connection-handling-concurrency": "đợt 84: không tải được toàn văn",
+  "https://planetscale.com/blog/anatomy-of-a-throttler-part-1": "đợt 92: loạt bài thiết kế throttler nói chung của nhà cung cấp, không kể vận hành hay incident",
+  "https://planetscale.com/blog/anatomy-of-a-throttler-part-2": "đợt 92: loạt bài thiết kế throttler nói chung của nhà cung cấp, không kể vận hành hay incident",
+  "https://planetscale.com/blog/anatomy-of-a-throttler-part-3": "đợt 92: loạt bài thiết kế throttler nói chung của nhà cung cấp, không kể vận hành hay incident"
  }
 }
