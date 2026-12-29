@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "2. Lõi dữ liệu & mở rộng"
 url: "https://fly.io/blog/tigris-public-beta/"
 tags: "Object storage, S3-compatible, Tigris, FoundationDB, NVMe cache, QuiCK queue, Global replication, CDN, Partnership"
-concepts: ["tach-compute-va-storage", "do-tin-cay-va-multi-region"]
+concepts: ["tach-compute-va-storage", "do-tin-cay-va-multi-region", "object-storage-va-file-system"]
 fulltext: true
 ---
 # Globally Distributed Object Storage with Tigris
@@ -39,5 +39,6 @@ fulltext: true
 - Build vs buy ở nhà cung cấp hạ tầng: nhận đối tác cho phần không phải thế mạnh, giữ trải nghiệm thống nhất bằng CLI và hoá đơn chung.
 
 ## Liên quan
+- [[object-storage-va-file-system]]
 - [[flyio-2022-fly-postgres]] · [[deno-2023-deno-kv-internals]]
 - [[tach-compute-va-storage]] · [[do-tin-cay-va-multi-region]]

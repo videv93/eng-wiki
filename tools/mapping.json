@@ -6733,6 +6733,59 @@
   "allegro-2024-couchbase-sub-document": [
    "key-value-store",
    "hot-partition-va-thundering-herd"
+  ],
+  "dropbox-2016-ben-trong-magic-pocket": [
+   "object-storage-va-file-system",
+   "failover-va-replica"
+  ],
+  "dropbox-2018-smr-magic-pocket": [
+   "object-storage-va-file-system",
+   "chi-phi-ha-tang"
+  ],
+  "dropbox-2026-compaction-magic-pocket": [
+   "object-storage-va-file-system",
+   "storage-engine",
+   "chi-phi-ha-tang"
+  ],
+  "yahoo-2015-cloud-object-store": [
+   "object-storage-va-file-system",
+   "failover-va-replica"
+  ],
+  "netflix-2019-mezzfs": [
+   "object-storage-va-file-system",
+   "batching-va-round-trip",
+   "cache-va-invalidation"
+  ],
+  "quantcast-2016-qfs-tren-s3": [
+   "object-storage-va-file-system",
+   "tach-compute-va-storage"
+  ],
+  "warpstream-2025-don-rac-object-storage": [
+   "object-storage-va-file-system",
+   "tach-compute-va-storage"
+  ],
+  "line-2026-noi-hai-hdfs": [
+   "object-storage-va-file-system",
+   "pipeline-du-lieu-va-analytics",
+   "bao-mat-ha-tang-va-secret"
+  ],
+  "uber-2023-hdfs-datanode-cache": [
+   "object-storage-va-file-system",
+   "cache-va-invalidation",
+   "chi-phi-ha-tang"
+  ],
+  "uber-2024-can-bang-hdfs-datanode": [
+   "object-storage-va-file-system",
+   "tu-dong-hoa-van-hanh"
+  ],
+  "uber-2021-dynamodb-sang-docstore": [
+   "key-value-store",
+   "migration-khong-downtime",
+   "ledger-va-doi-soat-tien"
+  ],
+  "netflix-2011-benchmark-cassandra": [
+   "key-value-store",
+   "load-test-va-capacity"
   ]
  },
  "url_slug": {
@@ -8302,7 +8355,19 @@
   "https://engineeringblog.yelp.com/2016/08/how-we-scaled-our-ad-analytics-with-cassandra.html": "yelp-2016-quang-cao-cassandra",
   "https://yahooeng.tumblr.com/post/120730204806/sherpa-scales-new-heights": "yahoo-2015-sherpa-rocksdb",
   "https://monzo.com/blog/we-secured-thousands-of-cassandra-clients-to-keep-monzos-data-safe": "monzo-2019-cassandra-zero-trust",
-  "https://blog.allegro.tech/2024/05/couchbase-subdocuments-bottleneck.html": "allegro-2024-couchbase-sub-document"
+  "https://blog.allegro.tech/2024/05/couchbase-subdocuments-bottleneck.html": "allegro-2024-couchbase-sub-document",
+  "https://dropbox.tech/infrastructure/inside-the-magic-pocket": "dropbox-2016-ben-trong-magic-pocket",
+  "https://dropbox.tech/infrastructure/extending-magic-pocket-innovation-with-the-first-petabyte-scale-smr-drive-deployment": "dropbox-2018-smr-magic-pocket",
+  "https://dropbox.tech/infrastructure/improving-storage-efficiency-in-magic-pocket-our-immutable-blob-store": "dropbox-2026-compaction-magic-pocket",
+  "https://yahooeng.tumblr.com/post/116391291701/yahoo-cloud-object-store-object-storage-at": "yahoo-2015-cloud-object-store",
+  "https://netflixtechblog.com/mezzfs-mounting-object-storage-in-netflixs-media-processing-platform-cda01c446ba": "netflix-2019-mezzfs",
+  "https://www.quantcast.com/blog/quantcast-file-system-on-amazon-s3/": "quantcast-2016-qfs-tren-s3",
+  "https://www.warpstream.com/blog/taking-out-the-trash-garbage-collection-of-object-storage-at-massive-scale": "warpstream-2025-don-rac-object-storage",
+  "https://techblog.lycorp.co.jp/en/techverse2026-184": "line-2026-noi-hai-hdfs",
+  "https://www.uber.com/us/en/blog/optimizing-hdfs-with-datanode-local-cache/": "uber-2023-hdfs-datanode-cache",
+  "https://www.uber.com/us/en/blog/balancing-hdfs-datanodes-in-the-uber-datalake/": "uber-2024-can-bang-hdfs-datanode",
+  "https://www.uber.com/us/en/blog/dynamodb-to-docstore-migration/": "uber-2021-dynamodb-sang-docstore",
+  "https://medium.com/netflix-techblog/benchmarking-cassandra-scalability-on-aws-over-a-million-writes-per-second-39f45f066c9e": "netflix-2011-benchmark-cassandra"
  },
  "skipped": {
   "https://engineering.zalando.com/posts/2016/07/scaling-our-tech-organization-and-architecture.html": "chỉ là link video talk, không có nội dung",
@@ -8751,6 +8816,7 @@
   "https://labs.spotify.com/2018/09/04/introducing-cstar-the-spotify-cassandra-orchestration-tool-now-open-source/": "đợt 97: 987 từ, dưới ngưỡng",
   "https://engineering.fb.com/2015/04/30/core-infra/parse-now-running-mongodb-on-rocksdb/": "đợt 97: chỉ là bài dẫn khoảng 200 từ",
   "https://www.uber.com/us/en/blog/mysql-to-myrocks-migration-in-uber-distributed-datastores/": "đợt 97: không tải được toàn văn",
-  "https://medium.com/dream11-tech-blog/leaderboard-dream11-4efc6f93c23e": "đợt 97: không tải được toàn văn"
+  "https://medium.com/dream11-tech-blog/leaderboard-dream11-4efc6f93c23e": "đợt 97: không tải được toàn văn",
+  "https://engineering.fb.com/2021/06/21/data-infrastructure/tectonic-file-system/": "đợt 98: 424 từ, chỉ là bài dẫn tới paper"
  }
 }

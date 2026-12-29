@@ -18,4 +18,5 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 
 ## Concept liên quan
 - [[hot-partition-va-thundering-herd]]
+- [[object-storage-va-file-system]]
 - [[pipeline-du-lieu-va-analytics]]

@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "2. Lõi dữ liệu & mở rộng"
 url: "https://www.linkedin.com/blog/engineering/data-management/introducing-data-compaction-in-ambry"
 tags: "Ambry, Object store, Compaction, Append-only log, Page cache"
-concepts: ["storage-engine", "data-retention-va-xoa-du-lieu"]
+concepts: ["storage-engine", "data-retention-va-xoa-du-lieu", "object-storage-va-file-system"]
 fulltext: true
 ---
 # Compaction cho Ambry: đổi cách chia file trước, dọn rác sau (LinkedIn, 2019)
@@ -52,5 +52,6 @@ Bug ở đây là mất dữ liệu. LinkedIn viết công cụ so log trước 
 - Khi tác vụ nền dùng chung đĩa với request thì tính cả page cache, không chỉ I/O (vì throttle đúng bandwidth vẫn có thể làm request mất cache).
 
 ## Liên quan
+- [[object-storage-va-file-system]]
 - [[storage-engine]] · [[data-retention-va-xoa-du-lieu]]
 - [[cockroach-2026-pebble-value-separation]] (cũng chọn file nào đáng viết lại) · [[redpanda-2026-kafka-compaction-lech-replica]]

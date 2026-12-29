@@ -1,7 +1,7 @@
 ---
 type: concept
 name: Storage engine và compaction
-sources: [meta-2013-rocksdb, yahoo-2015-sherpa-rocksdb, meta-2016-myrocks, yelp-2016-quang-cao-cassandra, meta-2017-innodb-sang-myrocks, indeed-2018-mph-key-value-bat-bien, linkedin-2019-ambry-compaction, quora-2021-hbase-sang-myrocks, uber-2024-myrocks-differential-backup, qdrant-2025-gridstore, cockroach-2026-pebble-value-separation, redpanda-2026-kafka-compaction-lech-replica, scylladb-2026-trie-index]
+sources: [meta-2013-rocksdb, yahoo-2015-sherpa-rocksdb, meta-2016-myrocks, yelp-2016-quang-cao-cassandra, meta-2017-innodb-sang-myrocks, indeed-2018-mph-key-value-bat-bien, linkedin-2019-ambry-compaction, quora-2021-hbase-sang-myrocks, uber-2024-myrocks-differential-backup, qdrant-2025-gridstore, cockroach-2026-pebble-value-separation, redpanda-2026-kafka-compaction-lech-replica, scylladb-2026-trie-index, dropbox-2026-compaction-magic-pocket]
 ---
 # Storage engine và compaction
 
@@ -22,6 +22,7 @@ Dưới mọi database là một storage engine quyết định byte nằm ở �
 - **2025 · Cockroach Labs:** tách value lớn ra file riêng để compaction chỉ chép handle; throughput tăng khoảng 47% ở benchmark value 4 KiB. [[cockroach-2026-pebble-value-separation]]
 - **2026 · Redpanda:** mỗi broker tự compact theo thời gian chờ nên xoá tombstone quá sớm; replica tắt lâu quay lại mang theo dữ liệu đã xoá. [[redpanda-2026-kafka-compaction-lech-replica]]
 - **2026 · ScyllaDB:** index của SSTable từ bản tóm tắt nằm cứng trong RAM sang trie có thể bị đẩy khỏi cache; lượng đọc đĩa ở cùng tải còn khoảng 1/7. [[scylladb-2026-trie-index]]
+- **2026 · Dropbox:** một kiểu compaction chỉ hợp khi volume gần đầy; mỗi mức đầy cần một chiến lược, và metadata là trần thật. [[dropbox-2026-compaction-magic-pocket]]
 
 ## Các lựa chọn và đánh đổi
 | Cách tổ chức | Được | Mất | Nguồn |
@@ -47,3 +48,4 @@ Dưới mọi database là một storage engine quyết định byte nằm ở �
 - Qdrant không nêu phân mảnh sau thời gian dài cập nhật, nên chưa rõ dùng lại block trống có thay được compaction mãi không.
 - Benchmark của Qdrant, Cockroach Labs và ScyllaDB đều do nhà cung cấp tự đo.
 - Liên hệ: [[chon-database-theo-workload]], [[key-value-store]], [[backup-va-restore]], [[compression]], [[time-series-storage]], [[tach-compute-va-storage]].
+- Liên hệ: [[object-storage-va-file-system]] (compaction của blob store).

@@ -1,7 +1,7 @@
 ---
 type: concept
 name: Key-value store và wide-column
-sources: [meta-2008-cassandra, linkedin-2009-voldemort-phan-1, medium-2015-hotspot-dynamodb, yahoo-2015-sherpa-rocksdb, yelp-2016-quang-cao-cassandra, discord-2017-billions-messages, walmart-2017-scale-cassandra, expedia-2018-cassandra-sang-dynamodb, indeed-2018-mph-key-value-bat-bien, monzo-2019-cassandra-zero-trust, meta-2021-zippydb, wix-2021-3-cach-migrate-db, dropbox-2022-panda, discord-2023-trillions-messages, uber-2023-van-hanh-cassandra, allegro-2024-couchbase-sub-document, airbnb-2026-adaptive-traffic-kv-store, airbnb-2026-mussel-v2, scylladb-2026-trie-index]
+sources: [meta-2008-cassandra, linkedin-2009-voldemort-phan-1, medium-2015-hotspot-dynamodb, yahoo-2015-sherpa-rocksdb, yelp-2016-quang-cao-cassandra, discord-2017-billions-messages, walmart-2017-scale-cassandra, expedia-2018-cassandra-sang-dynamodb, indeed-2018-mph-key-value-bat-bien, monzo-2019-cassandra-zero-trust, meta-2021-zippydb, wix-2021-3-cach-migrate-db, dropbox-2022-panda, discord-2023-trillions-messages, uber-2023-van-hanh-cassandra, allegro-2024-couchbase-sub-document, airbnb-2026-adaptive-traffic-kv-store, airbnb-2026-mussel-v2, scylladb-2026-trie-index, netflix-2011-benchmark-cassandra, uber-2021-dynamodb-sang-docstore]
 ---
 # Key-value store và wide-column
 
@@ -11,6 +11,7 @@ Key-value store đổi join, transaction và query tuỳ ý lấy khả năng th
 ## Diễn tiến theo thời gian
 - **2008 · Facebook:** Cassandra viết cho Inbox Search: column family, eventual consistency, thêm node thì tự nạp dữ liệu. [[meta-2008-cassandra]]
 - **2009 · LinkedIn:** Voldemort theo hướng Dynamo; nhận rõ là không thay Hadoop, database quan hệ hay search. [[linkedin-2009-voldemort-phan-1]]
+- **2011 · Netflix:** Cassandra tăng tuyến tính từ 48 tới 288 instance, 1,1 triệu lượt ghi mỗi giây ở consistency level ONE. [[netflix-2011-benchmark-cassandra]]
 - **2015 · Medium:** DynamoDB chia capacity cho từng partition mà không cho thấy; phải tự ghi access log mới thấy một key ăn hết. [[medium-2015-hotspot-dynamodb]]
 - **2015 · Yahoo:** Sherpa chia một tier bền và một tier nhanh, theo việc dữ liệu có nạp lại được từ nguồn khác không. [[yahoo-2015-sherpa-rocksdb]]
 - **2016 · Yelp:** dời số liệu quảng cáo sang Cassandra; query cũ hỏi từng chiến dịch nên báo cáo gộp phải đọc hàng nghìn partition. [[yelp-2016-quang-cao-cassandra]]
@@ -21,6 +22,7 @@ Key-value store đổi join, transaction và query tuỳ ý lấy khả năng th
 - **2019 · Monzo:** mỗi pod một credential Cassandra ngắn hạn, chỉ mở được keyspace của mình; bcrypt lúc nối lại dồn dập từng làm sập cluster test. [[monzo-2019-cassandra-zero-trust]]
 - **2021 · Facebook:** ZippyDB gom việc replication, consistency và gán shard mà trước đó mỗi team tự làm quanh RocksDB. [[meta-2021-zippydb]]
 - **2021 · Wix:** rời Cassandra tự quản sang DynamoDB vì partition theo phòng chat bị lệch và ít người biết vận hành. [[wix-2021-3-cach-migrate-db]]
+- **2021 · Uber:** LedgerStore rời DynamoDB sang Docstore: dual read, đổi vai bằng cấu hình, so checksum toàn bộ 250 tỉ bản ghi. [[uber-2021-dynamodb-sang-docstore]]
 - **2022 · Dropbox:** Panda đặt trên MySQL đã chia shard, thêm transaction và khả năng dời từng range; API cố ý nghèo để đoán được chi phí. [[dropbox-2022-panda]]
 - **2022 · Discord:** 177 node Cassandra còn 72 node ScyllaDB; service trung gian gộp các request đọc trùng nhau. [[discord-2023-trillions-messages]]
 - **2023 · Uber:** hàng chục nghìn node; hint mồ côi, lỗi DNS trong Gossip và repair chậm là ba thứ chặn automation. [[uber-2023-van-hanh-cassandra]]

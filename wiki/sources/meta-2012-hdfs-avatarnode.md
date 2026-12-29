@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "3. Vận hành & độ tin cậy"
 url: "https://engineering.fb.com/2012/06/13/core-infra/under-the-hood-hadoop-distributed-filesystem-reliability-with-namenode-and-avatarnode/"
 tags: "HDFS, Namenode, Avatarnode, Single point of failure, Hot standby, ZooKeeper, Manual failover, Data Warehouse"
-concepts: ["failover-va-replica", "pipeline-du-lieu-va-analytics"]
+concepts: ["failover-va-replica", "pipeline-du-lieu-va-analytics", "object-storage-va-file-system"]
 fulltext: true
 ---
 # Under the Hood: HDFS reliability with Namenode and Avatarnode (2012)
@@ -35,5 +35,6 @@ fulltext: true
 - Khi cân nhắc HA cho một SPOF thì tính riêng downtime có kế hoạch, vì lợi ích chính có thể nằm ở bảo trì (ở đây ước bỏ 50% downtime có kế hoạch, so với khoảng 10% downtime ngoài kế hoạch tránh được).
 
 ## Liên quan
+- [[object-storage-va-file-system]]
 - [[failover-va-replica]] · [[pipeline-du-lieu-va-analytics]]
 - [[meta-2009-hive]] · [[meta-2014-hydrabase]]

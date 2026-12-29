@@ -8,7 +8,7 @@ assessed_by: wiki   # sheet "Roadmap đọc" không có stage/difficulty
 roadmap: "2. Lõi dữ liệu & mở rộng"
 url: "https://dropbox.tech/infrastructure/four-years-of-smr-storage-what-we-love-and-whats-next"
 tags: "Storage, SMR, Phần cứng, Chi phí"
-concepts: ["chi-phi-ha-tang"]
+concepts: ["chi-phi-ha-tang", "object-storage-va-file-system"]
 fulltext: true
 ---
 # After four years of SMR storage, here's what we love and what comes next
@@ -41,3 +41,4 @@ Theo Dropbox: giảm chi phí mỗi exabyte, giảm điện, mục tiêu bền v
 
 ## Liên quan
 - [[chi-phi-ha-tang]]
+- [[object-storage-va-file-system]]

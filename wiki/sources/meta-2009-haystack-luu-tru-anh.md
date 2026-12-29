@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "2. Lõi dữ liệu & mở rộng"
 url: "https://engineering.fb.com/2009/04/30/core-infra/needle-in-a-haystack-efficient-storage-of-billions-of-photos/"
 tags: "Haystack, Needle, Photo storage, NFS metadata, Append-only log, In-memory index, Compaction, RAID-6, CDN"
-concepts: ["chon-database-theo-workload"]
+concepts: ["chon-database-theo-workload", "object-storage-va-file-system"]
 fulltext: true
 ---
 # Needle in a haystack: efficient storage of billions of photos (2009)
@@ -37,4 +37,5 @@ fulltext: true
 
 ## Liên quan
 - [[chon-database-theo-workload]]
+- [[object-storage-va-file-system]]
 

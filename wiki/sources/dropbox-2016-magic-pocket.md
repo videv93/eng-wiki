@@ -6,7 +6,7 @@ stage: "3. Quy mô lớn"
 difficulty: "Nâng cao"
 url: "https://dropbox.tech/infrastructure/magic-pocket-infrastructure"
 tags: "Hạ tầng, Storage, Build vs Buy"
-concepts: ["chon-database-theo-workload", "migration-khong-downtime", "chi-phi-ha-tang"]
+concepts: ["chon-database-theo-workload", "migration-khong-downtime", "chi-phi-ha-tang", "object-storage-va-file-system"]
 fulltext: true
 ---
 # Scaling to exabytes and beyond (Magic Pocket)
@@ -42,3 +42,4 @@ Họ tự viết từ đầu vì cho rằng chưa có giải pháp open source n
 - [[chon-database-theo-workload]]
 - [[migration-khong-downtime]]
 - [[chi-phi-ha-tang]]
+- [[object-storage-va-file-system]]

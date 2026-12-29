@@ -129,6 +129,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[nen-tang-ml]]
 - [[nen-tang-noi-bo-cho-service]]
 - [[notification-platform]]
+- [[object-storage-va-file-system]]
 - [[observability-va-monitoring]]
 - [[pipeline-du-lieu-va-analytics]]
 - [[quan-ly-fleet-va-migrate-code]]

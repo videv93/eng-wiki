@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "1. Bức tranh tổng thể"
 url: "https://blog.x.com/engineering/en_us/topics/infrastructure/2023/twitters-blobstore-hardware-lifecycle-monitoring-and-reporting-service"
 tags: "Blobstore, Bare metal, Hardware lifecycle, Provisioning, Disk remediation, Repair ticket, Rate limit, ZooKeeper, Airflow, Scribe"
-concepts: ["tu-dong-hoa-van-hanh", "observability-va-monitoring"]
+concepts: ["tu-dong-hoa-van-hanh", "observability-va-monitoring", "object-storage-va-file-system"]
 fulltext: false
 read_via: browser
 ---
@@ -39,5 +39,6 @@ read_via: browser
 - Thao tác tự động thất bại vẫn phải trả lại khoá/lease để không sinh alert giả.
 
 ## Liên quan
+- [[object-storage-va-file-system]]
 - [[twitter-2023-cluster-operator-hadoop]] · [[twitter-2023-constraint-management]] · [[dropbox-2022-phan-cung-the-he-6]] · [[slack-2026-shipyard-ec2]]
 - [[tu-dong-hoa-van-hanh]] · [[observability-va-monitoring]]

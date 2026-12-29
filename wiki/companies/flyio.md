@@ -34,6 +34,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[ha-tang-llm-inference]]
 - [[multi-tenancy-va-co-lap-tenant]]
 - [[nen-tang-noi-bo-cho-service]]
+- [[object-storage-va-file-system]]
 - [[observability-va-monitoring]]
 - [[tach-compute-va-storage]]
 - [[tu-dong-hoa-van-hanh]]

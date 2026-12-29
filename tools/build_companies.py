@@ -3516,6 +3516,45 @@ for k, add, story in [
 ]:
     name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
 
+# Đợt 98 (2026-12-29): topic object storage và file system, cùng hai bài còn lại của key-value store; 12 bài của 7 công ty, công ty mới: quantcast
+C.update({
+"quantcast": ("Quantcast", "Công ty đo lường và quảng cáo, tác giả file system phân tán QFS. Nguồn duy nhất trong wiki (2016) kể cách đặt QFS lên S3: giữ metaserver của mình để có rename nguyên tử và thao tác thư mục nhanh, còn byte và độ bền để S3 lo [[quantcast-2016-qfs-tren-s3]].", [
+ (2016, "3. Quy mô lớn", "QFS 1.2 dùng S3 làm nơi chứa block, chunkserver thành access proxy.", "quantcast-2016-qfs-tren-s3"),
+]),
+})
+for k, add, story in [
+ ("dropbox", [
+  (2016, "3. Quy mô lớn", "Bên trong Magic Pocket: block bất biến, index trên MySQL chia shard, Master điều phối sửa chữa.", "dropbox-2016-ben-trong-magic-pocket"),
+  (2018, "3. Quy mô lớn", "Magic Pocket chuyển sang đĩa SMR, bỏ filesystem, dùng SSD đón ghi.", "dropbox-2018-smr-magic-pocket"),
+  (2026, "3. Quy mô lớn", "Thêm hai kiểu compaction sau khi một service tạo volume gần rỗng.", "dropbox-2026-compaction-magic-pocket"),
+  ],
+ " Cũng năm 2016, Dropbox kể cách Magic Pocket đặt block, bucket và volume, và tránh consensus phân tán tới mức có thể [[dropbox-2016-ben-trong-magic-pocket]]. Năm 2018, Magic Pocket nhận đĩa SMR chỉ ghi tuần tự, nhờ block vốn bất biến [[dropbox-2018-smr-magic-pocket]]. Năm 2026, một service mới lấp volume chưa tới 5% buộc Dropbox chia compaction thành ba kiểu [[dropbox-2026-compaction-magic-pocket]]."),
+ ("yahoo", [
+  (2015, "3. Quy mô lớn", "Cloud Object Store trên Ceph: nhiều cluster cỡ 3 petabyte, erasure coding 8/3.", "yahoo-2015-cloud-object-store"),
+  ],
+ " Cùng năm 2015, Yahoo dựng Cloud Object Store từ nhiều cluster Ceph nhỏ để chặn ảnh hưởng của việc phục hồi [[yahoo-2015-cloud-object-store]]."),
+ ("netflix", [
+  (2019, "3. Quy mô lớn", "MezzFS mount object S3 thành file, tự chọn cỡ buffer theo kiểu đọc.", "netflix-2019-mezzfs"),
+  (2011, "2. Tăng trưởng", "Benchmark Cassandra 288 instance trên AWS, 1,1 triệu lượt ghi mỗi giây.", "netflix-2011-benchmark-cassandra"),
+  ],
+ " Năm 2011, Netflix dựng một cluster Cassandra 288 instance chỉ để thử cả database lẫn automation của mình [[netflix-2011-benchmark-cassandra]]. Năm 2019, MezzFS cho các worker encode đọc file hàng trăm GB trên S3 mà chỉ tải phần cần [[netflix-2019-mezzfs]]."),
+ ("warpstream", [
+  (2025, "3. Quy mô lớn", "Dọn file đã xoá bằng queue trong RAM kèm vòng đối chiếu cả bucket.", "warpstream-2025-don-rac-object-storage"),
+  ],
+ " Năm 2025, WarpStream kể cách xoá file trên object storage mà không để lại orphan file [[warpstream-2025-don-rac-object-storage]]."),
+ ("line", [
+  (2026, "4. Điều chỉnh", "Nối HDFS của LINE và Yahoo Japan bằng DistCP, chưa gộp thành một.", "line-2026-noi-hai-hdfs"),
+  ],
+ " Phía dữ liệu, hai HDFS tổng hơn một exabyte được nối bằng DistCP trước khi nghĩ tới việc gộp [[line-2026-noi-hai-hdfs]]."),
+ ("uber", [
+  (2023, "3. Quy mô lớn", "SSD cache trong DataNode để dùng đĩa từ 16 TB.", "uber-2023-hdfs-datanode-cache"),
+  (2024, "3. Quy mô lớn", "HDFS Balancer chia nhóm theo percentile, nhanh hơn 5 lần.", "uber-2024-can-bang-hdfs-datanode"),
+  (2021, "4. Điều chỉnh", "LedgerStore đổi nền từ DynamoDB sang Docstore: 250 tỉ bản ghi, khoảng 300 TB.", "uber-2021-dynamodb-sang-docstore"),
+  ],
+ " Năm 2021, LedgerStore rời DynamoDB sang Docstore và chứng minh bằng checksum của từng cửa sổ thời gian [[uber-2021-dynamodb-sang-docstore]]. Năm 2023, một SSD cache trong DataNode giúp HDFS chuyển sang đĩa dung lượng lớn [[uber-2023-hdfs-datanode-cache]]. Năm 2024, HDFS Balancer được sửa thuật toán để theo kịp việc tháo node liên tục [[uber-2024-can-bang-hdfs-datanode]]."),
+]:
+    name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
+
 for slug, (name, story, rows) in C.items():
     p = W / "companies" / f"{slug}.md"
     srcs = sorted({r[3] for r in rows}); assert all(s in src for s in srcs), slug
