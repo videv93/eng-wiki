@@ -72,6 +72,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 
 ## Concept liên quan
 - [[api-gateway-va-bff]]
+- [[audit-log-va-compliance]]
 - [[bao-mat-ha-tang-va-secret]]
 - [[batching-va-round-trip]]
 - [[cache-va-invalidation]]

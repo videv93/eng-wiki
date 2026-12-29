@@ -100,3 +100,4 @@ Trang này nói về **thiết kế và vận hành** hệ xác thực, phân qu
 - Liên hệ: [[bao-mat-ha-tang-va-secret]] (secret, credential hạ tầng), [[monolith-va-microservices]] (tách service làm vỡ chỗ đặt logic quyền), [[nen-tang-noi-bo-cho-service]] (client phân quyền mặc định trong khung service), [[cache-va-invalidation]] (cache dữ liệu quyền, thu hồi session).
 - Liên hệ: [[coding-agent-trong-engineering]] (agent làm việc trên code và hạ tầng nội bộ).
 - Liên hệ: [[ma-hoa-dau-cuoi-va-quyen-rieng-tu]] (xác thực ẩn danh, danh tính thiết bị, key transparency khi server không được đọc).
+- Liên hệ: [[audit-log-va-compliance]] (ghi lại ai đã làm gì).

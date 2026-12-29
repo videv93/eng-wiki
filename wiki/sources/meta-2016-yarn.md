@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "5. Frontend & client"
 url: "https://engineering.fb.com/2016/10/11/web/yarn-a-new-package-manager-for-javascript/"
 tags: "Yarn, npm, JavaScript, Package manager, Lockfile, Deterministic install, node_modules, Shrinkwrap, Semver, Global cache, Offline install, CI, Open source"
-concepts: ["ci-va-build-quy-mo-lon", "bao-mat-ha-tang-va-secret"]
+concepts: ["ci-va-build-quy-mo-lon", "bao-mat-ha-tang-va-secret", "supply-chain-va-lo-hong"]
 fulltext: true
 ---
 # Yarn: A new package manager for JavaScript (2016)
@@ -40,5 +40,6 @@ fulltext: true
 - Khi các cách vá quanh một công cụ cứ sinh vấn đề mới thì nhắm vào cả bộ vấn đề gốc (vì mỗi lớp vá quanh npm client thường sinh vấn đề mới).
 
 ## Liên quan
+- [[supply-chain-va-lo-hong]]
 - [[ci-va-build-quy-mo-lon]] · [[bao-mat-ha-tang-va-secret]]
 - [[meta-2013-buck-android-build]] · [[meta-2015-react-native]]

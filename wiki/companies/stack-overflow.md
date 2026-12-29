@@ -37,11 +37,13 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 | 2025 | 4. Điều chỉnh | Tháo khoảng 50 máy ở New Jersey (2/7/2025), tiêu huỷ toàn bộ; DR Colorado đã ngừng 6/2025. | [[stackoverflow-2025-great-unracking]] |
 
 ## Concept liên quan
+- [[audit-log-va-compliance]]
 - [[bao-mat-ha-tang-va-secret]]
 - [[cache-va-invalidation]]
 - [[chi-phi-ha-tang]]
 - [[chon-database-theo-workload]]
 - [[ci-va-build-quy-mo-lon]]
+- [[cloud-migration]]
 - [[deploy-va-release-an-toan]]
 - [[do-tin-cay-va-multi-region]]
 - [[failover-va-replica]]

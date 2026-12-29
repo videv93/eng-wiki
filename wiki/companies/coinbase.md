@@ -22,6 +22,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 | 2026 | 3. Quy mô lớn | Mux: mỗi coding agent một worktree; hơn 600 người dùng, 5.068 PR trong một tháng tới 4/2026. | [[coinbase-2026-mux-concurrency]] |
 
 ## Concept liên quan
+- [[audit-log-va-compliance]]
 - [[bao-mat-ha-tang-va-secret]]
 - [[coding-agent-trong-engineering]]
 - [[deploy-va-release-an-toan]]
