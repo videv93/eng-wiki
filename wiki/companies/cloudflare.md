@@ -56,6 +56,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[hardware-failure-va-data-corruption]]
 - [[he-thong-do-tre-thap]]
 - [[hot-partition-va-thundering-herd]]
+- [[job-queue-va-workflow]]
 - [[kien-truc-frontend]]
 - [[load-shedding-va-backpressure]]
 - [[migration-khong-downtime]]

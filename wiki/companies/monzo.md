@@ -47,6 +47,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[event-driven-va-message-queue]]
 - [[failover-va-replica]]
 - [[hot-partition-va-thundering-herd]]
+- [[job-queue-va-workflow]]
 - [[key-value-store]]
 - [[ledger-va-doi-soat-tien]]
 - [[load-shedding-va-backpressure]]

@@ -194,3 +194,4 @@ Trang này nói về **luồng event giữa các service** (backend). Đẩy d�
 - Liên hệ: [[cron-va-scheduling]] (lịch định kỳ đặt vào queue bền thay cho polling).
 - Liên hệ: [[idempotency-va-dedup]] (at-least-once và cách bỏ bản trùng).
 - Liên hệ: [[rpc-va-schema-evolution]] (schema của message và luật tương thích).
+- Liên hệ: [[job-queue-va-workflow]] (job nền và durable execution).

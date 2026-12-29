@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "1. Bức tranh tổng thể"
 url: "https://www.inngest.com/blog/how-durable-workflow-engines-work"
 tags: "Durable execution, Workflow engine, Queue, Step, Event-driven"
-concepts: ["event-driven-va-message-queue"]
+concepts: ["event-driven-va-message-queue", "job-queue-va-workflow"]
 fulltext: true
 ---
 # How a durable workflow engine works: you might not need a queue
@@ -36,4 +36,5 @@ Năm 2023 có tranh luận "database có làm queue được không". Theo Innge
 
 ## Liên quan
 - [[event-driven-va-message-queue]]
+- [[job-queue-va-workflow]]
 - Cùng công ty: [[inngest-2024-queue-retrospective-thang-10]], [[inngest-2026-foundationdb-phan-1]], [[inngest-2026-migrate-foundationdb]], [[inngest-2026-su-co-thang-9]]

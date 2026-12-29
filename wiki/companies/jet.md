@@ -18,5 +18,6 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 
 ## Concept liên quan
 - [[event-sourcing-va-cqrs]]
+- [[job-queue-va-workflow]]
 - [[monolith-va-microservices]]
 - [[order-inventory-va-reservation]]

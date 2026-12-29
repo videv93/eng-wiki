@@ -70,6 +70,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[failover-va-replica]]
 - [[giao-dich-phan-tan]]
 - [[hot-partition-va-thundering-herd]]
+- [[job-queue-va-workflow]]
 - [[key-value-store]]
 - [[kiem-thu-do-tin-cay]]
 - [[load-shedding-va-backpressure]]

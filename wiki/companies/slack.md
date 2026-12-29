@@ -58,6 +58,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[doi-ngon-ngu-va-runtime]]
 - [[event-driven-va-message-queue]]
 - [[hot-partition-va-thundering-herd]]
+- [[job-queue-va-workflow]]
 - [[load-shedding-va-backpressure]]
 - [[migration-khong-downtime]]
 - [[mo-hinh-hoa-du-lieu]]

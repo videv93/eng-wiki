@@ -2,7 +2,7 @@
 
 Hệ thống của các công ty công nghệ **tiến hoá từ đơn giản đến phức tạp** như thế nào, kể lại theo trục thời gian từ engineering blog của chính họ.
 
-**1634 bài nguồn · 169 công ty · 80 concept · 1999–2026.** Tất cả bằng tiếng Việt, giữ nguyên thuật ngữ kỹ thuật tiếng Anh. Mỗi nhận định đều dẫn về bài gốc.
+**1640 bài nguồn · 169 công ty · 81 concept · 1999–2026.** Tất cả bằng tiếng Việt, giữ nguyên thuật ngữ kỹ thuật tiếng Anh. Mỗi nhận định đều dẫn về bài gốc.
 
 ## Bắt đầu trong 5 phút
 
@@ -21,7 +21,7 @@ Mục lục đầy đủ: [wiki/index.md](wiki/index.md).
 | Giải một bài toán cụ thể (cache, shard, failover…) | Concept | Bảng concept bên dưới |
 | Học từ câu chuyện của một công ty | Công ty | [index.md → Companies](wiki/index.md#companies) |
 
-## 80 concept, xếp theo giai đoạn
+## 81 concept, xếp theo giai đoạn
 
 Số trong ngoặc là số bài nguồn được dẫn trong trang.
 
@@ -38,7 +38,7 @@ Số trong ngoặc là số bài nguồn được dẫn trong trang.
 - Dữ liệu giữa các service: [Event-driven và message queue](wiki/concepts/event-driven-va-message-queue.md) (96) · [Distributed transaction](wiki/concepts/giao-dich-phan-tan.md) (31) · [Realtime và fan-out](wiki/concepts/realtime-va-fan-out.md) (47) · [Migration không downtime](wiki/concepts/migration-khong-downtime.md) (127)
 - Độ tin cậy và vận hành: [Failover và replica](wiki/concepts/failover-va-replica.md) (62) · [Độ tin cậy và multi-region](wiki/concepts/do-tin-cay-va-multi-region.md) (79) · [Load shedding và backpressure](wiki/concepts/load-shedding-va-backpressure.md) (59) · [Deploy và release an toàn](wiki/concepts/deploy-va-release-an-toan.md) (82) · [Tự động hoá vận hành](wiki/concepts/tu-dong-hoa-van-hanh.md) (72) · [Incident và postmortem](wiki/concepts/su-co-va-postmortem.md) (77)
 
-**Concept bổ sung (thêm từ đợt 41 trở đi, 60 concept, xếp theo tên):**
+**Concept bổ sung (thêm từ đợt 41 trở đi, 61 concept, xếp theo tên):**
 - [API design và GraphQL](wiki/concepts/api-design-va-graphql.md) (17)
 - [API gateway và BFF](wiki/concepts/api-gateway-va-bff.md) (18)
 - [Audit log và compliance](wiki/concepts/audit-log-va-compliance.md) (12)
@@ -54,7 +54,7 @@ Số trong ngoặc là số bài nguồn được dẫn trong trang.
 - [Connection pooling và database proxy](wiki/concepts/connection-pooling-va-database-proxy.md) (15)
 - [Consensus và consistency](wiki/concepts/consensus-va-consistency.md) (23)
 - [Counter và aggregation gần đúng](wiki/concepts/counter-va-aggregation-gan-dung.md) (11)
-- [Cron và scheduling định kỳ](wiki/concepts/cron-va-scheduling.md) (6)
+- [Cron và scheduling định kỳ](wiki/concepts/cron-va-scheduling.md) (7)
 - [Data modelling theo access pattern](wiki/concepts/mo-hinh-hoa-du-lieu.md) (19)
 - [Data placement và locality](wiki/concepts/data-placement-va-locality.md) (10)
 - [Data retention và xoá dữ liệu](wiki/concepts/data-retention-va-xoa-du-lieu.md) (14)
@@ -68,13 +68,14 @@ Số trong ngoặc là số bài nguồn được dẫn trong trang.
 - [Hạ tầng phục vụ LLM inference](wiki/concepts/ha-tang-llm-inference.md) (23)
 - [Hạ tầng tìm kiếm](wiki/concepts/ha-tang-tim-kiem.md) (49)
 - [Hệ thống low latency](wiki/concepts/he-thong-do-tre-thap.md) (35)
-- [Idempotency và dedup](wiki/concepts/idempotency-va-dedup.md) (13)
+- [Idempotency và dedup](wiki/concepts/idempotency-va-dedup.md) (16)
+- [Job queue và workflow](wiki/concepts/job-queue-va-workflow.md) (17)
 - [Key-value store và wide-column](wiki/concepts/key-value-store.md) (22)
 - [Kiến trúc frontend](wiki/concepts/kien-truc-frontend.md) (119)
 - [Kiểm thử độ tin cậy (chaos, fault injection, mô phỏng tất định)](wiki/concepts/kiem-thu-do-tin-cay.md) (77)
 - [Ledger và đối soát tiền](wiki/concepts/ledger-va-doi-soat-tien.md) (13)
 - [Load test và kiểm chứng capacity](wiki/concepts/load-test-va-capacity.md) (44)
-- [Multi-tenancy và cô lập tenant](wiki/concepts/multi-tenancy-va-co-lap-tenant.md) (59)
+- [Multi-tenancy và cô lập tenant](wiki/concepts/multi-tenancy-va-co-lap-tenant.md) (60)
 - [Mã hoá đầu cuối và hệ thống mà server không được đọc](wiki/concepts/ma-hoa-dau-cuoi-va-quyen-rieng-tu.md) (31)
 - [Mô hình tổ chức SRE](wiki/concepts/mo-hinh-to-chuc-sre.md) (6)
 - [Notification platform (push, email, thông báo trong app)](wiki/concepts/notification-platform.md) (11)
@@ -86,7 +87,7 @@ Số trong ngoặc là số bài nguồn được dẫn trong trang.
 - [Query planner và hiệu năng truy vấn](wiki/concepts/query-planner-va-hieu-nang-truy-van.md) (30)
 - [Quản lý fleet và migrate code hàng loạt](wiki/concepts/quan-ly-fleet-va-migrate-code.md) (57)
 - [RPC và schema evolution](wiki/concepts/rpc-va-schema-evolution.md) (16)
-- [Service mesh và load balancing](wiki/concepts/service-mesh-va-load-balancing.md) (21)
+- [Service mesh và load balancing](wiki/concepts/service-mesh-va-load-balancing.md) (22)
 - [Storage engine và compaction](wiki/concepts/storage-engine.md) (15)
 - [Stream processing](wiki/concepts/stream-processing.md) (38)
 - [Supply chain và vá lỗ hổng](wiki/concepts/supply-chain-va-lo-hong.md) (9)

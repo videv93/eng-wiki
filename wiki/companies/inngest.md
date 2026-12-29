@@ -31,6 +31,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[data-retention-va-xoa-du-lieu]]
 - [[event-driven-va-message-queue]]
 - [[hot-partition-va-thundering-herd]]
+- [[job-queue-va-workflow]]
 - [[kien-truc-frontend]]
 - [[load-shedding-va-backpressure]]
 - [[migration-khong-downtime]]

@@ -28,6 +28,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[deploy-va-release-an-toan]]
 - [[do-tin-cay-va-multi-region]]
 - [[event-driven-va-message-queue]]
+- [[job-queue-va-workflow]]
 - [[migration-khong-downtime]]
 - [[nen-tang-noi-bo-cho-service]]
 - [[su-co-va-postmortem]]
