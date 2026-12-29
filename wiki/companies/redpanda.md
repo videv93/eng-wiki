@@ -2,12 +2,12 @@
 type: "company"
 name: "Redpanda"
 years: "2023–2026"
-sources: 4
+sources: 5
 ---
 # Redpanda
 
 ## Mạch tiến hoá
-Streaming tương thích Kafka, Redpanda Cloud chạy BYOC trên ba cloud. Trong incident GCP 12/6/2025, theo Redpanda, hàng trăm cluster không bị ảnh hưởng vì không có metadata hay dịch vụ quan trọng nằm ngoài cluster (cell-based); chỉ alerting thuê ngoài mất thông báo [[redpanda-2025-su-co-gcp]]. Năm 2026 Redpanda giới thiệu hai cách chịu mất region: shadow link asynchronous replication giữ nguyên offset [[redpanda-2026-shadow-linking]] và stretch cluster một cluster Raft trải nhiều region, kèm probe để rolling restart theo trạng thái replica thật [[redpanda-2026-stretch-cluster]]. Trước đó, một bài khách năm 2023 kể dự án FinTech đổi từ Kafka managed sang Redpanda tự host vì latency, giữ nguyên client Kafka [[redpanda-2023-equal-experts-kafka-sang-redpanda]].
+Streaming tương thích Kafka, Redpanda Cloud chạy BYOC trên ba cloud. Trong incident GCP 12/6/2025, theo Redpanda, hàng trăm cluster không bị ảnh hưởng vì không có metadata hay dịch vụ quan trọng nằm ngoài cluster (cell-based); chỉ alerting thuê ngoài mất thông báo [[redpanda-2025-su-co-gcp]]. Năm 2026 Redpanda giới thiệu hai cách chịu mất region: shadow link asynchronous replication giữ nguyên offset [[redpanda-2026-shadow-linking]] và stretch cluster một cluster Raft trải nhiều region, kèm probe để rolling restart theo trạng thái replica thật [[redpanda-2026-stretch-cluster]]. Trước đó, một bài khách năm 2023 kể dự án FinTech đổi từ Kafka managed sang Redpanda tự host vì latency, giữ nguyên client Kafka [[redpanda-2023-equal-experts-kafka-sang-redpanda]]. Giữa năm 2026, Redpanda công bố cách tái hiện lỗi lệch replica do compaction của Kafka và cách họ tránh nó [[redpanda-2026-kafka-compaction-lech-replica]].
 
 ## Timeline
 Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
@@ -18,6 +18,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 | 2025 | 3. Quy mô lớn | Incident GCP: cell-based, NVMe cục bộ, RF ≥ 3; một cluster staging mất node; observability tự host. | [[redpanda-2025-su-co-gcp]] |
 | 2026 | 3. Quy mô lớn | Shadow link: asynchronous replication giữ offset cho DR, active-passive (bài nhà cung cấp). | [[redpanda-2026-shadow-linking]] |
 | 2026 | 3. Quy mô lớn | Stretch cluster: một cluster Raft trải nhiều region (RPO = 0); probe trước/sau restart broker (bài nhà cung cấp). | [[redpanda-2026-stretch-cluster]] |
+| 2026 | 4. Điều chỉnh | (Nhà cung cấp) Compaction của Kafka xoá tombstone theo giờ gây lệch replica; Redpanda phối hợp giữa các replica. | [[redpanda-2026-kafka-compaction-lech-replica]] |
 
 ## Concept liên quan
 - [[cell-based-va-blast-radius]]
@@ -25,4 +26,5 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[do-tin-cay-va-multi-region]]
 - [[event-driven-va-message-queue]]
 - [[failover-va-replica]]
+- [[hardware-failure-va-data-corruption]]
 - [[su-co-va-postmortem]]

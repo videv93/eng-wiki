@@ -22,6 +22,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 ## Concept liên quan
 - [[bao-mat-ha-tang-va-secret]]
 - [[doi-ngon-ngu-va-runtime]]
+- [[dong-ho-va-thoi-gian]]
 - [[kiem-thu-do-tin-cay]]
 - [[observability-va-monitoring]]
 - [[quan-ly-fleet-va-migrate-code]]

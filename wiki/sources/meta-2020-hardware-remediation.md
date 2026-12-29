@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "3. Vận hành & độ tin cậy"
 url: "https://engineering.fb.com/2020/12/09/data-center-engineering/how-facebook-keeps-its-large-scale-infrastructure-hardware-up-and-running/"
 tags: "Hardware failure, MachineChecker, FBAR, Cyborg, Auto-remediation, SMI, CMCI, Interrupt, Memory error, Machine learning, Root cause analysis, FP-Growth, Scuba"
-concepts: ["tu-dong-hoa-van-hanh", "observability-va-monitoring"]
+concepts: ["tu-dong-hoa-van-hanh", "observability-va-monitoring", "hardware-failure-va-data-corruption"]
 fulltext: true
 ---
 # How Facebook keeps its large-scale infrastructure hardware up and running (2020)
@@ -37,5 +37,6 @@ fulltext: true
 - Khi tự động sửa máy hỏng ở quy mô lớn, đặt rate limit số máy đang sửa và chia tầng (tự sửa nhẹ, sửa sâu, rồi mới tới người), vì remediation chạy đồng loạt cũng làm mất capacity như chính lỗi.
 
 ## Liên quan
+- [[hardware-failure-va-data-corruption]]
 - [[tu-dong-hoa-van-hanh]] · [[observability-va-monitoring]]
 - [[meta-2011-fbar-tu-sua-loi]] · [[meta-2020-workload-placement-fault-tolerance]] · [[meta-2021-silent-data-corruption]]

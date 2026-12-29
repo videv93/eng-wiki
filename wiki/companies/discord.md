@@ -42,6 +42,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[do-tin-cay-va-multi-region]]
 - [[doi-ngon-ngu-va-runtime]]
 - [[event-driven-va-message-queue]]
+- [[hardware-failure-va-data-corruption]]
 - [[hot-partition-va-thundering-herd]]
 - [[kien-truc-frontend]]
 - [[load-shedding-va-backpressure]]

@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "3. Vận hành & độ tin cậy"
 url: "https://engineering.fb.com/2017/03/21/data-center-engineering/hardware-analytics-and-lifecycle-optimization-halo-at-facebook/"
 tags: "HALO, Hardware health, Lumberjack, ODS, Scribe, Hive, Anomaly detection, Attribot, Systemic Issue Detection, SMART, OOB management, Firmware, Fleet"
-concepts: ["observability-va-monitoring", "tu-dong-hoa-van-hanh"]
+concepts: ["observability-va-monitoring", "tu-dong-hoa-van-hanh", "hardware-failure-va-data-corruption"]
 fulltext: true
 ---
 # Hardware Analytics and Lifecycle Optimization (HALO) at Facebook (2017)
@@ -34,5 +34,6 @@ fulltext: true
 - Khi dữ liệu lỗi chỉ ra nguyên nhân lặp lại thì sửa ngay ở thiết kế thế hệ sau (vì theo Facebook, đó là cách học nhanh từ field).
 
 ## Liên quan
+- [[hardware-failure-va-data-corruption]]
 - [[observability-va-monitoring]] · [[tu-dong-hoa-van-hanh]]
 - [[meta-2011-fbar-tu-sua-loi]] · [[meta-2016-rack-maintenance-automation]] · [[meta-2020-hardware-remediation]] · [[meta-2009-hive]]

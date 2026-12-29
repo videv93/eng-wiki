@@ -6183,6 +6183,68 @@
   "dropbox-2020-broccoli": [
    "compression",
    "deploy-va-release-an-toan"
+  ],
+  "cloudflare-2017-leap-second-dns": [
+   "dong-ho-va-thoi-gian",
+   "su-co-va-postmortem"
+  ],
+  "cockroach-2016-khong-can-atomic-clock": [
+   "dong-ho-va-thoi-gian",
+   "giao-dich-phan-tan"
+  ],
+  "dropbox-2022-clock-skew-passwords": [
+   "dong-ho-va-thoi-gian",
+   "embedded-database-va-local-first"
+  ],
+  "stripe-2024-test-clock": [
+   "dong-ho-va-thoi-gian",
+   "kiem-thu-do-tin-cay",
+   "cron-va-scheduling"
+  ],
+  "dropbox-2016-pocket-watch": [
+   "hardware-failure-va-data-corruption",
+   "kiem-thu-do-tin-cay"
+  ],
+  "cloudflare-2018-loi-cpu-broadwell": [
+   "hardware-failure-va-data-corruption",
+   "su-co-va-postmortem"
+  ],
+  "rubrik-2026-cpu-tinh-sai": [
+   "hardware-failure-va-data-corruption",
+   "bao-mat-ha-tang-va-secret"
+  ],
+  "yelp-2018-black-box-auditing": [
+   "hardware-failure-va-data-corruption",
+   "pipeline-du-lieu-va-analytics"
+  ],
+  "redpanda-2026-kafka-compaction-lech-replica": [
+   "hardware-failure-va-data-corruption",
+   "event-driven-va-message-queue"
+  ],
+  "github-2015-scientist-merge": [
+   "deprecation-va-technical-debt",
+   "migration-khong-downtime"
+  ],
+  "linkedin-2017-khai-tu-inbox-war": [
+   "deprecation-va-technical-debt",
+   "monolith-va-microservices"
+  ],
+  "stripe-2017-api-versioning": [
+   "deprecation-va-technical-debt",
+   "api-gateway-va-bff"
+  ],
+  "shopify-2020-strangler-fig": [
+   "deprecation-va-technical-debt",
+   "migration-khong-downtime",
+   "monolith-va-microservices"
+  ],
+  "uber-2020-piranha-xoa-flag": [
+   "deprecation-va-technical-debt",
+   "feature-flag-va-dynamic-config",
+   "quan-ly-fleet-va-migrate-code"
+  ],
+  "zalando-2021-technical-debt": [
+   "deprecation-va-technical-debt"
   ]
  },
  "url_slug": {
@@ -7621,7 +7683,22 @@
   "https://www.linkedin.com/blog/engineering/archive/shared-dictionary-compression-http-linkedin": "linkedin-2015-sdch",
   "https://www.uber.com/us/en/blog/trip-data-squeeze-json-encoding-compression/": "uber-2016-nen-json-schemaless",
   "https://medium.com/gocardless-tech/how-we-compress-pub-sub-messages-and-more-saving-a-load-of-money-694b64c3458a": "gocardless-2020-nen-pubsub",
-  "https://dropbox.tech/infrastructure/-broccoli--syncing-faster-by-syncing-less": "dropbox-2020-broccoli"
+  "https://dropbox.tech/infrastructure/-broccoli--syncing-faster-by-syncing-less": "dropbox-2020-broccoli",
+  "https://blog.cloudflare.com/how-and-why-the-leap-second-affected-cloudflare-dns/": "cloudflare-2017-leap-second-dns",
+  "https://www.cockroachlabs.com/blog/living-without-atomic-clocks/": "cockroach-2016-khong-can-atomic-clock",
+  "https://dropbox.tech/application/dropbox-passwords-clock-skew-payload-sync-merge": "dropbox-2022-clock-skew-passwords",
+  "https://stripe.dev/blog/test-clocks-how-we-made-it-easier-to-test-stripe-billing-integrations": "stripe-2024-test-clock",
+  "https://dropbox.tech/infrastructure/pocket-watch": "dropbox-2016-pocket-watch",
+  "https://blog.cloudflare.com/however-improbable-the-story-of-a-processor-bug/": "cloudflare-2018-loi-cpu-broadwell",
+  "https://www.rubrik.com/blog/architecture/26/6/when-a-cpu-instruction-lies-debugging-silent-data-corruption-in-the-cloud": "rubrik-2026-cpu-tinh-sai",
+  "https://engineeringblog.yelp.com/2018/04/black-box-auditing.html": "yelp-2018-black-box-auditing",
+  "https://www.redpanda.com/blog/kafka-log-compaction-bug-fix-streaming": "redpanda-2026-kafka-compaction-lech-replica",
+  "https://github.blog/engineering/architecture-optimization/move-fast/": "github-2015-scientist-merge",
+  "https://www.linkedin.com/blog/engineering/archive/lessons-learned-from-decommissioning-a-legacy-service": "linkedin-2017-khai-tu-inbox-war",
+  "https://stripe.com/blog/api-versioning": "stripe-2017-api-versioning",
+  "https://shopify.engineering/refactoring-legacy-code-strangler-fig-pattern": "shopify-2020-strangler-fig",
+  "https://www.uber.com/blog/piranha/": "uber-2020-piranha-xoa-flag",
+  "https://engineering.zalando.com/posts/2021/11/technical-debt.html": "zalando-2021-technical-debt"
  },
  "skipped": {
   "https://engineering.zalando.com/posts/2016/07/scaling-our-tech-organization-and-architecture.html": "chỉ là link video talk, không có nội dung",
@@ -8021,6 +8098,10 @@
   "https://duckdb.org/2022/10/28/lightweight-compression.html": "đợt 88: nhà cung cấp mô tả tính năng của sản phẩm",
   "https://blog.cloudflare.com/cache-transcoding/": "đợt 88: prototype chưa chạy production, số liệu trên bộ test tự chọn",
   "https://blog.allegro.tech/2022/10/probabilistic-algorithms.html": "đợt 88: giải thích thuật toán kèm thử nghiệm nhỏ, không kể hệ thật",
-  "https://doordash.engineering/2019/01/02/speeding-up-redis-with-compression/": "đợt 88: dưới ngưỡng 1.000 từ"
+  "https://doordash.engineering/2019/01/02/speeding-up-redis-with-compression/": "đợt 88: dưới ngưỡng 1.000 từ",
+  "https://tigerbeetle.com/blog/2021-08-30-three-clocks-are-better-than-one": "đợt 89: nhà cung cấp giải thích lựa chọn clock trong thiết kế, không kể vận hành thật",
+  "https://tigerbeetle.com/blog/2025-10-21-clockless-time": "đợt 89: 461 từ, dưới ngưỡng",
+  "https://shopify.engineering/technical-debt-25-percent-rule": "đợt 89: ý kiến về cách chia thời gian, không có số liệu hay kết quả",
+  "https://shopify.engineering/introducing-the-deprecation-toolkit": "đợt 89: 822 từ, dưới ngưỡng"
  }
 }

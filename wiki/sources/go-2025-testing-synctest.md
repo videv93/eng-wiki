@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "2. Lõi dữ liệu & mở rộng"
 url: "https://go.dev/blog/synctest"
 tags: "Go, testing/synctest, concurrency, fake clock, flaky test, bubble, durably blocked, race detector, net.Pipe"
-concepts: ["kiem-thu-do-tin-cay"]
+concepts: ["kiem-thu-do-tin-cay", "dong-ho-va-thoi-gian"]
 fulltext: true
 ---
 # Testing concurrent code with testing/synctest
@@ -37,4 +37,5 @@ fulltext: true
 
 ## Liên quan
 - [[kiem-thu-do-tin-cay]]
+- [[dong-ho-va-thoi-gian]]
 - [[tigerbeetle-2026-protocol-aware-dst]] (deterministic simulation cả hệ) · [[reddit-2024-flaky-tests]] · [[go-2023-structured-logging-slog]]

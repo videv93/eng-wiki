@@ -1,7 +1,7 @@
 ---
 type: concept
 name: API gateway và BFF
-sources: [soundcloud-2021-bff, soundcloud-2021-value-added-services, soundcloud-2021-domain-gateway, netflix-2020-graphql-federation, zalando-2021-graphql-ubff, uber-2021-scale-api-gateway, dream11-2021-graphql-at-scale, tinder-2022-api-gateway, canva-2024-su-co-api-gateway, canva-2021-rsocket-gateway]
+sources: [soundcloud-2021-bff, soundcloud-2021-value-added-services, soundcloud-2021-domain-gateway, netflix-2020-graphql-federation, zalando-2021-graphql-ubff, uber-2021-scale-api-gateway, dream11-2021-graphql-at-scale, tinder-2022-api-gateway, canva-2024-su-co-api-gateway, canva-2021-rsocket-gateway, stripe-2017-api-versioning]
 ---
 # API gateway và BFF
 
@@ -11,6 +11,7 @@ Mọi app cần một cửa vào: xác thực, rate limiting, gom dữ liệu t�
 ## Diễn tiến theo thời gian
 - **2013→2021 · SoundCloud:** mỗi loại client một BFF, xây trên thư viện edge dùng chung; logic phân quyền dần bị chép ở từng BFF. [[soundcloud-2021-bff]]
 - **2017→2021 · Dream11:** một tầng GraphQL trước mọi microservice; thành service đắt nhất, chung kết IPL 2020 cần 13.000 instance. [[dream11-2021-graphql-at-scale]]
+- **2017 · Stripe:** response tạo theo phiên bản hiện tại rồi áp lùi từng module tới phiên bản đã ghim của khách. [[stripe-2017-api-versioning]]
 - **2018→2021 · Zalando:** gom nhiều BFF về một GraphQL chung, cấm logic nghiệp vụ, tách deploy cho web và app. [[zalando-2021-graphql-ubff]]
 - **2019 · Netflix:** một graph tập trung biến đội giữ nó thành bottleneck, nên chia graph cho từng đội domain bằng federation. [[netflix-2020-graphql-federation]]
 - **2019→2020 · SoundCloud:** đưa logic trùng lặp ở BFF xuống một service cho mỗi aggregate. [[soundcloud-2021-value-added-services]]

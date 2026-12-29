@@ -1,7 +1,7 @@
 ---
 type: concept
 name: Embedded database và local-first
-sources: [meta-2020-messenger-lightspeed, dropbox-2020-viet-lai-sync-engine, dropbox-2020-test-sync-engine, notion-2021-data-model-block, notion-2024-wasm-sqlite, flyio-2025-litestream-revamped, notion-2025-offline-mode]
+sources: [meta-2020-messenger-lightspeed, dropbox-2020-viet-lai-sync-engine, dropbox-2020-test-sync-engine, notion-2021-data-model-block, notion-2024-wasm-sqlite, flyio-2025-litestream-revamped, notion-2025-offline-mode, dropbox-2022-clock-skew-passwords]
 ---
 # Embedded database và local-first
 
@@ -13,6 +13,7 @@ sources: [meta-2020-messenger-lightspeed, dropbox-2020-viet-lai-sync-engine, dro
 - **2020 · Dropbox:** viết lại sync engine vì data model dùng đường dẫn làm danh tính. [[dropbox-2020-viet-lai-sync-engine]]
 - **2020 · Dropbox:** test ngẫu nhiên tái hiện được từ một seed, nhờ gần như mọi logic chạy trên một thread. [[dropbox-2020-test-sync-engine]]
 - **2021 · Notion:** thay đổi áp ngay ở client, giữ trong IndexedDB hoặc SQLite tới khi server trả lời. [[notion-2021-data-model-block]]
+- **2022 · Dropbox:** giữ thêm bản base ở client để three-way merge, vì timestamp của thiết bị không tin được. [[dropbox-2022-clock-skew-passwords]]
 - **2024 · Notion:** SQLite trong trình duyệt; nhiều tab cùng ghi làm hỏng file nên chỉ một tab được mở. [[notion-2024-wasm-sqlite]]
 - **2025 · Fly.io (nhà cung cấp):** Litestream đẩy thay đổi của SQLite lên object storage, gộp trang để khôi phục nhanh. [[flyio-2025-litestream-revamped]]
 - **2025 · Notion:** từ cache thành kho offline, phải ghi vì sao từng trang được giữ. [[notion-2025-offline-mode]]

@@ -3019,6 +3019,65 @@ for k, add, story in [
 ]:
     name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
 
+# Đợt 89 (2026-12-28): topic đồng hồ, hardware failure/data corruption, deprecation/technical debt; 15 bài của 12 công ty, công ty mới: rubrik
+C.update({
+"rubrik": ("Rubrik", "Nhà cung cấp backup và bảo mật dữ liệu. Nguồn duy nhất trong wiki (2026) kể hơn một năm truy tìm dữ liệu không giải mã được, cuối cùng ra một lệnh CPU tính sai trên một máy cloud [[rubrik-2026-cpu-tinh-sai]].", [
+ (2024, "3. Quy mô lớn", "Assertion trong production và cordon node dẫn tới lệnh PCLMULQDQ tính sai một bit; dữ liệu cứu được nhờ hash lưu riêng.", "rubrik-2026-cpu-tinh-sai"),
+]),
+})
+LABEL[("dropbox", 2020, "dropbox-2022-clock-skew-passwords")] = "2020→2022"
+LABEL[("cloudflare", 2017, "cloudflare-2018-loi-cpu-broadwell")] = "2017→2018"
+for k, add, story in [
+ ("cloudflare", [
+  (2017, "3. Quy mô lớn", "Giây nhuận làm DNS server panic; 0,2% query lỗi lúc đỉnh.", "cloudflare-2017-leap-second-dns"),
+  (2017, "3. Quy mô lớn", "Core dump vô lý mỗi ngày được truy ra lỗi của CPU Broadwell, sửa bằng microcode.", "cloudflare-2018-loi-cpu-broadwell"),
+  ],
+ " Đầu 2017, một giây nhuận làm DNS server panic vì code tin rằng thời gian không lùi [[cloudflare-2017-leap-second-dns]]. Cùng năm đó, việc điều tra mọi crash dẫn tới một lỗi nằm trong CPU [[cloudflare-2018-loi-cpu-broadwell]]."),
+ ("cockroach-labs", [
+  (2016, "3. Quy mô lớn", "(Nhà cung cấp) Serializable không cần atomic clock: khoảng không chắc chắn và chạy lại khi đọc.", "cockroach-2016-khong-can-atomic-clock"),
+  ],
+ " Từ 2016, CockroachDB xử lý lệch giờ bằng cách cho giao dịch đọc lại, thay vì chờ khi ghi như Spanner [[cockroach-2016-khong-can-atomic-clock]]."),
+ ("dropbox", [
+  (2020, "2. Tăng trưởng", "Dropbox Passwords chuyển từ so timestamp sang three-way merge vì giờ của thiết bị lệch.", "dropbox-2022-clock-skew-passwords"),
+  (2016, "3. Quy mô lớn", "Magic Pocket chạy sáu verifier liên tục, chiếm hơn 50% tải đĩa và database.", "dropbox-2016-pocket-watch"),
+  ],
+ " Để giữ dữ liệu trong Magic Pocket, năm 2016 hơn nửa tải đĩa dành cho việc tự kiểm tra [[dropbox-2016-pocket-watch]]. Ở Dropbox Passwords, bản gộp theo timestamp bị thay bằng three-way merge vì giờ của thiết bị lệch [[dropbox-2022-clock-skew-passwords]]."),
+ ("stripe", [
+  (2024, "3. Quy mô lớn", "Test clock: tua thời gian của subscription theo event để thử tích hợp Billing.", "stripe-2024-test-clock"),
+  (2017, "3. Quy mô lớn", "Phiên bản API theo ngày; mỗi breaking change là một module chuyển đổi, giữ mọi bản từ 2011.", "stripe-2017-api-versioning"),
+  ],
+ " Về API, năm 2017 Stripe vẫn giữ mọi phiên bản từ 2011 nhờ các module chuyển đổi [[stripe-2017-api-versioning]]. Năm 2024, Stripe kể cách làm test clock, cho khách tua thời gian để thử hoá đơn [[stripe-2024-test-clock]]."),
+ ("yelp", [
+  (2018, "3. Quy mô lớn", "Kiểm dữ liệu MySQL và Redshift bằng MinHash theo partition, báo cáo hằng ngày.", "yelp-2018-black-box-auditing"),
+  ],
+ " Năm 2018, pipeline từ MySQL sang Redshift được kiểm bằng cách đo độ giống của hai đầu [[yelp-2018-black-box-auditing]]."),
+ ("redpanda", [
+  (2026, "4. Điều chỉnh", "(Nhà cung cấp) Compaction của Kafka xoá tombstone theo giờ gây lệch replica; Redpanda phối hợp giữa các replica.", "redpanda-2026-kafka-compaction-lech-replica"),
+  ],
+ " Giữa năm 2026, Redpanda công bố cách tái hiện lỗi lệch replica do compaction của Kafka và cách họ tránh nó [[redpanda-2026-kafka-compaction-lech-replica]]."),
+ ("github", [
+  (2015, "3. Quy mô lớn", "Thay code merge bằng libgit2; Scientist so hai bản trên hàng chục triệu merge.", "github-2015-scientist-merge"),
+  ],
+ " Cuối 2015, GitHub thay phần merge bằng cách chạy song song hai bản với Scientist [[github-2015-scientist-merge]]."),
+ ("linkedin", [
+  (2017, "3. Quy mô lớn", "Tắt service frontend inbox-war từ 2009, từng endpoint, gần bốn tháng.", "linkedin-2017-khai-tu-inbox-war"),
+  ],
+ " Đầu 2017, một kỹ sư kể việc tắt service tin nhắn cũ theo từng endpoint [[linkedin-2017-khai-tu-inbox-war]]."),
+ ("shopify", [
+  (2020, "3. Quy mô lớn", "Rút dần cài đặt khỏi class Shop hơn 3.000 dòng bằng strangler fig.", "shopify-2020-strangler-fig"),
+  ],
+ " Năm 2020, class Shop hơn 3.000 dòng trong monolith được rút dần bằng strangler fig [[shopify-2020-strangler-fig]]."),
+ ("uber", [
+  (2020, "3. Quy mô lớn", "Piranha tự sinh diff xoá feature flag hết hạn; khoảng 2.000 flag đã xoá trên Android và iOS.", "uber-2020-piranha-xoa-flag"),
+  ],
+ " Năm 2020, Uber open source Piranha, công cụ tự sinh diff xoá feature flag hết hạn [[uber-2020-piranha-xoa-flag]]."),
+ ("zalando", [
+  (2021, "3. Quy mô lớn", "Phiên trực nợ kỹ thuật hằng tuần của team Merchant Orders; backlog hơn 70 ticket bắt đầu giảm.", "zalando-2021-technical-debt"),
+  ],
+ " Năm 2021, một team đưa việc dọn nợ kỹ thuật thành phiên trực hằng tuần [[zalando-2021-technical-debt]]."),
+]:
+    name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
+
 for slug, (name, story, rows) in C.items():
     p = W / "companies" / f"{slug}.md"
     srcs = sorted({r[3] for r in rows}); assert all(s in src for s in srcs), slug

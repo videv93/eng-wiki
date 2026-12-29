@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "2. Lõi dữ liệu & mở rộng"
 url: "https://engineering.fb.com/2014/06/05/core-infra/saving-capacity-with-hdfs-raid/"
 tags: "HDFS RAID, Erasure code, XOR, Reed-Solomon, Replication factor, Directory RAID, Small file problem, Parity file, Block reconstruction, Hive"
-concepts: ["chi-phi-ha-tang", "pipeline-du-lieu-va-analytics"]
+concepts: ["chi-phi-ha-tang", "pipeline-du-lieu-va-analytics", "hardware-failure-va-data-corruption"]
 fulltext: true
 ---
 # Saving capacity with HDFS RAID (2014)
@@ -40,5 +40,6 @@ fulltext: true
 - Khi một tầng sửa dữ liệu tự dựng lại block thì lưu checksum độc lập để kiểm kết quả, vì bug ở logic reconstruct sẽ âm thầm ghi dữ liệu sai.
 
 ## Liên quan
+- [[hardware-failure-va-data-corruption]]
 - [[chi-phi-ha-tang]] · [[pipeline-du-lieu-va-analytics]]
 - [[meta-2015-cold-storage]] · [[meta-2012-hdfs-avatarnode]]

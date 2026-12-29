@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "3. Vận hành & độ tin cậy"
 url: "https://engineering.fb.com/2020/03/18/production-engineering/ntp-service/"
 tags: "NTP, chrony, ntpd, Time synchronization, Stratum, GNSS, Atomic clock, Leap second, Smearing, 1PPS, Hardware timestamp, PTP, time.facebook.com"
-concepts: ["observability-va-monitoring", "do-tin-cay-va-multi-region"]
+concepts: ["observability-va-monitoring", "do-tin-cay-va-multi-region", "dong-ho-va-thoi-gian"]
 fulltext: true
 ---
 # Building a more accurate time service at Facebook scale (2020)
@@ -40,5 +40,6 @@ fulltext: true
 - Khi nhiều server cùng smear leap second, dùng cùng thuật toán và bước chỉnh nhỏ, vì client NTP so các nguồn với nhau và nguồn lệch sẽ bị coi là hỏng.
 
 ## Liên quan
+- [[dong-ho-va-thoi-gian]]
 - [[observability-va-monitoring]] · [[do-tin-cay-va-multi-region]]
 - [[meta-2018-backbone-zero-touch-provisioning]]

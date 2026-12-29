@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "2. Lõi dữ liệu & mở rộng"
 url: "https://discord.com/blog/how-discord-supercharges-network-disks-for-extreme-low-latency"
 tags: "ScyllaDB, GCP Persistent Disk, Local SSD, md RAID, write-mostly, RAID0, RAID1, read latency, disk queue"
-concepts: ["tach-compute-va-storage", "chon-database-theo-workload"]
+concepts: ["tach-compute-va-storage", "chon-database-theo-workload", "hardware-failure-va-data-corruption"]
 fulltext: true
 ---
 # How Discord Supercharges Network Disks for Extreme Low Latency
@@ -36,5 +36,6 @@ fulltext: true
 - Đường cache phải xử lý được lỗi của chính cache layer (bad sector), nếu không cache biến thành điểm hỏng mới.
 
 ## Liên quan
+- [[hardware-failure-va-data-corruption]]
 - [[tach-compute-va-storage]] · [[chon-database-theo-workload]]
 - Dữ liệu tin nhắn trên ScyllaDB: [[discord-2023-trillions-messages]]; vận hành cluster ScyllaDB: [[discord-2026-tu-dong-hoa-scylladb]]

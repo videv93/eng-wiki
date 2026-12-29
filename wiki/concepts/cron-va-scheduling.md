@@ -1,7 +1,7 @@
 ---
 type: concept
 name: Cron và scheduling định kỳ
-sources: [quora-2013-distributed-cron, google-2016-distributed-cron, slack-2023-cron-tin-cay, monzo-2024-cron-service, inngest-2026-cron-bang-queue]
+sources: [quora-2013-distributed-cron, google-2016-distributed-cron, slack-2023-cron-tin-cay, monzo-2024-cron-service, inngest-2026-cron-bang-queue, stripe-2024-test-clock]
 ---
 # Cron và scheduling định kỳ
 
@@ -13,6 +13,7 @@ Cron trên một máy đơn giản tới khi máy đó hỏng. Chạy trên nhi�
 - **2016 · Google:** ba replica với Paxos, chỉ leader khởi chạy; thà bỏ một lần còn hơn chạy lặp. [[google-2016-distributed-cron]]
 - **2023 · Slack:** một pod lập lịch nhờ leader election của Kubernetes, việc chạy đẩy sang job queue có sẵn, Vitess chống chạy chồng. [[slack-2023-cron-tin-cay]]
 - **2024 · Monzo:** bỏ Kubernetes CronJob vì dựng cả pod để gửi một request; cron khai báo trong service và đăng ký lúc deploy. [[monzo-2024-cron-service]]
+- **2024 · Stripe:** scheduler bỏ qua object có test clock; đồng hồ đó tự tính việc kế tiếp sau mỗi event. [[stripe-2024-test-clock]]
 - **2026 · Inngest:** bỏ polling; mỗi cron giữ một job chờ trong queue bền và tự đặt lần kế tiếp. [[inngest-2026-cron-bang-queue]]
 
 ## Các lựa chọn và đánh đổi
@@ -35,3 +36,4 @@ Cron trên một máy đơn giản tới khi máy đó hỏng. Chạy trên nhi�
 - Chưa có nguồn kể một incident do cron chạy lặp hay lỡ giờ, với thiệt hại cụ thể.
 - Giờ mùa hè: Monzo hỗ trợ timezone nhưng không nói cron rơi vào giờ bị bỏ qua hay lặp lại thì sao.
 - Liên hệ: [[event-driven-va-message-queue]], [[failover-va-replica]], [[hot-partition-va-thundering-herd]].
+- Liên hệ: [[dong-ho-va-thoi-gian]] (giờ lệch, giờ nhảy và giờ giả).

@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "3. Vận hành & độ tin cậy"
 url: "https://engineering.fb.com/2022/03/17/production-engineering/silent-errors/"
 tags: "Silent data corruption, SDC, Fleetscanner, Ripple testing, Opportunistic testing, In-production testing, Fleet"
-concepts: ["kiem-thu-do-tin-cay", "quan-ly-fleet-va-migrate-code"]
+concepts: ["kiem-thu-do-tin-cay", "quan-ly-fleet-va-migrate-code", "hardware-failure-va-data-corruption"]
 fulltext: true
 ---
 # Detecting silent errors in the wild: Combining two novel approaches to quickly detect silent data corruptions at scale (2022)
@@ -34,5 +34,6 @@ fulltext: true
 - Đo coverage và thời gian phát hiện của từng cách trước khi chọn bỏ cách nào.
 
 ## Liên quan
+- [[hardware-failure-va-data-corruption]]
 - [[kiem-thu-do-tin-cay]] · [[quan-ly-fleet-va-migrate-code]]
 - [[meta-2021-silent-data-corruption]] · [[meta-2021-pcie-faults]]

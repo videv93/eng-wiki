@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "4. Chi phí & hiệu năng"
 url: "https://engineering.fb.com/2024/02/07/production-engineering/simple-precision-time-protocol-sptp-meta/"
 tags: "SPTP, PTP, IEEE 1588, Clock synchronization, Clock ensemble, Window of uncertainty, Unicast, Data center"
-concepts: ["he-thong-do-tre-thap", "chi-phi-ha-tang"]
+concepts: ["he-thong-do-tre-thap", "chi-phi-ha-tang", "dong-ho-va-thoi-gian"]
 fulltext: true
 ---
 # Simple Precision Time Protocol (SPTP) ở Meta (2024)
@@ -47,5 +47,6 @@ SPTP mất signaling message nên chưa hợp hệ cần subscription và authen
 - Khi cần độ tin cậy của thời gian thì để client đối chiếu nhiều nguồn và loại nguồn lệch (vì một server sai sẽ không bị phát hiện nếu client chỉ theo một nguồn).
 
 ## Liên quan
+- [[dong-ho-va-thoi-gian]]
 - [[he-thong-do-tre-thap]] · [[chi-phi-ha-tang]]
 - [[meta-2020-ntp-time-service]] · [[meta-2022-ptp-deployment]]
