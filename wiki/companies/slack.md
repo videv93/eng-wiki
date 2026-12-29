@@ -41,9 +41,11 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 ## Concept liên quan
 - [[bao-mat-ha-tang-va-secret]]
 - [[cache-va-invalidation]]
+- [[cell-based-va-blast-radius]]
 - [[chon-database-theo-workload]]
 - [[ci-va-build-quy-mo-lon]]
 - [[coding-agent-trong-engineering]]
+- [[cron-va-scheduling]]
 - [[deploy-va-release-an-toan]]
 - [[do-tin-cay-va-multi-region]]
 - [[doi-ngon-ngu-va-runtime]]

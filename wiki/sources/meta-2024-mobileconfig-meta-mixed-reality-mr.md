@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "3. Hạ tầng phát triển"
 url: "https://engineering.fb.com/2024/06/11/core-infra/mobileconfig-meta-mixed-reality-mr/"
 tags: "MobileConfig, Feature flag, Configuration, Mixed reality, Meta Quest, Ray-Ban Meta, Microcontroller, A/B test"
-concepts: ["deploy-va-release-an-toan", "thu-nghiem-ab-va-experimentation"]
+concepts: ["deploy-va-release-an-toan", "thu-nghiem-ab-va-experimentation", "feature-flag-va-dynamic-config"]
 fulltext: true
 ---
 # MobileConfig cho Meta Quest và kính Ray-Ban Meta (2024)
@@ -38,5 +38,6 @@ Bài thừa nhận chưa từng định dùng thư viện trên microcontroller,
 - Khi thiết bị thiếu pin và kết nối thì giới hạn sync theo điều kiện (đang sạc, có Wi-Fi) (vì pin là tài nguyên hiếm hơn app điện thoại).
 
 ## Liên quan
+- [[feature-flag-va-dynamic-config]]
 - [[deploy-va-release-an-toan]] · [[thu-nghiem-ab-va-experimentation]]
 - [[meta-2020-quic]]

@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "2. Lõi dữ liệu & mở rộng"
 url: "https://careersatdoordash.com/blog/automating-feature-flag-cleanup-at-scale-with-a-multi-agent-llm-system/"
 tags: "Feature flag, Technical debt, Coding agent, Multi-agent, MCP, Git worktree, Code coverage, Kotlin, Experimentation platform"
-concepts: ["quan-ly-fleet-va-migrate-code", "deploy-va-release-an-toan", "coding-agent-trong-engineering"]
+concepts: ["quan-ly-fleet-va-migrate-code", "deploy-va-release-an-toan", "coding-agent-trong-engineering", "feature-flag-va-dynamic-config"]
 fulltext: true
 ---
 # Automating Feature-Flag Cleanup at Scale with a Multi-Agent LLM System
@@ -41,5 +41,6 @@ fulltext: true
 
 ## Liên quan
 - [[coding-agent-trong-engineering]]
+- [[feature-flag-va-dynamic-config]]
 - [[allegro-2026-agent-migrate-koin-hilt]] · [[spotify-2026-honk-migrate-dataset]] · [[notion-2025-ratcheting-eslint]] (dọn nợ kỹ thuật bằng hạn mức chỉ giảm) · [[doordash-2022-fault-injection]]
 - [[quan-ly-fleet-va-migrate-code]] · [[deploy-va-release-an-toan]]

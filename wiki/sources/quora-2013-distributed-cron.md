@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "1. Bức tranh tổng thể"
 url: "https://quoraengineering.quora.com/Quoras-Distributed-Cron-Architecture"
 tags: "Cron, Job scheduling, Distributed, Self-healing, Central database"
-concepts: ["tu-dong-hoa-van-hanh", "nen-tang-noi-bo-cho-service"]
+concepts: ["tu-dong-hoa-van-hanh", "nen-tang-noi-bo-cho-service", "cron-va-scheduling"]
 fulltext: false
 read_via: browser
 ---
@@ -39,4 +39,5 @@ read_via: browser
 ## Liên quan
 - [[tu-dong-hoa-van-hanh]]
 - [[nen-tang-noi-bo-cho-service]]
+- [[cron-va-scheduling]]
 - Cùng công ty: [[quora-2016-chiu-tham-hoa]]

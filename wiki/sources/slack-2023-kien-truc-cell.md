@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "3. Vận hành & độ tin cậy"
 url: "https://slack.engineering/slacks-migration-to-a-cellular-architecture/"
 tags: "cellular architecture, AZ drain, gray failure, siloing, blast radius, Envoy weighted clusters, RTDS, xDS control plane Rotor, generic mitigation, Vitess primary, 99.99% SLA"
-concepts: ["do-tin-cay-va-multi-region", "xu-ly-su-co-va-on-call"]
+concepts: ["do-tin-cay-va-multi-region", "xu-ly-su-co-va-on-call", "cell-based-va-blast-radius"]
 fulltext: true
 ---
 # Slack's Migration to a Cellular Architecture
@@ -39,6 +39,7 @@ fulltext: true
 - Thiết kế biện pháp giảm nhẹ để thử được (tăng dần, đảo ngược) khi chưa rõ nguyên nhân.
 
 ## Liên quan
+- [[cell-based-va-blast-radius]]
 - [[do-tin-cay-va-multi-region]] · [[xu-ly-su-co-va-on-call]]
 - Cùng công ty: [[slack-2021-su-co-4-1-2021]] · [[slack-2020-vitess]]
 - Proxy Envoy và control plane xDS: [[dropbox-2020-nginx-sang-envoy]]

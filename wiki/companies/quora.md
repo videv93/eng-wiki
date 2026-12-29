@@ -23,6 +23,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 ## Concept liên quan
 - [[chi-phi-ha-tang]]
 - [[chon-database-theo-workload]]
+- [[cron-va-scheduling]]
 - [[failover-va-replica]]
 - [[migration-khong-downtime]]
 - [[nen-tang-noi-bo-cho-service]]

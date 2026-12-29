@@ -8,7 +8,7 @@ assessed_by: wiki   # sheet "Roadmap đọc" không có stage/difficulty
 roadmap: "2. Lõi dữ liệu & mở rộng"
 url: "https://www.uber.com/us/en/blog/from-chaos-to-control/"
 tags: "Sharding, Placement, Blast radius, Time-series DB"
-concepts: ["sharding-va-tach-database", "do-tin-cay-va-multi-region", "hot-partition-va-thundering-herd", "time-series-storage"]
+concepts: ["sharding-va-tach-database", "do-tin-cay-va-multi-region", "hot-partition-va-thundering-herd", "time-series-storage", "cell-based-va-blast-radius"]
 fulltext: true
 ---
 # From Chaos to Control: Addressing Shard Distribution Challenges in M3DB with Subclusters
@@ -52,3 +52,4 @@ Theo Uber: thuật toán rải tự do ổn ở cluster vừa và nhỏ, nhưng 
 - [[do-tin-cay-va-multi-region]]
 - [[hot-partition-va-thundering-herd]]
 - [[time-series-storage]]
+- [[cell-based-va-blast-radius]]

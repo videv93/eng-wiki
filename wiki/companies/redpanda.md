@@ -20,6 +20,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 | 2026 | 3. Quy mô lớn | Stretch cluster: một cluster Raft trải nhiều region (RPO = 0); probe trước/sau restart broker (bài nhà cung cấp). | [[redpanda-2026-stretch-cluster]] |
 
 ## Concept liên quan
+- [[cell-based-va-blast-radius]]
 - [[deploy-va-release-an-toan]]
 - [[do-tin-cay-va-multi-region]]
 - [[event-driven-va-message-queue]]

@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "3. Vận hành & độ tin cậy"
 url: "https://airbnb.tech/infrastructure/sitar-agent-building-a-reliable-dynamic-configuration-sidecar-at-scale/"
 tags: "sitar-agent, Kubernetes sidecar, snapshot S3, preload khi khởi động, pull 10s có jitter, server-side cache TTL, token dòng quét cuối, sidecar vs library, Sparkey sang SQLite, RocksDB, WAL, shadow read, Ruby sang Java"
-concepts: ["deploy-va-release-an-toan", "nen-tang-noi-bo-cho-service"]
+concepts: ["deploy-va-release-an-toan", "nen-tang-noi-bo-cho-service", "feature-flag-va-dynamic-config"]
 fulltext: true
 ---
 # Sitar-agent: Building a reliable dynamic configuration sidecar at scale
@@ -38,5 +38,6 @@ fulltext: true
 - Chọn công nghệ "đủ nhanh, dễ vận hành, có mặt ở mọi ngôn ngữ" thay cho "nhanh nhất" khi team phải hỗ trợ nhiều runtime.
 
 ## Liên quan
+- [[feature-flag-va-dynamic-config]]
 - [[deploy-va-release-an-toan]] · [[nen-tang-noi-bo-cho-service]]
 - Phần kiến trúc chung: [[airbnb-2026-dynamic-config-an-toan]]
