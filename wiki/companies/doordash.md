@@ -29,6 +29,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[cell-based-va-blast-radius]]
 - [[chi-phi-ha-tang]]
 - [[coding-agent-trong-engineering]]
+- [[data-placement-va-locality]]
 - [[deploy-va-release-an-toan]]
 - [[event-driven-va-message-queue]]
 - [[feature-flag-va-dynamic-config]]

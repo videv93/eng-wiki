@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "Thu thập thủ công (ngoài Roadmap đọc)"
 url: "https://www.uber.com/us/en/blog/scaling-exact-count/"
 tags: "Exact COUNT(DISTINCT), non-rollup metrics, MAU, RoaringBitmap, Roaring64Bitmap, global dictionary, JVM 2 GB array limit, Hive UDAF, chunked aggregation buffer, xxHash64, magic number, streaming serialization, backfill"
-concepts: ["pipeline-du-lieu-va-analytics", "sinh-id-phan-tan"]
+concepts: ["pipeline-du-lieu-va-analytics", "sinh-id-phan-tan", "counter-va-aggregation-gan-dung"]
 fulltext: true
 ---
 # Scaling Exact COUNT(DISTINCT) for High-Cardinality Non-Rollup Metrics
@@ -39,5 +39,6 @@ fulltext: true
 - Định dạng mới tự mô tả (magic number) cho phép đọc lẫn dữ liệu cũ, tránh phải tính lại lịch sử.
 
 ## Liên quan
+- [[counter-va-aggregation-gan-dung]]
 - [[pipeline-du-lieu-va-analytics]] · [[sinh-id-phan-tan]]
 - Cùng công ty: [[uber-2026-data-abstraction-layer]] · [[uber-2026-hudi-data-lake-nghin-ty-ban-ghi]]

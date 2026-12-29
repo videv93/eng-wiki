@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "2. Lõi dữ liệu & mở rộng"
 url: "https://engineering.fb.com/2020/08/24/production-engineering/scaling-services-with-shard-manager/"
 tags: "Shard Manager, Sharding platform, add_shard/drop_shard, Intent-based spec, Constrained optimization, TaskControl, Shard scaling, Control plane"
-concepts: ["sharding-va-tach-database", "nen-tang-noi-bo-cho-service"]
+concepts: ["sharding-va-tach-database", "nen-tang-noi-bo-cho-service", "data-placement-va-locality"]
 fulltext: true
 ---
 # Scaling services with Shard Manager (2020)
@@ -38,5 +38,6 @@ fulltext: true
 - Chọn độ mịn shard theo cân bằng giữa chất lượng cân tải và chi phí quản lý.
 
 ## Liên quan
+- [[data-placement-va-locality]]
 - [[sharding-va-tach-database]] · [[nen-tang-noi-bo-cho-service]]
 - [[meta-2019-twine]] · [[meta-2021-zippydb]] · [[meta-2013-tao]]

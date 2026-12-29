@@ -33,6 +33,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[ci-va-build-quy-mo-lon]]
 - [[collaborative-editing]]
 - [[connection-pooling-va-database-proxy]]
+- [[data-placement-va-locality]]
 - [[do-tin-cay-va-multi-region]]
 - [[embedded-database-va-local-first]]
 - [[event-driven-va-message-queue]]

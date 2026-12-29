@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "2. Lõi dữ liệu & mở rộng"
 url: "https://engineering.fb.com/2018/12/13/data-infrastructure/hyperloglog/"
 tags: "HyperLogLog, HLL, Presto, APPROX_DISTINCT, APPROX_SET, Cardinality estimation, Count distinct, Sketch, LogLog, Sparse layout, Dense layout, Roll-up, Hive"
-concepts: ["query-planner-va-hieu-nang-truy-van", "pipeline-du-lieu-va-analytics"]
+concepts: ["query-planner-va-hieu-nang-truy-van", "pipeline-du-lieu-va-analytics", "counter-va-aggregation-gan-dung"]
 fulltext: true
 ---
 # HyperLogLog in Presto: A significantly faster way to handle cardinality estimation (2018)
@@ -42,5 +42,6 @@ fulltext: true
 - Khi chấp nhận xấp xỉ, ghi rõ sai số theo cấu hình (số bucket), vì sai số là tham số người dùng chọn chứ không phải lỗi.
 
 ## Liên quan
+- [[counter-va-aggregation-gan-dung]]
 - [[query-planner-va-hieu-nang-truy-van]] · [[pipeline-du-lieu-va-analytics]]
 - [[meta-2013-presto]] · [[meta-2009-hive]]

@@ -154,3 +154,4 @@ Chia dữ liệu và tải ra nhiều máy chỉ hiệu quả khi tải **chia �
 - Đọc sâu (trả phí): [[tai-do-chinh-he-thong-tao-ra]] (tải do chính hệ thống tạo ra: bảng chẩn đoán, phép tính, mẫu tự audit, lộ trình đọc).
 - Liên hệ: [[multi-tenancy-va-co-lap-tenant]] (noisy neighbor: tenant lớn là hot key ở cấp khách hàng; công bằng theo key, shuffle sharding).
 - Đọc sâu (trả phí): [[dong-ho-la-mot-dependency]] (vai thứ ba của đồng hồ: lịch tròn của người dùng dồn tải vào đầu phút).
+- Liên hệ: [[counter-va-aggregation-gan-dung]] (một counter là một hot key).

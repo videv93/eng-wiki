@@ -1,8 +1,8 @@
 ---
 type: "company"
 name: "LinkedIn"
-years: "2009–2023"
-sources: 57
+years: "2009–2026"
+sources: 60
 ---
 # LinkedIn
 
@@ -17,7 +17,7 @@ Capacity được đo bằng traffic thật: load test hằng ngày dồn traffi
 
 Nền tảng cho dev: phụ thuộc giữa hơn 10.000 multiproduct chuyển từ graph DB sang Espresso (2018) [[linkedin-2018-software-dependency]]; CI dùng `git submit` với pre/post-merge tuỳ repo [[linkedin-2020-merging-code-ci]]; Nuage là cổng self-service cho hơn 15 hệ hạ tầng [[linkedin-2019-nuage]]; ACL giữa hơn 700 service thực thi trong bộ nhớ [[linkedin-2019-authorization-quy-mo]]. Thí nghiệm A/B đi từ bucket xin qua email (2009) tới T-REX [[linkedin-2020-t-rex-experimentation]], và engine Lix viết bằng Clojure (2012) được viết lại bằng Java, nhanh 20 lần [[linkedin-2020-experimentation-engine-20x]]. Tối ưu runtime và nền tảng: tune GC cho feed (2014) [[linkedin-2014-gc-optimization]], hồi quy ext4 khi reimage fleet (2020) [[linkedin-2020-linux-filesystem-regressions]]. Hướng gần realtime: thông báo từ Hadoop sang Samza (Concourse, 2018) [[linkedin-2018-concourse-notifications]], presence bằng heartbeat và actor [[linkedin-2018-realtime-presence]], feature 96 giờ trong Pinot (2022) [[linkedin-2022-near-realtime-features]].
 
-Đợt 55 lấp phần sản phẩm lõi. Về lưu trữ sớm: Voldemort (2009) cho tính năng nhiều ghi [[linkedin-2009-voldemort-phan-1]], Databus làm CDC nuôi search index và replica [[linkedin-2013-databus]], Pinot cho phân tích hướng member như Who's Viewed Your Profile [[linkedin-2014-pinot]]. Giao thức giữa service là Rest.li với D2 (2013) [[linkedin-2013-restli]], nâng cấp không tương thích bằng handshake qua D2 [[linkedin-2015-restli-2x-nang-cap-giao-thuc]]. Profile đi từ Oracle sang Espresso năm 2014 rồi thêm Couchbase làm cache layer không fallback khi Espresso chạm trần [[linkedin-2023-profile-datastore]]. Feed là bài toán fan-out: năm 2014 Feed-Mixer đọc Activities Index [[linkedin-2014-network-distribution]], kiến trúc first/second pass ranker [[linkedin-2015-feed-relevance-phan-1]], rồi FollowFeed thay Sensei, chọn fan-out-on-read và chạy relevance ngay trên index node [[linkedin-2016-followfeed]], kèm kho feature chuẩn hoá [[linkedin-2017-activity-graph-phan-2]], một lần sụp ở load test vì queue và retry [[linkedin-2018-feed-chiu-tai-dinh]], đo coverage feature [[linkedin-2019-followfeed-features-auditing]] và tách model khỏi deploy [[linkedin-2019-feed-cong-dong]]. Đồ thị kết nối đi từ graph service chỉ lưu `(source, dest, score)` tới LIquid, graph DB quan hệ dùng Datalog [[linkedin-2020-liquid-phan-1]] [[linkedin-2020-liquid-phan-2]], đủ nhanh để PYMK chuyển từ tính offline sang online [[linkedin-2023-liquid-ket-noi]]. Song song, một knowledge graph chuẩn hoá dữ liệu thành viên tự gõ thành entity và quan hệ có điểm tin cậy [[linkedin-2016-knowledge-graph]]. Với thông báo, LinkedIn tối ưu số email gửi đi [[linkedin-2016-toi-uu-luong-email]], rồi đặt mọi thông báo sau một cổng quyết định chung, partition theo người nhận [[linkedin-2018-air-traffic-controller]].
+Đợt 55 lấp phần sản phẩm lõi. Về lưu trữ sớm: Voldemort (2009) cho tính năng nhiều ghi [[linkedin-2009-voldemort-phan-1]], Databus làm CDC nuôi search index và replica [[linkedin-2013-databus]], Pinot cho phân tích hướng member như Who's Viewed Your Profile [[linkedin-2014-pinot]]. Giao thức giữa service là Rest.li với D2 (2013) [[linkedin-2013-restli]], nâng cấp không tương thích bằng handshake qua D2 [[linkedin-2015-restli-2x-nang-cap-giao-thuc]]. Profile đi từ Oracle sang Espresso năm 2014 rồi thêm Couchbase làm cache layer không fallback khi Espresso chạm trần [[linkedin-2023-profile-datastore]]. Feed là bài toán fan-out: năm 2014 Feed-Mixer đọc Activities Index [[linkedin-2014-network-distribution]], kiến trúc first/second pass ranker [[linkedin-2015-feed-relevance-phan-1]], rồi FollowFeed thay Sensei, chọn fan-out-on-read và chạy relevance ngay trên index node [[linkedin-2016-followfeed]], kèm kho feature chuẩn hoá [[linkedin-2017-activity-graph-phan-2]], một lần sụp ở load test vì queue và retry [[linkedin-2018-feed-chiu-tai-dinh]], đo coverage feature [[linkedin-2019-followfeed-features-auditing]] và tách model khỏi deploy [[linkedin-2019-feed-cong-dong]]. Đồ thị kết nối đi từ graph service chỉ lưu `(source, dest, score)` tới LIquid, graph DB quan hệ dùng Datalog [[linkedin-2020-liquid-phan-1]] [[linkedin-2020-liquid-phan-2]], đủ nhanh để PYMK chuyển từ tính offline sang online [[linkedin-2023-liquid-ket-noi]]. Song song, một knowledge graph chuẩn hoá dữ liệu thành viên tự gõ thành entity và quan hệ có điểm tin cậy [[linkedin-2016-knowledge-graph]]. Với thông báo, LinkedIn tối ưu số email gửi đi [[linkedin-2016-toi-uu-luong-email]], rồi đặt mọi thông báo sau một cổng quyết định chung, partition theo người nhận [[linkedin-2018-air-traffic-controller]]. Năm 2015, đội traffic thử nén HTTP bằng từ điển chung [[linkedin-2015-sdch]]. Năm 2021, việc ước lượng số người của chiến dịch quảng cáo chuyển sang theta sketch trong Pinot [[linkedin-2021-theta-sketch]]. Năm 2026, HDFS đặt replica theo nhóm bảo trì để vá máy mà không phải copy dữ liệu [[linkedin-2026-hdfs-block-placement]].
 
 ## Timeline
 Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
@@ -50,6 +50,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 | 2015 | 3. Quy mô lớn | Incident 3/2015 sau khi thêm 500 máy HDFS → Dynamometer giả lập NameNode bằng FsImage + audit log, dưới 5% phần cứng (bài 2018). | [[linkedin-2018-dynamometer-hdfs]] |
 | 2015–2020 | 3. Quy mô lớn | HDFS 20 PB → 500 PB (2015–2020), 1 exabyte tổng: non-fair lock, cluster vệ tinh file nhỏ, Observer đọc nhất quán (throughput gấp 3), Wormhole (bài 2021). | [[linkedin-2021-hdfs-exabyte]] |
 | 2015 | 3. Quy mô lớn | Feed ba tầng: các first pass ranker trả top-k, second pass ranker (logistic regression) trong feed mixer, re-ranker đa dạng hoá. | [[linkedin-2015-feed-relevance-phan-1]] |
+| 2015 | 3. Quy mô lớn | Nén HTTP bằng từ điển chung (SDCH): nhỏ hơn gzip thêm 24%, sinh từ điển mất 7 giờ. | [[linkedin-2015-sdch]] |
 | 2016 | 3. Quy mô lớn | Brooklin (10/2016): thay MirrorMaker (hàng trăm cluster → khoảng một chục) và Databus; 2 nghìn tỷ message/ngày (bài 2019). | [[linkedin-2019-brooklin]] |
 | 2016 | 4. Điều chỉnh | WhereHows (2016, crawler) → DataHub: push, aspect, Metadata Change/Audit Event, index dựng từ log (bài 2019). | [[linkedin-2019-datahub]] |
 | 2016→2020 | 3. Quy mô lớn | LIquid (khoảng 2016→2020): graph DB quan hệ, cạnh là bộ ba chuỗi, graph log một writer + index wait-free; network cấp 2 tính lúc đọc vì materialize write amplification khoảng 250 lần. | [[linkedin-2020-liquid-phan-1]] |
@@ -79,8 +80,10 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 | 2020 | 4. Điều chỉnh | Ba thế hệ kiến trúc catalog metadata (crawler, push API, event-sourced); DataHub 10 triệu event/ngày. | [[linkedin-2020-metadata-architectures]] |
 | 2020 | 3. Quy mô lớn | LIquid: index băm (2–3 L3 miss mỗi cạnh), Datalog, query planner động theo kích thước tập, compound edge cho quan hệ n-ngôi. | [[linkedin-2020-liquid-phan-2]] |
 | 2021 | 3. Quy mô lớn | Capacity Analyzer: chấm hồi quy service theo Site QPS và call graph; qua load test trên 95%, incident capacity giảm 73%. | [[linkedin-2021-capacity-analyzer]] |
+| 2021 | 4. Điều chỉnh | Theta sketch trong Pinot để ước lượng số người ở giao nhiều tập; từ gần 1 TB còn 120 GB. | [[linkedin-2021-theta-sketch]] |
 | 2022 | 3. Quy mô lớn | Feature gần realtime: Samza SQL → Pinot 96 giờ, tính lúc cần dưới 50 ms. | [[linkedin-2022-near-realtime-features]] |
 | 2023 | 3. Quy mô lớn | PYMK chuyển từ GAIA sang LIquid: 120 → 18.000 QPS, hơn 1 s → dưới 50 ms; Economic Graph 270 tỷ cạnh, 2 triệu query/giây. | [[linkedin-2023-liquid-ket-noi]] |
+| 2026 | 3. Quy mô lớn | HDFS đặt ba replica theo upgrade domain; dời hơn 3 exabyte cùng nhịp vá OS, bảo trì không còn phải copy dữ liệu. | [[linkedin-2026-hdfs-block-placement]] |
 
 ## Concept liên quan
 - [[batching-va-round-trip]]
@@ -88,6 +91,9 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[chi-phi-ha-tang]]
 - [[chon-database-theo-workload]]
 - [[ci-va-build-quy-mo-lon]]
+- [[compression]]
+- [[counter-va-aggregation-gan-dung]]
+- [[data-placement-va-locality]]
 - [[deploy-va-release-an-toan]]
 - [[do-tin-cay-va-multi-region]]
 - [[doi-ngon-ngu-va-runtime]]

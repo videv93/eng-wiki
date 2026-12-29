@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "2. Lõi dữ liệu & mở rộng"
 url: "https://engineering.fb.com/2018/10/08/core-infra/akkio/"
 tags: "Akkio, Data placement, Microshard, Locality, ZippyDB, Geo-distributed, Cross-region traffic"
-concepts: ["do-tin-cay-va-multi-region", "sharding-va-tach-database"]
+concepts: ["do-tin-cay-va-multi-region", "sharding-va-tach-database", "data-placement-va-locality"]
 fulltext: true
 ---
 # Managing data store locality at scale with Akkio (2018)
@@ -34,5 +34,6 @@ fulltext: true
 - Đơn vị dữ liệu nhỏ có locality cho phép dời dữ liệu theo người dùng thay vì nhân bản khắp nơi.
 
 ## Liên quan
+- [[data-placement-va-locality]]
 - [[do-tin-cay-va-multi-region]] · [[sharding-va-tach-database]]
 - [[meta-2021-zippydb]] · [[meta-2020-shard-manager]]

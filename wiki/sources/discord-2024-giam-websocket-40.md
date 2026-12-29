@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "4. Ngôn ngữ, runtime & hiệu năng"
 url: "https://discord.com/blog/how-discord-reduced-websocket-traffic-by-40-percent"
 tags: "gateway, websocket, zlib, zstandard, streaming compression, dictionary, dark launch, passive session, delta, BEAM allocator"
-concepts: ["realtime-va-fan-out", "deploy-va-release-an-toan"]
+concepts: ["realtime-va-fan-out", "deploy-va-release-an-toan", "compression"]
 fulltext: true
 ---
 # How Discord Reduced Websocket Traffic by 40%
@@ -40,5 +40,6 @@ fulltext: true
 - Instrumentation cho dự án này tìm ra một khoản tiết kiệm lớn ở chỗ khác (snapshot → delta).
 
 ## Liên quan
+- [[compression]]
 - [[realtime-va-fan-out]] · [[deploy-va-release-an-toan]]
 - Passive session ra đời ở: [[discord-2023-maxjourney]]

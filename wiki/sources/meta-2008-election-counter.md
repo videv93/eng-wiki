@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "1. Nền tảng"
 url: "https://engineering.fb.com/2008/11/19/web/how-to-hack-out-an-election-counter/"
 tags: "Scribe, memcached, Hot key, Key replication, Polling, Aggregation script"
-concepts: ["hot-partition-va-thundering-herd", "realtime-va-fan-out"]
+concepts: ["hot-partition-va-thundering-herd", "realtime-va-fan-out", "counter-va-aggregation-gan-dung"]
 fulltext: true
 ---
 # How to Hack Out an Election Counter (2008)
@@ -35,5 +35,6 @@ Scribe flush 30 giây một lần nên số nhảy chậm; client được sửa
 - Khi hàng triệu client đọc một key, nhân key ra nhiều cache server.
 
 ## Liên quan
+- [[counter-va-aggregation-gan-dung]]
 - [[hot-partition-va-thundering-herd]] · [[realtime-va-fan-out]]
 - [[meta-2008-scribe-open-source]] · [[meta-2008-scaling-memcached]]

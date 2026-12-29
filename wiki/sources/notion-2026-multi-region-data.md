@@ -9,7 +9,7 @@ assessed_by: wiki   # sheet "Roadmap đọc" không có stage/difficulty
 roadmap: "3. Vận hành & độ tin cậy"
 url: "https://www.notion.com/blog/enabling-multi-region-data-systems-at-notion"
 tags: "Multi-region, Data residency, Data lake, CDC"
-concepts: ["do-tin-cay-va-multi-region", "sharding-va-tach-database", "event-driven-va-message-queue", "multi-tenancy-va-co-lap-tenant"]
+concepts: ["do-tin-cay-va-multi-region", "sharding-va-tach-database", "event-driven-va-message-queue", "multi-tenancy-va-co-lap-tenant", "data-placement-va-locality"]
 fulltext: true
 ---
 # Enabling Multi-Region Data Systems at Notion
@@ -50,4 +50,5 @@ Yêu cầu tuân thủ và quyền riêng tư của khách EU. Mục tiêu tiế
 - [[sharding-va-tach-database]]
 - [[event-driven-va-message-queue]]
 - [[multi-tenancy-va-co-lap-tenant]]
+- [[data-placement-va-locality]]
 - Cùng công ty: [[notion-2021-shard-postgres]]
