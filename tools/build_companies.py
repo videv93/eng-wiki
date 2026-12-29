@@ -3344,6 +3344,56 @@ for k, add, story in [
 ]:
     name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
 
+# Đợt 95 (2026-12-29): topic LLM inference và vector search; 13 bài của 10 công ty, không có công ty mới
+LABEL[("notion", 2023, "notion-2026-hai-nam-vector-search")] = "2023→2025"
+LABEL[("uber", 2024, "uber-2025-opensearch-vector-ty-item")] = "2024"
+for k, add, story in [
+ ("mistral", [
+  (2026, "3. Quy mô lớn", "Truy memory leak ở phía decode khi thử tách prefill/decode: UCX chặn mọi `mmap`; tắt hook là hết.", "mistral-2026-ro-ri-bo-nho-vllm"),
+  ],
+ " Cùng năm, khi thử tách prefill và decode, team truy một memory leak từ Python xuống tận thư viện truyền dữ liệu UCX [[mistral-2026-ro-ri-bo-nho-vllm]]."),
+ ("pinterest", [
+  (2022, "3. Quy mô lớn", "Model server từ CPU sang GPU: gộp op và copy, CUDA Graph, batch lớn; model gấp 77 lần, chi phí không đổi.", "pinterest-2022-ml-inference-gpu"),
+  ],
+ " Năm 2022, model gợi ý chuyển từ CPU sang GPU để chạy được kiến trúc transformer lớn hơn nhiều [[pinterest-2022-ml-inference-gpu]]."),
+ ("flyio", [
+  (2025, "4. Điều chỉnh", "Thu hẹp GPU Machine: developer cần LLM qua API, còn server GPU tách riêng thì dùng ít.", "flyio-2025-sai-ve-gpu"),
+  ],
+ " Cũng năm 2025, Fly.io thừa nhận cược GPU từ 2022 không thành và thu hẹp nó [[flyio-2025-sai-ve-gpu]]."),
+ ("grab", [
+  (2024, "4. Điều chỉnh", "Catwalk: admin deploy hộ → tự phục vụ → CRD → orchestrator viết bằng code; khoảng 1.400 model.", "grab-2024-catwalk-tien-hoa"),
+  (2025, "4. Điều chỉnh", "Thay inference engine bằng Triton sau proxy giữ API cũ; hơn 50% deployment trong 10 ngày.", "grab-2025-catwalk-triton"),
+  ],
+ " Tới 2024, platform phục vụ model Catwalk đã qua năm giai đoạn, từ 8 model lên khoảng 1.400 [[grab-2024-catwalk-tien-hoa]]. Năm 2025, Catwalk đổi sang Triton mà phần lớn người dùng không phải làm gì [[grab-2025-catwalk-triton]]."),
+ ("linkedin", [
+  (2025, "3. Quy mô lớn", "vLLM cho hơn 50 use case: offline → async → engine v1 → server gRPC tách khỏi engine.", "linkedin-2025-vllm-serving"),
+  (2025, "3. Quy mô lớn", "Speculative decoding bằng n-gram cho Hiring Assistant: throughput gần gấp 4.", "linkedin-2025-speculative-decoding"),
+  (2026, "3. Quy mô lớn", "MUSE: embedding Matryoshka cho cả retrieval và ranking trên hơn 1 tỉ hồ sơ.", "linkedin-2026-muse-semantic-search"),
+  ],
+ " Từ cuối 2023 tới 2025, LinkedIn dựng serving layer cho LLM trên vLLM cho hơn 50 use case [[linkedin-2025-vllm-serving]]. Trên đó, Hiring Assistant dùng speculative decoding để sinh token nhanh hơn [[linkedin-2025-speculative-decoding]]. Năm 2026, search ứng viên có thêm MUSE, một embedding dùng cho cả retrieval lẫn ranking [[linkedin-2026-muse-semantic-search]]."),
+ ("notion", [
+  (2023, "4. Điều chỉnh", "Vector search: generation → serverless → turbopuffer; hash từng đoạn để bớt embed lại; đang chuyển embedding sang Ray.", "notion-2026-hai-nam-vector-search"),
+  ],
+ " Từ 11/2023, vector search cho Notion AI đổi kiến trúc nhiều lần, quy mô gấp 10 mà chi phí còn một phần mười [[notion-2026-hai-nam-vector-search]]."),
+ ("uber", [
+  (2024, "3. Quy mô lớn", "Prototype vector search 1,5 tỉ item trên OpenSearch: dựng index 12,5 → 2,5 giờ, P99 250 → dưới 120 ms.", "uber-2025-opensearch-vector-ty-item"),
+  ],
+ " Năm 2024, Uber thử vector search trên OpenSearch với 1,5 tỉ item [[uber-2025-opensearch-vector-ty-item]]."),
+ ("cloudflare", [
+  (2024, "3. Quy mô lớn", "Vectorize: index IVF + PQ trên R2, WAL trong Durable Object, đổi phiên bản bằng root manifest.", "cloudflare-2024-vectorize"),
+  ],
+ " Năm 2024, Vectorize đặt vector database trên object storage và chạy ở mọi data center [[cloudflare-2024-vectorize]]."),
+ ("airbnb", [
+  (2025, "3. Quy mô lớn", "Retrieval bằng embedding hai tháp cho search chỗ ở; chọn IVF thay HNSW.", "airbnb-2025-embedding-based-retrieval"),
+  ],
+ " Cũng năm 2025, search chỗ ở có thêm bước retrieval bằng embedding [[airbnb-2025-embedding-based-retrieval]]."),
+ ("dropbox", [
+  (2024, "3. Quy mô lớn", "Semantic search trong Nautilus: chọn embedding model trong 11 ứng viên, hai vector 8 bit mỗi tài liệu.", "dropbox-2024-chon-model-semantic-search"),
+  ],
+ " Năm 2024, Nautilus có thêm semantic search [[dropbox-2024-chon-model-semantic-search]]."),
+]:
+    name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
+
 for slug, (name, story, rows) in C.items():
     p = W / "companies" / f"{slug}.md"
     srcs = sorted({r[3] for r in rows}); assert all(s in src for s in srcs), slug

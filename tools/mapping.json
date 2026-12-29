@@ -6542,6 +6542,60 @@
   "honeycomb-2026-adaptive-tail-sampling": [
    "tracing-phan-tan",
    "chi-phi-ha-tang"
+  ],
+  "mistral-2026-ro-ri-bo-nho-vllm": [
+   "ha-tang-llm-inference",
+   "su-co-va-postmortem"
+  ],
+  "pinterest-2022-ml-inference-gpu": [
+   "nen-tang-ml",
+   "ha-tang-llm-inference",
+   "chi-phi-ha-tang"
+  ],
+  "flyio-2025-sai-ve-gpu": [
+   "ha-tang-llm-inference",
+   "multi-tenancy-va-co-lap-tenant",
+   "chi-phi-ha-tang"
+  ],
+  "grab-2024-catwalk-tien-hoa": [
+   "nen-tang-ml",
+   "nen-tang-noi-bo-cho-service"
+  ],
+  "grab-2025-catwalk-triton": [
+   "nen-tang-ml",
+   "migration-khong-downtime",
+   "chi-phi-ha-tang"
+  ],
+  "linkedin-2025-vllm-serving": [
+   "ha-tang-llm-inference",
+   "chi-phi-ha-tang"
+  ],
+  "linkedin-2025-speculative-decoding": [
+   "ha-tang-llm-inference"
+  ],
+  "notion-2026-hai-nam-vector-search": [
+   "vector-search-va-index-ann",
+   "chi-phi-ha-tang",
+   "migration-khong-downtime"
+  ],
+  "uber-2025-opensearch-vector-ty-item": [
+   "vector-search-va-index-ann",
+   "ha-tang-tim-kiem"
+  ],
+  "cloudflare-2024-vectorize": [
+   "vector-search-va-index-ann"
+  ],
+  "airbnb-2025-embedding-based-retrieval": [
+   "vector-search-va-index-ann",
+   "ha-tang-tim-kiem"
+  ],
+  "linkedin-2026-muse-semantic-search": [
+   "vector-search-va-index-ann",
+   "ha-tang-tim-kiem"
+  ],
+  "dropbox-2024-chon-model-semantic-search": [
+   "vector-search-va-index-ann",
+   "ha-tang-tim-kiem"
   ]
  },
  "url_slug": {
@@ -8066,7 +8120,20 @@
   "https://slack.engineering/tracing-notifications/": "slack-2023-trace-thong-bao",
   "https://engineering.grab.com/building-hyper-self-service-distributed-tracing-feedback-system": "grab-2021-archivist",
   "https://www.linkedin.com/blog/engineering/infrastructure/from-membertap-to-backend-how-linkedin-traced-the-member-journey-with-opentelemetry": "linkedin-2026-tracing-member-journey",
-  "https://www.honeycomb.io/blog/how-adaptive-tail-sampling-works": "honeycomb-2026-adaptive-tail-sampling"
+  "https://www.honeycomb.io/blog/how-adaptive-tail-sampling-works": "honeycomb-2026-adaptive-tail-sampling",
+  "https://mistral.ai/news/debugging-memory-leak-in-vllm/": "mistral-2026-ro-ri-bo-nho-vllm",
+  "https://medium.com/@Pinterest_Engineering/gpu-accelerated-ml-inference-at-pinterest-ad1b6a03a16d": "pinterest-2022-ml-inference-gpu",
+  "https://fly.io/blog/wrong-about-gpu/": "flyio-2025-sai-ve-gpu",
+  "https://engineering.grab.com/catwalk-evolution": "grab-2024-catwalk-tien-hoa",
+  "https://engineering.grab.com/modernising-grab-model-serving-platform": "grab-2025-catwalk-triton",
+  "https://www.linkedin.com/blog/engineering/ai/how-we-leveraged-vllm-to-power-our-genai-applications": "linkedin-2025-vllm-serving",
+  "https://www.linkedin.com/blog/engineering/ai/accelerating-llm-inference-with-speculative-decoding-lessons-from-linkedins-hiring-assistant": "linkedin-2025-speculative-decoding",
+  "https://www.notion.com/blog/two-years-of-vector-search-at-notion": "notion-2026-hai-nam-vector-search",
+  "https://www.uber.com/us/en/blog/powering-billion-scale-vector-search-with-opensearch/": "uber-2025-opensearch-vector-ty-item",
+  "https://blog.cloudflare.com/building-vectorize-a-distributed-vector-database-on-cloudflare-developer-platform/": "cloudflare-2024-vectorize",
+  "https://airbnb.tech/ai-ml/embedding-based-retrieval-for-airbnb-search/": "airbnb-2025-embedding-based-retrieval",
+  "https://www.linkedin.com/blog/engineering/ai/semantic-search-for-ai-agents-at-scale-retrieval-and-ranking-for-linkedins-hiring-assistant": "linkedin-2026-muse-semantic-search",
+  "https://dropbox.tech/machine-learning/selecting-model-semantic-search-dropbox-ai": "dropbox-2024-chon-model-semantic-search"
  },
  "skipped": {
   "https://engineering.zalando.com/posts/2016/07/scaling-our-tech-organization-and-architecture.html": "chỉ là link video talk, không có nội dung",
@@ -8500,6 +8567,10 @@
   "https://github.blog/2021-05-26-why-and-how-github-is-adopting-opentelemetry/": "đợt 94: 910 từ, dưới ngưỡng",
   "https://www.planetscale.com/blog/when-the-postgres-query-planner-goes-rogue": "đợt 94: 664 từ, giới thiệu tính năng",
   "https://neon.com/blog/delayed-start-compute-operations-triggering-event": "đợt 94: dưới 1.000 từ, incident đã có ở neon-2026-cai-thien-do-tin-cay",
-  "https://ardentperf.com/2022/02/10/a-hairy-postgresql-incident/": "đợt 94: incident sâu nhưng tác giả giấu tên công ty nên không gắn được vào công ty nào"
+  "https://ardentperf.com/2022/02/10/a-hairy-postgresql-incident/": "đợt 94: incident sâu nhưng tác giả giấu tên công ty nên không gắn được vào công ty nào",
+  "https://shopify.engineering/skypilot": "đợt 95: không có số liệu quy mô hay chỗ hỏng",
+  "https://dropbox.tech/machine-learning/how-low-bit-inference-enables-efficient-ai": "đợt 95: tổng quan về quantization, không có số liệu của chính Dropbox",
+  "https://weaviate.io/blog/hfresh": "đợt 95: nhà cung cấp mô tả tính năng của mình, không phải vận hành hay incident",
+  "https://weaviate.io/blog/pathseer-filtered-vector-search": "đợt 95: nhà cung cấp benchmark tính năng của mình, không phải vận hành hay incident"
  }
 }
