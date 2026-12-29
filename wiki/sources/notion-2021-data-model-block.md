@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "2. Lõi dữ liệu & mở rộng"
 url: "https://www.notion.com/blog/data-model-behind-notion"
 tags: "Data model, Block, Tree, Permission, Local cache, WebSocket"
-concepts: ["mo-hinh-hoa-du-lieu", "realtime-va-fan-out"]
+concepts: ["mo-hinh-hoa-du-lieu", "realtime-va-fan-out", "embedded-database-va-local-first"]
 fulltext: true
 ---
 # The data model behind Notion's flexibility (Notion, 2021)
@@ -44,5 +44,6 @@ Hai chiều con trỏ phải khớp nhau, và lúc viết bài vẫn còn vài t
 - Khi cùng một cây phục vụ hai câu hỏi ngược chiều (render, quyền) thì lưu cả hai chiều con trỏ, và coi việc giữ chúng khớp nhau là một phần của write path.
 
 ## Liên quan
+- [[embedded-database-va-local-first]]
 - [[mo-hinh-hoa-du-lieu]] · [[realtime-va-fan-out]]
 - [[notion-2021-shard-postgres]] (kho chứa các block này)

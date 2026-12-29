@@ -1,7 +1,7 @@
 ---
 type: concept
 name: API gateway và BFF
-sources: [soundcloud-2021-bff, soundcloud-2021-value-added-services, soundcloud-2021-domain-gateway, netflix-2020-graphql-federation, zalando-2021-graphql-ubff, uber-2021-scale-api-gateway, dream11-2021-graphql-at-scale, tinder-2022-api-gateway, canva-2024-su-co-api-gateway]
+sources: [soundcloud-2021-bff, soundcloud-2021-value-added-services, soundcloud-2021-domain-gateway, netflix-2020-graphql-federation, zalando-2021-graphql-ubff, uber-2021-scale-api-gateway, dream11-2021-graphql-at-scale, tinder-2022-api-gateway, canva-2024-su-co-api-gateway, canva-2021-rsocket-gateway]
 ---
 # API gateway và BFF
 
@@ -16,6 +16,7 @@ Mọi app cần một cửa vào: xác thực, rate limiting, gom dữ liệu t�
 - **2019→2020 · SoundCloud:** đưa logic trùng lặp ở BFF xuống một service cho mỗi aggregate. [[soundcloud-2021-value-added-services]]
 - **2021 · SoundCloud:** khi service đó phục vụ nhiều domain thì tách thành gateway theo domain. [[soundcloud-2021-domain-gateway]]
 - **2021 · Uber:** hơn 1.500 endpoint trong một gateway sinh từ config; nghẽn ở build và merge conflict, không ở traffic. [[uber-2021-scale-api-gateway]]
+- **2021 · Canva:** gateway cho connection dài phải biết từng máy backend và tự đóng dần connection khi deploy. [[canva-2021-rsocket-gateway]]
 - **2022 · Tinder:** framework chung, mỗi team một instance dựng bằng cấu hình. [[tinder-2022-api-gateway]]
 - **2024 · Canva:** 1,5 triệu request/giây dồn vào gateway cùng lúc; mọi task chết trong hai phút và cả site ngừng. [[canva-2024-su-co-api-gateway]]
 

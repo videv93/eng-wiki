@@ -30,6 +30,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[chi-phi-ha-tang]]
 - [[deploy-va-release-an-toan]]
 - [[event-driven-va-message-queue]]
+- [[geospatial]]
 - [[ha-tang-tim-kiem]]
 - [[hot-partition-va-thundering-herd]]
 - [[kien-truc-frontend]]

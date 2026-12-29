@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "2. Lõi dữ liệu & mở rộng"
 url: "https://fly.io/blog/litestream-revamped/"
 tags: "SQLite, Litestream, LiteFS, WAL streaming, Object storage, LTX, Compaction, Generation, Conditional write, Lease, VFS read replica, PITR"
-concepts: ["failover-va-replica", "tach-compute-va-storage"]
+concepts: ["failover-va-replica", "tach-compute-va-storage", "embedded-database-va-local-first"]
 fulltext: true
 ---
 # Litestream Revamped: SQLite Replication
@@ -35,5 +35,6 @@ fulltext: true
 - Công cụ dễ triển khai thắng công cụ mạnh hơn nhưng đòi thêm hạ tầng.
 
 ## Liên quan
+- [[embedded-database-va-local-first]]
 - [[flyio-2024-tigris-object-storage]] · [[flyio-2024-macaroons]] (dịch vụ xác minh token chạy trên LiteFS) · [[flyio-2022-fly-postgres]]
 - [[failover-va-replica]] · [[tach-compute-va-storage]]

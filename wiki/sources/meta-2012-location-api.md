@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "2. Lõi dữ liệu & mở rộng"
 url: "https://engineering.fb.com/2012/03/09/core-infra/under-the-hood-building-the-location-api/"
 tags: "Places, Geo index, Polygon, Prefix index, Ranking, Fan-out fetch, Privacy check, Map pin clustering"
-concepts: ["ha-tang-tim-kiem"]
+concepts: ["ha-tang-tim-kiem", "geospatial"]
 fulltext: true
 ---
 # Under the Hood: Building the Location API (2012)
@@ -39,4 +39,5 @@ fulltext: true
 
 ## Liên quan
 - [[ha-tang-tim-kiem]]
+- [[geospatial]]
 - [[meta-2012-timeline]] · [[meta-2010-typeahead]]

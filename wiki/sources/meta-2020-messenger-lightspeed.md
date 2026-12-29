@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "4. Hành trình tiến hoá"
 url: "https://engineering.fb.com/2020/03/02/data-infrastructure/messenger/"
 tags: "Project LightSpeed, Messenger, iOS, Rewrite, SQLite, MSYS, Stored procedure, Sync, Server broker, Binary size, Size budget, Native UI"
-concepts: ["kien-truc-frontend"]
+concepts: ["kien-truc-frontend", "embedded-database-va-local-first"]
 fulltext: true
 ---
 # Project LightSpeed: Rewriting the Messenger codebase for a faster, smaller, and simpler messaging app (2020)
@@ -41,4 +41,5 @@ Viết lại client core và server framework theo bốn nguyên tắc:
 
 ## Liên quan
 - [[kien-truc-frontend]]
+- [[embedded-database-va-local-first]]
 - [[meta-2014-messenger-mobile-first]] · [[meta-2018-messenger-storage]] · [[meta-2020-facebook-com-tech-stack]]

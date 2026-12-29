@@ -6070,6 +6070,59 @@
   "inngest-2026-cron-bang-queue": [
    "cron-va-scheduling",
    "migration-khong-downtime"
+  ],
+  "uber-2016-geofence-go": [
+   "geospatial",
+   "he-thong-do-tre-thap"
+  ],
+  "uber-2018-h3": [
+   "geospatial"
+  ],
+  "grab-2020-pharos": [
+   "geospatial",
+   "he-thong-do-tre-thap"
+  ],
+  "doordash-2020-dasher-dispatch": [
+   "geospatial",
+   "migration-khong-downtime"
+  ],
+  "figma-2019-multiplayer": [
+   "collaborative-editing",
+   "realtime-va-fan-out"
+  ],
+  "figma-2022-multiplayer-journal": [
+   "collaborative-editing",
+   "failover-va-replica",
+   "migration-khong-downtime"
+  ],
+  "notion-2026-crdt-soan-thao": [
+   "collaborative-editing"
+  ],
+  "notion-2025-offline-mode": [
+   "embedded-database-va-local-first",
+   "collaborative-editing"
+  ],
+  "notion-2024-wasm-sqlite": [
+   "embedded-database-va-local-first",
+   "kien-truc-frontend"
+  ],
+  "canva-2021-rsocket-gateway": [
+   "realtime-va-fan-out",
+   "load-shedding-va-backpressure",
+   "api-gateway-va-bff",
+   "collaborative-editing"
+  ],
+  "canva-2024-con-tro-chuot-realtime": [
+   "realtime-va-fan-out",
+   "collaborative-editing"
+  ],
+  "dropbox-2020-viet-lai-sync-engine": [
+   "embedded-database-va-local-first",
+   "doi-ngon-ngu-va-runtime"
+  ],
+  "dropbox-2020-test-sync-engine": [
+   "kiem-thu-do-tin-cay",
+   "embedded-database-va-local-first"
   ]
  },
  "url_slug": {
@@ -7480,7 +7533,20 @@
   "https://about.gitlab.com/blog/this-sre-attempted-to-roll-out-an-haproxy-change/": "gitlab-2021-haproxy-state-file",
   "https://sre.google/sre-book/distributed-periodic-scheduling/": "google-2016-distributed-cron",
   "https://monzo.com/blog/we-built-a-better-system-for-scheduling-cron-jobs": "monzo-2024-cron-service",
-  "https://www.inngest.com/blog/how-we-used-inngest-queues-to-build-inngest-native-cron-scheduler": "inngest-2026-cron-bang-queue"
+  "https://www.inngest.com/blog/how-we-used-inngest-queues-to-build-inngest-native-cron-scheduler": "inngest-2026-cron-bang-queue",
+  "https://www.uber.com/us/en/blog/go-geofence-highest-query-per-second-service/": "uber-2016-geofence-go",
+  "https://www.uber.com/blog/h3/": "uber-2018-h3",
+  "https://engineering.grab.com/pharos-searching-nearby-drivers-on-road-network-at-scale": "grab-2020-pharos",
+  "https://doordash.engineering/2020/02/28/next-generation-optimization-for-dasher-dispatch-at-doordash/": "doordash-2020-dasher-dispatch",
+  "https://www.figma.com/blog/how-figmas-multiplayer-technology-works/": "figma-2019-multiplayer",
+  "https://www.figma.com/blog/making-multiplayer-more-reliable/": "figma-2022-multiplayer-journal",
+  "https://www.notion.com/blog/how-notion-handles-concurrent-editing-with-crdts": "notion-2026-crdt-soan-thao",
+  "https://www.notion.com/blog/how-we-made-notion-available-offline": "notion-2025-offline-mode",
+  "https://www.notion.com/blog/how-we-sped-up-notion-in-the-browser-with-wasm-sqlite": "notion-2024-wasm-sqlite",
+  "https://www.canva.dev/blog/engineering/enabling-real-time-collaboration-with-rsocket/": "canva-2021-rsocket-gateway",
+  "https://www.canva.dev/blog/engineering/realtime-mouse-pointers/": "canva-2024-con-tro-chuot-realtime",
+  "https://dropbox.tech/infrastructure/rewriting-the-heart-of-our-sync-engine": "dropbox-2020-viet-lai-sync-engine",
+  "https://dropbox.tech/infrastructure/-testing-our-new-sync-engine": "dropbox-2020-test-sync-engine"
  },
  "skipped": {
   "https://engineering.zalando.com/posts/2016/07/scaling-our-tech-organization-and-architecture.html": "chỉ là link video talk, không có nội dung",
@@ -7867,6 +7933,13 @@
   "https://sg.godaddy.com/engineering/2019/03/06/dynamic-configuration-for-nodejs/": "đợt 86: hướng dẫn dùng library, không có số liệu hay failure mode",
   "https://medium.com/airbnb-engineering/chronos-a-replacement-for-cron-f05d7d986a9d": "đợt 86: 660 từ, dưới ngưỡng",
   "https://medium.com/mixpaneleng/dynamic-configuration-at-mixpanel-94bfcf97d6b8": "đợt 86: không tải được toàn văn",
-  "https://aws.amazon.com/blogs/architecture/shuffle-sharding-massive-and-magical-fault-isolation/": "đợt 86: trùng chủ đề với bài shuffle sharding trong Builders' Library; số tổ hợp trong bài tính theo hoán vị"
+  "https://aws.amazon.com/blogs/architecture/shuffle-sharding-massive-and-magical-fault-isolation/": "đợt 86: trùng chủ đề với bài shuffle sharding trong Builders' Library; số tổ hợp trong bài tính theo hoán vị",
+  "https://clickhouse.com/blog/state-of-geospatial-march-2026": "đợt 87: điểm lại tính năng của sản phẩm, không kể vận hành thật",
+  "https://neon.com/blog/comparing-local-first-frameworks-and-approaches": "đợt 87: nhà cung cấp so sánh các framework, không kể vận hành thật",
+  "https://fly.io/blog/all-in-on-sqlite-litestream/": "đợt 87: nhà cung cấp lập luận cho sản phẩm, không kể vận hành thật",
+  "https://fly.io/blog/sqlite-internals-wal/": "đợt 87: giải thích cơ chế có sẵn của SQLite, không kể vận hành thật",
+  "https://dropbox.tech/developers/how-the-datastore-api-handles-conflicts-part-1-basics-of-offline-conflict-handling": "đợt 87: phần mở đầu của loạt bài về một API đã ngừng, chưa tới xung đột thật và không có số liệu",
+  "https://www.figma.com/blog/building-figmas-code-layers/": "đợt 87: 511 từ, dưới ngưỡng",
+  "http://engblog.yext.com/post/geolocation-caching": "đợt 87: không tải được toàn văn"
  }
 }

@@ -2926,6 +2926,48 @@ for k, add, story in [
 ]:
     name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
 
+# Đợt 87 (2026-12-28): topic geospatial, collaborative editing, embedded database/local-first; 13 bài của 7 công ty, không có công ty mới
+LABEL[("notion", 2025, "notion-2026-crdt-soan-thao")] = "2025→2026"
+LABEL[("canva", 2020, "canva-2024-con-tro-chuot-realtime")] = "2020→2024"
+LABEL[("dropbox", 2016, "dropbox-2020-viet-lai-sync-engine")] = "2016→2020"
+for k, add, story in [
+ ("uber", [
+  (2016, "2. Tăng trưởng", "Geofence: lọc theo thành phố rồi quét tuần tự, dữ liệu nằm trọn trong RAM mỗi máy; 170.000 QPS trên 40 máy.", "uber-2016-geofence-go"),
+  (2018, "3. Quy mô lớn", "H3: lưới lục giác nhiều cỡ cho tính giá và phân tích, open source.", "uber-2018-h3"),
+  ],
+ " Về vị trí, năm 2016 Uber tra geofence bằng cách lọc theo thành phố rồi quét tuần tự [[uber-2016-geofence-go]], năm 2018 open source H3, lưới lục giác dùng để tính giá theo khu [[uber-2018-h3]]."),
+ ("grab", [
+  (2020, "4. Điều chỉnh", "Pharos: tìm tài xế gần nhất theo đồ thị đường trong RAM; p99 10 ms ghi, 50 ms tìm.", "grab-2020-pharos"),
+  ],
+ " Cuối 2020, Pharos tìm tài xế theo đồ thị đường thay vì đường chim bay [[grab-2020-pharos]]."),
+ ("doordash", [
+  (2020, "4. Điều chỉnh", "Dispatch đổi từ thuật toán Hungarian sang solver tối ưu; chạy song song so kết quả, khớp hơn 99% rồi đổi.", "doordash-2020-dasher-dispatch"),
+  ],
+ " Từ năm 2020, dispatch dùng solver thương mại để ghép nhiều đơn vào một chuyến [[doordash-2020-dasher-dispatch]]."),
+ ("figma", [
+  (2019, "2. Tăng trưởng", "Multiplayer: server định thứ tự, giá trị tới sau thắng ở mức property; mượn ý CRDT, bỏ OT.", "figma-2019-multiplayer"),
+  (2022, "3. Quy mô lớn", "Journal trên DynamoDB cho multiplayer: 95% thay đổi được lưu trong khoảng 600 ms, thay cho mất tới 60 giây khi sập.", "figma-2022-multiplayer-journal"),
+  ],
+ " Hệ multiplayer (bài 2019) để server định thứ tự thay cho OT [[figma-2019-multiplayer]], năm 2022 được thêm journal để server sập không mất tới một phút làm việc [[figma-2022-multiplayer-journal]]."),
+ ("notion", [
+  (2025, "4. Điều chỉnh", "CRDT cho văn bản, lên production tháng 7/2025; xử lý được khi block đang sửa bị tách.", "notion-2026-crdt-soan-thao"),
+  (2025, "3. Quy mô lớn", "Chế độ offline: SQLite từ cache thành kho bền, ghi từng lý do giữ một trang.", "notion-2025-offline-mode"),
+  (2024, "3. Quy mô lớn", "SQLite WASM trong trình duyệt: nhiều tab cùng ghi làm hỏng file nên chỉ một tab được mở; chuyển trang nhanh hơn 20%.", "notion-2024-wasm-sqlite"),
+  ],
+ " Ở client, năm 2024 Notion đưa cache SQLite lên trình duyệt với một tab duy nhất được mở file [[notion-2024-wasm-sqlite]]. Từ tháng 7/2025, văn bản dùng CRDT thay cho luật người sau thắng [[notion-2026-crdt-soan-thao]], cùng năm đó cache SQLite trên máy trở thành kho offline [[notion-2025-offline-mode]]."),
+ ("canva", [
+  (2021, "3. Quy mô lớn", "WebSocket gateway với RSocket: một connection cho mọi tính năng realtime, backpressure theo channel.", "canva-2021-rsocket-gateway"),
+  (2020, "3. Quy mô lớn", "Con trỏ chuột realtime: Redis PubSub 100.000 cập nhật/giây, rồi WebRTC nối thẳng client.", "canva-2024-con-tro-chuot-realtime"),
+  ],
+ " Về realtime, năm 2021 Canva dồn mọi luồng vào một WebSocket gateway [[canva-2021-rsocket-gateway]], rồi chuyển con trỏ chuột từ Redis PubSub sang WebRTC (bài 2024) [[canva-2024-con-tro-chuot-realtime]]."),
+ ("dropbox", [
+  (2016, "4. Điều chỉnh", "Viết lại sync engine bằng Rust trong bốn năm vì data model cũ không có ID cho file.", "dropbox-2020-viet-lai-sync-engine"),
+  (2020, "4. Điều chỉnh", "Test sync engine bằng mô phỏng ngẫu nhiên tái hiện được từ seed, hàng chục triệu lượt mỗi đêm.", "dropbox-2020-test-sync-engine"),
+  ],
+ " Sync engine trên desktop được viết lại từ 2016 tới 2020 vì data model cũ không có ID cho file [[dropbox-2020-viet-lai-sync-engine]], kèm hệ test ngẫu nhiên tái hiện được từ một seed [[dropbox-2020-test-sync-engine]]."),
+]:
+    name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
+
 for slug, (name, story, rows) in C.items():
     p = W / "companies" / f"{slug}.md"
     srcs = sorted({r[3] for r in rows}); assert all(s in src for s in srcs), slug
