@@ -1,7 +1,7 @@
 ---
 type: concept
 name: Consensus và consistency
-sources: [google-2006-chubby, jepsen-2013-kafka-0-8, jepsen-2013-cassandra-2-0, meta-2014-hydrabase, zalando-2016-solr-khong-zookeeper, google-2016-distributed-cron, etcd-2017-trien-khai-tren-aws, monzo-2017-etcd-tu-phuc-hoi, chartio-2018-lock-chong-query-trung, meta-2019-delos, yelp-2019-zookeeper-migration, appian-2019-jepsen-chaos-testing-phan-3, planetscale-2020-semi-sync-split-brain, meta-2020-zookeeper-twine, meta-2022-logdevice-flexible-paxos, neon-2022-paxos-thay-raft, redpanda-2022-raft-reconfiguration, flyio-2022-consul-toan-cau, meta-2023-mysql-raft, etcd-2025-loi-nang-cap-3-5-len-3-6, jepsen-2025-nats-2-12-1, materialize-2026-log-linearizable-read-committed]
+sources: [google-2006-chubby, jepsen-2013-kafka-0-8, jepsen-2013-cassandra-2-0, meta-2014-hydrabase, zalando-2016-solr-khong-zookeeper, google-2016-distributed-cron, etcd-2017-trien-khai-tren-aws, monzo-2017-etcd-tu-phuc-hoi, chartio-2018-lock-chong-query-trung, meta-2019-delos, yelp-2019-zookeeper-migration, appian-2019-jepsen-chaos-testing-phan-3, planetscale-2020-semi-sync-split-brain, meta-2020-zookeeper-twine, meta-2022-logdevice-flexible-paxos, neon-2022-paxos-thay-raft, redpanda-2022-raft-reconfiguration, flyio-2022-consul-toan-cau, meta-2023-mysql-raft, etcd-2025-loi-nang-cap-3-5-len-3-6, jepsen-2025-nats-2-12-1, materialize-2026-log-linearizable-read-committed, linkedin-2025-service-discovery-kafka-xds]
 ---
 # Consensus và consistency
 
@@ -32,6 +32,7 @@ Câu hỏi thực tế thường không phải chọn thuật toán nào. Đó l
 - **2023 · Meta:** MySQL đưa leadership và membership vào cùng log với dữ liệu bằng Raft. [[meta-2023-mysql-raft]]
 - **2025 · etcd:** membership nằm ở hai kho; đổi kho nào là source of truth làm voter tụt lại thành learner. [[etcd-2025-loi-nang-cap-3-5-len-3-6]]
 - **2025 · Jepsen (NATS):** Raft không cứu được nếu ack trước fsync: mặc định hai phút mới fsync một lần. [[jepsen-2025-nats-2-12-1]]
+- **2025 · LinkedIn:** service discovery bỏ strong consistency của ZooKeeper, vì queue đầy làm health check trễ và server còn sống bị xoá địa chỉ. [[linkedin-2025-service-discovery-kafka-xds]]
 - **2026 · Materialize:** log linearizable trên PostgreSQL ở READ COMMITTED, dựa vào số thứ tự liền nhau và một chứng minh bằng Lean. [[materialize-2026-log-linearizable-read-committed]]
 
 ## Các lựa chọn và đánh đổi

@@ -68,6 +68,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[pipeline-du-lieu-va-analytics]]
 - [[quan-ly-fleet-va-migrate-code]]
 - [[realtime-va-fan-out]]
+- [[service-mesh-va-load-balancing]]
 - [[sharding-va-tach-database]]
 - [[su-co-va-postmortem]]
 - [[tracing-phan-tan]]

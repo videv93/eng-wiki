@@ -3676,6 +3676,57 @@ for k, add, story in [
 ]:
     name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
 
+# Đợt 102 (2026-12-29): topic service mesh và load balancing; 12 bài của 11 công ty, công ty mới: snap, vimeo
+C.update({
+"snap": ("Snap", "Công ty làm Snapchat. Nguồn duy nhất trong wiki (2020) kể việc rời monolith trên Google App Engine sang microservice chạy trên cả AWS lẫn Google Cloud, nối với nhau bằng service mesh Envoy và cấu hình từ một chỗ là Switchboard [[snap-2020-service-mesh-multicloud]].", [
+ (2020, "3. Quy mô lớn", "Service mesh Envoy trên hai cloud, 7 region, hơn 300 service.", "snap-2020-service-mesh-multicloud"),
+]),
+"vimeo": ("Vimeo", "Nền tảng video. Nguồn duy nhất trong wiki (2016) kể cách đưa consistent hashing có trần tải vào HAProxy, để server cắt video vừa giữ được cache vừa không bị video hot làm quá tải [[vimeo-2016-bounded-load-consistent-hashing]].", [
+ (2015, "2. Tăng trưởng", "Bỏ consistent hashing, chia theo ít kết nối nhất, thêm memcached dùng chung.", "vimeo-2016-bounded-load-consistent-hashing"),
+ (2016, "2. Tăng trưởng", "Consistent hashing có trần tải, vào HAProxy 1.7.", "vimeo-2016-bounded-load-consistent-hashing"),
+]),
+})
+for k, add, story in [
+ ("alibaba", [
+  (2018, "3. Quy mô lớn", "L4 load balancer SLB chạy trên DPDK, sync session qua multicast.", "alibaba-2018-slb-dpdk"),
+  ],
+ " Double 11 năm 2017 chạy sau SLB thế hệ mới trên DPDK, đổi máy mà không đứt kết nối dài [[alibaba-2018-slb-dpdk]]."),
+ ("github", [
+  (2018, "3. Quy mô lớn", "GLB Director: L4 load balancer không giữ state, open source.", "github-2018-glb-director"),
+  ],
+ " Năm 2018, GitHub công bố GLB Director, load balancer cho phép nhiều server chung một IP mà không giữ state kết nối [[github-2018-glb-director]]."),
+ ("shopify", [
+  (2017, "3. Quy mô lớn", "Throttle checkout bằng leaky bucket trong Nginx và Lua.", "shopify-2017-checkout-throttle-phan-1"),
+  ],
+ " Sau vụ sập shard tháng 2/2016, Shopify chặn bớt checkout ngay ở Nginx, và học được rằng hỏi lại ngẫu nhiên không phải là xếp hàng [[shopify-2017-checkout-throttle-phan-1]]."),
+ ("monzo", [
+  (2019, "2. Tăng trưởng", "Service mesh đổi từ Linkerd 1.0 sang Envoy, bắt đầu chuyển sang sidecar.", "monzo-2019-linkerd-sang-envoy"),
+  ],
+ " Năm 2019, mesh đổi từ Linkerd sang Envoy vì Linkerd là phần đóng góp lớn nhất vào p99 [[monzo-2019-linkerd-sang-envoy]]."),
+ ("allegro", [
+  (2020, "3. Quy mô lớn", "Service mesh Envoy trên Mesos và VM, control plane tự viết.", "allegro-2020-service-mesh-envoy-control"),
+  ],
+ " Từ cuối 2018 tới 2020, Allegro dựng service mesh trên Mesos với control plane envoy-control tự viết [[allegro-2020-service-mesh-envoy-control]]."),
+ ("uber", [
+  (2022, "3. Quy mô lớn", "Cỡ subset của proxy tự tính theo traffic.", "uber-2022-dynamic-subsetting"),
+  (2024, "4. Điều chỉnh", "Load balancing theo tải backend tự báo và theo loại máy; CPU p99 giảm trung bình 12%.", "uber-2024-can-tai-hardware-khac-nhau"),
+  ],
+ " Bài 2022 kể cách mỗi proxy trong service mesh tự tính nên nối tới bao nhiêu backend [[uber-2022-dynamic-subsetting]]. Bài 2024 kể phần tiếp: request vốn đã chia đều, CPU lệch vì máy khác đời, nên phải cân theo tải thật [[uber-2024-can-tai-hardware-khac-nhau]]."),
+ ("airbnb", [
+  (2025, "4. Điều chỉnh", "Istio đã được nâng 14 lần, platform tự chèn phiên bản.", "airbnb-2025-nang-cap-istio"),
+  ],
+ " Tới 2025, Airbnb đã nâng Istio 14 lần mà không cần team ứng dụng làm gì [[airbnb-2025-nang-cap-istio]]."),
+ ("linkedin", [
+  (2025, "4. Điều chỉnh", "Service discovery rời ZooKeeper sang Kafka và Observer theo xDS.", "linkedin-2025-service-discovery-kafka-xds"),
+  ],
+ " Năm 2025, service discovery rời ZooKeeper sau mười năm, chọn sẵn sàng thay vì consistency [[linkedin-2025-service-discovery-kafka-xds]]."),
+ ("zalando", [
+  (2026, "4. Điều chỉnh", "Product Read API đưa load balancing vào trong process; zone-aware routing đang tắt.", "zalando-2026-client-side-load-balancing"),
+  ],
+ " Năm 2026, Product Read API tự cân tải cho phần fan-out nội bộ, đo tải bằng thời gian bận [[zalando-2026-client-side-load-balancing]]."),
+]:
+    name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
+
 for slug, (name, story, rows) in C.items():
     p = W / "companies" / f"{slug}.md"
     srcs = sorted({r[3] for r in rows}); assert all(s in src for s in srcs), slug

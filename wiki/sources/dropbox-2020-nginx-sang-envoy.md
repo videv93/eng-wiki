@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "3. Vận hành & độ tin cậy"
 url: "https://dropbox.tech/infrastructure/how-we-migrated-dropbox-from-nginx-to-envoy"
 tags: "Nginx, Envoy, Bandaid, edge proxy, xDS control plane, protobuf config, Lua stats, event loop stall, tail latency, gRPC transcoding, admin interface, access log over gRPC, circuit breaking, DNS traffic shift"
-concepts: ["doi-ngon-ngu-va-runtime", "observability-va-monitoring", "migration-khong-downtime"]
+concepts: ["doi-ngon-ngu-va-runtime", "observability-va-monitoring", "migration-khong-downtime", "service-mesh-va-load-balancing"]
 fulltext: true
 ---
 # How we migrated Dropbox from Nginx to Envoy
@@ -39,6 +39,7 @@ fulltext: true
 - Thay một thành phần "chuẩn công nghiệp" ở rìa thì client đã phụ thuộc vào hành vi không theo RFC của nó; chạy song song và chuyển dần theo loại traffic.
 
 ## Liên quan
+- [[service-mesh-va-load-balancing]]
 - [[doi-ngon-ngu-va-runtime]] · [[observability-va-monitoring]] · [[migration-khong-downtime]]
 - Cùng công ty: [[dropbox-2017-backbone-network]] · [[dropbox-2021-atlas-python-monolith]] (dùng gRPC-HTTP transcoding của Envoy)
 - Proxy và mesh khác: [[slack-2017-flannel-edge-cache]]
