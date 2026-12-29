@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "5. Frontend & client"
 url: "https://engineering.fb.com/2015/07/31/android/improving-facebook-s-performance-on-android-with-flatbuffers/"
 tags: "FlatBuffers, JSON, Jackson, Android, Serialization, mmap, Mutation buffer, Flat Models, Disk cache"
-concepts: ["kien-truc-frontend", "cache-va-invalidation"]
+concepts: ["kien-truc-frontend", "cache-va-invalidation", "rpc-va-schema-evolution"]
 fulltext: true
 ---
 # Improving Facebook's performance on Android with FlatBuffers (2015)
@@ -41,5 +41,6 @@ fulltext: true
 - Khi UI phải hợp dữ liệu từ cache, network và thay đổi cục bộ thì cho mọi logic ghi vào một storage rồi để UI chỉ phản ánh storage (vì hai tầng không nói chuyện trực tiếp thì không phải xử lý từng kịch bản thay đổi).
 
 ## Liên quan
+- [[rpc-va-schema-evolution]]
 - [[kien-truc-frontend]] · [[cache-va-invalidation]]
 - [[meta-2015-moments-client-data-model]] · [[meta-2015-ios-scroll-performance]] · [[meta-2014-news-feed-ios-faster]]

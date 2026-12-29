@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "3. Vận hành & độ tin cậy"
 url: "https://engineering.linkedin.com/restli/restli-2x-and-protocol-upgrade-story"
 tags: "Protocol upgrade, Backward incompatible, Handshake, D2 config, ZooKeeper push, Closed beta, A/B ramp, Rest.li 2.0"
-concepts: ["migration-khong-downtime", "nen-tang-noi-bo-cho-service", "quan-ly-fleet-va-migrate-code"]
+concepts: ["migration-khong-downtime", "nen-tang-noi-bo-cho-service", "quan-ly-fleet-va-migrate-code", "rpc-va-schema-evolution"]
 fulltext: true
 ---
 # Rest.li 2.x and a Protocol Upgrade Story
@@ -28,5 +28,6 @@ fulltext: true
 - Thay đổi giao thức không tương thích: nâng server trước, để client chọn phiên bản theo thông tin server công bố qua discovery, rollout bằng cấu hình chứ không bằng deploy client.
 
 ## Liên quan
+- [[rpc-va-schema-evolution]]
 - [[linkedin-2013-restli]] · [[linkedin-2020-t-rex-experimentation]] (hệ A/B dùng để ramp)
 - [[migration-khong-downtime]] · [[nen-tang-noi-bo-cho-service]] · [[quan-ly-fleet-va-migrate-code]]

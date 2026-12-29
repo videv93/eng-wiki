@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "1. Bức tranh tổng thể"
 url: "https://www.cloudwego.io/blog/2024/01/29/enhancing-performance-in-microservice-architecture-with-kitex/"
 tags: "Kitex, RPC, Go, Thrift, Protobuf, Code generation, JIT, Frugal, Netpoll, Zero-copy, Service mesh, UDS, ShmIPC, Pod affinity, GOGC, gctuner, cgroup CPU throttling, GOMAXPROCS"
-concepts: ["monolith-va-microservices", "doi-ngon-ngu-va-runtime", "chi-phi-ha-tang"]
+concepts: ["monolith-va-microservices", "doi-ngon-ngu-va-runtime", "chi-phi-ha-tang", "rpc-va-schema-evolution"]
 fulltext: true
 ---
 # Enhancing Performance in Microservice Architecture with Kitex
@@ -41,5 +41,6 @@ fulltext: true
 - Tối ưu từ codec, network, IPC đến lập lịch là cùng một chuỗi; vài phần trăm CPU ở framework nhân với hàng chục nghìn service là đáng.
 
 ## Liên quan
+- [[rpc-va-schema-evolution]]
 - [[bytedance-2022-cloudwego-middleware]] · [[discord-2020-go-sang-rust]]
 - [[monolith-va-microservices]] · [[doi-ngon-ngu-va-runtime]] · [[chi-phi-ha-tang]]

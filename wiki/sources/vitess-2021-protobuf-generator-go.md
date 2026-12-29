@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "1. Bức tranh tổng thể"
 url: "https://vitess.io/blog/2021-06-03-a-new-protobuf-generator-for-go/"
 tags: "Protocol Buffers, Go APIv2, Gogo ProtoBuf, unmaintained fork, vtprotobuf, protoc plugin, reflection, code generation, memory pooling, VReplication, AreWeFastYet, performance regression"
-concepts: ["doi-ngon-ngu-va-runtime", "quan-ly-fleet-va-migrate-code"]
+concepts: ["doi-ngon-ngu-va-runtime", "quan-ly-fleet-va-migrate-code", "rpc-va-schema-evolution"]
 fulltext: true
 ---
 # A new Protocol Buffers generator for Go
@@ -35,6 +35,7 @@ fulltext: true
 - Phần lớn chi phí của serialization trong Go là cấp phát bộ nhớ, không phải parse; pool đúng chỗ (đường stream nóng) có hiệu quả hơn tối ưu code sinh ra.
 
 ## Liên quan
+- [[rpc-va-schema-evolution]]
 - [[doi-ngon-ngu-va-runtime]] · [[quan-ly-fleet-va-migrate-code]]
 - Cùng dự án: [[vitess-2015-cloud-native-sharding]]
 - Fork bị bỏ rơi/đổi API: [[go-2024-math-rand-v2]] (v1 và v2 cùng tồn tại)

@@ -1,7 +1,7 @@
 ---
 type: concept
 name: Idempotency và dedup
-sources: [google-2016-distributed-cron, segment-2017-dedup-kafka-rocksdb, airbnb-2019-tranh-thanh-toan-kep, shopify-2019-idempotency-graphql, mercari-2019-giao-dich-thanh-toan, mixpanel-2019-dedup-luc-doc, appian-2019-jepsen-chaos-testing-phan-3, wix-2020-6-event-driven-patterns-phan-2, uber-2021-exactly-once-quang-cao, jepsen-2022-redpanda-21-10-1, warpstream-2024-billing-theo-usage]
+sources: [google-2016-distributed-cron, segment-2017-dedup-kafka-rocksdb, airbnb-2019-tranh-thanh-toan-kep, shopify-2019-idempotency-graphql, mercari-2019-giao-dich-thanh-toan, mixpanel-2019-dedup-luc-doc, appian-2019-jepsen-chaos-testing-phan-3, wix-2020-6-event-driven-patterns-phan-2, uber-2021-exactly-once-quang-cao, jepsen-2022-redpanda-21-10-1, warpstream-2024-billing-theo-usage, warpstream-2023-idempotent-producer, warpstream-2024-compacted-topic-hai-luot-doc]
 ---
 # Idempotency và dedup
 
@@ -21,7 +21,9 @@ Client gửi một request rồi bị timeout. Nó không biết việc đã xon
 - **2020 · Wix:** khi mọi consumer đều phải tự dedup thì chuyển sang phát event trong transaction của Kafka. [[wix-2020-6-event-driven-patterns-phan-2]]
 - **2021 · Uber:** transaction chỉ bao được Flink và Kafka; ra ngoài thì dựa vào record UUID. [[uber-2021-exactly-once-quang-cao]]
 - **2022 · Jepsen (Redpanda):** ghi trùng ngay với cấu hình mặc định, vì client bật idempotence mà server chưa bật. [[jepsen-2022-redpanda-21-10-1]]
+- **2023 · WarpStream:** Agent ghi cả batch trùng; metadata store so số thứ tự lúc commit và không bao giờ trả batch trùng cho consumer. [[warpstream-2023-idempotent-producer]]
 - **2024 · WarpStream:** metering luôn nghiêng về gửi lại, để hệ billing dedup bằng idempotency key. [[warpstream-2024-billing-theo-usage]]
+- **2024 · WarpStream:** dedup theo key bằng hai lượt đọc và một bảng hash: 128 MB nhớ được hơn 5 triệu key. [[warpstream-2024-compacted-topic-hai-luot-doc]]
 
 ## Các lựa chọn và đánh đổi
 | Lựa chọn | Được | Mất | Nguồn |
@@ -29,6 +31,7 @@ Client gửi một request rồi bị timeout. Nó không biết việc đã xon
 | Idempotency key kèm bảng ghi trạng thái | Trả lại đúng kết quả cũ | Thêm lần ghi database cho mỗi request | [[shopify-2019-idempotency-graphql]] [[airbnb-2019-tranh-thanh-toan-kep]] |
 | Dedup lúc nhận, trong một cửa sổ | Phía sau sạch | Bản trùng tới muộn vẫn lọt; thêm một kho ID | [[segment-2017-dedup-kafka-rocksdb]] |
 | Đánh dấu rồi bỏ qua lúc đọc | Không giới hạn thời gian, sửa lại được | Tốn chỗ; query chậm hơn một chút | [[mixpanel-2019-dedup-luc-doc]] |
+| Ghi cả bản trùng, bỏ lúc commit metadata | Không thêm round-trip hay lock trước khi ghi | Mọi lượt đọc phải qua metadata; bản trùng chiếm chỗ tới lần compaction | [[warpstream-2023-idempotent-producer]] |
 | Transaction của Kafka | Consumer khỏi tự dedup | Chỉ trong phạm vi Kafka | [[uber-2021-exactly-once-quang-cao]] [[wix-2020-6-event-driven-patterns-phan-2]] |
 | Tên suy ra được từ nội dung việc | Không cần kho riêng | Tên phải đủ để phân biệt từng lần chạy | [[google-2016-distributed-cron]] |
 
@@ -39,6 +42,7 @@ Client gửi một request rồi bị timeout. Nó không biết việc đã xon
 4. **Đừng trộn ghi database với gọi ra ngoài trong một bước.** [[shopify-2019-idempotency-graphql]] [[airbnb-2019-tranh-thanh-toan-kep]]
 5. **Biết bảo đảm exactly-once dừng ở đâu,** rồi đặt idempotency key ở ranh giới đó. [[uber-2021-exactly-once-quang-cao]]
 6. **Kiểm cấu hình ở cả hai phía.** [[jepsen-2022-redpanda-21-10-1]]
+7. **Bộ nhớ có hạn thì nhớ hash và vị trí, đừng nhớ dữ liệu.** [[warpstream-2024-compacted-topic-hai-luot-doc]]
 
 ## Câu hỏi mở
 - Segment thấy khoảng 0,6% bản trùng trong bốn tuần; chưa có nguồn đo bao nhiêu bản tới sau khi cửa sổ đóng.

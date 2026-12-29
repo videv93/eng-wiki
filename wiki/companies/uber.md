@@ -132,6 +132,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[quan-ly-fleet-va-migrate-code]]
 - [[query-planner-va-hieu-nang-truy-van]]
 - [[realtime-va-fan-out]]
+- [[rpc-va-schema-evolution]]
 - [[sharding-va-tach-database]]
 - [[sinh-id-phan-tan]]
 - [[storage-engine]]

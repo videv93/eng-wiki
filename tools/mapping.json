@@ -6832,6 +6832,45 @@
   "mixpanel-2019-dedup-luc-doc": [
    "idempotency-va-dedup",
    "pipeline-du-lieu-va-analytics"
+  ],
+  "warpstream-2024-compacted-topic-hai-luot-doc": [
+   "idempotency-va-dedup",
+   "storage-engine",
+   "tach-compute-va-storage"
+  ],
+  "warpstream-2023-idempotent-producer": [
+   "idempotency-va-dedup",
+   "tach-compute-va-storage",
+   "event-driven-va-message-queue"
+  ],
+  "bytedance-2021-kitex-netpoll-serialization": [
+   "rpc-va-schema-evolution",
+   "he-thong-do-tre-thap"
+  ],
+  "linkedin-2023-protobuf-trong-restli": [
+   "rpc-va-schema-evolution",
+   "migration-khong-downtime"
+  ],
+  "deliveroo-2019-protobuf-schema-kafka": [
+   "rpc-va-schema-evolution",
+   "event-driven-va-message-queue"
+  ],
+  "doordash-2020-feature-store-redis": [
+   "nen-tang-ml",
+   "chi-phi-ha-tang",
+   "key-value-store",
+   "compression"
+  ],
+  "cloudflare-2021-rest-sang-grpc-kubernetes": [
+   "rpc-va-schema-evolution"
+  ],
+  "meta-2014-fbthrift": [
+   "rpc-va-schema-evolution"
+  ],
+  "linkedin-2022-versioning-marketing-api": [
+   "rpc-va-schema-evolution",
+   "api-gateway-va-bff",
+   "deprecation-va-technical-debt"
   ]
  },
  "url_slug": {
@@ -8423,7 +8462,16 @@
   "https://materialize.com/blog/building-a-linearizable-log-on-read-committed/": "materialize-2026-log-linearizable-read-committed",
   "https://neon.com/blog/paxos": "neon-2022-paxos-thay-raft",
   "https://www.redpanda.com/blog/raft-protocol-reconfiguration-solution": "redpanda-2022-raft-reconfiguration",
-  "https://segment.com/blog/exactly-once-delivery/": "segment-2017-dedup-kafka-rocksdb"
+  "https://segment.com/blog/exactly-once-delivery/": "segment-2017-dedup-kafka-rocksdb",
+  "https://www.warpstream.com/blog/kafka-kv-store": "warpstream-2024-compacted-topic-hai-luot-doc",
+  "https://www.warpstream.com/blog/unlocking-idempotency-with-retroactive-tombstones": "warpstream-2023-idempotent-producer",
+  "https://www.cloudwego.io/blog/2021/09/23/performance-optimization-on-kitex/": "bytedance-2021-kitex-netpoll-serialization",
+  "https://www.linkedin.com/blog/engineering/infrastructure/linkedin-integrates-protocol-buffers-with-rest-li-for-improved-m": "linkedin-2023-protobuf-trong-restli",
+  "https://deliveroo.engineering/2019/02/05/improving-stream-data-quality-with-protobuf-schema-validation.html": "deliveroo-2019-protobuf-schema-kafka",
+  "https://doordash.engineering/2020/11/19/building-a-gigascale-ml-feature-store-with-redis/": "doordash-2020-feature-store-redis",
+  "https://blog.cloudflare.com/moving-k8s-communication-to-grpc/": "cloudflare-2021-rest-sang-grpc-kubernetes",
+  "https://code.facebook.com/posts/1468950976659943/": "meta-2014-fbthrift",
+  "https://www.linkedin.com/blog/engineering/marketing/under-the-hood-how-we-built-api-versioning-for-linkedin-market": "linkedin-2022-versioning-marketing-api"
  },
  "skipped": {
   "https://engineering.zalando.com/posts/2016/07/scaling-our-tech-organization-and-architecture.html": "chỉ là link video talk, không có nội dung",
@@ -8879,6 +8927,8 @@
   "http://eng.tapjoy.com/blog-list/real-time-deduping-at-scale": "đợt 99: không tải được, trang gốc đã mất",
   "https://medium.com/@andrewsumin/efficient-storage-how-we-went-down-from-50-pb-to-32-pb-99f9c61bf6b4": "đợt 99: không tải được",
   "https://engineering.gosquared.com/distributed-locks-using-redis": "đợt 99: bài hướng dẫn chung về lock trên Redis, không có số liệu hay incident",
-  "https://www.scylladb.com/2026/06/24/raft-strong-consistency/": "đợt 99: bài giới thiệu tính năng của nhà cung cấp, không có số vận hành"
+  "https://www.scylladb.com/2026/06/24/raft-strong-consistency/": "đợt 99: bài giới thiệu tính năng của nhà cung cấp, không có số vận hành",
+  "https://www.cloudwego.io/blog/2022/08/30/chinas-first-rust-based-rpc-framework-volo-is-officially-open-source/": "đợt 100: bài ra mắt dự án mở, không có mechanism hay số vận hành",
+  "https://www.linkedin.com/blog/engineering/data-management/unstructured-data-transfer-in-rest-li": "đợt 100: bài giới thiệu API streaming, phần lớn giải thích khái niệm, không có số liệu"
  }
 }

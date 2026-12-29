@@ -1,7 +1,7 @@
 ---
 type: concept
 name: Deprecation và technical debt
-sources: [github-2015-scientist-merge, linkedin-2017-khai-tu-inbox-war, stripe-2017-api-versioning, shopify-2020-strangler-fig, uber-2020-piranha-xoa-flag, zalando-2021-technical-debt, zalando-2021-parallel-run, meta-2023-automating-dead-code-cleanup, meta-2023-automating-product-deprecation]
+sources: [github-2015-scientist-merge, linkedin-2017-khai-tu-inbox-war, stripe-2017-api-versioning, shopify-2020-strangler-fig, uber-2020-piranha-xoa-flag, zalando-2021-technical-debt, zalando-2021-parallel-run, meta-2023-automating-dead-code-cleanup, meta-2023-automating-product-deprecation, linkedin-2022-versioning-marketing-api]
 ---
 # Deprecation và technical debt
 
@@ -16,6 +16,7 @@ Thêm code thì có người đòi, bỏ code thì không. Flag cũ, endpoint c�
 - **2020 · Uber:** Piranha tự sinh diff xoá flag hết hạn, đã xoá khoảng 2.000 flag. [[uber-2020-piranha-xoa-flag]]
 - **2021 · Zalando:** dọn nợ thành phiên trực hằng tuần, backlog ngừng tăng sau hai tuần. [[zalando-2021-technical-debt]]
 - **2021 · Zalando:** chạy song song service cũ và mới rồi so kết quả. [[zalando-2021-parallel-run]]
+- **2022 · LinkedIn:** từ breaking change gần như hằng tháng sang phiên bản, để đối tác tự chọn lúc nâng cấp. [[linkedin-2022-versioning-marketing-api]]
 - **2023 · Meta:** tìm và xoá code chết hằng ngày từ dependency graph cộng tín hiệu lúc chạy. [[meta-2023-automating-dead-code-cleanup]]
 - **2023 · Meta:** SCARF tính thứ tự xoá an toàn cho cả một product. [[meta-2023-automating-product-deprecation]]
 
@@ -39,3 +40,4 @@ Thêm code thì có người đòi, bỏ code thì không. Flag cũ, endpoint c�
 - Chưa có nguồn nào đo năng suất trước và sau khi dọn nợ.
 - Stripe dự tính bỏ các phiên bản API cũ nhất nhưng bài chưa nói làm thế nào.
 - Liên hệ: [[migration-khong-downtime]], [[feature-flag-va-dynamic-config]], [[monolith-va-microservices]], [[quan-ly-fleet-va-migrate-code]].
+- Liên hệ: [[rpc-va-schema-evolution]] (đổi API mà vẫn giữ bản cũ).

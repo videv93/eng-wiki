@@ -3599,6 +3599,42 @@ for k, add, story in [
 ]:
     name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
 
+# Đợt 100 (2026-12-29): topic RPC và schema evolution, cùng hai bài cuối của idempotency và dedup; 9 bài của 7 công ty, công ty mới: deliveroo
+C.update({
+"deliveroo": ("Deliveroo", "Công ty giao đồ ăn. Nguồn duy nhất trong wiki (2019) kể nền tảng event trên Kafka dùng schema Protobuf, với CI giữ tương thích và một API chặn message sai topic [[deliveroo-2019-protobuf-schema-kafka]].", [
+ (2019, "2. Tăng trưởng", "Mọi topic Kafka dùng schema Protobuf; ghi qua Producer API có kiểm schema.", "deliveroo-2019-protobuf-schema-kafka"),
+]),
+})
+for k, add, story in [
+ ("warpstream", [
+  (2024, "3. Quy mô lớn", "Compacted topic trên object storage: hai lượt đọc bằng hai stream, mỗi file hai GET.", "warpstream-2024-compacted-topic-hai-luot-doc"),
+  (2023, "2. Tăng trưởng", "Idempotent producer không cần leader: metadata store bỏ batch trùng lúc commit.", "warpstream-2023-idempotent-producer"),
+  ],
+ " Năm 2024, WarpStream kể cách làm compacted topic mà không trả thêm GET cho mỗi partition [[warpstream-2024-compacted-topic-hai-luot-doc]]. Trước đó, năm 2023, idempotent producer được làm bằng cách cứ ghi batch trùng rồi bỏ lúc commit metadata [[warpstream-2023-idempotent-producer]]."),
+ ("bytedance", [
+  (2021, "3. Quy mô lớn", "Kitex: nhường goroutine trước `epoll_wait`, tính trước kích thước message Thrift.", "bytedance-2021-kitex-netpoll-serialization"),
+  ],
+ " Bài 2021 về Kitex cho thấy TP99 xấu là do scheduler của Go, và serialize chậm là do cấp phát bộ nhớ [[bytedance-2021-kitex-netpoll-serialization]]."),
+ ("linkedin", [
+  (2023, "4. Điều chỉnh", "Protobuf thay JSON trong Rest.li, số của field do máy sinh.", "linkedin-2023-protobuf-trong-restli"),
+  (2022, "4. Điều chỉnh", "Marketing API có phiên bản, mid-tier tách API ngoài khỏi model nội bộ.", "linkedin-2022-versioning-marketing-api"),
+  ],
+ " Năm 2023, Rest.li đổi từ JSON sang Protobuf mà không ai phải sửa schema [[linkedin-2023-protobuf-trong-restli]]. Năm 2022, Marketing API được đánh phiên bản sau thời kỳ breaking change gần như hằng tháng [[linkedin-2022-versioning-marketing-api]]."),
+ ("doordash", [
+  (2020, "3. Quy mô lớn", "Feature store ở lại Redis; gộp theo entity và nén theo kiểu dữ liệu.", "doordash-2020-feature-store-redis"),
+  ],
+ " Năm 2020, team ML so năm database rồi ở lại Redis, và giảm RAM mỗi tỉ feature từ 298 GB xuống 112 GB [[doordash-2020-feature-store-redis]]."),
+ ("cloudflare", [
+  (2021, "3. Quy mô lớn", "Service DNS trên Kubernetes chuyển từ REST sang gRPC.", "cloudflare-2021-rest-sang-grpc-kubernetes"),
+  ],
+ " Năm 2021, team DNS đổi REST sang gRPC và thấy ứng dụng gần như không nhanh hơn, chỉ bớt các đợt latency tăng vọt [[cloudflare-2021-rest-sang-grpc-kubernetes]]."),
+ ("meta", [
+  (2014, "3. Quy mô lớn", "fbthrift: response lệch thứ tự, header theo từng request.", "meta-2014-fbthrift"),
+  ],
+ " Cũng năm 2014, Facebook open source fbthrift, bản Thrift nội bộ có response lệch thứ tự và header theo request [[meta-2014-fbthrift]]."),
+]:
+    name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
+
 for slug, (name, story, rows) in C.items():
     p = W / "companies" / f"{slug}.md"
     srcs = sorted({r[3] for r in rows}); assert all(s in src for s in srcs), slug

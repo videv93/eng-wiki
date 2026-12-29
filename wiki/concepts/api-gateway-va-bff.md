@@ -1,7 +1,7 @@
 ---
 type: concept
 name: API gateway và BFF
-sources: [soundcloud-2021-bff, soundcloud-2021-value-added-services, soundcloud-2021-domain-gateway, netflix-2020-graphql-federation, zalando-2021-graphql-ubff, uber-2021-scale-api-gateway, dream11-2021-graphql-at-scale, tinder-2022-api-gateway, canva-2024-su-co-api-gateway, canva-2021-rsocket-gateway, stripe-2017-api-versioning, cloudflare-2025-audit-log-tu-dong, uber-2021-kien-truc-api-gateway]
+sources: [soundcloud-2021-bff, soundcloud-2021-value-added-services, soundcloud-2021-domain-gateway, netflix-2020-graphql-federation, zalando-2021-graphql-ubff, uber-2021-scale-api-gateway, dream11-2021-graphql-at-scale, tinder-2022-api-gateway, canva-2024-su-co-api-gateway, canva-2021-rsocket-gateway, stripe-2017-api-versioning, cloudflare-2025-audit-log-tu-dong, uber-2021-kien-truc-api-gateway, linkedin-2022-versioning-marketing-api]
 ---
 # API gateway và BFF
 
@@ -20,6 +20,7 @@ Mọi app cần một cửa vào: xác thực, rate limiting, gom dữ liệu t�
 - **2021 · Canva:** gateway cho connection dài phải biết từng máy backend và tự đóng dần connection khi deploy. [[canva-2021-rsocket-gateway]]
 - **2021 · Uber:** Edge Gateway: khai báo trên UI, sinh thành code Go; mỗi request qua protocol manager, middleware, handler, client. Rate limit phải chuyển ra config store để khỏi deploy lại. [[uber-2021-kien-truc-api-gateway]]
 - **2022 · Tinder:** framework chung, mỗi team một instance dựng bằng cấu hình. [[tinder-2022-api-gateway]]
+- **2022 · LinkedIn:** gateway đọc phiên bản trong header và ánh xạ sang resource nội bộ; mỗi sản phẩm API có một mid-tier. [[linkedin-2022-versioning-marketing-api]]
 - **2024 · Canva:** 1,5 triệu request/giây dồn vào gateway cùng lúc; mọi task chết trong hai phút và cả site ngừng. [[canva-2024-su-co-api-gateway]]
 - **2025 · Cloudflare:** gateway stream request sang một Worker để ghi audit log tự động, trường nhạy cảm bị xoá theo OpenAPI schema. [[cloudflare-2025-audit-log-tu-dong]]
 
@@ -45,3 +46,4 @@ Mọi app cần một cửa vào: xác thực, rate limiting, gom dữ liệu t�
 - Uber không nêu thời gian build sau khi sửa.
 - Chưa có nguồn đo latency do gateway thêm vào ở nhiều mô hình khác nhau; Netflix chỉ nêu khoảng 10 ms cho trường hợp xấu nhất của federation.
 - Liên hệ: [[monolith-va-microservices]], [[load-shedding-va-backpressure]], [[xac-thuc-va-phan-quyen]], [[kien-truc-frontend]].
+- Liên hệ: [[rpc-va-schema-evolution]] (phiên bản API và đổi hợp đồng).
