@@ -3635,6 +3635,47 @@ for k, add, story in [
 ]:
     name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
 
+# Đợt 101 (2026-12-29): topic API design và GraphQL; 9 bài của 9 công ty, không có công ty mới
+for k, add, story in [
+ ("slack", [
+  (2017, "3. Quy mô lớn", "API chuyển từ phân trang offset sang cursor opaque.", "slack-2017-api-pagination"),
+  ],
+ " Năm 2017, API công khai đổi cách phân trang sang cursor opaque để lấy hết được các danh sách hàng trăm nghìn bản ghi [[slack-2017-api-pagination]]."),
+ ("stripe", [
+  (2020, "4. Điều chỉnh", "PaymentIntents và PaymentMethods thay Charges, Tokens, Sources; đưa ra ngoài mất gần hai năm.", "stripe-2020-payment-api-10-nam"),
+  ],
+ " Bài 2020 nhìn lại mười năm API thanh toán: khái niệm thiết kế cho thẻ không gánh nổi các cách trả khác, nên phải làm lại quanh một state machine [[stripe-2020-payment-api-10-nam]]."),
+ ("linkedin", [
+  (2023, "4. Điều chỉnh", "GraphQL thay Deco cho phần đọc của frontend, không dựng gateway.", "linkedin-2023-graphql-khong-gateway"),
+  ],
+ " Cũng năm 2023, GraphQL thay ngôn ngữ query tự làm Deco, với endpoint nằm trong từng service frontend [[linkedin-2023-graphql-khong-gateway]]."),
+ ("paypal", [
+  (2019, "3. Quy mô lớn", "GraphQL lan ra 50 sản phẩm, thay các BFF tự viết.", "paypal-2019-scaling-graphql"),
+  ],
+ " Năm 2019, GraphQL lan ra 50 sản phẩm, và phần khó nhất là ghép thành một graph [[paypal-2019-scaling-graphql]]."),
+ ("allegro", [
+  (2022, "2. Tăng trưởng", "GraphQL làm API gateway nội bộ: slow query log, data loader, bỏ gần hết cache.", "allegro-2022-graphql-performance"),
+  ],
+ " Năm 2022, một team kể những gì GraphQL làm hỏng trong cách đo và cách cache quen thuộc [[allegro-2022-graphql-performance]]."),
+ ("shopify", [
+  (2026, "4. Điều chỉnh", "Engine GraphQL Cardinal chạy theo chiều rộng.", "shopify-2026-graphql-breadth-first"),
+  ],
+ " Năm 2026, Shopify thay engine GraphQL bằng Cardinal, chạy mỗi field một lần cho cả danh sách [[shopify-2026-graphql-breadth-first]]."),
+ ("zalando", [
+  (2022, "3. Quy mô lớn", "Production chỉ nhận query GraphQL đã đăng ký; field có mức ổn định.", "zalando-2022-graphql-persisted-queries"),
+  ],
+ " Năm 2022, server GraphQL chung chỉ còn nhận query đã đăng ký, để biết field nào sửa được [[zalando-2022-graphql-persisted-queries]]."),
+ ("trivago", [
+  (2026, "4. Điều chỉnh", "Gateway GraphQL nội bộ sau sáu năm, hơn 15 nguồn.", "trivago-2026-graphql-gateway-noi-bo"),
+  ],
+ " Từ 2020 tới 2026, một gateway GraphQL gom hơn 15 nguồn nội bộ cho công cụ quản trị [[trivago-2026-graphql-gateway-noi-bo]]."),
+ ("airbnb", [
+  (2025, "4. Điều chỉnh", "Viaduct sau năm năm: tách engine khỏi API cho developer, open source.", "airbnb-2025-viaduct-nam-nam"),
+  ],
+ " Năm 2025, Airbnb kể lại năm năm của Viaduct, server GraphQL chứa code của hơn 130 team, và lần làm lại engine [[airbnb-2025-viaduct-nam-nam]]."),
+]:
+    name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
+
 for slug, (name, story, rows) in C.items():
     p = W / "companies" / f"{slug}.md"
     srcs = sorted({r[3] for r in rows}); assert all(s in src for s in srcs), slug

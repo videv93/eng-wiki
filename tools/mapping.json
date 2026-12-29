@@ -6871,6 +6871,45 @@
    "rpc-va-schema-evolution",
    "api-gateway-va-bff",
    "deprecation-va-technical-debt"
+  ],
+  "slack-2017-api-pagination": [
+   "api-design-va-graphql"
+  ],
+  "stripe-2020-payment-api-10-nam": [
+   "api-design-va-graphql",
+   "deprecation-va-technical-debt"
+  ],
+  "linkedin-2023-graphql-khong-gateway": [
+   "api-design-va-graphql",
+   "api-gateway-va-bff"
+  ],
+  "paypal-2019-scaling-graphql": [
+   "api-design-va-graphql",
+   "api-gateway-va-bff"
+  ],
+  "allegro-2022-graphql-performance": [
+   "api-design-va-graphql",
+   "batching-va-round-trip",
+   "observability-va-monitoring"
+  ],
+  "shopify-2026-graphql-breadth-first": [
+   "api-design-va-graphql",
+   "batching-va-round-trip",
+   "migration-khong-downtime"
+  ],
+  "zalando-2022-graphql-persisted-queries": [
+   "api-design-va-graphql",
+   "deprecation-va-technical-debt"
+  ],
+  "trivago-2026-graphql-gateway-noi-bo": [
+   "api-design-va-graphql",
+   "api-gateway-va-bff",
+   "audit-log-va-compliance"
+  ],
+  "airbnb-2025-viaduct-nam-nam": [
+   "api-design-va-graphql",
+   "monolith-va-microservices",
+   "migration-khong-downtime"
   ]
  },
  "url_slug": {
@@ -8471,7 +8510,16 @@
   "https://doordash.engineering/2020/11/19/building-a-gigascale-ml-feature-store-with-redis/": "doordash-2020-feature-store-redis",
   "https://blog.cloudflare.com/moving-k8s-communication-to-grpc/": "cloudflare-2021-rest-sang-grpc-kubernetes",
   "https://code.facebook.com/posts/1468950976659943/": "meta-2014-fbthrift",
-  "https://www.linkedin.com/blog/engineering/marketing/under-the-hood-how-we-built-api-versioning-for-linkedin-market": "linkedin-2022-versioning-marketing-api"
+  "https://www.linkedin.com/blog/engineering/marketing/under-the-hood-how-we-built-api-versioning-for-linkedin-market": "linkedin-2022-versioning-marketing-api",
+  "https://slack.engineering/evolving-api-pagination-at-slack/": "slack-2017-api-pagination",
+  "https://stripe.dev/blog/payment-api-design": "stripe-2020-payment-api-10-nam",
+  "https://www.linkedin.com/blog/engineering/architecture/how-linkedin-adopted-a-graphql-architecture-for-product-developm": "linkedin-2023-graphql-khong-gateway",
+  "https://medium.com/paypal-tech/scaling-graphql-at-paypal-b5b5ac098810": "paypal-2019-scaling-graphql",
+  "https://blog.allegro.tech/2022/06/graphql-perf-tradeoffs.html": "allegro-2022-graphql-performance",
+  "https://shopify.engineering/faster-breadth-first-graphql-execution": "shopify-2026-graphql-breadth-first",
+  "https://engineering.zalando.com/posts/2022/02/graphql-persisted-queries-and-schema-stability.html": "zalando-2022-graphql-persisted-queries",
+  "https://tech.trivago.com/post/2026-03-27-unifying-internal-apis-a-different-use-case-for-graphql-gateways": "trivago-2026-graphql-gateway-noi-bo",
+  "https://airbnb.tech/infrastructure/viaduct-five-years-on-modernizing-the-data-oriented-service-mesh/": "airbnb-2025-viaduct-nam-nam"
  },
  "skipped": {
   "https://engineering.zalando.com/posts/2016/07/scaling-our-tech-organization-and-architecture.html": "chỉ là link video talk, không có nội dung",
@@ -8929,6 +8977,7 @@
   "https://engineering.gosquared.com/distributed-locks-using-redis": "đợt 99: bài hướng dẫn chung về lock trên Redis, không có số liệu hay incident",
   "https://www.scylladb.com/2026/06/24/raft-strong-consistency/": "đợt 99: bài giới thiệu tính năng của nhà cung cấp, không có số vận hành",
   "https://www.cloudwego.io/blog/2022/08/30/chinas-first-rust-based-rpc-framework-volo-is-officially-open-source/": "đợt 100: bài ra mắt dự án mở, không có mechanism hay số vận hành",
-  "https://www.linkedin.com/blog/engineering/data-management/unstructured-data-transfer-in-rest-li": "đợt 100: bài giới thiệu API streaming, phần lớn giải thích khái niệm, không có số liệu"
+  "https://www.linkedin.com/blog/engineering/data-management/unstructured-data-transfer-in-rest-li": "đợt 100: bài giới thiệu API streaming, phần lớn giải thích khái niệm, không có số liệu",
+  "https://doordash.engineering/2018/11/05/contract-testing-with-pact/": "đợt 101: phần lớn là hướng dẫn cài Pact, đoạn code đã mất, không có số liệu hay lỗi gặp phải"
  }
 }

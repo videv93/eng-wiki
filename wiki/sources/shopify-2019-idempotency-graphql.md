@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "3. Hệ phân tán & độ tin cậy"
 url: "https://shopify.engineering/building-resilient-graphql-apis-using-idempotency"
 tags: "Idempotency key, GraphQL, Payment, Recovery point, Lock"
-concepts: ["giao-dich-phan-tan", "ledger-va-doi-soat-tien", "idempotency-va-dedup"]
+concepts: ["giao-dich-phan-tan", "ledger-va-doi-soat-tien", "idempotency-va-dedup", "api-design-va-graphql"]
 fulltext: true
 ---
 # Payment Service: chia request thành từng bước để retry biết phải làm tiếp từ đâu (Shopify, 2019)
@@ -48,5 +48,6 @@ Mỗi bước chỉ thuộc một loại: không có side effect, chỉ ghi data
 
 ## Liên quan
 - [[idempotency-va-dedup]]
+- [[api-design-va-graphql]]
 - [[giao-dich-phan-tan]] · [[ledger-va-doi-soat-tien]]
 - [[airbnb-2019-tranh-thanh-toan-kep]] (cùng năm, chia request theo pha trước, trong và sau RPC)

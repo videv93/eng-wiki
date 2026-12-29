@@ -1,7 +1,7 @@
 ---
 type: concept
 name: API gateway và BFF
-sources: [soundcloud-2021-bff, soundcloud-2021-value-added-services, soundcloud-2021-domain-gateway, netflix-2020-graphql-federation, zalando-2021-graphql-ubff, uber-2021-scale-api-gateway, dream11-2021-graphql-at-scale, tinder-2022-api-gateway, canva-2024-su-co-api-gateway, canva-2021-rsocket-gateway, stripe-2017-api-versioning, cloudflare-2025-audit-log-tu-dong, uber-2021-kien-truc-api-gateway, linkedin-2022-versioning-marketing-api]
+sources: [soundcloud-2021-bff, soundcloud-2021-value-added-services, soundcloud-2021-domain-gateway, netflix-2020-graphql-federation, zalando-2021-graphql-ubff, uber-2021-scale-api-gateway, dream11-2021-graphql-at-scale, tinder-2022-api-gateway, canva-2024-su-co-api-gateway, canva-2021-rsocket-gateway, stripe-2017-api-versioning, cloudflare-2025-audit-log-tu-dong, uber-2021-kien-truc-api-gateway, linkedin-2022-versioning-marketing-api, paypal-2019-scaling-graphql, linkedin-2023-graphql-khong-gateway, trivago-2026-graphql-gateway-noi-bo]
 ---
 # API gateway và BFF
 
@@ -15,12 +15,15 @@ Mọi app cần một cửa vào: xác thực, rate limiting, gom dữ liệu t�
 - **2018→2021 · Zalando:** gom nhiều BFF về một GraphQL chung, cấm logic nghiệp vụ, tách deploy cho web và app. [[zalando-2021-graphql-ubff]]
 - **2019 · Netflix:** một graph tập trung biến đội giữ nó thành bottleneck, nên chia graph cho từng đội domain bằng federation. [[netflix-2020-graphql-federation]]
 - **2019→2020 · SoundCloud:** đưa logic trùng lặp ở BFF xuống một service cho mỗi aggregate. [[soundcloud-2021-value-added-services]]
+- **2019 · PayPal:** GraphQL thay các BFF tự viết ở 50 sản phẩm; hợp ở rìa, không xuống service lõi. [[paypal-2019-scaling-graphql]]
+- **2020→2026 · trivago:** gateway nội bộ tự sinh schema từ OpenAPI, gRPC và MySQL, giữ mỏng và để business logic ở service phía sau. [[trivago-2026-graphql-gateway-noi-bo]]
 - **2021 · SoundCloud:** khi service đó phục vụ nhiều domain thì tách thành gateway theo domain. [[soundcloud-2021-domain-gateway]]
 - **2021 · Uber:** hơn 1.500 endpoint trong một gateway sinh từ config; nghẽn ở build và merge conflict, không ở traffic. [[uber-2021-scale-api-gateway]]
 - **2021 · Canva:** gateway cho connection dài phải biết từng máy backend và tự đóng dần connection khi deploy. [[canva-2021-rsocket-gateway]]
 - **2021 · Uber:** Edge Gateway: khai báo trên UI, sinh thành code Go; mỗi request qua protocol manager, middleware, handler, client. Rate limit phải chuyển ra config store để khỏi deploy lại. [[uber-2021-kien-truc-api-gateway]]
 - **2022 · Tinder:** framework chung, mỗi team một instance dựng bằng cấu hình. [[tinder-2022-api-gateway]]
 - **2022 · LinkedIn:** gateway đọc phiên bản trong header và ánh xạ sang resource nội bộ; mỗi sản phẩm API có một mid-tier. [[linkedin-2022-versioning-marketing-api]]
+- **2023 · LinkedIn:** không dựng gateway GraphQL; endpoint nằm trong từng service frontend, traffic layer chuyển query theo field gốc. [[linkedin-2023-graphql-khong-gateway]]
 - **2024 · Canva:** 1,5 triệu request/giây dồn vào gateway cùng lúc; mọi task chết trong hai phút và cả site ngừng. [[canva-2024-su-co-api-gateway]]
 - **2025 · Cloudflare:** gateway stream request sang một Worker để ghi audit log tự động, trường nhạy cảm bị xoá theo OpenAPI schema. [[cloudflare-2025-audit-log-tu-dong]]
 
@@ -47,3 +50,4 @@ Mọi app cần một cửa vào: xác thực, rate limiting, gom dữ liệu t�
 - Chưa có nguồn đo latency do gateway thêm vào ở nhiều mô hình khác nhau; Netflix chỉ nêu khoảng 10 ms cho trường hợp xấu nhất của federation.
 - Liên hệ: [[monolith-va-microservices]], [[load-shedding-va-backpressure]], [[xac-thuc-va-phan-quyen]], [[kien-truc-frontend]].
 - Liên hệ: [[rpc-va-schema-evolution]] (phiên bản API và đổi hợp đồng).
+- Liên hệ: [[api-design-va-graphql]] (thiết kế API và GraphQL).

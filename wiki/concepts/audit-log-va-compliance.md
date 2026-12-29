@@ -1,7 +1,7 @@
 ---
 type: concept
 name: Audit log và compliance
-sources: [slack-2016-syscall-audit, netflix-2018-phat-hien-lo-credential-aws, postman-2019-audit-aws-iam, stackoverflow-2021-su-co-bao-mat-2019, harness-2020-audit-log-la-mai-mai, monzo-2022-security-detection-sigma, epilot-2024-audit-log-clickhouse, cloudflare-2025-audit-log-tu-dong, slack-2025-anomaly-event-response, coinbase-2026-control-center-van-hanh-noi-bo, uber-2026-superuser-gateway]
+sources: [slack-2016-syscall-audit, netflix-2018-phat-hien-lo-credential-aws, postman-2019-audit-aws-iam, stackoverflow-2021-su-co-bao-mat-2019, harness-2020-audit-log-la-mai-mai, monzo-2022-security-detection-sigma, epilot-2024-audit-log-clickhouse, cloudflare-2025-audit-log-tu-dong, slack-2025-anomaly-event-response, coinbase-2026-control-center-van-hanh-noi-bo, uber-2026-superuser-gateway, trivago-2026-graphql-gateway-noi-bo]
 ---
 # Audit log và compliance
 
@@ -15,6 +15,7 @@ Audit log trả lời một câu: **ai đã làm gì, lúc nào, từ đâu**. L
 - **2019 · Stack Overflow:** dựng lại đường đi của kẻ xâm nhập nhờ database ghi toàn bộ traffic. [[stackoverflow-2021-su-co-bao-mat-2019]]
 - **2020 · Split:** thống nhất cấu trúc event, vì log đã ghi thì không đổi được nữa. [[harness-2020-audit-log-la-mai-mai]]
 - **2019→2022 · Monzo:** rule phát hiện trên audit event đổi từ Go sang Sigma để analyst tự viết. [[monzo-2022-security-detection-sigma]]
+- **2020→2026 · trivago:** audit ghi cả giá trị mong đợi, gateway so với kết quả trả về rồi mới coi là thành công; không hợp cập nhật chạy nền. [[trivago-2026-graphql-gateway-noi-bo]]
 - **2024 · epilot:** middleware chung đẩy event sang SQS rồi ClickHouse. [[epilot-2024-audit-log-clickhouse]]
 - **2025 · Cloudflare:** ghi tại API Gateway thay cho từng team, độ phủ từ 75% lên 95%. [[cloudflare-2025-audit-log-tu-dong]]
 - **2025 · Slack:** event bất thường tự cắt session, và chính hành động đó cũng được ghi lại. [[slack-2025-anomaly-event-response]]

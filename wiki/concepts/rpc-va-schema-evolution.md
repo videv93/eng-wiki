@@ -51,3 +51,4 @@ Trang này gộp hai câu hỏi hay đi cùng nhau: chọn giao thức và đị
 - LinkedIn báo payload lớn giảm latency tới 60%, Cloudflare gần như không thấy khác. Hai bài không cho kích thước payload, nên chưa biết ngưỡng nào thì đáng đổi.
 - Stripe đổi response lùi về bản cũ, LinkedIn đổi request lên bản mới. Chưa có nguồn so chi phí của hai chiều sau nhiều năm.
 - Liên hệ: [[api-gateway-va-bff]], [[event-driven-va-message-queue]], [[deprecation-va-technical-debt]], [[migration-khong-downtime]], [[he-thong-do-tre-thap]].
+- Liên hệ: [[api-design-va-graphql]] (phía client của hợp đồng: phiên bản, phân trang, GraphQL).

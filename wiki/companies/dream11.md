@@ -21,6 +21,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 | 2022 | 3. Quy mô lớn | OneClick: blue-green chuyển dần qua Route53 weighted, làm ấm LB, khoá giữa các automation, hạ blue về 0. | [[dream11-2022-oneclick-blue-green]] |
 
 ## Concept liên quan
+- [[api-design-va-graphql]]
 - [[api-gateway-va-bff]]
 - [[chi-phi-ha-tang]]
 - [[deploy-va-release-an-toan]]

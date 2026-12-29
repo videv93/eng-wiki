@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "3. Hệ phân tán & độ tin cậy"
 url: "https://engineering.zalando.com/posts/2021/03/how-we-use-graphql-at-europes-largest-fashion-e-commerce-company.html"
 tags: "GraphQL, BFF, UBFF, Monorepo, Bulkhead, Conway's law"
-concepts: ["api-gateway-va-bff", "kien-truc-frontend"]
+concepts: ["api-gateway-va-bff", "kien-truc-frontend", "api-design-va-graphql"]
 fulltext: true
 ---
 # Zalando gom nhiều BFF về một GraphQL chung (Zalando, 2021)
@@ -44,5 +44,6 @@ Bài không nêu latency, incident hay thời gian build của monorepo.
 - Khi gom nhiều BFF làm một thì cấm logic nghiệp vụ ở đó và tách deploy theo client (vì nếu không, mọi team cùng chịu một lỗi).
 
 ## Liên quan
+- [[api-design-va-graphql]]
 - [[api-gateway-va-bff]] · [[kien-truc-frontend]]
 - [[netflix-2020-graphql-federation]] (đi hướng ngược lại, chia graph cho team domain) · [[soundcloud-2021-value-added-services]]
