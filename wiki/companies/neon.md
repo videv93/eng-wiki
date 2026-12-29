@@ -23,6 +23,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 | 2026 | 3. Quy mô lớn | (Nhà cung cấp) Restore = tạo branch tại một LSN trên storage bất biến (safekeeper, pageserver, object storage), tính bằng giây. | [[neon-2026-restore-theo-branch]] |
 
 ## Concept liên quan
+- [[backup-va-restore]]
 - [[batching-va-round-trip]]
 - [[connection-pooling-va-database-proxy]]
 - [[deploy-va-release-an-toan]]

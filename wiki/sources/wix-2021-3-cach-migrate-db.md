@@ -9,7 +9,7 @@ assessed_by: wiki   # sheet "Roadmap đọc" không có stage/difficulty
 roadmap: "2. Lõi dữ liệu & mở rộng"
 url: "https://www.wix.engineering/post/wix-inbox-journey-3-approaches-for-zero-downtime-database-migration"
 tags: "Migration, Cassandra, DynamoDB, Hot partition"
-concepts: ["migration-khong-downtime", "chon-database-theo-workload", "hot-partition-va-thundering-herd"]
+concepts: ["migration-khong-downtime", "chon-database-theo-workload", "hot-partition-va-thundering-herd", "key-value-store"]
 fulltext: true
 ---
 # Wix Inbox Journey: 3 Approaches for Zero Downtime Database Migration
@@ -59,3 +59,4 @@ Dual write tốn thêm tài nguyên ứng dụng (heap, CPU, GC) và tăng một
 - [[migration-khong-downtime]]
 - [[chon-database-theo-workload]]
 - [[hot-partition-va-thundering-herd]]
+- [[key-value-store]]

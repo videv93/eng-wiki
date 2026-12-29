@@ -28,4 +28,5 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[event-driven-va-message-queue]]
 - [[failover-va-replica]]
 - [[hardware-failure-va-data-corruption]]
+- [[storage-engine]]
 - [[su-co-va-postmortem]]

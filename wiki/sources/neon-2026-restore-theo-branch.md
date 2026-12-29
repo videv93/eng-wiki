@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "1. Bức tranh tổng thể"
 url: "https://neon.com/blog/inside-branch-based-restores-in-lakebase-postgres"
 tags: "Postgres, PITR, Restore, Backup, Branching, Safekeeper, Pageserver, WAL, Object storage, RDS, Compute-storage separation, RTO"
-concepts: ["failover-va-replica", "tach-compute-va-storage"]
+concepts: ["failover-va-replica", "tach-compute-va-storage", "backup-va-restore"]
 fulltext: true
 ---
 # Inside branch-based restores in Lakebase Postgres
@@ -42,5 +42,6 @@ fulltext: true
 - Kiểm tra trạng thái quá khứ trước khi cam kết restore giúp tránh restore sai thời điểm.
 
 ## Liên quan
+- [[backup-va-restore]]
 - [[neon-2024-database-per-user]] · [[neon-2025-aws-cni-outage]] · [[neon-2026-cai-thien-do-tin-cay]] · [[planetscale-2026-postgres-backups]] · [[gitlab-2019-delayed-replication]]
 - [[failover-va-replica]] · [[tach-compute-va-storage]]

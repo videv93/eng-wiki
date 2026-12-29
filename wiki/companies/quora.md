@@ -21,6 +21,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 | 2021 | 3. Quy mô lớn | HBase → MyRocks: hơn 85% QPS key-value đã chuyển; p99 ~80ms → dưới 4ms. | [[quora-2021-hbase-sang-myrocks]] |
 
 ## Concept liên quan
+- [[backup-va-restore]]
 - [[chi-phi-ha-tang]]
 - [[chon-database-theo-workload]]
 - [[cron-va-scheduling]]
@@ -28,5 +29,6 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[migration-khong-downtime]]
 - [[nen-tang-noi-bo-cho-service]]
 - [[sharding-va-tach-database]]
+- [[storage-engine]]
 - [[su-co-va-postmortem]]
 - [[tu-dong-hoa-van-hanh]]

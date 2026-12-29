@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "4. Hành trình tiến hoá"
 url: "https://blog.linkedin.com/2009/03/20/project-voldemort-scaling-simple-storage-at-linkedin"
 tags: "Voldemort, Dynamo, Key-value store, Write scaling, Who's Viewed My Profile, Offline computed data, Open source"
-concepts: ["chon-database-theo-workload", "sharding-va-tach-database"]
+concepts: ["chon-database-theo-workload", "sharding-va-tach-database", "key-value-store"]
 fulltext: true
 ---
 # Project Voldemort: Scaling Simple Storage at LinkedIn
@@ -32,5 +32,6 @@ fulltext: true
 - Tách DB theo tính năng giải được đọc (replica) nhưng không giải được ghi; KV kiểu Dynamo cho dữ liệu truy cập theo key là bước tiếp theo phổ biến.
 
 ## Liên quan
+- [[key-value-store]]
 - [[linkedin-2015-brief-history-scaling]] · [[linkedin-2015-espresso]] (thay Voldemort cho dữ liệu chính) · [[linkedin-2017-venice-helix]] (thay Voldemort Read-Only) · [[linkedin-2014-pinot]]
 - [[chon-database-theo-workload]] · [[sharding-va-tach-database]]

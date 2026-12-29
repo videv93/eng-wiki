@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "2. Lõi dữ liệu & mở rộng"
 url: "https://engineering.fb.com/2016/08/31/core-infra/myrocks-a-space-and-write-optimized-mysql-database/"
 tags: "MyRocks, RocksDB, InnoDB, MySQL storage engine, Write amplification, Compression, UDB, Shadow query"
-concepts: ["chon-database-theo-workload", "migration-khong-downtime"]
+concepts: ["chon-database-theo-workload", "migration-khong-downtime", "storage-engine"]
 fulltext: true
 ---
 # MyRocks: A space- and write-optimized MySQL database (2016)
@@ -34,5 +34,6 @@ fulltext: true
 - Engine mới đằng sau cùng một giao thức replication cho phép chạy song song và so kết quả trước khi tin nó.
 
 ## Liên quan
+- [[storage-engine]]
 - [[chon-database-theo-workload]] · [[migration-khong-downtime]]
 - [[meta-2013-rocksdb]] · [[meta-2017-innodb-sang-myrocks]] · [[meta-2014-mysql-gtid]]

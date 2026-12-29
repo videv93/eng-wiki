@@ -8,7 +8,7 @@ assessed_by: wiki   # sheet "Roadmap đọc" không có stage/difficulty
 roadmap: "1. Bức tranh tổng thể"
 url: "https://about.gitlab.com/blog/2019/02/13/delayed-replication-for-disaster-recovery-with-postgresql/"
 tags: "Postgres, Backup, Disaster recovery"
-concepts: ["failover-va-replica", "su-co-va-postmortem"]
+concepts: ["failover-va-replica", "su-co-va-postmortem", "backup-va-restore"]
 fulltext: true
 ---
 # How we used delayed replication for disaster recovery with PostgreSQL
@@ -44,3 +44,4 @@ Theo GitLab: delayed replica là lựa chọn đầu tiên khi lỗi được ph
 ## Liên quan
 - [[failover-va-replica]]
 - [[su-co-va-postmortem]]
+- [[backup-va-restore]]
