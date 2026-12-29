@@ -3199,6 +3199,57 @@ for k, add, story in [
 ]:
     name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
 
+# đợt 92: load shedding, backpressure, message queue
+for k, add, story in [
+ ("uber", [
+  (2023, "3. Quy mô lớn", "Cinnamon: load shedder không cấu hình, ưu tiên truyền từ edge, PID controller và priority queue.", "uber-2023-cinnamon-load-shedder"),
+  (2023, "3. Quy mô lớn", "Auto-tuner của Cinnamon: inflight limit theo TCP Vegas, P90, covariance và chặn trên dưới.", "uber-2023-cinnamon-auto-tuner"),
+  ],
+ " Năm 2023 load shedder Cinnamon thay QALM để khỏi cấu hình tay [[uber-2023-cinnamon-load-shedder]], tự ước lượng concurrency limit [[uber-2023-cinnamon-auto-tuner]]."),
+ ("linkedin", [
+  (2022, "3. Quy mô lớn", "Hodor: phát hiện quá tải CPU trong JVM, cắt theo concurrency, client retry trong budget.", "linkedin-2022-hodor-overload"),
+  (2022, "4. Điều chỉnh", "TopicGC xoá topic Kafka bỏ hoang bằng state machine, chặn ghi trước khi xoá.", "linkedin-2022-topicgc"),
+  (2023, "4. Điều chỉnh", "Hodor thêm detector GC và thread pool, lọc bằng latency, traffic tier.", "linkedin-2023-hodor-evolution"),
+  ],
+ " Cho quá tải, Hodor tự phát hiện và cắt tải [[linkedin-2022-hodor-overload]], rồi thêm detector và traffic tier [[linkedin-2023-hodor-evolution]]; với Kafka, TopicGC dọn topic bỏ hoang để giảm áp lực metadata [[linkedin-2022-topicgc]]."),
+ ("zalando", [
+  (2024, "3. Quy mô lớn", "Hệ thông báo điều tiết tốc độ đọc từ Nakadi bằng AIMD theo mức ưu tiên.", "zalando-2024-load-shedding-aimd"),
+  (2026, "3. Quy mô lớn", "Circuit breaker mở hàng giờ: HPA thu nhỏ service rồi thundering herd khi breaker đóng.", "zalando-2026-thundering-herd-circuit-breaker"),
+  ],
+ " Về quá tải, hệ thông báo tự điều tiết lúc đọc event [[zalando-2024-load-shedding-aimd]], và một điều tra 2026 cho thấy circuit breaker cộng autoscaling có thể tự khoá nhau [[zalando-2026-thundering-herd-circuit-breaker]]."),
+ ("monzo", [
+  (2024, "3. Quy mô lớn", "Rate limit phân tán co-operative: service chia lease capacity, client tự thực thi.", "monzo-2024-distributed-rate-limiting"),
+  (2024, "3. Quy mô lớn", "Ordering theo partition key trong khi vẫn song song trong partition Kafka.", "monzo-2024-kafka-ordered-consumption"),
+  ],
+ " Năm 2024 rate limit chuyển từ per-replica sang chia quota tập trung để service autoscale được [[monzo-2024-distributed-rate-limiting]], và thư viện queue có ordering theo key [[monzo-2024-kafka-ordered-consumption]]."),
+ ("github", [
+  (2021, "3. Quy mô lớn", "Rate limiter của API từ Memcached sang Redis shard và replica, viết bằng Lua.", "github-2021-rate-limiter-redis"),
+  ],
+ " Rate limiter của API chuyển sang Redis, lộ ra hai lỗi về expiry và đồng hồ [[github-2021-rate-limiter-redis]]."),
+ ("slack", [
+  (2022, "3. Quy mô lớn", "Circuit breaker ở tầng orchestration của CI/CD để hoãn hoặc bỏ việc khi dependency quá tải.", "slack-2022-circuit-breaker-ci"),
+  ],
+ " Trong CI/CD, circuit breaker ở hệ điều phối chặn incident dây chuyền [[slack-2022-circuit-breaker-ci]]."),
+ ("cloudflare", [
+  (2017, "3. Quy mô lớn", "Rate limiting ở edge: đếm theo PoP, sliding window xấp xỉ, đếm bất đồng bộ.", "cloudflare-2017-rate-limiting"),
+  (2023, "3. Quy mô lớn", "Liveness check của Kafka consumer đo tiến độ offset, xử lý rebalance.", "cloudflare-2023-kafka-consumer-restarts"),
+  ],
+ " Năm 2017 rate limiting chạy ngay tại PoP bằng bộ đếm xấp xỉ [[cloudflare-2017-rate-limiting]]; năm 2023 health check của consumer Kafka chuyển sang đo tiến độ [[cloudflare-2023-kafka-consumer-restarts]]."),
+ ("allegro", [
+  (2024, "3. Quy mô lớn", "Truy tail latency của Kafka tới journal ext4 bằng eBPF, chuyển broker sang XFS.", "allegro-2024-kafka-tail-latency-ebpf"),
+  ],
+ " Năm 2024 tail latency của Kafka được truy tới journal ext4 và giải bằng XFS [[allegro-2024-kafka-tail-latency-ebpf]]."),
+ ("grab", [
+  (2023, "4. Điều chỉnh", "Kafka trên Kubernetes tự hồi: drain êm, tự cập nhật load balancer, đổi NVMe sang EBS.", "grab-2023-kafka-on-kubernetes"),
+  ],
+ " Kafka trên EKS đổi đĩa local sang EBS để thay node không cần người [[grab-2023-kafka-on-kubernetes]]."),
+ ("yelp", [
+  (2019, "4. Điều chỉnh", "Dời Kafka sang ZooKeeper riêng bằng cách ghép node đích vào rồi tách ensemble.", "yelp-2019-zookeeper-migration"),
+  ],
+ " Năm 2019 Kafka được tách sang ZooKeeper riêng mà không ngừng cluster [[yelp-2019-zookeeper-migration]]."),
+]:
+    name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
+
 for slug, (name, story, rows) in C.items():
     p = W / "companies" / f"{slug}.md"
     srcs = sorted({r[3] for r in rows}); assert all(s in src for s in srcs), slug
