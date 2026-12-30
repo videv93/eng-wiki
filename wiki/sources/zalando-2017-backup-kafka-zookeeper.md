@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "3. Hệ phân tán & độ tin cậy"
 url: "https://engineering.zalando.com/posts/2017/12/backing-up-kafka-zookeeper.html"
 tags: "Kafka, ZooKeeper, Backup, Restore, S3"
-concepts: ["failover-va-replica"]
+concepts: ["failover-va-replica", "backup-va-restore"]
 fulltext: true
 ---
 # Backup Kafka và ZooKeeper, và cái bẫy nằm ở thứ tự restore (Zalando, 2017)
@@ -43,4 +43,5 @@ Bài không nêu dung lượng dữ liệu, thời gian restore hay một lần 
 
 ## Liên quan
 - [[failover-va-replica]]
+- [[backup-va-restore]]
 - [[quora-2016-chiu-tham-hoa]] (thứ tự restore cũng là thứ chỉ lộ ra khi diễn tập)

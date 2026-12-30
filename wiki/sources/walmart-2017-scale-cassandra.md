@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "2. Lõi dữ liệu & mở rộng"
 url: "https://medium.com/walmartlabs/avoid-pitfalls-in-scaling-your-cassandra-cluster-lessons-and-remedies-a71ca01f8c04"
 tags: "Cassandra, Data modeling, Partition, Tombstone, Solr"
-concepts: ["chon-database-theo-workload", "hot-partition-va-thundering-herd"]
+concepts: ["chon-database-theo-workload", "hot-partition-va-thundering-herd", "key-value-store"]
 fulltext: true
 ---
 # Avoid pitfalls in scaling your Cassandra cluster: lessons and remedies
@@ -34,3 +34,4 @@ Nhiều team ở Walmart dùng Cassandra làm nguồn dữ liệu chính, đọc
 ## Liên quan
 - [[chon-database-theo-workload]]
 - [[hot-partition-va-thundering-herd]]
+- [[key-value-store]]

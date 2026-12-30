@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "2. Lõi dữ liệu & mở rộng"
 url: "https://medium.engineering/how-medium-detects-hotspots-in-dynamodb-using-elasticsearch-logstash-and-kibana-aaa3d6632cfd"
 tags: "DynamoDB, Hot key, Throttling, Access log, ELK"
-concepts: ["hot-partition-va-thundering-herd"]
+concepts: ["hot-partition-va-thundering-herd", "key-value-store"]
 fulltext: false
 read_via: browser
 ---
@@ -35,3 +35,4 @@ read_via: browser
 
 ## Liên quan
 - [[hot-partition-va-thundering-herd]]
+- [[key-value-store]]

@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "3. Hệ phân tán & độ tin cậy"
 url: "https://www.redpanda.com/blog/kafka-log-compaction-bug-fix-streaming"
 tags: "Log compaction, Tombstone, Kafka transaction, Replica divergence"
-concepts: ["hardware-failure-va-data-corruption", "event-driven-va-message-queue"]
+concepts: ["hardware-failure-va-data-corruption", "event-driven-va-message-queue", "storage-engine"]
 fulltext: true
 ---
 # Compaction xoá quá sớm: replica quay lại mang theo dữ liệu đã xoá (Redpanda, 2026)
@@ -46,5 +46,6 @@ Một replica tắt lâu thì mốc đứng yên, tombstone và marker tích l�
 - Khi đưa một replica tắt lâu trở lại thì so thời gian tắt với hạn giữ tombstone (vì quá hạn thì nó có thể mang dữ liệu cũ về).
 
 ## Liên quan
+- [[storage-engine]]
 - [[hardware-failure-va-data-corruption]] · [[event-driven-va-message-queue]]
 - [[allegro-2024-couchbase-ttl-replication-lag]] (cũng là dữ liệu đã xoá sống lại)

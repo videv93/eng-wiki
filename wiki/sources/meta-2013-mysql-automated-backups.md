@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "3. Vận hành & độ tin cậy"
 url: "https://engineering.fb.com/2013/01/14/web/under-the-hood-automated-backups/"
 tags: "MySQL, Backup, Binary log, mysqldump, Hadoop, Point-in-time recovery, Restore test, Alert scoring"
-concepts: ["failover-va-replica", "kiem-thu-do-tin-cay"]
+concepts: ["failover-va-replica", "kiem-thu-do-tin-cay", "backup-va-restore"]
 fulltext: true
 ---
 # Under the Hood: Automated backups (2013)
@@ -39,5 +39,6 @@ fulltext: true
 - Khi cần tin backup, restore tự động liên tục rồi kiểm dữ liệu, vì chỉ restore mới bắt được bug của MySQL lẫn của quy trình.
 
 ## Liên quan
+- [[backup-va-restore]]
 - [[failover-va-replica]] · [[kiem-thu-do-tin-cay]]
 - [[meta-2011-mysql-backup-xtrabackup]] · [[meta-2016-mysql-backup-validation]]

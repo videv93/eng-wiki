@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "1. Bức tranh tổng thể"
 url: "https://planetscale.com/blog/postgres-backups-under-the-hood"
 tags: "Postgres, Backup, pg_dump, WAL, Continuous archiving, PITR, full_page_writes, wal-g, Transaction wraparound, Sharding"
-concepts: ["failover-va-replica", "sharding-va-tach-database"]
+concepts: ["failover-va-replica", "sharding-va-tach-database", "backup-va-restore"]
 fulltext: true
 ---
 # Postgres backups under the hood
@@ -39,5 +39,6 @@ fulltext: true
 - Chụp backup trên node phụ dựng từ backup cũ để không tranh tài nguyên với primary.
 
 ## Liên quan
+- [[backup-va-restore]]
 - Cùng công ty: [[planetscale-2025-postgres-ha-cdc]] · [[planetscale-2025-su-co-aws-us-east-1]] · [[planetscale-2026-lich-su-shard-postgres]] · [[planetscale-2026-traffic-control]]
 - [[failover-va-replica]] · [[sharding-va-tach-database]]

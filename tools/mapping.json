@@ -6663,6 +6663,76 @@
   "linkedin-2025-fishdb": [
    "realtime-va-fan-out",
    "doi-ngon-ngu-va-runtime"
+  ],
+  "linkedin-2019-ambry-compaction": [
+   "storage-engine",
+   "data-retention-va-xoa-du-lieu"
+  ],
+  "indeed-2018-mph-key-value-bat-bien": [
+   "key-value-store",
+   "storage-engine",
+   "compression"
+  ],
+  "qdrant-2025-gridstore": [
+   "storage-engine",
+   "kiem-thu-do-tin-cay"
+  ],
+  "scylladb-2026-trie-index": [
+   "storage-engine",
+   "key-value-store"
+  ],
+  "shopify-2019-mysql-backup-snapshot": [
+   "backup-va-restore",
+   "chi-phi-ha-tang"
+  ],
+  "uber-2025-continuous-backup-restore": [
+   "backup-va-restore",
+   "tu-dong-hoa-van-hanh"
+  ],
+  "uber-2024-myrocks-differential-backup": [
+   "backup-va-restore",
+   "storage-engine",
+   "chi-phi-ha-tang"
+  ],
+  "planetscale-2024-backup-theo-shard": [
+   "backup-va-restore",
+   "sharding-va-tach-database"
+  ],
+  "planetscale-2026-backup-song-song-postgres": [
+   "backup-va-restore",
+   "sharding-va-tach-database",
+   "failover-va-replica"
+  ],
+  "airbnb-2026-mussel-v2": [
+   "key-value-store",
+   "migration-khong-downtime"
+  ],
+  "dropbox-2022-panda": [
+   "key-value-store",
+   "sharding-va-tach-database",
+   "giao-dich-phan-tan",
+   "kiem-thu-do-tin-cay"
+  ],
+  "uber-2023-van-hanh-cassandra": [
+   "key-value-store",
+   "tu-dong-hoa-van-hanh"
+  ],
+  "yelp-2016-quang-cao-cassandra": [
+   "key-value-store",
+   "storage-engine",
+   "mo-hinh-hoa-du-lieu"
+  ],
+  "yahoo-2015-sherpa-rocksdb": [
+   "key-value-store",
+   "storage-engine"
+  ],
+  "monzo-2019-cassandra-zero-trust": [
+   "bao-mat-ha-tang-va-secret",
+   "key-value-store"
+  ],
+  "allegro-2024-couchbase-sub-document": [
+   "key-value-store",
+   "hot-partition-va-thundering-herd"
   ]
  },
  "url_slug": {
@@ -8216,7 +8286,23 @@
   "https://eng.uber.com/architecture-api-gateway/": "uber-2021-kien-truc-api-gateway",
   "https://blog.cloudflare.com/a-debugging-story-corrupt-packets-in-af_xdp-kernel-bug-or-user-error/": "cloudflare-2023-af-xdp-race",
   "https://www.linkedin.com/blog/engineering/infrastructure/fishdb-a-generic-retrieval-engine-for-scaling-linkedins-feed": "linkedin-2025-fishdb",
-  "https://netflixtechblog.com/post-mortem-of-october-22-2012-aws-degradation-efcee3ab40d5": "netflix-2012-su-co-aws-thang-10"
+  "https://netflixtechblog.com/post-mortem-of-october-22-2012-aws-degradation-efcee3ab40d5": "netflix-2012-su-co-aws-thang-10",
+  "https://www.linkedin.com/blog/engineering/data-management/introducing-data-compaction-in-ambry": "linkedin-2019-ambry-compaction",
+  "http://engineering.indeedblog.com/blog/2018/02/indeed-mph/": "indeed-2018-mph-key-value-bat-bien",
+  "https://qdrant.tech/articles/gridstore-key-value-storage/": "qdrant-2025-gridstore",
+  "https://www.scylladb.com/2026/06/30/trie-index-3x-more-throughput/": "scylladb-2026-trie-index",
+  "https://shopify.engineering/shopify-manages-petabyte-scale-mysql-backup-restore": "shopify-2019-mysql-backup-snapshot",
+  "https://www.uber.com/us/en/blog/robust-database-backup-recovery-at-uber/": "uber-2025-continuous-backup-restore",
+  "https://www.uber.com/us/en/blog/differential-backups-on-myrocks/": "uber-2024-myrocks-differential-backup",
+  "https://planetscale.com/blog/faster-backups-with-sharding": "planetscale-2024-backup-theo-shard",
+  "https://planetscale.com/blog/massively-parallel-postgres-backups": "planetscale-2026-backup-song-song-postgres",
+  "https://airbnb.tech/infrastructure/building-a-next-generation-key-value-store-at-airbnb/": "airbnb-2026-mussel-v2",
+  "https://dropbox.tech/infrastructure/panda-metadata-stack-petabyte-scale-transactional-key-value-store": "dropbox-2022-panda",
+  "https://www.uber.com/us/en/blog/how-uber-optimized-cassandra-operations-at-scale/": "uber-2023-van-hanh-cassandra",
+  "https://engineeringblog.yelp.com/2016/08/how-we-scaled-our-ad-analytics-with-cassandra.html": "yelp-2016-quang-cao-cassandra",
+  "https://yahooeng.tumblr.com/post/120730204806/sherpa-scales-new-heights": "yahoo-2015-sherpa-rocksdb",
+  "https://monzo.com/blog/we-secured-thousands-of-cassandra-clients-to-keep-monzos-data-safe": "monzo-2019-cassandra-zero-trust",
+  "https://blog.allegro.tech/2024/05/couchbase-subdocuments-bottleneck.html": "allegro-2024-couchbase-sub-document"
  },
  "skipped": {
   "https://engineering.zalando.com/posts/2016/07/scaling-our-tech-organization-and-architecture.html": "chỉ là link video talk, không có nội dung",
@@ -8657,6 +8743,14 @@
   "https://weaviate.io/blog/pathseer-filtered-vector-search": "đợt 95: nhà cung cấp benchmark tính năng của mình, không phải vận hành hay incident",
   "https://neon.com/blog/postmortem-delayed-start-compute-operations": "đợt 96: 913 từ, dưới ngưỡng",
   "https://eng.lyft.com/improving-web-vulnerability-management-through-automation-2631570d8415": "đợt 96: không tải được toàn văn",
-  "https://blog.gds-gov.tech/software-bill-of-materials-sbom-c13c800abaa1": "đợt 96: không tải được toàn văn"
+  "https://blog.gds-gov.tech/software-bill-of-materials-sbom-c13c800abaa1": "đợt 96: không tải được toàn văn",
+  "https://yahooeng.tumblr.com/post/178262468576/introducing-halodb-a-fast-embedded-key-value": "đợt 97: 517 từ, dưới ngưỡng",
+  "https://blog.allegro.tech/2023/11/how-does-btree-make-your-queries-fast.html": "đợt 97: bài nhập môn về B-tree, không có bài toán hay vận hành thật",
+  "https://neon.com/blog/get-page-at-lsn": "đợt 97: bài của nhà cung cấp giới thiệu kiến trúc, không có quy mô, đánh đổi hay chỗ hỏng",
+  "https://medium.com/@Pinterest_Engineering/improving-hbase-backup-efficiency-at-pinterest-86159da4b954": "đợt 97: 995 từ, dưới ngưỡng",
+  "https://labs.spotify.com/2018/09/04/introducing-cstar-the-spotify-cassandra-orchestration-tool-now-open-source/": "đợt 97: 987 từ, dưới ngưỡng",
+  "https://engineering.fb.com/2015/04/30/core-infra/parse-now-running-mongodb-on-rocksdb/": "đợt 97: chỉ là bài dẫn khoảng 200 từ",
+  "https://www.uber.com/us/en/blog/mysql-to-myrocks-migration-in-uber-distributed-datastores/": "đợt 97: không tải được toàn văn",
+  "https://medium.com/dream11-tech-blog/leaderboard-dream11-4efc6f93c23e": "đợt 97: không tải được toàn văn"
  }
 }

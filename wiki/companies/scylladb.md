@@ -2,12 +2,12 @@
 type: "company"
 name: "ScyllaDB"
 years: "2026–2026"
-sources: 7
+sources: 8
 ---
 # ScyllaDB
 
 ## Mạch tiến hoá
-ScyllaDB trong wiki là các bài kỹ thuật năm 2026 của nhà cung cấp. Series ba phần về I/O trên instance NVMe (AWS i7i): một giá trị mặc định `INT_MAX` trong IO Scheduler bóp băng thông ở khoảng 8,5 GB/s [[scylladb-2026-bigger-instances-khong-scale]]; sau khi sửa, throughput ghi lại giảm vì XFS block 1K (do script cài đặt đặt) làm request căn lệch và đĩa phải read-modify-write [[scylladb-2026-ghi-xuong-dia-xfs]]; phần tổng kết gom thành checklist ba tầng đĩa, filesystem, ứng dụng [[scylladb-2026-storage-io-pitfalls]]. Từ việc giám sát IO stack, họ đề xuất integrated gauge (tích phân giá trị theo thời gian) cho các đại lượng dao động nhanh như độ dài queue [[scylladb-2026-integrated-gauges-io]]. Một driver Rust cho API tương thích DynamoDB cân tải phía client thay vì dồn vào một endpoint như SDK của AWS [[scylladb-2026-rust-driver-dynamodb]]. Ở phía client, từ 2021 đội driver gom logic vào driver Rust và bọc mỏng cho các ngôn ngữ khác; năm 2026 tới lượt C#, với một khung FFI async tự viết [[scylladb-2026-async-ffi-rust-csharp]] [[scylladb-2026-csharp-driver-tren-rust]].
+ScyllaDB trong wiki là các bài kỹ thuật năm 2026 của nhà cung cấp. Series ba phần về I/O trên instance NVMe (AWS i7i): một giá trị mặc định `INT_MAX` trong IO Scheduler bóp băng thông ở khoảng 8,5 GB/s [[scylladb-2026-bigger-instances-khong-scale]]; sau khi sửa, throughput ghi lại giảm vì XFS block 1K (do script cài đặt đặt) làm request căn lệch và đĩa phải read-modify-write [[scylladb-2026-ghi-xuong-dia-xfs]]; phần tổng kết gom thành checklist ba tầng đĩa, filesystem, ứng dụng [[scylladb-2026-storage-io-pitfalls]]. Từ việc giám sát IO stack, họ đề xuất integrated gauge (tích phân giá trị theo thời gian) cho các đại lượng dao động nhanh như độ dài queue [[scylladb-2026-integrated-gauges-io]]. Một driver Rust cho API tương thích DynamoDB cân tải phía client thay vì dồn vào một endpoint như SDK của AWS [[scylladb-2026-rust-driver-dynamodb]]. Ở phía client, từ 2021 đội driver gom logic vào driver Rust và bọc mỏng cho các ngôn ngữ khác; năm 2026 tới lượt C#, với một khung FFI async tự viết [[scylladb-2026-async-ffi-rust-csharp]] [[scylladb-2026-csharp-driver-tren-rust]]. Cùng năm, index của SSTable chuyển sang trie để khỏi giữ cứng bản tóm tắt trong RAM [[scylladb-2026-trie-index]].
 
 ## Timeline
 Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
@@ -21,6 +21,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 | 2026 | 3. Quy mô lớn | (Nhà cung cấp) Integrated gauge cho độ dài queue IO của Seastar: cộng dồn giá trị × thời gian, `rate()` ra trung bình. | [[scylladb-2026-integrated-gauges-io]] |
 | 2026 | 3. Quy mô lớn | (Nhà cung cấp) Driver Rust cho Alternator: cân tải phía client (round-robin/key affinity), bỏ header thừa; throughput hơn SDK AWS khoảng 58%. | [[scylladb-2026-rust-driver-dynamodb]] |
 | 2026 | 3. Quy mô lớn | C# RS Driver trên khung FFI async tự viết (Tokio ↔ .NET); nhanh gần gấp đôi fork DataStax khi đồng thời cao (theo ScyllaDB), tạm dừng để ưu tiên Node.js. | [[scylladb-2026-csharp-driver-tren-rust]] |
+| 2026 | 3. Quy mô lớn | Index của SSTable chuyển sang trie, thành mặc định từ bản 2026.2. | [[scylladb-2026-trie-index]] |
 
 ## Concept liên quan
 - [[batching-va-round-trip]]
@@ -28,5 +29,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[chon-database-theo-workload]]
 - [[doi-ngon-ngu-va-runtime]]
 - [[hot-partition-va-thundering-herd]]
+- [[key-value-store]]
 - [[load-shedding-va-backpressure]]
 - [[observability-va-monitoring]]
+- [[storage-engine]]

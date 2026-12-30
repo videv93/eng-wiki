@@ -24,6 +24,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[chon-database-theo-workload]]
 - [[event-driven-va-message-queue]]
 - [[hot-partition-va-thundering-herd]]
+- [[key-value-store]]
 - [[load-shedding-va-backpressure]]
 - [[monolith-va-microservices]]
 - [[nen-tang-noi-bo-cho-service]]

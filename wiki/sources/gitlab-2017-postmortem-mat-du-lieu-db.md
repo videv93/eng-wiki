@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "3. Vận hành & độ tin cậy"
 url: "https://about.gitlab.com/blog/2017/02/10/postmortem-of-database-outage-of-january-31/"
 tags: "Postmortem, Data loss, PostgreSQL, Hot standby, Replication lag, WAL, pg_basebackup, pg_dump, Backup không kiểm tra, LVM snapshot, 5 Whys, Ownership"
-concepts: ["su-co-va-postmortem", "failover-va-replica"]
+concepts: ["su-co-va-postmortem", "failover-va-replica", "backup-va-restore"]
 fulltext: true
 ---
 # Postmortem of database outage of January 31
@@ -46,5 +46,6 @@ fulltext: true
 - Thời gian khôi phục do chỗ chậm nhất quyết định (ở đây là đĩa rẻ của staging), nên cần đo RTO thật chứ không đoán.
 
 ## Liên quan
+- [[backup-va-restore]]
 - [[gitlab-2019-delayed-replication]] · [[gitlab-2019-tyranny-of-the-clock]]
 - [[su-co-va-postmortem]] · [[failover-va-replica]]

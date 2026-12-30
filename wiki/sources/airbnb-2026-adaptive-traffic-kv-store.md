@@ -8,7 +8,7 @@ assessed_by: wiki   # sheet "Roadmap đọc" không có stage/difficulty
 roadmap: "3. Vận hành & độ tin cậy"
 url: "https://airbnb.tech/infrastructure/from-static-rate-limiting-to-adaptive-traffic-management-in-airbnbs-key-value-store/"
 tags: "Rate limit, Load shedding, Hot key, QoS, Multi-tenant"
-concepts: ["hot-partition-va-thundering-herd", "cache-va-invalidation", "load-shedding-va-backpressure"]
+concepts: ["hot-partition-va-thundering-herd", "cache-va-invalidation", "load-shedding-va-backpressure", "key-value-store"]
 fulltext: true
 ---
 # From Static Rate Limiting to Adaptive Traffic Management in Airbnb's Key-Value Store
@@ -53,4 +53,5 @@ Mục tiêu đổi từ "không sập" sang **tối đa goodput**: làm được
 - [[hot-partition-va-thundering-herd]]
 - [[cache-va-invalidation]]
 - [[load-shedding-va-backpressure]]
+- [[key-value-store]]
 - Cùng công ty: [[airbnb-2020-test-pipeline-soa]]

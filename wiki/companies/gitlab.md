@@ -28,6 +28,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 | 2021 | 2. Tăng trưởng | Đổi port HAProxy ở staging mà traffic vẫn đi port cũ: file state ghi đè config; tìm ra bằng opensnoop. | [[gitlab-2021-haproxy-state-file]] |
 
 ## Concept liên quan
+- [[backup-va-restore]]
 - [[bao-mat-ha-tang-va-secret]]
 - [[chi-phi-ha-tang]]
 - [[deploy-va-release-an-toan]]

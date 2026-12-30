@@ -39,6 +39,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 
 ## Concept liên quan
 - [[api-gateway-va-bff]]
+- [[backup-va-restore]]
 - [[cache-va-invalidation]]
 - [[chi-phi-ha-tang]]
 - [[coding-agent-trong-engineering]]

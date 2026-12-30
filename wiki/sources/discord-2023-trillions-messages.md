@@ -6,7 +6,7 @@ stage: "3. Quy mô lớn"
 difficulty: "Nâng cao"
 url: "https://discord.com/blog/how-discord-stores-trillions-of-messages"
 tags: "Database, Migration, Hot partition"
-concepts: ["chon-database-theo-workload", "migration-khong-downtime", "hot-partition-va-thundering-herd", "doi-ngon-ngu-va-runtime"]
+concepts: ["chon-database-theo-workload", "migration-khong-downtime", "hot-partition-va-thundering-herd", "doi-ngon-ngu-va-runtime", "key-value-store"]
 fulltext: true
 ---
 # How Discord Stores Trillions of Messages
@@ -55,3 +55,4 @@ Theo Discord: chi phí vận hành Cassandra tăng theo dữ liệu, ngược v�
 - [[migration-khong-downtime]]
 - [[hot-partition-va-thundering-herd]]
 - [[doi-ngon-ngu-va-runtime]]
+- [[key-value-store]]

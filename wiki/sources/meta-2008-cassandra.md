@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "2. Lõi dữ liệu & mở rộng"
 url: "https://engineering.fb.com/2008/08/25/core-infra/cassandra-a-structured-storage-system-on-a-p2p-network/"
 tags: "Cassandra, Inbox Search, Column family, Consistent hashing, Order-preserving hash, Gossip, Accrual failure detector, Eventual consistency"
-concepts: ["chon-database-theo-workload", "sharding-va-tach-database"]
+concepts: ["chon-database-theo-workload", "sharding-va-tach-database", "key-value-store"]
 fulltext: true
 ---
 # Cassandra – A structured storage system on a P2P Network (2008)
@@ -35,5 +35,6 @@ fulltext: true
 - Chọn hàm hash theo nhu cầu sau này: Facebook chọn hash giữ thứ tự để còn scan theo range.
 
 ## Liên quan
+- [[key-value-store]]
 - [[chon-database-theo-workload]] · [[sharding-va-tach-database]]
 - [[meta-2011-messages-back-end]] · [[meta-2014-hydrabase]]

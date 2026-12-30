@@ -44,6 +44,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[event-driven-va-message-queue]]
 - [[hardware-failure-va-data-corruption]]
 - [[hot-partition-va-thundering-herd]]
+- [[key-value-store]]
 - [[kien-truc-frontend]]
 - [[load-shedding-va-backpressure]]
 - [[migration-khong-downtime]]

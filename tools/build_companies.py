@@ -3455,6 +3455,67 @@ for k, add, story in [
 ]:
     name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
 
+# Đợt 97 (2026-12-29): topic storage engine, backup, key-value store; 16 bài của 13 công ty, công ty mới: indeed
+C.update({
+"indeed": ("Indeed", "Nền tảng tìm việc. Nguồn duy nhất trong wiki (2018) kể cách bỏ qua database chung khi dữ liệu chỉ đổi theo batch: phát nguyên một bảng bất biến, dựng trên minimal perfect hash, tới từng máy cần đọc [[indeed-2018-mph-key-value-bat-bien]].", [
+ (2018, "3. Quy mô lớn", "Phát bảng key-value bất biến tới từng máy, dựng trên minimal perfect hash.", "indeed-2018-mph-key-value-bat-bien"),
+]),
+})
+for k, add, story in [
+ ("linkedin", [
+  (2019, "3. Quy mô lớn", "Ambry chia log thành segment để dọn object đã xoá mà không ngừng ghi.", "linkedin-2019-ambry-compaction"),
+  ],
+ " Năm 2019, Ambry có compaction tự động sau khi log được chia thành segment [[linkedin-2019-ambry-compaction]]."),
+ ("qdrant", [
+  (2025, "3. Quy mô lớn", "Gridstore thay RocksDB cho payload và sparse vector; nạp dữ liệu nhanh gấp đôi theo benchmark của họ.", "qdrant-2025-gridstore"),
+  ],
+ " Năm 2025, Qdrant thay RocksDB bằng engine tự viết Gridstore [[qdrant-2025-gridstore]]."),
+ ("scylladb", [
+  (2026, "3. Quy mô lớn", "Index của SSTable chuyển sang trie, thành mặc định từ bản 2026.2.", "scylladb-2026-trie-index"),
+  ],
+ " Cùng năm, index của SSTable chuyển sang trie để khỏi giữ cứng bản tóm tắt trong RAM [[scylladb-2026-trie-index]]."),
+ ("shopify", [
+  (2019, "3. Quy mô lớn", "Backup MySQL bằng snapshot đĩa mỗi 15 phút; RTO từ hơn 6 giờ xuống dưới 30 phút.", "shopify-2019-mysql-backup-snapshot"),
+  ],
+ " Năm 2019, Shopify đổi backup MySQL sang snapshot đĩa và mỗi ngày restore thử hơn một petabyte [[shopify-2019-mysql-backup-snapshot]]."),
+ ("uber", [
+  (2025, "3. Quy mô lớn", "Backup và restore thử liên tục cho mọi loại database; RPO còn 4–24 giờ.", "uber-2025-continuous-backup-restore"),
+  (2024, "3. Quy mô lớn", "Differential backup cho MyRocks bằng pool SSTable dùng chung; giảm 45% dung lượng.", "uber-2024-myrocks-differential-backup"),
+  (2023, "3. Quy mô lớn", "Thay node Cassandra tự động đạt 99,99%; repair đưa vào trong database.", "uber-2023-van-hanh-cassandra"),
+  ],
+ " Năm 2023, Uber kể cách sửa ba lỗi chặn automation trên hàng chục nghìn node Cassandra [[uber-2023-van-hanh-cassandra]]. Năm 2024, Uber tự làm differential backup cho MyRocks vì công cụ sẵn có không hỗ trợ [[uber-2024-myrocks-differential-backup]]. Năm 2025, Uber kể hệ điều phối backup và restore thử chung cho mọi loại database [[uber-2025-continuous-backup-restore]]."),
+ ("planetscale", [
+  (2024, "3. Quy mô lớn", "Mỗi shard MySQL tự backup trên máy tạm; 20 TB trong 1 giờ 39 phút.", "planetscale-2024-backup-theo-shard"),
+  (2026, "3. Quy mô lớn", "Backup Postgres chia shard: WAL lấy từ archive, chỉ xin primary vài phút cuối.", "planetscale-2026-backup-song-song-postgres"),
+  ],
+ " Năm 2024, PlanetScale kể cách backup MySQL song song theo shard [[planetscale-2024-backup-theo-shard]]. Năm 2026, cách đó được đưa sang Postgres chia shard, và dùng luôn để thay node [[planetscale-2026-backup-song-song-postgres]]."),
+ ("airbnb", [
+  (2026, "4. Điều chỉnh", "Mussel v2 trên backend NewSQL thay v1; chuyển hơn một petabyte không downtime.", "airbnb-2026-mussel-v2"),
+  ],
+ " Mussel, key-value store cho dữ liệu dẫn xuất, được thay cả storage bên dưới mà không ngừng phục vụ [[airbnb-2026-mussel-v2]]."),
+ ("dropbox", [
+  (2022, "4. Điều chỉnh", "Panda: key-value store có transaction giữa Edgestore và MySQL, dời được từng range.", "dropbox-2022-panda"),
+  ],
+ " Năm 2022, Dropbox kể về Panda, lớp key-value có transaction chấm dứt việc tách đôi mọi máy khi hết chỗ [[dropbox-2022-panda]]."),
+ ("yelp", [
+  (2016, "2. Tăng trưởng", "Số liệu quảng cáo rời MySQL dùng chung sang Cassandra.", "yelp-2016-quang-cao-cassandra"),
+  ],
+ " Năm 2016, team quảng cáo dời số liệu từ MySQL sang Cassandra và phải học lại cách viết query [[yelp-2016-quang-cao-cassandra]]."),
+ ("yahoo", [
+  (2015, "3. Quy mô lớn", "Sherpa thêm tier low latency trên flash và RocksDB.", "yahoo-2015-sherpa-rocksdb"),
+  ],
+ " Khoảng năm 2015, key-value store Sherpa tách thành hai tier và chuyển storage sang RocksDB [[yahoo-2015-sherpa-rocksdb]]."),
+ ("monzo", [
+  (2019, "3. Quy mô lớn", "Vault cấp credential Cassandra ngắn hạn cho hơn 2.300 client.", "monzo-2019-cassandra-zero-trust"),
+  ],
+ " Năm 2019, Monzo bỏ giả định network đáng tin và cấp credential Cassandra riêng cho từng pod [[monzo-2019-cassandra-zero-trust]]."),
+ ("allegro", [
+  (2024, "3. Quy mô lớn", "Truy timeout Couchbase tới việc parse JSON trên một worker thread.", "allegro-2024-couchbase-sub-document"),
+  ],
+ " Năm 2024, Allegro lần ra vì sao autoscale lại làm Couchbase nghẽn [[allegro-2024-couchbase-sub-document]]."),
+]:
+    name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
+
 for slug, (name, story, rows) in C.items():
     p = W / "companies" / f"{slug}.md"
     srcs = sorted({r[3] for r in rows}); assert all(s in src for s in srcs), slug

@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "3. Hệ phân tán & độ tin cậy"
 url: "https://dropbox.tech/infrastructure/outage-post-mortem"
 tags: "Incident, nâng cấp OS, script bảo trì, MySQL master-replica, khôi phục từ backup, replay binlog song song, kiểm trạng thái cục bộ"
-concepts: ["su-co-va-postmortem", "failover-va-replica", "tu-dong-hoa-van-hanh"]
+concepts: ["su-co-va-postmortem", "failover-va-replica", "tu-dong-hoa-van-hanh", "backup-va-restore"]
 fulltext: true
 ---
 # Outage post-mortem
@@ -32,5 +32,6 @@ fulltext: true
 - Lệnh phá huỷ nên bị chặn ở đích (máy tự biết vai trò của nó), không chỉ dựa vào kiểm tra phía công cụ gọi.
 
 ## Liên quan
+- [[backup-va-restore]]
 - [[su-co-va-postmortem]] · [[failover-va-replica]] · [[tu-dong-hoa-van-hanh]]
 - Dropbox về sau loại kịch bản phục hồi lâu hơn 20 phút: [[dropbox-2021-incident-management]]
