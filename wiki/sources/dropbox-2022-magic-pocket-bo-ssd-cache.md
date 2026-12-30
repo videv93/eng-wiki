@@ -8,7 +8,7 @@ assessed_by: wiki   # sheet "Roadmap đọc" không có stage/difficulty
 roadmap: "2. Lõi dữ liệu & mở rộng"
 url: "https://dropbox.tech/infrastructure/increasing-magic-pocket-write-throughput-by-removing-our-ssd-cache-disks"
 tags: "Storage, SMR, SSD, Throughput"
-concepts: ["chi-phi-ha-tang", "scale-doc-truoc", "cache-va-invalidation"]
+concepts: ["chi-phi-ha-tang", "scale-doc-truoc", "cache-va-invalidation", "object-storage-va-file-system"]
 fulltext: true
 ---
 # Increasing Magic Pocket write throughput by removing our SSD cache disks
@@ -49,3 +49,4 @@ Theo Dropbox: một quyết định đúng năm 2017 (SSD để bù cho SMR) đ�
 - [[scale-doc-truoc]]
 - [[dropbox-2016-magic-pocket]]
 - [[cache-va-invalidation]]
+- [[object-storage-va-file-system]]

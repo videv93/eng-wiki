@@ -41,6 +41,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[migration-khong-downtime]]
 - [[monolith-va-microservices]]
 - [[nen-tang-noi-bo-cho-service]]
+- [[object-storage-va-file-system]]
 - [[observability-va-monitoring]]
 - [[pipeline-du-lieu-va-analytics]]
 - [[realtime-va-fan-out]]

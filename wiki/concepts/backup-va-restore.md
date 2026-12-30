@@ -51,3 +51,4 @@ Replica cứu được máy chết, không cứu được lệnh xoá nhầm, v�
 - Chưa có nguồn kể restore nhiều hệ (database, search, queue) về cùng một thời điểm nhất quán.
 - Facebook năm 2013 backup kiểu logical nhưng vẫn dùng bản chép binary để dựng replica mới ([[meta-2013-mysql-automated-backups]]); chưa có nguồn nào so chi phí giữ cả hai đường với một đường.
 - Liên hệ: [[failover-va-replica]], [[su-co-va-postmortem]], [[do-tin-cay-va-multi-region]], [[data-retention-va-xoa-du-lieu]], [[tach-compute-va-storage]], [[storage-engine]].
+- Liên hệ: [[object-storage-va-file-system]] (xoá file sớm thì backup metadata cũ hết dùng được).

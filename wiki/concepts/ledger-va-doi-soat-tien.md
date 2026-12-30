@@ -1,7 +1,7 @@
 ---
 type: concept
 name: Ledger và đối soát tiền
-sources: [airbnb-2017-financial-reporting, uber-2026-payments-platform-10-nam, mercari-2019-giao-dich-thanh-toan, uber-2026-xu-ly-tai-khoan-thanh-toan, stripe-2024-ledger, uber-2024-accounting-data-testing, tigerbeetle-2024-transaction-processing, stripe-2026-stripe-credits, shopify-2019-idempotency-graphql, uber-2024-ledgerstore-index, uber-2024-dynamodb-sang-ledgerstore, monzo-2025-stand-in-thanh-toan]
+sources: [airbnb-2017-financial-reporting, uber-2026-payments-platform-10-nam, mercari-2019-giao-dich-thanh-toan, uber-2026-xu-ly-tai-khoan-thanh-toan, stripe-2024-ledger, uber-2024-accounting-data-testing, tigerbeetle-2024-transaction-processing, stripe-2026-stripe-credits, shopify-2019-idempotency-graphql, uber-2024-ledgerstore-index, uber-2024-dynamodb-sang-ledgerstore, monzo-2025-stand-in-thanh-toan, uber-2021-dynamodb-sang-docstore]
 ---
 # Ledger và đối soát tiền
 
@@ -15,6 +15,7 @@ Trang này nói về **cách ghi sổ và cách chứng minh sổ đúng**. Vi�
 - **2016→2026 · Uber:** Gulfstream ghi money order bất biến, kiểm tổng bằng 0 trước khi commit; kho lưu trữ đã đổi nhưng ba model lõi (money order, ledger, changelog) giữ nguyên mười năm. [[uber-2026-payments-platform-10-nam]]
 - **2019 · Mercari:** mỗi giao dịch là một state machine; đối soát với service phía dưới, với kế toán và với hệ số dư là phần bắt buộc của thiết kế. [[mercari-2019-giao-dich-thanh-toan]]
 - **2019 · Shopify:** Payment Service chọn API idempotent thay vì đối soát, vì mỗi nhà cung cấp mới lại cần code đối soát mới. [[shopify-2019-idempotency-graphql]]
+- **2021 · Uber:** sổ cái đóng theo cửa sổ 30 phút, bốn checksum từ bảng và change stream ở hai region phải khớp. [[uber-2021-dynamodb-sang-docstore]]
 - **2023→2026 · Uber:** tài khoản nóng vượt trần 3–4 cập nhật/giây; gom thao tác trong cửa sổ 250 ms, đọc một lần và ghi một lần, đạt trên 30 thao tác/giây mỗi tài khoản. [[uber-2026-xu-ly-tai-khoan-thanh-toan]]
 - **2024 · Stripe:** Ledger ghi 5 tỉ event mỗi ngày từ nhiều hệ, dùng bút toán kép để kiểm các hệ đó: account trung gian phải về 0. [[stripe-2024-ledger]]
 - **2024 · Uber:** thay đổi logic kế toán qua replay test, UAT của team kế toán, shadow so chênh lệch tiền, canary, rồi completeness check; hệ ghi khoảng 1,5 tỉ journal entry mỗi ngày. [[uber-2024-accounting-data-testing]]

@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "2. Lõi dữ liệu & mở rộng"
 url: "https://engineering.fb.com/2026/07/01/data-infrastructure/metas-ai-storage-blueprint-at-scale/"
 tags: "BLOB storage, Tectonic, ZippyDB, Metadata, Fat client, Owl, Tiered cache, Prefetch, Hedged read, GPU utilization"
-concepts: ["tach-compute-va-storage", "cache-va-invalidation", "nen-tang-ml"]
+concepts: ["tach-compute-va-storage", "cache-va-invalidation", "nen-tang-ml", "object-storage-va-file-system"]
 fulltext: true
 ---
 # Meta's AI Storage Blueprint at Scale (2026)
@@ -47,5 +47,6 @@ fulltext: true
 - Khi dữ liệu ghi một lần đọc nhiều lần nhưng người dùng ở nhiều region, dùng cache tầng với prefetch tường minh thay cho copy toàn bộ, vì thời gian chờ copy làm chậm vòng lặp làm việc.
 
 ## Liên quan
+- [[object-storage-va-file-system]]
 - [[tach-compute-va-storage]] · [[cache-va-invalidation]] · [[nen-tang-ml]]
 - [[meta-2021-zippydb]] · [[meta-2022-owl]] · [[meta-2024-llm-training-at-scale]]

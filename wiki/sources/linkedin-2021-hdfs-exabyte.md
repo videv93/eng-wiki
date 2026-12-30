@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "2. Lõi dữ liệu & mở rộng"
 url: "https://engineering.linkedin.com/blog/2021/the-exabyte-club--linkedin-s-journey-of-scaling-the-hadoop-distr"
 tags: "HDFS, NameNode, HA with QJM, rolling upgrade, 380 GB heap, young/tenured ratio, non-fair lock, small files, satellite cluster, FailoverFS, block report virtual volumes, Observer NameNode, consistent reads from standby, LastSeenStateId, msync, Fast Path tailing, selective wire encryption, encryption at rest, Wormhole"
-concepts: ["scale-doc-truoc", "failover-va-replica", "pipeline-du-lieu-va-analytics"]
+concepts: ["scale-doc-truoc", "failover-va-replica", "pipeline-du-lieu-va-analytics", "object-storage-va-file-system"]
 fulltext: true
 ---
 # The exabyte club: LinkedIn's journey of scaling the Hadoop Distributed File System
@@ -39,5 +39,6 @@ fulltext: true
 - File nhỏ là bài toán metadata; tách chúng sang cluster riêng thay vì đè lên cluster chính.
 
 ## Liên quan
+- [[object-storage-va-file-system]]
 - [[linkedin-2018-dynamometer-hdfs]] · [[linkedin-2021-yarn-10k-nodes]] · [[linkedin-2014-gc-optimization]]
 - [[scale-doc-truoc]] · [[failover-va-replica]] · [[pipeline-du-lieu-va-analytics]]

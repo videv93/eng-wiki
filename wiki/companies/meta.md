@@ -444,6 +444,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[multi-tenancy-va-co-lap-tenant]]
 - [[nen-tang-ml]]
 - [[nen-tang-noi-bo-cho-service]]
+- [[object-storage-va-file-system]]
 - [[observability-va-monitoring]]
 - [[pipeline-du-lieu-va-analytics]]
 - [[quan-ly-fleet-va-migrate-code]]

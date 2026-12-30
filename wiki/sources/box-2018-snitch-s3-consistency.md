@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "2. Lõi dữ liệu & mở rộng"
 url: "https://medium.com/box-tech-blog/snitch-putting-consistency-back-into-s3-f1db2b21a07a"
 tags: "S3 eventual consistency, list-after-write, S3AFileSystem, DynamoDB metastore, S3mper, EMR Consistent View, Qubole, dedupe MapReduce, Hive, Redshift, salting key, hot partition, core-site.xml"
-concepts: ["pipeline-du-lieu-va-analytics", "hot-partition-va-thundering-herd"]
+concepts: ["pipeline-du-lieu-va-analytics", "hot-partition-va-thundering-herd", "object-storage-va-file-system"]
 fulltext: true
 ---
 # Snitch: Putting consistency back into S3
@@ -34,4 +34,5 @@ fulltext: true
 - Capacity tổng của DynamoDB không cứu được hot key; cần phân tán khoá.
 
 ## Liên quan
+- [[object-storage-va-file-system]]
 - [[pipeline-du-lieu-va-analytics]] · [[hot-partition-va-thundering-herd]]
