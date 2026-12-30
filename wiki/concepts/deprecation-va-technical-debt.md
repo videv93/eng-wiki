@@ -1,7 +1,7 @@
 ---
 type: concept
 name: Deprecation và technical debt
-sources: [github-2015-scientist-merge, linkedin-2017-khai-tu-inbox-war, stripe-2017-api-versioning, shopify-2020-strangler-fig, uber-2020-piranha-xoa-flag, zalando-2021-technical-debt, zalando-2021-parallel-run, meta-2023-automating-dead-code-cleanup, meta-2023-automating-product-deprecation, linkedin-2022-versioning-marketing-api]
+sources: [github-2015-scientist-merge, linkedin-2017-khai-tu-inbox-war, stripe-2017-api-versioning, shopify-2020-strangler-fig, uber-2020-piranha-xoa-flag, zalando-2021-technical-debt, zalando-2021-parallel-run, meta-2023-automating-dead-code-cleanup, meta-2023-automating-product-deprecation, linkedin-2022-versioning-marketing-api, stripe-2020-payment-api-10-nam, zalando-2022-graphql-persisted-queries]
 ---
 # Deprecation và technical debt
 
@@ -12,11 +12,13 @@ Thêm code thì có người đòi, bỏ code thì không. Flag cũ, endpoint c�
 - **2015 · GitHub:** Scientist chạy code cũ và mới trên cùng request, thay phần merge trong năm ngày. [[github-2015-scientist-merge]]
 - **2017 · LinkedIn:** tắt một service từ năm 2009 theo từng endpoint, mất gần bốn tháng. [[linkedin-2017-khai-tu-inbox-war]]
 - **2017 · Stripe:** không bỏ phiên bản API cũ, mà gói từng khác biệt vào module chuyển đổi. [[stripe-2017-api-versioning]]
+- **2018→2020 · Stripe:** PaymentIntents thay Charges: mỗi lần trả vẫn sinh một `Charge` để phần báo cáo của khách không gãy. [[stripe-2020-payment-api-10-nam]]
 - **2020 · Shopify:** strangler fig rút dần một class 3.000 dòng, mỗi bước quay lại được. [[shopify-2020-strangler-fig]]
 - **2020 · Uber:** Piranha tự sinh diff xoá flag hết hạn, đã xoá khoảng 2.000 flag. [[uber-2020-piranha-xoa-flag]]
 - **2021 · Zalando:** dọn nợ thành phiên trực hằng tuần, backlog ngừng tăng sau hai tuần. [[zalando-2021-technical-debt]]
 - **2021 · Zalando:** chạy song song service cũ và mới rồi so kết quả. [[zalando-2021-parallel-run]]
 - **2022 · LinkedIn:** từ breaking change gần như hằng tháng sang phiên bản, để đối tác tự chọn lúc nâng cấp. [[linkedin-2022-versioning-marketing-api]]
+- **2022 · Zalando:** mọi query phải đăng ký, nên biết chắc field nào không còn ai dùng. [[zalando-2022-graphql-persisted-queries]]
 - **2023 · Meta:** tìm và xoá code chết hằng ngày từ dependency graph cộng tín hiệu lúc chạy. [[meta-2023-automating-dead-code-cleanup]]
 - **2023 · Meta:** SCARF tính thứ tự xoá an toàn cho cả một product. [[meta-2023-automating-product-deprecation]]
 

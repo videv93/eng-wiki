@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "5. Frontend & client"
 url: "https://engineering.fb.com/2017/04/18/web/relay-modern-simpler-faster-more-extensible/"
 tags: "Relay, Relay Modern, GraphQL, React, React Native, Persisted query, Compiler, Ahead-of-time, Mutation, Cache eviction, Garbage collection, Marketplace, TTI, Open source"
-concepts: ["kien-truc-frontend", "batching-va-round-trip"]
+concepts: ["kien-truc-frontend", "batching-va-round-trip", "api-design-va-graphql"]
 fulltext: true
 ---
 # Relay Modern: Simpler, faster, more extensible (2017)
@@ -42,5 +42,6 @@ fulltext: true
 - Khi đổi lớn một framework đang chạy trong nhiều app thì cho API mới chạy trong app cũ qua compatibility API, rồi bật runtime mới từng phần (vì theo Facebook, đổi từng bước thì không bỏ ai lại phía sau).
 
 ## Liên quan
+- [[api-design-va-graphql]]
 - [[kien-truc-frontend]] · [[batching-va-round-trip]]
 - [[meta-2015-graphql]] · [[meta-2015-react-native]] · [[meta-2016-react-native-performance]] · [[meta-2020-facebook-com-tech-stack]]

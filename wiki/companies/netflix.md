@@ -53,6 +53,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 | 2024 | 4. Điều chỉnh | Counter dùng chung: loại rẻ trên cache, loại bền ghi từng event rồi cộng ở nền; 75.000 request/giây. | [[netflix-2024-distributed-counter]] |
 
 ## Concept liên quan
+- [[api-design-va-graphql]]
 - [[api-gateway-va-bff]]
 - [[audit-log-va-compliance]]
 - [[bao-mat-ha-tang-va-secret]]

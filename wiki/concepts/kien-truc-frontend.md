@@ -167,3 +167,4 @@ Trang này giữ phần kiến trúc và hạ tầng phía frontend. Công cụ 
 - Liên hệ: [[ci-va-build-quy-mo-lon]] (bundler, cache build), [[cache-va-invalidation]] (cache HTML ở CDN), [[migration-khong-downtime]] (đổi framework).
 - Đọc sâu (trả phí): [[bat-regression-hieu-nang-client]] (hệ đo hiệu năng app và web của Facebook 2012–2016: CT-Scan, device lab, BrowserLab, OOM và leak; checklist, lộ trình đọc).
 - Liên hệ: [[embedded-database-va-local-first]] (dữ liệu nằm trên máy người dùng).
+- Liên hệ: [[api-design-va-graphql]] (GraphQL nhìn từ phía server).

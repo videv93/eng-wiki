@@ -406,6 +406,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 | 2026 | 3. Quy mô lớn | Catching JiTTests vào production: sinh test trên diff rủi ro, LLM judge cộng rule lọc false positive; 74 SEV privacy bị bắt ở diff trong nửa đầu 2026. | [[meta-2026-jittesting]] |
 
 ## Concept liên quan
+- [[api-design-va-graphql]]
 - [[backup-va-restore]]
 - [[bao-mat-ha-tang-va-secret]]
 - [[batching-va-round-trip]]

@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "3. Hệ phân tán & độ tin cậy"
 url: "https://www.linkedin.com/blog/engineering/marketing/under-the-hood-how-we-built-api-versioning-for-linkedin-market"
 tags: "API versioning, API gateway, Mid-tier, Breaking change"
-concepts: ["rpc-va-schema-evolution", "api-gateway-va-bff", "deprecation-va-technical-debt"]
+concepts: ["rpc-va-schema-evolution", "api-gateway-va-bff", "deprecation-va-technical-debt", "api-design-va-graphql"]
 fulltext: true
 ---
 # Đổi API gần như hằng tháng, rồi học cách đánh phiên bản (LinkedIn, 2022)
@@ -44,5 +44,6 @@ Mỗi phiên bản là một bộ class và transformer phải nuôi. Bài khôn
 - Khi giữ nhiều phiên bản thì quy đổi về một hình dạng ở rìa (vì logic phân nhánh theo phiên bản sẽ lan khắp code).
 
 ## Liên quan
+- [[api-design-va-graphql]]
 - [[rpc-va-schema-evolution]] · [[api-gateway-va-bff]] · [[deprecation-va-technical-debt]]
 - [[stripe-2017-api-versioning]] (đi ngược chiều: đổi response từ mới về cũ)

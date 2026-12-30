@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "4. Hành trình tiến hoá"
 url: "https://stripe.com/blog/api-versioning"
 tags: "API versioning, Backward compatibility, Version pinning, Changelog"
-concepts: ["deprecation-va-technical-debt", "api-gateway-va-bff", "rpc-va-schema-evolution"]
+concepts: ["deprecation-va-technical-debt", "api-gateway-va-bff", "rpc-va-schema-evolution", "api-design-va-graphql"]
 fulltext: true
 ---
 # Stripe giữ mọi phiên bản API từ 2011 mà code chính vẫn sạch (Stripe, 2017)
@@ -47,5 +47,6 @@ Mỗi module chỉ cần đúng với bản ngay sau nó, nên thêm thay đổi
 
 ## Liên quan
 - [[rpc-va-schema-evolution]]
+- [[api-design-va-graphql]]
 - [[deprecation-va-technical-debt]] · [[api-gateway-va-bff]]
 - [[shopify-2020-strangler-fig]] (dọn được code cũ khi mọi nơi gọi đều nằm trong tay mình)
