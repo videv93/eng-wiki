@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "3. Hệ phân tán & độ tin cậy"
 url: "https://fly.io/blog/a-foolish-consistency/"
 tags: "Consul, Service discovery, Raft, Gossip, SQLite"
-concepts: ["consensus-va-consistency", "do-tin-cay-va-multi-region"]
+concepts: ["consensus-va-consistency", "do-tin-cay-va-multi-region", "service-mesh-va-load-balancing"]
 fulltext: true
 ---
 # Một Consul cho cả thế giới, và vì sao không nên (Fly.io, 2022)
@@ -47,5 +47,6 @@ Dữ liệu cũ thành chuyện thường, nên routing layer phải tự lo. Fl
 - Khi người đọc tự sửa sai được thì gửi gợi ý thay vì sự thật (vì rẻ hơn nhiều).
 
 ## Liên quan
+- [[service-mesh-va-load-balancing]]
 - [[consensus-va-consistency]] · [[do-tin-cay-va-multi-region]]
 - [[gitlab-2019-consul-outage]] · [[meta-2018-location-aware-distribution]]

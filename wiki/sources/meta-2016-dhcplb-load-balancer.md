@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "3. Vận hành & độ tin cậy"
 url: "https://engineering.fb.com/2016/09/13/data-infrastructure/dhcplb-an-open-source-load-balancer/"
 tags: "DHCP, DHCPLB, ISC Kea, Anycast, ECMP, BGP, ExaBGP, Go, A/B test, Load balancer, DHCPv6, Scuba, Configerator, Tupperware"
-concepts: ["hot-partition-va-thundering-herd", "deploy-va-release-an-toan"]
+concepts: ["hot-partition-va-thundering-herd", "deploy-va-release-an-toan", "service-mesh-va-load-balancing"]
 fulltext: true
 ---
 # DHCPLB: An open source load balancer (2016)
@@ -40,5 +40,6 @@ fulltext: true
 - Khi server được build thường xuyên thì cho load balancer gửi một tỉ lệ nhỏ traffic sang pool RC và chỉ promote khi dashboard không thấy regression (vì trước đó không có cách tiện để đưa một nhóm máy sang bản test).
 
 ## Liên quan
+- [[service-mesh-va-load-balancing]]
 - [[hot-partition-va-thundering-herd]] · [[deploy-va-release-an-toan]]
 - [[meta-2019-dhcplb-server]] · [[meta-2018-katran-l4-load-balancer]] · [[meta-2014-data-center-fabric]]

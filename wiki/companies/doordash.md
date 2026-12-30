@@ -48,4 +48,5 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[pipeline-du-lieu-va-analytics]]
 - [[quan-ly-fleet-va-migrate-code]]
 - [[query-planner-va-hieu-nang-truy-van]]
+- [[service-mesh-va-load-balancing]]
 - [[stream-processing]]

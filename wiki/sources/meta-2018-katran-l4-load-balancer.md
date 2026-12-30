@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "2. Lõi dữ liệu & mở rộng"
 url: "https://engineering.fb.com/2018/05/22/open-source/open-sourcing-katran-a-scalable-network-load-balancer/"
 tags: "Katran, L4 load balancer, XDP, eBPF, IPVS, ExaBGP, ECMP, Maglev hash, Consistent hashing, IP-in-IP, Direct server return, RSS, PoP"
-concepts: ["nen-tang-noi-bo-cho-service", "chi-phi-ha-tang"]
+concepts: ["nen-tang-noi-bo-cho-service", "chi-phi-ha-tang", "service-mesh-va-load-balancing"]
 fulltext: true
 ---
 # Open-sourcing Katran, a scalable network load balancer (2018)
@@ -46,5 +46,6 @@ fulltext: true
 - Cái giá theo bài: chỉ chạy DSR, cần network L3, không forward packet bị phân mảnh hay có IP options, packet tối đa 3,5 KB.
 
 ## Liên quan
+- [[service-mesh-va-load-balancing]]
 - [[nen-tang-noi-bo-cho-service]] · [[chi-phi-ha-tang]]
 - [[meta-2014-proxygen]] · [[meta-2020-quic]]

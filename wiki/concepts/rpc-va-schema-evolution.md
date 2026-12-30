@@ -52,3 +52,4 @@ Trang này gộp hai câu hỏi hay đi cùng nhau: chọn giao thức và đị
 - Stripe đổi response lùi về bản cũ, LinkedIn đổi request lên bản mới. Chưa có nguồn so chi phí của hai chiều sau nhiều năm.
 - Liên hệ: [[api-gateway-va-bff]], [[event-driven-va-message-queue]], [[deprecation-va-technical-debt]], [[migration-khong-downtime]], [[he-thong-do-tre-thap]].
 - Liên hệ: [[api-design-va-graphql]] (phía client của hợp đồng: phiên bản, phân trang, GraphQL).
+- Liên hệ: [[service-mesh-va-load-balancing]] (lời gọi đi qua proxy nào, tới máy nào).

@@ -1,7 +1,7 @@
 ---
 type: concept
 name: API gateway và BFF
-sources: [soundcloud-2021-bff, soundcloud-2021-value-added-services, soundcloud-2021-domain-gateway, netflix-2020-graphql-federation, zalando-2021-graphql-ubff, uber-2021-scale-api-gateway, dream11-2021-graphql-at-scale, tinder-2022-api-gateway, canva-2024-su-co-api-gateway, canva-2021-rsocket-gateway, stripe-2017-api-versioning, cloudflare-2025-audit-log-tu-dong, uber-2021-kien-truc-api-gateway, linkedin-2022-versioning-marketing-api, paypal-2019-scaling-graphql, linkedin-2023-graphql-khong-gateway, trivago-2026-graphql-gateway-noi-bo]
+sources: [soundcloud-2021-bff, soundcloud-2021-value-added-services, soundcloud-2021-domain-gateway, netflix-2020-graphql-federation, zalando-2021-graphql-ubff, uber-2021-scale-api-gateway, dream11-2021-graphql-at-scale, tinder-2022-api-gateway, canva-2024-su-co-api-gateway, canva-2021-rsocket-gateway, stripe-2017-api-versioning, cloudflare-2025-audit-log-tu-dong, uber-2021-kien-truc-api-gateway, linkedin-2022-versioning-marketing-api, paypal-2019-scaling-graphql, linkedin-2023-graphql-khong-gateway, trivago-2026-graphql-gateway-noi-bo, snap-2020-service-mesh-multicloud]
 ---
 # API gateway và BFF
 
@@ -17,6 +17,7 @@ Mọi app cần một cửa vào: xác thực, rate limiting, gom dữ liệu t�
 - **2019→2020 · SoundCloud:** đưa logic trùng lặp ở BFF xuống một service cho mỗi aggregate. [[soundcloud-2021-value-added-services]]
 - **2019 · PayPal:** GraphQL thay các BFF tự viết ở 50 sản phẩm; hợp ở rìa, không xuống service lõi. [[paypal-2019-scaling-graphql]]
 - **2020→2026 · trivago:** gateway nội bộ tự sinh schema từ OpenAPI, gRPC và MySQL, giữ mỏng và để business logic ở service phía sau. [[trivago-2026-graphql-gateway-noi-bo]]
+- **2020 · Snap:** gateway là chỗ duy nhất lộ ra internet mỗi region, chạy cùng image Envoy với service bên trong. [[snap-2020-service-mesh-multicloud]]
 - **2021 · SoundCloud:** khi service đó phục vụ nhiều domain thì tách thành gateway theo domain. [[soundcloud-2021-domain-gateway]]
 - **2021 · Uber:** hơn 1.500 endpoint trong một gateway sinh từ config; nghẽn ở build và merge conflict, không ở traffic. [[uber-2021-scale-api-gateway]]
 - **2021 · Canva:** gateway cho connection dài phải biết từng máy backend và tự đóng dần connection khi deploy. [[canva-2021-rsocket-gateway]]
@@ -51,3 +52,4 @@ Mọi app cần một cửa vào: xác thực, rate limiting, gom dữ liệu t�
 - Liên hệ: [[monolith-va-microservices]], [[load-shedding-va-backpressure]], [[xac-thuc-va-phan-quyen]], [[kien-truc-frontend]].
 - Liên hệ: [[rpc-va-schema-evolution]] (phiên bản API và đổi hợp đồng).
 - Liên hệ: [[api-design-va-graphql]] (thiết kế API và GraphQL).
+- Liên hệ: [[service-mesh-va-load-balancing]] (traffic giữa các service: mesh và load balancing).

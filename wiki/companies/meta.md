@@ -455,6 +455,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[realtime-va-fan-out]]
 - [[rpc-va-schema-evolution]]
 - [[scale-doc-truoc]]
+- [[service-mesh-va-load-balancing]]
 - [[sharding-va-tach-database]]
 - [[storage-engine]]
 - [[stream-processing]]

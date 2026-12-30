@@ -27,3 +27,4 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[mo-hinh-to-chuc-sre]]
 - [[nen-tang-noi-bo-cho-service]]
 - [[observability-va-monitoring]]
+- [[service-mesh-va-load-balancing]]

@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "3. Hệ phân tán & độ tin cậy"
 url: "https://stripe.dev/blog/building-a-data-plane-from-scratch-stripes-own-high-performance-distributed-proxy"
 tags: "service mesh, Envoy, mesh-proxy, Go, HTTP/2, connection cardinality, worker-per-core, goroutine per connection, xDS, Hyrum's Law, priority routing, hedging"
-concepts: ["nen-tang-noi-bo-cho-service", "doi-ngon-ngu-va-runtime"]
+concepts: ["nen-tang-noi-bo-cho-service", "doi-ngon-ngu-va-runtime", "service-mesh-va-load-balancing"]
 fulltext: true
 ---
 # Building a data plane from scratch: Stripe's own high-performance distributed proxy
@@ -40,5 +40,6 @@ fulltext: true
 - Tự viết lại chỉ hợp lý khi đo được rủi ro chính (ở đây latency/CPU) từ sớm và có nhu cầu tuỳ biến thật.
 
 ## Liên quan
+- [[service-mesh-va-load-balancing]]
 - [[nen-tang-noi-bo-cho-service]] · [[doi-ngon-ngu-va-runtime]]
 - Chiều ngược lại, chuyển sang Envoy: [[dropbox-2020-nginx-sang-envoy]] · [[slack-2021-websocket-sang-envoy]]

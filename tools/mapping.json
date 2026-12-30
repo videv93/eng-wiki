@@ -6910,6 +6910,65 @@
    "api-design-va-graphql",
    "monolith-va-microservices",
    "migration-khong-downtime"
+  ],
+  "alibaba-2018-slb-dpdk": [
+   "service-mesh-va-load-balancing",
+   "he-thong-do-tre-thap",
+   "failover-va-replica"
+  ],
+  "github-2018-glb-director": [
+   "service-mesh-va-load-balancing",
+   "failover-va-replica"
+  ],
+  "vimeo-2016-bounded-load-consistent-hashing": [
+   "service-mesh-va-load-balancing",
+   "cache-va-invalidation",
+   "hot-partition-va-thundering-herd"
+  ],
+  "shopify-2017-checkout-throttle-phan-1": [
+   "load-shedding-va-backpressure",
+   "service-mesh-va-load-balancing"
+  ],
+  "monzo-2019-linkerd-sang-envoy": [
+   "service-mesh-va-load-balancing",
+   "migration-khong-downtime",
+   "bao-mat-ha-tang-va-secret"
+  ],
+  "allegro-2020-service-mesh-envoy-control": [
+   "service-mesh-va-load-balancing",
+   "migration-khong-downtime",
+   "nen-tang-noi-bo-cho-service"
+  ],
+  "snap-2020-service-mesh-multicloud": [
+   "service-mesh-va-load-balancing",
+   "monolith-va-microservices",
+   "api-gateway-va-bff",
+   "deploy-va-release-an-toan"
+  ],
+  "uber-2022-dynamic-subsetting": [
+   "service-mesh-va-load-balancing",
+   "he-thong-do-tre-thap"
+  ],
+  "uber-2024-can-tai-hardware-khac-nhau": [
+   "service-mesh-va-load-balancing",
+   "chi-phi-ha-tang",
+   "observability-va-monitoring"
+  ],
+  "airbnb-2025-nang-cap-istio": [
+   "service-mesh-va-load-balancing",
+   "deploy-va-release-an-toan",
+   "quan-ly-fleet-va-migrate-code"
+  ],
+  "linkedin-2025-service-discovery-kafka-xds": [
+   "service-mesh-va-load-balancing",
+   "migration-khong-downtime",
+   "consensus-va-consistency"
+  ],
+  "zalando-2026-client-side-load-balancing": [
+   "service-mesh-va-load-balancing",
+   "cache-va-invalidation",
+   "data-placement-va-locality",
+   "he-thong-do-tre-thap"
   ]
  },
  "url_slug": {
@@ -8519,7 +8578,19 @@
   "https://shopify.engineering/faster-breadth-first-graphql-execution": "shopify-2026-graphql-breadth-first",
   "https://engineering.zalando.com/posts/2022/02/graphql-persisted-queries-and-schema-stability.html": "zalando-2022-graphql-persisted-queries",
   "https://tech.trivago.com/post/2026-03-27-unifying-internal-apis-a-different-use-case-for-graphql-gateways": "trivago-2026-graphql-gateway-noi-bo",
-  "https://airbnb.tech/infrastructure/viaduct-five-years-on-modernizing-the-data-oriented-service-mesh/": "airbnb-2025-viaduct-nam-nam"
+  "https://airbnb.tech/infrastructure/viaduct-five-years-on-modernizing-the-data-oriented-service-mesh/": "airbnb-2025-viaduct-nam-nam",
+  "https://www.alibabacloud.com/blog/high-performance-dpdk-based-server-load-balancing-for-alibaba-singles-day-shopping-festival_593984": "alibaba-2018-slb-dpdk",
+  "https://github.blog/engineering/infrastructure/glb-director-open-source-load-balancer/": "github-2018-glb-director",
+  "https://medium.com/vimeo-engineering-blog/improving-load-balancing-with-a-new-consistent-hashing-algorithm-9f1bd75709ed": "vimeo-2016-bounded-load-consistent-hashing",
+  "https://shopify.engineering/surviving-flashes-of-high-write-traffic-using-scriptable-load-balancers-part-i": "shopify-2017-checkout-throttle-phan-1",
+  "https://monzo.com/blog/2019/04/03/deploying-envoy-proxy": "monzo-2019-linkerd-sang-envoy",
+  "https://blog.allegro.tech/2020/05/migrating-to-service-mesh.html": "allegro-2020-service-mesh-envoy-control",
+  "https://eng.snap.com/monolith-to-multicloud-microservices-snap-service-mesh": "snap-2020-service-mesh-multicloud",
+  "https://www.uber.com/us/en/blog/better-load-balancing-real-time-dynamic-subsetting/": "uber-2022-dynamic-subsetting",
+  "https://www.uber.com/us/en/blog/load-balancing-handling-heterogeneous-hardware/": "uber-2024-can-tai-hardware-khac-nhau",
+  "https://airbnb.tech/infrastructure/seamless-istio-upgrades-at-scale/": "airbnb-2025-nang-cap-istio",
+  "https://www.linkedin.com/blog/engineering/infrastructure/scalable-multi-language-service-discovery-at-linkedin": "linkedin-2025-service-discovery-kafka-xds",
+  "https://engineering.zalando.com/posts/2026/06/client-side-load-balancing.html": "zalando-2026-client-side-load-balancing"
  },
  "skipped": {
   "https://engineering.zalando.com/posts/2016/07/scaling-our-tech-organization-and-architecture.html": "chỉ là link video talk, không có nội dung",
@@ -8978,6 +9049,9 @@
   "https://www.scylladb.com/2026/06/24/raft-strong-consistency/": "đợt 99: bài giới thiệu tính năng của nhà cung cấp, không có số vận hành",
   "https://www.cloudwego.io/blog/2022/08/30/chinas-first-rust-based-rpc-framework-volo-is-officially-open-source/": "đợt 100: bài ra mắt dự án mở, không có mechanism hay số vận hành",
   "https://www.linkedin.com/blog/engineering/data-management/unstructured-data-transfer-in-rest-li": "đợt 100: bài giới thiệu API streaming, phần lớn giải thích khái niệm, không có số liệu",
-  "https://doordash.engineering/2018/11/05/contract-testing-with-pact/": "đợt 101: phần lớn là hướng dẫn cài Pact, đoạn code đã mất, không có số liệu hay lỗi gặp phải"
+  "https://doordash.engineering/2018/11/05/contract-testing-with-pact/": "đợt 101: phần lớn là hướng dẫn cài Pact, đoạn code đã mất, không có số liệu hay lỗi gặp phải",
+  "https://engineering.grab.com/service-mesh-evolution": "đợt 102: không có số đo hay mechanism, chủ yếu là lý do chọn Istio và lời kể chung",
+  "https://github.blog/engineering/infrastructure/introducing-glb/": "đợt 102: trùng phần lớn với bài GLB Director 2018, bài sau chi tiết hơn",
+  "https://medium.com/expedia-group-tech/all-about-istio-proxy-5xx-issues-e0221b29e692": "đợt 102: không tải được (timeout hai lần)"
  }
 }

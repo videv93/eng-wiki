@@ -38,6 +38,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[nen-tang-noi-bo-cho-service]]
 - [[object-storage-va-file-system]]
 - [[observability-va-monitoring]]
+- [[service-mesh-va-load-balancing]]
 - [[tach-compute-va-storage]]
 - [[tu-dong-hoa-van-hanh]]
 - [[xac-thuc-va-phan-quyen]]
