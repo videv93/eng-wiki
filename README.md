@@ -2,7 +2,7 @@
 
 Hệ thống của các công ty công nghệ **tiến hoá từ đơn giản đến phức tạp** như thế nào, kể lại theo trục thời gian từ engineering blog của chính họ.
 
-**1526 bài nguồn · 156 công ty · 71 concept · 1999–2026.** Tất cả bằng tiếng Việt, giữ nguyên thuật ngữ kỹ thuật tiếng Anh. Mỗi nhận định đều dẫn về bài gốc.
+**1538 bài nguồn · 161 công ty · 71 concept · 1999–2026.** Tất cả bằng tiếng Việt, giữ nguyên thuật ngữ kỹ thuật tiếng Anh. Mỗi nhận định đều dẫn về bài gốc.
 
 ## Bắt đầu trong 5 phút
 
@@ -65,25 +65,25 @@ Số trong ngoặc là số bài nguồn được dẫn trong trang.
 - [Hạ tầng phục vụ LLM inference](wiki/concepts/ha-tang-llm-inference.md) (18)
 - [Hạ tầng tìm kiếm](wiki/concepts/ha-tang-tim-kiem.md) (44)
 - [Hệ thống low latency](wiki/concepts/he-thong-do-tre-thap.md) (31)
-- [Kiến trúc frontend](wiki/concepts/kien-truc-frontend.md) (118)
+- [Kiến trúc frontend](wiki/concepts/kien-truc-frontend.md) (119)
 - [Kiểm thử độ tin cậy (chaos, fault injection, mô phỏng tất định)](wiki/concepts/kiem-thu-do-tin-cay.md) (74)
 - [Ledger và đối soát tiền](wiki/concepts/ledger-va-doi-soat-tien.md) (12)
 - [Load test và kiểm chứng capacity](wiki/concepts/load-test-va-capacity.md) (41)
-- [Multi-tenancy và cô lập tenant](wiki/concepts/multi-tenancy-va-co-lap-tenant.md) (57)
+- [Multi-tenancy và cô lập tenant](wiki/concepts/multi-tenancy-va-co-lap-tenant.md) (58)
 - [Mã hoá đầu cuối và hệ thống mà server không được đọc](wiki/concepts/ma-hoa-dau-cuoi-va-quyen-rieng-tu.md) (31)
 - [Mô hình tổ chức SRE](wiki/concepts/mo-hinh-to-chuc-sre.md) (6)
-- [Notification platform (push, email, thông báo trong app)](wiki/concepts/notification-platform.md) (10)
+- [Notification platform (push, email, thông báo trong app)](wiki/concepts/notification-platform.md) (11)
 - [Nền tảng ML (feature, training, serving, giám sát model)](wiki/concepts/nen-tang-ml.md) (92)
-- [Observability và monitoring](wiki/concepts/observability-va-monitoring.md) (117)
+- [Observability và monitoring](wiki/concepts/observability-va-monitoring.md) (119)
 - [Order, inventory và giữ chỗ](wiki/concepts/order-inventory-va-reservation.md) (10)
 - [Pipeline dữ liệu và analytics](wiki/concepts/pipeline-du-lieu-va-analytics.md) (122)
-- [Query planner và hiệu năng truy vấn](wiki/concepts/query-planner-va-hieu-nang-truy-van.md) (25)
+- [Query planner và hiệu năng truy vấn](wiki/concepts/query-planner-va-hieu-nang-truy-van.md) (30)
 - [Quản lý fleet và migrate code hàng loạt](wiki/concepts/quan-ly-fleet-va-migrate-code.md) (56)
 - [Stream processing](wiki/concepts/stream-processing.md) (38)
 - [Supply chain và vá lỗ hổng](wiki/concepts/supply-chain-va-lo-hong.md) (9)
 - [Thử nghiệm A/B và nền tảng experimentation](wiki/concepts/thu-nghiem-ab-va-experimentation.md) (28)
 - [Time series storage](wiki/concepts/time-series-storage.md) (11)
-- [Tracing phân tán và log theo request](wiki/concepts/tracing-phan-tan.md) (13)
+- [Tracing phân tán và log theo request](wiki/concepts/tracing-phan-tan.md) (20)
 - [Tách compute khỏi storage](wiki/concepts/tach-compute-va-storage.md) (39)
 - [Vector search và index ANN](wiki/concepts/vector-search-va-index-ann.md) (17)
 - [Webhook và giao event ra ngoài](wiki/concepts/webhook-va-event-delivery.md) (5)

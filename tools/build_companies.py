@@ -3297,6 +3297,53 @@ for k, add, story in [
 ]:
     name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
 
+# Đợt 94 (2026-12-29): topic query planner và tracing; 12 bài của 11 công ty, công ty mới: clerk, honeycomb, invision, mattermost, tailor
+C.update({
+"clerk": ("Clerk", "Dịch vụ đăng nhập và quản lý user cho ứng dụng của khách. Nguồn duy nhất trong wiki (2026) là postmortem một lần auto analyze của Postgres lật plan và làm sập dịch vụ khoảng 90 phút [[clerk-2026-analyze-lat-plan]].", [
+ (2026, "2. Tăng trưởng", "Plan flip do auto analyze; sau đó tăng statistics target, viết lại query, thêm alert.", "clerk-2026-analyze-lat-plan"),
+]),
+"honeycomb": ("Honeycomb", "Nhà cung cấp observability. Nguồn duy nhất trong wiki (2026) giải thích processor tail sampling thích ứng mà họ đóng góp cho OpenTelemetry Collector, kèm giới hạn khi vận hành [[honeycomb-2026-adaptive-tail-sampling]].", [
+ (2026, "3. Quy mô lớn", "Adaptive tail sampling trong OpenTelemetry Collector, ghi xác suất vào TraceState.", "honeycomb-2026-adaptive-tail-sampling"),
+]),
+"invision": ("InVision", "Phần mềm cộng tác thiết kế. Nguồn duy nhất trong wiki (2017), từ blog cá nhân của một kỹ sư ở đây, kể một tối ưu của MySQL làm nghẽn read replica [[invision-2017-mysql-mrr]].", [
+ (2017, "2. Tăng trưởng", "Multi-Range Read chọn sai index, CPU replica tăng vọt; sửa bằng derived table.", "invision-2017-mysql-mrr"),
+]),
+"mattermost": ("Mattermost", "Phần mềm chat khách có thể tự chạy. Nguồn duy nhất trong wiki (2020) kể hai lần sửa một query MySQL chọn sai index ở database của khách [[mattermost-2020-mysql-index-merge]].", [
+ (2020, "2. Tăng trưởng", "Đổi `ORDER BY` để dẫn optimizer → index merge chậm hơn → `USE INDEX`.", "mattermost-2020-mysql-index-merge"),
+]),
+"tailor": ("Tailor Brands", "Nền tảng tạo thương hiệu cho doanh nghiệp nhỏ. Nguồn duy nhất trong wiki (2023) kể bảng Postgres 3 tỉ dòng chậm theo đợt vì thống kê [[tailor-2023-analyze-3-ty-dong]].", [
+ (2023, "2. Tăng trưởng", "Bảng 3 tỉ dòng: 5 tháng không analyze, rồi analyze hằng tuần cũng ra plan chậm.", "tailor-2023-analyze-3-ty-dong"),
+]),
+})
+for k, add, story in [
+ ("zalando", [
+  (2015, "2. Tăng trưởng", "Vá thống kê cho cột JSON để ước tính bloat đúng; sửa gốc ở Postgres 9.5.", "zalando-2015-thong-ke-cot-json"),
+  ],
+ " Từ 2015, team database đã phải tự thêm toán tử cho kiểu JSON để Postgres thu được thống kê [[zalando-2015-thong-ke-cot-json]]."),
+ ("uber", [
+  (2017, "3. Quy mô lớn", "Tracing: Merckx → TChannel → Jaeger với client bốn ngôn ngữ và agent trên mỗi host.", "uber-2017-jaeger"),
+  ],
+ " Đầu 2017, Uber kể đường từ Merckx tới Jaeger khi số microservice vượt 2.000 [[uber-2017-jaeger]]."),
+ ("netflix", [
+  (2020, "3. Quy mô lớn", "Edgar: 100% trace đường streaming, Elasticsearch → Cassandra trên EBS, tail sampling.", "netflix-2020-edgar-tracing"),
+  ],
+ " Năm 2020, hệ tracing của Edgar đổi kho và lọc trace để giữ đủ đường streaming với chi phí thấp hơn [[netflix-2020-edgar-tracing]]."),
+ ("slack", [
+  (2020, "3. Quy mô lớn", "Tracing bằng SpanEvent phẳng, query bằng SQL; 8,5 tỉ span mỗi ngày.", "slack-2020-causal-graph-tracing"),
+  (2023, "3. Quy mô lớn", "Mỗi thông báo một trace, giữ 100%; phân loại ticket nhanh hơn 30%.", "slack-2023-trace-thong-bao"),
+  ],
+ " Năm 2020, Slack dựng tracing với format span phẳng để ai biết SQL cũng hỏi được [[slack-2020-causal-graph-tracing]]. Tới 2023, format đó được dùng để theo dấu từng thông báo [[slack-2023-trace-thong-bao]]."),
+ ("grab", [
+  (2021, "2. Tăng trưởng", "Archivist: service chung lưu từng quyết định của rule engine và model ML.", "grab-2021-archivist"),
+  ],
+ " Năm 2021, Archivist lưu vết các quyết định chống gian lận để giải thích lại được [[grab-2021-archivist]]."),
+ ("linkedin", [
+  (2026, "3. Quy mô lớn", "Tracing OpenTelemetry nối client với backend, gom theo lượt xem trang.", "linkedin-2026-tracing-member-journey"),
+  ],
+ " Cũng năm 2026, tracing được nối từ cú chạm trên app tới database bằng OpenTelemetry [[linkedin-2026-tracing-member-journey]]."),
+]:
+    name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
+
 for slug, (name, story, rows) in C.items():
     p = W / "companies" / f"{slug}.md"
     srcs = sorted({r[3] for r in rows}); assert all(s in src for s in srcs), slug
