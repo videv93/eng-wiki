@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "2. Lõi dữ liệu & mở rộng"
 url: "https://medium.com/airbnb-engineering/dynein-building-a-distributed-delayed-job-queueing-system-93ab10f05f99"
 tags: "delayed job, job queue, Resque, Redis, Quartz, SQS, DynamoDB, partition key + sort key, optimistic locking, conditional update, at-least-once, inbound queue, ReplicaSet, query amplification"
-concepts: ["event-driven-va-message-queue", "chon-database-theo-workload"]
+concepts: ["event-driven-va-message-queue", "chon-database-theo-workload", "job-queue-va-workflow"]
 fulltext: true
 ---
 # Dynein: Building a Distributed Delayed Job Queueing System
@@ -36,6 +36,7 @@ fulltext: true
 - Mỗi service một queue là fault isolation rẻ nhất khi hạ tầng tạo queue gần như miễn phí.
 
 ## Liên quan
+- [[job-queue-va-workflow]]
 - [[event-driven-va-message-queue]] · [[chon-database-theo-workload]]
 - Cron/lịch phân tán: [[quora-2013-distributed-cron]] · [[slack-2023-cron-tin-cay]]
 - Job queue trên Redis ở Slack: [[slack-2017-scale-job-queue]]

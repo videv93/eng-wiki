@@ -8,7 +8,7 @@ assessed_by: wiki
 roadmap: "1. Bức tranh tổng thể"
 url: "https://monzo.com/blog/how-we-built-a-queue-on-top-of-kafka"
 tags: "Kafka, Queue, Dead letter, Offset, Client library"
-concepts: ["nen-tang-noi-bo-cho-service", "event-driven-va-message-queue"]
+concepts: ["nen-tang-noi-bo-cho-service", "event-driven-va-message-queue", "job-queue-va-workflow"]
 fulltext: true
 ---
 # How we built a queue on top of Kafka
@@ -41,4 +41,5 @@ Triết lý "có chính kiến" của Monzo: làm con đường phổ biến nh�
 ## Liên quan
 - [[nen-tang-noi-bo-cho-service]]
 - [[event-driven-va-message-queue]]
+- [[job-queue-va-workflow]]
 - Cùng công ty: [[monzo-2022-argo-rollouts]], [[monzo-2023-giam-tai-khi-spike]]

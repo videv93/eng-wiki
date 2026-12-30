@@ -38,7 +38,7 @@ Trả mã 429 như với API thì đơn giản hơn, nhưng người mua sẽ t�
 
 Trang nói là xếp hàng, còn thật ra là bốc thăm. Mỗi trình duyệt hỏi lại sau một khoảng ngẫu nhiên, ai hỏi đúng lúc có chỗ thì vào. Người tới đầu tiên không được ưu tiên gì. Team đã nghĩ sự bất công này chỉ đáng vài giây.
 
-Họ sửa bằng một queue không giữ state, kể ở phần 2. Bài không nêu ngưỡng của bucket hay số request bị chặn.
+Họ sửa bằng một queue không giữ state, kể ở phần 2 [[shopify-2017-checkout-throttle-phan-2]]. Bài không nêu ngưỡng của bucket hay số request bị chặn.
 
 ## Bài học cho SWE
 - Khi chưa kịp sửa chỗ ghi nặng thì chặn bớt ở edge (vì nó mua được thời gian mà không phải mổ ứng dụng).

@@ -44,6 +44,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - [[he-thong-do-tre-thap]]: Hệ thống low latency
 - [[hot-partition-va-thundering-herd]]: Hot partition và thundering herd
 - [[idempotency-va-dedup]]: Idempotency và dedup
+- [[job-queue-va-workflow]]: Job queue và workflow
 - [[key-value-store]]: Key-value store và wide-column
 - [[kiem-thu-do-tin-cay]]: Kiểm thử độ tin cậy (chaos, fault injection, mô phỏng tất định)
 - [[kien-truc-frontend]]: Kiến trúc frontend
@@ -98,7 +99,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 
 ## Companies
 - [[achievers]]: Achievers (2022–2023, 4 nguồn)
-- [[airbnb]]: Airbnb (2011–2026, 27 nguồn)
+- [[airbnb]]: Airbnb (2011–2026, 28 nguồn)
 - [[algolia]]: Algolia (2015–2015, 1 nguồn)
 - [[alibaba]]: Alibaba (2018–2026, 13 nguồn)
 - [[allegro]]: Allegro (2015–2026, 17 nguồn)
@@ -152,10 +153,10 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - [[gojek]]: Gojek (2020–2022, 3 nguồn)
 - [[goldman-sachs]]: Goldman Sachs (2021–2023, 3 nguồn)
 - [[google]]: Google (2006–2024, 6 nguồn)
-- [[grab]]: Grab (2016–2026, 29 nguồn)
+- [[grab]]: Grab (2016–2026, 30 nguồn)
 - [[grafana]]: Grafana Labs (2021–2021, 1 nguồn)
 - [[grammarly]]: Grammarly (2021–2023, 4 nguồn)
-- [[gusto]]: Gusto (2025–2025, 1 nguồn)
+- [[gusto]]: Gusto (2019–2025, 2 nguồn)
 - [[harness]]: Harness (2020–2020, 1 nguồn)
 - [[heroku]]: Heroku (2018–2018, 1 nguồn)
 - [[honeycomb]]: Honeycomb (2026–2026, 1 nguồn)
@@ -224,7 +225,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - [[salesforce]]: Salesforce (2017–2026, 9 nguồn)
 - [[scylladb]]: ScyllaDB (2026–2026, 8 nguồn)
 - [[segment]]: Segment (2017–2018, 6 nguồn)
-- [[shopify]]: Shopify (2017–2026, 22 nguồn)
+- [[shopify]]: Shopify (2017–2026, 24 nguồn)
 - [[slack]]: Slack (2016–2026, 26 nguồn)
 - [[slalom]]: Slalom Build (2016–2019, 4 nguồn)
 - [[snap]]: Snap (2020–2020, 1 nguồn)
@@ -248,7 +249,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - [[twilio]]: Twilio (2011–2017, 3 nguồn)
 - [[twitter]]: Twitter (2010–2023, 12 nguồn)
 - [[two-sigma]]: Two Sigma (2016–2025, 5 nguồn)
-- [[uber]]: Uber (2015–2026, 71 nguồn)
+- [[uber]]: Uber (2015–2026, 72 nguồn)
 - [[upstash]]: Upstash (2026–2026, 4 nguồn)
 - [[v8]]: V8 (Google) (2017–2021, 4 nguồn)
 - [[vercel]]: Vercel (2019–2026, 35 nguồn)
@@ -615,6 +616,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2017 · [[segment-2017-dynamodb-trieu-do]]: The million dollar engineering problem
 - 2017 · [[segment-2017-ksuid]]: A Brief History of the UUID (KSUID)
 - 2017 · [[shopify-2017-checkout-throttle-phan-1]]: Chặn bớt checkout ngay ở load balancer, và cái queue không phải queue (Shopify, 2017)
+- 2017 · [[shopify-2017-checkout-throttle-phan-2]]: Xếp hàng công bằng mà không cần lưu hàng ở đâu (Shopify, 2017)
 - 2017 · [[shopify-2017-hai-domain-model-amazon]]: Integrating with Amazon: nối hai domain model khác nhau (Shopify, 2017)
 - 2017 · [[slack-2017-api-pagination]]: Phân trang bằng một cursor mà client không cần hiểu (Slack, 2017)
 - 2017 · [[slack-2017-flannel-edge-cache]]: Flannel: An Application-Level Edge Cache to Make Slack Scale
@@ -760,6 +762,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2019 · [[gocardless-2019-postgres-query-planner]]: Debugging the Postgres query planner
 - 2019 · [[grab-2019-bulkhead-fallback]]: Designing Resilient Systems Beyond Retries (Part 2): Bulkheading, Load Balancing, and Fallbacks
 - 2019 · [[grab-2019-logging-stack]]: How We Built a Logging Stack at Grab
+- 2019 · [[gusto-2019-sidekiq-poison-pill]]: Job độc: cơ chế chống mất job lại làm sập mọi job (Gusto, 2019)
 - 2019 · [[hotstar-2019-pubsub-50m-ket-noi]]: Building Pubsub for 50M concurrent socket connections
 - 2019 · [[hotstar-2019-traffic-song-than]]: Scaling for Tsunami traffic
 - 2019 · [[instagram-2019-python-strict-modules]]: Python at Scale: Strict Modules
@@ -1056,6 +1059,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2021 · [[reddit-2021-ml-model-serving]]: Evolving Reddit's ML Model Deployment and Serving Architecture
 - 2021 · [[riotgames-2021-runeterra-cicd]]: The Legends of Runeterra CI/CD Pipeline
 - 2021 · [[salesforce-2021-inventory-event-sourcing]]: Inventory của Salesforce: event sourcing để không bán quá số lượng (Salesforce, 2021)
+- 2021 · [[shopify-2021-background-jobs]]: Background job hứa gì, không hứa gì, và job dài gặp 40 lần deploy mỗi ngày (Shopify, 2021)
 - 2021 · [[shopify-2021-live-map-flink]]: Live map ngày BFCM: đặt Flink phía trước để hệ cũ chỉ còn xử lý 1% (Shopify, 2021)
 - 2021 · [[shopify-2021-proxysql-query-rules]]: Query rule động trên hàng nghìn ProxySQL của Shopify (Shopify, 2021)
 - 2021 · [[shopify-2021-tokenization-xoa-pii]]: Xoá PII ở Shopify: xoá một mapping thay vì xoá trong warehouse (Shopify, 2021)
@@ -1075,6 +1079,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2021 · [[trivago-2021-postmortem-xoa-user-github]]: Postmortem: Removing all users from github.com/trivago
 - 2021 · [[twitter-2021-security-keys]]: How we rolled out security keys at Twitter
 - 2021 · [[twosigma-2021-admire-migrations]]: ADMIRE: A Product-Driven Approach to Automating Migrations
+- 2021 · [[uber-2021-cadence-multi-tenant]]: Cadence: để một khách ồn ào không làm mọi workflow khác chậm theo (Uber, 2021)
 - 2021 · [[uber-2021-dynamodb-sang-docstore]]: Đổi database dưới sổ cái: 250 tỉ bản ghi, chứng minh bằng checksum (Uber, 2021)
 - 2021 · [[uber-2021-exactly-once-quang-cao]]: Đếm click quảng cáo đúng một lần qua Flink, Kafka và Pinot (Uber, 2021)
 - 2021 · [[uber-2021-flipr-dynamic-config]]: Flipr: config động cho 700 service của Uber (Uber, 2021)
@@ -1365,6 +1370,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2024 · [[google-2024-genai-incident-response]]: Accelerating incident response using generative AI
 - 2024 · [[grab-2024-catwalk-tien-hoa]]: Catwalk qua năm giai đoạn: từ 8 model một năm tới khoảng 1.400 (Grab, 2024)
 - 2024 · [[grab-2024-giam-ram-sdk-config]]: SDK config của Grab: mọi service tải lại toàn bộ config mỗi phút (Grab, 2024)
+- 2024 · [[grab-2024-membership-temporal]]: Gói hội viên: từ SQS, cron và Redis lock sang Temporal (Grab, 2024)
 - 2024 · [[grab-2024-migrate-streaming]]: How we seamlessly migrated high volume real-time streaming traffic with zero data loss and duplication
 - 2024 · [[hrt-2024-python-type-annotations]]: Building Robust Codebases with Python's Type Annotations
 - 2024 · [[inngest-2024-queue-cong-bang]]: Queue công bằng cho nhiều tenant: mỗi function một queue, worker tự đi tìm việc (Inngest, 2024)
@@ -1613,6 +1619,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2026 · [[airbnb-2026-mussel-v2]]: Mussel v2: thay cả storage của key-value store mà không ngừng phục vụ (Airbnb, 2026)
 - 2026 · [[airbnb-2026-replay-database-workload]]: Beyond synthetic testing: Capturing and replaying real database workloads at Airbnb
 - 2026 · [[airbnb-2026-sitar-agent-sidecar-config]]: Sitar-agent: Building a reliable dynamic configuration sidecar at scale
+- 2026 · [[airbnb-2026-skipper-workflow-engine]]: Skipper: workflow engine là một thư viện, không phải một cluster (Airbnb, 2026)
 - 2026 · [[airbnb-2026-tu-vendor-den-tu-van-hanh-observability]]: From vendors to vanguard: Airbnb's hard-won lessons in observability ownership
 - 2026 · [[alibaba-2026-kafka-sang-iceberg]]: Real-Time Data Lake Ingestion Is Saying Goodbye to ETL: Architectural Subtraction from Kafka to Iceberg
 - 2026 · [[alibaba-2026-polardb-x-ha]]: Disaster Recovery for Databases: High-availability Architecture of PolarDB-X

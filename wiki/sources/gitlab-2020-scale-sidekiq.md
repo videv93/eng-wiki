@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "3. Hệ phân tán & độ tin cậy"
 url: "https://about.gitlab.com/blog/2020/06/24/scaling-our-use-of-sidekiq/"
 tags: "Sidekiq, Redis, BRPOP, queue, worker thread, Sidekiq role, queue selector, urgency, SLA queue, cpu-bound/memory-bound"
-concepts: ["event-driven-va-message-queue", "load-shedding-va-backpressure"]
+concepts: ["event-driven-va-message-queue", "load-shedding-va-backpressure", "job-queue-va-workflow"]
 fulltext: true
 ---
 # How we scaled async workload processing at GitLab.com using Sidekiq
@@ -38,5 +38,6 @@ fulltext: true
 - Nhiều queue × nhiều client có chi phí ẩn trên broker (ở đây là `BRPOP` của Redis).
 
 ## Liên quan
+- [[job-queue-va-workflow]]
 - [[event-driven-va-message-queue]] · [[load-shedding-va-backpressure]]
 - Cron đầu phút và tải tự gây ra ở GitLab: [[gitlab-2019-tyranny-of-the-clock]]

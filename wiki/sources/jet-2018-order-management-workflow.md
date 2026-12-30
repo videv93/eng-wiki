@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "3. Hệ phân tán & độ tin cậy"
 url: "https://medium.com/jettech/microservices-to-workflows-the-evolution-of-jets-order-management-system-9e5669bd53ab"
 tags: "Workflow engine, Order management, Event sourcing, Idempotency, DSL"
-concepts: ["order-inventory-va-reservation", "monolith-va-microservices", "event-sourcing-va-cqrs"]
+concepts: ["order-inventory-va-reservation", "monolith-va-microservices", "event-sourcing-va-cqrs", "job-queue-va-workflow"]
 fulltext: true
 ---
 # Hệ quản lý order của Jet: từ hàng chục microservice sang workflow (Jet, 2018)
@@ -44,5 +44,6 @@ Jet phải tự nuôi một platform. Throughput bị giới hạn bởi số pa
 - Khi phải deploy lúc workflow đang chạy thì ghim version cho từng lần chạy (vì nếu không, order dở dang sẽ gặp định nghĩa mới giữa chừng).
 
 ## Liên quan
+- [[job-queue-va-workflow]]
 - [[order-inventory-va-reservation]] · [[monolith-va-microservices]] · [[event-sourcing-va-cqrs]]
 - [[mercari-2019-giao-dich-thanh-toan]] (state machine cho giao dịch)

@@ -38,6 +38,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[feature-flag-va-dynamic-config]]
 - [[ha-tang-tim-kiem]]
 - [[hot-partition-va-thundering-herd]]
+- [[job-queue-va-workflow]]
 - [[load-shedding-va-backpressure]]
 - [[su-co-va-postmortem]]
 - [[xu-ly-su-co-va-on-call]]

@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "2. Lõi dữ liệu & mở rộng"
 url: "https://netflixtechblog.com/netflix-conductor-a-microservices-orchestrator-2e8d4771bf40"
 tags: "orchestration vs choreography, workflow engine, JSON DSL, Decider, state machine, dyno-queues, Dynomite, Elasticsearch, worker polling, idempotent, Amazon SWF, Step Functions"
-concepts: ["event-driven-va-message-queue", "monolith-va-microservices"]
+concepts: ["event-driven-va-message-queue", "monolith-va-microservices", "job-queue-va-workflow"]
 fulltext: true
 ---
 # Netflix Conductor: A microservices orchestrator
@@ -40,6 +40,7 @@ fulltext: true
 - Retry ở orchestrator chỉ an toàn khi task idempotent.
 
 ## Liên quan
+- [[job-queue-va-workflow]]
 - [[event-driven-va-message-queue]] · [[monolith-va-microservices]]
 - Quan sát workflow bất đồng bộ ở Netflix 2021: [[netflix-2021-observability-async-workflow]]
 - Priority queue cho workflow media ở Netflix 2022: [[netflix-2022-timestone-priority-queue]]

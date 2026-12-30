@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "3. Hệ phân tán & độ tin cậy"
 url: "https://www.inngest.com/blog/building-the-inngest-queue-pt-i-fairness-multi-tenancy"
 tags: "Multi-tenant queue, Fairness, Contention, Weighted shuffle"
-concepts: ["multi-tenancy-va-co-lap-tenant", "event-driven-va-message-queue"]
+concepts: ["multi-tenancy-va-co-lap-tenant", "event-driven-va-message-queue", "job-queue-va-workflow"]
 fulltext: true
 ---
 # Queue công bằng cho nhiều tenant: mỗi function một queue, worker tự đi tìm việc (Inngest, 2024)
@@ -46,5 +46,6 @@ Inngest phải tự xây queue từ đầu. Thứ tự giữa các function khô
 - Khi nhiều worker cùng đọc một danh sách ưu tiên thì thêm ngẫu nhiên có trọng số (vì thứ tự giống nhau khiến chúng giành cùng một việc).
 
 ## Liên quan
+- [[job-queue-va-workflow]]
 - [[multi-tenancy-va-co-lap-tenant]] · [[event-driven-va-message-queue]]
 - [[inngest-2024-queue-retrospective-thang-10]] (incident của chính queue này) · [[atlassian-2026-events-rail-webhook]] (công bằng giữa tenant ở nhiều lớp)

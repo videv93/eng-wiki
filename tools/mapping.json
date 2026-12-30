@@ -6969,6 +6969,36 @@
    "cache-va-invalidation",
    "data-placement-va-locality",
    "he-thong-do-tre-thap"
+  ],
+  "shopify-2017-checkout-throttle-phan-2": [
+   "load-shedding-va-backpressure",
+   "service-mesh-va-load-balancing"
+  ],
+  "gusto-2019-sidekiq-poison-pill": [
+   "job-queue-va-workflow",
+   "su-co-va-postmortem"
+  ],
+  "shopify-2021-background-jobs": [
+   "job-queue-va-workflow",
+   "idempotency-va-dedup",
+   "giao-dich-phan-tan",
+   "deploy-va-release-an-toan"
+  ],
+  "uber-2021-cadence-multi-tenant": [
+   "job-queue-va-workflow",
+   "multi-tenancy-va-co-lap-tenant",
+   "load-shedding-va-backpressure"
+  ],
+  "grab-2024-membership-temporal": [
+   "job-queue-va-workflow",
+   "idempotency-va-dedup",
+   "cron-va-scheduling"
+  ],
+  "airbnb-2026-skipper-workflow-engine": [
+   "job-queue-va-workflow",
+   "giao-dich-phan-tan",
+   "idempotency-va-dedup",
+   "nen-tang-noi-bo-cho-service"
   ]
  },
  "url_slug": {
@@ -8590,7 +8620,13 @@
   "https://www.uber.com/us/en/blog/load-balancing-handling-heterogeneous-hardware/": "uber-2024-can-tai-hardware-khac-nhau",
   "https://airbnb.tech/infrastructure/seamless-istio-upgrades-at-scale/": "airbnb-2025-nang-cap-istio",
   "https://www.linkedin.com/blog/engineering/infrastructure/scalable-multi-language-service-discovery-at-linkedin": "linkedin-2025-service-discovery-kafka-xds",
-  "https://engineering.zalando.com/posts/2026/06/client-side-load-balancing.html": "zalando-2026-client-side-load-balancing"
+  "https://engineering.zalando.com/posts/2026/06/client-side-load-balancing.html": "zalando-2026-client-side-load-balancing",
+  "https://shopify.engineering/surviving-flashes-of-high-write-traffic-using-scriptable-load-balancers-part-ii": "shopify-2017-checkout-throttle-phan-2",
+  "https://engineering.gusto.com/debugging-sidekiq-poison-pills/": "gusto-2019-sidekiq-poison-pill",
+  "https://shopify.engineering/high-availability-background-jobs": "shopify-2021-background-jobs",
+  "https://www.uber.com/us/en/blog/cadence-multi-tenant-task-processing/": "uber-2021-cadence-multi-tenant",
+  "https://engineering.grab.com/turbocharging-grabunlimited-with-temporal": "grab-2024-membership-temporal",
+  "https://airbnb.tech/infrastructure/skipper-building-airbnbs-embedded-workflow-engine/": "airbnb-2026-skipper-workflow-engine"
  },
  "skipped": {
   "https://engineering.zalando.com/posts/2016/07/scaling-our-tech-organization-and-architecture.html": "chỉ là link video talk, không có nội dung",
@@ -9052,6 +9088,10 @@
   "https://doordash.engineering/2018/11/05/contract-testing-with-pact/": "đợt 101: phần lớn là hướng dẫn cài Pact, đoạn code đã mất, không có số liệu hay lỗi gặp phải",
   "https://engineering.grab.com/service-mesh-evolution": "đợt 102: không có số đo hay mechanism, chủ yếu là lý do chọn Istio và lời kể chung",
   "https://github.blog/engineering/infrastructure/introducing-glb/": "đợt 102: trùng phần lớn với bài GLB Director 2018, bài sau chi tiết hơn",
-  "https://medium.com/expedia-group-tech/all-about-istio-proxy-5xx-issues-e0221b29e692": "đợt 102: không tải được (timeout hai lần)"
+  "https://medium.com/expedia-group-tech/all-about-istio-proxy-5xx-issues-e0221b29e692": "đợt 102: không tải được (timeout hai lần)",
+  "https://tech.scribd.com/blog/2020/sidekiq-incident-learnings.html": "đợt 103: 872 từ, dưới mức 1.000 từ của depth gate",
+  "https://www.uber.com/us/en/blog/open-source-orchestration-tool-cadence-overview/": "đợt 103: 637 từ, chỉ tóm bốn video",
+  "https://planetscale.com/blog/how-we-made-planetscale-background-jobs-self-healing-with-sidekiq": "đợt 103: 892 từ, dưới mức 1.000 từ của depth gate",
+  "https://medium.com/netflix-techblog/building-a-cross-platform-in-app-messaging-orchestration-service-86ba614f92d8": "đợt 103: không tải được (timeout hai lần)"
  }
 }

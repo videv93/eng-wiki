@@ -1,7 +1,7 @@
 ---
 type: concept
 name: Service mesh và load balancing
-sources: [meta-2016-dhcplb-load-balancer, vimeo-2016-bounded-load-consistent-hashing, monzo-2019-linkerd-sang-envoy, shopify-2017-checkout-throttle-phan-1, alibaba-2018-slb-dpdk, meta-2018-katran-l4-load-balancer, github-2018-glb-director, allegro-2020-service-mesh-envoy-control, snap-2020-service-mesh-multicloud, dropbox-2019-bandaid-load-balancing, slack-2021-websocket-sang-envoy, airbnb-2025-nang-cap-istio, dropbox-2020-nginx-sang-envoy, achievers-2022-service-mesh-phan-1, uber-2024-can-tai-hardware-khac-nhau, uber-2022-dynamic-subsetting, flyio-2022-consul-toan-cau, linkedin-2025-service-discovery-kafka-xds, doordash-2024-zone-aware-routing, zalando-2026-client-side-load-balancing, stripe-2026-data-plane-proxy]
+sources: [meta-2016-dhcplb-load-balancer, vimeo-2016-bounded-load-consistent-hashing, monzo-2019-linkerd-sang-envoy, shopify-2017-checkout-throttle-phan-1, alibaba-2018-slb-dpdk, meta-2018-katran-l4-load-balancer, github-2018-glb-director, allegro-2020-service-mesh-envoy-control, snap-2020-service-mesh-multicloud, dropbox-2019-bandaid-load-balancing, slack-2021-websocket-sang-envoy, airbnb-2025-nang-cap-istio, dropbox-2020-nginx-sang-envoy, achievers-2022-service-mesh-phan-1, uber-2024-can-tai-hardware-khac-nhau, uber-2022-dynamic-subsetting, flyio-2022-consul-toan-cau, linkedin-2025-service-discovery-kafka-xds, doordash-2024-zone-aware-routing, zalando-2026-client-side-load-balancing, stripe-2026-data-plane-proxy, shopify-2017-checkout-throttle-phan-2]
 ---
 # Service mesh và load balancing
 
@@ -17,6 +17,7 @@ Service A muốn gọi service B. Phải trả lời ba câu: B đang nằm ở 
 - **2016→2019 · Monzo:** Linkerd là phần lớn nhất của p99; đổi sang Envoy, giữ nguyên giao diện để quay lại được. [[monzo-2019-linkerd-sang-envoy]]
 - **2017 · Shopify:** throttle checkout ngay ở Nginx; queue thật ra là bốc thăm. [[shopify-2017-checkout-throttle-phan-1]]
 - **2017 · Alibaba:** L4 load balancer trên DPDK, sync session qua multicast để đổi máy không đứt kết nối. [[alibaba-2018-slb-dpdk]]
+- **2017 · Shopify:** phần 2: mỗi load balancer tự tính ngưỡng cho queue checkout, không cần datastore chung. [[shopify-2017-checkout-throttle-phan-2]]
 - **2018 · Facebook:** Katran chạy trong kernel bằng XDP, ở ngay trên máy backend. [[meta-2018-katran-l4-load-balancer]]
 - **2018 · GitHub:** director không giữ state; packet tới nhầm proxy được chuyển sang proxy thứ hai. [[github-2018-glb-director]]
 - **2018→2020 · Allegro:** mesh trên Mesos và VM, tự viết control plane, bật từng service bằng flag. [[allegro-2020-service-mesh-envoy-control]]

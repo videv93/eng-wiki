@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "1. Bức tranh tổng thể"
 url: "https://blog.cloudflare.com/workflows-v2/"
 tags: "Durable execution, Workflows, Durable Objects, Control plane, Singleton bottleneck, SousChef, Gatekeeper, Concurrency slot leasing, Batch mỗi giây, Alarm at-least-once, Source of truth, Agent-triggered workload, Live migration"
-concepts: ["hot-partition-va-thundering-herd", "batching-va-round-trip", "migration-khong-downtime"]
+concepts: ["hot-partition-va-thundering-herd", "batching-va-round-trip", "migration-khong-downtime", "job-queue-va-workflow"]
 fulltext: true
 ---
 # Rearchitecting the Workflows control plane for the agentic era
@@ -37,5 +37,6 @@ fulltext: true
 - Migrate bằng cách cho thành phần cũ đóng vai một thành phần của kiến trúc mới, thay vì chép dữ liệu đi.
 
 ## Liên quan
+- [[job-queue-va-workflow]]
 - [[anthropic-2025-multi-agent-research]] (agent chạy lâu, cần tiếp tục sau lỗi) · [[inngest-2023-durable-workflow-khong-can-queue]] · [[render-2026-workflows-data-pipeline]]
 - [[hot-partition-va-thundering-herd]] · [[batching-va-round-trip]] · [[migration-khong-downtime]]

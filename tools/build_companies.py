@@ -3727,6 +3727,32 @@ for k, add, story in [
 ]:
     name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
 
+# Đợt 103 (2026-12-29): topic job queue và workflow, cùng phần 2 của Shopify checkout throttle; 6 bài của 5 công ty, không có công ty mới
+for k, add, story in [
+ ("shopify", [
+  (2017, "3. Quy mô lớn", "Queue checkout công bằng, không giữ state, bằng một ngưỡng tự chỉnh.", "shopify-2017-checkout-throttle-phan-2"),
+  (2021, "4. Điều chỉnh", "Job dài tự checkpoint để dừng và chạy tiếp; extension open source.", "shopify-2021-background-jobs"),
+  ],
+ " Phần 2 kể cách làm queue đó công bằng mà không cần datastore: giờ tới nằm trong cookie, load balancer tự dời một ngưỡng [[shopify-2017-checkout-throttle-phan-2]]. Năm 2021, Shopify kể vì sao job dài phải tự checkpoint khi mỗi ngày deploy khoảng 40 lần [[shopify-2021-background-jobs]]."),
+ ("gusto", [
+  (2019, "2. Tăng trưởng", "Incident job độc trong Sidekiq; đổi Reliable Fetch sang Super Fetch.", "gusto-2019-sidekiq-poison-pill"),
+  ],
+ " Năm 2019, một job ngốn bộ nhớ làm đứng mọi job nền, vì cơ chế chống mất job luôn chạy lại nó trước tiên [[gusto-2019-sidekiq-poison-pill]]."),
+ ("uber", [
+  (2021, "3. Quy mô lớn", "Cadence xử lý task theo ưu tiên và queue ảo để cô lập từng khách.", "uber-2021-cadence-multi-tenant"),
+  ],
+ " Năm 2021, workflow engine Cadence được làm lại phần xử lý task để một team không làm chậm các team khác [[uber-2021-cadence-multi-tenant]]."),
+ ("grab", [
+  (2024, "3. Quy mô lớn", "Gói hội viên GrabUnlimited chuyển từ SQS và cron sang Temporal.", "grab-2024-membership-temporal"),
+  ],
+ " Năm 2024, hệ hội viên GrabUnlimited rời SQS, cron và Redis lock sang Temporal, incident đang mở giảm 80% [[grab-2024-membership-temporal]]."),
+ ("airbnb", [
+  (2026, "4. Điều chỉnh", "Skipper, workflow engine nhúng trong service, hơn 15 use case.", "airbnb-2026-skipper-workflow-engine"),
+  ],
+ " Năm 2026, Airbnb kể về Skipper, workflow engine chạy như một thư viện trong service thay vì một cluster riêng [[airbnb-2026-skipper-workflow-engine]]."),
+]:
+    name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
+
 for slug, (name, story, rows) in C.items():
     p = W / "companies" / f"{slug}.md"
     srcs = sorted({r[3] for r in rows}); assert all(s in src for s in srcs), slug
