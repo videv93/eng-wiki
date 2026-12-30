@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "2. Lõi dữ liệu & mở rộng"
 url: "https://engineering.fb.com/2022/03/07/core-infra/augmenting-flexible-paxos-logdevice/"
 tags: "LogDevice, Flexible Paxos, Multi-Paxos, Consensus, Quorum, Leader election, Recovery, Write set, ZooKeeper"
-concepts: ["failover-va-replica", "tu-dong-hoa-van-hanh"]
+concepts: ["failover-va-replica", "tu-dong-hoa-van-hanh", "consensus-va-consistency"]
 fulltext: true
 ---
 # Augmenting Flexible Paxos in LogDevice to improve read availability (2022)
@@ -35,5 +35,6 @@ fulltext: true
 - Quorum chỉ cần bao các node có thể đang giữ thao tác dở, không nhất thiết toàn bộ tập.
 
 ## Liên quan
+- [[consensus-va-consistency]]
 - [[failover-va-replica]] · [[tu-dong-hoa-van-hanh]]
 - [[meta-2017-logdevice]] · [[meta-2019-delos]] · [[meta-2021-power-loss-siren]]

@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "1. Bức tranh tổng thể"
 url: "https://medium.com/wix-engineering/6-event-driven-architecture-patterns-part-2-455cc73b22e1"
 tags: "Event-driven, Kafka, Retry topic, DLQ, Exactly-once, Kafka transaction"
-concepts: ["event-driven-va-message-queue", "giao-dich-phan-tan"]
+concepts: ["event-driven-va-message-queue", "giao-dich-phan-tan", "idempotency-va-dedup"]
 fulltext: true
 ---
 # 6 Event-Driven Architecture Patterns — Part 2
@@ -46,4 +46,5 @@ Event-driven bớt code mẫu (poll, lock), bền hơn (ít cascading failure), 
 ## Liên quan
 - [[event-driven-va-message-queue]]
 - [[giao-dich-phan-tan]]
+- [[idempotency-va-dedup]]
 - Cùng công ty: [[wix-2020-6-event-driven-patterns-phan-1]], [[wix-2022-cache-cross-region]]

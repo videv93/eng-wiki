@@ -31,6 +31,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[backup-va-restore]]
 - [[chon-database-theo-workload]]
 - [[connection-pooling-va-database-proxy]]
+- [[consensus-va-consistency]]
 - [[data-retention-va-xoa-du-lieu]]
 - [[do-tin-cay-va-multi-region]]
 - [[failover-va-replica]]

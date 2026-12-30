@@ -16,7 +16,7 @@ fulltext: true
 
 **[[appian]] · 2019 · 3. Quy mô lớn · Độ khó: Trung bình** — [bài gốc](https://careers.appian.com/blog/the-tech-corner/chaos-testing-a-distributed-system-with-jepsen/)
 
-> Phần 1 của series; phần 2: [[appian-2019-jepsen-chaos-testing-phan-2]]. Phần 3 (các lỗi tìm được và cách sửa) được hẹn nhưng không thấy trong sheet hay trên blog. Bài lấy từ Wayback.
+> Phần 1 của series; phần 2: [[appian-2019-jepsen-chaos-testing-phan-2]]. Phần 3 (các lỗi tìm được và cách sửa): [[appian-2019-jepsen-chaos-testing-phan-3]]. Bài lấy từ Wayback.
 
 ## Bối cảnh
 - Data store của Appian (nền tảng low-code) chọn **Consistency** khi phải đánh đổi theo CAP và cam kết **linearizability**: ghi xong thì mọi lần đọc bắt đầu sau đó phải thấy giá trị đó hoặc mới hơn; cộng read-your-own-writes, monotonic reads/writes.

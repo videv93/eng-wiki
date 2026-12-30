@@ -28,7 +28,7 @@ Model gợi ý xử lý riêng hàng trăm feature rồi mới ghép lại. Prof
 1. **Gộp op:** hàng trăm lần tra embedding thành một, dùng hash table trên GPU (cuCollections).
 2. **Gộp copy:** xếp mọi tensor vào một buffer cấp sẵn rồi copy một lần thay vì hàng trăm lần. P50 của bước copy từ 10 ms xuống dưới 1 ms.
 3. **CUDA Graph:** ghi lại cả lượt inference thành một graph tĩnh khi load model, sau đó chạy như một khối.
-4. **Batch lớn hơn:** bỏ tầng root chia nhỏ request của kiến trúc scatter-gather. Tầng này vốn giúp mỗi leaf giữ một shard dữ liệu, nhờ đó cache hit cao; để bù, họ dùng cache lai DRAM và SSD của CacheLib.
+4. **Batch lớn hơn:** bỏ root layer chia nhỏ request của kiến trúc scatter-gather. Layer này vốn giúp mỗi leaf giữ một shard dữ liệu, nhờ đó cache hit cao; để bù, họ dùng cache lai DRAM và SSD của CacheLib.
 
 ## Kết quả
 Model lớn gấp 77 lần chạy với latency thấp hơn 30% và throughput cao hơn 20%, chi phí không đổi. Trong một năm, engagement ở một bề mặt chính tăng 16%.

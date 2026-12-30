@@ -41,7 +41,7 @@ Cluster dự phòng để trống sẵn, vì dồn traffic sang một cluster đ
 RAID0 mất lớp bảo vệ trong từng máy. Roblox bù bằng cách tăng `acks` và số bản sao cho các use case quan trọng, có cả bản sao ở region khác. Bài không nêu số node, chi phí hay thời gian failover đo được.
 
 ## Bài học cho SWE
-- Khi hệ đã replicate giữa các máy thì xem lại lớp dự phòng trong từng máy (vì nó tốn I/O mà lớp trên bù được, miễn là `acks` và số bản sao đủ).
+- Khi hệ đã replicate giữa các máy thì xem lại lớp dự phòng trong từng máy (vì nó tốn I/O mà layer trên bù được, miễn là `acks` và số bản sao đủ).
 - Khi cần chỗ để failover thì giữ sẵn năng lực trống (vì chuyển sang cluster đang bận chỉ dời incident đi).
 
 ## Liên quan

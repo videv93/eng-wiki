@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "3. Hệ phân tán & độ tin cậy"
 url: "https://sre.google/sre-book/distributed-periodic-scheduling/"
 tags: "Cron, Paxos, Leader election, Idempotency, Thundering herd"
-concepts: ["cron-va-scheduling", "failover-va-replica"]
+concepts: ["cron-va-scheduling", "failover-va-replica", "consensus-va-consistency", "idempotency-va-dedup"]
 fulltext: true
 ---
 # Cron phân tán của Google: thà bỏ một lần còn hơn chạy hai lần (Google, 2016)
@@ -47,5 +47,7 @@ Log Paxos chỉ nằm trên đĩa cục bộ; mất cả ba máy thì mất ph�
 - Khi cho người dùng đặt lịch thì có lựa chọn "lúc nào cũng được" (vì nếu không họ sẽ chọn nửa đêm).
 
 ## Liên quan
+- [[consensus-va-consistency]]
+- [[idempotency-va-dedup]]
 - [[cron-va-scheduling]] · [[failover-va-replica]]
 - [[slack-2023-cron-tin-cay]] (dùng leader election có sẵn của Kubernetes)

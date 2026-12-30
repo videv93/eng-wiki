@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "4. Chuyên sâu & xu hướng mới"
 url: "https://jepsen.io/analyses/nats-2.12.1"
 tags: "Jepsen, NATS JetStream, Raft, at-least-once, linearizable, CAP, fsync mỗi 2 phút, LazyFS, crash OS, bitflip, snapshot hỏng, split-brain, mất dữ liệu"
-concepts: ["kiem-thu-do-tin-cay", "event-driven-va-message-queue", "failover-va-replica"]
+concepts: ["kiem-thu-do-tin-cay", "event-driven-va-message-queue", "failover-va-replica", "consensus-va-consistency"]
 fulltext: true
 ---
 # Jepsen: NATS 2.12.1
@@ -34,4 +34,5 @@ fulltext: true
 - "Ack" và "bền" phải nói về cùng một thứ; lịch fsync lười là đánh đổi phải ghi rõ.
 
 ## Liên quan
+- [[consensus-va-consistency]]
 - [[kiem-thu-do-tin-cay]] · [[event-driven-va-message-queue]] · [[failover-va-replica]]

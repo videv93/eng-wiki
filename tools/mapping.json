@@ -6786,6 +6786,52 @@
   "netflix-2011-benchmark-cassandra": [
    "key-value-store",
    "load-test-va-capacity"
+  ],
+  "monzo-2017-etcd-tu-phuc-hoi": [
+   "consensus-va-consistency",
+   "tu-dong-hoa-van-hanh",
+   "failover-va-replica"
+  ],
+  "zalando-2016-solr-khong-zookeeper": [
+   "consensus-va-consistency",
+   "ha-tang-tim-kiem",
+   "failover-va-replica"
+  ],
+  "chartio-2018-lock-chong-query-trung": [
+   "consensus-va-consistency",
+   "cache-va-invalidation"
+  ],
+  "appian-2019-jepsen-chaos-testing-phan-3": [
+   "consensus-va-consistency",
+   "kiem-thu-do-tin-cay",
+   "failover-va-replica",
+   "idempotency-va-dedup"
+  ],
+  "flyio-2022-consul-toan-cau": [
+   "consensus-va-consistency",
+   "do-tin-cay-va-multi-region"
+  ],
+  "materialize-2026-log-linearizable-read-committed": [
+   "consensus-va-consistency",
+   "giao-dich-phan-tan",
+   "migration-khong-downtime"
+  ],
+  "neon-2022-paxos-thay-raft": [
+   "consensus-va-consistency",
+   "tach-compute-va-storage",
+   "failover-va-replica"
+  ],
+  "redpanda-2022-raft-reconfiguration": [
+   "consensus-va-consistency",
+   "failover-va-replica"
+  ],
+  "segment-2017-dedup-kafka-rocksdb": [
+   "idempotency-va-dedup",
+   "event-driven-va-message-queue"
+  ],
+  "mixpanel-2019-dedup-luc-doc": [
+   "idempotency-va-dedup",
+   "pipeline-du-lieu-va-analytics"
   ]
  },
  "url_slug": {
@@ -8367,7 +8413,17 @@
   "https://www.uber.com/us/en/blog/optimizing-hdfs-with-datanode-local-cache/": "uber-2023-hdfs-datanode-cache",
   "https://www.uber.com/us/en/blog/balancing-hdfs-datanodes-in-the-uber-datalake/": "uber-2024-can-bang-hdfs-datanode",
   "https://www.uber.com/us/en/blog/dynamodb-to-docstore-migration/": "uber-2021-dynamodb-sang-docstore",
-  "https://medium.com/netflix-techblog/benchmarking-cassandra-scalability-on-aws-over-a-million-writes-per-second-39f45f066c9e": "netflix-2011-benchmark-cassandra"
+  "https://medium.com/netflix-techblog/benchmarking-cassandra-scalability-on-aws-over-a-million-writes-per-second-39f45f066c9e": "netflix-2011-benchmark-cassandra",
+  "https://medium.com/mixpaneleng/petabyte-scale-data-deduplication-mixpanel-engineering-e808c70c99f8": "mixpanel-2019-dedup-luc-doc",
+  "https://monzo.com/blog/2017/11/29/very-robust-etcd": "monzo-2017-etcd-tu-phuc-hoi",
+  "https://engineering.zalando.com/posts/2016/05/zookeeper-less-solr-architecture-aws.html": "zalando-2016-solr-khong-zookeeper",
+  "https://chartio.com/blog/eliminating-duplicate-queries-using-distributed-locking/": "chartio-2018-lock-chong-query-trung",
+  "https://careers.appian.com/blog/the-tech-corner/chaos-testing-a-distributed-system-with-jepsen-part-iii/": "appian-2019-jepsen-chaos-testing-phan-3",
+  "https://fly.io/blog/a-foolish-consistency/": "flyio-2022-consul-toan-cau",
+  "https://materialize.com/blog/building-a-linearizable-log-on-read-committed/": "materialize-2026-log-linearizable-read-committed",
+  "https://neon.com/blog/paxos": "neon-2022-paxos-thay-raft",
+  "https://www.redpanda.com/blog/raft-protocol-reconfiguration-solution": "redpanda-2022-raft-reconfiguration",
+  "https://segment.com/blog/exactly-once-delivery/": "segment-2017-dedup-kafka-rocksdb"
  },
  "skipped": {
   "https://engineering.zalando.com/posts/2016/07/scaling-our-tech-organization-and-architecture.html": "chỉ là link video talk, không có nội dung",
@@ -8817,6 +8873,12 @@
   "https://engineering.fb.com/2015/04/30/core-infra/parse-now-running-mongodb-on-rocksdb/": "đợt 97: chỉ là bài dẫn khoảng 200 từ",
   "https://www.uber.com/us/en/blog/mysql-to-myrocks-migration-in-uber-distributed-datastores/": "đợt 97: không tải được toàn văn",
   "https://medium.com/dream11-tech-blog/leaderboard-dream11-4efc6f93c23e": "đợt 97: không tải được toàn văn",
-  "https://engineering.fb.com/2021/06/21/data-infrastructure/tectonic-file-system/": "đợt 98: 424 từ, chỉ là bài dẫn tới paper"
+  "https://engineering.fb.com/2021/06/21/data-infrastructure/tectonic-file-system/": "đợt 98: 424 từ, chỉ là bài dẫn tới paper",
+  "https://shopify.engineering/mitigating-deadlocks-in-high-concurrency-environments": "đợt 99: 720 từ, quá ngắn",
+  "https://engineering.fb.com/2021/08/18/core-infra/ramp-tao/": "đợt 99: 375 từ, chỉ là bài dẫn tới paper",
+  "http://eng.tapjoy.com/blog-list/real-time-deduping-at-scale": "đợt 99: không tải được, trang gốc đã mất",
+  "https://medium.com/@andrewsumin/efficient-storage-how-we-went-down-from-50-pb-to-32-pb-99f9c61bf6b4": "đợt 99: không tải được",
+  "https://engineering.gosquared.com/distributed-locks-using-redis": "đợt 99: bài hướng dẫn chung về lock trên Redis, không có số liệu hay incident",
+  "https://www.scylladb.com/2026/06/24/raft-strong-consistency/": "đợt 99: bài giới thiệu tính năng của nhà cung cấp, không có số vận hành"
  }
 }

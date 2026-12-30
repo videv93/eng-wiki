@@ -414,6 +414,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[ci-va-build-quy-mo-lon]]
 - [[coding-agent-trong-engineering]]
 - [[compression]]
+- [[consensus-va-consistency]]
 - [[counter-va-aggregation-gan-dung]]
 - [[data-placement-va-locality]]
 - [[data-retention-va-xoa-du-lieu]]

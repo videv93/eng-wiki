@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "1. Bức tranh tổng thể"
 url: "https://blog.acolyer.org/2015/02/13/the-chubby-lock-service-for-loosely-coupled-distributed-systems/"
 tags: "Chubby, Lock service, Paxos, Leader election, Name service, Lease, Cache invalidation, Retry loop, Shared service"
-concepts: ["failover-va-replica", "nen-tang-noi-bo-cho-service", "cache-va-invalidation", "hot-partition-va-thundering-herd"]
+concepts: ["failover-va-replica", "nen-tang-noi-bo-cho-service", "cache-va-invalidation", "hot-partition-va-thundering-herd", "consensus-va-consistency"]
 fulltext: true
 ---
 # The Chubby lock service for loosely-coupled distributed systems
@@ -43,6 +43,7 @@ fulltext: true
 - Hệ được thiết kế cho A thường bị dùng chủ yếu cho B (khoá → name service); theo dõi cách dùng thật để thêm đường chuyên biệt.
 
 ## Liên quan
+- [[consensus-va-consistency]]
 - Cùng công ty: [[google-2020-meet-30x]] · [[google-2021-microservice-dependency]]
 - [[vitess-2022-vtorc]] (bầu primary tự động cho MySQL, dùng topology server)
 - [[failover-va-replica]] · [[nen-tang-noi-bo-cho-service]] · [[cache-va-invalidation]] · [[hot-partition-va-thundering-herd]]

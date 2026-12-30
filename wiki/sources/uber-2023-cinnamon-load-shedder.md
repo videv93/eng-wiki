@@ -40,7 +40,7 @@ Thử nghiệm năm 2023 trên hai instance, năng lực tổng khoảng 1.300 R
 
 ## Bài học cho SWE
 - Khi load shedder phải chạy trên hàng nghìn service thì bỏ tham số do người khai (vì chúng tốn công và lỗi thời).
-- Khi nhiều tầng cùng cắt tải thì truyền một mức ưu tiên từ edge (vì mỗi service tự quyết mà vẫn thống nhất bỏ cái gì).
+- Khi nhiều layer cùng cắt tải thì truyền một mức ưu tiên từ edge (vì mỗi service tự quyết mà vẫn thống nhất bỏ cái gì).
 
 ## Liên quan
 - [[load-shedding-va-backpressure]]

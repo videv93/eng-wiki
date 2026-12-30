@@ -42,7 +42,7 @@ Mỗi module chỉ cần đúng với bản ngay sau nó, nên thêm thay đổi
 - Mỗi phiên bản vẫn là code phải hiểu và giữ. Vì vậy mọi thay đổi API đều qua một vòng review nhẹ, để ít phải sửa về sau. Stripe cũng dự tính có ngày bỏ các bản cũ nhất.
 
 ## Bài học cho SWE
-- Khi phải giữ tương thích thì dồn khác biệt vào lớp chuyển đổi ở rìa (vì nằm trong logic chính thì mỗi tính năng mới đều phải nghĩ tới bản cũ).
+- Khi phải giữ tương thích thì dồn khác biệt vào transformation layer ở rìa (vì nằm trong logic chính thì mỗi tính năng mới đều phải nghĩ tới bản cũ).
 - Khi phát hành breaking change thì chia nhỏ (vì bước nâng cấp nhỏ mới có người chịu làm).
 
 ## Liên quan

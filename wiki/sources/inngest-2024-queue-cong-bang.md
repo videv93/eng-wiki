@@ -26,7 +26,7 @@ Trong một queue chung, khách A đẩy 5.000 job thì job duy nhất của kh�
 ## Vì sao worker kiểu cũ không hợp
 Worker thường phải khai báo trước nó nghe queue nào. Mỗi function một queue thì cứ có function mới là phải khởi động lại worker, có thể mỗi giây một lần. Gán cứng function cho worker cũng không được, vì worker có thể chết bất cứ lúc nào.
 
-## Thiết kế hai tầng
+## Thiết kế hai layer
 1. Mỗi function có queue riêng.
 2. Một queue cấp cao hơn giữ, cho từng function, thời điểm của job sớm nhất.
 3. Mọi worker đều đọc queue cấp cao để biết function nào đang có việc.

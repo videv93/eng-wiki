@@ -48,3 +48,4 @@ Hai cách kiểm trong bảng bổ sung cho nhau (nhận định của wiki): t�
 - Stripe và Uber đều không nêu chi phí lưu trữ của log giữ vĩnh viễn, hay cách rút gọn nó.
 - Đối soát với ngân hàng (file trễ, sai định dạng) mới chỉ được nhắc, chưa có bài mô tả cơ chế khớp lệnh.
 - Liên hệ: [[event-sourcing-va-cqrs]] (ledger là một dạng log bất biến), [[batching-va-round-trip]] và [[hot-partition-va-thundering-herd]] (tài khoản nóng), [[kiem-thu-do-tin-cay]].
+- Liên hệ: [[idempotency-va-dedup]] (không trừ tiền hai lần).

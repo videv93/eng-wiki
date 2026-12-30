@@ -35,7 +35,7 @@ Lưu file lớn thì dễ, lưu hàng tỉ file thì khó ở ba chỗ. **Metada
 - **2026 · Dropbox:** một service mới tạo volume gần rỗng; cần ba kiểu compaction cho ba mức đầy. [[dropbox-2026-compaction-magic-pocket]]
 - **2026 · LY Corporation:** nối hai HDFS khác kiểu chia namespace và khác đơn vị phân quyền sau sáp nhập. [[line-2026-noi-hai-hdfs]]
 - **2026 · LinkedIn:** đặt ba replica theo nhóm bảo trì, vá máy mà không phải chép dữ liệu. [[linkedin-2026-hdfs-block-placement]]
-- **2026 · Meta:** training AI đọc thẳng từ storage server, bỏ các lớp tra metadata chồng nhau. [[meta-2026-ai-storage-blueprint]]
+- **2026 · Meta:** training AI đọc thẳng từ storage server, bỏ các layer tra metadata chồng nhau. [[meta-2026-ai-storage-blueprint]]
 
 ## Các lựa chọn và đánh đổi
 | Lựa chọn | Được | Mất | Nguồn |
@@ -49,7 +49,7 @@ Lưu file lớn thì dễ, lưu hàng tỉ file thì khó ở ba chỗ. **Metada
 
 ## Quy tắc rút ra
 1. **Tìm bottleneck ở metadata trước.** Nó thường tới giới hạn trước đĩa: từ inode của NFS tới heap của NameNode. [[meta-2009-haystack-luu-tru-anh]] [[linkedin-2021-hdfs-exabyte]]
-2. **Giữ dữ liệu bất biến, sửa ở lớp trên.** Replication, cache và dọn dẹp đều đơn giản hơn. [[dropbox-2016-ben-trong-magic-pocket]]
+2. **Giữ dữ liệu bất biến, sửa ở layer trên.** Replication, cache và dọn dẹp đều đơn giản hơn. [[dropbox-2016-ben-trong-magic-pocket]]
 3. **Tính thời gian phục hồi trước khi tăng dung lượng mỗi máy hay mỗi cluster.** [[dropbox-2018-smr-magic-pocket]] [[yahoo-2015-cloud-object-store]]
 4. **Đĩa to hơn không nhanh hơn.** Theo dõi IOPS trên mỗi TB. [[uber-2023-hdfs-datanode-cache]] [[dropbox-2023-smr-storage]]
 5. **Theo dõi số byte vật lý trên mỗi byte sống.** Đó là chỗ một lỗi ở write path hiện ra khi chưa có gì hỏng. [[dropbox-2026-compaction-magic-pocket]]

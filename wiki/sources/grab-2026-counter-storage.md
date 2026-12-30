@@ -49,7 +49,7 @@ Replica giảm từ 3 xuống 2, nên hỏng nhiều AZ cùng lúc sẽ mất s�
 
 ## Bài học cho SWE
 - Khi đổi database thì thiết kế lại schema theo cách nó tính chi phí (vì số record rẻ ở hệ này có thể là RAM ở hệ kia).
-- Khi sắp đổi kho thì tách lớp truy cập dữ liệu thành một bước riêng (vì chỉ khi đó mới chạy hai kho song song được).
+- Khi sắp đổi kho thì tách data access layer thành một bước riêng (vì chỉ khi đó mới chạy hai kho song song được).
 
 ## Liên quan
 - [[counter-va-aggregation-gan-dung]] · [[migration-khong-downtime]] · [[chon-database-theo-workload]]

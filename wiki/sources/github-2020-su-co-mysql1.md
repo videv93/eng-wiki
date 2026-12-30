@@ -40,7 +40,7 @@ GitHub nói tách theo chức năng chỉ mua thêm thời gian; hướng tiếp
 Bài không nêu tỉ lệ request lỗi ở từng incident.
 
 ## Bài học cho SWE
-- Khi đặt giới hạn tài nguyên thì đọc lại giá trị thực tế của process đang chạy (vì tầng dưới có thể hạ nó mà không báo).
+- Khi đặt giới hạn tài nguyên thì đọc lại giá trị thực tế của process đang chạy (vì layer dưới có thể hạ nó mà không báo).
 - Khi mọi request đều chạm một bảng thì tách bảng đó sớm (vì bước gỡ JOIN tốn hàng tháng, không làm kịp trong incident).
 
 ## Liên quan

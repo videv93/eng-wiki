@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "3. Hệ phân tán & độ tin cậy"
 url: "https://medium.com/airbnb-engineering/avoiding-double-payments-in-a-distributed-payments-system-2981f6b070bb"
 tags: "idempotency, Orpheus, idempotency key, write repair, Pre-RPC/RPC/Post-RPC, lease, retryable, replica lag, sharded master, eventual consistency"
-concepts: ["giao-dich-phan-tan", "failover-va-replica"]
+concepts: ["giao-dich-phan-tan", "failover-va-replica", "idempotency-va-dedup"]
 fulltext: true
 ---
 # Avoiding Double Payments in a Distributed Payments System
@@ -41,5 +41,6 @@ fulltext: true
 - Cái giá: client phức tạp hơn và API phải tách thành ba khúc, không phải lúc nào cũng tự nhiên.
 
 ## Liên quan
+- [[idempotency-va-dedup]]
 - [[giao-dich-phan-tan]] · [[failover-va-replica]]
 - Báo cáo tài chính phía offline: [[airbnb-2017-financial-reporting]]

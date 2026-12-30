@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "4. Chuyên sâu & xu hướng mới"
 url: "https://jepsen.io/analyses/redpanda-21.10.1"
 tags: "Jepsen, Redpanda, Kafka protocol, Raft, acks=all, fsync, idempotence, duplicate write, transaction, read_committed, G0, G1a, G1c, aborted read, lost write, exactly-once, membership change, decommission"
-concepts: ["kiem-thu-do-tin-cay", "event-driven-va-message-queue", "giao-dich-phan-tan"]
+concepts: ["kiem-thu-do-tin-cay", "event-driven-va-message-queue", "giao-dich-phan-tan", "idempotency-va-dedup"]
 fulltext: true
 ---
 # Jepsen: Redpanda 21.10.1
@@ -38,6 +38,7 @@ fulltext: true
 - Tắt auto-commit, `auto.offset.reset=earliest`, replication ≥ 3 cho metadata nội bộ là các cấu hình Jepsen khuyến nghị.
 
 ## Liên quan
+- [[idempotency-va-dedup]]
 - [[kiem-thu-do-tin-cay]] · [[event-driven-va-message-queue]] · [[giao-dich-phan-tan]]
 - Báo cáo Jepsen về Kafka 0.8 (2013): [[jepsen-2013-kafka-0-8]]
 - Incident production của Redpanda: [[redpanda-2025-su-co-gcp]]

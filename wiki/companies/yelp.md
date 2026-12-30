@@ -34,6 +34,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[chi-phi-ha-tang]]
 - [[ci-va-build-quy-mo-lon]]
 - [[connection-pooling-va-database-proxy]]
+- [[consensus-va-consistency]]
 - [[deploy-va-release-an-toan]]
 - [[do-tin-cay-va-multi-region]]
 - [[doi-ngon-ngu-va-runtime]]

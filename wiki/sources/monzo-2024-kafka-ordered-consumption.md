@@ -21,7 +21,7 @@ fulltext: true
 Phần lớn consumer ở Monzo không cần thứ tự nên dùng chế độ "unordered concurrent". Nhưng một số batch lớn về thanh toán cần thứ tự (tiền lương vào phải xử lý trước lệnh trừ tiền) hoặc loại trừ lẫn nhau theo key. Chúng chỉ còn hai cách: đọc tuần tự và thêm partition, hoặc chạy song song rồi lấy distributed lock cho từng key, rất đắt.
 
 ## Vì sao không thêm partition
-- Làm sai thứ tự thao tác có thể khiến consumer nhảy tới offset mới nhất và bỏ qua message.
+- Khi thêm partition, nếu consumer chưa rebalance xong mà producer đã ghi vào partition mới thì consumer nhảy tới offset mới nhất và bỏ qua message.
 - Partition tốn metadata và CPU, rebalance đắt hơn, và không gỡ bớt được.
 - Buộc chạy nhiều pod nhỏ.
 - Không giúp gì cho backlog đã nằm sẵn trong topic.
