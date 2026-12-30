@@ -1,7 +1,7 @@
 ---
 type: concept
 name: API gateway và BFF
-sources: [soundcloud-2021-bff, soundcloud-2021-value-added-services, soundcloud-2021-domain-gateway, netflix-2020-graphql-federation, zalando-2021-graphql-ubff, uber-2021-scale-api-gateway, dream11-2021-graphql-at-scale, tinder-2022-api-gateway, canva-2024-su-co-api-gateway, canva-2021-rsocket-gateway, stripe-2017-api-versioning, cloudflare-2025-audit-log-tu-dong]
+sources: [soundcloud-2021-bff, soundcloud-2021-value-added-services, soundcloud-2021-domain-gateway, netflix-2020-graphql-federation, zalando-2021-graphql-ubff, uber-2021-scale-api-gateway, dream11-2021-graphql-at-scale, tinder-2022-api-gateway, canva-2024-su-co-api-gateway, canva-2021-rsocket-gateway, stripe-2017-api-versioning, cloudflare-2025-audit-log-tu-dong, uber-2021-kien-truc-api-gateway]
 ---
 # API gateway và BFF
 
@@ -18,6 +18,7 @@ Mọi app cần một cửa vào: xác thực, rate limiting, gom dữ liệu t�
 - **2021 · SoundCloud:** khi service đó phục vụ nhiều domain thì tách thành gateway theo domain. [[soundcloud-2021-domain-gateway]]
 - **2021 · Uber:** hơn 1.500 endpoint trong một gateway sinh từ config; nghẽn ở build và merge conflict, không ở traffic. [[uber-2021-scale-api-gateway]]
 - **2021 · Canva:** gateway cho connection dài phải biết từng máy backend và tự đóng dần connection khi deploy. [[canva-2021-rsocket-gateway]]
+- **2021 · Uber:** Edge Gateway: khai báo trên UI, sinh thành code Go; mỗi request qua protocol manager, middleware, handler, client. Rate limit phải chuyển ra config store để khỏi deploy lại. [[uber-2021-kien-truc-api-gateway]]
 - **2022 · Tinder:** framework chung, mỗi team một instance dựng bằng cấu hình. [[tinder-2022-api-gateway]]
 - **2024 · Canva:** 1,5 triệu request/giây dồn vào gateway cùng lúc; mọi task chết trong hai phút và cả site ngừng. [[canva-2024-su-co-api-gateway]]
 - **2025 · Cloudflare:** gateway stream request sang một Worker để ghi audit log tự động, trường nhạy cảm bị xoá theo OpenAPI schema. [[cloudflare-2025-audit-log-tu-dong]]
@@ -37,6 +38,7 @@ Mọi app cần một cửa vào: xác thực, rate limiting, gom dữ liệu t�
 3. **Phần chung là thư viện hay framework, không nhất thiết là một process.** [[soundcloud-2021-bff]] [[tinder-2022-api-gateway]]
 4. **Chia deployment để khoanh lỗi,** kể cả khi code chung. [[zalando-2021-graphql-ubff]]
 5. **Gateway phải biết từ chối tải.** Nó hỏng là mọi thứ hỏng. [[canva-2024-su-co-api-gateway]]
+6. **Sinh code cho gateway thì để phần hay đổi (rate limit) ở config động,** và chỉ giải mã payload khi thật sự phải đổi giao thức. [[uber-2021-kien-truc-api-gateway]]
 
 ## Câu hỏi mở
 - Hai hướng ngược nhau cùng giai đoạn: Netflix chia một graph cho nhiều service, Zalando gom nhiều BFF về một service. Chưa có nguồn nêu ngưỡng số team để chọn bên nào.

@@ -6596,6 +6596,73 @@
   "dropbox-2024-chon-model-semantic-search": [
    "vector-search-va-index-ann",
    "ha-tang-tim-kiem"
+  ],
+  "cloudflare-2023-su-co-control-plane": [
+   "su-co-va-postmortem",
+   "do-tin-cay-va-multi-region",
+   "hot-partition-va-thundering-herd"
+  ],
+  "neon-2024-su-co-pageserver": [
+   "su-co-va-postmortem",
+   "failover-va-replica",
+   "tu-dong-hoa-van-hanh"
+  ],
+  "allegro-2018-su-co-khuyen-mai-1-zloty": [
+   "su-co-va-postmortem",
+   "load-test-va-capacity",
+   "load-shedding-va-backpressure"
+  ],
+  "allegro-2023-lmdb-khoa-ghi-khi-doc": [
+   "su-co-va-postmortem",
+   "observability-va-monitoring"
+  ],
+  "grab-2017-redis-key-het-han-tren-replica": [
+   "cache-va-invalidation",
+   "failover-va-replica"
+  ],
+  "shopify-2022-chung-chi-goc-het-han": [
+   "su-co-va-postmortem",
+   "bao-mat-ha-tang-va-secret",
+   "deploy-va-release-an-toan"
+  ],
+  "render-2024-su-co-restart-toan-bo": [
+   "su-co-va-postmortem",
+   "deploy-va-release-an-toan",
+   "cell-based-va-blast-radius"
+  ],
+  "railway-2026-gcp-khoa-tai-khoan": [
+   "su-co-va-postmortem",
+   "do-tin-cay-va-multi-region",
+   "cache-va-invalidation"
+  ],
+  "github-2020-su-co-mysql1": [
+   "su-co-va-postmortem",
+   "sharding-va-tach-database",
+   "connection-pooling-va-database-proxy"
+  ],
+  "netflix-2012-su-co-aws-thang-10": [
+   "su-co-va-postmortem",
+   "do-tin-cay-va-multi-region"
+  ],
+  "mozilla-2019-chung-chi-add-on-chi-tiet": [
+   "su-co-va-postmortem",
+   "bao-mat-ha-tang-va-secret",
+   "deploy-va-release-an-toan"
+  ],
+  "trivago-2022-failover-region": [
+   "do-tin-cay-va-multi-region",
+   "load-test-va-capacity",
+   "load-shedding-va-backpressure"
+  ],
+  "uber-2021-kien-truc-api-gateway": [
+   "api-gateway-va-bff"
+  ],
+  "cloudflare-2023-af-xdp-race": [
+   "hardware-failure-va-data-corruption"
+  ],
+  "linkedin-2025-fishdb": [
+   "realtime-va-fan-out",
+   "doi-ngon-ngu-va-runtime"
   ]
  },
  "url_slug": {
@@ -8133,7 +8200,23 @@
   "https://blog.cloudflare.com/building-vectorize-a-distributed-vector-database-on-cloudflare-developer-platform/": "cloudflare-2024-vectorize",
   "https://airbnb.tech/ai-ml/embedding-based-retrieval-for-airbnb-search/": "airbnb-2025-embedding-based-retrieval",
   "https://www.linkedin.com/blog/engineering/ai/semantic-search-for-ai-agents-at-scale-retrieval-and-ranking-for-linkedins-hiring-assistant": "linkedin-2026-muse-semantic-search",
-  "https://dropbox.tech/machine-learning/selecting-model-semantic-search-dropbox-ai": "dropbox-2024-chon-model-semantic-search"
+  "https://dropbox.tech/machine-learning/selecting-model-semantic-search-dropbox-ai": "dropbox-2024-chon-model-semantic-search",
+  "https://blog.cloudflare.com/post-mortem-on-cloudflare-control-plane-and-analytics-outage/": "cloudflare-2023-su-co-control-plane",
+  "https://neon.com/blog/incident-review-pageserver-outage-in-us-east-1": "neon-2024-su-co-pageserver",
+  "https://blog.allegro.tech/2018/08/postmortem-why-allegro-went-down.html": "allegro-2018-su-co-khuyen-mai-1-zloty",
+  "https://blog.allegro.tech/2023/12/lmdb-postmortem.html": "allegro-2023-lmdb-khoa-ghi-khi-doc",
+  "https://engineering.grab.com/a-key-expired-in-redis-you-wont-believe-what-happened-next": "grab-2017-redis-key-het-han-tren-replica",
+  "https://shopify.engineering/that-old-certificate-expired-and-started-an-outage-this-is-what-happened-next": "shopify-2022-chung-chi-goc-het-han",
+  "https://render.com/blog/root-cause-analysis-extended-service-disruption-3-26-24": "render-2024-su-co-restart-toan-bo",
+  "https://blog.railway.com/p/incident-report-may-19-2026-gcp-account-outage": "railway-2026-gcp-khoa-tai-khoan",
+  "https://github.blog/2020-03-26-february-service-disruptions-post-incident-analysis/": "github-2020-su-co-mysql1",
+  "https://medium.com/netflix-techblog/post-mortem-of-october-22-2012-aws-degradation-efcee3ab40d5": "netflix-2012-su-co-aws-thang-10",
+  "https://hacks.mozilla.org/2019/05/technical-details-on-the-recent-firefox-add-on-outage/": "mozilla-2019-chung-chi-add-on-chi-tiet",
+  "https://tech.trivago.com/post/2022-06-10-how-to-survive-a-regional-outage": "trivago-2022-failover-region",
+  "https://eng.uber.com/architecture-api-gateway/": "uber-2021-kien-truc-api-gateway",
+  "https://blog.cloudflare.com/a-debugging-story-corrupt-packets-in-af_xdp-kernel-bug-or-user-error/": "cloudflare-2023-af-xdp-race",
+  "https://www.linkedin.com/blog/engineering/infrastructure/fishdb-a-generic-retrieval-engine-for-scaling-linkedins-feed": "linkedin-2025-fishdb",
+  "https://netflixtechblog.com/post-mortem-of-october-22-2012-aws-degradation-efcee3ab40d5": "netflix-2012-su-co-aws-thang-10"
  },
  "skipped": {
   "https://engineering.zalando.com/posts/2016/07/scaling-our-tech-organization-and-architecture.html": "chỉ là link video talk, không có nội dung",
@@ -8571,6 +8654,9 @@
   "https://shopify.engineering/skypilot": "đợt 95: không có số liệu quy mô hay chỗ hỏng",
   "https://dropbox.tech/machine-learning/how-low-bit-inference-enables-efficient-ai": "đợt 95: tổng quan về quantization, không có số liệu của chính Dropbox",
   "https://weaviate.io/blog/hfresh": "đợt 95: nhà cung cấp mô tả tính năng của mình, không phải vận hành hay incident",
-  "https://weaviate.io/blog/pathseer-filtered-vector-search": "đợt 95: nhà cung cấp benchmark tính năng của mình, không phải vận hành hay incident"
+  "https://weaviate.io/blog/pathseer-filtered-vector-search": "đợt 95: nhà cung cấp benchmark tính năng của mình, không phải vận hành hay incident",
+  "https://neon.com/blog/postmortem-delayed-start-compute-operations": "đợt 96: 913 từ, dưới ngưỡng",
+  "https://eng.lyft.com/improving-web-vulnerability-management-through-automation-2631570d8415": "đợt 96: không tải được toàn văn",
+  "https://blog.gds-gov.tech/software-bill-of-materials-sbom-c13c800abaa1": "đợt 96: không tải được toàn văn"
  }
 }

@@ -3394,6 +3394,67 @@ for k, add, story in [
 ]:
     name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
 
+# Đợt 96 (2026-12-29): topic incident và postmortem cùng các bài còn lại; 15 bài của 13 công ty, không có công ty mới
+LABEL[("shopify", 2021, "shopify-2022-chung-chi-goc-het-han")] = "2021"
+LABEL[("trivago", 2020, "trivago-2022-failover-region")] = "2020→2022"
+for k, add, story in [
+ ("cloudflare", [
+  (2023, "3. Quy mô lớn", "Control plane và analytics gián đoạn gần hai ngày vì một data center mất điện và dependency ẩn vào Kafka, ClickHouse ở đó.", "cloudflare-2023-su-co-control-plane"),
+  (2023, "3. Quy mô lớn", "Truy packet hỏng trong AF_XDP tới một race ở driver `veth` của kernel, bằng ftrace.", "cloudflare-2023-af-xdp-race"),
+  ],
+ " Tháng 11/2023, một data center mất điện làm lộ ra những dependency chưa ai diễn tập trong control plane [[cloudflare-2023-su-co-control-plane]]. Cùng năm, một lỗi packet hỏng dẫn team tới một race trong kernel Linux [[cloudflare-2023-af-xdp-race]]."),
+ ("neon", [
+  (2024, "3. Quy mô lớn", "Một pageserver chết, 17.037 project phải chuyển bằng script; storage controller tự chuyển trong vài giây.", "neon-2024-su-co-pageserver"),
+  ],
+ " Năm 2024, một pageserver chết cho thấy control plane kiểu queue không hợp với máy có thể hỏng, và Neon đẩy nhanh việc chuyển sang storage controller [[neon-2024-su-co-pageserver]]."),
+ ("allegro", [
+  (2018, "3. Quy mô lớn", "Khuyến mãi 1 złoty làm sập 20 phút: tài nguyên bị đặt trước hết dù CPU và RAM còn thừa.", "allegro-2018-su-co-khuyen-mai-1-zloty"),
+  (2023, "3. Quy mô lớn", "Proxy nginx + ModSecurity treo vì mở transaction ghi khi đọc LMDB; tìm ra bằng eBPF.", "allegro-2023-lmdb-khoa-ghi-khi-doc"),
+  ],
+ " Năm 2018, một khuyến mãi làm site sập 20 phút vì cluster đặt trước tài nguyên quá tay [[allegro-2018-su-co-khuyen-mai-1-zloty]]. Năm 2023, Allegro kể việc truy một lock ẩn trong proxy mà metric đổ cho network [[allegro-2023-lmdb-khoa-ghi-khi-doc]]."),
+ ("grab", [
+  (2017, "2. Tăng trưởng", "Dữ liệu cũ tới 60 phút vì replica Redis 2.x vẫn trả key đã hết hạn.", "grab-2017-redis-key-het-han-tren-replica"),
+  ],
+ " Năm 2017, Grab phát hiện replica Redis trả cả key đã hết hạn [[grab-2017-redis-key-het-han-tren-replica]]."),
+ ("shopify", [
+  (2021, "3. Quy mô lớn", "Chứng chỉ gốc của Let's Encrypt hết hạn làm hỏng kết nối nội bộ; lock deploy giữ monolith sống.", "shopify-2022-chung-chi-goc-het-han"),
+  ],
+ " Tháng 9/2021, một chứng chỉ gốc hết hạn suýt làm sập toàn bộ, và việc lock deploy sớm đã chặn lại [[shopify-2022-chung-chi-goc-het-han]]."),
+ ("render", [
+  (2024, "3. Quy mô lớn", "Một thay đổi restart mọi workload; service có đĩa mất tới gần bốn giờ vì rate limit tháo gắn đĩa.", "render-2024-su-co-restart-toan-bo"),
+  ],
+ " Năm 2024, một thay đổi ở control plane restart mọi workload và kéo theo việc siết quyền, tháo gắn đĩa theo batch [[render-2024-su-co-restart-toan-bo]]."),
+ ("railway", [
+  (2026, "3. Quy mô lớn", "GCP khoá tài khoản; cache định tuyến hết hạn làm mọi region mất traffic, khoảng 8 giờ.", "railway-2026-gcp-khoa-tai-khoan"),
+  ],
+ " Tháng 5/2026, Google Cloud khoá tài khoản và Railway bắt đầu bỏ phụ thuộc của data plane vào một nhà cung cấp [[railway-2026-gcp-khoa-tai-khoan]]."),
+ ("github", [
+  (2020, "4. Điều chỉnh", "Bốn incident quanh cluster `mysql1`; tách bảng `abilities` bằng Vitess, tải master giảm 20%.", "github-2020-su-co-mysql1"),
+  ],
+ " Tháng 2/2020, bốn incident quanh cluster MySQL gốc thúc đẩy việc tách database [[github-2020-su-co-mysql1]]."),
+ ("netflix", [
+  (2012, "2. Tăng trưởng", "EBS suy giảm ở một zone của AWS; rút traffic khỏi zone trong 20 phút.", "netflix-2012-su-co-aws-thang-10"),
+  ],
+ " Tháng 10/2012, Netflix rút được một zone hỏng trong 20 phút nhờ đã diễn tập [[netflix-2012-su-co-aws-thang-10]]."),
+ ("mozilla", [
+  (2019, "3. Quy mô lớn", "Chi tiết kỹ thuật: thay chứng chỉ trung gian cùng public key, phát qua system add-on.", "mozilla-2019-chung-chi-add-on-chi-tiet"),
+  ],
+ " Bài kỹ thuật cùng năm kể cách cứu hơn 15.000 add-on mà không phải ký lại [[mozilla-2019-chung-chi-add-on-chi-tiet]]."),
+ ("trivago", [
+  (2020, "3. Quy mô lớn", "Định tuyến toàn cầu thay cho shard theo locale; diễn tập mất region từ hè 2021.", "trivago-2022-failover-region"),
+  ],
+ " Từ cuối 2020 tới 2021, trivago bỏ shard theo locale để region nào cũng thay nhau được, rồi diễn tập mất region [[trivago-2022-failover-region]]."),
+ ("uber", [
+  (2021, "3. Quy mô lớn", "Edge Gateway: cấu hình trên UI, sinh thành code Go; bốn tầng xử lý mỗi request.", "uber-2021-kien-truc-api-gateway"),
+  ],
+ " Năm 2021, Uber mô tả bên trong Edge Gateway, nơi cấu hình được sinh thành code Go [[uber-2021-kien-truc-api-gateway]]."),
+ ("linkedin", [
+  (2025, "4. Điều chỉnh", "FishDB (Rust) thay FollowFeed (Java): gấp đôi QPS mỗi host, phần cứng cho feed giảm 50%.", "linkedin-2025-fishdb"),
+  ],
+ " Năm 2025, FishDB viết bằng Rust thay FollowFeed sau gần mười năm [[linkedin-2025-fishdb]]."),
+]:
+    name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
+
 for slug, (name, story, rows) in C.items():
     p = W / "companies" / f"{slug}.md"
     srcs = sorted({r[3] for r in rows}); assert all(s in src for s in srcs), slug

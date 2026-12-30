@@ -1,7 +1,7 @@
 ---
 type: concept
 name: Cell-based và blast radius
-sources: [amazon-2020-shuffle-sharding-route-53, amazon-2020-static-stability-az, grafana-2021-shuffle-sharding-cortex, slack-2023-kien-truc-cell, doordash-2024-zone-aware-routing, redpanda-2025-su-co-gcp, uber-2026-m3db-subcluster]
+sources: [amazon-2020-shuffle-sharding-route-53, amazon-2020-static-stability-az, grafana-2021-shuffle-sharding-cortex, slack-2023-kien-truc-cell, doordash-2024-zone-aware-routing, redpanda-2025-su-co-gcp, uber-2026-m3db-subcluster, render-2024-su-co-restart-toan-bo]
 ---
 # Cell-based và blast radius
 
@@ -14,6 +14,7 @@ Thêm bản sao chống được một máy hỏng. Nó không chống được 
 - **2021 · Grafana Labs:** áp dụng shuffle sharding cho Cortex; mô phỏng để chọn số node mỗi tenant giữa cô lập và cân tải. [[grafana-2021-shuffle-sharding-cortex]]
 - **2021→2023 · Slack:** một AZ lỗi chập chờn mà multi-AZ không che được; biến AZ thành cell và thêm nút rút traffic. [[slack-2023-kien-truc-cell]]
 - **2024 · DoorDash:** cell cô lập nhiều AZ; ưu tiên gọi trong AZ, lần này vì chi phí truyền dữ liệu. [[doordash-2024-zone-aware-routing]]
+- **2024 · Render:** code control plane chỉ cần chạm vài tài nguyên nhưng có quyền restart mọi service của khách, ở mọi region. [[render-2024-su-co-restart-toan-bo]]
 - **2025 · Redpanda (nhà cung cấp):** GCP sập toàn cầu mà cluster của khách vẫn chạy, vì mỗi cluster tự chứa metadata của nó. [[redpanda-2025-su-co-gcp]]
 - **2026 · Uber:** chia cluster M3DB thành subcluster không chung shard, để một node hỏng không kéo phần lớn cluster vào việc phục hồi. [[uber-2026-m3db-subcluster]]
 

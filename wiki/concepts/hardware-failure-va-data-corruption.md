@@ -1,7 +1,7 @@
 ---
 type: concept
 name: Hardware failure và data corruption
-sources: [meta-2014-ios-file-corruption, meta-2014-hdfs-raid, dropbox-2016-pocket-watch, meta-2017-halo-hardware-analytics, cloudflare-2018-loi-cpu-broadwell, yelp-2018-black-box-auditing, meta-2020-hardware-remediation, meta-2021-silent-data-corruption, discord-2022-super-disk, meta-2022-silent-errors, rubrik-2026-cpu-tinh-sai, redpanda-2026-kafka-compaction-lech-replica]
+sources: [meta-2014-ios-file-corruption, meta-2014-hdfs-raid, dropbox-2016-pocket-watch, meta-2017-halo-hardware-analytics, cloudflare-2018-loi-cpu-broadwell, yelp-2018-black-box-auditing, meta-2020-hardware-remediation, meta-2021-silent-data-corruption, discord-2022-super-disk, meta-2022-silent-errors, rubrik-2026-cpu-tinh-sai, redpanda-2026-kafka-compaction-lech-replica, cloudflare-2023-af-xdp-race]
 ---
 # Hardware failure và data corruption
 
@@ -19,6 +19,7 @@ Máy chết thì dễ thấy, và replica lo được. Khó hơn là máy **vẫ
 - **2021 · Facebook:** một core tính sai một phép luỹ thừa, làm mất file mà không báo lỗi. [[meta-2021-silent-data-corruption]]
 - **2022 · Discord:** ghép Local SSD với Persistent Disk, vì ScyllaDB tự tắt khi gặp bad sector. [[discord-2022-super-disk]]
 - **2022 · Meta:** tìm CPU lỗi bằng test lúc bảo trì và test ngắn trong production. [[meta-2022-silent-errors]]
+- **2023 · Cloudflare:** packet hỏng trong AF_XDP: race ở driver `veth` làm lộ ô queue chưa được ghi, một frame bị dùng hai lần. Bắt được nhờ ftrace dạng vòng tròn và giá trị đánh dấu. [[cloudflare-2023-af-xdp-race]]
 - **2024→2026 · Rubrik:** một lệnh CPU sai một bit làm dữ liệu mã hoá không mở được. [[rubrik-2026-cpu-tinh-sai]]
 - **2026 · Redpanda:** compaction của Kafka xoá tombstone quá sớm, replica quay lại mang dữ liệu đã xoá. [[redpanda-2026-kafka-compaction-lech-replica]]
 
@@ -37,6 +38,7 @@ Máy chết thì dễ thấy, và replica lo được. Khó hơn là máy **vẫ
 3. **Giữ checksum độc lập với định dạng lưu.** Nó vừa phát hiện vừa giúp khôi phục. [[rubrik-2026-cpu-tinh-sai]]
 4. **Cố ý làm hỏng để thử phép kiểm.** [[dropbox-2016-pocket-watch]]
 5. **Xoá vĩnh viễn thì cần mọi replica xác nhận,** không chỉ chờ hết giờ. [[redpanda-2026-kafka-compaction-lech-replica]]
+6. **Lỗi hiếm thì ghi vòng tròn và dừng lúc phát hiện sai;** chọn điều kiện kiểm tra chặt nhất để dừng gần chỗ hỏng. [[cloudflare-2023-af-xdp-race]]
 
 ## Câu hỏi mở
 - Bao nhiêu phần là phần cứng, bao nhiêu là bug phần mềm: chưa có nguồn nào thống kê trên cùng một hệ.
