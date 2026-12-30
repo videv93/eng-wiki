@@ -1,7 +1,7 @@
 ---
 type: concept
 name: Storage engine và compaction
-sources: [meta-2013-rocksdb, yahoo-2015-sherpa-rocksdb, meta-2016-myrocks, yelp-2016-quang-cao-cassandra, meta-2017-innodb-sang-myrocks, indeed-2018-mph-key-value-bat-bien, linkedin-2019-ambry-compaction, quora-2021-hbase-sang-myrocks, uber-2024-myrocks-differential-backup, qdrant-2025-gridstore, cockroach-2026-pebble-value-separation, redpanda-2026-kafka-compaction-lech-replica, scylladb-2026-trie-index, dropbox-2026-compaction-magic-pocket]
+sources: [meta-2013-rocksdb, yahoo-2015-sherpa-rocksdb, meta-2016-myrocks, yelp-2016-quang-cao-cassandra, meta-2017-innodb-sang-myrocks, indeed-2018-mph-key-value-bat-bien, linkedin-2019-ambry-compaction, quora-2021-hbase-sang-myrocks, uber-2024-myrocks-differential-backup, qdrant-2025-gridstore, cockroach-2026-pebble-value-separation, redpanda-2026-kafka-compaction-lech-replica, scylladb-2026-trie-index, dropbox-2026-compaction-magic-pocket, warpstream-2024-compacted-topic-hai-luot-doc]
 ---
 # Storage engine và compaction
 
@@ -18,6 +18,7 @@ Dưới mọi database là một storage engine quyết định byte nằm ở �
 - **2019 · LinkedIn:** log một file của Ambry cần chỗ tạm bằng cả partition và phải ngừng ghi khi dọn; chia thành segment thì chỉ cần chỗ tạm bằng một segment. [[linkedin-2019-ambry-compaction]]
 - **2021 · Quora:** từ HBase sang MyRocks để p99 đọc đều hơn và gom về một họ công nghệ với MySQL. [[quora-2021-hbase-sang-myrocks]]
 - **2024 · Uber:** sau khi sang MyRocks mới lộ ra công cụ backup không hỗ trợ incremental; tận dụng SSTable bất biến để tự làm. [[uber-2024-myrocks-differential-backup]]
+- **2024 · WarpStream:** compaction hai lượt trên object storage bằng hai stream song song, mỗi file đúng hai GET. [[warpstream-2024-compacted-topic-hai-luot-doc]]
 - **2025 · Qdrant:** bỏ RocksDB vì compaction gây latency nhảy vọt và chỉ cần key nguyên liên tiếp; Gridstore dùng lại block trống qua bitmask thay cho compaction. [[qdrant-2025-gridstore]]
 - **2025 · Cockroach Labs:** tách value lớn ra file riêng để compaction chỉ chép handle; throughput tăng khoảng 47% ở benchmark value 4 KiB. [[cockroach-2026-pebble-value-separation]]
 - **2026 · Redpanda:** mỗi broker tự compact theo thời gian chờ nên xoá tombstone quá sớm; replica tắt lâu quay lại mang theo dữ liệu đã xoá. [[redpanda-2026-kafka-compaction-lech-replica]]

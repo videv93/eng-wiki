@@ -66,6 +66,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - [[quan-ly-fleet-va-migrate-code]]: Quản lý fleet và migrate code hàng loạt
 - [[query-planner-va-hieu-nang-truy-van]]: Query planner và hiệu năng truy vấn
 - [[realtime-va-fan-out]]: Realtime và fan-out
+- [[rpc-va-schema-evolution]]: RPC và schema evolution
 - [[scale-doc-truoc]]: Scale dọc trước khi scale ngang
 - [[sharding-va-tach-database]]: Sharding và tách database
 - [[sinh-id-phan-tan]]: Sinh ID phân tán
@@ -111,21 +112,22 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - [[brainly]]: Brainly (2018–2018, 1 nguồn)
 - [[buildkite]]: Buildkite (2023–2023, 1 nguồn)
 - [[bumble]]: Bumble (2019–2021, 3 nguồn)
-- [[bytedance]]: ByteDance (2022–2024, 4 nguồn)
+- [[bytedance]]: ByteDance (2021–2024, 5 nguồn)
 - [[canva]]: Canva (2021–2026, 6 nguồn)
 - [[capitalone]]: CapitalOne (2017–2021, 6 nguồn)
 - [[chartio]]: Chartio (2018–2018, 1 nguồn)
 - [[clearstreet]]: Clear Street (2020–2020, 1 nguồn)
 - [[clerk]]: Clerk (2026–2026, 1 nguồn)
 - [[clickhouse]]: ClickHouse (2023–2026, 9 nguồn)
-- [[cloudflare]]: Cloudflare (2017–2026, 20 nguồn)
+- [[cloudflare]]: Cloudflare (2017–2026, 21 nguồn)
 - [[cockroach-labs]]: Cockroach Labs (2016–2026, 4 nguồn)
 - [[coinbase]]: Coinbase (2018–2026, 6 nguồn)
 - [[dagger]]: Dagger (2024–2024, 1 nguồn)
+- [[deliveroo]]: Deliveroo (2019–2019, 1 nguồn)
 - [[deno]]: Deno (2023–2024, 4 nguồn)
 - [[discord]]: Discord (2017–2026, 14 nguồn)
 - [[disney-hotstar]]: Disney Hotstar (2018–2020, 6 nguồn)
-- [[doordash]]: DoorDash (2018–2026, 10 nguồn)
+- [[doordash]]: DoorDash (2018–2026, 11 nguồn)
 - [[doximity]]: Doximity (2022–2026, 5 nguồn)
 - [[dream11]]: Dream11 (2019–2022, 5 nguồn)
 - [[dropbox]]: Dropbox (2014–2026, 33 nguồn)
@@ -169,7 +171,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - [[kubernetes]]: Kubernetes (2018–2026, 6 nguồn)
 - [[line]]: LINE (LY Corp) (2026–2026, 3 nguồn)
 - [[linear]]: Linear (2026–2026, 1 nguồn)
-- [[linkedin]]: LinkedIn (2009–2026, 72 nguồn)
+- [[linkedin]]: LinkedIn (2009–2026, 74 nguồn)
 - [[lmax]]: LMAX (2011–2011, 1 nguồn)
 - [[loveholidays]]: Loveholidays (2021–2021, 3 nguồn)
 - [[lyft]]: Lyft (2018–2022, 5 nguồn)
@@ -180,7 +182,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - [[memgraph]]: Memgraph (2026–2026, 3 nguồn)
 - [[memsql]]: MemSQL (SingleStore) (2012–2012, 1 nguồn)
 - [[mercari]]: Mercari (2019–2026, 25 nguồn)
-- [[meta]]: Meta (2008–2026, 387 nguồn)
+- [[meta]]: Meta (2008–2026, 388 nguồn)
 - [[microsoft]]: Microsoft (2021–2021, 1 nguồn)
 - [[miro]]: Miro (2020–2023, 4 nguồn)
 - [[mistral]]: Mistral AI (2026–2026, 2 nguồn)
@@ -249,7 +251,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - [[vercel]]: Vercel (2019–2026, 35 nguồn)
 - [[vitess]]: Vitess (PlanetScale/CNCF) (2015–2026, 8 nguồn)
 - [[walmart]]: Walmart (2017–2020, 5 nguồn)
-- [[warpstream]]: WarpStream (2024–2026, 9 nguồn)
+- [[warpstream]]: WarpStream (2023–2026, 11 nguồn)
 - [[whatsapp]]: WhatsApp (2012–2026, 21 nguồn)
 - [[wix]]: Wix (2015–2022, 9 nguồn)
 - [[yahoo]]: Yahoo (2015–2017, 5 nguồn)
@@ -387,6 +389,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2014 · [[meta-2014-configuration-management-chef]]: Facebook, configuration management, community, and open source (2014)
 - 2014 · [[meta-2014-data-center-fabric]]: Introducing data center fabric: the next-generation Facebook data center network (2014)
 - 2014 · [[meta-2014-data-warehouse-300-pb]]: Scaling the Facebook data warehouse to 300 PB (2014)
+- 2014 · [[meta-2014-fbthrift]]: fbthrift: trả lời không theo thứ tự, và một chỗ để nhét tính năng mới (Facebook, 2014)
 - 2014 · [[meta-2014-flow-type-checker]]: Flow, a new static type checker for JavaScript (2014)
 - 2014 · [[meta-2014-giraph-graph-partitioning]]: Large-scale graph partitioning with Apache Giraph (2014)
 - 2014 · [[meta-2014-hdfs-raid]]: Saving capacity with HDFS RAID (2014)
@@ -727,6 +730,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2019 · [[basecamp-2019-search-outage]]: Basecamp 2 and Basecamp 3 search outage report
 - 2019 · [[booking-2019-reliability-va-product-team]]: How Reliability and Product Teams Collaborate at Booking.com
 - 2019 · [[bumble-2019-test-cho-hang-tram-phien-ban-client]]: A monolithic architecture for our clients' hundreds of versions: how we write and support tests
+- 2019 · [[deliveroo-2019-protobuf-schema-kafka]]: Schema Protobuf cho Kafka: CI giữ tương thích, API chặn message sai topic (Deliveroo, 2019)
 - 2019 · [[discord-2019-rust-scale-elixir]]: Using Rust to Scale Elixir for 11 Million Concurrent Users
 - 2019 · [[dream11-2019-realtime-analytics-alerting]]: Building Scalable Real Time Analytics, Alerting and Anomaly Detection Architecture at Dream11
 - 2019 · [[dropbox-2019-bandaid-load-balancing]]: Enhancing Bandaid load balancing with real-time backend server load information
@@ -838,6 +842,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2020 · [[cloudflare-2020-bloom-filter-cham]]: Bloom filter chậm vì RAM, không phải vì hash (Cloudflare, 2020)
 - 2020 · [[discord-2020-go-sang-rust]]: Why Discord is switching from Go to Rust
 - 2020 · [[doordash-2020-dasher-dispatch]]: DoorDash đổi thuật toán ghép tài xế mà không chạy thí nghiệm (DoorDash, 2020)
+- 2020 · [[doordash-2020-feature-store-redis]]: Giữ Redis cho feature store, và ép dữ liệu xuống còn hơn một phần ba (DoorDash, 2020)
 - 2020 · [[dropbox-2020-broccoli]]: Dropbox nén file trước khi sync, và những lần nén thành bottleneck (Dropbox, 2020)
 - 2020 · [[dropbox-2020-nginx-sang-envoy]]: How we migrated Dropbox from Nginx to Envoy
 - 2020 · [[dropbox-2020-test-sync-engine]]: Test ngẫu nhiên mà tái hiện được: cách Dropbox kiểm sync engine (Dropbox, 2020)
@@ -961,8 +966,10 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2021 · [[asos-2021-aks-hieu-nang-phan-2]]: An AKS Performance Journey: Part 2 — Networking It Out
 - 2021 · [[atlassian-2021-data-residency]]: Atlassian dời tenant giữa các region: copy hết rồi mới xoá (Atlassian, 2021)
 - 2021 · [[bumble-2021-kiem-duyet-tin-nhan-phan-1]]: Multilingual message content moderation at scale (part 1)
+- 2021 · [[bytedance-2021-kitex-netpoll-serialization]]: Kitex: nhường goroutine đúng lúc, và tính trước kích thước message (ByteDance, 2021)
 - 2021 · [[canva-2021-rsocket-gateway]]: Canva dồn mọi luồng realtime vào một connection (Canva, 2021)
 - 2021 · [[capitalone-2021-dynamodb-resiliency]]: Moving to DynamoDB to Increase Application Resiliency
+- 2021 · [[cloudflare-2021-rest-sang-grpc-kubernetes]]: Chuyển REST sang gRPC, và ứng dụng gần như không nhanh hơn (Cloudflare, 2021)
 - 2021 · [[doordash-2021-giam-sat-model-drift]]: Maintaining Machine Learning Model Accuracy Through Monitoring
 - 2021 · [[dream11-2021-graphql-at-scale]]: Lessons learned from running GraphQL at scale
 - 2021 · [[dream11-2021-scale-in-scale-out]]: To Scale In Or Scale Out? Here's How We Scale at Dream11
@@ -1119,6 +1126,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2022 · [[linkedin-2022-mysql-orchestrator]]: Bốn chỗ orchestrator quyết định sai khi MySQL dùng chung (LinkedIn, 2022)
 - 2022 · [[linkedin-2022-near-realtime-features]]: Near real-time features for near real-time personalization
 - 2022 · [[linkedin-2022-topicgc]]: TopicGC: xoá topic Kafka bỏ hoang mà không mất dữ liệu (LinkedIn, 2022)
+- 2022 · [[linkedin-2022-versioning-marketing-api]]: Đổi API gần như hằng tháng, rồi học cách đánh phiên bản (LinkedIn, 2022)
 - 2022 · [[lyft-2022-vulnerability-cascade]]: Lyft dùng graph để biết lỗ hổng trong image do ai mang vào (Lyft, 2022)
 - 2022 · [[mercari-2022-embedded-sre]]: What it's like to work as an embedded microservices SRE
 - 2022 · [[mercari-2022-giam-sat-he-giam-sat]]: Who Watches the Watchmen? Keeping an Eye on Our Monitoring Systems
@@ -1235,6 +1243,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2023 · [[linkedin-2023-hodor-evolution]]: Hodor giai đoạn hai: detector mới và traffic tier (LinkedIn, 2023)
 - 2023 · [[linkedin-2023-liquid-ket-noi]]: How LIquid Connects Everything So Our Members Can Do Anything
 - 2023 · [[linkedin-2023-profile-datastore]]: Upscaling LinkedIn's Profile Datastore While Reducing Costs
+- 2023 · [[linkedin-2023-protobuf-trong-restli]]: Thay JSON bằng Protobuf cho 50.000 endpoint mà không ai phải sửa schema (LinkedIn, 2023)
 - 2023 · [[meta-2023-arcadia-ai-simulator]]: Arcadia: An end-to-end AI system performance simulator (2023)
 - 2023 · [[meta-2023-async-computing-learnings]]: Asynchronous computing at Meta: Overview and learnings (2023)
 - 2023 · [[meta-2023-automating-data-removal]]: Automating data removal (2023)
@@ -1297,6 +1306,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2023 · [[vercel-2023-bao-mat-server-components-actions]]: How to Think About Security in Next.js
 - 2023 · [[vercel-2023-next-13-4-app-router-stable]]: Next.js 13.4
 - 2023 · [[vercel-2023-next-14-server-actions-ppr]]: Next.js 14
+- 2023 · [[warpstream-2023-idempotent-producer]]: Ghi trùng cứ để đó, lúc commit metadata mới bỏ (WarpStream, 2023)
 - 2023 · [[whatsapp-2023-cuoc-goi-qua-relay]]: WhatsApp calls: Enhancing security and privacy
 - 2023 · [[whatsapp-2023-device-verification]]: How WhatsApp's device verification protects your account
 - 2023 · [[whatsapp-2023-key-transparency]]: Deploying key transparency at WhatsApp
@@ -1417,6 +1427,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2024 · [[vitess-2024-consistent-lookup-vindex]]: Giữ global index đúng mà không cần 2PC, nhờ thứ tự commit (Vitess, 2024)
 - 2024 · [[warpstream-2024-billing-theo-usage]]: Anatomy of a serverless usage-based billing system
 - 2024 · [[warpstream-2024-byoc-secure-by-default]]: Secure by default: WarpStream's BYOC deployment model
+- 2024 · [[warpstream-2024-compacted-topic-hai-luot-doc]]: Compacted topic trên object storage: đọc hai lượt mà chỉ trả hai lần GET (WarpStream, 2024)
 - 2024 · [[whatsapp-2024-interoperability-eu]]: Making messaging interoperability with third parties safe for users in Europe
 - 2024 · [[whatsapp-2024-ipls-danh-ba]]: IPLS: Privacy-preserving storage for your WhatsApp contacts
 - 2024 · [[whatsapp-2024-mlow-codec]]: MLow: Meta's low bitrate audio codec

@@ -1,7 +1,7 @@
 ---
 type: concept
 name: Key-value store và wide-column
-sources: [meta-2008-cassandra, linkedin-2009-voldemort-phan-1, medium-2015-hotspot-dynamodb, yahoo-2015-sherpa-rocksdb, yelp-2016-quang-cao-cassandra, discord-2017-billions-messages, walmart-2017-scale-cassandra, expedia-2018-cassandra-sang-dynamodb, indeed-2018-mph-key-value-bat-bien, monzo-2019-cassandra-zero-trust, meta-2021-zippydb, wix-2021-3-cach-migrate-db, dropbox-2022-panda, discord-2023-trillions-messages, uber-2023-van-hanh-cassandra, allegro-2024-couchbase-sub-document, airbnb-2026-adaptive-traffic-kv-store, airbnb-2026-mussel-v2, scylladb-2026-trie-index, netflix-2011-benchmark-cassandra, uber-2021-dynamodb-sang-docstore]
+sources: [meta-2008-cassandra, linkedin-2009-voldemort-phan-1, medium-2015-hotspot-dynamodb, yahoo-2015-sherpa-rocksdb, yelp-2016-quang-cao-cassandra, discord-2017-billions-messages, walmart-2017-scale-cassandra, expedia-2018-cassandra-sang-dynamodb, indeed-2018-mph-key-value-bat-bien, monzo-2019-cassandra-zero-trust, meta-2021-zippydb, wix-2021-3-cach-migrate-db, dropbox-2022-panda, discord-2023-trillions-messages, uber-2023-van-hanh-cassandra, allegro-2024-couchbase-sub-document, airbnb-2026-adaptive-traffic-kv-store, airbnb-2026-mussel-v2, scylladb-2026-trie-index, netflix-2011-benchmark-cassandra, uber-2021-dynamodb-sang-docstore, doordash-2020-feature-store-redis]
 ---
 # Key-value store và wide-column
 
@@ -20,6 +20,7 @@ Key-value store đổi join, transaction và query tuỳ ý lấy khả năng th
 - **2018 · Expedia:** so Cassandra với DynamoDB: một bên cho chỉnh mọi thứ và giao luôn trách nhiệm, một bên cố định replica và tự tách partition. [[expedia-2018-cassandra-sang-dynamodb]]
 - **2018 · Indeed:** dữ liệu chỉ đọc thì phát nguyên bảng tới từng máy, khỏi cần cluster. [[indeed-2018-mph-key-value-bat-bien]]
 - **2019 · Monzo:** mỗi pod một credential Cassandra ngắn hạn, chỉ mở được keyspace của mình; bcrypt lúc nối lại dồn dập từng làm sập cluster test. [[monzo-2019-cassandra-zero-trust]]
+- **2020 · DoorDash:** so năm kho key-value cho đọc theo lô; dùng Redis hash để một lệnh lấy nhiều field. [[doordash-2020-feature-store-redis]]
 - **2021 · Facebook:** ZippyDB gom việc replication, consistency và gán shard mà trước đó mỗi team tự làm quanh RocksDB. [[meta-2021-zippydb]]
 - **2021 · Wix:** rời Cassandra tự quản sang DynamoDB vì partition theo phòng chat bị lệch và ít người biết vận hành. [[wix-2021-3-cach-migrate-db]]
 - **2021 · Uber:** LedgerStore rời DynamoDB sang Docstore: dual read, đổi vai bằng cấu hình, so checksum toàn bộ 250 tỉ bản ghi. [[uber-2021-dynamodb-sang-docstore]]

@@ -48,6 +48,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[observability-va-monitoring]]
 - [[pipeline-du-lieu-va-analytics]]
 - [[quan-ly-fleet-va-migrate-code]]
+- [[rpc-va-schema-evolution]]
 - [[sharding-va-tach-database]]
 - [[stream-processing]]
 - [[tracing-phan-tan]]

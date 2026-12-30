@@ -80,6 +80,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[nen-tang-noi-bo-cho-service]]
 - [[object-storage-va-file-system]]
 - [[observability-va-monitoring]]
+- [[rpc-va-schema-evolution]]
 - [[scale-doc-truoc]]
 - [[sharding-va-tach-database]]
 - [[storage-engine]]

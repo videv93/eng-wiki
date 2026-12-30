@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "Thu thập thủ công (ngoài Roadmap đọc)"
 url: "https://www.uber.com/us/en/blog/high-performance-grpc/"
 tags: "OpenSearch, gRPC, Protobuf, REST/JSON, transport module, SPI, OpenAPI to Protobuf, wire compatibility, Search Gateway, Bulk API, vector search payload, SMILE, CBOR, upstream contribution"
-concepts: ["ha-tang-tim-kiem", "batching-va-round-trip"]
+concepts: ["ha-tang-tim-kiem", "batching-va-round-trip", "rpc-va-schema-evolution"]
 fulltext: true
 ---
 # Accelerating Search and Ingestion with High-Performance gRPC in OpenSearch
@@ -37,6 +37,7 @@ fulltext: true
 - Giữ giao thức cũ chạy cạnh để các team chuyển dần.
 
 ## Liên quan
+- [[rpc-va-schema-evolution]]
 - [[ha-tang-tim-kiem]] · [[batching-va-round-trip]]
 - Cùng công ty: [[uber-2026-delivery-search-platform]] · [[uber-2026-m3db-subcluster]]
 - Cùng bài toán: [[github-2020-javascript-sdk-48k-dong]] (sinh API từ đặc tả)

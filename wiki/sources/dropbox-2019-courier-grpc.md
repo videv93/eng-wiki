@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "2. Lõi dữ liệu & mở rộng"
 url: "https://dropbox.tech/infrastructure/courier-dropbox-migration-to-grpc"
 tags: "gRPC, RPC framework, mTLS, service identity, ACL, rate limit, deadline propagation, LIFO queue bounded by time, CoDel, codegen stub, TLS session resumption, ECDSA, gogo/protobuf, freeze legacy RPC, mypy-protobuf"
-concepts: ["nen-tang-noi-bo-cho-service", "load-shedding-va-backpressure", "migration-khong-downtime"]
+concepts: ["nen-tang-noi-bo-cho-service", "load-shedding-va-backpressure", "migration-khong-downtime", "rpc-va-schema-evolution"]
 fulltext: true
 ---
 # Courier: Dropbox migration to gRPC
@@ -41,6 +41,7 @@ fulltext: true
 - TLS nội bộ còn bắt được lỗi phần cứng (CPU, DMA, network làm hỏng dữ liệu).
 
 ## Liên quan
+- [[rpc-va-schema-evolution]]
 - [[nen-tang-noi-bo-cho-service]] · [[load-shedding-va-backpressure]] · [[migration-khong-downtime]]
 - Proxy biên của Dropbox chuyển sang Envoy: [[dropbox-2020-nginx-sang-envoy]]
 - Monolith Python được tách: [[dropbox-2021-atlas-python-monolith]]
