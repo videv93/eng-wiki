@@ -2,7 +2,7 @@
 
 Hệ thống của các công ty công nghệ **tiến hoá từ đơn giản đến phức tạp** như thế nào, kể lại theo trục thời gian từ engineering blog của chính họ.
 
-**1538 bài nguồn · 161 công ty · 71 concept · 1999–2026.** Tất cả bằng tiếng Việt, giữ nguyên thuật ngữ kỹ thuật tiếng Anh. Mỗi nhận định đều dẫn về bài gốc.
+**1551 bài nguồn · 161 công ty · 71 concept · 1999–2026.** Tất cả bằng tiếng Việt, giữ nguyên thuật ngữ kỹ thuật tiếng Anh. Mỗi nhận định đều dẫn về bài gốc.
 
 ## Bắt đầu trong 5 phút
 
@@ -62,18 +62,18 @@ Số trong ngoặc là số bài nguồn được dẫn trong trang.
 - [Geospatial: index không gian và vị trí realtime](wiki/concepts/geospatial.md) (7)
 - [Hardware failure và data corruption](wiki/concepts/hardware-failure-va-data-corruption.md) (12)
 - [Hạ tầng nghiên cứu định lượng (dữ liệu thị trường, feature, backtest)](wiki/concepts/nghien-cuu-dinh-luong-va-backtest.md) (19)
-- [Hạ tầng phục vụ LLM inference](wiki/concepts/ha-tang-llm-inference.md) (18)
-- [Hạ tầng tìm kiếm](wiki/concepts/ha-tang-tim-kiem.md) (44)
+- [Hạ tầng phục vụ LLM inference](wiki/concepts/ha-tang-llm-inference.md) (23)
+- [Hạ tầng tìm kiếm](wiki/concepts/ha-tang-tim-kiem.md) (48)
 - [Hệ thống low latency](wiki/concepts/he-thong-do-tre-thap.md) (31)
 - [Kiến trúc frontend](wiki/concepts/kien-truc-frontend.md) (119)
 - [Kiểm thử độ tin cậy (chaos, fault injection, mô phỏng tất định)](wiki/concepts/kiem-thu-do-tin-cay.md) (74)
 - [Ledger và đối soát tiền](wiki/concepts/ledger-va-doi-soat-tien.md) (12)
 - [Load test và kiểm chứng capacity](wiki/concepts/load-test-va-capacity.md) (41)
-- [Multi-tenancy và cô lập tenant](wiki/concepts/multi-tenancy-va-co-lap-tenant.md) (58)
+- [Multi-tenancy và cô lập tenant](wiki/concepts/multi-tenancy-va-co-lap-tenant.md) (59)
 - [Mã hoá đầu cuối và hệ thống mà server không được đọc](wiki/concepts/ma-hoa-dau-cuoi-va-quyen-rieng-tu.md) (31)
 - [Mô hình tổ chức SRE](wiki/concepts/mo-hinh-to-chuc-sre.md) (6)
 - [Notification platform (push, email, thông báo trong app)](wiki/concepts/notification-platform.md) (11)
-- [Nền tảng ML (feature, training, serving, giám sát model)](wiki/concepts/nen-tang-ml.md) (92)
+- [Nền tảng ML (feature, training, serving, giám sát model)](wiki/concepts/nen-tang-ml.md) (95)
 - [Observability và monitoring](wiki/concepts/observability-va-monitoring.md) (119)
 - [Order, inventory và giữ chỗ](wiki/concepts/order-inventory-va-reservation.md) (10)
 - [Pipeline dữ liệu và analytics](wiki/concepts/pipeline-du-lieu-va-analytics.md) (122)
@@ -85,7 +85,7 @@ Số trong ngoặc là số bài nguồn được dẫn trong trang.
 - [Time series storage](wiki/concepts/time-series-storage.md) (11)
 - [Tracing phân tán và log theo request](wiki/concepts/tracing-phan-tan.md) (20)
 - [Tách compute khỏi storage](wiki/concepts/tach-compute-va-storage.md) (39)
-- [Vector search và index ANN](wiki/concepts/vector-search-va-index-ann.md) (17)
+- [Vector search và index ANN](wiki/concepts/vector-search-va-index-ann.md) (23)
 - [Webhook và giao event ra ngoài](wiki/concepts/webhook-va-event-delivery.md) (5)
 - [Xác thực và phân quyền (authn/authz)](wiki/concepts/xac-thuc-va-phan-quyen.md) (50)
 - [Xử lý incident và on-call](wiki/concepts/xu-ly-su-co-va-on-call.md) (45)
