@@ -152,6 +152,8 @@ Phần thiết kế để chịu lỗi (zone, region, bulkhead) nằm ở [[do-t
 18. **Sync tự động khuếch đại thao tác sai ở nguồn thành tác động toàn bộ ở đích; giữ một đường vào khẩn cấp ngoài cơ chế đó** (trivago 2021: bot account và admin gán thẳng vào ứng dụng). Ghi rõ mục "where we got lucky" trong postmortem để biến may mắn thành cơ chế. [[trivago-2021-postmortem-xoa-user-github]]
 19. **Tiến trình phụ trên cùng máy (health check, cron, agent giám sát) có thể là nguồn incident;** CPU cao của ứng dụng chính có khi chỉ là triệu chứng. Đặt tiến trình giữ liveness (routing daemon) trên CPU riêng, ưu tiên cao. [[booking-2017-troubleshooting-dlb]]
 
+- Đọc sâu (trả phí): [[gioi-han-an]] (quota, default của nền tảng, trần trong code và trần không ai cố ý đặt, 2018–2026).
+
 ## Câu hỏi mở
 - Các postmortem trong wiki đều do chính công ty viết; chưa có nguồn nào đối chiếu từ bên ngoài.
 - Postmortem **mất dữ liệu thật**: đã có GitLab 2017 ([[gitlab-2017-postmortem-mat-du-lieu-db]]), mất khoảng 6 giờ dữ liệu DB vì xoá nhầm primary và mọi backup đều hỏng âm thầm.
