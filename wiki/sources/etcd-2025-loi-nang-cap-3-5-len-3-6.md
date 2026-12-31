@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "3. Vận hành & độ tin cậy"
 url: "https://etcd.io/blog/2025/upgrade_from_3.5_to_3.6_issue_followup/"
 tags: "etcd, Raft, Learner, Membership, v2store, v3store, Source of truth, Rolling upgrade, Snapshot, Cluster API, Upgrade path"
-concepts: ["migration-khong-downtime", "failover-va-replica"]
+concepts: ["migration-khong-downtime", "failover-va-replica", "consensus-va-consistency"]
 fulltext: true
 ---
 # Follow Up - Preventing Upgrade Failures from etcd v3.5 to v3.6
@@ -43,5 +43,6 @@ fulltext: true
 - Test nâng cấp phải mô phỏng đúng cách người dùng nâng (thay dần từng máy, snapshot từ máy cũ).
 
 ## Liên quan
+- [[consensus-va-consistency]]
 - [[etcd-2017-trien-khai-tren-aws]] · [[kubernetes-2026-storage-version-migration]] · [[google-2006-chubby]]
 - [[migration-khong-downtime]] · [[failover-va-replica]]

@@ -9,7 +9,7 @@ assessed_by: wiki   # sheet "Roadmap đọc" không có stage/difficulty
 roadmap: "2. Lõi dữ liệu & mở rộng"
 url: "https://quoraengineering.quora.com/Migration-from-HBase-to-MyRocks-at-Quora"
 tags: "HBase, MyRocks, MySQL, Migration"
-concepts: ["chon-database-theo-workload", "migration-khong-downtime"]
+concepts: ["chon-database-theo-workload", "migration-khong-downtime", "storage-engine"]
 fulltext: false
 read_via: browser   # Quora chặn crawler; đã đọc toàn văn qua trình duyệt ngày 2026-10-16
 ---
@@ -49,3 +49,4 @@ read_via: browser   # Quora chặn crawler; đã đọc toàn văn qua trình du
 ## Liên quan
 - [[chon-database-theo-workload]]
 - [[migration-khong-downtime]]
+- [[storage-engine]]

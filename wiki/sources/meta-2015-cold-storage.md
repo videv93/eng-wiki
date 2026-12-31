@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "2. Lõi dữ liệu & mở rộng"
 url: "https://engineering.fb.com/2015/05/04/core-infra/under-the-hood-facebook-s-cold-storage-system/"
 tags: "Cold storage, Erasure coding, Reed-Solomon, Bit rot, Anti-entropy scan, Rebalancer, Open Vault, Power"
-concepts: ["chi-phi-ha-tang", "failover-va-replica"]
+concepts: ["chi-phi-ha-tang", "failover-va-replica", "object-storage-va-file-system"]
 fulltext: true
 ---
 # Under the hood: Facebook's cold storage system (2015)
@@ -36,5 +36,6 @@ fulltext: true
 - Ràng buộc nguy hiểm (bật mọi ổ, cháy cầu chì) nên được ép ở tầng thấp nhất.
 
 ## Liên quan
+- [[object-storage-va-file-system]]
 - [[chi-phi-ha-tang]] · [[failover-va-replica]]
 - [[meta-2009-haystack-luu-tru-anh]] · [[meta-2014-data-warehouse-300-pb]]

@@ -24,7 +24,9 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 
 ## Concept liên quan
 - [[chon-database-theo-workload]]
+- [[consensus-va-consistency]]
 - [[event-driven-va-message-queue]]
 - [[failover-va-replica]]
 - [[giao-dich-phan-tan]]
+- [[idempotency-va-dedup]]
 - [[kiem-thu-do-tin-cay]]

@@ -16,7 +16,7 @@ fulltext: true
 
 **[[appian]] · 2019 · 3. Quy mô lớn · Độ khó: Trung bình** — [bài gốc](https://careers.appian.com/blog/the-tech-corner/chaos-testing-a-distributed-system-with-jepsen-part-ii/)
 
-> Phần 2 của series; phần 1: [[appian-2019-jepsen-chaos-testing-phan-1]]. Phần 3 (lỗi tìm được) không tìm thấy.
+> Phần 2 của series; phần 1: [[appian-2019-jepsen-chaos-testing-phan-1]]. Phần 3 (lỗi tìm được): [[appian-2019-jepsen-chaos-testing-phan-3]].
 
 ## Bối cảnh
 - Sau khi chọn Jepsen, việc khó là đưa nó vào hạ tầng thật: hệ cần test (SUT) phụ thuộc Kafka và Zookeeper, binary và thư viện nằm trong kho nội bộ có xác thực, và test phải chạy liên tục chứ không chỉ trên máy dev.

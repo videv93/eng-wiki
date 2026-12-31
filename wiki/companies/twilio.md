@@ -21,6 +21,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 ## Concept liên quan
 - [[chon-database-theo-workload]]
 - [[failover-va-replica]]
+- [[job-queue-va-workflow]]
 - [[migration-khong-downtime]]
 - [[sharding-va-tach-database]]
 - [[sinh-id-phan-tan]]

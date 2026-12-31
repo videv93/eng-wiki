@@ -25,6 +25,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 | 2026 | 3. Quy mô lớn | ClickStack: benchmark cố định rồi đổi primary key (bucket 5 phút), text index thay bloom filter, index cho Map, rollup autocomplete; query nhanh hơn 5 lần. | [[clickhouse-2026-clickstack-nhanh-5-lan]] |
 
 ## Concept liên quan
+- [[backup-va-restore]]
 - [[batching-va-round-trip]]
 - [[chi-phi-ha-tang]]
 - [[doi-ngon-ngu-va-runtime]]

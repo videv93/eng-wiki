@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "4. Chuyên sâu & xu hướng mới"
 url: "https://aphyr.com/posts/294-call-me-maybe-cassandra"
 tags: "Jepsen, Cassandra 2.0.0, Dynamo, last-write-wins, vector clock, CRDT, CQL collection, tombstone, counter, row isolation, timestamp millisecond, lightweight transaction, Paxos"
-concepts: ["kiem-thu-do-tin-cay", "chon-database-theo-workload", "giao-dich-phan-tan"]
+concepts: ["kiem-thu-do-tin-cay", "chon-database-theo-workload", "giao-dich-phan-tan", "consensus-va-consistency"]
 fulltext: true
 ---
 # Call me maybe: Cassandra
@@ -36,5 +36,6 @@ fulltext: true
 - Theo Kingsbury, phần mềm luôn được test, bởi người làm ra nó hoặc bởi người dùng trên production; vài trăm transaction đơn giản đủ bắt các bug này.
 
 ## Liên quan
+- [[consensus-va-consistency]]
 - [[kiem-thu-do-tin-cay]] · [[chon-database-theo-workload]] · [[giao-dich-phan-tan]]
 - Cùng thời: [[jepsen-2013-kafka-0-8]]

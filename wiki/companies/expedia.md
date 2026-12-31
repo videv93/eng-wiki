@@ -25,6 +25,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[chon-database-theo-workload]]
 - [[event-driven-va-message-queue]]
 - [[hot-partition-va-thundering-herd]]
+- [[key-value-store]]
 - [[mo-hinh-hoa-du-lieu]]
 - [[tu-dong-hoa-van-hanh]]
 - [[xac-thuc-va-phan-quyen]]

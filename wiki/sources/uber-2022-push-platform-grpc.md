@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "3. Hệ phân tán & độ tin cậy"
 url: "https://www.uber.com/us/en/blog/ubers-next-gen-push-platform-on-grpc/"
 tags: "gRPC, QUIC, SSE, Bidirectional streaming, Head-of-line blocking, Fallback"
-concepts: ["notification-platform", "realtime-va-fan-out"]
+concepts: ["notification-platform", "realtime-va-fan-out", "rpc-va-schema-evolution"]
 fulltext: true
 ---
 # RAMEN trên gRPC: đổi giao thức push mà giữ nguyên backend (Uber, 2022)
@@ -45,5 +45,6 @@ Head-of-line blocking vẫn còn trong một stream; Uber dự định dùng nhi
 - Khi đổi giao thức ở client thì giữ đường fallback tự động (vì bản app đã phát hành không rollback nhanh được).
 
 ## Liên quan
+- [[rpc-va-schema-evolution]]
 - [[notification-platform]] · [[realtime-va-fan-out]]
 - [[uber-2020-ramen-push-platform]] (kiến trúc và lý do ban đầu)

@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "2. Lõi dữ liệu & mở rộng"
 url: "https://netflixtechblog.com/timestone-netflixs-high-throughput-low-latency-priority-queueing-system-with-built-in-support-1abf249ba95f"
 tags: "priority queue, earliest-deadline-first, exclusive queue, linearizable, durable Redis, sorted set, hash tag, Lua script, lease, invisibility, attempts, Kafka, Flink, Elasticsearch secondary index, Cosmos, Conductor"
-concepts: ["event-driven-va-message-queue", "hot-partition-va-thundering-herd"]
+concepts: ["event-driven-va-message-queue", "hot-partition-va-thundering-herd", "job-queue-va-workflow"]
 fulltext: true
 ---
 # Timestone: Netflix's High-Throughput, Low-Latency Priority Queueing System
@@ -39,6 +39,7 @@ fulltext: true
 - Đặt mọi thứ của một đơn vị (queue) vào một shard cho phép thao tác nguyên tử, đổi lại đơn vị nóng bị giới hạn bởi một shard.
 
 ## Liên quan
+- [[job-queue-va-workflow]]
 - [[event-driven-va-message-queue]] · [[hot-partition-va-thundering-herd]]
 - Job queue khác: [[airbnb-2019-dynein-delayed-job-queue]] · [[slack-2017-scale-job-queue]]
 - Cùng công ty: [[netflix-2021-observability-async-workflow]]

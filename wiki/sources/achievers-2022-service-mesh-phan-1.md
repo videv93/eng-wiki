@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "2. Lõi dữ liệu & mở rộng"
 url: "https://achievers.engineering/scaling-production-globally-service-mesh-face-lift-part-1-30ad6d393d04"
 tags: "Istio, Service mesh, Sidecar, Multi-cluster, GKE, Autoscaling"
-concepts: ["nen-tang-noi-bo-cho-service", "do-tin-cay-va-multi-region"]
+concepts: ["nen-tang-noi-bo-cho-service", "do-tin-cay-va-multi-region", "service-mesh-va-load-balancing"]
 fulltext: false
 read_via: browser
 ---
@@ -39,3 +39,4 @@ read_via: browser
 ## Liên quan
 - [[nen-tang-noi-bo-cho-service]]
 - [[do-tin-cay-va-multi-region]]
+- [[service-mesh-va-load-balancing]]

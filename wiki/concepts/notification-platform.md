@@ -1,7 +1,7 @@
 ---
 type: concept
 name: Notification platform (push, email, thông báo trong app)
-sources: [linkedin-2016-toi-uu-luong-email, zalando-2016-newsletter-redis-lock, swiggy-2017-kabootar-communication-platform, linkedin-2018-air-traffic-controller, linkedin-2018-concourse-notifications, medium-2020-email-digest, uber-2020-ramen-push-platform, netflix-2022-rapid-event-notification, uber-2022-push-platform-grpc, slack-2026-xay-lai-notifications]
+sources: [linkedin-2016-toi-uu-luong-email, zalando-2016-newsletter-redis-lock, swiggy-2017-kabootar-communication-platform, linkedin-2018-air-traffic-controller, linkedin-2018-concourse-notifications, medium-2020-email-digest, uber-2020-ramen-push-platform, netflix-2022-rapid-event-notification, uber-2022-push-platform-grpc, slack-2026-xay-lai-notifications, slack-2023-trace-thong-bao]
 ---
 # Notification platform (push, email, thông báo trong app)
 
@@ -24,6 +24,7 @@ Giữ kết nối và fan-out cho nội dung realtime nằm ở [[realtime-va-fa
 - **2019→2020 · Medium:** queue email digest ứ vì 3/4 event không thành email; bỏ việc vô ích, rải tải bằng delay ngẫu nhiên. [[medium-2020-email-digest]]
 - **2022 · Netflix:** push kết hợp pull vì TV hay tắt; queue và cluster riêng theo priority; bỏ event quá cũ trước tiên; khoảng 150.000 event/giây. [[netflix-2022-rapid-event-notification]]
 - **2022 · Uber:** RAMEN lên gRPC để có ack ngay, vì ack 30 giây một lần là quá muộn cho offer chỉ sống 30 giây. [[uber-2022-push-platform-grpc]]
+- **2023 · Slack:** trace trọn đường đi của mọi thông báo, từ lúc quyết định gửi tới lúc mở; thời gian phân loại ticket giảm 30%. [[slack-2023-trace-thong-bao]]
 - **2026 · Slack:** tách "nhận về cái gì" khỏi "nhận bằng cách nào" trong cài đặt; đổi nghĩa dữ liệu cũ lúc đọc thay vì sửa tại chỗ. [[slack-2026-xay-lai-notifications]]
 
 ## Các lựa chọn và đánh đổi

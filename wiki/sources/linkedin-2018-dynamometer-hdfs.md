@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "3. Vận hành & độ tin cậy"
 url: "https://engineering.linkedin.com/blog/2018/02/dynamometer--scale-testing-hdfs-on-minimal-hardware-with-maximum"
 tags: "HDFS, NameNode bottleneck, FSNamesystemLock, HDFS-5837 regression, scale testing, Dynamometer, YARN application, FsImage, simulated DataNodes, audit log replay, fair vs non-fair lock, G1GC, Hadoop 2.3 → 2.6, 2.7.4"
-concepts: ["load-test-va-capacity", "su-co-va-postmortem"]
+concepts: ["load-test-va-capacity", "su-co-va-postmortem", "object-storage-va-file-system"]
 fulltext: true
 ---
 # Dynamometer: Scale Testing HDFS on Minimal Hardware with Maximum Fidelity
@@ -38,5 +38,6 @@ fulltext: true
 - Mở rộng cluster cũng là một thay đổi rủi ro cần test, nhất là khi chi phí thao tác tăng theo kích thước cluster.
 
 ## Liên quan
+- [[object-storage-va-file-system]]
 - [[linkedin-2021-yarn-10k-nodes]] (DynoYARN cùng ý tưởng cho YARN) · [[linkedin-2021-hdfs-exabyte]] (non-fair lock và các bước scale HDFS sau đó)
 - [[load-test-va-capacity]] · [[su-co-va-postmortem]]

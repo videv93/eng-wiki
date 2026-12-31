@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "4. Hành trình tiến hoá"
 url: "https://www.warpstream.com/blog/zero-ops-schema-migration-warpstream-schema-linking"
 tags: "Schema Registry, Schema Linking, Migration, Reconciliation, Desired state, Control plane / data plane, BYOC, Subject version, Read replica, Disaster recovery"
-concepts: ["migration-khong-downtime", "tu-dong-hoa-van-hanh"]
+concepts: ["migration-khong-downtime", "tu-dong-hoa-van-hanh", "rpc-va-schema-evolution"]
 fulltext: true
 ---
 # Zero Ops Schema Migration: WarpStream Schema Linking
@@ -38,5 +38,6 @@ fulltext: true
 - So với [[warpstream-2026-orbit-kafka-migration]]: cùng nhà cung cấp, cùng ý tưởng giữ nguyên định danh để cutover trong suốt, nhưng cho dữ liệu Kafka.
 
 ## Liên quan
+- [[rpc-va-schema-evolution]]
 - [[warpstream-2026-orbit-kafka-migration]] · [[planetscale-2026-k8s-feedback-loops]]
 - [[migration-khong-downtime]] · [[tu-dong-hoa-van-hanh]]

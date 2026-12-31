@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "3. Hệ phân tán & độ tin cậy"
 url: "https://careersatdoordash.com/blog/staying-in-the-zone-how-doordash-used-a-service-mesh-to-manage-data-transfer-reducing-hops-and-cloud-spend/"
 tags: "Cell-based, Envoy, Zone-aware routing, eBPF, Data transfer cost"
-concepts: ["cell-based-va-blast-radius", "chi-phi-ha-tang", "data-placement-va-locality"]
+concepts: ["cell-based-va-blast-radius", "chi-phi-ha-tang", "data-placement-va-locality", "service-mesh-va-load-balancing"]
 fulltext: true
 ---
 # DoorDash giữ traffic trong AZ và tìm ra chỗ tốn tiền nhất (DoorDash, 2024)
@@ -45,5 +45,6 @@ Khoảng 10% traffic vẫn qua AZ khác vì pod rải không đều tuyệt đ�
 
 ## Liên quan
 - [[data-placement-va-locality]]
+- [[service-mesh-va-load-balancing]]
 - [[cell-based-va-blast-radius]] · [[chi-phi-ha-tang]]
 - [[slack-2023-kien-truc-cell]] (cũng giữ traffic trong AZ, nhưng để rút được AZ)

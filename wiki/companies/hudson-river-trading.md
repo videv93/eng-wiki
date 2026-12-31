@@ -39,6 +39,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[kien-truc-frontend]]
 - [[multi-tenancy-va-co-lap-tenant]]
 - [[nghien-cuu-dinh-luong-va-backtest]]
+- [[object-storage-va-file-system]]
 - [[observability-va-monitoring]]
 - [[quan-ly-fleet-va-migrate-code]]
 - [[realtime-va-fan-out]]

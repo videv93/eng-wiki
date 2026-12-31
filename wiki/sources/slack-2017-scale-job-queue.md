@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "3. Vận hành & độ tin cậy"
 url: "https://slack.engineering/scaling-slacks-job-queue/"
 tags: "job queue, Redis, Kafka in front of Redis, Kafkagate, JQRelay, Consul lock, rate limit, memory exhaustion, double write, shadow mode, heartbeat canary, AZ-local routing, JSON encoding quirks"
-concepts: ["event-driven-va-message-queue", "load-shedding-va-backpressure", "migration-khong-downtime"]
+concepts: ["event-driven-va-message-queue", "load-shedding-va-backpressure", "migration-khong-downtime", "job-queue-va-workflow"]
 fulltext: true
 ---
 # Scaling Slack's Job Queue
@@ -39,6 +39,7 @@ fulltext: true
 - Đổi kiến trúc queue bằng một lớp chèn vào giữa, dual write, shadow mode và canary nhịp tim.
 
 ## Liên quan
+- [[job-queue-va-workflow]]
 - [[event-driven-va-message-queue]] · [[load-shedding-va-backpressure]] · [[migration-khong-downtime]]
 - Cùng công ty: [[slack-2023-cron-tin-cay]] · [[slack-2017-flannel-edge-cache]]
 - Job queue khác: [[airbnb-2019-dynein-delayed-job-queue]] · [[netflix-2022-timestone-priority-queue]]

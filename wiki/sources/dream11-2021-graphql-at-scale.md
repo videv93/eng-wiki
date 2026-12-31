@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "2. Lõi dữ liệu & mở rộng"
 url: "https://blog.dream11engineering.com/lessons-learned-from-running-graphql-at-scale-2ad60b3cefeb"
 tags: "GraphQL, Node.js, API gateway, BFF, GC tuning, Profiling, Capacity, Load balancer, Weighted DNS, Cost"
-concepts: ["chi-phi-ha-tang", "monolith-va-microservices", "hot-partition-va-thundering-herd", "api-gateway-va-bff"]
+concepts: ["chi-phi-ha-tang", "monolith-va-microservices", "hot-partition-va-thundering-herd", "api-gateway-va-bff", "api-design-va-graphql"]
 fulltext: false
 read_via: browser
 ---
@@ -49,5 +49,6 @@ read_via: browser
 
 ## Liên quan
 - [[api-gateway-va-bff]]
+- [[api-design-va-graphql]]
 - Cùng công ty: [[dream11-2019-realtime-analytics-alerting]] · [[dream11-2021-scale-in-scale-out]] · [[dream11-2022-oneclick-blue-green]]
 - [[chi-phi-ha-tang]] · [[monolith-va-microservices]] · [[hot-partition-va-thundering-herd]]

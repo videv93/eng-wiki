@@ -1,7 +1,7 @@
 ---
 type: concept
 name: Data placement và locality
-sources: [netflix-2017-content-popularity, meta-2018-akkio, asana-2020-data-center-eu, meta-2020-shard-manager, meta-2020-workload-placement-fault-tolerance, atlassian-2021-data-residency, doordash-2024-zone-aware-routing, linkedin-2026-hdfs-block-placement, notion-2026-multi-region-data]
+sources: [netflix-2017-content-popularity, meta-2018-akkio, asana-2020-data-center-eu, meta-2020-shard-manager, meta-2020-workload-placement-fault-tolerance, atlassian-2021-data-residency, doordash-2024-zone-aware-routing, linkedin-2026-hdfs-block-placement, notion-2026-multi-region-data, zalando-2026-client-side-load-balancing]
 ---
 # Data placement và locality
 
@@ -18,6 +18,7 @@ Có nhiều máy, nhiều rack, nhiều region: bản copy nào nằm ở đâu?
 - **2024 · DoorDash:** giữ traffic trong cùng AZ; phải dời service nhận nhiều traffic nhất mới tiết kiệm được. [[doordash-2024-zone-aware-routing]]
 - **2026 · LinkedIn:** ba replica HDFS nằm ở ba upgrade domain, để tắt một nhóm máy không phải copy dữ liệu. [[linkedin-2026-hdfs-block-placement]]
 - **2026 · Notion:** workspace ID quyết định region cho cả search, analytics và AI. [[notion-2026-multi-region-data]]
+- **2026 · Zalando:** zone-aware routing làm mỗi pod gánh nhiều khoá hơn và tăng đọc DynamoDB; đang tắt. [[zalando-2026-client-side-load-balancing]]
 
 ## Các lựa chọn và đánh đổi
 | Đặt theo | Được | Cái giá | Nguồn |
@@ -38,3 +39,4 @@ Có nhiều máy, nhiều rack, nhiều region: bản copy nào nằm ở đâu?
 - Tenant có người dùng ở nhiều châu lục: Atlassian nêu vấn đề nhưng chưa nguồn nào có lời giải trọn vẹn.
 - Chưa có nguồn đo chi phí của chính việc dời so với phần tiết kiệm được.
 - Liên hệ: [[do-tin-cay-va-multi-region]], [[sharding-va-tach-database]], [[geospatial]].
+- Liên hệ: [[service-mesh-va-load-balancing]] (giữ traffic trong zone bằng load balancer).

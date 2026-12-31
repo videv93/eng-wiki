@@ -9,7 +9,7 @@ assessed_by: wiki   # sheet "Roadmap đọc" không có stage/difficulty
 roadmap: "3. Vận hành & độ tin cậy"
 url: "https://www.twilio.com/blog/2017/11/chaos-engineering-ratequeue-ha.html"
 tags: "Queue, Rate limit, Redis, Failover tự động, Chaos engineering"
-concepts: ["failover-va-replica", "su-co-va-postmortem", "tu-dong-hoa-van-hanh"]
+concepts: ["failover-va-replica", "su-co-va-postmortem", "tu-dong-hoa-van-hanh", "job-queue-va-workflow"]
 fulltext: true
 ---
 # Ratequeue: Core Queueing-And-Rate-Limiting System (chaos engineering cho failover)
@@ -41,4 +41,5 @@ fulltext: true
 - [[failover-va-replica]]
 - [[su-co-va-postmortem]]
 - [[tu-dong-hoa-van-hanh]]
+- [[job-queue-va-workflow]]
 - Cùng công ty: [[twilio-2014-thay-data-pipeline]]

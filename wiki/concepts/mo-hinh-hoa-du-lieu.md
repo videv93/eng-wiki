@@ -1,7 +1,7 @@
 ---
 type: concept
 name: Data modelling theo access pattern
-sources: [linkedin-2016-knowledge-graph, discord-2017-billions-messages, shopify-2017-hai-domain-model-amazon, slack-2018-workspace-preferences-eav, yelp-2018-fast-order-search, expedia-2018-dynamodb-data-modeling, shopify-2020-type-2-dimensional, walmart-2020-retail-graph, grab-2020-fare-storage-event-sourcing, notion-2021-data-model-block, allegro-2021-data-model-mongodb-size, paypal-2021-graph-database-chong-gian-lan, airbnb-2026-identity-graph, grab-2022-orders-oltp-olap, shopify-2022-double-entry-transition-tables, monzo-2024-incremental-modelling, airbnb-2025-du-lieu-da-san-pham, monzo-2026-data-mesh-data-model]
+sources: [linkedin-2016-knowledge-graph, discord-2017-billions-messages, shopify-2017-hai-domain-model-amazon, slack-2018-workspace-preferences-eav, yelp-2018-fast-order-search, expedia-2018-dynamodb-data-modeling, shopify-2020-type-2-dimensional, walmart-2020-retail-graph, grab-2020-fare-storage-event-sourcing, notion-2021-data-model-block, allegro-2021-data-model-mongodb-size, paypal-2021-graph-database-chong-gian-lan, airbnb-2026-identity-graph, grab-2022-orders-oltp-olap, shopify-2022-double-entry-transition-tables, monzo-2024-incremental-modelling, airbnb-2025-du-lieu-da-san-pham, monzo-2026-data-mesh-data-model, yelp-2016-quang-cao-cassandra]
 ---
 # Data modelling theo access pattern
 
@@ -16,6 +16,7 @@ Chọn loại database nằm ở [[chon-database-theo-workload]]; chia dữ li�
 
 ## Diễn tiến theo thời gian
 - **2016 · LinkedIn:** dữ liệu do thành viên gõ được ánh xạ về entity có ID; cạnh *explicit* và *inferred* giữ riêng, mỗi thuộc tính có điểm tin cậy. [[linkedin-2016-knowledge-graph]]
+- **2016 · Yelp:** partition key theo chiến dịch hợp query lẻ nhưng làm báo cáo tháng đọc hàng nghìn partition; loại đọc đó cần bảng thứ hai theo ngày. [[yelp-2016-quang-cao-cassandra]]
 - **2017 · Discord:** primary key `((channel_id, bucket), message_id)` trên Cassandra. Bucket khoảng 10 ngày giữ mỗi partition dưới 100 MB, đọc theo kênh vẫn đúng thứ tự thời gian. [[discord-2017-billions-messages]]
 - **2017 · Shopify:** nối domain model của Amazon và Shopify buộc app lưu order gốc, dù constraint ban đầu là không lưu. [[shopify-2017-hai-domain-model-amazon]]
 - **2018 · Slack:** tuỳ chọn workspace rời một JSON blob (có blob vượt 55 KB) sang bảng EAV, mỗi tuỳ chọn một hàng, để đọc và invalidate cache từng cái. [[slack-2018-workspace-preferences-eav]]

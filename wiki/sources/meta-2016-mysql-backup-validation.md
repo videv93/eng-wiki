@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "3. Vận hành & độ tin cậy"
 url: "https://engineering.fb.com/2016/10/28/data-infrastructure/continuous-mysql-backup-validation-restoring-backups/"
 tags: "MySQL, Backup, Restore, mysqldump, Binlog, GTID, Point-in-time restore, HDFS, ORC, CRT, Thrift"
-concepts: ["failover-va-replica", "kiem-thu-do-tin-cay"]
+concepts: ["failover-va-replica", "kiem-thu-do-tin-cay", "backup-va-restore"]
 fulltext: true
 ---
 # Continuous MySQL backup validation: Restoring backups (2016)
@@ -40,5 +40,6 @@ Bước nào lỗi thì job chuyển sang trạng thái lỗi của bước đó
 - Bài không nêu tần suất restore, tỉ lệ lỗi hay quy mô fleet.
 
 ## Liên quan
+- [[backup-va-restore]]
 - [[failover-va-replica]] · [[kiem-thu-do-tin-cay]]
 - [[meta-2011-mysql-backup-xtrabackup]] · [[meta-2014-mysql-gtid]]

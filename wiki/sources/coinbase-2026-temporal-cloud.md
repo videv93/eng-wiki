@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "4. Hành trình tiến hoá"
 url: "https://www.coinbase.com/blog/migrating-namespaces-from-self-hosted-temporal-to-temporal-cloud"
 tags: "Temporal, Durable execution, Migration, Dual workers, Percentage rollout, Self-host vs managed, mTLS"
-concepts: ["migration-khong-downtime", "nen-tang-noi-bo-cho-service", "xac-thuc-va-phan-quyen"]
+concepts: ["migration-khong-downtime", "nen-tang-noi-bo-cho-service", "xac-thuc-va-phan-quyen", "job-queue-va-workflow"]
 fulltext: false
 read_via: browser
 ---
@@ -42,5 +42,6 @@ read_via: browser
 
 ## Liên quan
 - [[xac-thuc-va-phan-quyen]]
+- [[job-queue-va-workflow]]
 - [[coinbase-2026-postmortem-thang-5]] · [[coinbase-2026-postmortem-thang-7]]
 - [[migration-khong-downtime]] · [[nen-tang-noi-bo-cho-service]]

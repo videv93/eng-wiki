@@ -24,10 +24,12 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 ## Concept liên quan
 - [[cache-va-invalidation]]
 - [[coding-agent-trong-engineering]]
+- [[consensus-va-consistency]]
 - [[cron-va-scheduling]]
 - [[do-tin-cay-va-multi-region]]
 - [[failover-va-replica]]
 - [[hot-partition-va-thundering-herd]]
+- [[idempotency-va-dedup]]
 - [[load-shedding-va-backpressure]]
 - [[monolith-va-microservices]]
 - [[nen-tang-noi-bo-cho-service]]

@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "3. Vận hành & độ tin cậy"
 url: "https://engineering.fb.com/2011/03/01/web/hybrid-incremental-mysql-backups/"
 tags: "MySQL backup, mysqldump, XtraBackup, Physical backup, Incremental backup, Page tracker, Table-level restore, IO size"
-concepts: ["failover-va-replica", "chi-phi-ha-tang"]
+concepts: ["failover-va-replica", "chi-phi-ha-tang", "backup-va-restore"]
 fulltext: true
 ---
 # Hybrid Incremental MySQL Backups (2011)
@@ -35,5 +35,6 @@ fulltext: true
 - Tối ưu bằng cách đọc ít dữ liệu hơn chưa chắc nhanh hơn nếu làm tăng số lần IO; đo trên workload thật.
 
 ## Liên quan
+- [[backup-va-restore]]
 - [[failover-va-replica]] · [[chi-phi-ha-tang]]
 - [[meta-2021-mysql-8]] · [[meta-2017-innodb-sang-myrocks]]

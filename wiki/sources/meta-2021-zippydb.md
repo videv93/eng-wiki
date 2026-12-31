@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "2. Lõi dữ liệu & mở rộng"
 url: "https://engineering.fb.com/2021/08/06/core-infra/zippydb/"
 tags: "ZippyDB, RocksDB, Data Shuttle, Multi-Paxos, Shard Manager, μshard, Akkio, Tunable consistency, Optimistic concurrency, Conditional write"
-concepts: ["chon-database-theo-workload", "sharding-va-tach-database", "multi-tenancy-va-co-lap-tenant"]
+concepts: ["chon-database-theo-workload", "sharding-va-tach-database", "multi-tenancy-va-co-lap-tenant", "key-value-store"]
 fulltext: true
 ---
 # How we built a general purpose key-value store for Facebook with ZippyDB (2021)
@@ -37,5 +37,6 @@ fulltext: true
 - Lớp μshard giữa key và shard vật lý làm reshard không động đến client; để consistency là tuỳ chọn trên từng request.
 
 ## Liên quan
+- [[key-value-store]]
 - [[chon-database-theo-workload]] · [[sharding-va-tach-database]] · [[multi-tenancy-va-co-lap-tenant]]
 - [[meta-2020-shard-manager]] · [[meta-2019-delos]] · [[meta-2013-tao]]

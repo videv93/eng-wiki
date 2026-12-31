@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "3. Vận hành & độ tin cậy"
 url: "https://engineering.fb.com/2020/08/31/developer-tools/zookeeper-twine/"
 tags: "ZooKeeper, Twine, Container orchestration, Twine shared pool, Task control, Quorum, Reconfiguration, Server ID, Circular dependency, Disaster recovery, cgroup2, kswapd, Page reclaim, Tail latency"
-concepts: ["nen-tang-noi-bo-cho-service", "failover-va-replica", "do-tin-cay-va-multi-region"]
+concepts: ["nen-tang-noi-bo-cho-service", "failover-va-replica", "do-tin-cay-va-multi-region", "consensus-va-consistency"]
 fulltext: true
 ---
 # Containerizing ZooKeeper with Twine: Powering container orchestration from within (2020)
@@ -43,5 +43,6 @@ Facebook quyết định chạy ZooKeeper trên Twine shared pool (TSP), mức k
 - Khi tail latency chỉ xấu đi sau khi container hoá, so từng khác biệt môi trường (kernel, sysctl, cgroup) với bản cũ, vì giới hạn memory theo container có thể đổi hành vi reclaim của kernel.
 
 ## Liên quan
+- [[consensus-va-consistency]]
 - [[nen-tang-noi-bo-cho-service]] · [[failover-va-replica]] · [[do-tin-cay-va-multi-region]]
 - [[meta-2019-twine]] · [[meta-2020-twine-shared-infrastructure]] · [[meta-2018-oomd]]

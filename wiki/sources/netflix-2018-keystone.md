@@ -44,7 +44,7 @@ Khi deploy lại, job không state chọn giữa ít trễ và ít trùng. Job c
 
 ## Cái giá
 - Backfill bằng cách đổi nguồn sang data warehouse chỉ nên dùng cho job không state. Job có state chỉ tua lại được về checkpoint.
-- Cho cả nền tảng lẫn người dùng test hết các lớp vẫn là việc khó, chưa xong.
+- Cho cả nền tảng lẫn người dùng test hết các layer vẫn là việc khó, chưa xong.
 
 ## Bài học cho SWE
 - Khi phải vận hành hàng nghìn job giống nhau thì lưu trạng thái mong muốn và đối chiếu liên tục (vì cùng một vòng lặp lo được cả deploy lẫn sửa lỗi).

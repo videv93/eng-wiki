@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "3. Vận hành & độ tin cậy"
 url: "https://engineering.fb.com/2023/05/16/data-infrastructure/mysql-raft-meta/"
 tags: "MySQL Raft, Semisync replication, kuduraft, FlexiRaft, Logtailer, Promotion, Failover, Quorum Fixer, Single region dynamic"
-concepts: ["failover-va-replica", "tu-dong-hoa-van-hanh"]
+concepts: ["failover-va-replica", "tu-dong-hoa-van-hanh", "consensus-va-consistency"]
 fulltext: true
 ---
 # Building and deploying MySQL Raft at Meta (2023)
@@ -37,5 +37,6 @@ fulltext: true
 - Quorum nhỏ trong vùng đổi lấy latency, nhưng chi phí là availability: cần đổi thành viên nhanh và công cụ cứu quorum có kiểm soát.
 
 ## Liên quan
+- [[consensus-va-consistency]]
 - [[failover-va-replica]] · [[tu-dong-hoa-van-hanh]]
 - [[meta-2014-mysql-gtid]] · [[meta-2021-mysql-8]] · [[meta-2017-innodb-sang-myrocks]] · [[meta-2019-delos]]

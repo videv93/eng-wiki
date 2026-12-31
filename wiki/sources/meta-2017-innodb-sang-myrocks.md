@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "2. Lõi dữ liệu & mở rộng"
 url: "https://engineering.fb.com/2017/09/25/core-infra/migrating-a-database-from-innodb-to-myrocks/"
 tags: "MyRocks, RocksDB, InnoDB, UDB, Space-bound, Replication hai chiều, Consistency check, Shadow query, TRIM stall"
-concepts: ["migration-khong-downtime", "chon-database-theo-workload", "chi-phi-ha-tang"]
+concepts: ["migration-khong-downtime", "chon-database-theo-workload", "chi-phi-ha-tang", "storage-engine"]
 fulltext: true
 ---
 # Migrating a database from InnoDB to MyRocks (2017)
@@ -36,5 +36,6 @@ fulltext: true
 - Triển khai trên instance read-only nhỏ trước; đừng đổi cả service bằng một dòng config.
 
 ## Liên quan
+- [[storage-engine]]
 - [[migration-khong-downtime]] · [[chon-database-theo-workload]] · [[chi-phi-ha-tang]]
 - [[meta-2018-messenger-storage]] (HBase sang MyRocks) · [[meta-2014-mysql-gtid]]

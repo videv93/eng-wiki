@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "2. Lõi dữ liệu & mở rộng"
 url: "https://www.hudsonrivertrading.com/hrtbeat/distributed-filesystem-for-scalable-research/"
 tags: "Blobby, distributed filesystem, Lustre, NFS, Ceph, Tectonic, append-only, erasure coding 6+3, copysets, chunk server, XFS, FoundationDB metadata, proxy, shepherd, repair, prober, multi-tenancy, NVMe, HDD"
-concepts: ["nghien-cuu-dinh-luong-va-backtest", "tach-compute-va-storage", "multi-tenancy-va-co-lap-tenant", "chi-phi-ha-tang"]
+concepts: ["nghien-cuu-dinh-luong-va-backtest", "tach-compute-va-storage", "multi-tenancy-va-co-lap-tenant", "chi-phi-ha-tang", "object-storage-va-file-system"]
 fulltext: true
 ---
 # Building a Distributed Filesystem for Scalable Research
@@ -39,5 +39,6 @@ fulltext: true
 - Đo latency phía client bằng prober riêng, vì metric từ client thật bị nhiễu bởi host ồn.
 
 ## Liên quan
+- [[object-storage-va-file-system]]
 - [[janestreet-2026-fuse-storage-backend]] (Jane Street tự làm Depot) · [[hrt-2026-research-bandwidth]] · [[dropbox-2019-magic-pocket-cold-storage]]
 - [[nghien-cuu-dinh-luong-va-backtest]] · [[tach-compute-va-storage]] · [[multi-tenancy-va-co-lap-tenant]] · [[chi-phi-ha-tang]]

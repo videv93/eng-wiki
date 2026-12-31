@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "4. Dữ liệu & ML"
 url: "https://engineering.fb.com/2022/11/09/developer-tools/tulip-schematizing-metas-data-platform/"
 tags: "Tulip, Serialization, Schema evolution, Thrift, TCompactProtocol, Hive Text, JSON, Logging, Scribe, Forward compatibility, Backward compatibility"
-concepts: ["pipeline-du-lieu-va-analytics", "event-driven-va-message-queue"]
+concepts: ["pipeline-du-lieu-va-analytics", "event-driven-va-message-queue", "rpc-va-schema-evolution"]
 fulltext: true
 ---
 # Tulip: Schematizing Meta's data platform (2022)
@@ -40,5 +40,6 @@ Tulip là format binary dùng Thrift TCompactProtocol, đánh field ID theo đú
 - Khi đổi kiểu field, cấp ID mới thay vì sửa tại chỗ, vì payload đã ghi với kiểu cũ vẫn phải deserialize được.
 
 ## Liên quan
+- [[rpc-va-schema-evolution]]
 - [[pipeline-du-lieu-va-analytics]] · [[event-driven-va-message-queue]]
 - [[meta-2023-tulip-migration]] · [[meta-2019-scribe]] · [[meta-2020-turbine]]

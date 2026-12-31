@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "2. Lõi dữ liệu & mở rộng"
 url: "https://dropbox.tech/infrastructure/how-we-optimized-magic-pocket-for-cold-storage"
 tags: "Magic Pocket, cold tier, warm tier, erasure coding liên vùng, XOR parity, fragment, f4 warm BLOB, fastest 2 of 3, hedged request, tail latency, failure domain độc lập, huỷ dự án"
-concepts: ["chi-phi-ha-tang", "do-tin-cay-va-multi-region"]
+concepts: ["chi-phi-ha-tang", "do-tin-cay-va-multi-region", "object-storage-va-file-system"]
 fulltext: true
 ---
 # How we optimized Magic Pocket for cold storage
@@ -44,5 +44,6 @@ fulltext: true
 - Thiết kế mà đường bình thường cũng là đường dự phòng thì không có bất ngờ capacity khi failover.
 
 ## Liên quan
+- [[object-storage-va-file-system]]
 - [[chi-phi-ha-tang]] · [[do-tin-cay-va-multi-region]]
 - Các mốc khác của Magic Pocket: [[dropbox-2016-magic-pocket]] · [[dropbox-2022-magic-pocket-bo-ssd-cache]] · [[dropbox-2023-smr-storage]]

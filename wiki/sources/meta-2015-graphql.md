@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "5. Frontend & client"
 url: "https://engineering.fb.com/2015/09/14/core-infra/graphql-a-data-query-language/"
 tags: "GraphQL, REST, FQL, News Feed, Mobile, Schema, Introspection, Versionless API, Relay, GraphiQL"
-concepts: ["kien-truc-frontend", "batching-va-round-trip"]
+concepts: ["kien-truc-frontend", "batching-va-round-trip", "api-design-va-graphql"]
 fulltext: true
 ---
 # GraphQL: A data query language (2015)
@@ -37,5 +37,6 @@ fulltext: true
 - Khi một API phải phục vụ rất nhiều version client cùng lúc thì cho client khai báo field nó cần và chỉ thêm/deprecate field (vì đó là cách Facebook giữ ba năm app trên một version API).
 
 ## Liên quan
+- [[api-design-va-graphql]]
 - [[kien-truc-frontend]] · [[batching-va-round-trip]]
 - [[meta-2012-rebuilding-ios-app]] · [[meta-2015-react-native-android]] · [[netflix-2020-graphql-federation]]

@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "2. Lõi dữ liệu & mở rộng"
 url: "https://www.cockroachlabs.com/blog/value-separation-pebble-optimization/"
 tags: "Pebble, LSM, Compaction, Value separation, WiscKey, Write amplification, Space amplification, MVCC"
-concepts: ["chi-phi-ha-tang", "chon-database-theo-workload"]
+concepts: ["chi-phi-ha-tang", "chon-database-theo-workload", "storage-engine"]
 fulltext: true
 ---
 # Value Separation in Pebble: Storage Engine Optimization
@@ -38,4 +38,5 @@ fulltext: true
 - Hành vi ở tầng trên (truy vấn thống kê đọc lịch sử) có thể ăn mất lợi ích của tối ưu ở tầng dưới.
 
 ## Liên quan
+- [[storage-engine]]
 - [[chi-phi-ha-tang]] · [[chon-database-theo-workload]]

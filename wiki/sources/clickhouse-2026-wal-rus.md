@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "2. Lõi dữ liệu & mở rộng"
 url: "https://clickhouse.com/blog/walrus-postgres-backups-in-rust"
 tags: "Postgres, WAL archival, Backup, WAL-G, Rust, Go GC, Memory"
-concepts: ["doi-ngon-ngu-va-runtime", "failover-va-replica"]
+concepts: ["doi-ngon-ngu-va-runtime", "failover-va-replica", "backup-va-restore"]
 fulltext: true
 ---
 # Why we rewrote WAL-G for Postgres backups in Rust: Meet WAL-RUS
@@ -34,4 +34,5 @@ fulltext: true
 - Backup/WAL archival là một phần của câu chuyện độ bền, nằm cạnh replication; nó cũng tốn tài nguyên trên chính máy database ([[failover-va-replica]]).
 
 ## Liên quan
+- [[backup-va-restore]]
 - [[doi-ngon-ngu-va-runtime]] · [[failover-va-replica]]

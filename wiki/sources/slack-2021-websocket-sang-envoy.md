@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "3. Vận hành & độ tin cậy"
 url: "https://slack.engineering/migrating-millions-of-concurrent-websockets-to-envoy/"
 tags: "HAProxy sang Envoy, websocket, hot restart, EDS, panic routing, outlier detection, Chef custom resource, --mode validate, NS1 weighted DNS, NLB, stack song song, chạy lại lỗi cũ cho tương thích"
-concepts: ["migration-khong-downtime", "realtime-va-fan-out", "deploy-va-release-an-toan"]
+concepts: ["migration-khong-downtime", "realtime-va-fan-out", "deploy-va-release-an-toan", "service-mesh-va-load-balancing"]
 fulltext: true
 ---
 # Migrating Millions of Concurrent Websockets to Envoy
@@ -37,6 +37,7 @@ fulltext: true
 - Đội CSKH theo dõi ticket là một tín hiệu rollout.
 
 ## Liên quan
+- [[service-mesh-va-load-balancing]]
 - [[migration-khong-downtime]] · [[realtime-va-fan-out]] · [[deploy-va-release-an-toan]]
 - Dropbox đổi Nginx sang Envoy cùng thời kỳ: [[dropbox-2020-nginx-sang-envoy]]
 - Chef ở Slack: [[slack-2024-chef-infrastructure]]

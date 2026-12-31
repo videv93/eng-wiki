@@ -8,7 +8,7 @@ assessed_by: wiki   # sheet "Roadmap đọc" không có stage/difficulty
 roadmap: "2. Lõi dữ liệu & mở rộng"
 url: "https://medium.com/expedia-group-tech/dynamodb-why-migrate-to-dynamodb-from-cassandra-f4955be87b19"
 tags: "DynamoDB, Cassandra, Managed service, Capacity planning"
-concepts: ["chon-database-theo-workload", "chi-phi-ha-tang"]
+concepts: ["chon-database-theo-workload", "chi-phi-ha-tang", "key-value-store"]
 fulltext: true
 ---
 # DynamoDB: Why migrate to DynamoDB from Cassandra?
@@ -45,3 +45,4 @@ Cassandra cho người dùng tự quyết gần như mọi thứ: số replica, 
 ## Liên quan
 - [[chon-database-theo-workload]]
 - [[chi-phi-ha-tang]]
+- [[key-value-store]]

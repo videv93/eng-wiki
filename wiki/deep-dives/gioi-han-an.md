@@ -98,7 +98,7 @@ LinkedIn gặp trần của một thiết kế: ResourceManager của YARN có s
 
 ### Đo khoảng cách tới trần, bằng đơn vị thời gian
 
-*Phép tính minh hoạ của wiki; số là giả định.* Một kho có quota 8 GB, đang dùng 5 GB, tăng 50 MB mỗi ngày thì còn khoảng 60 ngày. Nếu một bug làm tốc độ tăng gấp 10, còn khoảng 6 ngày. Alert theo "đã dùng 80%" kêu cùng một lúc trong cả hai trường hợp; alert theo "còn bao nhiêu ngày" thì không.
+*Phép tính minh hoạ của wiki; số là giả định.* Một kho có quota 8 GB, đang dùng 5 GB, tăng 50 MB mỗi ngày thì còn khoảng 60 ngày. Nếu một bug làm tốc độ tăng gấp 10, còn khoảng 6 ngày. Alert theo "đã dùng 80%" kêu ở cùng một mức 6,4 GB trong cả hai trường hợp, dù lúc đó một bên còn khoảng 32 ngày, bên kia chỉ còn khoảng 3 ngày; alert theo "còn bao nhiêu ngày" phân biệt được hai trường hợp.
 
 LinkedIn làm việc này bằng mô phỏng: DynoYARN giả lập cluster cỡ tuỳ ý và replay audit log production. Mục tiêu p95 chờ dưới 10 phút giữ được tới khoảng 11.000 node, còn 12.000 node thì gần 20 phút; từ tốc độ tăng gấp đôi họ suy ra còn bao lâu ([[linkedin-2021-yarn-10k-nodes]]).
 

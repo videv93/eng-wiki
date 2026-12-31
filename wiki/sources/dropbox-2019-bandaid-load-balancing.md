@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "3. Hệ phân tán & độ tin cậy"
 url: "https://dropbox.tech/infrastructure/enhancing-bandaid-load-balancing-at-dropbox-by-leveraging-real-time-backend-server-load-information"
 tags: "Bandaid, layer-7 load balancing, random N choices, server utilization, X-Bandaid-Utilization header, piggyback, stats decay sigmoid, subsetting, GSLB, PoP"
-concepts: ["load-shedding-va-backpressure", "nen-tang-noi-bo-cho-service", "hot-partition-va-thundering-herd"]
+concepts: ["load-shedding-va-backpressure", "nen-tang-noi-bo-cho-service", "hot-partition-va-thundering-herd", "service-mesh-va-load-balancing"]
 fulltext: true
 ---
 # Enhancing Bandaid load balancing with real-time backend server load information
@@ -38,4 +38,5 @@ fulltext: true
 - Đo cân bằng bằng thời gian bận của backend, không bằng số request.
 
 ## Liên quan
+- [[service-mesh-va-load-balancing]]
 - [[load-shedding-va-backpressure]] · [[nen-tang-noi-bo-cho-service]] · [[hot-partition-va-thundering-herd]]

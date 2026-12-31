@@ -9,7 +9,7 @@ assessed_by: wiki   # sheet "Roadmap đọc" không có stage/difficulty
 roadmap: "3. Vận hành & độ tin cậy"
 url: "https://www.quora.com/q/quoraengineering/Ensuring-Quoras-Resilience-to-Disaster"
 tags: "Disaster recovery, Backup, AWS, Game Day"
-concepts: ["failover-va-replica", "su-co-va-postmortem"]
+concepts: ["failover-va-replica", "su-co-va-postmortem", "backup-va-restore"]
 fulltext: false
 read_via: browser   # Quora chặn crawler; đọc qua trình duyệt ngày 2026-10-17
 ---
@@ -58,4 +58,5 @@ read_via: browser   # Quora chặn crawler; đọc qua trình duyệt ngày 2026
 ## Liên quan
 - [[failover-va-replica]]
 - [[su-co-va-postmortem]]
+- [[backup-va-restore]]
 - Cùng công ty: [[quora-2021-hbase-sang-myrocks]]

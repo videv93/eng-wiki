@@ -9,7 +9,7 @@ assessed_by: wiki   # sheet "Roadmap đọc" không có stage/difficulty
 roadmap: "2. Lõi dữ liệu & mở rộng"
 url: "https://engineering.mercari.com/en/blog/entry/20210831-2019-06-07-155849/"
 tags: "Distributed transaction, Saga, TCC, Idempotency, Payment"
-concepts: ["giao-dich-phan-tan", "monolith-va-microservices", "ledger-va-doi-soat-tien", "order-inventory-va-reservation"]
+concepts: ["giao-dich-phan-tan", "monolith-va-microservices", "ledger-va-doi-soat-tien", "order-inventory-va-reservation", "idempotency-va-dedup"]
 fulltext: true
 ---
 # Payment Transaction Management in Microservices
@@ -41,3 +41,4 @@ fulltext: true
 - [[monolith-va-microservices]]
 - [[ledger-va-doi-soat-tien]]
 - [[order-inventory-va-reservation]]
+- [[idempotency-va-dedup]]

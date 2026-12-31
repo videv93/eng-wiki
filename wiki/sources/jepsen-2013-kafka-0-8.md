@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "4. Chuyên sâu & xu hướng mới"
 url: "https://aphyr.com/posts/293-call-me-maybe-kafka"
 tags: "Jepsen, Kafka 0.8 replication, ISR, leader election qua ZooKeeper, unclean election, request.required.acks=-1, mất ghi đã ack, majority quorum, Peleg và Wool"
-concepts: ["kiem-thu-do-tin-cay", "event-driven-va-message-queue", "failover-va-replica"]
+concepts: ["kiem-thu-do-tin-cay", "event-driven-va-message-queue", "failover-va-replica", "consensus-va-consistency"]
 fulltext: true
 ---
 # Call me maybe: Kafka
@@ -35,6 +35,7 @@ fulltext: true
 - Hệ sắp vi phạm bất biến nên dừng và gọi người thay vì tự quyết bỏ dữ liệu.
 
 ## Liên quan
+- [[consensus-va-consistency]]
 - [[kiem-thu-do-tin-cay]] · [[event-driven-va-message-queue]] · [[failover-va-replica]]
 - Kafka ở LinkedIn: [[linkedin-2015-kafka-at-scale]]
 - Kiểm thử Redpanda (giao thức Kafka) 2022: [[jepsen-2022-redpanda-21-10-1]]

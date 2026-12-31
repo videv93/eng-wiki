@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "2. Lõi dữ liệu & mở rộng"
 url: "https://engineering.fb.com/2019/06/06/data-center-engineering/delos/"
 tags: "Delos, VirtualLog, SimpleLog, Shared log, Control plane, Low-dependency, Hot-swap ordering, ZooKeeper, Tupperware Resource Broker"
-concepts: ["failover-va-replica", "migration-khong-downtime"]
+concepts: ["failover-va-replica", "migration-khong-downtime", "consensus-va-consistency"]
 fulltext: true
 ---
 # Delos: simple, flexible storage for the Facebook control plane (2019)
@@ -35,5 +35,6 @@ fulltext: true
 - Bắt đầu bằng thành phần có sẵn sau interface hẹp, rồi thay bằng bản native khi cần latency và ít phụ thuộc.
 
 ## Liên quan
+- [[consensus-va-consistency]]
 - [[failover-va-replica]] · [[migration-khong-downtime]]
 - [[meta-2019-twine]] · [[meta-2021-zippydb]]

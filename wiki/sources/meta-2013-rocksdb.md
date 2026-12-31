@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "2. Lõi dữ liệu & mở rộng"
 url: "https://engineering.fb.com/2013/11/21/core-infra/under-the-hood-building-and-open-sourcing-rocksdb/"
 tags: "RocksDB, Embedded database, LSM tree, LevelDB, Flash, Compaction, Write amplification"
-concepts: ["chon-database-theo-workload"]
+concepts: ["chon-database-theo-workload", "storage-engine"]
 fulltext: true
 ---
 # Under the Hood: Building and open-sourcing RocksDB (2013)
@@ -35,4 +35,5 @@ fulltext: true
 
 ## Liên quan
 - [[chon-database-theo-workload]]
+- [[storage-engine]]
 - [[meta-2016-myrocks]] · [[meta-2017-innodb-sang-myrocks]] · [[meta-2021-zippydb]]

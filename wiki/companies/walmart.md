@@ -26,6 +26,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[failover-va-replica]]
 - [[giao-dich-phan-tan]]
 - [[hot-partition-va-thundering-herd]]
+- [[key-value-store]]
 - [[mo-hinh-hoa-du-lieu]]
 - [[order-inventory-va-reservation]]
 - [[pipeline-du-lieu-va-analytics]]

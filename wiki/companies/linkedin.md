@@ -2,7 +2,7 @@
 type: "company"
 name: "LinkedIn"
 years: "2009–2026"
-sources: 66
+sources: 76
 ---
 # LinkedIn
 
@@ -17,7 +17,7 @@ Capacity được đo bằng traffic thật: load test hằng ngày dồn traffi
 
 Nền tảng cho dev: phụ thuộc giữa hơn 10.000 multiproduct chuyển từ graph DB sang Espresso (2018) [[linkedin-2018-software-dependency]]; CI dùng `git submit` với pre/post-merge tuỳ repo [[linkedin-2020-merging-code-ci]]; Nuage là cổng self-service cho hơn 15 hệ hạ tầng [[linkedin-2019-nuage]]; ACL giữa hơn 700 service thực thi trong bộ nhớ [[linkedin-2019-authorization-quy-mo]]. Thí nghiệm A/B đi từ bucket xin qua email (2009) tới T-REX [[linkedin-2020-t-rex-experimentation]], và engine Lix viết bằng Clojure (2012) được viết lại bằng Java, nhanh 20 lần [[linkedin-2020-experimentation-engine-20x]]. Tối ưu runtime và nền tảng: tune GC cho feed (2014) [[linkedin-2014-gc-optimization]], hồi quy ext4 khi reimage fleet (2020) [[linkedin-2020-linux-filesystem-regressions]]. Hướng gần realtime: thông báo từ Hadoop sang Samza (Concourse, 2018) [[linkedin-2018-concourse-notifications]], presence bằng heartbeat và actor [[linkedin-2018-realtime-presence]], feature 96 giờ trong Pinot (2022) [[linkedin-2022-near-realtime-features]].
 
-Đợt 55 lấp phần sản phẩm lõi. Về lưu trữ sớm: Voldemort (2009) cho tính năng nhiều ghi [[linkedin-2009-voldemort-phan-1]], Databus làm CDC nuôi search index và replica [[linkedin-2013-databus]], Pinot cho phân tích hướng member như Who's Viewed Your Profile [[linkedin-2014-pinot]]. Giao thức giữa service là Rest.li với D2 (2013) [[linkedin-2013-restli]], nâng cấp không tương thích bằng handshake qua D2 [[linkedin-2015-restli-2x-nang-cap-giao-thuc]]. Profile đi từ Oracle sang Espresso năm 2014 rồi thêm Couchbase làm cache layer không fallback khi Espresso chạm trần [[linkedin-2023-profile-datastore]]. Feed là bài toán fan-out: năm 2014 Feed-Mixer đọc Activities Index [[linkedin-2014-network-distribution]], kiến trúc first/second pass ranker [[linkedin-2015-feed-relevance-phan-1]], rồi FollowFeed thay Sensei, chọn fan-out-on-read và chạy relevance ngay trên index node [[linkedin-2016-followfeed]], kèm kho feature chuẩn hoá [[linkedin-2017-activity-graph-phan-2]], một lần sụp ở load test vì queue và retry [[linkedin-2018-feed-chiu-tai-dinh]], đo coverage feature [[linkedin-2019-followfeed-features-auditing]] và tách model khỏi deploy [[linkedin-2019-feed-cong-dong]]. Đồ thị kết nối đi từ graph service chỉ lưu `(source, dest, score)` tới LIquid, graph DB quan hệ dùng Datalog [[linkedin-2020-liquid-phan-1]] [[linkedin-2020-liquid-phan-2]], đủ nhanh để PYMK chuyển từ tính offline sang online [[linkedin-2023-liquid-ket-noi]]. Song song, một knowledge graph chuẩn hoá dữ liệu thành viên tự gõ thành entity và quan hệ có điểm tin cậy [[linkedin-2016-knowledge-graph]]. Với thông báo, LinkedIn tối ưu số email gửi đi [[linkedin-2016-toi-uu-luong-email]], rồi đặt mọi thông báo sau một cổng quyết định chung, partition theo người nhận [[linkedin-2018-air-traffic-controller]]. Năm 2015, đội traffic thử nén HTTP bằng từ điển chung [[linkedin-2015-sdch]]. Năm 2021, việc ước lượng số người của chiến dịch quảng cáo chuyển sang theta sketch trong Pinot [[linkedin-2021-theta-sketch]]. Năm 2026, HDFS đặt replica theo nhóm bảo trì để vá máy mà không phải copy dữ liệu [[linkedin-2026-hdfs-block-placement]]. Đầu 2017, một kỹ sư kể việc tắt service tin nhắn cũ theo từng endpoint [[linkedin-2017-khai-tu-inbox-war]]. Năm 2022, team MySQL kể cách chặn Orchestrator failover nhầm khi database chỉ đang bận [[linkedin-2022-mysql-orchestrator]]. Cho quá tải, Hodor tự phát hiện và cắt tải [[linkedin-2022-hodor-overload]], rồi thêm detector và traffic tier [[linkedin-2023-hodor-evolution]]; với Kafka, TopicGC dọn topic bỏ hoang để giảm áp lực metadata [[linkedin-2022-topicgc]]. Năm 2026, shuffle của Spark và Flink rời máy tính toán sang Celeborn [[linkedin-2026-celeborn-shuffle]].
+Đợt 55 lấp phần sản phẩm lõi. Về lưu trữ sớm: Voldemort (2009) cho tính năng nhiều ghi [[linkedin-2009-voldemort-phan-1]], Databus làm CDC nuôi search index và replica [[linkedin-2013-databus]], Pinot cho phân tích hướng member như Who's Viewed Your Profile [[linkedin-2014-pinot]]. Giao thức giữa service là Rest.li với D2 (2013) [[linkedin-2013-restli]], nâng cấp không tương thích bằng handshake qua D2 [[linkedin-2015-restli-2x-nang-cap-giao-thuc]]. Profile đi từ Oracle sang Espresso năm 2014 rồi thêm Couchbase làm cache layer không fallback khi Espresso chạm trần [[linkedin-2023-profile-datastore]]. Feed là bài toán fan-out: năm 2014 Feed-Mixer đọc Activities Index [[linkedin-2014-network-distribution]], kiến trúc first/second pass ranker [[linkedin-2015-feed-relevance-phan-1]], rồi FollowFeed thay Sensei, chọn fan-out-on-read và chạy relevance ngay trên index node [[linkedin-2016-followfeed]], kèm kho feature chuẩn hoá [[linkedin-2017-activity-graph-phan-2]], một lần sụp ở load test vì queue và retry [[linkedin-2018-feed-chiu-tai-dinh]], đo coverage feature [[linkedin-2019-followfeed-features-auditing]] và tách model khỏi deploy [[linkedin-2019-feed-cong-dong]]. Đồ thị kết nối đi từ graph service chỉ lưu `(source, dest, score)` tới LIquid, graph DB quan hệ dùng Datalog [[linkedin-2020-liquid-phan-1]] [[linkedin-2020-liquid-phan-2]], đủ nhanh để PYMK chuyển từ tính offline sang online [[linkedin-2023-liquid-ket-noi]]. Song song, một knowledge graph chuẩn hoá dữ liệu thành viên tự gõ thành entity và quan hệ có điểm tin cậy [[linkedin-2016-knowledge-graph]]. Với thông báo, LinkedIn tối ưu số email gửi đi [[linkedin-2016-toi-uu-luong-email]], rồi đặt mọi thông báo sau một cổng quyết định chung, partition theo người nhận [[linkedin-2018-air-traffic-controller]]. Năm 2015, đội traffic thử nén HTTP bằng từ điển chung [[linkedin-2015-sdch]]. Năm 2021, việc ước lượng số người của chiến dịch quảng cáo chuyển sang theta sketch trong Pinot [[linkedin-2021-theta-sketch]]. Năm 2026, HDFS đặt replica theo nhóm bảo trì để vá máy mà không phải copy dữ liệu [[linkedin-2026-hdfs-block-placement]]. Đầu 2017, một kỹ sư kể việc tắt service tin nhắn cũ theo từng endpoint [[linkedin-2017-khai-tu-inbox-war]]. Năm 2022, team MySQL kể cách chặn Orchestrator failover nhầm khi database chỉ đang bận [[linkedin-2022-mysql-orchestrator]]. Cho quá tải, Hodor tự phát hiện và cắt tải [[linkedin-2022-hodor-overload]], rồi thêm detector và traffic tier [[linkedin-2023-hodor-evolution]]; với Kafka, TopicGC dọn topic bỏ hoang để giảm áp lực metadata [[linkedin-2022-topicgc]]. Năm 2026, shuffle của Spark và Flink rời máy tính toán sang Celeborn [[linkedin-2026-celeborn-shuffle]]. Cũng năm 2026, tracing được nối từ cú chạm trên app tới database bằng OpenTelemetry [[linkedin-2026-tracing-member-journey]]. Từ cuối 2023 tới 2025, LinkedIn dựng serving layer cho LLM trên vLLM cho hơn 50 use case [[linkedin-2025-vllm-serving]]. Trên đó, Hiring Assistant dùng speculative decoding để sinh token nhanh hơn [[linkedin-2025-speculative-decoding]]. Năm 2026, search ứng viên có thêm MUSE, một embedding dùng cho cả retrieval lẫn ranking [[linkedin-2026-muse-semantic-search]]. Năm 2025, FishDB viết bằng Rust thay FollowFeed sau gần mười năm [[linkedin-2025-fishdb]]. Năm 2019, Ambry có compaction tự động sau khi log được chia thành segment [[linkedin-2019-ambry-compaction]]. Năm 2023, Rest.li đổi từ JSON sang Protobuf mà không ai phải sửa schema [[linkedin-2023-protobuf-trong-restli]]. Năm 2022, Marketing API được đánh phiên bản sau thời kỳ breaking change gần như hằng tháng [[linkedin-2022-versioning-marketing-api]]. Cũng năm 2023, GraphQL thay ngôn ngữ query tự làm Deco, với endpoint nằm trong từng service frontend [[linkedin-2023-graphql-khong-gateway]]. Năm 2025, service discovery rời ZooKeeper sau mười năm, chọn sẵn sàng thay vì consistency [[linkedin-2025-service-discovery-kafka-xds]].
 
 ## Timeline
 Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
@@ -76,6 +76,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 | 2019 | 3. Quy mô lớn | YARN gộp cluster (2019) làm job chờ hàng giờ → sửa scheduler, DynoYARN dự báo trần 11.000 node, Robin chia sub-cluster (bài 2021). | [[linkedin-2021-yarn-10k-nodes]] |
 | 2019 | 3. Quy mô lớn | Đo feature coverage của FollowFeed: response lấy mẫu 0,1% từ broker dark canary, Spark so với 30 ngày ingest, alert qua ThirdEye. | [[linkedin-2019-followfeed-features-auditing]] |
 | 2019 | 3. Quy mô lớn | Chọn ứng viên feed: engine Quasar, model deploy như data pack (3 ngày → 30 phút), tracking feature join bằng Samza, một cây XGBoost, đo bằng recall. | [[linkedin-2019-feed-cong-dong]] |
+| 2019 | 3. Quy mô lớn | Ambry chia log thành segment để dọn object đã xoá mà không ngừng ghi. | [[linkedin-2019-ambry-compaction]] |
 | 2020 | 3. Quy mô lớn | CI: `git submit` rebase và push hộ, pre/post-merge tuỳ repo, không FIFO. | [[linkedin-2020-merging-code-ci]] |
 | 2020 | 3. Quy mô lớn | Reimage private cloud Rain: hồi quy ext4 trên HDD, bisect kernel, lỗi config vendor. | [[linkedin-2020-linux-filesystem-regressions]] |
 | 2020 | 4. Điều chỉnh | Ba thế hệ kiến trúc catalog metadata (crawler, push API, event-sourced); DataHub 10 triệu event/ngày. | [[linkedin-2020-metadata-architectures]] |
@@ -86,20 +87,33 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 | 2022 | 3. Quy mô lớn | Đưa Orchestrator vào MySQL dùng chung và sửa bốn kiểu quyết định sai. | [[linkedin-2022-mysql-orchestrator]] |
 | 2022 | 3. Quy mô lớn | Hodor: phát hiện quá tải CPU trong JVM, cắt theo concurrency, client retry trong budget. | [[linkedin-2022-hodor-overload]] |
 | 2022 | 4. Điều chỉnh | TopicGC xoá topic Kafka bỏ hoang bằng state machine, chặn ghi trước khi xoá. | [[linkedin-2022-topicgc]] |
+| 2022 | 4. Điều chỉnh | Marketing API có phiên bản, mid-tier tách API ngoài khỏi model nội bộ. | [[linkedin-2022-versioning-marketing-api]] |
 | 2023 | 3. Quy mô lớn | PYMK chuyển từ GAIA sang LIquid: 120 → 18.000 QPS, hơn 1 s → dưới 50 ms; Economic Graph 270 tỷ cạnh, 2 triệu query/giây. | [[linkedin-2023-liquid-ket-noi]] |
 | 2023 | 4. Điều chỉnh | Hodor thêm detector GC và thread pool, lọc bằng latency, traffic tier. | [[linkedin-2023-hodor-evolution]] |
+| 2023 | 4. Điều chỉnh | Protobuf thay JSON trong Rest.li, số của field do máy sinh. | [[linkedin-2023-protobuf-trong-restli]] |
+| 2023 | 4. Điều chỉnh | GraphQL thay Deco cho phần đọc của frontend, không dựng gateway. | [[linkedin-2023-graphql-khong-gateway]] |
+| 2025 | 3. Quy mô lớn | vLLM cho hơn 50 use case: offline → async → engine v1 → server gRPC tách khỏi engine. | [[linkedin-2025-vllm-serving]] |
+| 2025 | 3. Quy mô lớn | Speculative decoding bằng n-gram cho Hiring Assistant: throughput gần gấp 4. | [[linkedin-2025-speculative-decoding]] |
+| 2025 | 4. Điều chỉnh | FishDB (Rust) thay FollowFeed (Java): gấp đôi QPS mỗi host, phần cứng cho feed giảm 50%. | [[linkedin-2025-fishdb]] |
+| 2025 | 4. Điều chỉnh | Service discovery rời ZooKeeper sang Kafka và Observer theo xDS. | [[linkedin-2025-service-discovery-kafka-xds]] |
 | 2026 | 3. Quy mô lớn | HDFS đặt ba replica theo upgrade domain; dời hơn 3 exabyte cùng nhịp vá OS, bảo trì không còn phải copy dữ liệu. | [[linkedin-2026-hdfs-block-placement]] |
 | 2026 | 4. Điều chỉnh | Shuffle của Spark và Flink: Magnet → Celeborn chạy trên worker riêng. | [[linkedin-2026-celeborn-shuffle]] |
+| 2026 | 3. Quy mô lớn | Tracing OpenTelemetry nối client với backend, gom theo lượt xem trang. | [[linkedin-2026-tracing-member-journey]] |
+| 2026 | 3. Quy mô lớn | MUSE: embedding Matryoshka cho cả retrieval và ranking trên hơn 1 tỉ hồ sơ. | [[linkedin-2026-muse-semantic-search]] |
 
 ## Concept liên quan
+- [[api-design-va-graphql]]
+- [[api-gateway-va-bff]]
 - [[batching-va-round-trip]]
 - [[cache-va-invalidation]]
 - [[chi-phi-ha-tang]]
 - [[chon-database-theo-workload]]
 - [[ci-va-build-quy-mo-lon]]
 - [[compression]]
+- [[consensus-va-consistency]]
 - [[counter-va-aggregation-gan-dung]]
 - [[data-placement-va-locality]]
+- [[data-retention-va-xoa-du-lieu]]
 - [[deploy-va-release-an-toan]]
 - [[deprecation-va-technical-debt]]
 - [[do-tin-cay-va-multi-region]]
@@ -107,9 +121,12 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[event-driven-va-message-queue]]
 - [[event-sourcing-va-cqrs]]
 - [[failover-va-replica]]
+- [[ha-tang-llm-inference]]
 - [[ha-tang-tim-kiem]]
 - [[hot-partition-va-thundering-herd]]
+- [[key-value-store]]
 - [[kiem-thu-do-tin-cay]]
+- [[kien-truc-frontend]]
 - [[load-shedding-va-backpressure]]
 - [[load-test-va-capacity]]
 - [[migration-khong-downtime]]
@@ -119,18 +136,23 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[nen-tang-ml]]
 - [[nen-tang-noi-bo-cho-service]]
 - [[notification-platform]]
+- [[object-storage-va-file-system]]
 - [[observability-va-monitoring]]
 - [[pipeline-du-lieu-va-analytics]]
 - [[quan-ly-fleet-va-migrate-code]]
 - [[query-planner-va-hieu-nang-truy-van]]
 - [[realtime-va-fan-out]]
+- [[rpc-va-schema-evolution]]
 - [[scale-doc-truoc]]
+- [[service-mesh-va-load-balancing]]
 - [[sharding-va-tach-database]]
+- [[storage-engine]]
 - [[stream-processing]]
 - [[su-co-va-postmortem]]
 - [[tach-compute-va-storage]]
 - [[thu-nghiem-ab-va-experimentation]]
 - [[tracing-phan-tan]]
 - [[tu-dong-hoa-van-hanh]]
+- [[vector-search-va-index-ann]]
 - [[xac-thuc-va-phan-quyen]]
 - [[xu-ly-su-co-va-on-call]]

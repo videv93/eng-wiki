@@ -31,5 +31,6 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[giao-dich-phan-tan]]
 - [[migration-khong-downtime]]
 - [[quan-ly-fleet-va-migrate-code]]
+- [[rpc-va-schema-evolution]]
 - [[sharding-va-tach-database]]
 - [[tu-dong-hoa-van-hanh]]

@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "3. Hệ phân tán & độ tin cậy"
 url: "https://www.linkedin.com/blog/engineering/infrastructure/rethinking-hfds-block-placement-for-exabyte-scale-clusters"
 tags: "HDFS, Block placement, Upgrade domain, Maintenance, Rolling upgrade"
-concepts: ["data-placement-va-locality", "quan-ly-fleet-va-migrate-code"]
+concepts: ["data-placement-va-locality", "quan-ly-fleet-va-migrate-code", "object-storage-va-file-system"]
 fulltext: true
 ---
 # LinkedIn dời 3 exabyte để không phải copy dữ liệu mỗi lần bảo trì (LinkedIn, 2026)
@@ -49,5 +49,6 @@ Luật đặt dữ liệu giờ là bản riêng, khác open source. Bài không
 - Khi phải dời dữ liệu cũ sang luật mới thì gắn vào một quy trình đang chạy qua mọi máy (vì khỏi tạo thêm một nguồn tải).
 
 ## Liên quan
+- [[object-storage-va-file-system]]
 - [[data-placement-va-locality]] · [[quan-ly-fleet-va-migrate-code]]
 - [[linkedin-2021-hdfs-exabyte]] (cùng hệ, phần NameNode) · [[meta-2020-workload-placement-fault-tolerance]] (rải replica theo fault domain)

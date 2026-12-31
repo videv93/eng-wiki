@@ -29,4 +29,5 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[kiem-thu-do-tin-cay]]
 - [[load-shedding-va-backpressure]]
 - [[multi-tenancy-va-co-lap-tenant]]
+- [[storage-engine]]
 - [[vector-search-va-index-ann]]

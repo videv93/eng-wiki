@@ -52,6 +52,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[giao-dich-phan-tan]]
 - [[ha-tang-llm-inference]]
 - [[ha-tang-tim-kiem]]
+- [[idempotency-va-dedup]]
 - [[kiem-thu-do-tin-cay]]
 - [[kien-truc-frontend]]
 - [[ledger-va-doi-soat-tien]]
