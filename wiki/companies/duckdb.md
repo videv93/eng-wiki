@@ -24,6 +24,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 
 ## Concept liên quan
 - [[batching-va-round-trip]]
+- [[cdc-va-lakehouse]]
 - [[migration-khong-downtime]]
 - [[pipeline-du-lieu-va-analytics]]
 - [[scale-doc-truoc]]

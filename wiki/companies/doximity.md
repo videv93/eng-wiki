@@ -21,6 +21,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 | 2026 | 4. Điều chỉnh | Newsfeed iOS UIKit → SwiftUI tăng dần: section trước trong cell UIKit, rồi đảo cầu nối; rollout theo phần trăm người dùng (bài 9/2026). | [[doximity-2026-newsfeed-ios-sang-swiftui]] |
 
 ## Concept liên quan
+- [[cdc-va-lakehouse]]
 - [[chon-database-theo-workload]]
 - [[deploy-va-release-an-toan]]
 - [[event-driven-va-message-queue]]

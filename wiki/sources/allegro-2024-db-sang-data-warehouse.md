@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "2. Lõi dữ liệu & mở rộng"
 url: "https://blog.allegro.tech/2024/12/automating-periodic-data-transfer-from-operational-database-to-a-data-warehouse.html"
 tags: "PostgreSQL, BigQuery, Batch, CDC, Debezium, Outbox, Idempotent load, Reconciliation, Data warehouse"
-concepts: ["pipeline-du-lieu-va-analytics", "event-driven-va-message-queue"]
+concepts: ["pipeline-du-lieu-va-analytics", "event-driven-va-message-queue", "cdc-va-lakehouse"]
 fulltext: true
 ---
 # Automating Periodic Data Transfer from an Operational Database to a Data Warehouse
@@ -42,5 +42,6 @@ fulltext: true
 - Bảng task stateful biến pipeline thành thứ chạy lại thủ công được cho một khoảng bất kỳ (backfill).
 
 ## Liên quan
+- [[cdc-va-lakehouse]]
 - Cùng công ty: [[allegro-2015-tien-hoa-kien-truc]] · [[allegro-2016-chuyen-data-center-dc5]] · [[allegro-2023-3tb-xuong-100gb]] · [[allegro-2024-circuit-breaker]]
 - [[pipeline-du-lieu-va-analytics]] · [[event-driven-va-message-queue]]

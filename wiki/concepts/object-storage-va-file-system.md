@@ -1,7 +1,7 @@
 ---
 type: concept
 name: Object storage và file system phân tán
-sources: [meta-2009-haystack-luu-tru-anh, meta-2012-hdfs-avatarnode, meta-2014-hdfs-raid, meta-2015-cold-storage, yahoo-2015-cloud-object-store, dropbox-2016-magic-pocket, dropbox-2016-ben-trong-magic-pocket, quantcast-2016-qfs-tren-s3, box-2018-snitch-s3-consistency, dropbox-2018-smr-magic-pocket, linkedin-2018-dynamometer-hdfs, linkedin-2019-ambry-compaction, dropbox-2019-magic-pocket-cold-storage, netflix-2019-mezzfs, linkedin-2021-hdfs-exabyte, dropbox-2022-magic-pocket-bo-ssd-cache, dropbox-2023-smr-storage, twitter-2023-blobstore-vong-doi-phan-cung, uber-2023-hdfs-datanode-cache, flyio-2024-tigris-object-storage, uber-2024-can-bang-hdfs-datanode, hrt-2025-distributed-filesystem-research, warpstream-2025-don-rac-object-storage, dropbox-2026-compaction-magic-pocket, line-2026-noi-hai-hdfs, linkedin-2026-hdfs-block-placement, meta-2026-ai-storage-blueprint]
+sources: [meta-2009-haystack-luu-tru-anh, meta-2012-hdfs-avatarnode, meta-2014-hdfs-raid, meta-2015-cold-storage, yahoo-2015-cloud-object-store, dropbox-2016-magic-pocket, dropbox-2016-ben-trong-magic-pocket, quantcast-2016-qfs-tren-s3, box-2018-snitch-s3-consistency, dropbox-2018-smr-magic-pocket, linkedin-2018-dynamometer-hdfs, linkedin-2019-ambry-compaction, dropbox-2019-magic-pocket-cold-storage, netflix-2019-mezzfs, linkedin-2021-hdfs-exabyte, dropbox-2022-magic-pocket-bo-ssd-cache, dropbox-2023-smr-storage, twitter-2023-blobstore-vong-doi-phan-cung, uber-2023-hdfs-datanode-cache, flyio-2024-tigris-object-storage, uber-2024-can-bang-hdfs-datanode, hrt-2025-distributed-filesystem-research, warpstream-2025-don-rac-object-storage, dropbox-2026-compaction-magic-pocket, line-2026-noi-hai-hdfs, linkedin-2026-hdfs-block-placement, meta-2026-ai-storage-blueprint, spotify-2026-random-access-parquet]
 ---
 # Object storage và file system phân tán
 
@@ -36,6 +36,7 @@ Lưu file lớn thì dễ, lưu hàng tỉ file thì khó ở ba chỗ. **Metada
 - **2026 · LY Corporation:** nối hai HDFS khác kiểu chia namespace và khác đơn vị phân quyền sau sáp nhập. [[line-2026-noi-hai-hdfs]]
 - **2026 · LinkedIn:** đặt ba replica theo nhóm bảo trì, vá máy mà không phải chép dữ liệu. [[linkedin-2026-hdfs-block-placement]]
 - **2026 · Meta:** training AI đọc thẳng từ storage server, bỏ các layer tra metadata chồng nhau. [[meta-2026-ai-storage-blueprint]]
+- **2026 · Spotify:** đọc theo chuỗi mới là thứ chậm trên object storage; biết trước vị trí thì các lần đọc chạy song song. [[spotify-2026-random-access-parquet]]
 
 ## Các lựa chọn và đánh đổi
 | Lựa chọn | Được | Mất | Nguồn |
@@ -62,3 +63,4 @@ Lưu file lớn thì dễ, lưu hàng tỉ file thì khó ở ba chỗ. **Metada
 - SSD đón ghi hợp lý năm 2018 và bị bỏ năm 2022 ở cùng công ty; chưa có nguồn nêu ngưỡng mật độ đĩa làm nó đổi từ lợi sang hại.
 - Quantcast không nêu chuyện gì xảy ra khi metaserver hỏng.
 - Liên hệ: [[tach-compute-va-storage]], [[storage-engine]], [[backup-va-restore]], [[chi-phi-ha-tang]], [[failover-va-replica]], [[pipeline-du-lieu-va-analytics]].
+- Liên hệ: [[cdc-va-lakehouse]] (bảng sửa được nằm trên file bất biến).

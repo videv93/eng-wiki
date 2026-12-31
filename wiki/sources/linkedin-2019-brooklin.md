@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "2. Lõi dữ liệu & mở rộng"
 url: "https://engineering.linkedin.com/blog/2019/brooklin-open-source"
 tags: "Brooklin, streaming bridge, change data capture, Kafka MirrorMaker replacement, multitenancy, datastream REST API, partition-level auto-pause, flushless produce, Databus replacement, Espresso, Oracle, Azure Event Hubs, Kinesis"
-concepts: ["event-driven-va-message-queue", "multi-tenancy-va-co-lap-tenant", "pipeline-du-lieu-va-analytics"]
+concepts: ["event-driven-va-message-queue", "multi-tenancy-va-co-lap-tenant", "pipeline-du-lieu-va-analytics", "cdc-va-lakehouse"]
 fulltext: true
 ---
 # Open sourcing Brooklin: Near real-time data streaming at scale
@@ -37,5 +37,6 @@ fulltext: true
 - Đơn vị fault isolation nên nhỏ nhất có thể (partition), kèm tự phục hồi cho lỗi tạm thời.
 
 ## Liên quan
+- [[cdc-va-lakehouse]]
 - [[linkedin-2015-kafka-at-scale]] (mô hình local/aggregate với MirrorMaker) · [[linkedin-2013-the-log]] (Databus) · [[linkedin-2015-espresso]] · [[linkedin-2019-authorization-quy-mo]] (CDC Brooklin xoá cache ACL)
 - [[event-driven-va-message-queue]] · [[multi-tenancy-va-co-lap-tenant]] · [[pipeline-du-lieu-va-analytics]]

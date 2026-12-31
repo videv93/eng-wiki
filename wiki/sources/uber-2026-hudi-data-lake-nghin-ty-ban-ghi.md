@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "Thu thập thủ công (ngoài Roadmap đọc)"
 url: "https://www.uber.com/us/en/blog/apache-hudi-at-uber/"
 tags: "Apache Hudi, data lake, ACID, upsert, incremental processing, Metadata Table, Record Index, HBase index, HiveSync, multi-region, Flink streaming ingestion, config store, schema evolution"
-concepts: ["pipeline-du-lieu-va-analytics", "do-tin-cay-va-multi-region"]
+concepts: ["pipeline-du-lieu-va-analytics", "do-tin-cay-va-multi-region", "cdc-va-lakehouse"]
 fulltext: true
 ---
 # Apache Hudi at Uber: Engineering for Trillion-Record-Scale Data Lake Operations
@@ -38,5 +38,6 @@ fulltext: true
 - Bản fork nội bộ sống lâu là nợ; kế hoạch đưa về upstream là một dự án riêng.
 
 ## Liên quan
+- [[cdc-va-lakehouse]]
 - [[pipeline-du-lieu-va-analytics]] · [[do-tin-cay-va-multi-region]]
 - Cùng công ty: [[uber-2026-nhan-ban-du-lieu-petabyte]] (HiveSync/Distcp) · [[onehouse-2024-ha-tang-du-lieu-uber]]

@@ -28,13 +28,13 @@ Qdrant là vector database viết bằng Rust, ban đầu nhúng RocksDB để g
 Họ cũng đã có sẵn WAL và bộ tối ưu chạy nền, nên hai phần tương ứng của RocksDB thành thừa.
 
 ## Thay đổi chính
-Gridstore có ba lớp, thay compaction bằng việc **dùng lại chỗ trống**:
+Gridstore có ba layer, thay compaction bằng việc **dùng lại chỗ trống**:
 - **Data:** ID là chỉ số của một mảng con trỏ; con trỏ dẫn tới các block liền nhau, mặc định 128 byte.
 - **Mask:** mỗi block một bit, dùng hay trống. Xoá là trả bit về 0. Cập nhật là ghi bản mới ở chỗ khác rồi trả block cũ.
 - **Gaps:** mỗi vùng của bitmask ghi sẵn khoảng trống dài nhất và khoảng trống ở hai đầu. Tìm chỗ cho value mới chỉ quét chừng 6 KB cho mỗi 1 GB dữ liệu.
 
 ## Khi crash giữa chừng
-Ba lớp phải khớp nhau. Gridstore ghi value trước, giữ thay đổi metadata trong buffer, và chỉ chốt khi được yêu cầu. Vì vậy crash không thể làm mất bản cũ trước khi bản mới đã bền. Sau đó WAL replay lại, và mọi thao tác phải idempotent. Tệ nhất là ghi trùng một value, tốn thêm chút chỗ.
+Ba layer phải khớp nhau. Gridstore ghi value trước, giữ thay đổi metadata trong buffer, và chỉ chốt khi được yêu cầu. Vì vậy crash không thể làm mất bản cũ trước khi bản mới đã bền. Sau đó WAL replay lại, và mọi thao tác phải idempotent. Tệ nhất là ghi trùng một value, tốn thêm chút chỗ.
 
 ## Kiểm thử
 1. Model testing: chạy thao tác ngẫu nhiên song song trên Gridstore và một hash map trong RAM, so sau mỗi bước.

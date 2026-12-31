@@ -1,7 +1,7 @@
 ---
 type: concept
 name: Key-value store và wide-column
-sources: [meta-2008-cassandra, linkedin-2009-voldemort-phan-1, medium-2015-hotspot-dynamodb, yahoo-2015-sherpa-rocksdb, yelp-2016-quang-cao-cassandra, discord-2017-billions-messages, walmart-2017-scale-cassandra, expedia-2018-cassandra-sang-dynamodb, indeed-2018-mph-key-value-bat-bien, monzo-2019-cassandra-zero-trust, meta-2021-zippydb, wix-2021-3-cach-migrate-db, dropbox-2022-panda, discord-2023-trillions-messages, uber-2023-van-hanh-cassandra, allegro-2024-couchbase-sub-document, airbnb-2026-adaptive-traffic-kv-store, airbnb-2026-mussel-v2, scylladb-2026-trie-index, netflix-2011-benchmark-cassandra, uber-2021-dynamodb-sang-docstore, doordash-2020-feature-store-redis]
+sources: [meta-2008-cassandra, linkedin-2009-voldemort-phan-1, medium-2015-hotspot-dynamodb, yahoo-2015-sherpa-rocksdb, yelp-2016-quang-cao-cassandra, discord-2017-billions-messages, walmart-2017-scale-cassandra, expedia-2018-cassandra-sang-dynamodb, indeed-2018-mph-key-value-bat-bien, monzo-2019-cassandra-zero-trust, meta-2021-zippydb, wix-2021-3-cach-migrate-db, dropbox-2022-panda, discord-2023-trillions-messages, uber-2023-van-hanh-cassandra, allegro-2024-couchbase-sub-document, airbnb-2026-adaptive-traffic-kv-store, airbnb-2026-mussel-v2, scylladb-2026-trie-index, netflix-2011-benchmark-cassandra, uber-2021-dynamodb-sang-docstore, doordash-2020-feature-store-redis, spotify-2026-random-access-parquet]
 ---
 # Key-value store và wide-column
 
@@ -31,6 +31,7 @@ Key-value store đổi join, transaction và query tuỳ ý lấy khả năng th
 - **2026 · Airbnb:** Mussel v2 đổi từ hash sang chia theo khoảng key, chuyển hơn một petabyte bằng cách cho hai hệ đọc chung một log Kafka. [[airbnb-2026-mussel-v2]]
 - **2026 · Airbnb:** quota theo số request không thấy được hot key và lượt quét lớn; tính phí theo tài nguyên thật. [[airbnb-2026-adaptive-traffic-kv-store]]
 - **2026 · ScyllaDB:** index dạng trie thay bản tóm tắt nằm cứng trong RAM; lợi nhất khi dữ liệu chỉ vừa một phần cache. [[scylladb-2026-trie-index]]
+- **2026 · Spotify:** index ngoài trỏ vào Parquet trong lake, để dữ liệu cũ ít người hỏi khỏi phải chép sang key-value store. [[spotify-2026-random-access-parquet]]
 
 ## Các lựa chọn và đánh đổi
 | Lựa chọn | Được | Mất | Nguồn |

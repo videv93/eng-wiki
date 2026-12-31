@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "2. Lõi dữ liệu & mở rộng"
 url: "https://ducklake.select/2026/04/02/data-inlining-in-ducklake/"
 tags: "DuckLake, Data lake, Small files problem, Parquet, Iceberg, Catalog database, Data inlining, Compaction, Streaming ingestion, Time travel"
-concepts: ["batching-va-round-trip", "pipeline-du-lieu-va-analytics", "tach-compute-va-storage"]
+concepts: ["batching-va-round-trip", "pipeline-du-lieu-va-analytics", "tach-compute-va-storage", "cdc-va-lakehouse"]
 fulltext: true
 ---
 # Data Inlining in DuckLake: Unlocking Streaming for Data Lakes
@@ -49,5 +49,6 @@ fulltext: true
 - Thận trọng với benchmark nhà cung cấp so với đối thủ: cấu hình đối thủ (REST catalog, cỡ lô) quyết định phần lớn khoảng cách.
 
 ## Liên quan
+- [[cdc-va-lakehouse]]
 - [[alibaba-2026-kafka-sang-iceberg]] · [[grab-2026-data-lake-iceberg]] · [[warpstream-2025-robinhood-logging]] · [[snowflake-2026-adaptive-warehouses]]
 - [[batching-va-round-trip]] · [[pipeline-du-lieu-va-analytics]] · [[tach-compute-va-storage]]

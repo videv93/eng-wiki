@@ -6999,6 +6999,55 @@
    "giao-dich-phan-tan",
    "idempotency-va-dedup",
    "nen-tang-noi-bo-cho-service"
+  ],
+  "linkedin-2017-cdc-oracle-goldengate": [
+   "cdc-va-lakehouse",
+   "pipeline-du-lieu-va-analytics"
+  ],
+  "airbnb-2018-spinaltap-cdc": [
+   "cdc-va-lakehouse",
+   "event-driven-va-message-queue",
+   "cache-va-invalidation"
+  ],
+  "linkedin-2022-opal-mutable-dataset": [
+   "cdc-va-lakehouse",
+   "pipeline-du-lieu-va-analytics"
+  ],
+  "uber-2023-incremental-etl-hudi": [
+   "cdc-va-lakehouse",
+   "pipeline-du-lieu-va-analytics",
+   "chi-phi-ha-tang"
+  ],
+  "uber-2023-parquet-copy-on-write": [
+   "cdc-va-lakehouse",
+   "chi-phi-ha-tang"
+  ],
+  "grab-2024-hudi-near-real-time": [
+   "cdc-va-lakehouse",
+   "stream-processing"
+  ],
+  "linkedin-2024-lakechime-data-trigger": [
+   "cdc-va-lakehouse",
+   "pipeline-du-lieu-va-analytics"
+  ],
+  "notion-2024-data-lake-hudi": [
+   "cdc-va-lakehouse",
+   "pipeline-du-lieu-va-analytics",
+   "chi-phi-ha-tang"
+  ],
+  "zalando-2025-debezium-lsn-offset": [
+   "cdc-va-lakehouse",
+   "failover-va-replica"
+  ],
+  "yelp-2026-partition-access-s3": [
+   "cdc-va-lakehouse",
+   "chi-phi-ha-tang",
+   "data-retention-va-xoa-du-lieu"
+  ],
+  "spotify-2026-random-access-parquet": [
+   "cdc-va-lakehouse",
+   "key-value-store",
+   "object-storage-va-file-system"
   ]
  },
  "url_slug": {
@@ -8626,7 +8675,18 @@
   "https://shopify.engineering/high-availability-background-jobs": "shopify-2021-background-jobs",
   "https://www.uber.com/us/en/blog/cadence-multi-tenant-task-processing/": "uber-2021-cadence-multi-tenant",
   "https://engineering.grab.com/turbocharging-grabunlimited-with-temporal": "grab-2024-membership-temporal",
-  "https://airbnb.tech/infrastructure/skipper-building-airbnbs-embedded-workflow-engine/": "airbnb-2026-skipper-workflow-engine"
+  "https://airbnb.tech/infrastructure/skipper-building-airbnbs-embedded-workflow-engine/": "airbnb-2026-skipper-workflow-engine",
+  "https://www.linkedin.com/blog/engineering/data-management/opal-building-a-mutable-dataset-in-data-lake": "linkedin-2022-opal-mutable-dataset",
+  "https://www.linkedin.com/blog/engineering/data-management/incremental-data-capture-for-oracle-databases-at-linkedin-then-": "linkedin-2017-cdc-oracle-goldengate",
+  "https://medium.com/airbnb-engineering/capturing-data-evolution-in-a-service-oriented-architecture-72f7c643ee6f": "airbnb-2018-spinaltap-cdc",
+  "https://www.uber.com/us/en/blog/ubers-lakehouse-architecture/": "uber-2023-incremental-etl-hudi",
+  "https://www.uber.com/us/en/blog/fast-copy-on-write-within-apache-parquet/": "uber-2023-parquet-copy-on-write",
+  "https://engineering.grab.com/enabling-near-realtime-data-analytics": "grab-2024-hudi-near-real-time",
+  "https://www.linkedin.com/blog/engineering/data-management/lakechime-a-data-trigger-service-for-modern-data-lakes": "linkedin-2024-lakechime-data-trigger",
+  "https://www.notion.com/blog/building-and-scaling-notions-data-lake": "notion-2024-data-lake-hudi",
+  "https://engineering.zalando.com/posts/2025/12/contributing-to-debezium.html": "zalando-2025-debezium-lsn-offset",
+  "https://engineeringblog.yelp.com/2026/05/partition-access-visualizations.html": "yelp-2026-partition-access-s3",
+  "https://engineering.atspotify.com/2026/7/indexing-the-data-lake-for-online-point-queries": "spotify-2026-random-access-parquet"
  },
  "skipped": {
   "https://engineering.zalando.com/posts/2016/07/scaling-our-tech-organization-and-architecture.html": "chỉ là link video talk, không có nội dung",
@@ -9092,6 +9152,8 @@
   "https://tech.scribd.com/blog/2020/sidekiq-incident-learnings.html": "đợt 103: 872 từ, dưới mức 1.000 từ của depth gate",
   "https://www.uber.com/us/en/blog/open-source-orchestration-tool-cadence-overview/": "đợt 103: 637 từ, chỉ tóm bốn video",
   "https://planetscale.com/blog/how-we-made-planetscale-background-jobs-self-healing-with-sidekiq": "đợt 103: 892 từ, dưới mức 1.000 từ của depth gate",
-  "https://medium.com/netflix-techblog/building-a-cross-platform-in-app-messaging-orchestration-service-86ba614f92d8": "đợt 103: không tải được (timeout hai lần)"
+  "https://medium.com/netflix-techblog/building-a-cross-platform-in-app-messaging-orchestration-service-86ba614f92d8": "đợt 103: không tải được (timeout hai lần)",
+  "https://engineering.zalando.com/posts/2016/02/streaming-huge-databases-using-logical-decoding.html": "đợt 104: 176 từ, chỉ giới thiệu một video talk",
+  "https://www.uber.com/us/en/blog/building-ubers-data-lake-batch-data-replication-using-hivesync/": "đợt 104: không tải được (HTTP 406 ba lần); HiveSync đã có ở uber-2026-nhan-ban-du-lieu-petabyte"
  }
 }

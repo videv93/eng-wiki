@@ -48,7 +48,7 @@ Generation number chặn máy cũ sống lại nhận nhầm việc. Production 
 Ghi phải đợi đủ mọi máy của volume, nên có thêm retry. Lúc tăng trưởng, router giữa các cluster từng bão hoà, buộc họ đổi cả cách đặt dữ liệu lẫn kiến trúc network.
 
 ## Bài học cho SWE
-- Khi dữ liệu bất biến được thì đẩy phần sửa đổi lên lớp trên (vì mọi protocol bên dưới đơn giản hẳn).
+- Khi dữ liệu bất biến được thì đẩy phần sửa đổi lên layer trên (vì mọi protocol bên dưới đơn giản hẳn).
 - Khi dời dữ liệu giữa các máy thì đóng nó lại trước và gắn số thế hệ (vì máy tưởng đã chết có thể quay lại).
 
 ## Liên quan

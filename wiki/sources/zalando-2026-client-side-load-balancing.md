@@ -46,7 +46,7 @@ Nhờ đo đúng, ngưỡng autoscale nâng từ 50% lên 65% CPU, bớt hơn 25
 
 ## Cái giá
 - **Zone-aware routing đang tắt.** Lần đầu bật ngay lúc deploy, pod phải gánh cả danh mục của zone với cold cache. Lần sau, trần tải tính theo trung bình toàn cluster nên coi mọi pod cùng zone là quá tải, và request tràn xuống DynamoDB. Chưa biết tiền network tiết kiệm được có bù nổi chi phí đọc tăng thêm.
-- Ring cũ, quyền truy cập, CPU, báo động lúc nửa đêm giờ là của team.
+- Ring cũ, quyền truy cập, CPU, alert lúc nửa đêm giờ là của team.
 
 Tác giả khuyên gần như mọi người **đừng tự làm**. Họ làm vì fan-out nhân rủi ro lên một trăm lần, và request từ ngoài vào vẫn đi qua Skipper.
 

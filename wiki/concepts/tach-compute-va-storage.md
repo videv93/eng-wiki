@@ -95,4 +95,4 @@ Trang này nói về **ranh giới giữa nơi xử lý và nơi giữ dữ li�
 - Tail latency khi cache của worker nguội (sau deploy, sau scale lên) chưa có nguồn đo; liên hệ [[hot-partition-va-thundering-herd]] (tải do chính hệ thống tạo ra).
 - Liên hệ: [[failover-va-replica]] (replica và độ bền), [[chi-phi-ha-tang]] (phí giữa AZ, cấp phát theo đỉnh), [[event-driven-va-message-queue]] (Kafka diskless), [[pipeline-du-lieu-va-analytics]] (lake trên object storage), [[scale-doc-truoc]] (thêm replica đọc), [[chon-database-theo-workload]].
 - Liên hệ: [[batching-va-round-trip]] (durable layer đắt mỗi lần gọi buộc phải gom batch).
-- Liên hệ: [[object-storage-va-file-system]] (metadata và byte của chính tầng object storage).
+- Liên hệ: [[object-storage-va-file-system]] (metadata và byte của chính object storage layer).
