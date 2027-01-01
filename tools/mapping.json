@@ -1370,7 +1370,8 @@
   "linkedin-2019-data-pipeline-monitoring": [
    "observability-va-monitoring",
    "tu-dong-hoa-van-hanh",
-   "pipeline-du-lieu-va-analytics"
+   "pipeline-du-lieu-va-analytics",
+   "data-quality-va-catalog"
   ],
   "achievers-2022-observability-phan-2": [
    "observability-va-monitoring",
@@ -1512,7 +1513,8 @@
   "grab-2026-data-mesh-dpi": [
    "pipeline-du-lieu-va-analytics",
    "tu-dong-hoa-van-hanh",
-   "xu-ly-su-co-va-on-call"
+   "xu-ly-su-co-va-on-call",
+   "data-quality-va-catalog"
   ],
   "tinder-2019-elasticsearch-plugins-phan-1": [
    "ha-tang-tim-kiem",
@@ -1560,7 +1562,8 @@
   ],
   "grab-2026-data-mesh-certification": [
    "pipeline-du-lieu-va-analytics",
-   "event-driven-va-message-queue"
+   "event-driven-va-message-queue",
+   "data-quality-va-catalog"
   ],
   "allegro-2024-tu-dong-migrate-code": [
    "nen-tang-noi-bo-cho-service",
@@ -2021,7 +2024,8 @@
    "cache-va-invalidation"
   ],
   "notion-2024-lich-su-data-catalog": [
-   "pipeline-du-lieu-va-analytics"
+   "pipeline-du-lieu-va-analytics",
+   "data-quality-va-catalog"
   ],
   "stackoverflow-2021-ci-cd": [
    "deploy-va-release-an-toan",
@@ -2049,7 +2053,8 @@
    "tu-dong-hoa-van-hanh"
   ],
   "lyft-2019-amundsen": [
-   "pipeline-du-lieu-va-analytics"
+   "pipeline-du-lieu-va-analytics",
+   "data-quality-va-catalog"
   ],
   "pinterest-2021-ci-nhanh-hon-50": [
    "ci-va-build-quy-mo-lon",
@@ -3390,7 +3395,8 @@
   ],
   "linkedin-2019-datahub": [
    "pipeline-du-lieu-va-analytics",
-   "event-driven-va-message-queue"
+   "event-driven-va-message-queue",
+   "data-quality-va-catalog"
   ],
   "linkedin-2019-brooklin": [
    "event-driven-va-message-queue",
@@ -3441,7 +3447,8 @@
   "linkedin-2020-metadata-architectures": [
    "pipeline-du-lieu-va-analytics",
    "event-driven-va-message-queue",
-   "event-sourcing-va-cqrs"
+   "event-sourcing-va-cqrs",
+   "data-quality-va-catalog"
   ],
   "linkedin-2022-near-realtime-features": [
    "nen-tang-ml",
@@ -5594,7 +5601,8 @@
   ],
   "meta-2020-nemo": [
    "pipeline-du-lieu-va-analytics",
-   "ha-tang-tim-kiem"
+   "ha-tang-tim-kiem",
+   "data-quality-va-catalog"
   ],
   "meta-2021-asicmon": [
    "observability-va-monitoring",
@@ -5695,7 +5703,8 @@
   ],
   "meta-2022-static-analysis-sql-queries": [
    "pipeline-du-lieu-va-analytics",
-   "query-planner-va-hieu-nang-truy-van"
+   "query-planner-va-hieu-nang-truy-van",
+   "data-quality-va-catalog"
   ],
   "meta-2023-av1-reels": [
    "he-thong-do-tre-thap",
@@ -5818,7 +5827,8 @@
   ],
   "meta-2025-data-lineage-privacy-flows": [
    "pipeline-du-lieu-va-analytics",
-   "bao-mat-ha-tang-va-secret"
+   "bao-mat-ha-tang-va-secret",
+   "data-quality-va-catalog"
   ],
   "meta-2025-qlc-ssd-data-center": [
    "chi-phi-ha-tang",
@@ -7304,6 +7314,34 @@
   "grab-2019-presto-talariadb": [
    "olap-va-query-engine",
    "time-series-storage"
+  ],
+  "slack-2021-data-lineage": [
+   "data-quality-va-catalog",
+   "pipeline-du-lieu-va-analytics"
+  ],
+  "spotify-2020-data-discovery": [
+   "data-quality-va-catalog",
+   "ha-tang-tim-kiem"
+  ],
+  "uber-2021-data-quality-platform": [
+   "data-quality-va-catalog",
+   "tu-dong-hoa-van-hanh"
+  ],
+  "shopify-2020-data-discovery": [
+   "data-quality-va-catalog",
+   "chi-phi-ha-tang"
+  ],
+  "linkedin-2022-data-health-monitor": [
+   "data-quality-va-catalog",
+   "observability-va-monitoring"
+  ],
+  "uber-2020-data-quality-monitor": [
+   "data-quality-va-catalog",
+   "observability-va-monitoring"
+  ],
+  "netflix-2019-data-lineage": [
+   "data-quality-va-catalog",
+   "pipeline-du-lieu-va-analytics"
   ]
  },
  "url_slug": {
@@ -8954,7 +8992,14 @@
   "https://clickhouse.com/blog/how-trip.com-migrated-from-elasticsearch-and-built-a-50pb-logging-solution-with-clickhouse": "trip-2024-logging-50pb-clickhouse",
   "https://trigger.dev/blog/how-trql-works": "triggerdev-2026-trql-clickhouse",
   "https://medium.com/@Pinterest_Engineering/presto-at-pinterest-a8bda7515e52": "pinterest-2019-presto",
-  "https://eng.lyft.com/presto-infrastructure-at-lyft-b10adb9db01": "lyft-2019-presto-infrastructure"
+  "https://eng.lyft.com/presto-infrastructure-at-lyft-b10adb9db01": "lyft-2019-presto-infrastructure",
+  "https://www.uber.com/us/en/blog/monitoring-data-quality-at-scale/": "uber-2020-data-quality-monitor",
+  "https://www.uber.com/us/en/blog/operational-excellence-data-quality/": "uber-2021-data-quality-platform",
+  "https://www.linkedin.com/blog/engineering/data-management/towards-data-quality-management-at-linkedin": "linkedin-2022-data-health-monitor",
+  "https://medium.com/netflix-techblog/building-and-scaling-data-lineage-at-netflix-to-improve-data-infrastructure-reliability-and-1a52526a7977": "netflix-2019-data-lineage",
+  "https://slack.engineering/data-lineage-at-slack/": "slack-2021-data-lineage",
+  "https://engineering.atspotify.com/2020/02/27/how-we-improved-data-discovery-for-data-scientists-at-spotify/": "spotify-2020-data-discovery",
+  "https://shopify.engineering/solving-data-discovery-challenges-shopify": "shopify-2020-data-discovery"
  },
  "skipped": {
   "https://engineering.zalando.com/posts/2016/07/scaling-our-tech-organization-and-architecture.html": "chỉ là link video talk, không có nội dung",
@@ -9424,6 +9469,10 @@
   "https://engineering.zalando.com/posts/2016/02/streaming-huge-databases-using-logical-decoding.html": "đợt 104: 176 từ, chỉ giới thiệu một video talk",
   "https://www.uber.com/us/en/blog/building-ubers-data-lake-batch-data-replication-using-hivesync/": "đợt 104: không tải được (HTTP 406 ba lần); HiveSync đã có ở uber-2026-nhan-ban-du-lieu-petabyte",
   "https://blog.cloudflare.com/r2-sql-deep-dive/": "đợt 105: bài giới thiệu sản phẩm mới ra open beta; cơ chế rõ nhưng thiếu số đo quy mô và failure mode (cổng độ sâu: thiếu a, d)",
-  "https://www.eventbrite.com/engineering/big-data-workloads-presto-auto-scaling/": "đợt 105: chủ yếu hướng dẫn cấu hình AWS Auto Scaling; không nêu quy mô, không so phương án (cổng độ sâu: thiếu a, b)"
+  "https://www.eventbrite.com/engineering/big-data-workloads-presto-auto-scaling/": "đợt 105: chủ yếu hướng dẫn cấu hình AWS Auto Scaling; không nêu quy mô, không so phương án (cổng độ sâu: thiếu a, b)",
+  "https://blog.x.com/engineering/en_us/topics/infrastructure/2022/data-quality-automation-at-twitter": "đợt 106: bài giới thiệu dưới 1.000 từ (699), không có phương án khác và failure mode (cổng độ sâu)",
+  "https://www.linkedin.com/blog/engineering/open-source/open-sourcing-datahub-linkedins-metadata-search-and-discovery-p": "đợt 106: bài kể cách sync repo nội bộ với repo open source của DataHub, không phải catalog hay data quality; kiến trúc DataHub đã có ở linkedin-2019-datahub",
+  "https://eng.lyft.com/amundsen-1-year-later-7b60bf28602": "đợt 106: bài về cộng đồng và việc vào LF AI Foundation, không có cơ chế hay vận hành (cổng độ sâu)",
+  "https://www.amazon.science/publications/automating-large-scale-data-quality-verification": "đợt 106: URL chỉ là trang giới thiệu paper, không có toàn văn"
  }
 }

@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "4. Hành trình tiến hoá"
 url: "https://www.notion.com/blog/a-brief-history-of-notions-data-catalog"
 tags: "Data catalog, DataHub, Analytics event, TypeScript as IDL, JSON Schema, ts-json-schema-generator, Event tiering, Lineage, LLM-generated description, Human review"
-concepts: ["pipeline-du-lieu-va-analytics"]
+concepts: ["pipeline-du-lieu-va-analytics", "data-quality-va-catalog"]
 fulltext: true
 ---
 # A brief history of Notion's data catalog
@@ -38,5 +38,6 @@ fulltext: true
 - Mô tả tự sinh cần người duyệt chặn trước khi công bố, vì mô tả sai đắt hơn không có mô tả.
 
 ## Liên quan
+- [[data-quality-va-catalog]]
 - [[lyft-2019-amundsen]] (catalog/discovery ở Lyft 2019) · [[grab-2026-data-mesh-certification]] · [[netflix-2022-data-mesh-platform]] · [[notion-2026-spark-kubernetes-chi-phi]]
 - [[pipeline-du-lieu-va-analytics]]

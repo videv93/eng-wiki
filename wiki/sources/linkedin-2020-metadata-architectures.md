@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "4. Hành trình tiến hoá"
 url: "https://engineering.linkedin.com/blog/2020/datahub-popular-metadata-architectures-explained"
 tags: "Data catalog, metadata architecture generations, pull-based crawler, push API, metadata change log, event-sourced metadata, unbundled metadata database, aspects, WhereHows Gen 1/2 → DataHub Gen 3, Amundsen, Atlas, Marquez, Gobblin"
-concepts: ["pipeline-du-lieu-va-analytics", "event-driven-va-message-queue", "event-sourcing-va-cqrs"]
+concepts: ["pipeline-du-lieu-va-analytics", "event-driven-va-message-queue", "event-sourcing-va-cqrs", "data-quality-va-catalog"]
 fulltext: true
 ---
 # DataHub: Popular metadata architectures explained
@@ -36,5 +36,6 @@ fulltext: true
 
 ## Liên quan
 - [[event-sourcing-va-cqrs]]
+- [[data-quality-va-catalog]]
 - [[linkedin-2019-datahub]] · [[linkedin-2013-the-log]] (cùng luận điểm log ở trung tâm) · [[lyft-2019-amundsen]] (được xếp vào thế hệ 1)
 - [[pipeline-du-lieu-va-analytics]] · [[event-driven-va-message-queue]]

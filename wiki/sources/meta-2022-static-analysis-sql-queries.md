@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "4. Dữ liệu & ML"
 url: "https://engineering.fb.com/2022/11/30/data-infrastructure/static-analysis-sql-queries/"
 tags: "UPM, SQL, Static analysis, Semantic tree, Data lineage, Presto, Spark, XStream, Type checking, Linter"
-concepts: ["pipeline-du-lieu-va-analytics", "query-planner-va-hieu-nang-truy-van"]
+concepts: ["pipeline-du-lieu-va-analytics", "query-planner-va-hieu-nang-truy-van", "data-quality-va-catalog"]
 fulltext: true
 ---
 # Enabling static analysis of SQL queries at Meta (2022)
@@ -40,5 +40,6 @@ Meta xây **UPM (Unified Programming Model)**, thư viện độc lập biến S
 - Khi cột cùng kiểu vật lý nhưng khác nghĩa (đơn vị, loại ID), gắn kiểu ngữ nghĩa vào schema rồi kiểm ở nơi viết query (vì lỗi bắt trong editor rẻ hơn lỗi bắt khi dữ liệu đã sai).
 
 ## Liên quan
+- [[data-quality-va-catalog]]
 - [[pipeline-du-lieu-va-analytics]] · [[query-planner-va-hieu-nang-truy-van]]
 - [[meta-2013-presto]] · [[meta-2024-composable-data-management]] · [[meta-2022-tulip]] · [[meta-2022-java-nullsafe]]

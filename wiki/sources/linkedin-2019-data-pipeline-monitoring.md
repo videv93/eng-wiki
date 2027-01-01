@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "2. Lõi dữ liệu & mở rộng"
 url: "https://engineering.linkedin.com/blog/2019/an-inside-look-at-linkedins-data-pipeline-monitoring-system-"
 tags: "Data pipeline, Monitoring, Gobblin, Kafka, HDFS, Ingestion lag, Data completeness, Alert correlation, Auto-remediation, Nurse"
-concepts: ["observability-va-monitoring", "tu-dong-hoa-van-hanh", "pipeline-du-lieu-va-analytics"]
+concepts: ["observability-va-monitoring", "tu-dong-hoa-van-hanh", "pipeline-du-lieu-va-analytics", "data-quality-va-catalog"]
 fulltext: true
 ---
 # An inside look at LinkedIn's data pipeline monitoring system
@@ -41,5 +41,6 @@ fulltext: true
 
 ## Liên quan
 - [[pipeline-du-lieu-va-analytics]]
+- [[data-quality-va-catalog]]
 - Cùng công ty: [[linkedin-2017-multi-cluster-monolith]] · [[linkedin-2018-search-federation]] · [[linkedin-2018-project-star-on-call]]
 - [[observability-va-monitoring]] · [[tu-dong-hoa-van-hanh]]

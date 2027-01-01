@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "1. Bức tranh tổng thể"
 url: "https://eng.lyft.com/amundsen-lyfts-data-discovery-metadata-engine-62d27254fbb9"
 tags: "Data discovery, Metadata, Amundsen, Search ranking, Hive metastore, Presto, Ownership, Lineage, Access control, Compliance"
-concepts: ["pipeline-du-lieu-va-analytics"]
+concepts: ["pipeline-du-lieu-va-analytics", "data-quality-va-catalog"]
 fulltext: true
 ---
 # Amundsen — Lyft's data discovery & metadata engine
@@ -39,5 +39,6 @@ fulltext: true
 - Ownership và lineage dùng được cho cả năng suất lẫn compliance.
 
 ## Liên quan
+- [[data-quality-va-catalog]]
 - [[notion-2024-lich-su-data-catalog]] (năm năm sau: catalog có mà ít dùng, chữa ở nguồn) · [[netflix-2022-data-mesh-platform]] · [[pinterest-2014-analytics-pipeline]]
 - [[pipeline-du-lieu-va-analytics]]

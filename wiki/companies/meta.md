@@ -420,6 +420,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[consensus-va-consistency]]
 - [[counter-va-aggregation-gan-dung]]
 - [[data-placement-va-locality]]
+- [[data-quality-va-catalog]]
 - [[data-retention-va-xoa-du-lieu]]
 - [[deploy-va-release-an-toan]]
 - [[deprecation-va-technical-debt]]

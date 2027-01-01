@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "3. Vận hành & độ tin cậy"
 url: "https://engineering.fb.com/2025/01/22/security/how-meta-discovers-data-flows-via-lineage-at-scale/"
 tags: "Data lineage, PAI, Privacy Probes, Static analysis, Runtime instrumentation, Policy Zones, Policy Zone Manager"
-concepts: ["pipeline-du-lieu-va-analytics", "bao-mat-ha-tang-va-secret"]
+concepts: ["pipeline-du-lieu-va-analytics", "bao-mat-ha-tang-va-secret", "data-quality-va-catalog"]
 fulltext: true
 ---
 # How Meta discovers data flows via lineage at scale (2025)
@@ -41,5 +41,6 @@ Meta thu tín hiệu data flow bằng nhiều kỹ thuật cho từng loại h�
 - Khi muốn áp privacy control, làm lineage trước để chọn điểm áp (vì áp mù vào mọi asset tốn công và dễ sót).
 
 ## Liên quan
+- [[data-quality-va-catalog]]
 - [[pipeline-du-lieu-va-analytics]] · [[bao-mat-ha-tang-va-secret]]
 - [[meta-2024-privacy-aware-infrastructure]] · [[meta-2023-automating-data-removal]] · [[meta-2019-zoncolan]]

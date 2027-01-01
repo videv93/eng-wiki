@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "3. Vận hành & độ tin cậy"
 url: "https://engineering.grab.com/data-mesh-part-2-the-foundational-tools-behind-certification"
 tags: "Data mesh, Data catalog, DataHub, Data quality, Data contract, Lineage, Event-driven, Temporal, Kafka, Airflow"
-concepts: ["pipeline-du-lieu-va-analytics", "event-driven-va-message-queue"]
+concepts: ["pipeline-du-lieu-va-analytics", "event-driven-va-message-queue", "data-quality-va-catalog"]
 fulltext: true
 ---
 # Data Mesh at Grab (Part II): The foundational tools behind certification
@@ -52,5 +52,6 @@ fulltext: true
 - Dùng nền tảng open source nhưng rebase liên tục là cách mở rộng mà không thành fork phải tự nuôi.
 
 ## Liên quan
+- [[data-quality-va-catalog]]
 - [[grab-2025-data-mesh-signals-marketplace]] · [[grab-2026-data-mesh-dpi]] · [[shopify-2022-airflow]]
 - [[pipeline-du-lieu-va-analytics]] · [[event-driven-va-message-queue]]

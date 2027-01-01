@@ -23,6 +23,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 
 ## Concept liên quan
 - [[chi-phi-ha-tang]]
+- [[data-quality-va-catalog]]
 - [[nen-tang-ml]]
 - [[olap-va-query-engine]]
 - [[pipeline-du-lieu-va-analytics]]
