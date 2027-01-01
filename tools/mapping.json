@@ -544,7 +544,8 @@
    "deploy-va-release-an-toan",
    "cache-va-invalidation",
    "load-shedding-va-backpressure",
-   "api-gateway-va-bff"
+   "api-gateway-va-bff",
+   "cdn-va-edge"
   ],
   "notion-2026-multi-region-data": [
    "do-tin-cay-va-multi-region",
@@ -732,7 +733,8 @@
   ],
   "cloudflare-2026-500-tbps-16-nam": [
    "do-tin-cay-va-multi-region",
-   "hot-partition-va-thundering-herd"
+   "hot-partition-va-thundering-herd",
+   "cdn-va-edge"
   ],
   "zalando-2025-query-tu-dos-search": [
    "su-co-va-postmortem",
@@ -1058,7 +1060,8 @@
   "railway-2026-su-co-cache-du-lieu-user": [
    "cache-va-invalidation",
    "su-co-va-postmortem",
-   "deploy-va-release-an-toan"
+   "deploy-va-release-an-toan",
+   "cdn-va-edge"
   ],
   "planetscale-2026-traffic-control": [
    "load-shedding-va-backpressure"
@@ -1326,7 +1329,8 @@
   "fastly-2026-gini-edge-capacity": [
    "chi-phi-ha-tang",
    "cache-va-invalidation",
-   "hot-partition-va-thundering-herd"
+   "hot-partition-va-thundering-herd",
+   "cdn-va-edge"
   ],
   "zig-2025-github-sang-codeberg": [
    "migration-khong-downtime"
@@ -2134,7 +2138,8 @@
    "cache-va-invalidation",
    "scale-doc-truoc",
    "do-tin-cay-va-multi-region",
-   "kien-truc-frontend"
+   "kien-truc-frontend",
+   "cdn-va-edge"
   ],
   "loveholidays-2021-log-fastly-loki": [
    "observability-va-monitoring",
@@ -3168,7 +3173,8 @@
   "slack-2017-flannel-edge-cache": [
    "cache-va-invalidation",
    "realtime-va-fan-out",
-   "hot-partition-va-thundering-herd"
+   "hot-partition-va-thundering-herd",
+   "cdn-va-edge"
   ],
   "airbnb-2019-dynein-delayed-job-queue": [
    "event-driven-va-message-queue",
@@ -3359,7 +3365,8 @@
   "stackoverflow-2017-https": [
    "migration-khong-downtime",
    "bao-mat-ha-tang-va-secret",
-   "observability-va-monitoring"
+   "observability-va-monitoring",
+   "cdn-va-edge"
   ],
   "linkedin-2019-automated-load-testing": [
    "load-test-va-capacity",
@@ -5122,7 +5129,8 @@
   "meta-2009-live-feed-inauguration": [
    "load-test-va-capacity",
    "realtime-va-fan-out",
-   "cache-va-invalidation"
+   "cache-va-invalidation",
+   "cdn-va-edge"
   ],
   "meta-2010-hadoop-three-uses": [
    "pipeline-du-lieu-va-analytics",
@@ -5345,7 +5353,8 @@
   ],
   "meta-2015-live-video-broadcasting": [
    "hot-partition-va-thundering-herd",
-   "realtime-va-fan-out"
+   "realtime-va-fan-out",
+   "cdn-va-edge"
   ],
   "meta-2015-ios-start-time": [
    "kien-truc-frontend",
@@ -5506,7 +5515,8 @@
   ],
   "meta-2017-edge-fabric": [
    "hot-partition-va-thundering-herd",
-   "load-shedding-va-backpressure"
+   "load-shedding-va-backpressure",
+   "cdn-va-edge"
   ],
   "meta-2017-browser-cache-revalidation": [
    "cache-va-invalidation",
@@ -6356,7 +6366,8 @@
   ],
   "netflix-2017-content-popularity": [
    "data-placement-va-locality",
-   "cache-va-invalidation"
+   "cache-va-invalidation",
+   "cdn-va-edge"
   ],
   "atlassian-2021-data-residency": [
    "data-placement-va-locality",
@@ -6652,7 +6663,8 @@
    "consensus-va-consistency"
   ],
   "cloudflare-2017-rate-limiting": [
-   "load-shedding-va-backpressure"
+   "load-shedding-va-backpressure",
+   "cdn-va-edge"
   ],
   "uber-2023-cinnamon-auto-tuner": [
    "load-shedding-va-backpressure"
@@ -7342,6 +7354,36 @@
   "netflix-2019-data-lineage": [
    "data-quality-va-catalog",
    "pipeline-du-lieu-va-analytics"
+  ],
+  "dropbox-2017-edge-network": [
+   "cdn-va-edge",
+   "chi-phi-ha-tang"
+  ],
+  "dropbox-2018-traffic-infrastructure": [
+   "cdn-va-edge",
+   "service-mesh-va-load-balancing"
+  ],
+  "cloudflare-2026-gen13-servers": [
+   "cdn-va-edge",
+   "doi-ngon-ngu-va-runtime",
+   "chi-phi-ha-tang"
+  ],
+  "spotify-2020-cdn-services": [
+   "cdn-va-edge",
+   "nen-tang-noi-bo-cho-service"
+  ],
+  "shopify-2022-mobius-unified-edge": [
+   "cdn-va-edge",
+   "nen-tang-noi-bo-cho-service"
+  ],
+  "railway-2026-cdn-rust-wasm": [
+   "cdn-va-edge",
+   "deploy-va-release-an-toan",
+   "chi-phi-ha-tang"
+  ],
+  "discord-2026-voice-edge": [
+   "cdn-va-edge",
+   "realtime-va-fan-out"
   ]
  },
  "url_slug": {
@@ -8999,7 +9041,14 @@
   "https://medium.com/netflix-techblog/building-and-scaling-data-lineage-at-netflix-to-improve-data-infrastructure-reliability-and-1a52526a7977": "netflix-2019-data-lineage",
   "https://slack.engineering/data-lineage-at-slack/": "slack-2021-data-lineage",
   "https://engineering.atspotify.com/2020/02/27/how-we-improved-data-discovery-for-data-scientists-at-spotify/": "spotify-2020-data-discovery",
-  "https://shopify.engineering/solving-data-discovery-challenges-shopify": "shopify-2020-data-discovery"
+  "https://shopify.engineering/solving-data-discovery-challenges-shopify": "shopify-2020-data-discovery",
+  "https://dropbox.tech/infrastructure/evolution-of-dropboxs-edge-network": "dropbox-2017-edge-network",
+  "https://dropbox.tech/infrastructure/dropbox-traffic-infrastructure-edge-network": "dropbox-2018-traffic-infrastructure",
+  "https://discord.com/blog/how-we-moved-discord-voice-to-the-edge": "discord-2026-voice-edge",
+  "https://shopify.engineering/mobius-shopify-unified-edge": "shopify-2022-mobius-unified-edge",
+  "https://blog.railway.com/p/railway-cdn": "railway-2026-cdn-rust-wasm",
+  "https://blog.cloudflare.com/gen13-launch/": "cloudflare-2026-gen13-servers",
+  "https://labs.spotify.com/2020/02/24/how-spotify-aligned-cdn-services-for-a-lightning-fast-streaming-experience/": "spotify-2020-cdn-services"
  },
  "skipped": {
   "https://engineering.zalando.com/posts/2016/07/scaling-our-tech-organization-and-architecture.html": "chỉ là link video talk, không có nội dung",
@@ -9473,6 +9522,8 @@
   "https://blog.x.com/engineering/en_us/topics/infrastructure/2022/data-quality-automation-at-twitter": "đợt 106: bài giới thiệu dưới 1.000 từ (699), không có phương án khác và failure mode (cổng độ sâu)",
   "https://www.linkedin.com/blog/engineering/open-source/open-sourcing-datahub-linkedins-metadata-search-and-discovery-p": "đợt 106: bài kể cách sync repo nội bộ với repo open source của DataHub, không phải catalog hay data quality; kiến trúc DataHub đã có ở linkedin-2019-datahub",
   "https://eng.lyft.com/amundsen-1-year-later-7b60bf28602": "đợt 106: bài về cộng đồng và việc vào LF AI Foundation, không có cơ chế hay vận hành (cổng độ sâu)",
-  "https://www.amazon.science/publications/automating-large-scale-data-quality-verification": "đợt 106: URL chỉ là trang giới thiệu paper, không có toàn văn"
+  "https://www.amazon.science/publications/automating-large-scale-data-quality-verification": "đợt 106: URL chỉ là trang giới thiệu paper, không có toàn văn",
+  "https://about.gitlab.com/blog/gitlab-changes-to-cloudflare/": "đợt 107: bài thông báo đổi CDN, 608 từ, dưới cổng 1.000 từ",
+  "https://www.linkedin.com/blog/engineering/scalability/linkedin-scales-edge-with-azure-front-door": "đợt 107: 901 từ, dưới cổng 1.000 từ"
  }
 }

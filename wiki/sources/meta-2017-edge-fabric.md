@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "3. Vận hành & độ tin cậy"
 url: "https://engineering.fb.com/2017/08/21/networking-traffic/steering-oceans-of-content-to-the-world/"
 tags: "Edge Fabric, PoP, BGP, Egress traffic, Peering, Transit, BMP, Traffic engineering, Local preference, Cartographer, Microservices"
-concepts: ["hot-partition-va-thundering-herd", "load-shedding-va-backpressure"]
+concepts: ["hot-partition-va-thundering-herd", "load-shedding-va-backpressure", "cdn-va-edge"]
 fulltext: true
 ---
 # Steering oceans of content to the world (2017)
@@ -37,5 +37,6 @@ Facebook bắt đầu làm Edge Fabric năm 2013, gồm vài microservice loose 
 - Khi giao thức routing không biết capacity của link thì giữ giao thức, thêm controller dự báo utilization và inject route có ưu tiên cao để dời traffic khỏi interface sắp quá tải (vì quyết định của BGP không đổi khi demand tăng hay capacity giảm).
 
 ## Liên quan
+- [[cdn-va-edge]]
 - [[hot-partition-va-thundering-herd]] · [[load-shedding-va-backpressure]]
 - [[meta-2017-express-backbone]] · [[meta-2016-open-r]] · [[meta-2021-peering-automation]] · [[meta-2016-dhcplb-load-balancer]]

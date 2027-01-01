@@ -49,6 +49,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[audit-log-va-compliance]]
 - [[bao-mat-ha-tang-va-secret]]
 - [[cache-va-invalidation]]
+- [[cdn-va-edge]]
 - [[cell-based-va-blast-radius]]
 - [[chon-database-theo-workload]]
 - [[ci-va-build-quy-mo-lon]]

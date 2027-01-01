@@ -8,7 +8,7 @@ assessed_by: wiki
 roadmap: "3. Vận hành & độ tin cậy"
 url: "https://blog.cloudflare.com/counting-things-a-lot-of-different-things/"
 tags: "Rate limiting, Sliding window, Anycast, Memcached"
-concepts: ["load-shedding-va-backpressure"]
+concepts: ["load-shedding-va-backpressure", "cdn-va-edge"]
 fulltext: true
 ---
 # Rate limiting ở edge cho hàng triệu domain (Cloudflare, 2017)
@@ -40,3 +40,4 @@ Phép xấp xỉ giả định request phân bố đều trong phút trước. T
 
 ## Liên quan
 - [[load-shedding-va-backpressure]]
+- [[cdn-va-edge]]

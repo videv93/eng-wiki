@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "3. Vận hành & độ tin cậy"
 url: "https://engineering.fb.com/2009/04/07/video-engineering/scaling-facebook-live-feed-for-the-inauguration/"
 tags: "Live feed, CDN for dynamic content, memcache, Replicated key, Dark launch, Load test, Degradation levers, Polling"
-concepts: ["load-test-va-capacity", "realtime-va-fan-out", "cache-va-invalidation"]
+concepts: ["load-test-va-capacity", "realtime-va-fan-out", "cache-va-invalidation", "cdn-va-edge"]
 fulltext: true
 ---
 # Scaling Facebook Live Feed for the Inauguration (2009)
@@ -38,5 +38,6 @@ fulltext: true
 - Khi không rollout dần được, dark launch đúng code client trên traffic thật và chuẩn bị lever giảm tải.
 
 ## Liên quan
+- [[cdn-va-edge]]
 - [[load-test-va-capacity]] · [[realtime-va-fan-out]] · [[cache-va-invalidation]]
 - [[meta-2009-hammering-usernames]] · [[meta-2008-election-counter]]

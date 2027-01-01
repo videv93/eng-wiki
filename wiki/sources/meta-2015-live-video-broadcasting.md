@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "4. Hạ tầng & vận hành"
 url: "https://engineering.fb.com/2015/12/03/ios/under-the-hood-broadcasting-live-video-to-millions/"
 tags: "Live video, HLS, RTMP, Edge cache, Origin cache, Request coalescing, Thundering herd, nginx-rtmp, Push model, Latency"
-concepts: ["hot-partition-va-thundering-herd", "realtime-va-fan-out"]
+concepts: ["hot-partition-va-thundering-herd", "realtime-va-fan-out", "cdn-va-edge"]
 fulltext: true
 ---
 # Under the hood: Broadcasting live video to millions (2015)
@@ -39,5 +39,6 @@ fulltext: true
 - Khi latency là yêu cầu chính thì cân nhắc push với chunk nhỏ thay vì pull theo segment (vì độ dài segment đặt sàn cho latency).
 
 ## Liên quan
+- [[cdn-va-edge]]
 - [[hot-partition-va-thundering-herd]] · [[realtime-va-fan-out]]
 - [[meta-2020-live-streaming]] · [[meta-2015-360-video-cube-map]] · [[meta-2011-live-commenting]]

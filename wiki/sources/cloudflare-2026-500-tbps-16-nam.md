@@ -8,7 +8,7 @@ assessed_by: wiki   # sheet "Roadmap đọc" không có stage/difficulty
 roadmap: "4. Hành trình tiến hoá"
 url: "https://blog.cloudflare.com/500-tbps-of-capacity/"
 tags: "Network, Edge, DDoS, Tiến hoá 16 năm"
-concepts: ["do-tin-cay-va-multi-region", "hot-partition-va-thundering-herd"]
+concepts: ["do-tin-cay-va-multi-region", "hot-partition-va-thundering-herd", "cdn-va-edge"]
 fulltext: true
 ---
 # 500 Tbps of capacity: 16 years of scaling our global network
@@ -40,4 +40,5 @@ fulltext: true
 ## Liên quan
 - [[do-tin-cay-va-multi-region]]
 - [[hot-partition-va-thundering-herd]]
+- [[cdn-va-edge]]
 - Cùng công ty: [[cloudflare-2024-migrate-dns-db]], [[cloudflare-2025-outage-dashboard-api]]

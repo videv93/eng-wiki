@@ -1,7 +1,7 @@
 ---
 type: concept
 name: Service mesh và load balancing
-sources: [meta-2016-dhcplb-load-balancer, vimeo-2016-bounded-load-consistent-hashing, monzo-2019-linkerd-sang-envoy, shopify-2017-checkout-throttle-phan-1, alibaba-2018-slb-dpdk, meta-2018-katran-l4-load-balancer, github-2018-glb-director, allegro-2020-service-mesh-envoy-control, snap-2020-service-mesh-multicloud, dropbox-2019-bandaid-load-balancing, slack-2021-websocket-sang-envoy, airbnb-2025-nang-cap-istio, dropbox-2020-nginx-sang-envoy, achievers-2022-service-mesh-phan-1, uber-2024-can-tai-hardware-khac-nhau, uber-2022-dynamic-subsetting, flyio-2022-consul-toan-cau, linkedin-2025-service-discovery-kafka-xds, doordash-2024-zone-aware-routing, zalando-2026-client-side-load-balancing, stripe-2026-data-plane-proxy, shopify-2017-checkout-throttle-phan-2]
+sources: [meta-2016-dhcplb-load-balancer, vimeo-2016-bounded-load-consistent-hashing, monzo-2019-linkerd-sang-envoy, shopify-2017-checkout-throttle-phan-1, alibaba-2018-slb-dpdk, meta-2018-katran-l4-load-balancer, github-2018-glb-director, allegro-2020-service-mesh-envoy-control, snap-2020-service-mesh-multicloud, dropbox-2019-bandaid-load-balancing, slack-2021-websocket-sang-envoy, airbnb-2025-nang-cap-istio, dropbox-2020-nginx-sang-envoy, achievers-2022-service-mesh-phan-1, uber-2024-can-tai-hardware-khac-nhau, uber-2022-dynamic-subsetting, flyio-2022-consul-toan-cau, linkedin-2025-service-discovery-kafka-xds, doordash-2024-zone-aware-routing, zalando-2026-client-side-load-balancing, stripe-2026-data-plane-proxy, shopify-2017-checkout-throttle-phan-2, dropbox-2018-traffic-infrastructure]
 ---
 # Service mesh và load balancing
 
@@ -22,6 +22,7 @@ Service A muốn gọi service B. Phải trả lời ba câu: B đang nằm ở 
 - **2018 · GitHub:** director không giữ state; packet tới nhầm proxy được chuyển sang proxy thứ hai. [[github-2018-glb-director]]
 - **2018→2020 · Allegro:** mesh trên Mesos và VM, tự viết control plane, bật từng service bằng flag. [[allegro-2020-service-mesh-envoy-control]]
 - **2018→2020 · Snap:** mesh trải hai cloud, config sinh từ một chỗ và canary trước khi đẩy hết. [[snap-2020-service-mesh-multicloud]]
+- **2018 · Dropbox:** chọn PoP cho user bằng anycast, GeoDNS, rồi thử bản đồ dựng từ số đo của client. [[dropbox-2018-traffic-infrastructure]]
 - **2019 · Dropbox:** backend tự báo tải trong response header. [[dropbox-2019-bandaid-load-balancing]]
 - **2019→2021 · Slack:** HAProxy sang Envoy cho websocket, vì đổi backend không cần reload. [[slack-2021-websocket-sang-envoy]]
 - **2019→2025 · Airbnb:** nâng Istio 14 lần; platform chèn phiên bản, team không phải làm gì. [[airbnb-2025-nang-cap-istio]]
@@ -70,3 +71,4 @@ Service A muốn gọi service B. Phải trả lời ba câu: B đang nằm ở 
 - Zone-aware routing tiết kiệm tiền network nhưng làm vỡ cache theo khoá. DoorDash thấy lợi, Zalando đang tắt và chưa có câu trả lời.
 - Airbnb định thử ambient mode để bỏ sidecar; wiki chưa có nguồn nào chạy nó trong production.
 - Liên hệ: [[api-gateway-va-bff]], [[rpc-va-schema-evolution]], [[data-placement-va-locality]], [[load-shedding-va-backpressure]], [[failover-va-replica]].
+- Liên hệ: [[cdn-va-edge]] (đưa user tới PoP trước khi chia tải bên trong).
