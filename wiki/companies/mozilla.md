@@ -26,4 +26,5 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[ha-tang-tim-kiem]]
 - [[ma-hoa-dau-cuoi-va-quyen-rieng-tu]]
 - [[su-co-va-postmortem]]
+- [[transport-protocol]]
 - [[xac-thuc-va-phan-quyen]]

@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "2. Lõi dữ liệu & mở rộng"
 url: "https://engineering.fb.com/2014/11/05/production-engineering/introducing-proxygen-facebook-s-c-http-framework/"
 tags: "Proxygen, HTTP framework, C++, Reverse proxy, Load balancer, SPDY, HTTP/2, HPACK, Session/codec/transaction/handler, Folly, Thrift, epoll"
-concepts: ["nen-tang-noi-bo-cho-service"]
+concepts: ["nen-tang-noi-bo-cho-service", "transport-protocol"]
 fulltext: true
 ---
 # Introducing Proxygen, Facebook's C++ HTTP framework (2014)
@@ -40,4 +40,5 @@ fulltext: true
 
 ## Liên quan
 - [[nen-tang-noi-bo-cho-service]]
+- [[transport-protocol]]
 - [[meta-2020-quic]] · [[meta-2009-haystack-luu-tru-anh]]

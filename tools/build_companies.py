@@ -3949,6 +3949,43 @@ for k, add, story in [
 ]:
     name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
 
+# Đợt 109 (2027-01-01): topic transport protocol; 11 bài của 7 công ty, không có công ty mới
+for k, add, story in [
+ ("linkedin", [
+  (2015, "3. Quy mô lớn", "Anycast theo châu lục để đưa user tới đúng PoP.", "linkedin-2015-tcp-anycast"),
+  (2017, "3. Quy mô lớn", "So bốn congestion control; Hybla hợp Ấn Độ và Trung Quốc.", "linkedin-2017-tcp-hybla"),
+  (2021, "3. Quy mô lớn", "Ambry dùng HTTP/2 giữa frontend và storage, 30 kết nối còn 4.", "linkedin-2021-ambry-http2"),
+  ],
+ " Ở transport layer, LinkedIn chia anycast theo châu lục (2015) [[linkedin-2015-tcp-anycast]], đổi congestion control cho thị trường ở xa (2017) [[linkedin-2017-tcp-hybla]], rồi đưa HTTP/2 vào giữa các tầng của Ambry (2021) [[linkedin-2021-ambry-http2]]."),
+ ("dropbox", [
+  (2019, "3. Quy mô lớn", "Thử BBRv2 trên một PoP thật, so với BBRv1 và CUBIC.", "dropbox-2019-bbrv2-edge"),
+  (2021, "3. Quy mô lớn", "Upload chậm trên Windows vì NIC đảo thứ tự packet.", "dropbox-2021-upload-windows-tcp"),
+  (2023, "3. Quy mô lớn", "Đo HTTP/3 cho search: p95 bớt 21%.", "dropbox-2023-http3-search"),
+  ],
+ " Ở transport layer, Dropbox thử BBRv2 (2019) [[dropbox-2019-bbrv2-edge]], cùng Microsoft lần lỗi upload chậm trên Windows (2021) [[dropbox-2021-upload-windows-tcp]], và đo HTTP/3 trên user thật trước khi đầu tư (2023) [[dropbox-2023-http3-search]]."),
+ ("uber", [
+  (2019, "3. Quy mô lớn", "QUIC thay TCP trong app, tail latency bớt 10–30%.", "uber-2019-quic"),
+  ],
+ " Năm 2019, app của Uber chuyển sang QUIC để bớt tail latency trên sóng di động [[uber-2019-quic]]."),
+ ("gitlab", [
+  (2019, "3. Quy mô lớn", "Log CI mất vì kết nối TLS tới Docker không có keepalive.", "gitlab-2019-tcp-keepalive"),
+  ],
+ " Cuối 2019, GitLab lần một lỗi mất log CI tới keepalive của TCP [[gitlab-2019-tcp-keepalive]]."),
+ ("cloudflare", [
+  (2020, "3. Quy mô lớn", "quiche có CUBIC và HyStart++.", "cloudflare-2020-quiche-cubic"),
+  ],
+ " Ở transport layer, năm 2020 thư viện QUIC của họ có thêm HyStart++ bên cạnh CUBIC [[cloudflare-2020-quiche-cubic]]."),
+ ("loveholidays", [
+  (2021, "2. Tăng trưởng", "Bật HTTP/3 ở Fastly: TTFB bớt 18%, LCP 1–2%.", "loveholidays-2021-http3"),
+  ],
+ " Cũng năm 2021, họ bật HTTP/3 ở CDN và đo cả những metric không tốt lên [[loveholidays-2021-http3]]."),
+ ("zalando", [
+  (2024, "3. Quy mô lớn", "HTTP/3 cho toàn bộ media.", "zalando-2024-http3"),
+  ],
+ " Năm 2024, media của Zalando được phục vụ bằng HTTP/3 [[zalando-2024-http3]]."),
+]:
+    name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
+
 for slug, (name, story, rows) in C.items():
     p = W / "companies" / f"{slug}.md"
     srcs = sorted({r[3] for r in rows}); assert all(s in src for s in srcs), slug

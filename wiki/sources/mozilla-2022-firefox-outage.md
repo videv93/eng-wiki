@@ -8,7 +8,7 @@ assessed_by: wiki
 roadmap: "3. Vận hành & độ tin cậy"
 url: "https://hacks.mozilla.org/2022/02/retrospective-and-technical-details-on-the-recent-firefox-outage/"
 tags: "Postmortem, HTTP/3, Load balancer, Thay đổi từ nhà cung cấp, Default"
-concepts: ["su-co-va-postmortem", "deploy-va-release-an-toan"]
+concepts: ["su-co-va-postmortem", "deploy-va-release-an-toan", "transport-protocol"]
 fulltext: true
 ---
 # Retrospective and Technical Details on the recent Firefox Outage
@@ -39,4 +39,5 @@ fulltext: true
 ## Liên quan
 - [[su-co-va-postmortem]]
 - [[deploy-va-release-an-toan]]
+- [[transport-protocol]]
 - Cùng công ty: [[mozilla-2019-su-co-add-ons-chung-chi]]

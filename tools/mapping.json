@@ -808,7 +808,8 @@
   ],
   "mozilla-2022-firefox-outage": [
    "su-co-va-postmortem",
-   "deploy-va-release-an-toan"
+   "deploy-va-release-an-toan",
+   "transport-protocol"
   ],
   "monzo-2024-queue-tren-kafka": [
    "nen-tang-noi-bo-cho-service",
@@ -1776,7 +1777,8 @@
    "cdc-va-lakehouse"
   ],
   "kubernetes-2024-spdy-sang-websockets": [
-   "migration-khong-downtime"
+   "migration-khong-downtime",
+   "transport-protocol"
   ],
   "deno-2023-deno-queues": [
    "event-driven-va-message-queue"
@@ -2605,7 +2607,8 @@
    "thu-nghiem-ab-va-experimentation"
   ],
   "pinterest-2021-su-co-oom-ios": [
-   "su-co-va-postmortem"
+   "su-co-va-postmortem",
+   "transport-protocol"
   ],
   "airbnb-2021-experimentation-guardrails": [
    "thu-nghiem-ab-va-experimentation"
@@ -3376,7 +3379,8 @@
    "migration-khong-downtime",
    "bao-mat-ha-tang-va-secret",
    "observability-va-monitoring",
-   "cdn-va-edge"
+   "cdn-va-edge",
+   "transport-protocol"
   ],
   "linkedin-2019-automated-load-testing": [
    "load-test-va-capacity",
@@ -4638,7 +4642,8 @@
   ],
   "meta-2020-quic": [
    "he-thong-do-tre-thap",
-   "thu-nghiem-ab-va-experimentation"
+   "thu-nghiem-ab-va-experimentation",
+   "transport-protocol"
   ],
   "meta-2020-live-streaming": [
    "hot-partition-va-thundering-herd",
@@ -4771,7 +4776,8 @@
    "chon-database-theo-workload"
   ],
   "meta-2014-proxygen": [
-   "nen-tang-noi-bo-cho-service"
+   "nen-tang-noi-bo-cho-service",
+   "transport-protocol"
   ],
   "meta-2015-software-raid-wal": [
    "batching-va-round-trip",
@@ -4844,7 +4850,8 @@
   ],
   "meta-2018-fizz-tls13": [
    "bao-mat-ha-tang-va-secret",
-   "batching-va-round-trip"
+   "batching-va-round-trip",
+   "transport-protocol"
   ],
   "meta-2018-hyperloglog-presto": [
    "query-planner-va-hieu-nang-truy-van",
@@ -5085,7 +5092,8 @@
   ],
   "meta-2026-metaroce-rdma-transport": [
    "he-thong-do-tre-thap",
-   "load-shedding-va-backpressure"
+   "load-shedding-va-backpressure",
+   "transport-protocol"
   ],
   "meta-2026-silvertorch-index-as-model": [
    "vector-search-va-index-ann",
@@ -5106,7 +5114,8 @@
   "meta-2026-media-over-quic-instagram-live": [
    "migration-khong-downtime",
    "realtime-va-fan-out",
-   "deploy-va-release-an-toan"
+   "deploy-va-release-an-toan",
+   "transport-protocol"
   ],
   "meta-2026-prometheus-gigawatt-supercluster": [
    "nen-tang-ml",
@@ -5525,7 +5534,8 @@
   ],
   "meta-2017-zero-protocol": [
    "batching-va-round-trip",
-   "bao-mat-ha-tang-va-secret"
+   "bao-mat-ha-tang-va-secret",
+   "transport-protocol"
   ],
   "meta-2017-edge-fabric": [
    "hot-partition-va-thundering-herd",
@@ -5676,7 +5686,8 @@
   ],
   "meta-2019-copa": [
    "he-thong-do-tre-thap",
-   "thu-nghiem-ab-va-experimentation"
+   "thu-nghiem-ab-va-experimentation",
+   "transport-protocol"
   ],
   "meta-2019-zoncolan": [
    "bao-mat-ha-tang-va-secret",
@@ -5781,7 +5792,8 @@
   ],
   "meta-2024-optimizing-rtc-bandwidth-estimation-machine-learning": [
    "he-thong-do-tre-thap",
-   "nen-tang-ml"
+   "nen-tang-ml",
+   "transport-protocol"
   ],
   "meta-2024-threads-has-entered-the-fediverse": [
    "realtime-va-fan-out",
@@ -6175,7 +6187,8 @@
   "uber-2022-push-platform-grpc": [
    "notification-platform",
    "realtime-va-fan-out",
-   "rpc-va-schema-evolution"
+   "rpc-va-schema-evolution",
+   "transport-protocol"
   ],
   "netflix-2022-rapid-event-notification": [
    "notification-platform",
@@ -6207,7 +6220,8 @@
   ],
   "neon-2023-giam-round-trip-ket-noi": [
    "connection-pooling-va-database-proxy",
-   "batching-va-round-trip"
+   "batching-va-round-trip",
+   "transport-protocol"
   ],
   "shopify-2021-tokenization-xoa-pii": [
    "data-retention-va-xoa-du-lieu",
@@ -7108,7 +7122,8 @@
    "compression"
   ],
   "cloudflare-2021-rest-sang-grpc-kubernetes": [
-   "rpc-va-schema-evolution"
+   "rpc-va-schema-evolution",
+   "transport-protocol"
   ],
   "meta-2014-fbthrift": [
    "rpc-va-schema-evolution"
@@ -7463,6 +7478,55 @@
   "github-2017-dns-infrastructure": [
    "dns-va-network",
    "do-tin-cay-va-multi-region"
+  ],
+  "linkedin-2015-tcp-anycast": [
+   "transport-protocol",
+   "cdn-va-edge",
+   "dns-va-network"
+  ],
+  "uber-2019-quic": [
+   "transport-protocol",
+   "he-thong-do-tre-thap",
+   "cdn-va-edge"
+  ],
+  "loveholidays-2021-http3": [
+   "transport-protocol",
+   "kien-truc-frontend",
+   "cdn-va-edge"
+  ],
+  "linkedin-2021-ambry-http2": [
+   "transport-protocol",
+   "object-storage-va-file-system",
+   "migration-khong-downtime"
+  ],
+  "zalando-2024-http3": [
+   "transport-protocol",
+   "cdn-va-edge"
+  ],
+  "dropbox-2019-bbrv2-edge": [
+   "transport-protocol",
+   "cdn-va-edge"
+  ],
+  "dropbox-2023-http3-search": [
+   "transport-protocol",
+   "he-thong-do-tre-thap",
+   "thu-nghiem-ab-va-experimentation"
+  ],
+  "dropbox-2021-upload-windows-tcp": [
+   "transport-protocol",
+   "su-co-va-postmortem"
+  ],
+  "gitlab-2019-tcp-keepalive": [
+   "transport-protocol",
+   "su-co-va-postmortem",
+   "ci-va-build-quy-mo-lon"
+  ],
+  "linkedin-2017-tcp-hybla": [
+   "transport-protocol",
+   "thu-nghiem-ab-va-experimentation"
+  ],
+  "cloudflare-2020-quiche-cubic": [
+   "transport-protocol"
   ]
  },
  "url_slug": {
@@ -9141,7 +9205,18 @@
   "https://netflixtechblog.com/hyper-scale-vpc-flow-logs-enrichment-to-provide-network-insight-e5f1db02910d": "netflix-2020-vpc-flow-logs",
   "https://blog.cloudflare.com/conntrack-tales-one-thousand-and-one-flows/": "cloudflare-2020-conntrack",
   "https://blog.cloudflare.com/dns-build-improvement/": "cloudflare-2022-dns-build-improvement",
-  "https://neon.com/blog/improving-dns-performance-with-nodelocaldns": "neon-2025-nodelocaldns"
+  "https://neon.com/blog/improving-dns-performance-with-nodelocaldns": "neon-2025-nodelocaldns",
+  "https://www.linkedin.com/blog/engineering/optimization/tcp-over-ip-anycast-pipe-dream-or-reality": "linkedin-2015-tcp-anycast",
+  "https://www.linkedin.com/blog/engineering/optimization/the-tcp-tortoise-optimizations-for-emerging-markets": "linkedin-2017-tcp-hybla",
+  "https://www.linkedin.com/blog/engineering/optimization/http-2-in-infrastructure-ambry-network-stack-refactoring": "linkedin-2021-ambry-http2",
+  "https://www.uber.com/us/en/blog/employing-quic-protocol/": "uber-2019-quic",
+  "https://dropbox.tech/infrastructure/evaluating-bbrv2-on-the-dropbox-edge-network": "dropbox-2019-bbrv2-edge",
+  "https://dropbox.tech/infrastructure/boosting-dropbox-upload-speed": "dropbox-2021-upload-windows-tcp",
+  "https://dropbox.tech/frontend/investigating-the-impact-of-http3-on-network-latency-for-search": "dropbox-2023-http3-search",
+  "https://about.gitlab.com/blog/2019/11/15/tracking-down-missing-tcp-keepalives/": "gitlab-2019-tcp-keepalive",
+  "https://blog.cloudflare.com/cubic-and-hystart-support-in-quiche/": "cloudflare-2020-quiche-cubic",
+  "https://tech.loveholidays.com/making-loveholidays-18-faster-with-http-3-1860879528a7": "loveholidays-2021-http3",
+  "https://engineering.zalando.com/posts/2024/06/next-level-customer-experience-with-http3-traffic-engineering.html": "zalando-2024-http3"
  },
  "skipped": {
   "https://engineering.zalando.com/posts/2016/07/scaling-our-tech-organization-and-architecture.html": "chỉ là link video talk, không có nội dung",
@@ -9618,6 +9693,8 @@
   "https://www.amazon.science/publications/automating-large-scale-data-quality-verification": "đợt 106: URL chỉ là trang giới thiệu paper, không có toàn văn",
   "https://about.gitlab.com/blog/gitlab-changes-to-cloudflare/": "đợt 107: bài thông báo đổi CDN, 608 từ, dưới cổng 1.000 từ",
   "https://www.linkedin.com/blog/engineering/scalability/linkedin-scales-edge-with-azure-front-door": "đợt 107: 901 từ, dưới cổng 1.000 từ",
-  "https://github.blog/engineering/infrastructure/enabling-split-authority-dns-with-octodns/": "đợt 108: 910 từ, dưới cổng 1.000 từ; chủ yếu giới thiệu công cụ OctoDNS"
+  "https://github.blog/engineering/infrastructure/enabling-split-authority-dns-with-octodns/": "đợt 108: 910 từ, dưới cổng 1.000 từ; chủ yếu giới thiệu công cụ OctoDNS",
+  "https://slack.engineering/from-custom-to-open-scalable-network-probing-and-http-3-readiness-with-prometheus/": "đợt 109: 982 từ, dưới cổng 1.000 từ; chủ yếu kể việc thêm probe HTTP/3 vào Blackbox Exporter, không có số đo",
+  "https://www.alibabacloud.com/blog/best-practices-of-taobao-mobile-for-ietf-quic-in-short-video-scenarios_598999": "đợt 109: 937 từ, dưới cổng 1.000 từ; bài giới thiệu sản phẩm CDN của nhà cung cấp"
  }
 }

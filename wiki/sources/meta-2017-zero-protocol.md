@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "2. Lõi dữ liệu & mở rộng"
 url: "https://engineering.fb.com/2017/01/27/android/building-zero-protocol-for-fast-secure-mobile-connections/"
 tags: "Zero protocol, 0-RTT, QUIC crypto, TLS 1.2, TLS 1.3, TCP, Mobile Proxygen, Server config, Replay attack, Diversification nonce, Clock skew, Retry safety, Idempotency, Replay cache, Bloom filter, MSG_PEEK"
-concepts: ["batching-va-round-trip", "bao-mat-ha-tang-va-secret"]
+concepts: ["batching-va-round-trip", "bao-mat-ha-tang-va-secret", "transport-protocol"]
 fulltext: true
 ---
 # Building Zero protocol for fast, secure mobile connections (2017)
@@ -47,6 +47,7 @@ fulltext: true
 - Khi gửi request qua 0-RTT thì để code app đánh dấu request retry-safe và giữ request còn lại tới khi xong 1-RTT (vì data 0-RTT có thể bị replay, kể cả GET idempotent cũng lộ thông tin).
 
 ## Liên quan
+- [[transport-protocol]]
 - [[batching-va-round-trip]] · [[bao-mat-ha-tang-va-secret]]
 - [[meta-2018-fizz-tls13]] · [[meta-2020-quic]] · [[meta-2014-proxygen]]
 - Đóng góp cho TLS 1.3: ticket lifetime lấy ý từ Zero; Facebook đề xuất stream early data tại TRON 2.

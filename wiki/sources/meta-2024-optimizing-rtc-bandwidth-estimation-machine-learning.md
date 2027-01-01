@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "4. Chi phí & hiệu năng"
 url: "https://engineering.fb.com/2024/03/20/networking-traffic/optimizing-rtc-bandwidth-estimation-machine-learning/"
 tags: "Bandwidth estimation, WebRTC, GCC, Congestion control, LSTM, Packet loss, Network characterization, Congestion prediction, RTC"
-concepts: ["he-thong-do-tre-thap", "nen-tang-ml"]
+concepts: ["he-thong-do-tre-thap", "nen-tang-ml", "transport-protocol"]
 fulltext: true
 ---
 # ML cho bandwidth estimation trong RTC (2024)
@@ -47,5 +47,6 @@ Hiệu quả phụ thuộc chất lượng dữ liệu và nhãn. Mỗi model ri
 - Khi cần huấn luyện model dự đoán sự kiện sắp tới thì gán nhãn từ log production bằng cửa sổ quá khứ/tương lai (vì simulation không phủ hết các kiểu congestion thật).
 
 ## Liên quan
+- [[transport-protocol]]
 - [[he-thong-do-tre-thap]] · [[nen-tang-ml]]
 - [[meta-2019-copa]] · [[meta-2020-quic]]

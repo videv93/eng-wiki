@@ -61,4 +61,5 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[scale-doc-truoc]]
 - [[sharding-va-tach-database]]
 - [[su-co-va-postmortem]]
+- [[transport-protocol]]
 - [[xu-ly-su-co-va-on-call]]

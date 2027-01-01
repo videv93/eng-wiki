@@ -1,7 +1,7 @@
 ---
 type: concept
 name: CDN và edge
-sources: [meta-2009-live-feed-inauguration, cloudflare-2026-500-tbps-16-nam, meta-2017-edge-fabric, stackoverflow-2017-https, dropbox-2017-edge-network, meta-2015-live-video-broadcasting, netflix-2017-content-popularity, slack-2017-flannel-edge-cache, cloudflare-2017-rate-limiting, dropbox-2018-traffic-infrastructure, wix-2021-hieu-nang-website-ha-tang, spotify-2020-cdn-services, shopify-2022-mobius-unified-edge, canva-2024-su-co-api-gateway, discord-2026-voice-edge, cloudflare-2026-gen13-servers, fastly-2026-gini-edge-capacity, railway-2026-su-co-cache-du-lieu-user, railway-2026-cdn-rust-wasm]
+sources: [meta-2009-live-feed-inauguration, cloudflare-2026-500-tbps-16-nam, meta-2017-edge-fabric, stackoverflow-2017-https, dropbox-2017-edge-network, meta-2015-live-video-broadcasting, netflix-2017-content-popularity, slack-2017-flannel-edge-cache, cloudflare-2017-rate-limiting, dropbox-2018-traffic-infrastructure, wix-2021-hieu-nang-website-ha-tang, spotify-2020-cdn-services, shopify-2022-mobius-unified-edge, canva-2024-su-co-api-gateway, discord-2026-voice-edge, cloudflare-2026-gen13-servers, fastly-2026-gini-edge-capacity, railway-2026-su-co-cache-du-lieu-user, railway-2026-cdn-rust-wasm, linkedin-2015-tcp-anycast, uber-2019-quic, dropbox-2019-bbrv2-edge, loveholidays-2021-http3, zalando-2024-http3]
 ---
 # CDN và edge
 
@@ -21,14 +21,19 @@ Ba câu hỏi:
 - **2013→2017 · Stack Overflow:** một data center thì nhờ CDN kết thúc TLS gần user; đo bằng traffic thật trước khi chọn. [[stackoverflow-2017-https]]
 - **2014→2016 · Dropbox:** tự xây edge, từ 5 lên 14 PoP, TLS kết thúc tại PoP. [[dropbox-2017-edge-network]]
 - **2015 · Facebook:** edge gộp các request trùng khi hàng triệu người xem cùng một đoạn live. [[meta-2015-live-video-broadcasting]]
+- **2015 · LinkedIn:** anycast theo châu lục để chọn PoP, tỉ lệ chọn sai ở Mỹ từ 31% còn 10%. [[linkedin-2015-tcp-anycast]]
 - **2016→2017 · Netflix:** chọn file nào nằm gần người xem theo độ phổ biến của từng file. [[netflix-2017-content-popularity]]
 - **2017 · Slack:** cache có logic ứng dụng đặt ở PoP, payload khởi động giảm tới 44 lần. [[slack-2017-flannel-edge-cache]]
 - **2017 · Cloudflare:** đếm rate limit riêng trong từng PoP, không gom về trung tâm. [[cloudflare-2017-rate-limiting]]
 - **2018 · Dropbox:** so bốn cách đưa user tới PoP; hướng tới bản đồ dựng từ số đo của client. [[dropbox-2018-traffic-infrastructure]]
 - **2019→2021 · Wix:** tách dữ liệu riêng của khách khỏi HTML, nhờ đó HTML cache được ở CDN. [[wix-2021-hieu-nang-website-ha-tang]]
+- **2019 · Uber:** PoP gần user không cứu được chặng sóng di động, nhưng làm TCP đuổi gần kịp QUIC. [[uber-2019-quic]]
+- **2019 · Dropbox:** so BBRv2, BBRv1 và CUBIC trên một PoP thật. [[dropbox-2019-bbrv2-edge]]
 - **2020 · Spotify:** gom CDN của các squad về một đường tự phục vụ trên Fastly. [[spotify-2020-cdn-services]]
+- **2021 · loveholidays:** bật HTTP/3 ở Fastly, chỉ 18% user dùng được. [[loveholidays-2021-http3]]
 - **2022 · Shopify:** gộp hơn sáu đường vào thành một edge và một lớp routing. [[shopify-2022-mobius-unified-edge]]
 - **2024 · Canva:** CDN gộp 270.000 request chờ một file, thả ra cùng lúc và làm sập API. [[canva-2024-su-co-api-gateway]]
+- **2024 · Zalando:** phục vụ mọi media bằng HTTP/3 từ CloudFront, 36,6% user dùng. [[zalando-2024-http3]]
 - **2025→2026 · Discord:** dời voice sang 300 thành phố; PoP gần nhất có khi làm cuộc gọi tệ hơn. [[discord-2026-voice-edge]]
 - **2026 · Cloudflare:** server edge gấp đôi core chỉ có ích sau khi viết lại proxy bằng Rust. [[cloudflare-2026-gen13-servers]]
 - **2026 · Fastly:** đoán CPU của PoP từ mức tập trung của traffic. [[fastly-2026-gini-edge-capacity]]
@@ -81,3 +86,4 @@ Ba câu hỏi:
 - Vendor CDN hỏng thì sao? Stack Overflow cài sẵn cùng chứng chỉ ở load balancer để failover; các nguồn còn lại ít nói tới.
 - Liên hệ: [[cache-va-invalidation]], [[service-mesh-va-load-balancing]], [[do-tin-cay-va-multi-region]], [[load-shedding-va-backpressure]], [[hot-partition-va-thundering-herd]], [[api-gateway-va-bff]].
 - Liên hệ: [[dns-va-network]] (DNS công khai và network đứng sau edge).
+- Liên hệ: [[transport-protocol]] (giao thức giữa user và edge).

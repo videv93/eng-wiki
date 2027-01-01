@@ -470,6 +470,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[thu-nghiem-ab-va-experimentation]]
 - [[time-series-storage]]
 - [[tracing-phan-tan]]
+- [[transport-protocol]]
 - [[tu-dong-hoa-van-hanh]]
 - [[vector-search-va-index-ann]]
 - [[xac-thuc-va-phan-quyen]]

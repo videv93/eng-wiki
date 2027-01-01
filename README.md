@@ -2,7 +2,7 @@
 
 Hệ thống của các công ty công nghệ **tiến hoá từ đơn giản đến phức tạp** như thế nào, kể lại theo trục thời gian từ engineering blog của chính họ.
 
-**1691 bài nguồn · 172 công ty · 86 concept · 1999–2026.** Tất cả bằng tiếng Việt, giữ nguyên thuật ngữ kỹ thuật tiếng Anh. Mỗi nhận định đều dẫn về bài gốc.
+**1702 bài nguồn · 172 công ty · 87 concept · 1999–2026.** Tất cả bằng tiếng Việt, giữ nguyên thuật ngữ kỹ thuật tiếng Anh. Mỗi nhận định đều dẫn về bài gốc.
 
 ## Bắt đầu trong 5 phút
 
@@ -21,7 +21,7 @@ Mục lục đầy đủ: [wiki/index.md](wiki/index.md).
 | Giải một bài toán cụ thể (cache, shard, failover…) | Concept | Bảng concept bên dưới |
 | Học từ câu chuyện của một công ty | Công ty | [index.md → Companies](wiki/index.md#companies) |
 
-## 86 concept, xếp theo giai đoạn
+## 87 concept, xếp theo giai đoạn
 
 Số trong ngoặc là số bài nguồn được dẫn trong trang.
 
@@ -35,10 +35,10 @@ Số trong ngoặc là số bài nguồn được dẫn trong trang.
 
 **Giai đoạn 3: nhiều service, nhiều team, nhiều vùng**
 - Kiến trúc và tổ chức: [Monolith và microservices](wiki/concepts/monolith-va-microservices.md) (69) · [Nền tảng nội bộ cho service](wiki/concepts/nen-tang-noi-bo-cho-service.md) (157) · [Đổi ngôn ngữ và runtime](wiki/concepts/doi-ngon-ngu-va-runtime.md) (77) · [Chi phí hạ tầng, build vs buy](wiki/concepts/chi-phi-ha-tang.md) (194)
-- Dữ liệu giữa các service: [Event-driven và message queue](wiki/concepts/event-driven-va-message-queue.md) (126) · [Distributed transaction](wiki/concepts/giao-dich-phan-tan.md) (44) · [Realtime và fan-out](wiki/concepts/realtime-va-fan-out.md) (75) · [Migration không downtime](wiki/concepts/migration-khong-downtime.md) (174)
-- Độ tin cậy và vận hành: [Failover và replica](wiki/concepts/failover-va-replica.md) (106) · [Độ tin cậy và multi-region](wiki/concepts/do-tin-cay-va-multi-region.md) (127) · [Load shedding và backpressure](wiki/concepts/load-shedding-va-backpressure.md) (94) · [Deploy và release an toàn](wiki/concepts/deploy-va-release-an-toan.md) (119) · [Tự động hoá vận hành](wiki/concepts/tu-dong-hoa-van-hanh.md) (113) · [Incident và postmortem](wiki/concepts/su-co-va-postmortem.md) (108)
+- Dữ liệu giữa các service: [Event-driven và message queue](wiki/concepts/event-driven-va-message-queue.md) (126) · [Distributed transaction](wiki/concepts/giao-dich-phan-tan.md) (44) · [Realtime và fan-out](wiki/concepts/realtime-va-fan-out.md) (75) · [Migration không downtime](wiki/concepts/migration-khong-downtime.md) (175)
+- Độ tin cậy và vận hành: [Failover và replica](wiki/concepts/failover-va-replica.md) (106) · [Độ tin cậy và multi-region](wiki/concepts/do-tin-cay-va-multi-region.md) (127) · [Load shedding và backpressure](wiki/concepts/load-shedding-va-backpressure.md) (94) · [Deploy và release an toàn](wiki/concepts/deploy-va-release-an-toan.md) (119) · [Tự động hoá vận hành](wiki/concepts/tu-dong-hoa-van-hanh.md) (113) · [Incident và postmortem](wiki/concepts/su-co-va-postmortem.md) (110)
 
-**Concept bổ sung (thêm từ đợt 41 trở đi, 66 concept, xếp theo tên):**
+**Concept bổ sung (thêm từ đợt 41 trở đi, 67 concept, xếp theo tên):**
 - [API design và GraphQL](wiki/concepts/api-design-va-graphql.md) (17)
 - [API gateway và BFF](wiki/concepts/api-gateway-va-bff.md) (18)
 - [Audit log và compliance](wiki/concepts/audit-log-va-compliance.md) (12)
@@ -46,10 +46,11 @@ Số trong ngoặc là số bài nguồn được dẫn trong trang.
 - [Batching và khấu hao round-trip](wiki/concepts/batching-va-round-trip.md) (55)
 - [Bảo mật hạ tầng và quản lý secret](wiki/concepts/bao-mat-ha-tang-va-secret.md) (83)
 - [CDC và lakehouse](wiki/concepts/cdc-va-lakehouse.md) (22)
-- [CDN và edge](wiki/concepts/cdn-va-edge.md) (19)
-- [DNS và network](wiki/concepts/dns-va-network.md) (31)
+- [CDN và edge](wiki/concepts/cdn-va-edge.md) (24)
+- [DNS và network](wiki/concepts/dns-va-network.md) (32)
+- [Transport protocol](wiki/concepts/transport-protocol.md) (26)
 - [Cell-based và blast radius](wiki/concepts/cell-based-va-blast-radius.md) (8)
-- [CI và build ở quy mô lớn](wiki/concepts/ci-va-build-quy-mo-lon.md) (92)
+- [CI và build ở quy mô lớn](wiki/concepts/ci-va-build-quy-mo-lon.md) (93)
 - [Cloud migration](wiki/concepts/cloud-migration.md) (11)
 - [Coding agent trong engineering (migrate, viết lại, chạy song song, quyền hạn)](wiki/concepts/coding-agent-trong-engineering.md) (46)
 - [Collaborative editing](wiki/concepts/collaborative-editing.md) (6)
@@ -71,11 +72,11 @@ Số trong ngoặc là số bài nguồn được dẫn trong trang.
 - [Hạ tầng nghiên cứu định lượng (dữ liệu thị trường, feature, backtest)](wiki/concepts/nghien-cuu-dinh-luong-va-backtest.md) (19)
 - [Hạ tầng phục vụ LLM inference](wiki/concepts/ha-tang-llm-inference.md) (23)
 - [Hạ tầng tìm kiếm](wiki/concepts/ha-tang-tim-kiem.md) (50)
-- [Hệ thống low latency](wiki/concepts/he-thong-do-tre-thap.md) (35)
+- [Hệ thống low latency](wiki/concepts/he-thong-do-tre-thap.md) (37)
 - [Idempotency và dedup](wiki/concepts/idempotency-va-dedup.md) (16)
 - [Job queue và workflow](wiki/concepts/job-queue-va-workflow.md) (17)
 - [Key-value store và wide-column](wiki/concepts/key-value-store.md) (23)
-- [Kiến trúc frontend](wiki/concepts/kien-truc-frontend.md) (119)
+- [Kiến trúc frontend](wiki/concepts/kien-truc-frontend.md) (120)
 - [Kiểm thử độ tin cậy (chaos, fault injection, mô phỏng tất định)](wiki/concepts/kiem-thu-do-tin-cay.md) (77)
 - [Ledger và đối soát tiền](wiki/concepts/ledger-va-doi-soat-tien.md) (13)
 - [Load test và kiểm chứng capacity](wiki/concepts/load-test-va-capacity.md) (44)
@@ -84,7 +85,7 @@ Số trong ngoặc là số bài nguồn được dẫn trong trang.
 - [Mô hình tổ chức SRE](wiki/concepts/mo-hinh-to-chuc-sre.md) (6)
 - [Notification platform (push, email, thông báo trong app)](wiki/concepts/notification-platform.md) (11)
 - [Nền tảng ML (feature, training, serving, giám sát model)](wiki/concepts/nen-tang-ml.md) (96)
-- [Object storage và file system phân tán](wiki/concepts/object-storage-va-file-system.md) (28)
+- [Object storage và file system phân tán](wiki/concepts/object-storage-va-file-system.md) (29)
 - [Observability và monitoring](wiki/concepts/observability-va-monitoring.md) (129)
 - [OLAP và query engine](wiki/concepts/olap-va-query-engine.md) (25)
 - [Order, inventory và giữ chỗ](wiki/concepts/order-inventory-va-reservation.md) (10)
@@ -96,7 +97,7 @@ Số trong ngoặc là số bài nguồn được dẫn trong trang.
 - [Storage engine và compaction](wiki/concepts/storage-engine.md) (15)
 - [Stream processing](wiki/concepts/stream-processing.md) (40)
 - [Supply chain và vá lỗ hổng](wiki/concepts/supply-chain-va-lo-hong.md) (9)
-- [Thử nghiệm A/B và nền tảng experimentation](wiki/concepts/thu-nghiem-ab-va-experimentation.md) (28)
+- [Thử nghiệm A/B và nền tảng experimentation](wiki/concepts/thu-nghiem-ab-va-experimentation.md) (30)
 - [Time series storage](wiki/concepts/time-series-storage.md) (12)
 - [Tracing phân tán và log theo request](wiki/concepts/tracing-phan-tan.md) (20)
 - [Tách compute khỏi storage](wiki/concepts/tach-compute-va-storage.md) (44)

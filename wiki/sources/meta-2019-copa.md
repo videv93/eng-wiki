@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "4. Chi phí & hiệu năng"
 url: "https://engineering.fb.com/2019/11/17/video-engineering/copa/"
 tags: "COPA, Congestion control, QUIC, CUBIC, BBR, Facebook Live, Goodput, RTT, Retransmission, Network policing, Adaptive bitrate, Userspace transport"
-concepts: ["he-thong-do-tre-thap", "thu-nghiem-ab-va-experimentation"]
+concepts: ["he-thong-do-tre-thap", "thu-nghiem-ab-va-experimentation", "transport-protocol"]
 fulltext: true
 ---
 # Evaluating COPA congestion control for improved video performance (2019)
@@ -42,5 +42,6 @@ Test mới ở một cực: tối ưu throughput với delta rất thấp, chưa
 - Khi một thuật toán dựa trên delay cho retransmission tăng nhưng RTT giảm ở tail thì kiểm tra theo ASN trước khi kết luận lỗi (vì có thể là network policing chứ không phải congestion).
 
 ## Liên quan
+- [[transport-protocol]]
 - [[he-thong-do-tre-thap]] · [[thu-nghiem-ab-va-experimentation]]
 - [[meta-2020-quic]] · [[meta-2020-live-streaming]]
