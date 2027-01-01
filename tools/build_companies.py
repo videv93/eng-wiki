@@ -3753,6 +3753,46 @@ for k, add, story in [
 ]:
     name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
 
+# Đợt 104 (2026-12-31): topic CDC và lakehouse; 11 bài của 8 công ty, không có công ty mới
+for k, add, story in [
+ ("linkedin", [
+  (2017, "3. Quy mô lớn", "Lấy thay đổi từ Oracle bằng redo log (GoldenGate, Kafka) thay cho SQL theo giờ sửa.", "linkedin-2017-cdc-oracle-goldengate"),
+  (2022, "3. Quy mô lớn", "Opal: bảng sửa được từng dòng trong lake, bằng bitmap.", "linkedin-2022-opal-mutable-dataset"),
+  (2024, "4. Điều chỉnh", "LakeChime: trigger pipeline theo partition và snapshot, chung cho Hive và Iceberg.", "linkedin-2024-lakechime-data-trigger"),
+  ],
+ " Năm 2017, pipeline lấy dữ liệu từ Oracle thôi query theo giờ sửa mà đọc redo log [[linkedin-2017-cdc-oracle-goldengate]]. Năm 2022, Opal cho sửa từng dòng trong lake bằng cách đánh dấu dòng cũ thay vì viết lại file [[linkedin-2022-opal-mutable-dataset]]. Năm 2024, LakeChime báo cho pipeline biết dữ liệu đã đổi, làm cầu nối từ Hive sang Iceberg [[linkedin-2024-lakechime-data-trigger]]."),
+ ("airbnb", [
+  (2018, "3. Quy mô lớn", "SpinalTap: CDC từ MySQL và DynamoDB sang Kafka, có epoch và bộ kiểm chạy liên tục.", "airbnb-2018-spinaltap-cdc"),
+  ],
+ " Năm 2018, SpinalTap phát mọi thay đổi trong database cho các service khác, đúng thứ tự và không mất [[airbnb-2018-spinaltap-cdc]]."),
+ ("uber", [
+  (2023, "3. Quy mô lớn", "ETL tăng dần bằng Hudi; bảng tài xế từ 220 xuống 39 phút mỗi lượt.", "uber-2023-incremental-etl-hudi"),
+  (2023, "3. Quy mô lớn", "Copy-on-write trong file Parquet: chỉ viết lại page có dòng bị sửa.", "uber-2023-parquet-copy-on-write"),
+  ],
+ " Năm 2023, ETL chuyển sang chỉ tính phần đổi, nhờ Hudi [[uber-2023-incremental-etl-hudi]]. Cùng năm, Uber thử index tới từng dòng để không phải viết lại cả file Parquet [[uber-2023-parquet-copy-on-write]]."),
+ ("grab", [
+  (2024, "3. Quy mô lớn", "Flink ghi vào Hudi; mỗi loại nguồn một cấu hình.", "grab-2024-hudi-near-real-time"),
+  ],
+ " Năm 2024, Grab đưa dữ liệu vào lake trong vài phút bằng Flink và Hudi, hai năm trước khi lấy Iceberg làm mặc định [[grab-2024-hudi-near-real-time]]."),
+ ("notion", [
+  (2024, "3. Quy mô lớn", "Data lake trên S3 (Debezium, Kafka, Hudi, Spark), dựng từ 2022.", "notion-2024-data-lake-hudi"),
+  ],
+ " Năm 2024, Notion kể về data lake dựng từ 2022 cho dữ liệu 90% là sửa [[notion-2024-data-lake-hudi]]."),
+ ("zalando", [
+  (2025, "4. Điều chỉnh", "Hai tuỳ chọn góp cho Debezium 3.4: ai đẩy replication slot, và lệch thì tin ai.", "zalando-2025-debezium-lsn-offset"),
+  ],
+ " Năm 2025, Zalando góp cho Debezium cách xử lý khi replication slot và offset lệch nhau [[zalando-2025-debezium-lsn-offset]]."),
+ ("yelp", [
+  (2026, "4. Điều chỉnh", "Đo ai đọc partition nào; giảm 33% chi phí S3.", "yelp-2026-partition-access-s3"),
+  ],
+ " Năm 2026, Yelp đo ai đọc partition nào trong lake và giảm được 33% tiền S3 [[yelp-2026-partition-access-s3]]."),
+ ("spotify", [
+  (2026, "3. Quy mô lớn", "Random Access Parquet: index ngoài để tra key thẳng trong data lake.", "spotify-2026-random-access-parquet"),
+  ],
+ " Năm 2026, Spotify kể cách tra dữ liệu của một người thẳng từ file Parquet trong lake [[spotify-2026-random-access-parquet]]."),
+]:
+    name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
+
 for slug, (name, story, rows) in C.items():
     p = W / "companies" / f"{slug}.md"
     srcs = sorted({r[3] for r in rows}); assert all(s in src for s in srcs), slug

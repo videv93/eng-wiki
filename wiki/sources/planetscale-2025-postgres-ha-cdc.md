@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "2. Lõi dữ liệu & mở rộng"
 url: "https://planetscale.com/blog/postgres-ha-with-cdc"
 tags: "Postgres, MySQL, CDC, Replication slot, GTID, Failover"
-concepts: ["chon-database-theo-workload", "failover-va-replica"]
+concepts: ["chon-database-theo-workload", "failover-va-replica", "cdc-va-lakehouse"]
 fulltext: true
 ---
 # Postgres High Availability with CDC
@@ -45,3 +45,4 @@ CDC từ database là chuyện thường. Theo PlanetScale, thiết kế replica
 ## Liên quan
 - [[chon-database-theo-workload]]
 - [[failover-va-replica]]
+- [[cdc-va-lakehouse]]

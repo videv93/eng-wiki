@@ -48,7 +48,7 @@ Workload giống production chạy nhiều giờ trong khi bơm lỗi, dời ran
 - Cam kết thứ tự CDC mạnh hơn mức người dùng cần làm dự án chậm lại; chạy shadow traffic muộn nên tối ưu nhầm chỗ.
 
 ## Bài học cho SWE
-- Khi shard gắn cứng với máy thì thêm một lớp cho phép dời từng range (vì nếu không, mỗi lần hết chỗ là nhân đôi cả fleet).
+- Khi shard gắn cứng với máy thì thêm một layer cho phép dời từng range (vì nếu không, mỗi lần hết chỗ là nhân đôi cả fleet).
 - Khi thiết kế API cho kho dùng chung thì bắt đầu từ bảo đảm yếu nhất còn đủ dùng (vì siết thêm thì được, nới ra thì không).
 
 ## Liên quan

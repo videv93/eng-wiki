@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "3. Hệ phân tán & độ tin cậy"
 url: "https://netflixtechblog.com/dblog-a-generic-change-data-capture-framework-69351fb9099b"
 tags: "CDC, change data capture, MySQL binlog, PostgreSQL replication slot, wal2json, dump theo chunk, watermark, Zookeeper, Delta, dual write"
-concepts: ["pipeline-du-lieu-va-analytics", "giao-dich-phan-tan", "event-driven-va-message-queue"]
+concepts: ["pipeline-du-lieu-va-analytics", "giao-dich-phan-tan", "event-driven-va-message-queue", "cdc-va-lakehouse"]
 fulltext: false
 read_via: browser
 ---
@@ -38,5 +38,6 @@ read_via: browser
 - Tránh table lock và tính năng riêng của một DB để dùng lại được nhiều nơi.
 
 ## Liên quan
+- [[cdc-va-lakehouse]]
 - [[pipeline-du-lieu-va-analytics]] · [[giao-dich-phan-tan]] · [[event-driven-va-message-queue]]
 - Nền tảng dữ liệu Netflix về sau: [[netflix-2022-data-mesh-platform]]; CDC sang warehouse: [[clickhouse-2025-cdc-timescale]]

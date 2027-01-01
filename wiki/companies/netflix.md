@@ -59,6 +59,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[bao-mat-ha-tang-va-secret]]
 - [[batching-va-round-trip]]
 - [[cache-va-invalidation]]
+- [[cdc-va-lakehouse]]
 - [[chi-phi-ha-tang]]
 - [[chon-database-theo-workload]]
 - [[cloud-migration]]

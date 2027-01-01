@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "2. Lõi dữ liệu & mở rộng"
 url: "https://engineering.grab.com/our-journey-to-apache-iceberg-adoption"
 tags: "Data lake, Apache Iceberg, Hive Metastore, Parquet, S3, Small files, Z-ordering, Spark catalog, Trino, Migration"
-concepts: ["migration-khong-downtime", "chi-phi-ha-tang", "pipeline-du-lieu-va-analytics"]
+concepts: ["migration-khong-downtime", "chi-phi-ha-tang", "pipeline-du-lieu-va-analytics", "cdc-va-lakehouse"]
 fulltext: true
 ---
 # Scaling Grab's Data Lake: Our journey to Apache Iceberg adoption
@@ -44,5 +44,6 @@ fulltext: true
 
 ## Liên quan
 - [[pipeline-du-lieu-va-analytics]]
+- [[cdc-va-lakehouse]]
 - Cùng công ty: [[grab-2016-rails-sang-go]] · [[grab-2017-aws]] · [[grab-2018-grab-kit]] · [[grab-2019-bulkhead-fallback]] · [[grab-2022-orders-oltp-olap]] · [[grab-2024-migrate-streaming]] · [[grab-2025-counter-service-rust]]
 - [[migration-khong-downtime]] · [[chi-phi-ha-tang]]

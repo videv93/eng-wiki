@@ -21,7 +21,7 @@ fulltext: true
 ## Bối cảnh
 QFS là file system phân tán của Quantcast, viết bằng C++ và thay được HDFS cho MapReduce. Nhiều công ty muốn để dữ liệu trên S3 vì rẻ và co giãn, nhưng S3 là object store, không phải file system.
 
-Các lớp có sẵn mỗi cái thiếu một thứ:
+Các layer có sẵn mỗi cái thiếu một thứ:
 - **Cắt file thành block trên S3:** đổi tên được, không giới hạn cỡ file, nhưng công cụ S3 khác không đọc nổi.
 - **Mỗi file là một object** (S3n, S3a): đọc được bằng công cụ khác, nhưng không có rename nguyên tử và bị giới hạn cỡ file.
 - **EMRFS:** thuộc loại thứ hai, chỉ có trong Amazon EMR.

@@ -43,10 +43,10 @@ Mỗi lần mount có thể ghi lại mọi lệnh đọc, buffer và cache vào
 Dữ liệu ở region khác được cache lại trong region của worker, nên phí chuyển chỉ trả một lần.
 
 ## Cái giá
-Bài không nêu chi phí của tầng FUSE; lúc đó MezzFS chưa hỗ trợ ghi.
+Bài không nêu chi phí của FUSE layer; lúc đó MezzFS chưa hỗ trợ ghi.
 
 ## Bài học cho SWE
-- Khi nhiều loại ứng dụng dùng chung một lớp đọc thì để lớp đó tự nhận ra kiểu đọc (vì người dùng không biết để khai báo).
+- Khi nhiều loại ứng dụng dùng chung một read layer thì để layer đó tự nhận ra kiểu đọc (vì người dùng không biết để khai báo).
 - Khi làm hạ tầng I/O thì ghi lại thao tác thật để chạy lại (vì test hồi quy khi đó giống production).
 
 ## Liên quan

@@ -1,7 +1,7 @@
 ---
 type: concept
 name: Data retention và xoá dữ liệu
-sources: [meta-2017-logdevice, discord-2017-billions-messages, segment-2018-centrifuge, meta-2019-off-facebook-activity, shopify-2021-tokenization-xoa-pii, meta-2023-automating-data-removal, allegro-2023-3tb-xuong-100gb, allegro-2024-couchbase-ttl-replication-lag, netflix-2024-timeseries-abstraction, uber-2024-pinot-xoa-upsert, planetscale-2026-drop-table-thay-delete, inngest-2026-su-co-thang-9, harness-2020-audit-log-la-mai-mai, linkedin-2019-ambry-compaction]
+sources: [meta-2017-logdevice, discord-2017-billions-messages, segment-2018-centrifuge, meta-2019-off-facebook-activity, shopify-2021-tokenization-xoa-pii, meta-2023-automating-data-removal, allegro-2023-3tb-xuong-100gb, allegro-2024-couchbase-ttl-replication-lag, netflix-2024-timeseries-abstraction, uber-2024-pinot-xoa-upsert, planetscale-2026-drop-table-thay-delete, inngest-2026-su-co-thang-9, harness-2020-audit-log-la-mai-mai, linkedin-2019-ambry-compaction, yelp-2026-partition-access-s3]
 ---
 # Data retention và xoá dữ liệu
 
@@ -26,6 +26,7 @@ Xoá trông như phép ngược của ghi, nhưng phần lớn database coi xoá
 - **2024 · Uber:** key đã xoá trong Pinot vẫn chiếm RAM; phải bỏ khỏi map sau một TTL, rồi compaction khỏi đĩa. [[uber-2024-pinot-xoa-upsert]]
 - **2026 · PlanetScale (nhà cung cấp):** trên Postgres, thiết kế partition để xoá bằng `DROP`; buộc phải `DELETE` thì chia lô. [[planetscale-2026-drop-table-thay-delete]]
 - **2026 · Inngest:** một lệnh xoá account có `ON DELETE CASCADE` lan qua phần lớn schema trong một transaction và giữ lock tới khi commit. [[inngest-2026-su-co-thang-9]]
+- **2026 · Yelp:** dữ liệu quá hạn chưa dám xoá thì chặn bằng IAM; muốn đọc phải xin và thấy trước chi phí. [[yelp-2026-partition-access-s3]]
 
 ## Các lựa chọn và đánh đổi
 | Cách | Được | Mất | Nguồn |

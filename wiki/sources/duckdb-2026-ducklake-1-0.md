@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "2. Lõi dữ liệu & mở rộng"
 url: "https://ducklake.select/2026/04/13/ducklake-10/"
 tags: "DuckLake, Lakehouse format, Catalog database, Data inlining, Sorted tables, Bucket partitioning, Variant, Deletion vectors, Iceberg compatibility, Backward compatibility"
-concepts: ["pipeline-du-lieu-va-analytics", "tach-compute-va-storage"]
+concepts: ["pipeline-du-lieu-va-analytics", "tach-compute-va-storage", "cdc-va-lakehouse"]
 fulltext: true
 ---
 # DuckLake v1.0: The Lakehouse Format Built on SQL Reaches Production-Readiness
@@ -41,5 +41,6 @@ fulltext: true
 - Thống kê trong metadata trả lời được nhiều query mà không chạm dữ liệu.
 
 ## Liên quan
+- [[cdc-va-lakehouse]]
 - [[duckdb-2026-ducklake-data-inlining]] · [[duckdb-2026-ben-trong-bang-iceberg]] · [[grab-2026-data-lake-iceberg]] · [[snowflake-2026-adaptive-warehouses]]
 - [[pipeline-du-lieu-va-analytics]] · [[tach-compute-va-storage]]

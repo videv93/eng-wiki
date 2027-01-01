@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "2. Lõi dữ liệu & mở rộng"
 url: "https://engineering.linkedin.com/data-replication/open-sourcing-databus-linkedins-low-latency-change-data-capture-system"
 tags: "CDC, Databus, Relay, Bootstrap service, Infinite lookback, Transactional ordering, Derived data, Search index, Read replica"
-concepts: ["event-driven-va-message-queue", "pipeline-du-lieu-va-analytics", "cache-va-invalidation"]
+concepts: ["event-driven-va-message-queue", "pipeline-du-lieu-va-analytics", "cache-va-invalidation", "cdc-va-lakehouse"]
 fulltext: true
 ---
 # Open sourcing Databus: LinkedIn's low latency change data capture system
@@ -30,5 +30,6 @@ fulltext: true
 - Dựng lại một hệ dẫn xuất (index mới) mà không đụng DB chính cần một snapshot nằm ngoài DB chính; tách "theo dõi thay đổi" và "bắt đầu từ đầu" thành hai đường.
 
 ## Liên quan
+- [[cdc-va-lakehouse]]
 - [[linkedin-2015-brief-history-scaling]] (replica đọc qua Databus) · [[linkedin-2015-espresso]] · [[linkedin-2019-brooklin]] (thay Databus) · [[linkedin-2013-the-log]]
 - [[event-driven-va-message-queue]] · [[pipeline-du-lieu-va-analytics]] · [[cache-va-invalidation]]

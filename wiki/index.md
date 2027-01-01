@@ -12,6 +12,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - [[bao-mat-ha-tang-va-secret]]: Bảo mật hạ tầng và quản lý secret
 - [[batching-va-round-trip]]: Batching và khấu hao round-trip
 - [[cache-va-invalidation]]: Cache và invalidation
+- [[cdc-va-lakehouse]]: CDC và lakehouse
 - [[cell-based-va-blast-radius]]: Cell-based và blast radius
 - [[chi-phi-ha-tang]]: Chi phí hạ tầng và build vs buy
 - [[chon-database-theo-workload]]: Chọn database theo workload
@@ -99,7 +100,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 
 ## Companies
 - [[achievers]]: Achievers (2022–2023, 4 nguồn)
-- [[airbnb]]: Airbnb (2011–2026, 28 nguồn)
+- [[airbnb]]: Airbnb (2011–2026, 29 nguồn)
 - [[algolia]]: Algolia (2015–2015, 1 nguồn)
 - [[alibaba]]: Alibaba (2018–2026, 13 nguồn)
 - [[allegro]]: Allegro (2015–2026, 17 nguồn)
@@ -153,7 +154,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - [[gojek]]: Gojek (2020–2022, 3 nguồn)
 - [[goldman-sachs]]: Goldman Sachs (2021–2023, 3 nguồn)
 - [[google]]: Google (2006–2024, 6 nguồn)
-- [[grab]]: Grab (2016–2026, 30 nguồn)
+- [[grab]]: Grab (2016–2026, 31 nguồn)
 - [[grafana]]: Grafana Labs (2021–2021, 1 nguồn)
 - [[grammarly]]: Grammarly (2021–2023, 4 nguồn)
 - [[gusto]]: Gusto (2019–2025, 2 nguồn)
@@ -174,7 +175,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - [[kubernetes]]: Kubernetes (2018–2026, 6 nguồn)
 - [[line]]: LINE (LY Corp) (2026–2026, 3 nguồn)
 - [[linear]]: Linear (2026–2026, 1 nguồn)
-- [[linkedin]]: LinkedIn (2009–2026, 76 nguồn)
+- [[linkedin]]: LinkedIn (2009–2026, 79 nguồn)
 - [[lmax]]: LMAX (2011–2011, 1 nguồn)
 - [[loveholidays]]: Loveholidays (2021–2021, 3 nguồn)
 - [[lyft]]: Lyft (2018–2022, 5 nguồn)
@@ -194,7 +195,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - [[mozilla]]: Mozilla (2018–2022, 5 nguồn)
 - [[neon]]: Neon (2022–2026, 8 nguồn)
 - [[netflix]]: Netflix (2011–2024, 35 nguồn)
-- [[notion]]: Notion (2021–2026, 13 nguồn)
+- [[notion]]: Notion (2021–2026, 14 nguồn)
 - [[nubank]]: Nubank (2019–2023, 3 nguồn)
 - [[nvidia]]: NVIDIA (2026–2026, 2 nguồn)
 - [[onehouse]]: Onehouse (2024–2024, 1 nguồn)
@@ -231,7 +232,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - [[snap]]: Snap (2020–2020, 1 nguồn)
 - [[snowflake]]: Snowflake (2026–2026, 2 nguồn)
 - [[soundcloud]]: SoundCloud (2014–2021, 10 nguồn)
-- [[spotify]]: Spotify (2019–2026, 11 nguồn)
+- [[spotify]]: Spotify (2019–2026, 12 nguồn)
 - [[square]]: Square (2018–2018, 1 nguồn)
 - [[stack-overflow]]: Stack Overflow (2009–2026, 19 nguồn)
 - [[stripe]]: Stripe (2017–2026, 15 nguồn)
@@ -249,7 +250,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - [[twilio]]: Twilio (2011–2017, 3 nguồn)
 - [[twitter]]: Twitter (2010–2023, 12 nguồn)
 - [[two-sigma]]: Two Sigma (2016–2025, 5 nguồn)
-- [[uber]]: Uber (2015–2026, 72 nguồn)
+- [[uber]]: Uber (2015–2026, 74 nguồn)
 - [[upstash]]: Upstash (2026–2026, 4 nguồn)
 - [[v8]]: V8 (Google) (2017–2021, 4 nguồn)
 - [[vercel]]: Vercel (2019–2026, 35 nguồn)
@@ -260,9 +261,9 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - [[whatsapp]]: WhatsApp (2012–2026, 21 nguồn)
 - [[wix]]: Wix (2015–2022, 9 nguồn)
 - [[yahoo]]: Yahoo (2015–2017, 5 nguồn)
-- [[yelp]]: Yelp (2016–2026, 15 nguồn)
+- [[yelp]]: Yelp (2016–2026, 16 nguồn)
 - [[youtube]]: YouTube (2007–2007, 1 nguồn)
-- [[zalando]]: Zalando (2015–2026, 24 nguồn)
+- [[zalando]]: Zalando (2015–2026, 25 nguồn)
 - [[zerodha]]: Zerodha (2020–2022, 5 nguồn)
 - [[zig]]: Zig Software Foundation (2024–2025, 3 nguồn)
 - [[zillow]]: Zillow (2012–2026, 35 nguồn)
@@ -580,6 +581,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2017 · [[instagram-2017-tat-python-gc]]: Dismissing Python Garbage Collection at Instagram
 - 2017 · [[invision-2017-mysql-mrr]]: Query nhanh ở mọi lần thử, rồi 21% số lần chạy quét hàng triệu dòng (InVision, 2017)
 - 2017 · [[linkedin-2017-activity-graph-phan-2]]: Building the Activity Graph, Part 2
+- 2017 · [[linkedin-2017-cdc-oracle-goldengate]]: Lấy thay đổi khỏi Oracle: từ SQL theo giờ sửa sang đọc redo log (LinkedIn, 2017)
 - 2017 · [[linkedin-2017-couchbase-ecosystem]]: Couchbase Ecosystem at LinkedIn
 - 2017 · [[linkedin-2017-iris-oncall]]: Open Sourcing Iris and Oncall
 - 2017 · [[linkedin-2017-khai-tu-inbox-war]]: LinkedIn tắt một service cũ: từng endpoint, trong bốn tháng (LinkedIn, 2017)
@@ -637,6 +639,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2017 · [[zillow-2017-emr-autoscaling-spot]]: Save Money with EMR Auto Scaling and Spot Instances
 - 2017 · [[zillow-2017-tach-repo-static-all]]: The static-all Split - Dividing Zillow's JavaScript Monolith Repository
 - 2017 · [[zillow-2017-webpack-bundle-size]]: Avoid webpack bloat: Optimize your dependencies
+- 2018 · [[airbnb-2018-spinaltap-cdc]]: SpinalTap: báo cho mọi service biết dữ liệu vừa đổi, không mất và đúng thứ tự (Airbnb, 2018)
 - 2018 · [[alibaba-2018-flash-sale-advisory-lock]]: Flash sale trên PostgreSQL: advisory lock thay cho chờ row lock (Alibaba, 2018)
 - 2018 · [[alibaba-2018-polardb-tien-hoa]]: The Evolution of Alibaba Cloud's Relational Database Services Architecture - PolarDB
 - 2018 · [[alibaba-2018-slb-dpdk]]: L4 load balancer trên DPDK cho Double 11 (Alibaba, 2018)
@@ -1145,6 +1148,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2022 · [[linkedin-2022-hodor-overload]]: Hodor: phát hiện và xử lý quá tải trong microservice JVM (LinkedIn, 2022)
 - 2022 · [[linkedin-2022-mysql-orchestrator]]: Bốn chỗ orchestrator quyết định sai khi MySQL dùng chung (LinkedIn, 2022)
 - 2022 · [[linkedin-2022-near-realtime-features]]: Near real-time features for near real-time personalization
+- 2022 · [[linkedin-2022-opal-mutable-dataset]]: Opal: sửa dữ liệu trong lake bằng một bitmap, không viết lại file (LinkedIn, 2022)
 - 2022 · [[linkedin-2022-topicgc]]: TopicGC: xoá topic Kafka bỏ hoang mà không mất dữ liệu (LinkedIn, 2022)
 - 2022 · [[linkedin-2022-versioning-marketing-api]]: Đổi API gần như hằng tháng, rồi học cách đánh phiên bản (LinkedIn, 2022)
 - 2022 · [[lyft-2022-vulnerability-cascade]]: Lyft dùng graph để biết lỗ hổng trong image do ai mang vào (Lyft, 2022)
@@ -1324,6 +1328,8 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2023 · [[uber-2023-cinnamon-auto-tuner]]: Auto-tuner của Cinnamon: adaptive concurrency trong production (Uber, 2023)
 - 2023 · [[uber-2023-cinnamon-load-shedder]]: Cinnamon: load shedder không cần cấu hình (Uber, 2023)
 - 2023 · [[uber-2023-hdfs-datanode-cache]]: Đĩa to hơn nhưng không nhanh hơn: một SSD nhỏ gánh 60% lượt đọc (Uber, 2023)
+- 2023 · [[uber-2023-incremental-etl-hudi]]: ETL chỉ tính phần đổi: tiền tip tới muộn không còn bắt tính lại nhiều tháng (Uber, 2023)
+- 2023 · [[uber-2023-parquet-copy-on-write]]: Sửa một dòng Parquet mà chỉ viết lại page chứa nó (Uber, 2023)
 - 2023 · [[uber-2023-van-hanh-cassandra]]: Vận hành hàng chục nghìn node Cassandra: ba lỗi nhỏ chặn cả automation (Uber, 2023)
 - 2023 · [[vercel-2023-app-router-uu-tien-thang-6]]: Next.js App Router Update
 - 2023 · [[vercel-2023-bao-mat-server-components-actions]]: How to Think About Security in Next.js
@@ -1370,6 +1376,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2024 · [[google-2024-genai-incident-response]]: Accelerating incident response using generative AI
 - 2024 · [[grab-2024-catwalk-tien-hoa]]: Catwalk qua năm giai đoạn: từ 8 model một năm tới khoảng 1.400 (Grab, 2024)
 - 2024 · [[grab-2024-giam-ram-sdk-config]]: SDK config của Grab: mọi service tải lại toàn bộ config mỗi phút (Grab, 2024)
+- 2024 · [[grab-2024-hudi-near-real-time]]: Đưa dữ liệu vào lake trong vài phút: mỗi loại nguồn một cấu hình (Grab, 2024)
 - 2024 · [[grab-2024-membership-temporal]]: Gói hội viên: từ SQS, cron và Redis lock sang Temporal (Grab, 2024)
 - 2024 · [[grab-2024-migrate-streaming]]: How we seamlessly migrated high volume real-time streaming traffic with zero data loss and duplication
 - 2024 · [[hrt-2024-python-type-annotations]]: Building Robust Codebases with Python's Type Annotations
@@ -1378,6 +1385,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2024 · [[inngest-2024-shard-redis]]: Shard Redis trong một tuần bằng cách không dời dữ liệu cũ (Inngest, 2024)
 - 2024 · [[kubernetes-2024-cozystack-api-server]]: How we built a dynamic Kubernetes API Server for the API Aggregation Layer in Cozystack
 - 2024 · [[kubernetes-2024-spdy-sang-websockets]]: Kubernetes 1.31: Streaming Transitions from SPDY to WebSockets
+- 2024 · [[linkedin-2024-lakechime-data-trigger]]: LakeChime: pipeline biết dữ liệu đã tới bằng cách nào (LinkedIn, 2024)
 - 2024 · [[meta-2024-ai-incident-response]]: Leveraging AI for efficient incident response (2024)
 - 2024 · [[meta-2024-andromeda-ads-retrieval]]: Meta Andromeda: ads retrieval co-design với Grace Hopper (2024)
 - 2024 · [[meta-2024-composable-data-management]]: Composable data management at Meta (2024)
@@ -1414,6 +1422,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2024 · [[neon-2024-su-co-pageserver]]: Một máy EC2 chết, 17.037 project chờ script bán tự động (Neon, 2024)
 - 2024 · [[netflix-2024-distributed-counter]]: Counter của Netflix: ghi từng event, cộng dồn chậm lại vài giây (Netflix, 2024)
 - 2024 · [[netflix-2024-timeseries-abstraction]]: TimeSeries Abstraction: lớp event theo thời gian của Netflix (Netflix, 2024)
+- 2024 · [[notion-2024-data-lake-hudi]]: Data lake cho dữ liệu 90% là sửa (Notion, 2024)
 - 2024 · [[notion-2024-lich-su-data-catalog]]: A brief history of Notion's data catalog
 - 2024 · [[notion-2024-wasm-sqlite]]: SQLite trong trình duyệt của Notion: nhiều tab, một người ghi (Notion, 2024)
 - 2024 · [[onehouse-2024-ha-tang-du-lieu-uber]]: Diving into Uber's cutting-edge data infrastructure
@@ -1604,6 +1613,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2025 · [[warpstream-2025-robinhood-logging]]: Robinhood Swaps Kafka for WarpStream to Tame Logging Workloads and Costs
 - 2025 · [[warpstream-2025-schema-linking]]: Zero Ops Schema Migration: WarpStream Schema Linking
 - 2025 · [[whatsapp-2025-private-processing]]: Building Private Processing for AI tools on WhatsApp
+- 2025 · [[zalando-2025-debezium-lsn-offset]]: Hai nơi cùng nhớ vị trí đọc: bản sửa WAL của Zalando làm người khác phải sync lại (Zalando, 2025)
 - 2025 · [[zalando-2025-event-driven-sang-api]]: From Event-Driven Chaos to a Blazingly Fast Serving API
 - 2025 · [[zalando-2025-llm-migrate-thu-vien-ui]]: LLM powered migration of UI component libraries
 - 2025 · [[zalando-2025-phan-tich-postmortem-bang-ai]]: Investment Insights from Two Years of AI-Powered Postmortem Analysis
@@ -1820,6 +1830,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2026 · [[spotify-2026-chat-luong-khi-ai-tang-toc]]: AI Changed How Spotify Builds: What We Learned About Quality at Higher Velocity
 - 2026 · [[spotify-2026-coding-khong-con-la-rang-buoc]]: Coding Is No Longer the Constraint: Scaling Developer Experience to Teams and Agents
 - 2026 · [[spotify-2026-honk-migrate-dataset]]: Background Coding Agents: Downstream Consumer Dataset Migrations (Honk, Part 4)
+- 2026 · [[spotify-2026-random-access-parquet]]: Đọc dữ liệu của một người thẳng từ data lake, không cần chép sang key-value store (Spotify, 2026)
 - 2026 · [[stackoverflow-2026-thay-ingress-nginx]]: How we replaced Ingress-NGINX at Stack Overflow
 - 2026 · [[stripe-2026-data-plane-proxy]]: Building a data plane from scratch: Stripe's own high-performance distributed proxy
 - 2026 · [[stripe-2026-selective-test-execution]]: Selective Test Execution at Stripe: Fast CI for a 50M-line Ruby monorepo
@@ -1899,6 +1910,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2026 · [[whatsapp-2026-rust-wamedia]]: Rust at scale: An added layer of security for WhatsApp
 - 2026 · [[yelp-2026-flow-sang-typescript]]: Migrating a Large Flow Monorepo to TypeScript
 - 2026 · [[yelp-2026-graphql-codegen]]: Migrating from Apollo Tooling to GraphQL Codegen at Yelp
+- 2026 · [[yelp-2026-partition-access-s3]]: Vẽ xem ai đọc partition nào, rồi giảm 33% tiền S3 (Yelp, 2026)
 - 2026 · [[yelp-2026-server-driven-ui-nhat-quan]]: How Yelp Keeps Server-Driven UI Consistent Across Four Platforms
 - 2026 · [[yelp-2026-training-orchestrator]]: Training Orchestrator: Unifying Model Training at Yelp
 - 2026 · [[yelp-2026-webpack-sang-rspack]]: Optimizing Our Build Times by Migrating from Webpack to Rspack

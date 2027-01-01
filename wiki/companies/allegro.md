@@ -38,6 +38,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 ## Concept liên quan
 - [[api-design-va-graphql]]
 - [[batching-va-round-trip]]
+- [[cdc-va-lakehouse]]
 - [[chi-phi-ha-tang]]
 - [[chon-database-theo-workload]]
 - [[coding-agent-trong-engineering]]

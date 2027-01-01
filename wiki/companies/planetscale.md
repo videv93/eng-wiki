@@ -29,6 +29,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 
 ## Concept liên quan
 - [[backup-va-restore]]
+- [[cdc-va-lakehouse]]
 - [[chon-database-theo-workload]]
 - [[connection-pooling-va-database-proxy]]
 - [[consensus-va-consistency]]
