@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "3. Vận hành & độ tin cậy"
 url: "https://engineering.fb.com/2017/05/01/data-center-engineering/building-express-backbone-facebook-s-new-long-haul-network/"
 tags: "Express Backbone, EBB, Classic Backbone, WAN, Traffic engineering, MPLS, Segment routing, LSP, Open/R, sFlow, Traffic matrix, BGP, RSVP-TE, Plane, A/B test"
-concepts: ["do-tin-cay-va-multi-region", "deploy-va-release-an-toan"]
+concepts: ["do-tin-cay-va-multi-region", "deploy-va-release-an-toan", "dns-va-network"]
 fulltext: true
 ---
 # Building Express Backbone: Facebook's new long-haul network (2017)
@@ -41,5 +41,6 @@ fulltext: true
 - Khi xây lại hạ tầng lõi theo nhiều vòng thì giữ đường lùi về mô hình cơ bản và chia capacity thành plane bằng nhau (vì đó là đệm an toàn để thử nghiệm, A/B, rollback nhanh).
 
 ## Liên quan
+- [[dns-va-network]]
 - [[do-tin-cay-va-multi-region]] · [[deploy-va-release-an-toan]]
 - [[meta-2014-data-center-fabric]] · [[meta-2017-edge-fabric]] · [[meta-2022-network-entitlement]]

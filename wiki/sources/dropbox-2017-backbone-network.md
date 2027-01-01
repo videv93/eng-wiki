@@ -8,7 +8,7 @@ assessed_by: wiki   # sheet "Roadmap đọc" không có stage/difficulty
 roadmap: "4. Hành trình tiến hoá"
 url: "https://dropbox.tech/infrastructure/infrastructure-update-evolution-of-the-dropbox-backbone-network"
 tags: "Network, Backbone, QoS, Hạ tầng tự xây"
-concepts: ["chi-phi-ha-tang", "do-tin-cay-va-multi-region"]
+concepts: ["chi-phi-ha-tang", "do-tin-cay-va-multi-region", "dns-va-network"]
 fulltext: true
 ---
 # Infrastructure update: evolution of the Dropbox backbone network
@@ -39,3 +39,4 @@ Theo Dropbox: kéo dữ liệu từ cloud về nhà nghĩa là tự gánh luôn 
 ## Liên quan
 - [[chi-phi-ha-tang]]
 - [[do-tin-cay-va-multi-region]]
+- [[dns-va-network]]

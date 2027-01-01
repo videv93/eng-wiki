@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "3. Vận hành & độ tin cậy"
 url: "https://status.openai.com/incidents/ctrsv3lwd797/write-up"
 tags: "Postmortem, Kubernetes control plane, Telemetry service, API server quá tải, DNS service discovery, DNS cache, Phased rollout, Lock-out, Break-glass, Data plane/control plane coupling"
-concepts: ["su-co-va-postmortem", "deploy-va-release-an-toan", "hot-partition-va-thundering-herd", "kiem-thu-do-tin-cay"]
+concepts: ["su-co-va-postmortem", "deploy-va-release-an-toan", "hot-partition-va-thundering-herd", "kiem-thu-do-tin-cay", "dns-va-network"]
 fulltext: true
 ---
 # API, ChatGPT & Sora Facing Issues (incident write-up)
@@ -43,5 +43,6 @@ fulltext: true
 
 ## Liên quan
 - [[kiem-thu-do-tin-cay]]
+- [[dns-va-network]]
 - [[openai-2021-kubernetes-7500-node]] (API server và etcd là bottleneck ở cluster lớn) · [[openai-2023-su-co-chatgpt-20-3]]
 - [[su-co-va-postmortem]] · [[deploy-va-release-an-toan]] · [[hot-partition-va-thundering-herd]]

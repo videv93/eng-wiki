@@ -25,6 +25,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 
 ## Concept liên quan
 - [[batching-va-round-trip]]
+- [[dns-va-network]]
 - [[failover-va-replica]]
 - [[mo-hinh-to-chuc-sre]]
 - [[nen-tang-noi-bo-cho-service]]

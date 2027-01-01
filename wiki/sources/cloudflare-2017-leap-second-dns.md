@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "3. Hệ phân tán & độ tin cậy"
 url: "https://blog.cloudflare.com/how-and-why-the-leap-second-affected-cloudflare-dns/"
 tags: "Leap second, Monotonic clock, DNS, Go, Panic"
-concepts: ["dong-ho-va-thoi-gian", "su-co-va-postmortem"]
+concepts: ["dong-ho-va-thoi-gian", "su-co-va-postmortem", "dns-va-network"]
 fulltext: true
 ---
 # Một giây nhuận làm DNS của Cloudflare panic (Cloudflare, 2017)
@@ -38,5 +38,6 @@ Khi thấy hiệu âm, RRDNS quên số đo cũ của resolver đó và đo lạ
 - Khi một số đo đi vào hàm có điều kiện đầu vào thì chặn giá trị vô lý ngay lúc ghi nhận (vì qua vài bước làm mượt sẽ khó lần ra gốc).
 
 ## Liên quan
+- [[dns-va-network]]
 - [[dong-ho-va-thoi-gian]] · [[su-co-va-postmortem]]
 - [[meta-2020-ntp-time-service]] (smear giây nhuận ở tầng NTP)

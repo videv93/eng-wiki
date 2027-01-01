@@ -8,7 +8,7 @@ assessed_by: wiki   # sheet "Roadmap đọc" không có stage/difficulty
 roadmap: "2. Lõi dữ liệu & mở rộng"
 url: "https://blog.cloudflare.com/migrating-billions-of-records-moving-our-active-dns-database-while-in-use/"
 tags: "Postgres, Migration, Tách dọc, CDC"
-concepts: ["sharding-va-tach-database", "migration-khong-downtime", "nen-tang-noi-bo-cho-service"]
+concepts: ["sharding-va-tach-database", "migration-khong-downtime", "nen-tang-noi-bo-cho-service", "dns-va-network"]
 fulltext: true
 ---
 # Migrating billions of records: moving our active DNS database while it's in use
@@ -57,3 +57,4 @@ Theo Cloudflare: một DB dùng chung làm tải của DNS ảnh hưởng mọi 
 - [[sharding-va-tach-database]]
 - [[migration-khong-downtime]]
 - [[nen-tang-noi-bo-cho-service]]
+- [[dns-va-network]]

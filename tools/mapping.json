@@ -232,7 +232,8 @@
   ],
   "dropbox-2017-backbone-network": [
    "chi-phi-ha-tang",
-   "do-tin-cay-va-multi-region"
+   "do-tin-cay-va-multi-region",
+   "dns-va-network"
   ],
   "uber-2016-bai-hoc-2000-ky-su": [
    "monolith-va-microservices",
@@ -290,7 +291,8 @@
   "cloudflare-2024-migrate-dns-db": [
    "sharding-va-tach-database",
    "migration-khong-downtime",
-   "nen-tang-noi-bo-cho-service"
+   "nen-tang-noi-bo-cho-service",
+   "dns-va-network"
   ],
   "instagram-2015-multi-datacenter": [
    "do-tin-cay-va-multi-region",
@@ -749,7 +751,8 @@
   ],
   "neon-2025-aws-cni-outage": [
    "su-co-va-postmortem",
-   "deploy-va-release-an-toan"
+   "deploy-va-release-an-toan",
+   "dns-va-network"
   ],
   "atlassian-2026-streamhub-kinesis-sang-kafka": [
    "chi-phi-ha-tang",
@@ -778,7 +781,8 @@
   ],
   "railway-2026-su-co-us-east": [
    "su-co-va-postmortem",
-   "do-tin-cay-va-multi-region"
+   "do-tin-cay-va-multi-region",
+   "dns-va-network"
   ],
   "canva-2026-worker-backpressure": [
    "load-shedding-va-backpressure",
@@ -833,7 +837,8 @@
    "query-planner-va-hieu-nang-truy-van"
   ],
   "algolia-2015-dns-fallback": [
-   "do-tin-cay-va-multi-region"
+   "do-tin-cay-va-multi-region",
+   "dns-va-network"
   ],
   "inngest-2024-queue-retrospective-thang-10": [
    "su-co-va-postmortem",
@@ -1081,7 +1086,8 @@
   "cloudflare-2026-dnssec-de-tld": [
    "su-co-va-postmortem",
    "cache-va-invalidation",
-   "do-tin-cay-va-multi-region"
+   "do-tin-cay-va-multi-region",
+   "dns-va-network"
   ],
   "gojek-2022-geo-search-10x": [
    "scale-doc-truoc",
@@ -1997,7 +2003,8 @@
   "clickhouse-2025-kubenetmon": [
    "chi-phi-ha-tang",
    "observability-va-monitoring",
-   "batching-va-round-trip"
+   "batching-va-round-trip",
+   "dns-va-network"
   ],
   "etcd-2023-debug-db-qua-lon": [
    "sharding-va-tach-database",
@@ -2128,7 +2135,8 @@
   ],
   "asos-2021-aks-hieu-nang-phan-2": [
    "migration-khong-downtime",
-   "batching-va-round-trip"
+   "batching-va-round-trip",
+   "dns-va-network"
   ],
   "gojek-2020-giam-sat-airflow": [
    "pipeline-du-lieu-va-analytics",
@@ -2324,7 +2332,8 @@
    "su-co-va-postmortem",
    "deploy-va-release-an-toan",
    "hot-partition-va-thundering-herd",
-   "kiem-thu-do-tin-cay"
+   "kiem-thu-do-tin-cay",
+   "dns-va-network"
   ],
   "flyio-2024-macaroons": [
    "bao-mat-ha-tang-va-secret",
@@ -2708,7 +2717,8 @@
   ],
   "booking-2017-troubleshooting-dlb": [
    "su-co-va-postmortem",
-   "observability-va-monitoring"
+   "observability-va-monitoring",
+   "dns-va-network"
   ],
   "capitalone-2020-terraform-poka-yoke": [
    "nen-tang-noi-bo-cho-service"
@@ -3672,7 +3682,8 @@
   "janestreet-2026-network-maintenance-6-bugs": [
    "su-co-va-postmortem",
    "hot-partition-va-thundering-herd",
-   "event-driven-va-message-queue"
+   "event-driven-va-message-queue",
+   "dns-va-network"
   ],
   "janestreet-2026-flex-model-feature-engineering": [
    "nghien-cuu-dinh-luong-va-backtest",
@@ -4477,7 +4488,8 @@
   ],
   "meta-2014-data-center-fabric": [
    "do-tin-cay-va-multi-region",
-   "tu-dong-hoa-van-hanh"
+   "tu-dong-hoa-van-hanh",
+   "dns-va-network"
   ],
   "meta-2009-haystack-luu-tru-anh": [
    "chon-database-theo-workload",
@@ -4491,7 +4503,8 @@
   "meta-2021-outage-4-thang-10": [
    "su-co-va-postmortem",
    "do-tin-cay-va-multi-region",
-   "kiem-thu-do-tin-cay"
+   "kiem-thu-do-tin-cay",
+   "dns-va-network"
   ],
   "meta-2018-messenger-storage": [
    "migration-khong-downtime",
@@ -4924,7 +4937,8 @@
   ],
   "meta-2021-bgp-data-center": [
    "deploy-va-release-an-toan",
-   "do-tin-cay-va-multi-region"
+   "do-tin-cay-va-multi-region",
+   "dns-va-network"
   ],
   "meta-2021-enforcing-encryption": [
    "bao-mat-ha-tang-va-secret",
@@ -5531,7 +5545,8 @@
   ],
   "meta-2017-express-backbone": [
    "do-tin-cay-va-multi-region",
-   "deploy-va-release-an-toan"
+   "deploy-va-release-an-toan",
+   "dns-va-network"
   ],
   "meta-2019-oil-vcache": [
    "tach-compute-va-storage",
@@ -5598,7 +5613,8 @@
   ],
   "meta-2018-dns-over-tls": [
    "ma-hoa-dau-cuoi-va-quyen-rieng-tu",
-   "he-thong-do-tre-thap"
+   "he-thong-do-tre-thap",
+   "dns-va-network"
   ],
   "meta-2019-off-facebook-activity": [
    "pipeline-du-lieu-va-analytics",
@@ -6424,7 +6440,8 @@
   ],
   "cloudflare-2017-leap-second-dns": [
    "dong-ho-va-thoi-gian",
-   "su-co-va-postmortem"
+   "su-co-va-postmortem",
+   "dns-va-network"
   ],
   "cockroach-2016-khong-can-atomic-clock": [
    "dong-ho-va-thoi-gian",
@@ -7384,6 +7401,68 @@
   "discord-2026-voice-edge": [
    "cdn-va-edge",
    "realtime-va-fan-out"
+  ],
+  "monday-2019-multi-dns": [
+   "dns-va-network",
+   "do-tin-cay-va-multi-region",
+   "migration-khong-downtime"
+  ],
+  "shopify-2020-dns-traffic-management": [
+   "dns-va-network",
+   "do-tin-cay-va-multi-region",
+   "nen-tang-noi-bo-cho-service"
+  ],
+  "dropbox-2019-data-center-fabric": [
+   "dns-va-network",
+   "do-tin-cay-va-multi-region"
+  ],
+  "cloudflare-2020-conntrack": [
+   "dns-va-network",
+   "load-shedding-va-backpressure"
+  ],
+  "linkedin-2025-dns-caching-layer": [
+   "dns-va-network",
+   "cache-va-invalidation",
+   "observability-va-monitoring"
+  ],
+  "netflix-2020-vpc-flow-logs": [
+   "dns-va-network",
+   "observability-va-monitoring",
+   "pipeline-du-lieu-va-analytics"
+  ],
+  "neon-2025-nodelocaldns": [
+   "dns-va-network",
+   "cache-va-invalidation"
+  ],
+  "hulu-2021-anycast-dns": [
+   "dns-va-network",
+   "service-mesh-va-load-balancing"
+  ],
+  "stripe-2019-dns-vpc-resolver": [
+   "dns-va-network",
+   "su-co-va-postmortem",
+   "observability-va-monitoring"
+  ],
+  "github-2019-network-stalls-kubernetes": [
+   "dns-va-network",
+   "su-co-va-postmortem",
+   "observability-va-monitoring"
+  ],
+  "grab-2017-dns-go-cgo": [
+   "dns-va-network",
+   "service-mesh-va-load-balancing"
+  ],
+  "linkedin-2016-project-altair": [
+   "dns-va-network",
+   "do-tin-cay-va-multi-region"
+  ],
+  "cloudflare-2022-dns-build-improvement": [
+   "dns-va-network",
+   "event-driven-va-message-queue"
+  ],
+  "github-2017-dns-infrastructure": [
+   "dns-va-network",
+   "do-tin-cay-va-multi-region"
   ]
  },
  "url_slug": {
@@ -9048,7 +9127,21 @@
   "https://shopify.engineering/mobius-shopify-unified-edge": "shopify-2022-mobius-unified-edge",
   "https://blog.railway.com/p/railway-cdn": "railway-2026-cdn-rust-wasm",
   "https://blog.cloudflare.com/gen13-launch/": "cloudflare-2026-gen13-servers",
-  "https://labs.spotify.com/2020/02/24/how-spotify-aligned-cdn-services-for-a-lightning-fast-streaming-experience/": "spotify-2020-cdn-services"
+  "https://labs.spotify.com/2020/02/24/how-spotify-aligned-cdn-services-for-a-lightning-fast-streaming-experience/": "spotify-2020-cdn-services",
+  "https://github.blog/engineering/infrastructure/dns-infrastructure-at-github/": "github-2017-dns-infrastructure",
+  "https://github.blog/engineering/infrastructure/debugging-network-stalls-on-kubernetes/": "github-2019-network-stalls-kubernetes",
+  "https://www.linkedin.com/blog/engineering/infrastructure/building-a-resilient-dns-client-for-web-scale-infrastructure": "linkedin-2025-dns-caching-layer",
+  "https://www.linkedin.com/blog/engineering/data-management/project-altair-the-evolution-of-linkedins-data-center-network": "linkedin-2016-project-altair",
+  "https://stripe.com/en-sg/blog/secret-life-of-dns": "stripe-2019-dns-vpc-resolver",
+  "https://medium.com/hulu-tech-blog/building-hulus-dynamic-anycast-dns-infrastructure-985a7a11fd30": "hulu-2021-anycast-dns",
+  "https://medium.com/monday-engineering/how-and-why-we-migrated-our-dns-from-cloudflare-to-a-multi-dns-architecture-part-3-584a470f4062": "monday-2019-multi-dns",
+  "https://shopify.engineering/using-dns-traffic-management-add-resiliency-shopify-services": "shopify-2020-dns-traffic-management",
+  "https://engineering.grab.com/dns-resolution-in-go-and-cgo": "grab-2017-dns-go-cgo",
+  "https://dropbox.tech/infrastructure/the-scalable-fabric-behind-our-growing-data-center-network": "dropbox-2019-data-center-fabric",
+  "https://netflixtechblog.com/hyper-scale-vpc-flow-logs-enrichment-to-provide-network-insight-e5f1db02910d": "netflix-2020-vpc-flow-logs",
+  "https://blog.cloudflare.com/conntrack-tales-one-thousand-and-one-flows/": "cloudflare-2020-conntrack",
+  "https://blog.cloudflare.com/dns-build-improvement/": "cloudflare-2022-dns-build-improvement",
+  "https://neon.com/blog/improving-dns-performance-with-nodelocaldns": "neon-2025-nodelocaldns"
  },
  "skipped": {
   "https://engineering.zalando.com/posts/2016/07/scaling-our-tech-organization-and-architecture.html": "chỉ là link video talk, không có nội dung",
@@ -9524,6 +9617,7 @@
   "https://eng.lyft.com/amundsen-1-year-later-7b60bf28602": "đợt 106: bài về cộng đồng và việc vào LF AI Foundation, không có cơ chế hay vận hành (cổng độ sâu)",
   "https://www.amazon.science/publications/automating-large-scale-data-quality-verification": "đợt 106: URL chỉ là trang giới thiệu paper, không có toàn văn",
   "https://about.gitlab.com/blog/gitlab-changes-to-cloudflare/": "đợt 107: bài thông báo đổi CDN, 608 từ, dưới cổng 1.000 từ",
-  "https://www.linkedin.com/blog/engineering/scalability/linkedin-scales-edge-with-azure-front-door": "đợt 107: 901 từ, dưới cổng 1.000 từ"
+  "https://www.linkedin.com/blog/engineering/scalability/linkedin-scales-edge-with-azure-front-door": "đợt 107: 901 từ, dưới cổng 1.000 từ",
+  "https://github.blog/engineering/infrastructure/enabling-split-authority-dns-with-octodns/": "đợt 108: 910 từ, dưới cổng 1.000 từ; chủ yếu giới thiệu công cụ OctoDNS"
  }
 }

@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "6. Hạ tầng & vận hành"
 url: "https://engineering.fb.com/2018/12/21/security/dns-over-tls/"
 tags: "DNS over TLS, DoT, Cloudflare 1.1.1.1, TLS session resumption, UDP, p99, DPRIVE, Authoritative name server"
-concepts: ["ma-hoa-dau-cuoi-va-quyen-rieng-tu", "he-thong-do-tre-thap"]
+concepts: ["ma-hoa-dau-cuoi-va-quyen-rieng-tu", "he-thong-do-tre-thap", "dns-va-network"]
 fulltext: true
 ---
 # DNS over TLS giữa resolver và name server của Facebook (2018)
@@ -36,4 +36,5 @@ Facebook chạy pilot vài tháng, bật DoT giữa recursive resolver 1.1.1.1 v
 - Khi chuyển từ UDP sang giao thức có kết nối và mã hoá thì tái dùng kết nối và bật session resumption (vì p99 không tăng khi chi phí thiết lập chia đều).
 
 ## Liên quan
+- [[dns-va-network]]
 - [[ma-hoa-dau-cuoi-va-quyen-rieng-tu]] · [[he-thong-do-tre-thap]]

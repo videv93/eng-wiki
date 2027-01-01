@@ -28,6 +28,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[backup-va-restore]]
 - [[batching-va-round-trip]]
 - [[chi-phi-ha-tang]]
+- [[dns-va-network]]
 - [[doi-ngon-ngu-va-runtime]]
 - [[failover-va-replica]]
 - [[migration-khong-downtime]]

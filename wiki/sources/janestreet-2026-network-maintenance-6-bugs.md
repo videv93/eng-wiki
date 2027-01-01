@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "3. Vận hành & độ tin cậy"
 url: "https://blog.janestreet.com/how-recurring-network-maintenance-exposed-6-bugs/"
 tags: "network partition, Kafka relay, glibc resolver, res_init, segfault, file descriptor leak, ephemeral port exhaustion, DNS throttle, thundering herd, timeout without cancellation, retry storm, systemd limits, LD_PRELOAD, sar"
-concepts: ["su-co-va-postmortem", "hot-partition-va-thundering-herd", "event-driven-va-message-queue"]
+concepts: ["su-co-va-postmortem", "hot-partition-va-thundering-herd", "event-driven-va-message-queue", "dns-va-network"]
 fulltext: true
 ---
 # How recurring network maintenance exposed 6 bugs
@@ -43,5 +43,6 @@ Sáu bug, mỗi cái nấp sau cái trước:
 - Code cũ, dùng rộng rãi (glibc, hàm được gọi nhiều nhất) vẫn có thể sai.
 
 ## Liên quan
+- [[dns-va-network]]
 - [[janestreet-2026-message-bus-indexing]] · [[coinbase-2026-postmortem-thang-5]] (Kafka kẹt khi mất AZ)
 - [[su-co-va-postmortem]] · [[hot-partition-va-thundering-herd]] · [[event-driven-va-message-queue]]
