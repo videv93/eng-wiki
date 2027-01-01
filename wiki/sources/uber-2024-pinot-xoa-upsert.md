@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "4. Dữ liệu & ML"
 url: "https://www.uber.com/us/en/blog/enabling-infinite-retention-for-upsert-tables/"
 tags: "Apache Pinot, Upsert, Tombstone, Compaction, OOM, OLAP"
-concepts: ["data-retention-va-xoa-du-lieu", "chi-phi-ha-tang"]
+concepts: ["data-retention-va-xoa-du-lieu", "chi-phi-ha-tang", "olap-va-query-engine"]
 fulltext: true
 ---
 # Xoá thật trong bảng upsert của Pinot để giữ dữ liệu vô hạn (Uber, 2024)
@@ -46,5 +46,6 @@ Compaction để lại nhiều segment nhỏ, làm restart và query chậm hơn
 - Khi thêm tính năng xoá thì đếm chi phí nhớ những thứ đã xoá (vì soft delete không giải phóng gì).
 
 ## Liên quan
+- [[olap-va-query-engine]]
 - [[data-retention-va-xoa-du-lieu]] · [[chi-phi-ha-tang]]
 - [[discord-2017-billions-messages]] (tombstone sống bao lâu)

@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "2. Lõi dữ liệu & mở rộng"
 url: "https://engineering.fb.com/2019/06/10/data-infrastructure/aria-presto/"
 tags: "Aria, Presto, PrestoDB, Table scan, ORC, Hive connector, Subfield pruning, Adaptive filter ordering, Row skipping, Stream reader, Record reader"
-concepts: ["query-planner-va-hieu-nang-truy-van"]
+concepts: ["query-planner-va-hieu-nang-truy-van", "olap-va-query-engine"]
 fulltext: true
 ---
 # Aria Presto: Making table scan more efficient (2019)
@@ -39,4 +39,5 @@ Filter dời từ engine xuống Hive connector; một rule của optimizer gom 
 
 ## Liên quan
 - [[query-planner-va-hieu-nang-truy-van]]
+- [[olap-va-query-engine]]
 - [[meta-2013-presto]] · [[meta-2018-hyperloglog-presto]]

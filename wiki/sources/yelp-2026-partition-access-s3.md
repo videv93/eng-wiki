@@ -29,7 +29,7 @@ Lake của Yelp cỡ petabyte. Chủ dữ liệu không biết chắc ai đang �
 Nhìn hình là biết ai làm gì: **đường chéo** là job hằng ngày, **đường dọc** là backfill, **điểm rải rác** là người query tay.
 
 ## Dùng vào đâu
-- **Chọn storage class.** Mặc định là S3 Intelligent-Tiering, tự rẻ 40% sau 30 ngày không ai đọc và 81% sau 90 ngày. Biết rõ cách đọc thì chọn loại rẻ hơn, hoặc xoá sớm hơn.
+- **Chọn storage class.** Khi chưa đoán được cách đọc thì mặc định là S3 Intelligent-Tiering, tự rẻ 40% sau 30 ngày không ai đọc và 81% sau 90 ngày. Biết rõ cách đọc thì chọn loại rẻ hơn, hoặc xoá sớm hơn.
 - **Chặn đọc dữ liệu cũ.** Khi chủ bảng chưa dám xoá, dữ liệu quá hạn vẫn ở S3 nhưng bị IAM chặn. Muốn đọc phải mở PR Terraform, kèm ước tính chi phí; đắt thì cần cấp cao hơn duyệt.
 - **Chuyển sang Iceberg.** Làm trước các bảng và partition được đọc nhiều.
 

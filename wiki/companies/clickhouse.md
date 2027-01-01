@@ -32,6 +32,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[failover-va-replica]]
 - [[migration-khong-downtime]]
 - [[observability-va-monitoring]]
+- [[olap-va-query-engine]]
 - [[pipeline-du-lieu-va-analytics]]
 - [[query-planner-va-hieu-nang-truy-van]]
 - [[tach-compute-va-storage]]

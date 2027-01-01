@@ -48,6 +48,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[multi-tenancy-va-co-lap-tenant]]
 - [[nen-tang-noi-bo-cho-service]]
 - [[observability-va-monitoring]]
+- [[olap-va-query-engine]]
 - [[pipeline-du-lieu-va-analytics]]
 - [[quan-ly-fleet-va-migrate-code]]
 - [[rpc-va-schema-evolution]]

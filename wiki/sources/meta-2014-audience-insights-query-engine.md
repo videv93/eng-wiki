@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "2. Lõi dữ liệu & mở rộng"
 url: "https://engineering.fb.com/2014/11/10/web/audience-insights-query-engine-in-memory-integer-store-for-social-analytics/"
 tags: "Audience Insights, Query engine, Fan-out, Aggregator, Leaf, Bitmap index, Cumulative bitmap, Columnar layout, Tail latency, Partial results, GPU"
-concepts: ["query-planner-va-hieu-nang-truy-van", "realtime-va-fan-out"]
+concepts: ["query-planner-va-hieu-nang-truy-van", "realtime-va-fan-out", "olap-va-query-engine"]
 fulltext: true
 ---
 # Audience Insights query engine: In-memory integer store for social analytics (2014)
@@ -38,5 +38,6 @@ fulltext: true
 - Khi lọc nhiều điều kiện trên attribute ít giá trị thì dùng bitmap cộng dồn, vì AND và XOR thay được intersection và chuỗi OR.
 
 ## Liên quan
+- [[olap-va-query-engine]]
 - [[query-planner-va-hieu-nang-truy-van]] · [[realtime-va-fan-out]]
 - [[meta-2010-typeahead]] · [[meta-2013-presto]]

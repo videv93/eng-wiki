@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "2. Lõi dữ liệu & mở rộng"
 url: "https://www.snowflake.com/en/blog/engineering/adaptive-warehouses-dml-performance/"
 tags: "Micro-partition, Immutable files, Copy-on-write, Write amplification, Delta write, Column statistics, Async prefetch, Metadata cache, MERGE, CDC"
-concepts: ["pipeline-du-lieu-va-analytics", "tach-compute-va-storage"]
+concepts: ["pipeline-du-lieu-va-analytics", "tach-compute-va-storage", "olap-va-query-engine"]
 fulltext: true
 ---
 # Why Adaptive Warehouses Are up to 13.7x Faster for DML Operations
@@ -45,5 +45,6 @@ fulltext: true
 - Tỉ lệ thời gian chạy không phải ước tính chi phí; bài tự nhắc phải đo cả consumption.
 
 ## Liên quan
+- [[olap-va-query-engine]]
 - [[duckdb-2026-ducklake-data-inlining]] · [[alibaba-2026-kafka-sang-iceberg]] · [[allegro-2024-db-sang-data-warehouse]]
 - [[pipeline-du-lieu-va-analytics]] · [[tach-compute-va-storage]]

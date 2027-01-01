@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "2. Lõi dữ liệu & mở rộng"
 url: "https://engineering.linkedin.com/analytics/real-time-analytics-massive-scale-pinot"
 tags: "Pinot, OLAP, Columnar, Who's Viewed Your Profile, Kafka ingestion, Hadoop bootstrap, Helix, Time-based segments, Member-facing analytics"
-concepts: ["chon-database-theo-workload", "pipeline-du-lieu-va-analytics", "stream-processing"]
+concepts: ["chon-database-theo-workload", "pipeline-du-lieu-va-analytics", "stream-processing", "olap-va-query-engine"]
 fulltext: true
 ---
 # Real-time Analytics at Massive Scale with Pinot
@@ -33,5 +33,6 @@ fulltext: true
 - Ingest stream + batch đối soát cho phép vừa tươi vừa sửa được.
 
 ## Liên quan
+- [[olap-va-query-engine]]
 - [[linkedin-2009-voldemort-phan-1]] (Who's Viewed My Profile từng là bài toán ghi của Voldemort) · [[linkedin-2022-near-realtime-features]] · [[linkedin-2023-liquid-ket-noi]] · [[linkedin-2017-venice-helix]]
 - [[chon-database-theo-workload]] · [[pipeline-du-lieu-va-analytics]] · [[stream-processing]]

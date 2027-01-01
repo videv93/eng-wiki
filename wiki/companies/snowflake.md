@@ -18,6 +18,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 | 2026 | 3. Quy mô lớn | Optima Planning học xuyên truy vấn: hash plan fragment/operator, mượn số dòng thật từ truy vấn khác; 19 join từ gần 2 giờ xuống 30 giây. | [[snowflake-2026-optima-planning]] |
 
 ## Concept liên quan
+- [[olap-va-query-engine]]
 - [[pipeline-du-lieu-va-analytics]]
 - [[query-planner-va-hieu-nang-truy-van]]
 - [[tach-compute-va-storage]]

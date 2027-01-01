@@ -8,7 +8,7 @@ assessed_by: wiki
 roadmap: "3. Vận hành & độ tin cậy"
 url: "https://trigger.dev/blog/incident-report-jun-30-2026"
 tags: "Postmortem, ClickHouse, Merge, JSON column, Managed upgrade, Feedback loop"
-concepts: ["su-co-va-postmortem", "load-shedding-va-backpressure", "scale-doc-truoc"]
+concepts: ["su-co-va-postmortem", "load-shedding-va-backpressure", "scale-doc-truoc", "olap-va-query-engine"]
 fulltext: true
 ---
 # Incident report: Runs list and logs degraded
@@ -51,5 +51,6 @@ fulltext: true
 - Cột schema không giới hạn (JSON tuỳ ý) là rủi ro tiềm ẩn chờ một giới hạn mới lộ ra.
 
 ## Liên quan
+- [[olap-va-query-engine]]
 - [[triggerdev-2026-su-co-vercel-env]] · [[triggerdev-2026-nang-cap-db-56tb]] · [[triggerdev-2024-xmin-horizon-vacuum]]
 - [[su-co-va-postmortem]] · [[load-shedding-va-backpressure]] · [[scale-doc-truoc]]

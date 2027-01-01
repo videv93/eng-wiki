@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "4. Dữ liệu & ML"
 url: "https://www.uber.com/us/en/blog/job-counting-at-scale/"
 tags: "Apache Pinot, Bloom filter, Segment pruning, Inverted index, Jitter"
-concepts: ["counter-va-aggregation-gan-dung", "query-planner-va-hieu-nang-truy-van"]
+concepts: ["counter-va-aggregation-gan-dung", "query-planner-va-hieu-nang-truy-van", "olap-va-query-engine"]
 fulltext: true
 ---
 # Uber đếm số chuyến bằng Pinot: index có mà vẫn chậm (Uber, 2024)
@@ -50,5 +50,6 @@ Nhiều segment hơn thì tốn thêm heap và metadata. Bảng số trong bài 
 - Khi ước lượng capacity từ mẫu thì vẫn test tải ở cỡ thật (vì dung lượng tăng tuyến tính, latency thì không).
 
 ## Liên quan
+- [[olap-va-query-engine]]
 - [[counter-va-aggregation-gan-dung]] · [[query-planner-va-hieu-nang-truy-van]]
 - [[cloudflare-2020-bloom-filter-cham]] (khi nào bloom filter không đáng dùng)

@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "1. Bức tranh tổng thể"
 url: "https://clickhouse.com/blog/building-a-data-warehouse-with-clickhouse"
 tags: "Data warehouse, ClickHouse Cloud, Airflow, S3, Superset, ReplacingMergeTree, insert_quorum, Idempotency, GDPR, Row-level security"
-concepts: ["pipeline-du-lieu-va-analytics", "failover-va-replica", "xac-thuc-va-phan-quyen"]
+concepts: ["pipeline-du-lieu-va-analytics", "failover-va-replica", "xac-thuc-va-phan-quyen", "olap-va-query-engine"]
 fulltext: true
 ---
 # How we built the Internal Data Warehouse at ClickHouse
@@ -50,5 +50,6 @@ fulltext: true
 
 ## Liên quan
 - [[xac-thuc-va-phan-quyen]]
+- [[olap-va-query-engine]]
 - [[clickhouse-2024-data-warehouse-mot-nam-sau]] · [[doximity-2026-batch-sang-near-real-time]] · [[shopify-2022-airflow]]
 - [[pipeline-du-lieu-va-analytics]] · [[failover-va-replica]]
