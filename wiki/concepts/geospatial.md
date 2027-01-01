@@ -1,6 +1,6 @@
 ---
 type: concept
-name: Geospatial: index không gian và vị trí realtime
+name: "Geospatial: index không gian và vị trí realtime"
 sources: [meta-2012-location-api, uber-2016-geofence-go, uber-2018-h3, tinder-2019-geosharding, grab-2020-pharos, doordash-2020-dasher-dispatch, gojek-2022-geo-search-10x]
 ---
 # Geospatial: index không gian và vị trí realtime
