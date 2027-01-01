@@ -1,13 +1,13 @@
 ---
 type: "company"
 name: "Pinterest"
-years: "2013–2022"
-sources: 14
+years: "2013–2025"
+sources: 15
 ---
 # Pinterest
 
 ## Mạch tiến hoá
-Năm 2015 Pinterest sinh sẵn nội dung cho mọi user và lưu trong HBase, cách đã đưa họ tới 100 triệu MAU nhưng tốn lưu trữ và khó thử nghiệm. Họ xây 9 hệ thống C++/RocksDB để sinh feed lúc đọc [[pinterest-2018-kien-truc-feed]]. Phía dưới là cache layer memcached + mcrouter sidecar, hơn 150 triệu req/s [[pinterest-2020-scale-cache]]. Mảng quảng cáo chạy hai pipeline Kafka Streams hot-hot cho ngân sách và pacing, tự chuyển theo health (2021) [[pinterest-2021-ads-streaming-ha]]. Mốc sớm nhất trong wiki là năm 2014: pipeline analytics batch hằng ngày trên Hadoop ghi vào HBase đã gộp sẵn [[pinterest-2014-analytics-pipeline]]. Trước đó, theo talk được HighScalability tóm tắt (2013), họ đi từ một MySQL (2010) qua giai đoạn năm công nghệ DB cùng hỏng tới MySQL shard thủ công với ID nhúng shard (2012) [[pinterest-2013-tu-0-den-hang-chuc-ty-pageview]]; năm 2017 họ dựng tracing phân tán Pintrace [[pinterest-2017-distributed-tracing]]. Năm 2020, CI của monorepo Java dùng đồ thị Bazel để chỉ chạy target bị ảnh hưởng, P50 nhanh gấp 2,7 lần [[pinterest-2021-ci-nhanh-hon-50]]. Đầu 2020, bật HTTP/2 cho vài endpoint làm lộ lỗi rò bộ nhớ ở app iOS, mất vài tháng truy và gần một năm mới bật lại [[pinterest-2021-su-co-oom-ios]]. Chi tiết storage layer được kể năm 2015: 4.096 shard ảo trên MySQL, ID 64 bit tự chỉ shard, object dạng JSON để không phải ALTER, và nguyên tắc không đọc slave trong production [[pinterest-2015-sharding-mysql]]. Cùng năm, một bài quan điểm của Marty Weiner giải thích lý do: Pinterest từng chạy cùng lúc bảy kho dữ liệu và, theo tác giả, chỉ MySQL chưa từng làm mất dữ liệu [[pinterest-2015-yeu-mysql]]. Năm 2018, metric rời OpenTSDB sang TSDB in-memory tự viết Goku [[pinterest-2018-goku]]. Cùng năm đó hệ quảng cáo có service đếm hành động riêng, giữ event gốc và đếm lúc đọc [[pinterest-2018-dem-hanh-dong-quang-cao]]. Năm 2022, model gợi ý chuyển từ CPU sang GPU để chạy được kiến trúc transformer lớn hơn nhiều [[pinterest-2022-ml-inference-gpu]]. Năm 2019, Pinterest kể cách giữ Presto đứng vững, từ schema 282 MB tới worker chậm kéo cả cluster [[pinterest-2019-presto]].
+Năm 2015 Pinterest sinh sẵn nội dung cho mọi user và lưu trong HBase, cách đã đưa họ tới 100 triệu MAU nhưng tốn lưu trữ và khó thử nghiệm. Họ xây 9 hệ thống C++/RocksDB để sinh feed lúc đọc [[pinterest-2018-kien-truc-feed]]. Phía dưới là cache layer memcached + mcrouter sidecar, hơn 150 triệu req/s [[pinterest-2020-scale-cache]]. Mảng quảng cáo chạy hai pipeline Kafka Streams hot-hot cho ngân sách và pacing, tự chuyển theo health (2021) [[pinterest-2021-ads-streaming-ha]]. Mốc sớm nhất trong wiki là năm 2014: pipeline analytics batch hằng ngày trên Hadoop ghi vào HBase đã gộp sẵn [[pinterest-2014-analytics-pipeline]]. Trước đó, theo talk được HighScalability tóm tắt (2013), họ đi từ một MySQL (2010) qua giai đoạn năm công nghệ DB cùng hỏng tới MySQL shard thủ công với ID nhúng shard (2012) [[pinterest-2013-tu-0-den-hang-chuc-ty-pageview]]; năm 2017 họ dựng tracing phân tán Pintrace [[pinterest-2017-distributed-tracing]]. Năm 2020, CI của monorepo Java dùng đồ thị Bazel để chỉ chạy target bị ảnh hưởng, P50 nhanh gấp 2,7 lần [[pinterest-2021-ci-nhanh-hon-50]]. Đầu 2020, bật HTTP/2 cho vài endpoint làm lộ lỗi rò bộ nhớ ở app iOS, mất vài tháng truy và gần một năm mới bật lại [[pinterest-2021-su-co-oom-ios]]. Chi tiết storage layer được kể năm 2015: 4.096 shard ảo trên MySQL, ID 64 bit tự chỉ shard, object dạng JSON để không phải ALTER, và nguyên tắc không đọc slave trong production [[pinterest-2015-sharding-mysql]]. Cùng năm, một bài quan điểm của Marty Weiner giải thích lý do: Pinterest từng chạy cùng lúc bảy kho dữ liệu và, theo tác giả, chỉ MySQL chưa từng làm mất dữ liệu [[pinterest-2015-yeu-mysql]]. Năm 2018, metric rời OpenTSDB sang TSDB in-memory tự viết Goku [[pinterest-2018-goku]]. Cùng năm đó hệ quảng cáo có service đếm hành động riêng, giữ event gốc và đếm lúc đọc [[pinterest-2018-dem-hanh-dong-quang-cao]]. Năm 2022, model gợi ý chuyển từ CPU sang GPU để chạy được kiến trúc transformer lớn hơn nhiều [[pinterest-2022-ml-inference-gpu]]. Năm 2019, Pinterest kể cách giữ Presto đứng vững, từ schema 282 MB tới worker chậm kéo cả cluster [[pinterest-2019-presto]]. Năm 2025, lúc đưa search lên Kubernetes, Pinterest lần ra công cụ monitoring làm chậm một phần triệu request [[pinterest-2025-search-mot-phan-trieu]].
 
 ## Timeline
 Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
@@ -31,6 +31,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 | 2020 | 3. Quy mô lớn | Incident OOM app iOS khi bật HTTP/2: HTTPBodyStream thiếu delegate gặp redirect; endpoint test qua thí nghiệm (bài 2021). | [[pinterest-2021-su-co-oom-ios]] |
 | 2021 | 3. Quy mô lớn | Ads streaming: hai pipeline Kafka Streams hot-hot, Health Monitor, chuyển tự động có grace period. | [[pinterest-2021-ads-streaming-ha]] |
 | 2022 | 3. Quy mô lớn | Model server từ CPU sang GPU: gộp op và copy, CUDA Graph, batch lớn; model gấp 77 lần, chi phí không đổi. | [[pinterest-2022-ml-inference-gpu]] |
+| 2025 | 3. Quy mô lớn | Manas lên Kubernetes: cAdvisor làm chậm một phần triệu request. | [[pinterest-2025-search-mot-phan-trieu]] |
 
 ## Concept liên quan
 - [[cache-va-invalidation]]
@@ -43,6 +44,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[event-driven-va-message-queue]]
 - [[failover-va-replica]]
 - [[ha-tang-llm-inference]]
+- [[ha-tang-tim-kiem]]
 - [[hot-partition-va-thundering-herd]]
 - [[migration-khong-downtime]]
 - [[nen-tang-ml]]
@@ -56,6 +58,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[stream-processing]]
 - [[su-co-va-postmortem]]
 - [[time-series-storage]]
+- [[timeout-va-tail-latency]]
 - [[tracing-phan-tan]]
 - [[transport-protocol]]
 - [[tu-dong-hoa-van-hanh]]

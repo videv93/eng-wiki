@@ -3986,6 +3986,57 @@ for k, add, story in [
 ]:
     name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
 
+# Đợt 110 (2027-01-02): topic timeout và tail latency; 13 bài của 11 công ty, công ty mới globalpayments và hostedgraphite
+C.update({
+"globalpayments": ("Global Payments", "Công ty xử lý thanh toán. Nguồn duy nhất trong wiki (2025) kể cách hệ duyệt giao dịch thẻ bớt tail latency khi đọc DynamoDB bằng request hedging [[globalpayments-2025-request-hedging]].", [
+  (2025, "3. Quy mô lớn", "Request hedging cho lệnh đọc DynamoDB, p99 bớt 29% khi test.", "globalpayments-2025-request-hedging"),
+]),
+"hostedgraphite": ("Hosted Graphite", "Dịch vụ monitoring dựa trên Graphite. Nguồn duy nhất trong wiki (2020) kể một lỗi gRPC khiến deadline không có tác dụng khi mất network [[hostedgraphite-2020-grpc-deadline]].", [
+  (2020, "2. Tăng trưởng", "Keepalive và `TCP_USER_TIMEOUT` để gRPC không treo khi mất network.", "hostedgraphite-2020-grpc-deadline"),
+]),
+})
+for k, add, story in [
+ ("netflix", [
+  (2012, "3. Quy mô lớn", "Bọc mọi dependency bằng pool riêng, timeout, circuit breaker và fallback.", "netflix-2012-fault-tolerance"),
+  ],
+ " Từ trước đó, năm 2012, Netflix API đã bọc mọi lời gọi dependency để một service chậm không kéo sập tất cả [[netflix-2012-fault-tolerance]]."),
+ ("linkedin", [
+  (2013, "3. Quy mô lớn", "GraphDB: tắt tối ưu NUMA của Linux, query chậm còn một phần tư.", "linkedin-2013-numa-zone-reclaim"),
+  (2015, "3. Quy mô lớn", "Lần p99 xấu tới các đợt dồn network dài vài trăm mili giây.", "linkedin-2015-p99-microburst"),
+  ],
+ " Về tail latency, LinkedIn lần ra hai thủ phạm nằm dưới ứng dụng: cách Linux dọn bộ nhớ (2013) [[linkedin-2013-numa-zone-reclaim]] và các đợt dồn network mà metric theo giây không thấy (2015) [[linkedin-2015-p99-microburst]]."),
+ ("grab", [
+  (2018, "2. Tăng trưởng", "App Rails đứng vì timeout mặc định của MySQL client.", "grab-2018-database-timeout-rails"),
+  (2019, "3. Quy mô lớn", "Công thức đặt timeout cho cả chuỗi service, truyền deadline bằng `context`.", "grab-2019-context-deadline"),
+  ],
+ " Năm 2018, một database phụ failover làm đứng cả app Rails vì timeout mặc định [[grab-2018-database-timeout-rails]]; năm 2019 Grab viết ra cách đặt timeout cho cả chuỗi service [[grab-2019-context-deadline]]."),
+ ("amazon", [
+  (2019, "3. Quy mô lớn", "Cách chọn timeout, retry ở một tầng, jitter.", "amazon-2019-timeout-retry-jitter"),
+  ],
+ " Bài năm 2019 ghi lại cách Amazon chọn timeout từ tỉ lệ lỗi chấp nhận được, và vì sao retry phải có giới hạn [[amazon-2019-timeout-retry-jitter]]."),
+ ("shopify", [
+  (2020, "3. Quy mô lớn", "Công thức tính circuit breaker tốn bao nhiêu công suất khi Redis chết.", "shopify-2020-circuit-breaker-cau-hinh-sai"),
+  ],
+ " Năm 2020, Shopify chỉ ra rằng circuit breaker cấu hình sai thì gần như vô dụng [[shopify-2020-circuit-breaker-cau-hinh-sai]]."),
+ ("zalando", [
+  (2023, "3. Quy mô lớn", "Hướng dẫn chọn timeout và khi nào nên retry.", "zalando-2023-chon-timeout"),
+  ],
+ " Năm 2023, Zalando viết hướng dẫn chọn timeout giữa các microservice [[zalando-2023-chon-timeout]]."),
+ ("pinterest", [
+  (2025, "3. Quy mô lớn", "Manas lên Kubernetes: cAdvisor làm chậm một phần triệu request.", "pinterest-2025-search-mot-phan-trieu"),
+  ],
+ " Năm 2025, lúc đưa search lên Kubernetes, Pinterest lần ra công cụ monitoring làm chậm một phần triệu request [[pinterest-2025-search-mot-phan-trieu]]."),
+ ("scylladb", [
+  (2026, "3. Quy mô lớn", "Chịu được lúc hàng trăm nghìn kết nối mở lại cùng lúc.", "scylladb-2026-connection-storm"),
+  ],
+ " Cùng năm, phần mở kết nối được làm lại để restart một node không kéo latency của cả cluster [[scylladb-2026-connection-storm]]."),
+ ("clickhouse", [
+  (2026, "3. Quy mô lớn", "Gom packet cuối query, bớt một round-trip sau lúc kết nối nằm yên.", "clickhouse-2026-tail-latency-32ms"),
+  ],
+ " Năm 2026, native protocol gom các packet nhỏ ở cuối query để bớt một round-trip [[clickhouse-2026-tail-latency-32ms]]."),
+]:
+    name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
+
 for slug, (name, story, rows) in C.items():
     p = W / "companies" / f"{slug}.md"
     srcs = sorted({r[3] for r in rows}); assert all(s in src for s in srcs), slug

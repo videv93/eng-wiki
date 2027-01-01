@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "Thu thập thủ công (ngoài Roadmap đọc)"
 url: "https://www.uber.com/us/en/blog/protecting-against-retry-storms/"
 tags: "Retry storm, retry amplification, retry budget, error ownership, error claim header, symptom vs cause, dependency analysis, at-least-once retry, coincidental errors, retry storm radius, November 2025 outage"
-concepts: ["hot-partition-va-thundering-herd", "load-shedding-va-backpressure", "su-co-va-postmortem"]
+concepts: ["hot-partition-va-thundering-herd", "load-shedding-va-backpressure", "su-co-va-postmortem", "timeout-va-tail-latency"]
 fulltext: true
 ---
 # How Uber Protects Against Retry Storms
@@ -43,5 +43,6 @@ fulltext: true
 - Cơ chế bảo vệ đặt ở hạ tầng chung (middleware) thì mọi service có nó mà không phải viết.
 
 ## Liên quan
+- [[timeout-va-tail-latency]]
 - [[hot-partition-va-thundering-herd]] · [[load-shedding-va-backpressure]] · [[su-co-va-postmortem]]
 - Cùng công ty: [[uber-2026-phan-tich-phu-thuoc-service-mesh]] · [[uber-2026-he-thong-rate-limiting]] · [[uber-2026-quan-ly-tai-database]]

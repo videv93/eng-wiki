@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "4. Chuyên sâu & xu hướng mới"
 url: "https://blog.janestreet.com/building-a-lower-latency-gc/"
 tags: "OCaml GC, tail latency, object pooling, minor heap, false promotion, aging, incremental major slice, GC scheduling, smoothed work accounting, free list"
-concepts: ["he-thong-do-tre-thap", "doi-ngon-ngu-va-runtime"]
+concepts: ["he-thong-do-tre-thap", "doi-ngon-ngu-va-runtime", "timeout-va-tail-latency"]
 fulltext: true
 ---
 # Building a lower-latency GC
@@ -39,5 +39,6 @@ Damien Doligez (tác giả GC của OCaml) làm việc tại Jane Street vài th
 - Đo từng pha trước khi tối ưu.
 
 ## Liên quan
+- [[timeout-va-tail-latency]]
 - [[janestreet-2026-flex-model-feature-engineering]] (hot path không cấp phát, `[@zero_alloc]`) · [[janestreet-2022-magic-trace]]
 - [[he-thong-do-tre-thap]] · [[doi-ngon-ngu-va-runtime]]

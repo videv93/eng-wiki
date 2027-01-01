@@ -48,4 +48,5 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[quan-ly-fleet-va-migrate-code]]
 - [[su-co-va-postmortem]]
 - [[tach-compute-va-storage]]
+- [[timeout-va-tail-latency]]
 - [[xac-thuc-va-phan-quyen]]

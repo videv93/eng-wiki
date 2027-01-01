@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "4. Hành trình tiến hoá"
 url: "https://medium.com/asos-techblog/an-aks-performance-journey-part-2-networking-it-out-e253f5bb4f69"
 tags: "Kubernetes DNS, conntrack race, DNAT, SNAT, insert_failed, ndots, dnsPolicy, single-request-reopen, libuv thread pool, Keep-alive, NodeLocal DNSCache, Azure CNI"
-concepts: ["migration-khong-downtime", "batching-va-round-trip", "dns-va-network"]
+concepts: ["migration-khong-downtime", "batching-va-round-trip", "dns-va-network", "timeout-va-tail-latency"]
 fulltext: true
 ---
 # An AKS Performance Journey: Part 2 — Networking It Out
@@ -44,5 +44,6 @@ fulltext: true
 
 ## Liên quan
 - [[dns-va-network]]
+- [[timeout-va-tail-latency]]
 - [[asos-2021-aks-hieu-nang-phan-1]] · [[kubernetes-2018-ipvs-load-balancing]] (kube-proxy) · [[neon-2025-aws-cni-outage]] · [[clickhouse-2025-kubenetmon]] (conntrack để đo lưu lượng)
 - [[migration-khong-downtime]] · [[batching-va-round-trip]]

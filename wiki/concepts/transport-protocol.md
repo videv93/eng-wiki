@@ -1,7 +1,7 @@
 ---
 type: concept
 name: Transport protocol
-sources: [meta-2014-proxygen, linkedin-2015-tcp-anycast, meta-2017-zero-protocol, stackoverflow-2017-https, linkedin-2017-tcp-hybla, meta-2018-fizz-tls13, uber-2019-quic, meta-2019-copa, gitlab-2019-tcp-keepalive, dropbox-2019-bbrv2-edge, cloudflare-2020-quiche-cubic, meta-2020-quic, pinterest-2021-su-co-oom-ios, cloudflare-2021-rest-sang-grpc-kubernetes, dropbox-2021-upload-windows-tcp, linkedin-2021-ambry-http2, loveholidays-2021-http3, mozilla-2022-firefox-outage, uber-2022-push-platform-grpc, dropbox-2023-http3-search, neon-2023-giam-round-trip-ket-noi, meta-2024-optimizing-rtc-bandwidth-estimation-machine-learning, zalando-2024-http3, kubernetes-2024-spdy-sang-websockets, meta-2026-metaroce-rdma-transport, meta-2026-media-over-quic-instagram-live]
+sources: [meta-2014-proxygen, linkedin-2015-tcp-anycast, meta-2017-zero-protocol, stackoverflow-2017-https, linkedin-2017-tcp-hybla, meta-2018-fizz-tls13, uber-2019-quic, meta-2019-copa, gitlab-2019-tcp-keepalive, dropbox-2019-bbrv2-edge, cloudflare-2020-quiche-cubic, meta-2020-quic, pinterest-2021-su-co-oom-ios, cloudflare-2021-rest-sang-grpc-kubernetes, dropbox-2021-upload-windows-tcp, linkedin-2021-ambry-http2, loveholidays-2021-http3, mozilla-2022-firefox-outage, uber-2022-push-platform-grpc, dropbox-2023-http3-search, neon-2023-giam-round-trip-ket-noi, meta-2024-optimizing-rtc-bandwidth-estimation-machine-learning, zalando-2024-http3, kubernetes-2024-spdy-sang-websockets, meta-2026-metaroce-rdma-transport, meta-2026-media-over-quic-instagram-live, hostedgraphite-2020-grpc-deadline, clickhouse-2026-tail-latency-32ms]
 ---
 # Transport protocol
 
@@ -30,6 +30,7 @@ Có ba chỗ để lấy lại thời gian:
 - **2020 · Cloudflare:** CUBIC và HyStart++ trong thư viện QUIC, hơn TCP khi mất packet. [[cloudflare-2020-quiche-cubic]]
 - **2020 · Facebook:** hơn 75% traffic đi QUIC; regression đến từ heuristic của app. [[meta-2020-quic]]
 - **2020→2021 · Pinterest:** bật HTTP/2 ở server làm app iOS hết bộ nhớ, gần một năm sau mới bật lại. [[pinterest-2021-su-co-oom-ios]]
+- **2020 · Hosted Graphite:** `TCP_USER_TIMEOUT` cho kết nối đang mở, `tcp_syn_retries` cho lúc mở kết nối. [[hostedgraphite-2020-grpc-deadline]]
 - **2021 · Cloudflare:** REST sang gRPC, ứng dụng gần như không nhanh hơn. [[cloudflare-2021-rest-sang-grpc-kubernetes]]
 - **2021 · Dropbox:** NIC đảo thứ tự packet, TCP của Windows tưởng là mất packet. [[dropbox-2021-upload-windows-tcp]]
 - **2021 · LinkedIn:** HTTP/2 giữa các tầng của Ambry, 30 kết nối còn 4. [[linkedin-2021-ambry-http2]]
@@ -43,6 +44,7 @@ Có ba chỗ để lấy lại thời gian:
 - **2024 · Kubernetes:** `kubectl` bỏ SPDY vì proxy hiện đại không còn hỗ trợ. [[kubernetes-2024-spdy-sang-websockets]]
 - **2026 · Meta:** MetaRoCE: transport RDMA nhiều path cho training AI. [[meta-2026-metaroce-rdma-transport]]
 - **2026 · Meta:** Media over QUIC cho Instagram Live, mỗi phiên đua TCP với QUIC. [[meta-2026-media-over-quic-instagram-live]]
+- **2026 · ClickHouse:** kết nối nằm yên bị đưa congestion window về ban đầu; gom packet nhỏ để khỏi thêm round-trip. [[clickhouse-2026-tail-latency-32ms]]
 
 ## Các lựa chọn và đánh đổi
 **HTTP/3 (QUIC) lợi bao nhiêu so với HTTP/2?** Cột cuối là nhận định của wiki về cách đo.

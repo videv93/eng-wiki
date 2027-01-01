@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "3. Vận hành & độ tin cậy"
 url: "https://engineering.fb.com/2024/07/10/production-engineering/tail-utilization-ads-inference-meta/"
 tags: "Tail utilization, Ads inference, Load balancing, Power of two choices, ServiceRouter, Shard Manager, Per-model load counter, Memory bandwidth, Predictive scaling"
-concepts: ["load-shedding-va-backpressure", "chi-phi-ha-tang", "multi-tenancy-va-co-lap-tenant"]
+concepts: ["load-shedding-va-backpressure", "chi-phi-ha-tang", "multi-tenancy-va-co-lap-tenant", "timeout-va-tail-latency"]
 fulltext: true
 ---
 # Taming the tail utilization of ads inference at Meta scale (2024)
@@ -46,5 +46,6 @@ fulltext: true
 - Khi CPU tăng mà không rõ lý do, đo stall cycle và memory latency trước khi thêm core, vì memory bandwidth có thể là resource thật đang cạn.
 
 ## Liên quan
+- [[timeout-va-tail-latency]]
 - [[load-shedding-va-backpressure]] · [[chi-phi-ha-tang]] · [[multi-tenancy-va-co-lap-tenant]]
 - [[meta-2020-shard-manager]] · [[meta-2020-throughput-autoscaling]] · [[meta-2024-ml-prediction-robustness]]

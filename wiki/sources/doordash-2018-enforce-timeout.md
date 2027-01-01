@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "3. Hệ phân tán & độ tin cậy"
 url: "https://doordash.engineering/2018/12/21/enforce-timeout-a-doordash-reliability-methodology/"
 tags: "timeout, statement_timeout, PostgreSQL, Aurora, Tower of Hanoi timeouts, uwsgi harakiri, PgAnalyze, Sentry, golden signals"
-concepts: ["load-shedding-va-backpressure", "query-planner-va-hieu-nang-truy-van"]
+concepts: ["load-shedding-va-backpressure", "query-planner-va-hieu-nang-truy-van", "timeout-va-tail-latency"]
 fulltext: true
 ---
 # Enforce Timeout: A DoorDash Reliability Methodology
@@ -35,4 +35,5 @@ fulltext: true
 - Hạ timeout dần, kèm công cụ quan sát và quy trình sửa lỗi phát sinh, thay vì một lần.
 
 ## Liên quan
+- [[timeout-va-tail-latency]]
 - [[load-shedding-va-backpressure]] · [[query-planner-va-hieu-nang-truy-van]]
