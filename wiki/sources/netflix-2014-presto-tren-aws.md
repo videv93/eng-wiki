@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "1. Bức tranh tổng thể"
 url: "https://netflixtechblog.com/using-presto-in-our-big-data-platform-on-aws-938035909fd4"
 tags: "Presto, Hive, Pig, S3, Data warehouse, Parquet, Interactive query, Teradata, Hive metastore, EC2"
-concepts: ["tach-compute-va-storage", "pipeline-du-lieu-va-analytics", "chon-database-theo-workload"]
+concepts: ["tach-compute-va-storage", "pipeline-du-lieu-va-analytics", "chon-database-theo-workload", "olap-va-query-engine"]
 fulltext: true
 ---
 # Using Presto in our Big Data Platform on AWS
@@ -39,5 +39,6 @@ fulltext: true
 - Tách compute khỏi storage mở đường cho co giãn theo giờ, nhưng engine phải hỗ trợ rút node êm thì mới tận dụng được.
 
 ## Liên quan
+- [[olap-va-query-engine]]
 - [[netflix-2016-cloud-migration]] · [[netflix-2022-data-mesh-platform]] · [[notion-2026-spark-kubernetes-chi-phi]] · [[snowflake-2026-adaptive-warehouses]]
 - [[tach-compute-va-storage]] · [[pipeline-du-lieu-va-analytics]] · [[chon-database-theo-workload]]

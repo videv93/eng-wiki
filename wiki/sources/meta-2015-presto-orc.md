@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "4. Chi phí & hiệu năng"
 url: "https://engineering.fb.com/2015/03/17/core-infra/even-faster-data-at-the-speed-of-presto-orc/"
 tags: "Presto, ORC, DWRF, Columnar read, Predicate pushdown, Lazy read, Benchmark, TPC-H"
-concepts: ["query-planner-va-hieu-nang-truy-van", "pipeline-du-lieu-va-analytics"]
+concepts: ["query-planner-va-hieu-nang-truy-van", "pipeline-du-lieu-va-analytics", "olap-va-query-engine"]
 fulltext: true
 ---
 # Even faster: Data at the speed of Presto ORC (2015)
@@ -39,5 +39,6 @@ fulltext: true
 - Khi dựa vào min/max để bỏ qua dữ liệu, kiểm phân phối của cột hay bị filter, vì cột ID xáo trộn làm thống kê vô dụng và cần lazy read thay thế.
 
 ## Liên quan
+- [[olap-va-query-engine]]
 - [[query-planner-va-hieu-nang-truy-van]] · [[pipeline-du-lieu-va-analytics]]
 - [[meta-2013-presto]] · [[meta-2014-data-warehouse-300-pb]] · [[meta-2019-aria-presto]]

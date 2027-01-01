@@ -39,7 +39,7 @@ Trên dữ liệu TPC-DS với 5–50% dữ liệu bị sửa, cách này nhanh 
 
 ## Bài học cho SWE
 - Khi viết lại file quá đắt thì tìm phần chép nguyên được (vì giải nén và giải mã mới là phần tốn, không chỉ đọc ghi).
-- Khi index chỉ tới file thì xét chỉ tới dòng (vì phần lớn file thường không đổi).
+- Khi index chỉ tới file thì xét chỉ tới dòng (vì trong mỗi file, phần lớn dữ liệu thường không đổi).
 
 ## Liên quan
 - [[cdc-va-lakehouse]] · [[chi-phi-ha-tang]]

@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "2. Lõi dữ liệu & mở rộng"
 url: "https://engineering.fb.com/2013/11/06/core-infra/presto-interacting-with-petabytes-of-data-at-facebook/"
 tags: "Presto, Hive, MapReduce, Interactive query, Pipelined execution, Coordinator, Connector, Data warehouse, 300 PB"
-concepts: ["pipeline-du-lieu-va-analytics"]
+concepts: ["pipeline-du-lieu-va-analytics", "olap-va-query-engine"]
 fulltext: true
 ---
 # Presto: interacting with petabytes of data at Facebook (2013)
@@ -35,4 +35,5 @@ fulltext: true
 
 ## Liên quan
 - [[pipeline-du-lieu-va-analytics]]
+- [[olap-va-query-engine]]
 - [[meta-2013-wormhole-pubsub]] (đẩy dữ liệu giao dịch vào warehouse thời gian thực)

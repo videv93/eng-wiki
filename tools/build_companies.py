@@ -3767,7 +3767,7 @@ for k, add, story in [
  " Năm 2018, SpinalTap phát mọi thay đổi trong database cho các service khác, đúng thứ tự và không mất [[airbnb-2018-spinaltap-cdc]]."),
  ("uber", [
   (2023, "3. Quy mô lớn", "ETL tăng dần bằng Hudi; bảng tài xế từ 220 xuống 39 phút mỗi lượt.", "uber-2023-incremental-etl-hudi"),
-  (2023, "3. Quy mô lớn", "Copy-on-write trong file Parquet: chỉ viết lại page có dòng bị sửa.", "uber-2023-parquet-copy-on-write"),
+  (2023, "3. Quy mô lớn", "Copy-on-write trong file Parquet: chỉ viết lại page có dòng bị sửa (benchmark, chưa đưa vào Hudi).", "uber-2023-parquet-copy-on-write"),
   ],
  " Năm 2023, ETL chuyển sang chỉ tính phần đổi, nhờ Hudi [[uber-2023-incremental-etl-hudi]]. Cùng năm, Uber thử index tới từng dòng để không phải viết lại cả file Parquet [[uber-2023-parquet-copy-on-write]]."),
  ("grab", [
@@ -3790,6 +3790,49 @@ for k, add, story in [
   (2026, "3. Quy mô lớn", "Random Access Parquet: index ngoài để tra key thẳng trong data lake.", "spotify-2026-random-access-parquet"),
   ],
  " Năm 2026, Spotify kể cách tra dữ liệu của một người thẳng từ file Parquet trong lake [[spotify-2026-random-access-parquet]]."),
+]:
+    name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
+
+# Đợt 105 (2027-01-01): topic OLAP và query engine; 12 bài của 8 công ty, công ty mới trip
+C.update({
+"trip": ("Trip.com", "Công ty đặt phòng và vé máy bay. Nguồn duy nhất trong wiki (2024) kể platform log của cả công ty: Elasticsearch từ 2012, sang ClickHouse xong năm 2022, rồi tách thành nhiều cluster khi gần 30 PB [[trip-2024-logging-50pb-clickhouse]].", [
+ (2012, "2. Tăng trưởng", "Gom log cả công ty về một platform trên Elasticsearch.", "trip-2024-logging-50pb-clickhouse"),
+ (2022, "3. Quy mô lớn", "Chuyển xong sang ClickHouse, giữ nguyên Kibana; sau đó chia bảng theo ngày trên nhiều cluster.", "trip-2024-logging-50pb-clickhouse"),
+]),
+})
+for k, add, story in [
+ ("cloudflare", [
+  (2018, "3. Quy mô lớn", "Thống kê HTTP từ Postgres và Citus sang ClickHouse, 6 triệu request mỗi giây.", "cloudflare-2018-http-analytics-clickhouse"),
+  ],
+ " Năm 2018, pipeline thống kê HTTP bỏ Postgres và Citus để sang ClickHouse, và để database tự cộng dồn [[cloudflare-2018-http-analytics-clickhouse]]."),
+ ("grab", [
+  (2019, "2. Tăng trưởng", "TalariaDB: kho riêng cho một giờ gần nhất, query chung với S3 qua Presto.", "grab-2019-presto-talariadb"),
+  (2025, "3. Quy mô lớn", "Pinot cho dashboard của đối tác; star-tree đưa query từ 43 giây xuống 0,2 giây.", "grab-2025-pinot-partner-gateway"),
+  ],
+ " Năm 2019, Grab tự viết TalariaDB để query được dữ liệu của giờ vừa qua [[grab-2019-presto-talariadb]]. Năm 2025, dashboard cho đối tác chạy trên Pinot với star-tree index [[grab-2025-pinot-partner-gateway]]."),
+ ("linkedin", [
+  (2019, "3. Quy mô lớn", "Star-tree index cho Pinot: cộng sẵn một phần để latency có trần.", "linkedin-2019-pinot-star-tree"),
+  (2024, "4. Điều chỉnh", "Pinot tự đặt hàng pipeline nạp qua Hoptimator.", "linkedin-2025-pinot-hoptimator"),
+  ],
+ " Với Pinot, năm 2019 LinkedIn thêm star-tree index để query nhiều dòng vẫn nhanh [[linkedin-2019-pinot-star-tree]]; từ 2024, mỗi bảng mới tự có pipeline nạp riêng do Hoptimator dựng [[linkedin-2025-pinot-hoptimator]]."),
+ ("uber", [
+  (2021, "3. Quy mô lớn", "Pinot nạp realtime không còn dừng khi HDFS chết.", "uber-2021-pinot-real-time-ingestion"),
+  (2022, "3. Quy mô lớn", "Cache Alluxio trên đĩa của worker Presto.", "uber-2022-presto-alluxio-local-cache"),
+  (2024, "3. Quy mô lớn", "Tự phục vụ bảng Pinot dựng từ data lake, hơn 500 bảng.", "uber-2024-pinot-low-latency"),
+  ],
+ " Ở mảng phân tích, năm 2021 Pinot bỏ được phụ thuộc cứng vào HDFS [[uber-2021-pinot-real-time-ingestion]], năm 2022 Presto có cache trên đĩa của worker [[uber-2022-presto-alluxio-local-cache]], và tới 2024 người dùng tự tạo bảng Pinot từ data lake [[uber-2024-pinot-low-latency]]."),
+ ("triggerdev", [
+  (2026, "3. Quy mô lớn", "TRQL: khách viết SQL trên ClickHouse dùng chung.", "triggerdev-2026-trql-clickhouse"),
+  ],
+ " Đầu 2026, họ cho khách viết SQL trên ClickHouse dùng chung qua một ngôn ngữ riêng [[triggerdev-2026-trql-clickhouse]]."),
+ ("pinterest", [
+  (2019, "3. Quy mô lớn", "Presto trên 450 máy; controller tự tắt worker chậm.", "pinterest-2019-presto"),
+  ],
+ " Năm 2019, Pinterest kể cách giữ Presto đứng vững, từ schema 282 MB tới worker chậm kéo cả cluster [[pinterest-2019-presto]]."),
+ ("lyft", [
+  (2019, "3. Quy mô lớn", "Presto Gateway trước nhiều cluster, bảo trì không downtime.", "lyft-2019-presto-infrastructure"),
+  ],
+ " Năm 2019, Lyft kể việc Presto thay Redshift cho dashboard, với một gateway đứng trước nhiều cluster [[lyft-2019-presto-infrastructure]]."),
 ]:
     name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
 

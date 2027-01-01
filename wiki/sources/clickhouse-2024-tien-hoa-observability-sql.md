@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "4. Hành trình tiến hoá"
 url: "https://clickhouse.com/blog/evolution-of-sql-based-observability-with-clickhouse"
 tags: "SQL-based observability, OpenTelemetry, JSON column type, Map type, Materialized view, Null engine, Primary key, TimeSeries engine, Prometheus remote read/write, Grafana plugin"
-concepts: ["observability-va-monitoring"]
+concepts: ["observability-va-monitoring", "olap-va-query-engine"]
 fulltext: true
 ---
 # The evolution of SQL-based Observability
@@ -41,5 +41,6 @@ fulltext: true
 - Tích hợp qua giao thức (remote read) mà không đẩy được phép tính xuống kho thì chỉ dùng được cho truy vấn nhỏ.
 
 ## Liên quan
+- [[olap-va-query-engine]]
 - [[clickhouse-2025-observability-100pb]] (LogHouse) · [[clickhouse-2026-clickstack-nhanh-5-lan]] (schema OTel làm lại theo benchmark) · [[memgraph-2026-telemetry-stack]] (dùng cột JSON cho telemetry) · [[prometheus-2019-remote-read-streaming]]
 - [[observability-va-monitoring]]

@@ -23,11 +23,11 @@ Database online phục vụ người dùng; data lake phục vụ phân tích, M
 - **2020→2022 · LinkedIn:** Opal đánh dấu dòng hết hiệu lực bằng bitmap thay vì viết lại file. [[linkedin-2022-opal-mutable-dataset]]
 - **2022→2024 · Notion:** Debezium, Kafka, Hudi thay 480 connector Fivetran, vì 90% là sửa. [[notion-2024-data-lake-hudi]]
 - **2023 · Uber:** ETL chỉ tính phần đổi; bảng tài xế từ 220 xuống 39 phút. [[uber-2023-incremental-etl-hudi]]
-- **2023 · Uber:** viết lại file Parquet mà chép nguyên các page không đổi. [[uber-2023-parquet-copy-on-write]]
+- **2023 · Uber:** viết lại file Parquet mà chép nguyên các page không đổi (mới ở mức benchmark). [[uber-2023-parquet-copy-on-write]]
 - **2024 · Grab:** merge-on-read cho nguồn ghi nhiều, copy-on-write cho nguồn ghi ít. [[grab-2024-hudi-near-real-time]]
 - **2024 · LinkedIn:** LakeChime báo dữ liệu đã đổi, chung cho Hive lẫn Iceberg. [[linkedin-2024-lakechime-data-trigger]]
 - **2024 · Allegro:** không dùng CDC; copy theo khoảng ngày rồi so số dòng, vì dữ liệu chỉ thêm và cho trễ hai giờ. [[allegro-2024-db-sang-data-warehouse]]
-- **2025 · PlanetScale:** replication slot nằm trên primary nên CDC ràng buộc với failover. [[planetscale-2025-postgres-ha-cdc]]
+- **2025 · PlanetScale:** theo PlanetScale, replication slot nằm trên primary nên CDC ràng buộc với failover. [[planetscale-2025-postgres-ha-cdc]]
 - **2025→2026 · DuckDB:** DuckLake để metadata trong một database thay vì trong file. [[duckdb-2026-ducklake-1-0]]
 - **2026 · DuckDB:** thay đổi nhỏ nằm trong catalog trước, gom đủ mới thành Parquet. [[duckdb-2026-ducklake-data-inlining]]
 - **2026 · Doximity:** snapshot làm mốc tin cậy, CDC thêm freshness, giữ cả hai. [[doximity-2026-batch-sang-near-real-time]]
@@ -56,13 +56,13 @@ Database online phục vụ người dùng; data lake phục vụ phân tích, M
 
 ## Quy tắc rút ra
 1. **Bắt đầu nghe log trước, chụp snapshot sau.** Rồi đọc log từ lúc chụp, để không mất thay đổi xảy ra trong khi chụp. [[notion-2024-data-lake-hudi]] [[doximity-2026-batch-sang-near-real-time]]
-2. **Nói rõ nơi nào giữ vị trí đọc đúng.** Slot và offset sớm muộn sẽ lệch nhau. [[zalando-2025-debezium-lsn-offset]] [[planetscale-2025-postgres-ha-cdc]]
+2. **Nói rõ nơi nào giữ vị trí đọc đúng, và nó có sống qua failover không.** Slot và offset có thể lệch nhau [[zalando-2025-debezium-lsn-offset]]; slot nằm trên primary thì failover phụ thuộc vào consumer [[planetscale-2025-postgres-ha-cdc]].
 3. **Kiểm dữ liệu liên tục, đừng chỉ tin thiết kế.** [[airbnb-2018-spinaltap-cdc]] [[meta-2026-migrate-data-ingestion]]
 4. **Đo tỉ lệ sửa so với thêm mới rồi mới chọn định dạng bảng.** [[notion-2024-data-lake-hudi]] [[linkedin-2022-opal-mutable-dataset]]
 5. **Dồn các sửa đổi vào ít file,** bằng partition và thứ tự sắp. [[notion-2024-data-lake-hudi]]
 6. **Index càng chỉ sát thì càng ít phải đọc:** file, rồi page, rồi dòng. [[uber-2023-parquet-copy-on-write]] [[spotify-2026-random-access-parquet]]
 7. **Báo mỗi lần dữ liệu đổi, không chỉ lần đầu.** [[linkedin-2024-lakechime-data-trigger]]
-8. **Không cần tươi thì đừng dựng CDC.** Batch chạy lại được và so được số dòng là đủ. [[allegro-2024-db-sang-data-warehouse]]
+8. **Dữ liệu chỉ thêm và không cần tươi thì đừng dựng CDC.** Batch theo khoảng thời gian, chạy lại được và so được số dòng là đủ. [[allegro-2024-db-sang-data-warehouse]]
 
 ## Câu hỏi mở
 - Notion chọn Hudi năm 2022 vì dữ liệu sửa nhiều; Grab dùng Hudi năm 2024 rồi lấy Iceberg làm mặc định năm 2026. Chưa có nguồn nào đo lại hai định dạng trên cùng một workload sửa nhiều.

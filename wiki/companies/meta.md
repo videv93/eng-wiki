@@ -450,6 +450,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[nen-tang-noi-bo-cho-service]]
 - [[object-storage-va-file-system]]
 - [[observability-va-monitoring]]
+- [[olap-va-query-engine]]
 - [[pipeline-du-lieu-va-analytics]]
 - [[quan-ly-fleet-va-migrate-code]]
 - [[query-planner-va-hieu-nang-truy-van]]

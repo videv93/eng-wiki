@@ -47,7 +47,7 @@ Hudi copy-on-write viết lại cả file có dòng bị sửa, nên mục tiêu
 
 ## Vì sao chọn vậy
 - **Thay đổi, không phải snapshot:** dump cả bảng mất hơn 10 giờ và đắt gấp đôi.
-- **Hudi, không phải Iceberg hay Delta Lake:** năm 2022 hai cái kia chưa hợp với dữ liệu sửa nhiều, hoặc chưa có bản open source hiểu message của Debezium.
+- **Hudi, không phải Iceberg hay Delta Lake:** năm 2022 hai cái kia chưa hợp với dữ liệu sửa nhiều, và chưa có bản open source hiểu message của Debezium.
 
 ## Kết quả
 Từ hơn một ngày xuống vài phút với bảng nhỏ, tới hai giờ với bảng block. Tiết kiệm hơn một triệu USD trong 2022.

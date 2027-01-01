@@ -84,6 +84,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[notification-platform]]
 - [[object-storage-va-file-system]]
 - [[observability-va-monitoring]]
+- [[olap-va-query-engine]]
 - [[pipeline-du-lieu-va-analytics]]
 - [[realtime-va-fan-out]]
 - [[sharding-va-tach-database]]
