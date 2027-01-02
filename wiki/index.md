@@ -95,6 +95,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - [[dinh-tai-co-hen-truoc]]: Đỉnh tải có hẹn trước: chuẩn bị cho ngày sự kiện, từ Facebook 2008 tới Meta 2026 (trả phí)
 - [[dong-ho-la-mot-dependency]]: Đồng hồ là một dependency: mười lăm nguồn về thời gian trong hệ phân tán (2009–2026) (trả phí)
 - [[duong-khoi-phuc-di-qua-cho-hong]]: Đường khôi phục đi qua chỗ đang hỏng: monitoring, quyền vào, công cụ deploy và bootstrap (2015–2026) (trả phí)
+- [[gioi-han-an]]: Con số không ai nhìn: khi hệ thống chạm một giới hạn (2018–2026) (trả phí)
 - [[loi-nam-im-bi-che]]: Lỗi nằm im: chín incident mà một lớp che giữ cho lỗi không hiện ra (2019–2026) (trả phí)
 - [[mysql-o-facebook-meta-2008-2023]]: Giữ MySQL, thay mọi thứ bên dưới: 15 năm MySQL ở Facebook và Meta (2008–2023) (trả phí)
 - [[tai-do-chinh-he-thong-tao-ra]]: Khi chính hệ thống là đám đông: tải tự gây ra (2006–2026) (trả phí)

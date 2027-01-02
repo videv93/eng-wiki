@@ -172,6 +172,8 @@ Phần thiết kế để chịu lỗi (zone, region, bulkhead) nằm ở [[do-t
 24. **Phục hồi hàng loạt không phải là phục hồi một cái nhân lên:** rate limit, queue và script chạy ổn cho từng ca lẻ sẽ nghẽn khi mọi thứ cùng cần. [[render-2024-su-co-restart-toan-bo]] [[neon-2024-su-co-pageserver]] [[railway-2026-gcp-khoa-tai-khoan]]
 25. **Kiểm tra metric được tính thế nào trước khi tin nó chỉ đúng chỗ.** [[allegro-2023-lmdb-khoa-ghi-khi-doc]]
 
+- Đọc sâu (trả phí): [[gioi-han-an]] (quota, default của nền tảng, trần trong code và trần không ai cố ý đặt, 2018–2026).
+
 ## Câu hỏi mở
 - Các postmortem trong wiki đều do chính công ty viết; chưa có nguồn nào đối chiếu từ bên ngoài.
 - Postmortem **mất dữ liệu thật**: đã có GitLab 2017 ([[gitlab-2017-postmortem-mat-du-lieu-db]]), mất khoảng 6 giờ dữ liệu DB vì xoá nhầm primary và mọi backup đều hỏng âm thầm.

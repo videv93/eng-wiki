@@ -76,6 +76,8 @@ Trang này nói về **tải và capacity**. Fault injection (chaos, fault injec
 9. **Máy sinh tải không giữ trạng thái: chạy Spot, dựng và huỷ theo lần chạy.** [[hotstar-2018-ec2-spot]] [[miro-2020-load-test-dang-tin]] [[dream11-2021-torque-performance-testing]]
 10. **Đo cả dung lượng đã đặt trước, không chỉ dung lượng đang dùng;** scheduler từ chối theo số đặt trước. [[allegro-2018-su-co-khuyen-mai-1-zloty]]
 
+- Đọc sâu (trả phí): [[gioi-han-an]] (đo khoảng cách tới trần và thử ở đúng kích thước, 2018–2026).
+
 ## Câu hỏi mở
 - Chưa có nguồn so sánh độ chính xác của các cách (thu nhỏ rồi suy ra, bản sao lớn hơn, traffic thật) trên cùng một hệ; Tinder và Miro chọn ngược nhau mà không đối chiếu.
 - Chi phí load test so với chi phí hạ tầng production: chỉ có Miro (khoảng 3.000 USD/tháng cho 50.000 user, 2020) và Hotstar (Spot rẻ hơn 75–80%).
