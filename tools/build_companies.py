@@ -3836,6 +3836,37 @@ for k, add, story in [
 ]:
     name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
 
+# Đợt 106 (2027-01-01): topic data quality và data catalog; 7 bài của 6 công ty
+for k, add, story in [
+ ("netflix", [
+  (2019, "3. Quy mô lớn", "Data lineage gom từ nhiều engine về một graph.", "netflix-2019-data-lineage"),
+  ],
+ " Năm 2019, Netflix gom lineage từ nhiều engine về một graph, để biết một thay đổi ảnh hưởng tới ai [[netflix-2019-data-lineage]]."),
+ ("slack", [
+  (2021, "2. Tăng trưởng", "Data lineage tới mức cột, rút từ SQL của Airflow và dashboard.", "slack-2021-data-lineage"),
+  ],
+ " Năm 2021, Slack dựng data lineage tới mức cột từ chính câu SQL đã chạy [[slack-2021-data-lineage]]."),
+ ("uber", [
+  (2020, "3. Quy mô lớn", "Data Quality Monitor: một điểm bất thường cho mỗi bảng.", "uber-2020-data-quality-monitor"),
+  (2021, "3. Quy mô lớn", "Nền tảng data quality chung, 18.000 test, incident tự đóng.", "uber-2021-data-quality-platform"),
+  ],
+ " Về chất lượng dữ liệu, năm 2020 Uber chấm điểm bất thường cho cả bảng [[uber-2020-data-quality-monitor]], năm 2021 có một nền tảng test chung, từ sinh test tới đóng incident [[uber-2021-data-quality-platform]]."),
+ ("linkedin", [
+  (2021, "3. Quy mô lớn", "Data Health Monitor theo dõi sẵn mọi dataset trên HDFS.", "linkedin-2022-data-health-monitor"),
+  ],
+ " Từ 2021, mọi dataset trên HDFS được theo dõi sẵn qua metadata [[linkedin-2022-data-health-monitor]]."),
+ ("spotify", [
+  (2017, "2. Tăng trưởng", "Lexikon: catalog cho bảng BigQuery và nghiên cứu cũ.", "spotify-2020-data-discovery"),
+  (2020, "3. Quy mô lớn", "Lexikon xếp theo lượt dùng, 95% data scientist dùng.", "spotify-2020-data-discovery"),
+  ],
+ " Với dữ liệu, Spotify ra catalog Lexikon năm 2017 rồi làm lại cách tìm theo hành vi dùng thật [[spotify-2020-data-discovery]]."),
+ ("shopify", [
+  (2020, "2. Tăng trưởng", "Artifact: data catalog tự xây, có lineage.", "shopify-2020-data-discovery"),
+  ],
+ " Năm 2020, Shopify tự xây data catalog Artifact [[shopify-2020-data-discovery]]."),
+]:
+    name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
+
 for slug, (name, story, rows) in C.items():
     p = W / "companies" / f"{slug}.md"
     srcs = sorted({r[3] for r in rows}); assert all(s in src for s in srcs), slug

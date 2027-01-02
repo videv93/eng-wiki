@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "2. Lõi dữ liệu & mở rộng"
 url: "https://engineering.linkedin.com/blog/2019/data-hub"
 tags: "Metadata, data catalog, WhereHows → DataHub, push vs pull, Pegasus, metadata aspect, URN, Rest.li, Metadata Change Event (MCE), Metadata Audit Event (MAE), Samza, Espresso, Galene, graph DB, DAO, index builder"
-concepts: ["pipeline-du-lieu-va-analytics", "event-driven-va-message-queue"]
+concepts: ["pipeline-du-lieu-va-analytics", "event-driven-va-message-queue", "data-quality-va-catalog"]
 fulltext: true
 ---
 # DataHub: A generalized metadata search & discovery tool
@@ -41,5 +41,6 @@ fulltext: true
 - Mọi ghi phát change event → index search và graph là dẫn xuất, dựng lại được.
 
 ## Liên quan
+- [[data-quality-va-catalog]]
 - [[linkedin-2020-metadata-architectures]] (ba thế hệ kiến trúc catalog) · [[linkedin-2013-the-log]] · [[linkedin-2014-galene]] · [[lyft-2019-amundsen]] (catalog thế hệ một theo LinkedIn)
 - [[pipeline-du-lieu-va-analytics]] · [[event-driven-va-message-queue]]

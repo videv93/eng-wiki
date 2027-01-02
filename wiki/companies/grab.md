@@ -59,6 +59,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[coding-agent-trong-engineering]]
 - [[counter-va-aggregation-gan-dung]]
 - [[cron-va-scheduling]]
+- [[data-quality-va-catalog]]
 - [[deploy-va-release-an-toan]]
 - [[do-tin-cay-va-multi-region]]
 - [[doi-ngon-ngu-va-runtime]]

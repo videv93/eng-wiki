@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "4. Dữ liệu & ML"
 url: "https://engineering.fb.com/2020/10/09/data-infrastructure/nemo/"
 tags: "Nemo, Data discovery, Unicorn, Elasticsearch, Hive, Scuba, Ranking, Gradient boosted decision tree, Natural language query, Trust signal, Search infrastructure"
-concepts: ["pipeline-du-lieu-va-analytics", "ha-tang-tim-kiem"]
+concepts: ["pipeline-du-lieu-va-analytics", "ha-tang-tim-kiem", "data-quality-va-catalog"]
 fulltext: true
 ---
 # Nemo: Data discovery at Facebook (2020)
@@ -43,5 +43,6 @@ Số user nội bộ ít nên mỗi A/B test mất vài ngày đến vài tuần
 - Khi tìm bằng text trên metadata kém đi theo quy mô thì dựng retrieval trên search infrastructure có sẵn và hậu xếp hạng bằng usage, freshness (vì Nemo tăng tỉ lệ tìm thành công trên 50% dù artifact gấp ba).
 
 ## Liên quan
+- [[data-quality-va-catalog]]
 - [[pipeline-du-lieu-va-analytics]] · [[ha-tang-tim-kiem]]
 - [[meta-2013-presto]] · [[meta-2013-graph-search-ranking]]

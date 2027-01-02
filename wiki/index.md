@@ -26,6 +26,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - [[counter-va-aggregation-gan-dung]]: Counter và aggregation gần đúng
 - [[cron-va-scheduling]]: Cron và scheduling định kỳ
 - [[data-placement-va-locality]]: Data placement và locality
+- [[data-quality-va-catalog]]: Data quality và data catalog
 - [[data-retention-va-xoa-du-lieu]]: Data retention và xoá dữ liệu
 - [[deploy-va-release-an-toan]]: Deploy và release an toàn
 - [[deprecation-va-technical-debt]]: Deprecation và technical debt
@@ -177,7 +178,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - [[kubernetes]]: Kubernetes (2018–2026, 6 nguồn)
 - [[line]]: LINE (LY Corp) (2026–2026, 3 nguồn)
 - [[linear]]: Linear (2026–2026, 1 nguồn)
-- [[linkedin]]: LinkedIn (2009–2026, 81 nguồn)
+- [[linkedin]]: LinkedIn (2009–2026, 82 nguồn)
 - [[lmax]]: LMAX (2011–2011, 1 nguồn)
 - [[loveholidays]]: Loveholidays (2021–2021, 3 nguồn)
 - [[lyft]]: Lyft (2018–2022, 6 nguồn)
@@ -196,7 +197,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - [[monzo]]: Monzo (2017–2026, 19 nguồn)
 - [[mozilla]]: Mozilla (2018–2022, 5 nguồn)
 - [[neon]]: Neon (2022–2026, 8 nguồn)
-- [[netflix]]: Netflix (2011–2024, 35 nguồn)
+- [[netflix]]: Netflix (2011–2024, 36 nguồn)
 - [[notion]]: Notion (2021–2026, 14 nguồn)
 - [[nubank]]: Nubank (2019–2023, 3 nguồn)
 - [[nvidia]]: NVIDIA (2026–2026, 2 nguồn)
@@ -228,13 +229,13 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - [[salesforce]]: Salesforce (2017–2026, 9 nguồn)
 - [[scylladb]]: ScyllaDB (2026–2026, 8 nguồn)
 - [[segment]]: Segment (2017–2018, 6 nguồn)
-- [[shopify]]: Shopify (2017–2026, 24 nguồn)
-- [[slack]]: Slack (2016–2026, 26 nguồn)
+- [[shopify]]: Shopify (2017–2026, 25 nguồn)
+- [[slack]]: Slack (2016–2026, 27 nguồn)
 - [[slalom]]: Slalom Build (2016–2019, 4 nguồn)
 - [[snap]]: Snap (2020–2020, 1 nguồn)
 - [[snowflake]]: Snowflake (2026–2026, 2 nguồn)
 - [[soundcloud]]: SoundCloud (2014–2021, 10 nguồn)
-- [[spotify]]: Spotify (2019–2026, 12 nguồn)
+- [[spotify]]: Spotify (2019–2026, 13 nguồn)
 - [[square]]: Square (2018–2018, 1 nguồn)
 - [[stack-overflow]]: Stack Overflow (2009–2026, 19 nguồn)
 - [[stripe]]: Stripe (2017–2026, 15 nguồn)
@@ -253,7 +254,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - [[twilio]]: Twilio (2011–2017, 3 nguồn)
 - [[twitter]]: Twitter (2010–2023, 12 nguồn)
 - [[two-sigma]]: Two Sigma (2016–2025, 5 nguồn)
-- [[uber]]: Uber (2015–2026, 77 nguồn)
+- [[uber]]: Uber (2015–2026, 79 nguồn)
 - [[upstash]]: Upstash (2026–2026, 4 nguồn)
 - [[v8]]: V8 (Google) (2017–2021, 4 nguồn)
 - [[vercel]]: Vercel (2019–2026, 35 nguồn)
@@ -814,6 +815,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2019 · [[monzo-2019-tien-hoa-on-call]]: How we've evolved on-call
 - 2019 · [[mozilla-2019-chung-chi-add-on-chi-tiet]]: Sửa hơn 15.000 add-on mà không phải ký lại cái nào (Mozilla, 2019)
 - 2019 · [[mozilla-2019-su-co-add-ons-chung-chi]]: Add-Ons Outage Post-Mortem Result
+- 2019 · [[netflix-2019-data-lineage]]: Lineage cho một công ty không có đường đi chung (Netflix, 2019)
 - 2019 · [[netflix-2019-dblog-cdc]]: DBLog: A Generic Change-Data-Capture Framework
 - 2019 · [[netflix-2019-mezzfs]]: MezzFS: đọc file hàng trăm GB trên S3 mà chỉ tải phần cần (Netflix, 2019)
 - 2019 · [[nubank-2019-on-call-dung-chung]]: How we do On-Call Rotations
@@ -949,18 +951,21 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2020 · [[reddit-2020-chuyen-sang-kubernetes]]: The Great K8S Migration
 - 2020 · [[riotgames-2020-load-test-valorant]]: Scalability and Load Testing for VALORANT
 - 2020 · [[rust-2020-ci-sang-github-actions]]: Rust's CI is moving to GitHub Actions
+- 2020 · [[shopify-2020-data-discovery]]: Tự xây catalog, và chọn cách pull vì các team đang bận (Shopify, 2020)
 - 2020 · [[shopify-2020-monolith-state]]: Under Deconstruction: The State of Shopify's Monolith
 - 2020 · [[shopify-2020-strangler-fig]]: Shopify rút dần class Shop 3.000 dòng bằng strangler fig (Shopify, 2020)
 - 2020 · [[shopify-2020-type-2-dimensional]]: Type 2 dimensional model: giữ lịch sử của một bảng chỉ biết hiện tại (Shopify, 2020)
 - 2020 · [[slack-2020-causal-graph-tracing]]: Slack bỏ mô hình span chuẩn: mỗi span là một dòng phẳng, hỏi bằng SQL (Slack, 2020)
 - 2020 · [[slack-2020-vitess]]: Scaling Datastores at Slack with Vitess
 - 2020 · [[snap-2020-service-mesh-multicloud]]: Từ monolith trên App Engine sang mesh trải hai cloud (Snap, 2020)
+- 2020 · [[spotify-2020-data-discovery]]: Có catalog rồi mà vẫn khó tìm dữ liệu (Spotify, 2020)
 - 2020 · [[stackoverflow-2020-chong-spam]]: How Does Spam Protection Work on Stack Exchange?
 - 2020 · [[stackoverflow-2020-tinh-nang-articles]]: How we built it: our new Articles feature for Stack Overflow for Teams
 - 2020 · [[stripe-2020-payment-api-10-nam]]: Mười năm API thanh toán: thẻ mới là ngoại lệ (Stripe, 2020)
 - 2020 · [[tinder-2020-phoenix-experimentation-phan-3]]: Phoenix — Tinder's Testing Platform, Part III (Metrics System)
 - 2020 · [[tinder-2020-ultimate-load-test]]: The Ultimate Load Test
 - 2020 · [[trendyol-2020-acceptance-test-tren-ci]]: Acceptance Tests On CI Pipeline
+- 2020 · [[uber-2020-data-quality-monitor]]: Một điểm số cho cả bảng, thay vì hàng trăm alert theo cột (Uber, 2020)
 - 2020 · [[uber-2020-doma]]: Introducing Domain-Oriented Microservice Architecture
 - 2020 · [[uber-2020-kafka-da-region]]: Kafka đa region: chuyển consumer sang region khác thì đọc tiếp từ offset nào (Uber, 2020)
 - 2020 · [[uber-2020-kappa-backfill-hive]]: Kappa trong production: cho job streaming đọc thẳng từ Hive khi cần backfill (Uber, 2020)
@@ -1074,6 +1079,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2021 · [[shopify-2021-live-map-flink]]: Live map ngày BFCM: đặt Flink phía trước để hệ cũ chỉ còn xử lý 1% (Shopify, 2021)
 - 2021 · [[shopify-2021-proxysql-query-rules]]: Query rule động trên hàng nghìn ProxySQL của Shopify (Shopify, 2021)
 - 2021 · [[shopify-2021-tokenization-xoa-pii]]: Xoá PII ở Shopify: xoá một mapping thay vì xoá trong warehouse (Shopify, 2021)
+- 2021 · [[slack-2021-data-lineage]]: Lineage từ chính câu SQL đã chạy (Slack, 2021)
 - 2021 · [[slack-2021-su-co-4-1-2021]]: Slack's Outage on January 4th 2021
 - 2021 · [[slack-2021-websocket-sang-envoy]]: Migrating Millions of Concurrent Websockets to Envoy
 - 2021 · [[soundcloud-2021-bff]]: Service Architecture at SoundCloud — Part 1: Backends for Frontends
@@ -1091,6 +1097,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2021 · [[twitter-2021-security-keys]]: How we rolled out security keys at Twitter
 - 2021 · [[twosigma-2021-admire-migrations]]: ADMIRE: A Product-Driven Approach to Automating Migrations
 - 2021 · [[uber-2021-cadence-multi-tenant]]: Cadence: để một khách ồn ào không làm mọi workflow khác chậm theo (Uber, 2021)
+- 2021 · [[uber-2021-data-quality-platform]]: Từ một test fail tới một incident được đóng (Uber, 2021)
 - 2021 · [[uber-2021-dynamodb-sang-docstore]]: Đổi database dưới sổ cái: 250 tỉ bản ghi, chứng minh bằng checksum (Uber, 2021)
 - 2021 · [[uber-2021-exactly-once-quang-cao]]: Đếm click quảng cáo đúng một lần qua Flink, Kafka và Pinot (Uber, 2021)
 - 2021 · [[uber-2021-flipr-dynamic-config]]: Flipr: config động cho 700 service của Uber (Uber, 2021)
@@ -1154,6 +1161,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2022 · [[instacart-2022-embeddings-search]]: How Instacart Uses Embeddings to Improve Search Relevance
 - 2022 · [[janestreet-2022-magic-trace]]: Magic-trace: Diagnosing tricky performance issues easily with Intel Processor Trace
 - 2022 · [[jepsen-2022-redpanda-21-10-1]]: Jepsen: Redpanda 21.10.1
+- 2022 · [[linkedin-2022-data-health-monitor]]: Giám sát mọi dataset mà không ai phải đăng ký (LinkedIn, 2022)
 - 2022 · [[linkedin-2022-hodor-overload]]: Hodor: phát hiện và xử lý quá tải trong microservice JVM (LinkedIn, 2022)
 - 2022 · [[linkedin-2022-mysql-orchestrator]]: Bốn chỗ orchestrator quyết định sai khi MySQL dùng chung (LinkedIn, 2022)
 - 2022 · [[linkedin-2022-near-realtime-features]]: Near real-time features for near real-time personalization

@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "3. Vận hành & độ tin cậy"
 url: "https://engineering.grab.com/data-mesh-at-grab-part-three"
 tags: "Data mesh, Data contract, Data quality, Data downtime, Incident, RCA, Auto-remediation, Airflow, Lineage, MTTR"
-concepts: ["pipeline-du-lieu-va-analytics", "tu-dong-hoa-van-hanh", "xu-ly-su-co-va-on-call"]
+concepts: ["pipeline-du-lieu-va-analytics", "tu-dong-hoa-van-hanh", "xu-ly-su-co-va-on-call", "data-quality-va-catalog"]
 fulltext: true
 ---
 # Data Mesh at Grab (Part III): Operationalizing data reliability with automated DPIs
@@ -40,5 +40,6 @@ fulltext: true
 - So với [[linkedin-2019-data-pipeline-monitoring]] (2019): cùng hướng đo theo dataset thay vì pass/fail của job, Grab đi thêm tới vòng đời incident và tự sửa.
 
 ## Liên quan
+- [[data-quality-va-catalog]]
 - Cùng công ty: [[grab-2016-rails-sang-go]] · [[grab-2017-aws]] · [[grab-2018-grab-kit]] · [[grab-2019-bulkhead-fallback]] · [[grab-2022-orders-oltp-olap]] · [[grab-2022-search-revamp]] · [[grab-2024-migrate-streaming]] · [[grab-2025-counter-service-rust]] · [[grab-2026-data-lake-iceberg]]
 - [[pipeline-du-lieu-va-analytics]] · [[tu-dong-hoa-van-hanh]] · [[xu-ly-su-co-va-on-call]]
