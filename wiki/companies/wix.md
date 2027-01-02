@@ -26,6 +26,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 
 ## Concept liên quan
 - [[cache-va-invalidation]]
+- [[cdn-va-edge]]
 - [[chon-database-theo-workload]]
 - [[ci-va-build-quy-mo-lon]]
 - [[deploy-va-release-an-toan]]

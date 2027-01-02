@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "3. Vận hành & độ tin cậy"
 url: "https://www.fastly.com/blog/using-gini-coefficient-plan-edge-capacity"
 tags: "Capacity planning, CDN, POP, Cache hit ratio, Gini coefficient, Robust regression, Headroom, Seasonal naive"
-concepts: ["chi-phi-ha-tang", "cache-va-invalidation", "hot-partition-va-thundering-herd"]
+concepts: ["chi-phi-ha-tang", "cache-va-invalidation", "hot-partition-va-thundering-herd", "cdn-va-edge"]
 fulltext: true
 ---
 # Using the Gini Coefficient to Plan Edge Capacity
@@ -39,4 +39,5 @@ fulltext: true
 - Mô hình nhỏ, giải thích được, chạy được kịch bản giả định tức thì có thể tốt hơn mô hình lớn khi những ngày quan trọng là ngày hiếm ([[chi-phi-ha-tang]]).
 
 ## Liên quan
+- [[cdn-va-edge]]
 - [[chi-phi-ha-tang]] · [[cache-va-invalidation]] · [[hot-partition-va-thundering-herd]]

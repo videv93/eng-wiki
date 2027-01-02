@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "3. Hệ phân tán & độ tin cậy"
 url: "https://netflixtechblog.com/content-popularity-for-open-connect-b86d56f613b"
 tags: "CDN, Open Connect, Popularity, Consistent hashing, Replication"
-concepts: ["data-placement-va-locality", "cache-va-invalidation"]
+concepts: ["data-placement-va-locality", "cache-va-invalidation", "cdn-va-edge"]
 fulltext: true
 ---
 # Netflix đặt phim trên CDN theo độ phổ biến của từng file (Netflix, 2017)
@@ -43,5 +43,6 @@ Xếp theo file bỏ bảo đảm một lượt xem chỉ cần một server. Ph
 - Khi cache theo độ phổ biến thì xếp hạng ở đơn vị nhỏ nhất được đọc (vì gộp nhóm kéo theo phần ít dùng).
 
 ## Liên quan
+- [[cdn-va-edge]]
 - [[data-placement-va-locality]] · [[cache-va-invalidation]]
 - [[meta-2018-akkio]] (đặt theo nơi truy cập thay vì độ phổ biến)

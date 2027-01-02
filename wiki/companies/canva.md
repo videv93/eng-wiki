@@ -24,6 +24,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 ## Concept liên quan
 - [[api-gateway-va-bff]]
 - [[cache-va-invalidation]]
+- [[cdn-va-edge]]
 - [[collaborative-editing]]
 - [[deploy-va-release-an-toan]]
 - [[event-driven-va-message-queue]]

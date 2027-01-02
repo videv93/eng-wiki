@@ -186,3 +186,4 @@ Cache là cách rẻ nhất để một DB chịu được lượng đọc tăng
 - Các nguồn đều dùng **lookaside** hoặc cache trong process. Chưa có nguồn nào kể kinh nghiệm write-through hay write-behind ở quy mô lớn (Dropbox write-back là cache đĩa, không phải cache dữ liệu ứng dụng).
 - Hot key: Pinterest nói consistent hashing không giải được; Zalando dùng bounded load; Instagram dùng lease. Chưa nguồn nào so sánh trực tiếp các cách này.
 - Meta: bài gốc 2022 đã có ([[meta-2022-cache-made-consistent]]) và kể cách đo (Polaris) và trace; nhưng consistency API cấp cao chỉ được nêu là việc sắp làm, chưa có nguồn mô tả.
+- Liên hệ: [[cdn-va-edge]] (cache ở PoP, và khi nào HTML cache được).

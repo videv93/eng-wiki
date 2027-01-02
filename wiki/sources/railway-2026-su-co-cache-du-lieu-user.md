@@ -8,7 +8,7 @@ assessed_by: wiki
 roadmap: "3. Vận hành & độ tin cậy"
 url: "https://blog.railway.com/p/incident-report-march-30-2026-authenticated-user-data-cached"
 tags: "Postmortem, CDN, Cache, Rò rỉ dữ liệu, Rollout"
-concepts: ["cache-va-invalidation", "su-co-va-postmortem", "deploy-va-release-an-toan"]
+concepts: ["cache-va-invalidation", "su-co-va-postmortem", "deploy-va-release-an-toan", "cdn-va-edge"]
 fulltext: true
 ---
 # Incident Report: March 30th, 2026 — Authenticated user data cached
@@ -36,5 +36,6 @@ fulltext: true
 - 32 phút từ deploy tới phát hiện: chưa có tín hiệu tự động cho "response bị cache sai" ([[su-co-va-postmortem]]).
 
 ## Liên quan
+- [[cdn-va-edge]]
 - [[railway-2026-su-co-us-east]] (network incident cùng năm)
 - [[cache-va-invalidation]] · [[su-co-va-postmortem]] · [[deploy-va-release-an-toan]]

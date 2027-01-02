@@ -3867,6 +3867,36 @@ for k, add, story in [
 ]:
     name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
 
+# Đợt 107 (2027-01-01): topic CDN và edge; 7 bài của 6 công ty
+for k, add, story in [
+ ("dropbox", [
+  (2016, "3. Quy mô lớn", "14 PoP tự dựng, edge proxy kết thúc TLS gần user.", "dropbox-2017-edge-network"),
+  (2018, "3. Quy mô lớn", "20 PoP; thử chọn PoP bằng số đo từ desktop client.", "dropbox-2018-traffic-infrastructure"),
+  ],
+ " Về edge, từ 2014 tới 2016 Dropbox đi từ 5 lên 14 PoP [[dropbox-2017-edge-network]], rồi tới 2018 thì bài toán khó chuyển sang chọn PoP nào cho user [[dropbox-2018-traffic-infrastructure]]."),
+ ("spotify", [
+  (2020, "3. Quy mô lớn", "Gom CDN của các squad về một đường tự phục vụ trên Fastly.", "spotify-2020-cdn-services"),
+  ],
+ " Năm 2020, Spotify gom CDN của các squad về một đường chung trên Fastly [[spotify-2020-cdn-services]]."),
+ ("shopify", [
+  (2022, "3. Quy mô lớn", "Möbius: hơn sáu đường vào gộp thành một edge.", "shopify-2022-mobius-unified-edge"),
+  ],
+ " Năm 2022, hơn sáu đường traffic vào Shopify được gộp thành một edge [[shopify-2022-mobius-unified-edge]]."),
+ ("discord", [
+  (2025, "4. Điều chỉnh", "Bắt đầu dời voice và video sang edge của Cloudflare.", "discord-2026-voice-edge"),
+  ],
+ " Từ 2025, voice và video dời dần sang edge của Cloudflare, và Discord học được rằng PoP gần nhất chưa chắc tốt nhất [[discord-2026-voice-edge]]."),
+ ("railway", [
+  (2026, "3. Quy mô lớn", "Hikari: CDN tự xây, luật ở edge chạy bằng WASM.", "railway-2026-cdn-rust-wasm"),
+  ],
+ " Giữa năm 2026, Railway thay CDN mua ngoài bằng CDN tự xây [[railway-2026-cdn-rust-wasm]]."),
+ ("cloudflare", [
+  (2026, "4. Điều chỉnh", "Server thế hệ 13: gấp đôi core, chạy trên proxy viết lại bằng Rust.", "cloudflare-2026-gen13-servers"),
+  ],
+ " Năm 2026, server thế hệ 13 đổi cache lấy core, và chỉ làm được vì proxy đã viết lại bằng Rust [[cloudflare-2026-gen13-servers]]."),
+]:
+    name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
+
 for slug, (name, story, rows) in C.items():
     p = W / "companies" / f"{slug}.md"
     srcs = sorted({r[3] for r in rows}); assert all(s in src for s in srcs), slug

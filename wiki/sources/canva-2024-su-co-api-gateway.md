@@ -9,7 +9,7 @@ assessed_by: wiki   # sheet "Roadmap đọc" không có stage/difficulty
 roadmap: "3. Vận hành & độ tin cậy"
 url: "https://www.canva.dev/blog/engineering/canva-incident-report-api-gateway-outage/"
 tags: "Postmortem, Thundering herd, API Gateway, CDN"
-concepts: ["su-co-va-postmortem", "hot-partition-va-thundering-herd", "deploy-va-release-an-toan", "cache-va-invalidation", "load-shedding-va-backpressure", "api-gateway-va-bff"]
+concepts: ["su-co-va-postmortem", "hot-partition-va-thundering-herd", "deploy-va-release-an-toan", "cache-va-invalidation", "load-shedding-va-backpressure", "api-gateway-va-bff", "cdn-va-edge"]
 fulltext: true
 ---
 # Canva incident report: API Gateway outage
@@ -53,3 +53,4 @@ fulltext: true
 - [[cache-va-invalidation]]
 - [[load-shedding-va-backpressure]]
 - [[api-gateway-va-bff]]
+- [[cdn-va-edge]]

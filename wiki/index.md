@@ -13,6 +13,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - [[batching-va-round-trip]]: Batching và khấu hao round-trip
 - [[cache-va-invalidation]]: Cache và invalidation
 - [[cdc-va-lakehouse]]: CDC và lakehouse
+- [[cdn-va-edge]]: CDN và edge
 - [[cell-based-va-blast-radius]]: Cell-based và blast radius
 - [[chi-phi-ha-tang]]: Chi phí hạ tầng và build vs buy
 - [[chon-database-theo-workload]]: Chọn database theo workload
@@ -125,18 +126,18 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - [[clearstreet]]: Clear Street (2020–2020, 1 nguồn)
 - [[clerk]]: Clerk (2026–2026, 1 nguồn)
 - [[clickhouse]]: ClickHouse (2023–2026, 9 nguồn)
-- [[cloudflare]]: Cloudflare (2017–2026, 22 nguồn)
+- [[cloudflare]]: Cloudflare (2017–2026, 23 nguồn)
 - [[cockroach-labs]]: Cockroach Labs (2016–2026, 4 nguồn)
 - [[coinbase]]: Coinbase (2018–2026, 6 nguồn)
 - [[dagger]]: Dagger (2024–2024, 1 nguồn)
 - [[deliveroo]]: Deliveroo (2019–2019, 1 nguồn)
 - [[deno]]: Deno (2023–2024, 4 nguồn)
-- [[discord]]: Discord (2017–2026, 14 nguồn)
+- [[discord]]: Discord (2017–2026, 15 nguồn)
 - [[disney-hotstar]]: Disney Hotstar (2018–2020, 6 nguồn)
 - [[doordash]]: DoorDash (2018–2026, 11 nguồn)
 - [[doximity]]: Doximity (2022–2026, 5 nguồn)
 - [[dream11]]: Dream11 (2019–2022, 5 nguồn)
-- [[dropbox]]: Dropbox (2014–2026, 33 nguồn)
+- [[dropbox]]: Dropbox (2014–2026, 35 nguồn)
 - [[duckdb]]: DuckDB Labs (2021–2026, 6 nguồn)
 - [[ebay]]: eBay (2019–2026, 7 nguồn)
 - [[elastic]]: Elastic (2026–2026, 2 nguồn)
@@ -215,7 +216,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - [[qdrant]]: Qdrant (2025–2026, 2 nguồn)
 - [[quantcast]]: Quantcast (2016–2016, 1 nguồn)
 - [[quora]]: Quora (2013–2021, 5 nguồn)
-- [[railway]]: Railway (2022–2026, 7 nguồn)
+- [[railway]]: Railway (2022–2026, 8 nguồn)
 - [[reddit]]: Reddit (2017–2024, 4 nguồn)
 - [[redis]]: Redis (2026–2026, 1 nguồn)
 - [[redpanda]]: Redpanda (2022–2026, 7 nguồn)
@@ -228,13 +229,13 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - [[salesforce]]: Salesforce (2017–2026, 9 nguồn)
 - [[scylladb]]: ScyllaDB (2026–2026, 8 nguồn)
 - [[segment]]: Segment (2017–2018, 6 nguồn)
-- [[shopify]]: Shopify (2017–2026, 25 nguồn)
+- [[shopify]]: Shopify (2017–2026, 26 nguồn)
 - [[slack]]: Slack (2016–2026, 27 nguồn)
 - [[slalom]]: Slalom Build (2016–2019, 4 nguồn)
 - [[snap]]: Snap (2020–2020, 1 nguồn)
 - [[snowflake]]: Snowflake (2026–2026, 2 nguồn)
 - [[soundcloud]]: SoundCloud (2014–2021, 10 nguồn)
-- [[spotify]]: Spotify (2019–2026, 13 nguồn)
+- [[spotify]]: Spotify (2019–2026, 14 nguồn)
 - [[square]]: Square (2018–2018, 1 nguồn)
 - [[stack-overflow]]: Stack Overflow (2009–2026, 19 nguồn)
 - [[stripe]]: Stripe (2017–2026, 15 nguồn)
@@ -571,6 +572,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2017 · [[discord-2017-billions-messages]]: How Discord Stores Billions of Messages
 - 2017 · [[discord-2017-elixir-5m-users]]: How Discord Scaled Elixir to 5,000,000 Concurrent Users
 - 2017 · [[dropbox-2017-backbone-network]]: Infrastructure update: evolution of the Dropbox backbone network
+- 2017 · [[dropbox-2017-edge-network]]: Từ 5 lên 14 PoP, và vì sao peering quan trọng như vị trí (Dropbox, 2017)
 - 2017 · [[dropbox-2017-stormcrow-feature-gate]]: Stormcrow: feature gate cho mọi hệ thống ở Dropbox (Dropbox, 2017)
 - 2017 · [[etcd-2017-trien-khai-tren-aws]]: Deployment of etcd on AWS EC2
 - 2017 · [[etsy-2017-consistent-hashing-cache-smearing]]: How Etsy caches: hashing, Ketama, and cache smearing
@@ -658,6 +660,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2018 · [[dropbox-2018-cross-shard-transactions]]: Cross Shard Transactions at 10 Million Requests Per Second
 - 2018 · [[dropbox-2018-migrate-python-3]]: How we rolled out one of the largest Python 3 migrations ever
 - 2018 · [[dropbox-2018-smr-magic-pocket]]: Đĩa SMR rẻ hơn nếu phần mềm chịu ghi tuần tự (Dropbox, 2018)
+- 2018 · [[dropbox-2018-traffic-infrastructure]]: Đưa user tới đúng PoP khó hơn dựng PoP (Dropbox, 2018)
 - 2018 · [[expedia-2018-api-gateway-authn-authz]]: Using API Gateway for Authorization and Authentication
 - 2018 · [[expedia-2018-cassandra-sang-dynamodb]]: DynamoDB: Why migrate to DynamoDB from Cassandra?
 - 2018 · [[expedia-2018-dynamodb-data-modeling]]: DynamoDB: data modeling bắt đầu từ access pattern (Expedia, 2018)
@@ -957,6 +960,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2020 · [[slack-2020-causal-graph-tracing]]: Slack bỏ mô hình span chuẩn: mỗi span là một dòng phẳng, hỏi bằng SQL (Slack, 2020)
 - 2020 · [[slack-2020-vitess]]: Scaling Datastores at Slack with Vitess
 - 2020 · [[snap-2020-service-mesh-multicloud]]: Từ monolith trên App Engine sang mesh trải hai cloud (Snap, 2020)
+- 2020 · [[spotify-2020-cdn-services]]: Gom CDN về một mối mà không bắt team nào phải theo (Spotify, 2020)
 - 2020 · [[spotify-2020-data-discovery]]: Có catalog rồi mà vẫn khó tìm dữ liệu (Spotify, 2020)
 - 2020 · [[stackoverflow-2020-chong-spam]]: How Does Spam Protection Work on Stack Exchange?
 - 2020 · [[stackoverflow-2020-tinh-nang-articles]]: How we built it: our new Articles feature for Stack Overflow for Teams
@@ -1212,6 +1216,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2022 · [[shopify-2022-chung-chi-goc-het-han]]: Chứng chỉ gốc hết hạn, và lệnh lock deploy cứu cả platform (Shopify, 2022)
 - 2022 · [[shopify-2022-dependency-confusion]]: Shopify vá dependency confusion cho 600 ứng dụng Ruby (Shopify, 2022)
 - 2022 · [[shopify-2022-double-entry-transition-tables]]: Double entry transition table: đếm state theo thời gian bằng phép cộng (Shopify, 2022)
+- 2022 · [[shopify-2022-mobius-unified-edge]]: Sáu đường vào gộp còn một (Shopify, 2022)
 - 2022 · [[slack-2022-circuit-breaker-ci]]: Circuit breaker ở orchestration layer cho CI/CD (Slack, 2022)
 - 2022 · [[slack-2022-self-driving-kafka]]: Building Self-driving Kafka clusters using open source components
 - 2022 · [[slack-2022-su-co-2-22-22]]: Slack's Incident on 2-22-22
@@ -1672,6 +1677,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2026 · [[clickhouse-2026-wal-rus]]: Why we rewrote WAL-G for Postgres backups in Rust: Meet WAL-RUS
 - 2026 · [[cloudflare-2026-500-tbps-16-nam]]: 500 Tbps of capacity: 16 years of scaling our global network
 - 2026 · [[cloudflare-2026-dnssec-de-tld]]: When DNSSEC goes wrong: how we responded to the .de TLD outage
+- 2026 · [[cloudflare-2026-gen13-servers]]: CPU gấp đôi core chỉ có ích khi phần mềm bớt cần cache (Cloudflare, 2026)
 - 2026 · [[cloudflare-2026-scaling-security-scans]]: Scaling Security Insights: how we achieved a 10x increase in global scanning capacity
 - 2026 · [[cloudflare-2026-vinext-nextjs-bang-ai]]: How we rebuilt Next.js with AI in one week
 - 2026 · [[cloudflare-2026-workflows-v2]]: Rearchitecting the Workflows control plane for the agentic era
@@ -1684,6 +1690,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2026 · [[discord-2026-osprey-rule-engine]]: Osprey: Open Sourcing our Rule Engine
 - 2026 · [[discord-2026-tracing-elixir]]: Tracing Discord's Elixir Systems (Without Melting Everything)
 - 2026 · [[discord-2026-tu-dong-hoa-scylladb]]: How Discord Automates ScyllaDB Clusters at Scale
+- 2026 · [[discord-2026-voice-edge]]: PoP gần nhất chưa chắc là PoP tốt nhất (Discord, 2026)
 - 2026 · [[discord-2026-voice-outage]]: You've Got (Too Much) Mail: Behind the Scenes of the 3/25/26 Voice Outage
 - 2026 · [[doordash-2026-don-feature-flag-bang-agent]]: Automating Feature-Flag Cleanup at Scale with a Multi-Agent LLM System
 - 2026 · [[doordash-2026-tin-ai-code-reviewer]]: How we learned to trust our AI code reviewer at DoorDash
@@ -1812,6 +1819,7 @@ Mục lục wiki. Đọc file này đầu tiên khi query.
 - 2026 · [[pulumi-2026-pr-preview-kubernetes]]: Building Kubernetes PR Previews with Shared Pulumi Components
 - 2026 · [[pytorch-2026-media-processing]]: Evolution of the PyTorch Media Processing Landscape
 - 2026 · [[qdrant-2026-filtered-vector-search-acorn]]: Filtered Vector Search: What ACORN Fixes, and What Fixes ACORN
+- 2026 · [[railway-2026-cdn-rust-wasm]]: Tự xây CDN, bắt đầu từ cách deploy (Railway, 2026)
 - 2026 · [[railway-2026-frontend-bo-nextjs]]: Moving Railway's Frontend Off Next.js
 - 2026 · [[railway-2026-gcp-khoa-tai-khoan]]: Google Cloud khoá tài khoản, và cache định tuyến hết hạn kéo sập cả phần không ở GCP (Railway, 2026)
 - 2026 · [[railway-2026-su-co-cache-du-lieu-user]]: Incident Report: March 30th, 2026 — Authenticated user data cached

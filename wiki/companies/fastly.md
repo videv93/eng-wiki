@@ -18,5 +18,6 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 
 ## Concept liên quan
 - [[cache-va-invalidation]]
+- [[cdn-va-edge]]
 - [[chi-phi-ha-tang]]
 - [[hot-partition-va-thundering-herd]]

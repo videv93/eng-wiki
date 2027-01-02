@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "1. Bức tranh tổng thể"
 url: "https://www.wix.engineering/post/how-we-improved-website-performance-by-evolving-our-infrastructure"
 tags: "Core Web Vitals, CSR sang SSR, HTML cache, Varnish, Kafka invalidation, Visitor-specific data, ETag, CDN, Brotli, HTTP/2, Multi-region"
-concepts: ["cache-va-invalidation", "scale-doc-truoc", "do-tin-cay-va-multi-region", "kien-truc-frontend"]
+concepts: ["cache-va-invalidation", "scale-doc-truoc", "do-tin-cay-va-multi-region", "kien-truc-frontend", "cdn-va-edge"]
 fulltext: true
 ---
 # How We Improved Website Performance by Evolving Our Infrastructure
@@ -41,5 +41,6 @@ fulltext: true
 
 ## Liên quan
 - [[kien-truc-frontend]]
+- [[cdn-va-edge]]
 - [[wix-2022-cache-cross-region]] · [[wix-2021-velo-nhieu-container]] · [[wix-2020-6-event-driven-patterns-phan-1]]
 - [[cache-va-invalidation]] · [[scale-doc-truoc]] · [[do-tin-cay-va-multi-region]]

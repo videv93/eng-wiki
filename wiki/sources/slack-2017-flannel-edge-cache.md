@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "2. Lõi dữ liệu & mở rộng"
 url: "https://slack.engineering/flannel-an-application-level-edge-cache-to-make-slack-scale/"
 tags: "Flannel, edge cache, application-level cache, rtm.start, lazy loading, WebSocket, consistent hashing, team affinity, reconnect storm, proactive push, pub/sub, fan-out at edge"
-concepts: ["cache-va-invalidation", "realtime-va-fan-out", "hot-partition-va-thundering-herd"]
+concepts: ["cache-va-invalidation", "realtime-va-fan-out", "hot-partition-va-thundering-herd", "cdn-va-edge"]
 fulltext: true
 ---
 # Flannel: An Application-Level Edge Cache to Make Slack Scale
@@ -36,6 +36,7 @@ fulltext: true
 - Gom người dùng có chung dữ liệu vào cùng một node cache (affinity) vừa tăng hit vừa làm cache thành lớp đỡ bão kết nối lại.
 
 ## Liên quan
+- [[cdn-va-edge]]
 - [[cache-va-invalidation]] · [[realtime-va-fan-out]] · [[hot-partition-va-thundering-herd]]
 - Cùng công ty: [[slack-2016-php]] · [[slack-2023-kien-truc-cell]]
 - Fan-out ở tầng gần client: [[hotstar-2019-pubsub-50m-ket-noi]]

@@ -412,6 +412,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[batching-va-round-trip]]
 - [[cache-va-invalidation]]
 - [[cdc-va-lakehouse]]
+- [[cdn-va-edge]]
 - [[chi-phi-ha-tang]]
 - [[chon-database-theo-workload]]
 - [[ci-va-build-quy-mo-lon]]
