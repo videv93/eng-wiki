@@ -1,7 +1,7 @@
 ---
 type: concept
 name: RPC và schema evolution
-sources: [meta-2014-fbthrift, linkedin-2015-restli-2x-nang-cap-giao-thuc, meta-2015-flatbuffers-android, stripe-2017-api-versioning, deliveroo-2019-protobuf-schema-kafka, dropbox-2019-courier-grpc, bytedance-2021-kitex-netpoll-serialization, cloudflare-2021-rest-sang-grpc-kubernetes, vitess-2021-protobuf-generator-go, uber-2022-push-platform-grpc, linkedin-2022-versioning-marketing-api, meta-2022-tulip, linkedin-2023-protobuf-trong-restli, bytedance-2024-kitex-performance, warpstream-2025-schema-linking, uber-2026-grpc-opensearch]
+sources: [meta-2014-fbthrift, linkedin-2015-restli-2x-nang-cap-giao-thuc, meta-2015-flatbuffers-android, stripe-2017-api-versioning, deliveroo-2019-protobuf-schema-kafka, dropbox-2019-courier-grpc, bytedance-2021-kitex-netpoll-serialization, cloudflare-2021-rest-sang-grpc-kubernetes, vitess-2021-protobuf-generator-go, uber-2022-push-platform-grpc, linkedin-2022-versioning-marketing-api, meta-2022-tulip, linkedin-2023-protobuf-trong-restli, bytedance-2024-kitex-performance, warpstream-2025-schema-linking, uber-2026-grpc-opensearch, grab-2019-context-deadline, hostedgraphite-2020-grpc-deadline]
 ---
 # RPC và schema evolution
 
@@ -17,6 +17,8 @@ Trang này gộp hai câu hỏi hay đi cùng nhau: chọn giao thức và đị
 - **2017 · Stripe:** gần một trăm breaking change trong sáu năm, mỗi cái là một module đổi response từ bản mới về bản cũ. [[stripe-2017-api-versioning]]
 - **2019 · Deliveroo:** CI chặn việc đổi số hoặc kiểu của field Protobuf; mỗi topic Kafka gắn với một schema. [[deliveroo-2019-protobuf-schema-kafka]]
 - **2019 · Dropbox:** Courier bọc gRPC, buộc mọi service khai báo deadline; chọn gRPC chủ yếu vì đã có sẵn protobuf. [[dropbox-2019-courier-grpc]]
+- **2019 · Grab:** `context` của Go mang deadline qua từng service; service dưới phải tự kiểm để dừng sớm. [[grab-2019-context-deadline]]
+- **2020 · Hosted Graphite:** deadline của gRPC không gỡ được chỗ kẹt khi TCP send buffer đầy. [[hostedgraphite-2020-grpc-deadline]]
 - **2021 · ByteDance:** Kitex giữ nguyên định dạng Thrift, tính trước kích thước message để cấp phát một lần. [[bytedance-2021-kitex-netpoll-serialization]]
 - **2021 · Cloudflare:** đổi REST sang gRPC, ứng dụng gần như không nhanh hơn, nhưng latency bớt tăng vọt. [[cloudflare-2021-rest-sang-grpc-kubernetes]]
 - **2021 · Vitess:** viết plugin sinh code chạy cạnh trình sinh chính thức, để khỏi kẹt ở một fork Protobuf không ai bảo trì. [[vitess-2021-protobuf-generator-go]]

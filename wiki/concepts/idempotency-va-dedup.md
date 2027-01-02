@@ -1,7 +1,7 @@
 ---
 type: concept
 name: Idempotency và dedup
-sources: [google-2016-distributed-cron, segment-2017-dedup-kafka-rocksdb, airbnb-2019-tranh-thanh-toan-kep, shopify-2019-idempotency-graphql, mercari-2019-giao-dich-thanh-toan, mixpanel-2019-dedup-luc-doc, appian-2019-jepsen-chaos-testing-phan-3, wix-2020-6-event-driven-patterns-phan-2, uber-2021-exactly-once-quang-cao, jepsen-2022-redpanda-21-10-1, warpstream-2024-billing-theo-usage, warpstream-2023-idempotent-producer, warpstream-2024-compacted-topic-hai-luot-doc, shopify-2021-background-jobs, grab-2024-membership-temporal, airbnb-2026-skipper-workflow-engine]
+sources: [google-2016-distributed-cron, segment-2017-dedup-kafka-rocksdb, airbnb-2019-tranh-thanh-toan-kep, shopify-2019-idempotency-graphql, mercari-2019-giao-dich-thanh-toan, mixpanel-2019-dedup-luc-doc, appian-2019-jepsen-chaos-testing-phan-3, wix-2020-6-event-driven-patterns-phan-2, uber-2021-exactly-once-quang-cao, jepsen-2022-redpanda-21-10-1, warpstream-2024-billing-theo-usage, warpstream-2023-idempotent-producer, warpstream-2024-compacted-topic-hai-luot-doc, shopify-2021-background-jobs, grab-2024-membership-temporal, airbnb-2026-skipper-workflow-engine, amazon-2019-timeout-retry-jitter, zalando-2023-chon-timeout]
 ---
 # Idempotency và dedup
 
@@ -18,11 +18,13 @@ Client gửi một request rồi bị timeout. Nó không biết việc đã xon
 - **2019 · Mercari:** chốt ID giao dịch thành một pha riêng trước mọi thao tác. [[mercari-2019-giao-dich-thanh-toan]]
 - **2019 · Mixpanel:** nhận hết, đánh dấu bản trùng lúc compaction, bỏ qua lúc đọc; không có giới hạn cửa sổ. [[mixpanel-2019-dedup-luc-doc]]
 - **2019 · Appian:** thư viện client tự retry ghi một message hai lần; hệ bỏ qua bản thừa nhưng tự kẹt hơn hai phút. [[appian-2019-jepsen-chaos-testing-phan-3]]
+- **2019 · Amazon:** API có side effect chỉ retry được khi idempotent, ví dụ token của EC2 RunInstances. [[amazon-2019-timeout-retry-jitter]]
 - **2020 · Wix:** khi mọi consumer đều phải tự dedup thì chuyển sang phát event trong transaction của Kafka. [[wix-2020-6-event-driven-patterns-phan-2]]
 - **2021 · Uber:** transaction chỉ bao được Flink và Kafka; ra ngoài thì dựa vào record UUID. [[uber-2021-exactly-once-quang-cao]]
 - **2021 · Shopify:** worker im lặng thì phải chọn: có thể chạy hai lần hoặc có thể không chạy; chọn chạy lại thì job phải idempotent. [[shopify-2021-background-jobs]]
 - **2022 · Jepsen (Redpanda):** ghi trùng ngay với cấu hình mặc định, vì client bật idempotence mà server chưa bật. [[jepsen-2022-redpanda-21-10-1]]
 - **2023 · WarpStream:** Agent ghi cả batch trùng; metadata store so số thứ tự lúc commit và không bao giờ trả batch trùng cho consumer. [[warpstream-2023-idempotent-producer]]
+- **2023 · Zalando:** `Idempotency-Key` để retry thao tác ghi sau timeout. [[zalando-2023-chon-timeout]]
 - **2024 · WarpStream:** metering luôn nghiêng về gửi lại, để hệ billing dedup bằng idempotency key. [[warpstream-2024-billing-theo-usage]]
 - **2024 · WarpStream:** dedup theo key bằng hai lượt đọc và một bảng hash: 128 MB nhớ được hơn 5 triệu key. [[warpstream-2024-compacted-topic-hai-luot-doc]]
 - **2024 · Grab:** retry cả bước sinh key mới nên quyền lợi bị trao hai lần; chuyển key vào state của workflow. [[grab-2024-membership-temporal]]

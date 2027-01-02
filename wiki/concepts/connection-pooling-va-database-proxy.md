@@ -1,7 +1,7 @@
 ---
 type: concept
 name: Connection pooling và database proxy
-sources: [uber-2016-postgres-sang-mysql, airbnb-2016-maxscale-proxy, gocardless-2017-incident-postgres, zalando-2020-pgbouncer-kubernetes, shopify-2021-proxysql-query-rules, planetscale-2023-vitess-settings-pool, neon-2023-giam-round-trip-ket-noi, notion-2023-great-re-shard, figma-2023-db-growing-pains, shopify-2026-redis-sang-mysql, triggerdev-2026-nang-cap-db-56tb, inngest-2026-su-co-thang-9, github-2018-mysql-ha, yelp-2020-mysql-failover, github-2020-su-co-mysql1]
+sources: [uber-2016-postgres-sang-mysql, airbnb-2016-maxscale-proxy, gocardless-2017-incident-postgres, zalando-2020-pgbouncer-kubernetes, shopify-2021-proxysql-query-rules, planetscale-2023-vitess-settings-pool, neon-2023-giam-round-trip-ket-noi, notion-2023-great-re-shard, figma-2023-db-growing-pains, shopify-2026-redis-sang-mysql, triggerdev-2026-nang-cap-db-56tb, inngest-2026-su-co-thang-9, github-2018-mysql-ha, yelp-2020-mysql-failover, github-2020-su-co-mysql1, grab-2018-database-timeout-rails, scylladb-2026-connection-storm]
 ---
 # Connection pooling và database proxy
 
@@ -14,6 +14,7 @@ Connection tới database là tài nguyên có trần, thường cạn trước 
 - **2016 · Airbnb:** fork MaxScale để thêm pool, giữ liên kết tới khi transaction commit. [[airbnb-2016-maxscale-proxy]]
 - **2017 · GoCardless:** tạm dừng query ở PgBouncer để đổi primary mà client không thấy lỗi. [[gocardless-2017-incident-postgres]]
 - **2018 · GitHub:** HAProxy sau địa chỉ anycast giấu primary khỏi ứng dụng; đổi lại primary không còn biết ứng dụng nào gọi. [[github-2018-mysql-ha]]
+- **2018 · Grab:** pool giữ kết nối tới database đã chết; request chờ `read_timeout` cộng `connect_timeout`. [[grab-2018-database-timeout-rails]]
 - **2020 · Zalando:** PgBouncer thành component riêng trên Kubernetes; hai instance chung một core vật lý làm latency gần gấp đôi. [[zalando-2020-pgbouncer-kubernetes]]
 - **2020 · Yelp:** ProxySQL giữ connection tới cả primary lẫn replica, nên failover không cần mở connection mới. [[yelp-2020-mysql-failover]]
 - **2020 · GitHub:** ProxySQL sập nhiều lần khi tải lên cao; giới hạn file descriptor thật là 65.536 dù cấu hình hơn một tỉ. [[github-2020-su-co-mysql1]]
@@ -24,6 +25,7 @@ Connection tới database là tài nguyên có trần, thường cạn trước 
 - **2026 · Shopify:** latency ổn và CPU chưa đầy mà vẫn chạm trần; gắn tag vào query và đo ở ProxySQL cho thấy checkout giữ connection quá lâu. [[shopify-2026-redis-sang-mysql]]
 - **2026 · Trigger.dev:** cutover lần đầu thất bại vì connection cũ trong PgBouncer còn giữ username cũ. [[triggerdev-2026-nang-cap-db-56tb]]
 - **2026 · Inngest:** query bị lock giữ hết pool dùng chung; mọi service cùng lỗi, và PgBouncer hồi phục chậm hơn database khoảng mười phút. [[inngest-2026-su-co-thang-9]]
+- **2026 · ScyllaDB:** client nối thẳng tới từng CPU core, nên phần mở kết nối phải chịu được hàng trăm nghìn kết nối. [[scylladb-2026-connection-storm]]
 
 ## Các lựa chọn và đánh đổi
 | Pool ở đâu | Được | Mất | Nguồn |

@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "4. Hạ tầng & vận hành"
 url: "https://stripe.com/en-sg/blog/secret-life-of-dns"
 tags: "DNS, Unbound, AWS VPC, tcpdump, iptables"
-concepts: ["dns-va-network", "su-co-va-postmortem", "observability-va-monitoring"]
+concepts: ["dns-va-network", "su-co-va-postmortem", "observability-va-monitoring", "timeout-va-tail-latency"]
 fulltext: true
 ---
 # Mỗi giờ DNS lỗi vài phút vì một giới hạn không có metric (Stripe, 2019)
@@ -45,5 +45,6 @@ IP nội bộ và IP công khai có hai luật riêng. Unbound tính timeout the
 
 ## Liên quan
 - [[dns-va-network]]
+- [[timeout-va-tail-latency]]
 - [[su-co-va-postmortem]] · [[observability-va-monitoring]]
 - [[linkedin-2025-dns-caching-layer]] (timeout tự điều chỉnh) · [[janestreet-2026-network-maintenance-6-bugs]] (DNS và retry)

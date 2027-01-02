@@ -1,7 +1,7 @@
 ---
 type: concept
 name: Storage engine và compaction
-sources: [meta-2013-rocksdb, yahoo-2015-sherpa-rocksdb, meta-2016-myrocks, yelp-2016-quang-cao-cassandra, meta-2017-innodb-sang-myrocks, indeed-2018-mph-key-value-bat-bien, linkedin-2019-ambry-compaction, quora-2021-hbase-sang-myrocks, uber-2024-myrocks-differential-backup, qdrant-2025-gridstore, cockroach-2026-pebble-value-separation, redpanda-2026-kafka-compaction-lech-replica, scylladb-2026-trie-index, dropbox-2026-compaction-magic-pocket, warpstream-2024-compacted-topic-hai-luot-doc]
+sources: [meta-2013-rocksdb, yahoo-2015-sherpa-rocksdb, meta-2016-myrocks, yelp-2016-quang-cao-cassandra, meta-2017-innodb-sang-myrocks, indeed-2018-mph-key-value-bat-bien, linkedin-2019-ambry-compaction, quora-2021-hbase-sang-myrocks, uber-2024-myrocks-differential-backup, qdrant-2025-gridstore, cockroach-2026-pebble-value-separation, redpanda-2026-kafka-compaction-lech-replica, scylladb-2026-trie-index, dropbox-2026-compaction-magic-pocket, warpstream-2024-compacted-topic-hai-luot-doc, linkedin-2013-numa-zone-reclaim]
 ---
 # Storage engine và compaction
 
@@ -10,6 +10,7 @@ Dưới mọi database là một storage engine quyết định byte nằm ở �
 
 ## Diễn tiến theo thời gian
 - **2013 · Facebook:** RocksDB fork từ LevelDB cho flash: compaction multi-threaded, vì compaction một thread gây write stall và p99 cao; cho chọn đánh đổi giữa read, write và space amplification. [[meta-2013-rocksdb]]
+- **2013 · LinkedIn:** GraphDB tạo nhiều file ngắn hạn làm đầy page cache, kernel dọn nhầm dữ liệu đang dùng; sửa bằng cách dùng lại segment. [[linkedin-2013-numa-zone-reclaim]]
 - **2015 · Yahoo:** đổi storage của Sherpa sang RocksDB; bloom filter và level 0 trong RAM giảm nửa latency đọc, nhưng lúc compaction phải chỉnh thêm nhiều mới ổn định. [[yahoo-2015-sherpa-rocksdb]]
 - **2016 · Facebook:** MyRocks gắn RocksDB vào MySQL để giữ replication và SQL; bỏ được page nén cố định và doublewrite của InnoDB. [[meta-2016-myrocks]]
 - **2016 · Yelp:** thêm mỗi ngày một dòng vào cùng partition của Cassandra vẫn là cập nhật; size-tiered compaction để dữ liệu rải khắp đĩa, đổi sang leveled thì đọc nhanh hẳn. [[yelp-2016-quang-cao-cassandra]]

@@ -8,7 +8,7 @@ assessed_by: wiki
 roadmap: "3. Vận hành & độ tin cậy"
 url: "https://engineering.zalando.com/posts/2026/10/thundering-herd-of-circuit-breakers.html"
 tags: "Circuit breaker, Autoscaling, Thundering herd, Tracing"
-concepts: ["load-shedding-va-backpressure", "hot-partition-va-thundering-herd"]
+concepts: ["load-shedding-va-backpressure", "hot-partition-va-thundering-herd", "timeout-va-tail-latency"]
 fulltext: true
 ---
 # Circuit breaker mở hàng giờ vì tự tạo thundering herd (Zalando, 2026)
@@ -40,4 +40,5 @@ Bài nêu các hướng, không nói đã áp dụng cái nào: autoscale theo �
 - Khi số tổng hợp không giải thích được thì xem nhiều trace cùng trên một trục thời gian (vì đợt ngắn bị trung bình hoá mất).
 
 ## Liên quan
+- [[timeout-va-tail-latency]]
 - [[load-shedding-va-backpressure]] · [[hot-partition-va-thundering-herd]]

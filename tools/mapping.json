@@ -2138,7 +2138,8 @@
   "asos-2021-aks-hieu-nang-phan-2": [
    "migration-khong-downtime",
    "batching-va-round-trip",
-   "dns-va-network"
+   "dns-va-network",
+   "timeout-va-tail-latency"
   ],
   "gojek-2020-giam-sat-airflow": [
    "pipeline-du-lieu-va-analytics",
@@ -2898,7 +2899,8 @@
   "uber-2026-chong-retry-storm": [
    "hot-partition-va-thundering-herd",
    "load-shedding-va-backpressure",
-   "su-co-va-postmortem"
+   "su-co-va-postmortem",
+   "timeout-va-tail-latency"
   ],
   "uber-2026-xu-ly-tai-khoan-thanh-toan": [
    "batching-va-round-trip",
@@ -3314,7 +3316,8 @@
    "nen-tang-noi-bo-cho-service",
    "load-shedding-va-backpressure",
    "migration-khong-downtime",
-   "rpc-va-schema-evolution"
+   "rpc-va-schema-evolution",
+   "timeout-va-tail-latency"
   ],
   "slack-2022-self-driving-kafka": [
    "event-driven-va-message-queue",
@@ -3665,7 +3668,8 @@
   ],
   "janestreet-2015-lower-latency-gc": [
    "he-thong-do-tre-thap",
-   "doi-ngon-ngu-va-runtime"
+   "doi-ngon-ngu-va-runtime",
+   "timeout-va-tail-latency"
   ],
   "hrt-2022-huge-pages-phan-1": [
    "he-thong-do-tre-thap"
@@ -3687,7 +3691,8 @@
    "su-co-va-postmortem",
    "hot-partition-va-thundering-herd",
    "event-driven-va-message-queue",
-   "dns-va-network"
+   "dns-va-network",
+   "timeout-va-tail-latency"
   ],
   "janestreet-2026-flex-model-feature-engineering": [
    "nghien-cuu-dinh-luong-va-backtest",
@@ -4174,7 +4179,8 @@
   ],
   "doordash-2018-enforce-timeout": [
    "load-shedding-va-backpressure",
-   "query-planner-va-hieu-nang-truy-van"
+   "query-planner-va-hieu-nang-truy-van",
+   "timeout-va-tail-latency"
   ],
   "linkedin-2019-followfeed-features-auditing": [
    "nen-tang-ml",
@@ -4188,7 +4194,8 @@
   "linkedin-2018-feed-chiu-tai-dinh": [
    "load-shedding-va-backpressure",
    "load-test-va-capacity",
-   "su-co-va-postmortem"
+   "su-co-va-postmortem",
+   "timeout-va-tail-latency"
   ],
   "linkedin-2019-feed-cong-dong": [
    "nen-tang-ml",
@@ -4254,7 +4261,8 @@
    "sharding-va-tach-database",
    "cache-va-invalidation",
    "nen-tang-ml",
-   "chi-phi-ha-tang"
+   "chi-phi-ha-tang",
+   "timeout-va-tail-latency"
   ],
   "vercel-2026-fluid-compute-moi-hinh-dang": [
    "tach-compute-va-storage",
@@ -5024,7 +5032,8 @@
   "meta-2024-tail-utilization-ads-inference": [
    "load-shedding-va-backpressure",
    "chi-phi-ha-tang",
-   "multi-tenancy-va-co-lap-tenant"
+   "multi-tenancy-va-co-lap-tenant",
+   "timeout-va-tail-latency"
   ],
   "meta-2026-prometheus-backend-aggregation": [
    "nen-tang-ml",
@@ -6178,7 +6187,8 @@
   ],
   "gusto-2025-retry-storm-webhook": [
    "webhook-va-event-delivery",
-   "load-shedding-va-backpressure"
+   "load-shedding-va-backpressure",
+   "timeout-va-tail-latency"
   ],
   "uber-2020-ramen-push-platform": [
    "notification-platform",
@@ -6679,11 +6689,13 @@
   ],
   "allegro-2024-kafka-tail-latency-ebpf": [
    "event-driven-va-message-queue",
-   "he-thong-do-tre-thap"
+   "he-thong-do-tre-thap",
+   "timeout-va-tail-latency"
   ],
   "zalando-2026-thundering-herd-circuit-breaker": [
    "load-shedding-va-backpressure",
-   "hot-partition-va-thundering-herd"
+   "hot-partition-va-thundering-herd",
+   "timeout-va-tail-latency"
   ],
   "monzo-2024-distributed-rate-limiting": [
    "load-shedding-va-backpressure"
@@ -7456,12 +7468,14 @@
   "stripe-2019-dns-vpc-resolver": [
    "dns-va-network",
    "su-co-va-postmortem",
-   "observability-va-monitoring"
+   "observability-va-monitoring",
+   "timeout-va-tail-latency"
   ],
   "github-2019-network-stalls-kubernetes": [
    "dns-va-network",
    "su-co-va-postmortem",
-   "observability-va-monitoring"
+   "observability-va-monitoring",
+   "timeout-va-tail-latency"
   ],
   "grab-2017-dns-go-cgo": [
    "dns-va-network",
@@ -7487,7 +7501,8 @@
   "uber-2019-quic": [
    "transport-protocol",
    "he-thong-do-tre-thap",
-   "cdn-va-edge"
+   "cdn-va-edge",
+   "timeout-va-tail-latency"
   ],
   "loveholidays-2021-http3": [
    "transport-protocol",
@@ -7527,6 +7542,72 @@
   ],
   "cloudflare-2020-quiche-cubic": [
    "transport-protocol"
+  ],
+  "globalpayments-2025-request-hedging": [
+   "timeout-va-tail-latency",
+   "key-value-store"
+  ],
+  "pinterest-2025-search-mot-phan-trieu": [
+   "timeout-va-tail-latency",
+   "ha-tang-tim-kiem",
+   "observability-va-monitoring"
+  ],
+  "zalando-2023-chon-timeout": [
+   "timeout-va-tail-latency",
+   "idempotency-va-dedup"
+  ],
+  "grab-2018-database-timeout-rails": [
+   "timeout-va-tail-latency",
+   "connection-pooling-va-database-proxy",
+   "failover-va-replica",
+   "su-co-va-postmortem"
+  ],
+  "clickhouse-2026-tail-latency-32ms": [
+   "timeout-va-tail-latency",
+   "transport-protocol",
+   "batching-va-round-trip"
+  ],
+  "linkedin-2013-numa-zone-reclaim": [
+   "timeout-va-tail-latency",
+   "storage-engine",
+   "he-thong-do-tre-thap"
+  ],
+  "linkedin-2015-p99-microburst": [
+   "timeout-va-tail-latency",
+   "observability-va-monitoring",
+   "he-thong-do-tre-thap"
+  ],
+  "scylladb-2026-connection-storm": [
+   "timeout-va-tail-latency",
+   "load-shedding-va-backpressure",
+   "hot-partition-va-thundering-herd",
+   "connection-pooling-va-database-proxy"
+  ],
+  "grab-2019-context-deadline": [
+   "timeout-va-tail-latency",
+   "load-shedding-va-backpressure",
+   "rpc-va-schema-evolution"
+  ],
+  "amazon-2019-timeout-retry-jitter": [
+   "timeout-va-tail-latency",
+   "hot-partition-va-thundering-herd",
+   "idempotency-va-dedup",
+   "load-shedding-va-backpressure"
+  ],
+  "netflix-2012-fault-tolerance": [
+   "timeout-va-tail-latency",
+   "load-shedding-va-backpressure",
+   "monolith-va-microservices"
+  ],
+  "hostedgraphite-2020-grpc-deadline": [
+   "timeout-va-tail-latency",
+   "rpc-va-schema-evolution",
+   "transport-protocol",
+   "su-co-va-postmortem"
+  ],
+  "shopify-2020-circuit-breaker-cau-hinh-sai": [
+   "timeout-va-tail-latency",
+   "load-shedding-va-backpressure"
   ]
  },
  "url_slug": {
@@ -9216,7 +9297,20 @@
   "https://about.gitlab.com/blog/2019/11/15/tracking-down-missing-tcp-keepalives/": "gitlab-2019-tcp-keepalive",
   "https://blog.cloudflare.com/cubic-and-hystart-support-in-quiche/": "cloudflare-2020-quiche-cubic",
   "https://tech.loveholidays.com/making-loveholidays-18-faster-with-http-3-1860879528a7": "loveholidays-2021-http3",
-  "https://engineering.zalando.com/posts/2024/06/next-level-customer-experience-with-http3-traffic-engineering.html": "zalando-2024-http3"
+  "https://engineering.zalando.com/posts/2024/06/next-level-customer-experience-with-http3-traffic-engineering.html": "zalando-2024-http3",
+  "https://medium.com/netflix-techblog/fault-tolerance-in-a-high-volume-distributed-system-91ab4faae74a": "netflix-2012-fault-tolerance",
+  "https://www.linkedin.com/blog/engineering/optimization/optimizing-linux-memory-management-low-latency-high-throughput-databases": "linkedin-2013-numa-zone-reclaim",
+  "https://www.linkedin.com/blog/engineering/optimization/who-moved-my-99th-percentile-latency": "linkedin-2015-p99-microburst",
+  "https://engineering.grab.com/deep-dive-into-database-timeouts-in-rails": "grab-2018-database-timeout-rails",
+  "https://engineering.grab.com/context-deadlines-and-how-to-set-them": "grab-2019-context-deadline",
+  "https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/": "amazon-2019-timeout-retry-jitter",
+  "https://shopify.engineering/circuit-breaker-misconfigured": "shopify-2020-circuit-breaker-cau-hinh-sai",
+  "https://blog.hostedgraphite.com/blog/deadlines-lies-and-videotape-the-tale-of-a-grpc-bug": "hostedgraphite-2020-grpc-deadline",
+  "https://engineering.zalando.com/posts/2023/07/all-you-need-to-know-about-timeouts.html": "zalando-2023-chon-timeout",
+  "https://medium.com/pinterest-engineering/debugging-the-one-in-a-million-failure-migrating-pinterests-search-infrastructure-to-kubernetes-bef9af9dabf4": "pinterest-2025-search-mot-phan-trieu",
+  "https://aws.amazon.com/blogs/database/how-global-payments-inc-improved-their-tail-latency-using-request-hedging-with-amazon-dynamodb/": "globalpayments-2025-request-hedging",
+  "https://www.scylladb.com/2026/07/01/cutting-p99-during-connection-storms/": "scylladb-2026-connection-storm",
+  "https://clickhouse.com/blog/chasing-32ms-tail-latency-clickhouse": "clickhouse-2026-tail-latency-32ms"
  },
  "skipped": {
   "https://engineering.zalando.com/posts/2016/07/scaling-our-tech-organization-and-architecture.html": "chỉ là link video talk, không có nội dung",
@@ -9695,6 +9789,7 @@
   "https://www.linkedin.com/blog/engineering/scalability/linkedin-scales-edge-with-azure-front-door": "đợt 107: 901 từ, dưới cổng 1.000 từ",
   "https://github.blog/engineering/infrastructure/enabling-split-authority-dns-with-octodns/": "đợt 108: 910 từ, dưới cổng 1.000 từ; chủ yếu giới thiệu công cụ OctoDNS",
   "https://slack.engineering/from-custom-to-open-scalable-network-probing-and-http-3-readiness-with-prometheus/": "đợt 109: 982 từ, dưới cổng 1.000 từ; chủ yếu kể việc thêm probe HTTP/3 vào Blackbox Exporter, không có số đo",
-  "https://www.alibabacloud.com/blog/best-practices-of-taobao-mobile-for-ietf-quic-in-short-video-scenarios_598999": "đợt 109: 937 từ, dưới cổng 1.000 từ; bài giới thiệu sản phẩm CDN của nhà cung cấp"
+  "https://www.alibabacloud.com/blog/best-practices-of-taobao-mobile-for-ietf-quic-in-short-video-scenarios_598999": "đợt 109: 937 từ, dưới cổng 1.000 từ; bài giới thiệu sản phẩm CDN của nhà cung cấp",
+  "https://www.linkedin.com/blog/engineering/graph-systems/using-set-cover-algorithm-optimize-query-latency-large-scale-distributed": "đợt 110: 990 từ, dưới cổng 1.000 từ"
  }
 }

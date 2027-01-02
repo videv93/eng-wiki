@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "3. Vận hành & độ tin cậy"
 url: "https://engineering.linkedin.com/blog/2018/05/making-linkedin-s-organic-feed-handle-peak-traffic"
 tags: "Load test, Backpressure, Jetty queue, TCP accept backlog, Retry budget per host, Hedged request, GC, QoS metric, Partition placement"
-concepts: ["load-shedding-va-backpressure", "load-test-va-capacity", "su-co-va-postmortem"]
+concepts: ["load-shedding-va-backpressure", "load-test-va-capacity", "su-co-va-postmortem", "timeout-va-tail-latency"]
 fulltext: true
 ---
 # Making LinkedIn's Organic Feed Handle Peak Traffic
@@ -41,5 +41,6 @@ fulltext: true
 - Metric giám sát cũng cần được kiểm lại khi kiến trúc đổi.
 
 ## Liên quan
+- [[timeout-va-tail-latency]]
 - [[linkedin-2016-followfeed]] · [[linkedin-2019-automated-load-testing]] · [[linkedin-2021-capacity-analyzer]] · [[linkedin-2014-gc-optimization]]
 - [[load-shedding-va-backpressure]] · [[load-test-va-capacity]] · [[su-co-va-postmortem]]

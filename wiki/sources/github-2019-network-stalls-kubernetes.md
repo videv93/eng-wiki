@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "4. Hạ tầng & vận hành"
 url: "https://github.blog/engineering/infrastructure/debugging-network-stalls-on-kubernetes/"
 tags: "Kubernetes, Linux kernel, softirq, eBPF, cgroup, cAdvisor"
-concepts: ["dns-va-network", "su-co-va-postmortem", "observability-va-monitoring"]
+concepts: ["dns-va-network", "su-co-va-postmortem", "observability-va-monitoring", "timeout-va-tail-latency"]
 fulltext: true
 ---
 # Network chậm 100 ms, thủ phạm là công cụ đo bộ nhớ (GitHub, 2019)
@@ -49,5 +49,6 @@ Trước đó đã có người thấy cAdvisor tốn CPU, nhưng bỏ qua vì C
 
 ## Liên quan
 - [[dns-va-network]]
+- [[timeout-va-tail-latency]]
 - [[su-co-va-postmortem]] · [[observability-va-monitoring]]
 - [[booking-2017-troubleshooting-dlb]] (health check làm đầy dentry cache) · [[openai-2024-su-co-12-12]] (telemetry làm sập cluster)

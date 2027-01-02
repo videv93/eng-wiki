@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "4. Hạ tầng & vận hành"
 url: "https://www.uber.com/us/en/blog/employing-quic-protocol/"
 tags: "QUIC, TCP, Cronet, Head-of-line blocking, Tail latency, Mobile"
-concepts: ["transport-protocol", "he-thong-do-tre-thap", "cdn-va-edge"]
+concepts: ["transport-protocol", "he-thong-do-tre-thap", "cdn-va-edge", "timeout-va-tail-latency"]
 fulltext: true
 ---
 # Đưa QUIC vào app để bớt tail latency trên sóng di động (Uber, 2019)
@@ -60,5 +60,6 @@ Khoảng 80% session dùng QUIC cho mọi request, 15% lẫn cả hai. Uber đo�
 
 ## Liên quan
 - [[transport-protocol]]
+- [[timeout-va-tail-latency]]
 - [[he-thong-do-tre-thap]] · [[cdn-va-edge]]
 - [[uber-2022-push-platform-grpc]] · [[meta-2020-quic]] · [[dropbox-2023-http3-search]]

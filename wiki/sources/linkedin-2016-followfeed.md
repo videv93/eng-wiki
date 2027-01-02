@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "2. Lõi dữ liệu & mở rộng"
 url: "https://engineering.linkedin.com/blog/2016/03/followfeed--linkedin-s-feed-made-faster-and-smarter"
 tags: "Feed, Fan-out-on-read, Timeline, RocksDB, Over-partitioning, Broker scatter-gather, Kafka ingestion, Relevance on index node, Hedged request, D2"
-concepts: ["realtime-va-fan-out", "sharding-va-tach-database", "cache-va-invalidation", "nen-tang-ml", "chi-phi-ha-tang"]
+concepts: ["realtime-va-fan-out", "sharding-va-tach-database", "cache-va-invalidation", "nen-tang-ml", "chi-phi-ha-tang", "timeout-va-tail-latency"]
 fulltext: true
 ---
 # FollowFeed: LinkedIn's Feed Made Faster and Smarter
@@ -51,5 +51,6 @@ fulltext: true
 
 ## Liên quan
 - [[chi-phi-ha-tang]]
+- [[timeout-va-tail-latency]]
 - [[linkedin-2018-feed-chiu-tai-dinh]] (hai năm sau, chính cơ chế retry này suýt gây death spiral) · [[linkedin-2019-feed-cong-dong]] · [[linkedin-2017-activity-graph-phan-2]] · [[linkedin-2014-galene]] · [[linkedin-2015-kafka-at-scale]]
 - [[realtime-va-fan-out]] · [[sharding-va-tach-database]] · [[cache-va-invalidation]] · [[nen-tang-ml]]

@@ -58,5 +58,6 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[sharding-va-tach-database]]
 - [[stream-processing]]
 - [[su-co-va-postmortem]]
+- [[timeout-va-tail-latency]]
 - [[tracing-phan-tan]]
 - [[tu-dong-hoa-van-hanh]]

@@ -8,7 +8,7 @@ assessed_by: wiki
 roadmap: "2. Lõi dữ liệu & mở rộng"
 url: "https://blog.allegro.tech/2024/03/kafka-performance-analysis.html"
 tags: "Kafka, eBPF, Tail latency, ext4, XFS"
-concepts: ["event-driven-va-message-queue", "he-thong-do-tre-thap"]
+concepts: ["event-driven-va-message-queue", "he-thong-do-tre-thap", "timeout-va-tail-latency"]
 fulltext: true
 ---
 # Truy tail latency của Kafka tới journal của file system (Allegro, 2024)
@@ -50,4 +50,5 @@ Một lần ghi chậm giữ lock của log, các request sau cùng partition x�
 - Khi nghi layer dưới ứng dụng thì dùng dynamic tracing (vì không phải sửa và deploy lại ứng dụng).
 
 ## Liên quan
+- [[timeout-va-tail-latency]]
 - [[event-driven-va-message-queue]] · [[he-thong-do-tre-thap]]

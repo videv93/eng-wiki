@@ -63,4 +63,5 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[service-mesh-va-load-balancing]]
 - [[su-co-va-postmortem]]
 - [[time-series-storage]]
+- [[timeout-va-tail-latency]]
 - [[tu-dong-hoa-van-hanh]]

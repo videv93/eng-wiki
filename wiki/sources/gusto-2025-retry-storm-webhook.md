@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "3. Hệ phân tán & độ tin cậy"
 url: "https://embedded.gusto.com/blog/retry-storms-webhook-queue-latency/"
 tags: "Webhook, Retry storm, Sidekiq, Queue latency, Rate limiter"
-concepts: ["webhook-va-event-delivery", "load-shedding-va-backpressure"]
+concepts: ["webhook-va-event-delivery", "load-shedding-va-backpressure", "timeout-va-tail-latency"]
 fulltext: true
 ---
 # Retry storm trong webhook của Gusto: ngừng gửi tới endpoint đã chết (Gusto, 2025)
@@ -46,5 +46,6 @@ Tắt nhầm sẽ cắt event của một đối tác đang sống. Bài không 
 - Khi tự động tắt thứ gì của khách thì chạy chế độ chỉ ghi log trước (vì ngưỡng sai gây hại lớn hơn queue chậm).
 
 ## Liên quan
+- [[timeout-va-tail-latency]]
 - [[webhook-va-event-delivery]] · [[load-shedding-va-backpressure]]
 - [[upstash-2026-qstash-tin-cay]] (chặn theo host) · [[atlassian-2026-events-rail-webhook]] (giới hạn theo recipient)
