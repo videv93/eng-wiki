@@ -17,4 +17,5 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 | 2015 | 2. Tăng trưởng | DNS fallback trong API client: algolia.net (NSONE) chính, algolianet.com (Route53) dự phòng. | [[algolia-2015-dns-fallback]] |
 
 ## Concept liên quan
+- [[dns-va-network]]
 - [[do-tin-cay-va-multi-region]]

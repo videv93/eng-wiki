@@ -8,7 +8,7 @@ assessed_by: wiki
 roadmap: "3. Vận hành & độ tin cậy"
 url: "https://blog.railway.com/p/incident-report-july-2-2026-us-east-services-outage"
 tags: "Postmortem, Network, BGP, Default route, Trạng thái kẹt"
-concepts: ["su-co-va-postmortem", "do-tin-cay-va-multi-region"]
+concepts: ["su-co-va-postmortem", "do-tin-cay-va-multi-region", "dns-va-network"]
 fulltext: true
 ---
 # Incident Report: July 2, 2026 — US East Services Outage
@@ -43,3 +43,4 @@ fulltext: true
 ## Liên quan
 - [[su-co-va-postmortem]]
 - [[do-tin-cay-va-multi-region]]
+- [[dns-va-network]]

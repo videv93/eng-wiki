@@ -35,6 +35,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 ## Concept liên quan
 - [[ci-va-build-quy-mo-lon]]
 - [[deploy-va-release-an-toan]]
+- [[dns-va-network]]
 - [[doi-ngon-ngu-va-runtime]]
 - [[event-driven-va-message-queue]]
 - [[he-thong-do-tre-thap]]

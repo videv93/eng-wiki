@@ -8,7 +8,7 @@ assessed_by: wiki
 roadmap: "3. Vận hành & độ tin cậy"
 url: "https://blog.cloudflare.com/de-tld-outage-dnssec/"
 tags: "DNS, DNSSEC, Serve stale, Negative Trust Anchor, Dependency ngoài, Postmortem"
-concepts: ["su-co-va-postmortem", "cache-va-invalidation", "do-tin-cay-va-multi-region"]
+concepts: ["su-co-va-postmortem", "cache-va-invalidation", "do-tin-cay-va-multi-region", "dns-va-network"]
 fulltext: true
 ---
 # When DNSSEC goes wrong: how we responded to the .de TLD outage
@@ -40,5 +40,6 @@ fulltext: true
 - Mã lỗi sai làm chậm chẩn đoán cho mọi người ở hạ nguồn ([[su-co-va-postmortem]]).
 
 ## Liên quan
+- [[dns-va-network]]
 - [[cloudflare-2025-outage-dashboard-api]] · [[cloudflare-2025-workers-kv-thiet-ke-lai]]
 - [[su-co-va-postmortem]] · [[cache-va-invalidation]] · [[do-tin-cay-va-multi-region]]

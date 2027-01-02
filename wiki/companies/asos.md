@@ -20,4 +20,5 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 ## Concept liên quan
 - [[batching-va-round-trip]]
 - [[chi-phi-ha-tang]]
+- [[dns-va-network]]
 - [[migration-khong-downtime]]

@@ -24,6 +24,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[cache-va-invalidation]]
 - [[coding-agent-trong-engineering]]
 - [[deploy-va-release-an-toan]]
+- [[dns-va-network]]
 - [[hot-partition-va-thundering-herd]]
 - [[kiem-thu-do-tin-cay]]
 - [[nen-tang-noi-bo-cho-service]]

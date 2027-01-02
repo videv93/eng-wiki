@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "3. Vận hành & độ tin cậy"
 url: "https://www.algolia.com/blog/engineering/dns-fallback-for-better-resilience/"
 tags: "DNS, Fallback, Multi-provider, API client"
-concepts: ["do-tin-cay-va-multi-region"]
+concepts: ["do-tin-cay-va-multi-region", "dns-va-network"]
 fulltext: true
 ---
 # DNS fallback for better resilience
@@ -37,3 +37,4 @@ Tốn thêm công và tiền cho họ, nhưng khách, khách của khách và ch
 
 ## Liên quan
 - [[do-tin-cay-va-multi-region]]
+- [[dns-va-network]]

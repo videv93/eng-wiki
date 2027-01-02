@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "2. Lõi dữ liệu & mở rộng"
 url: "https://engineering.fb.com/2021/05/13/data-center-engineering/bgp/"
 tags: "BGP, Data center routing, AS number, Route summarization, Routing policy, Backup path, BGP agent, Canary, Emulation, NSDI"
-concepts: ["deploy-va-release-an-toan", "do-tin-cay-va-multi-region"]
+concepts: ["deploy-va-release-an-toan", "do-tin-cay-va-multi-region", "dns-va-network"]
 fulltext: true
 ---
 # Running Border Gateway Protocol in large-scale data centers (2021)
@@ -33,5 +33,6 @@ fulltext: true
 - Khi chạy BGP trong data center, đưa agent qua emulation và canary như service thường, vì routing đổi thường xuyên theo scale.
 
 ## Liên quan
+- [[dns-va-network]]
 - [[deploy-va-release-an-toan]] · [[do-tin-cay-va-multi-region]]
 - [[meta-2014-data-center-fabric]] · [[meta-2016-open-r]] · [[meta-2018-fabric-aggregator]]

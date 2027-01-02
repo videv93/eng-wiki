@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "2. Lõi dữ liệu & mở rộng"
 url: "https://engineering.fb.com/2014/11/14/production-engineering/introducing-data-center-fabric-the-next-generation-facebook-data-center-network/"
 tags: "Data center fabric, Pod, Spine plane, Clos, BGP, ECMP, Cluster limits, Oversubscription, Automation, Altoona"
-concepts: ["do-tin-cay-va-multi-region", "tu-dong-hoa-van-hanh"]
+concepts: ["do-tin-cay-va-multi-region", "tu-dong-hoa-van-hanh", "dns-va-network"]
 fulltext: true
 ---
 # Introducing data center fabric: the next-generation Facebook data center network (2014)
@@ -37,5 +37,6 @@ fulltext: true
 - Chuẩn hoá thành vài khối giống nhau để automation viết một lần, và để giám sát tập trung vào hành vi tổng thể.
 
 ## Liên quan
+- [[dns-va-network]]
 - [[do-tin-cay-va-multi-region]] · [[tu-dong-hoa-van-hanh]]
 - [[meta-2014-link-imbalance-metastable]] (path/link imbalance trong fabric) · [[meta-2021-outage-4-thang-10]] (backbone)

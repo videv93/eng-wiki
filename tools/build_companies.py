@@ -3897,6 +3897,58 @@ for k, add, story in [
 ]:
     name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
 
+# Đợt 108 (2027-01-01): topic DNS và network; 14 bài của 11 công ty, công ty mới hulu và monday
+C.update({
+"hulu": ("Hulu", "Dịch vụ xem phim và truyền hình trực tuyến. Nguồn duy nhất trong wiki (2021) kể DNS nội bộ: từ IP ghi cứng, qua load balancer, tới anycast có control plane riêng [[hulu-2021-anycast-dns]].", [
+ (2021, "3. Quy mô lớn", "DNS nội bộ dùng một địa chỉ anycast, bỏ load balancer.", "hulu-2021-anycast-dns"),
+]),
+"monday": ("monday.com", "Nền tảng quản lý công việc. Nguồn duy nhất trong wiki (2019) kể một outage 30 phút vì DNS và proxy chung nhà cung cấp, và cách họ chuyển sang hai nhà cung cấp DNS [[monday-2019-multi-dns]].", [
+ (2019, "2. Tăng trưởng", "Tách DNS khỏi proxy, chạy hai nhà cung cấp DNS cùng lúc.", "monday-2019-multi-dns"),
+]),
+})
+for k, add, story in [
+ ("github", [
+  (2017, "3. Quy mô lớn", "DNS nội bộ ba lớp: cache, edge, authority.", "github-2017-dns-infrastructure"),
+  (2019, "3. Quy mô lớn", "Network trên Kubernetes kẹt hơn 100 ms, do cAdvisor.", "github-2019-network-stalls-kubernetes"),
+  ],
+ " Về network, năm 2017 GitHub dựng lại DNS nội bộ để không phụ thuộc gì bên ngoài [[github-2017-dns-infrastructure]], và năm 2019 lần một lỗi latency từ HTTP xuống tận kernel [[github-2019-network-stalls-kubernetes]]."),
+ ("linkedin", [
+  (2016, "3. Quy mô lớn", "Altair: network data center từ switch nhỏ, không có load balancer.", "linkedin-2016-project-altair"),
+  (2025, "3. Quy mô lớn", "DCL: DNS client tự viết trên mọi host, thay NSCD.", "linkedin-2025-dns-caching-layer"),
+  ],
+ " Về network, LinkedIn chuyển việc chịu hỏng từ thiết bị sang code với Altair (2016) [[linkedin-2016-project-altair]], rồi thay NSCD bằng DNS client tự viết (2025) [[linkedin-2025-dns-caching-layer]]."),
+ ("stripe", [
+  (2019, "3. Quy mô lớn", "DNS lỗi mỗi giờ vì chạm giới hạn packet của VPC resolver.", "stripe-2019-dns-vpc-resolver"),
+  ],
+ " Năm 2019, Stripe lần ra một job Hadoop làm DNS chạm giới hạn của AWS [[stripe-2019-dns-vpc-resolver]]."),
+ ("shopify", [
+  (2019, "3. Quy mô lớn", "Một hệ dời traffic bằng DNS cho hơn 12 team, trên hai nhà cung cấp.", "shopify-2020-dns-traffic-management"),
+  ],
+ " Từ 2019, các team dời traffic qua một hệ DNS chung trên hai nhà cung cấp [[shopify-2020-dns-traffic-management]]."),
+ ("grab", [
+  (2017, "2. Tăng trưởng", "Lệch tải ELB vì Go sắp lại danh sách IP; bản sửa vào Go 1.8.1.", "grab-2017-dns-go-cgo"),
+  ],
+ " Năm 2017, Grab lần lỗi 5xx của ELB tới cách Go chọn IP, và bản sửa được đưa vào Go [[grab-2017-dns-go-cgo]]."),
+ ("dropbox", [
+  (2019, "3. Quy mô lớn", "Network data center: fabric bốn plane thay bốn router chassis.", "dropbox-2019-data-center-fabric"),
+  ],
+ " Trong data center, năm 2019 Dropbox thay router chassis bằng fabric bốn plane [[dropbox-2019-data-center-fabric]]."),
+ ("netflix", [
+  (2020, "3. Quy mô lớn", "Ghép VPC Flow Logs với chủ của từng IP để thấy phụ thuộc giữa app.", "netflix-2020-vpc-flow-logs"),
+  ],
+ " Năm 2020, Netflix ghép flow log của AWS với chủ của từng IP để nhìn được network [[netflix-2020-vpc-flow-logs]]."),
+ ("cloudflare", [
+  (2020, "3. Quy mô lớn", "Thử xem conntrack hỏng ra sao khi đầy, trước khi bật.", "cloudflare-2020-conntrack"),
+  (2022, "3. Quy mô lớn", "Zone Builder đẩy từng record thay vì cả zone.", "cloudflare-2022-dns-build-improvement"),
+  ],
+ " Năm 2020, họ thử kỹ conntrack trước khi dùng [[cloudflare-2020-conntrack]]; năm 2022, thay đổi DNS của khách được đẩy theo từng record [[cloudflare-2022-dns-build-improvement]]."),
+ ("neon", [
+  (2025, "3. Quy mô lớn", "Cache DNS trên từng node, CoreDNS bớt 97% query.", "neon-2025-nodelocaldns"),
+  ],
+ " Cuối 2025, Neon đưa cache DNS về từng node Kubernetes [[neon-2025-nodelocaldns]]."),
+]:
+    name, story0, rows = C[k]; C[k] = (name, story0 + story, rows + add)
+
 for slug, (name, story, rows) in C.items():
     p = W / "companies" / f"{slug}.md"
     srcs = sorted({r[3] for r in rows}); assert all(s in src for s in srcs), slug

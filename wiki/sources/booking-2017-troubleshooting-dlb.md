@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "4. Hành trình tiến hoá"
 url: "https://medium.com/booking-com-infrastructure/troubleshooting-a-journey-into-the-unknown-e31b524fa86"
 tags: "load balancer, ECMP, BGP, BFD, Bird, anycast-healthchecker, haproxy, dentry cache, page cache, vfs_cache_pressure, curl NSS, độ phân giải metric"
-concepts: ["su-co-va-postmortem", "observability-va-monitoring"]
+concepts: ["su-co-va-postmortem", "observability-va-monitoring", "dns-va-network"]
 fulltext: true
 ---
 # Troubleshooting: A journey into the unknown
@@ -37,5 +37,6 @@ fulltext: true
 - ECMP xáo lại kết nối khi một member rời rồi vào lại nhóm ít ảnh hưởng hơn họ tưởng.
 
 ## Liên quan
+- [[dns-va-network]]
 - [[su-co-va-postmortem]] · [[observability-va-monitoring]]
 - [[booking-2017-incidents-day-after]] · [[gitlab-2019-tyranny-of-the-clock]] (tải do chính hệ thống tạo) · [[mercari-2025-bat-goi-tin-kubernetes]]

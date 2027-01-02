@@ -29,6 +29,7 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[chi-phi-ha-tang]]
 - [[ci-va-build-quy-mo-lon]]
 - [[deploy-va-release-an-toan]]
+- [[dns-va-network]]
 - [[do-tin-cay-va-multi-region]]
 - [[kien-truc-frontend]]
 - [[migration-khong-downtime]]

@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "3. Vận hành & độ tin cậy"
 url: "https://clickhouse.com/blog/kubenetmon-open-sourced"
 tags: "Network monitoring, Data transfer cost, conntrack, Kubernetes informers, eBPF, Cilium, SummingMergeTree, Async inserts, Egress, Cross-AZ"
-concepts: ["chi-phi-ha-tang", "observability-va-monitoring", "batching-va-round-trip"]
+concepts: ["chi-phi-ha-tang", "observability-va-monitoring", "batching-va-round-trip", "dns-va-network"]
 fulltext: true
 ---
 # Open sourcing kubenetmon: how we monitor data transfer in ClickHouse Cloud
@@ -51,5 +51,6 @@ fulltext: true
 - Đo chi phí network theo workload là điều kiện để thấy các đường egress mà không ai nghĩ là đắt.
 
 ## Liên quan
+- [[dns-va-network]]
 - [[clickhouse-2025-observability-100pb]] · [[kubernetes-2026-controller-runtime-cache]] · [[gitlab-2020-toi-uu-chi-phi-ha-tang]]
 - [[chi-phi-ha-tang]] · [[observability-va-monitoring]] · [[batching-va-round-trip]]

@@ -8,7 +8,7 @@ assessed_by: wiki
 roadmap: "3. Vận hành & độ tin cậy"
 url: "https://neon.com/blog/aws-cni-lessons-from-a-production-outage"
 tags: "Postmortem, Kubernetes, AWS VPC CNI, IP exhaustion, Cấu hình"
-concepts: ["su-co-va-postmortem", "deploy-va-release-an-toan"]
+concepts: ["su-co-va-postmortem", "deploy-va-release-an-toan", "dns-va-network"]
 fulltext: true
 ---
 # AWS CNI lessons from a Production Outage
@@ -36,3 +36,4 @@ fulltext: true
 ## Liên quan
 - [[su-co-va-postmortem]]
 - [[deploy-va-release-an-toan]]
+- [[dns-va-network]]

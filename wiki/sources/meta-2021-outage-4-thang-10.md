@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "3. Vận hành & độ tin cậy"
 url: "https://engineering.fb.com/2021/10/05/networking-traffic/outage-details/"
 tags: "Outage 4/10/2021, Backbone, BGP, DNS, Audit tool bug, Out-of-band access, Storm drill, Power surge"
-concepts: ["su-co-va-postmortem", "do-tin-cay-va-multi-region", "kiem-thu-do-tin-cay"]
+concepts: ["su-co-va-postmortem", "do-tin-cay-va-multi-region", "kiem-thu-do-tin-cay", "dns-va-network"]
 fulltext: true
 ---
 # More details about the October 4 outage (2021)
@@ -36,5 +36,6 @@ fulltext: true
 - Kiểm tra lệnh phá huỷ (audit) cũng là code cần test; và bật lại sau incident cần ramp-up có kiểm soát.
 
 ## Liên quan
+- [[dns-va-network]]
 - [[su-co-va-postmortem]] · [[do-tin-cay-va-multi-region]] · [[kiem-thu-do-tin-cay]]
 - [[meta-2010-outage-config-error]] (outage 2010) · [[meta-2014-link-imbalance-metastable]] (network metastable, 2014)

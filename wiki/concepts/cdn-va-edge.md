@@ -80,3 +80,4 @@ Ba câu hỏi:
 - Đặt một cuộc gọi nhiều nước ở đâu? Discord để việc này cho giai đoạn sau.
 - Vendor CDN hỏng thì sao? Stack Overflow cài sẵn cùng chứng chỉ ở load balancer để failover; các nguồn còn lại ít nói tới.
 - Liên hệ: [[cache-va-invalidation]], [[service-mesh-va-load-balancing]], [[do-tin-cay-va-multi-region]], [[load-shedding-va-backpressure]], [[hot-partition-va-thundering-herd]], [[api-gateway-va-bff]].
+- Liên hệ: [[dns-va-network]] (DNS công khai và network đứng sau edge).
