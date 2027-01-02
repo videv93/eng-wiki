@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "2. Lõi dữ liệu & mở rộng"
 url: "https://neon.com/blog/quicker-serverless-postgres"
 tags: "PostgreSQL, WebSocket, TLS 1.3, Pipelining, Serverless, Nagle"
-concepts: ["connection-pooling-va-database-proxy", "batching-va-round-trip"]
+concepts: ["connection-pooling-va-database-proxy", "batching-va-round-trip", "transport-protocol"]
 fulltext: true
 ---
 # Kết nối Postgres từ serverless: chín round-trip xuống bốn (Neon, 2023)
@@ -47,5 +47,6 @@ Gộp câu hỏi TLS với bước kế tiếp làm Postgres gốc và PgBouncer
 - Khi gộp nhiều message nhỏ thì đo cả ở khoảng cách gần (vì latency lớn che mất khoảng dừng do Nagle).
 
 ## Liên quan
+- [[transport-protocol]]
 - [[connection-pooling-va-database-proxy]] · [[batching-va-round-trip]]
 - [[tigerbeetle-2024-transaction-processing]] (cũng bớt round-trip bằng cách gửi gộp)

@@ -27,4 +27,5 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[migration-khong-downtime]]
 - [[nen-tang-noi-bo-cho-service]]
 - [[scale-doc-truoc]]
+- [[transport-protocol]]
 - [[xac-thuc-va-phan-quyen]]

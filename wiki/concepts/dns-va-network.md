@@ -1,7 +1,7 @@
 ---
 type: concept
 name: DNS và network
-sources: [meta-2014-data-center-fabric, algolia-2015-dns-fallback, dropbox-2017-backbone-network, linkedin-2016-project-altair, shopify-2020-dns-traffic-management, github-2017-dns-infrastructure, grab-2017-dns-go-cgo, cloudflare-2017-leap-second-dns, meta-2017-express-backbone, booking-2017-troubleshooting-dlb, meta-2018-dns-over-tls, dropbox-2019-data-center-fabric, stripe-2019-dns-vpc-resolver, github-2019-network-stalls-kubernetes, monday-2019-multi-dns, cloudflare-2020-conntrack, netflix-2020-vpc-flow-logs, hulu-2021-anycast-dns, asos-2021-aks-hieu-nang-phan-2, meta-2021-bgp-data-center, meta-2021-outage-4-thang-10, cloudflare-2022-dns-build-improvement, cloudflare-2024-migrate-dns-db, openai-2024-su-co-12-12, linkedin-2025-dns-caching-layer, neon-2025-aws-cni-outage, neon-2025-nodelocaldns, clickhouse-2025-kubenetmon, cloudflare-2026-dnssec-de-tld, janestreet-2026-network-maintenance-6-bugs, railway-2026-su-co-us-east]
+sources: [meta-2014-data-center-fabric, algolia-2015-dns-fallback, dropbox-2017-backbone-network, linkedin-2016-project-altair, shopify-2020-dns-traffic-management, github-2017-dns-infrastructure, grab-2017-dns-go-cgo, cloudflare-2017-leap-second-dns, meta-2017-express-backbone, booking-2017-troubleshooting-dlb, meta-2018-dns-over-tls, dropbox-2019-data-center-fabric, stripe-2019-dns-vpc-resolver, github-2019-network-stalls-kubernetes, monday-2019-multi-dns, cloudflare-2020-conntrack, netflix-2020-vpc-flow-logs, hulu-2021-anycast-dns, asos-2021-aks-hieu-nang-phan-2, meta-2021-bgp-data-center, meta-2021-outage-4-thang-10, cloudflare-2022-dns-build-improvement, cloudflare-2024-migrate-dns-db, openai-2024-su-co-12-12, linkedin-2025-dns-caching-layer, neon-2025-aws-cni-outage, neon-2025-nodelocaldns, clickhouse-2025-kubenetmon, cloudflare-2026-dnssec-de-tld, janestreet-2026-network-maintenance-6-bugs, railway-2026-su-co-us-east, linkedin-2015-tcp-anycast]
 ---
 # DNS và network
 
@@ -18,6 +18,7 @@ Ba câu hỏi:
 - **2014 · Facebook:** bỏ cluster switch lớn, nối các pod nhỏ bằng bốn spine plane. [[meta-2014-data-center-fabric]]
 - **2015 · Algolia:** client tự chuyển sang tên miền thứ hai khi DNS chính không trả lời. [[algolia-2015-dns-fallback]]
 - **2015→2017 · Dropbox:** backbone riêng, traffic của user được đi đường ngắn trước. [[dropbox-2017-backbone-network]]
+- **2015 · LinkedIn:** DNS chỉ thấy IP của resolver nên đưa nhầm PoP; chuyển phần việc đó cho anycast. [[linkedin-2015-tcp-anycast]]
 - **2016 · LinkedIn:** data center không có load balancer, mỗi tủ một switch; code tự chịu hỏng. [[linkedin-2016-project-altair]]
 - **2016→2020 · Shopify:** nhà cung cấp DNS bị DDoS, từ đó dùng hai; sau gom việc dời traffic về một hệ. [[shopify-2020-dns-traffic-management]]
 - **2017 · GitHub:** DNS nội bộ ba lớp, mỗi vùng giữ bản sao mọi zone. [[github-2017-dns-infrastructure]]
@@ -93,3 +94,4 @@ Ba câu hỏi:
 - Tự viết DNS client (LinkedIn) hay dùng đồ có sẵn (Neon)? LinkedIn không nêu chi phí bảo trì.
 - Client theo DNS mới sau bao lâu? Dropbox đo được 15 phút cho 90% traffic với TTL một phút [[dropbox-2018-traffic-infrastructure]]; Shopify và monday.com không đưa số đo của mình.
 - Liên hệ: [[cdn-va-edge]], [[service-mesh-va-load-balancing]], [[do-tin-cay-va-multi-region]], [[su-co-va-postmortem]], [[cell-based-va-blast-radius]].
+- Liên hệ: [[transport-protocol]] (TCP, QUIC và congestion control trên network đó).

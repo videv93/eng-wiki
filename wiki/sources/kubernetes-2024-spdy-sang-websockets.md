@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "2. Lõi dữ liệu & mở rộng"
 url: "https://kubernetes.io/blog/2024/08/20/websockets-transition/"
 tags: "SPDY, WebSocket, HTTP Upgrade, kubectl exec, port-forward, Feature gate, Subprotocol negotiation, Proxy compatibility"
-concepts: ["migration-khong-downtime"]
+concepts: ["migration-khong-downtime", "transport-protocol"]
 fulltext: true
 ---
 # Kubernetes 1.31: Streaming Transitions from SPDY to WebSockets
@@ -37,5 +37,6 @@ fulltext: true
 - Phụ thuộc vào một giao thức chưa chuẩn hoá là nợ kỹ thuật trả dần theo thời gian, qua những chỗ mình không kiểm soát (proxy của khách).
 
 ## Liên quan
+- [[transport-protocol]]
 - [[kubernetes-2026-storage-version-migration]] · [[kubernetes-2018-ipvs-load-balancing]]
 - [[migration-khong-downtime]]

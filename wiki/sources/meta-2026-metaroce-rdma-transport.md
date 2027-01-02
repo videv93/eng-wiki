@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "3. Vận hành & độ tin cậy"
 url: "https://engineering.fb.com/2026/08/24/networking-traffic/metaroce-rdma-transport-ai-ethernet/"
 tags: "MetaRoCE, RDMA, RoCEv2, Packet spraying, Multipath, SACK, ECN, Congestion control, Incast, OCP"
-concepts: ["he-thong-do-tre-thap", "load-shedding-va-backpressure"]
+concepts: ["he-thong-do-tre-thap", "load-shedding-va-backpressure", "transport-protocol"]
 fulltext: true
 ---
 # MetaRoCE: A New RDMA Transport Built for AI-Scale Ethernet (2026)
@@ -43,5 +43,6 @@ Fabric chỉ cần ECN và ECMP, không PFC; Verbs API giữ nguyên.
 - Khi nhiều sender cùng dồn vào một receiver, để receiver báo phần rate cho từng sender, vì chỉ dựa vào tín hiệu congestion phía gửi thì phải dò nhiều round trip.
 
 ## Liên quan
+- [[transport-protocol]]
 - [[he-thong-do-tre-thap]] · [[load-shedding-va-backpressure]]
 - [[meta-2024-roce-ai-training]] · [[meta-2025-disaggregated-scheduled-fabric]] · [[meta-2026-prometheus-gigawatt-supercluster]]

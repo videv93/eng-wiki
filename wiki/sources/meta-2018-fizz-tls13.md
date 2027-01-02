@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "2. Lõi dữ liệu & mở rộng"
 url: "https://engineering.fb.com/2018/08/06/security/fizz/"
 tags: "Fizz, TLS 1.3, 0-RTT, Early data, Replay cache, Zero protocol, Async I/O, Futures, Scatter/gather I/O, State machine, C++14, Middlebox, QUIC, mvfst"
-concepts: ["bao-mat-ha-tang-va-secret", "batching-va-round-trip"]
+concepts: ["bao-mat-ha-tang-va-secret", "batching-va-round-trip", "transport-protocol"]
 fulltext: true
 ---
 # Deploying TLS 1.3 at scale with Fizz, a performant open source TLS library (2018)
@@ -43,5 +43,6 @@ fulltext: true
 - Khi bật 0-RTT hay bất cứ thứ gì có thể bị replay, giới hạn nó vào request an toàn khi chạy hai lần và đặt replay cache, vì protocol không tự chống replay cho bạn.
 
 ## Liên quan
+- [[transport-protocol]]
 - [[bao-mat-ha-tang-va-secret]] · [[batching-va-round-trip]]
 - [[meta-2014-proxygen]] · [[meta-2020-quic]] · [[meta-2018-katran-l4-load-balancer]]

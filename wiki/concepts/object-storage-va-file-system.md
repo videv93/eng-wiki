@@ -1,7 +1,7 @@
 ---
 type: concept
 name: Object storage và file system phân tán
-sources: [meta-2009-haystack-luu-tru-anh, meta-2012-hdfs-avatarnode, meta-2014-hdfs-raid, meta-2015-cold-storage, yahoo-2015-cloud-object-store, dropbox-2016-magic-pocket, dropbox-2016-ben-trong-magic-pocket, quantcast-2016-qfs-tren-s3, box-2018-snitch-s3-consistency, dropbox-2018-smr-magic-pocket, linkedin-2018-dynamometer-hdfs, linkedin-2019-ambry-compaction, dropbox-2019-magic-pocket-cold-storage, netflix-2019-mezzfs, linkedin-2021-hdfs-exabyte, dropbox-2022-magic-pocket-bo-ssd-cache, dropbox-2023-smr-storage, twitter-2023-blobstore-vong-doi-phan-cung, uber-2023-hdfs-datanode-cache, flyio-2024-tigris-object-storage, uber-2024-can-bang-hdfs-datanode, hrt-2025-distributed-filesystem-research, warpstream-2025-don-rac-object-storage, dropbox-2026-compaction-magic-pocket, line-2026-noi-hai-hdfs, linkedin-2026-hdfs-block-placement, meta-2026-ai-storage-blueprint, spotify-2026-random-access-parquet]
+sources: [meta-2009-haystack-luu-tru-anh, meta-2012-hdfs-avatarnode, meta-2014-hdfs-raid, meta-2015-cold-storage, yahoo-2015-cloud-object-store, dropbox-2016-magic-pocket, dropbox-2016-ben-trong-magic-pocket, quantcast-2016-qfs-tren-s3, box-2018-snitch-s3-consistency, dropbox-2018-smr-magic-pocket, linkedin-2018-dynamometer-hdfs, linkedin-2019-ambry-compaction, dropbox-2019-magic-pocket-cold-storage, netflix-2019-mezzfs, linkedin-2021-hdfs-exabyte, dropbox-2022-magic-pocket-bo-ssd-cache, dropbox-2023-smr-storage, twitter-2023-blobstore-vong-doi-phan-cung, uber-2023-hdfs-datanode-cache, flyio-2024-tigris-object-storage, uber-2024-can-bang-hdfs-datanode, hrt-2025-distributed-filesystem-research, warpstream-2025-don-rac-object-storage, dropbox-2026-compaction-magic-pocket, line-2026-noi-hai-hdfs, linkedin-2026-hdfs-block-placement, meta-2026-ai-storage-blueprint, spotify-2026-random-access-parquet, linkedin-2021-ambry-http2]
 ---
 # Object storage và file system phân tán
 
@@ -24,6 +24,7 @@ Lưu file lớn thì dễ, lưu hàng tỉ file thì khó ở ba chỗ. **Metada
 - **2019 · Dropbox:** cold tier chia block thành mảnh ở ba region; bỏ một thiết kế sau 9 tháng vì một bug có thể xoá mọi thứ. [[dropbox-2019-magic-pocket-cold-storage]]
 - **2019 · Netflix:** mount object S3 thành file, tự đoán kiểu đọc để chọn cỡ buffer. [[netflix-2019-mezzfs]]
 - **2021 · LinkedIn:** HDFS một exabyte; tách file nhỏ sang cluster vệ tinh và cho Standby phục vụ đọc. [[linkedin-2021-hdfs-exabyte]]
+- **2021 · LinkedIn:** Ambry đổi giao thức nội bộ sang HTTP/2, latency p95 tới storage từ 100 ms còn 38 ms. [[linkedin-2021-ambry-http2]]
 - **2022 · Dropbox:** SSD đón ghi của năm 2018 thành bottleneck và hỏng cùng loạt, nên bỏ hẳn. [[dropbox-2022-magic-pocket-bo-ssd-cache]]
 - **2023 · Dropbox:** SMR chiếm khoảng 90% fleet; khó khăn chuyển sang IOPS trên mỗi TB và độ rung. [[dropbox-2023-smr-storage]]
 - **2023 · Twitter:** vòng đời của máy lưu trữ thành bốn trạng thái có metric, thay cho query tay. [[twitter-2023-blobstore-vong-doi-phan-cung]]

@@ -40,4 +40,5 @@ Năm = năm sự kiện theo bài (có thể sớm hơn năm đăng bài).
 - [[sharding-va-tach-database]]
 - [[su-co-va-postmortem]]
 - [[tach-compute-va-storage]]
+- [[transport-protocol]]
 - [[tu-dong-hoa-van-hanh]]

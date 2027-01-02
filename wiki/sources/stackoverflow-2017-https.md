@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "3. Vận hành & độ tin cậy"
 url: "https://nickcraver.com/blog/2017/05/22/https-on-stack-overflow/"
 tags: "HTTPS, HTTP/2, CDN, Cloudflare, Fastly, Varnish VCL, HAProxy TLS, Wildcard certificate, HSTS, Split-horizon DNS, Real user monitoring, DNSControl, httpUnit, Feature flag"
-concepts: ["migration-khong-downtime", "bao-mat-ha-tang-va-secret", "observability-va-monitoring", "cdn-va-edge"]
+concepts: ["migration-khong-downtime", "bao-mat-ha-tang-va-secret", "observability-va-monitoring", "cdn-va-edge", "transport-protocol"]
 fulltext: true
 ---
 # HTTPS on Stack Overflow: The End of a Long Road
@@ -56,3 +56,4 @@ fulltext: true
 - [[bao-mat-ha-tang-va-secret]]
 - [[observability-va-monitoring]]
 - [[cdn-va-edge]]
+- [[transport-protocol]]

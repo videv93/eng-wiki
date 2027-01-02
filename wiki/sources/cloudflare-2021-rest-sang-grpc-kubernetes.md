@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "3. Hệ phân tán & độ tin cậy"
 url: "https://blog.cloudflare.com/moving-k8s-communication-to-grpc/"
 tags: "gRPC, Protobuf, HTTP/2, Kubernetes, DNS"
-concepts: ["rpc-va-schema-evolution"]
+concepts: ["rpc-va-schema-evolution", "transport-protocol"]
 fulltext: true
 ---
 # Chuyển REST sang gRPC, và ứng dụng gần như không nhanh hơn (Cloudflare, 2021)
@@ -42,4 +42,5 @@ Lúc viết bài, REST vẫn còn, nên hai kiểu chạy song song. Bài không
 
 ## Liên quan
 - [[rpc-va-schema-evolution]]
+- [[transport-protocol]]
 - [[dropbox-2019-courier-grpc]] · [[cloudflare-2024-migrate-dns-db]]

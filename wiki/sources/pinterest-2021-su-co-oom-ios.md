@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "3. Vận hành & độ tin cậy"
 url: "https://medium.com/pinterest-engineering/what-we-learned-from-an-ios-app-ooms-incident-eb31eada251"
 tags: "Incident, iOS, OOM, HTTP/2, NSURLSession, HTTPBodyStream, Redirect, Crash-free users, Experiment, Contextual logging"
-concepts: ["su-co-va-postmortem"]
+concepts: ["su-co-va-postmortem", "transport-protocol"]
 fulltext: true
 ---
 # What we learned from an iOS app OOMs incident
@@ -36,5 +36,6 @@ fulltext: true
 - OOM nên được tính vào điểm ổn định của app.
 
 ## Liên quan
+- [[transport-protocol]]
 - [[pinterest-2020-scale-cache]] · [[tinder-2019-phoenix-experimentation-phan-2]] · [[thu-nghiem-ab-va-experimentation]]
 - [[su-co-va-postmortem]]

@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "4. Hành trình tiến hoá"
 url: "https://engineering.fb.com/2026/10/12/video-engineering/shipping-media-over-quic-at-meta-scale-for-instagram-live-ingest/"
 tags: "Media over QUIC, MoQ, RUSH, Instagram Live, Ingest, moxygen, mvfst, Edge translation, Rollout, TCP fallback"
-concepts: ["migration-khong-downtime", "realtime-va-fan-out", "deploy-va-release-an-toan"]
+concepts: ["migration-khong-downtime", "realtime-va-fan-out", "deploy-va-release-an-toan", "transport-protocol"]
 fulltext: true
 ---
 # Shipping Media Over QUIC at Meta Scale for Instagram Live Ingest (2026)
@@ -41,5 +41,6 @@ Mục tiêu là đổi transport mà user không thấy khác:
 - Khi một transport mới có thể bị network chặn, chọn transport mỗi phiên bằng cách đua handshake, vì đoán trước theo loại network sẽ sai ở các trường hợp lẻ.
 
 ## Liên quan
+- [[transport-protocol]]
 - [[migration-khong-downtime]] · [[realtime-va-fan-out]] · [[deploy-va-release-an-toan]]
 - [[meta-2020-quic]] · [[meta-2020-live-streaming]]

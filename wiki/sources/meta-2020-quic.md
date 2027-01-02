@@ -9,7 +9,7 @@ assessed_by: wiki
 roadmap: "2. Lõi dữ liệu & mở rộng"
 url: "https://engineering.fb.com/2020/10/21/networking-traffic/how-facebook-is-bringing-quic-to-billions/"
 tags: "QUIC, HTTP/3, mvfst, Proxygen, Head-of-line blocking, BBR, GSO, Flow control, Rollout"
-concepts: ["he-thong-do-tre-thap", "thu-nghiem-ab-va-experimentation"]
+concepts: ["he-thong-do-tre-thap", "thu-nghiem-ab-va-experimentation", "transport-protocol"]
 fulltext: true
 ---
 # How Facebook is bringing QUIC to billions (2020)
@@ -36,5 +36,6 @@ fulltext: true
 - Rollout từ traffic nội bộ, rồi từng loại request, từng app.
 
 ## Liên quan
+- [[transport-protocol]]
 - [[he-thong-do-tre-thap]] · [[thu-nghiem-ab-va-experimentation]]
 - [[meta-2020-live-streaming]]
